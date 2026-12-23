@@ -40,7 +40,7 @@ public sealed class OcgMIAChecks
         return $"Debug.AddCard({id},{player},{player},LOCATION_{zone},{slot},{pos})\n";
     }
 
-    OcgBoard Run(string setup, uint activate = 0, bool endPhase = false)
+    OcgBoard Run(string setup, uint activate = 0, bool endPhase = false, bool attack = false)
     {
         const string name = "ocg_mia_setup.lua";
         string lua = @"EraGenderTable={[39761]=1,[14558127]=1,[26077387]=1,[59761]=1}
@@ -77,6 +77,12 @@ Debug.SetPlayerInfo(1,8000,0,0)
                             prompt.Parse(b, off);
                             if (prompt.Kind == OcgPromptKind.IdleCommand)
                             {
+                                if (activate == 0 && attack)
+                                {
+                                    duel.Respond(prompt.BattlePhase());
+                                    off += len;
+                                    continue;
+                                }
                                 if (activate == 0 && endPhase)
                                 {
                                     endPhase = false;
@@ -94,6 +100,20 @@ Debug.SetPlayerInfo(1,8000,0,0)
                                 Assert.GreaterOrEqual(index, 0, "Expected activation of " + activate);
                                 duel.Respond(prompt.Activate(index));
                                 activate = 0;
+                            }
+                            else if (prompt.Kind == OcgPromptKind.BattleCommand)
+                            {
+                                if (attack)
+                                {
+                                    attack = false;
+                                    duel.Respond(prompt.Attack(0));
+                                }
+                                else
+                                {
+                                    var board = new OcgBoard();
+                                    board.Read(duel, true);
+                                    return board;
+                                }
                             }
                             else if (activate != 0 && prompt.Kind == OcgPromptKind.SelectChain)
                                 duel.Respond(prompt.Pass());
@@ -269,6 +289,24 @@ Debug.SetPlayerInfo(1,8000,0,0)
         Assert.IsEmpty(board.Players[1].Removed);
         Assert.IsEmpty(board.Players[1].Extra);
         Assert.IsTrue(events.Any(x => x.id == "duel:99760:torture_process" && x.recipient == 59761));
+    }
+
+    [TestCase(59760u)]
+    [TestCase(59761u)]
+    public void AwakeXyzBattleDrainFramesTwoLinkedCellsAndSkipsUnlinked(uint code)
+    {
+        const string cells = @"
+local function cell(origin)
+    local c=Debug.AddCard(39760,1,1,LOCATION_REMOVED,0,POS_FACEUP_ATTACK)
+    c:RegisterFlagEffect(ERA_FLAG_ORIGIN_CODE,0,EFFECT_FLAG_CANNOT_DISABLE,1,origin)
+end
+cell(14558127)
+cell(26077387)
+";
+        Run(Add(code, "MZONE") + Add(39762, "MZONE", 1) + cells + Add(39760, "REMOVED", 1), attack: true);
+        var parts = events.Where(x => x.id == $"duel:{code}:living_part").ToArray();
+        CollectionAssert.AreEquivalent(new[] { 14558127, 26077387 }, parts.Select(x => x.recipient));
+        CollectionAssert.AreEqual(new[] { 2, 1 }, parts.Select(x => x.frame));
     }
 
     [Test]

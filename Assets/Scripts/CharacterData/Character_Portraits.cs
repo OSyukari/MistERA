@@ -473,9 +473,9 @@ public class PortraitManager
     public IEnumerator CacheInternal(Character_Trainable c)
     {
         _owner = c;
-        // Generated image handlers have no preload work themselves, but building them is expensive (~250ms per useGlobalHandler entry,
-        // cached for the session): build this template's global/generated handler lists now so the first draw doesn't pay it.
-        scr_System_CentralControl.current?.GetGlobalPortraitHandlers(PortraitTemplateID);
+        var control = scr_System_CentralControl.current;
+        if (control != null && control.NeedsGlobalPortraitCache(PortraitTemplateID))
+            yield return control.CacheGlobalPortraitHandlers(PortraitTemplateID);
         foreach (var i in portraitPriorityList)
         {
             i.Owner = this;

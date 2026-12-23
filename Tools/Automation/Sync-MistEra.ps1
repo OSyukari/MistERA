@@ -1,7 +1,7 @@
 #requires -Version 7.2
 # The caller holds the same exclusive lock until its Unity process has exited.
 [CmdletBinding()]
-param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore, [switch]$DuelPortraits)
+param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore, [switch]$DuelPortraits, [switch]$DuelPortraitLibrary)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
@@ -34,6 +34,7 @@ function Get-SourceFiles([string]$Relative) {
         if ($entry -is [IO.DirectoryInfo]) {
             Get-SourceFiles $key
         } elseif (($key -like 'Data\*' -and $entry.Extension -in '.json','.png','.webp','.jpg','.jpeg') -or
+                  ($DuelPortraitLibrary -and $key -like 'Mods\Assetpacks\*' -and $entry.Extension -in '.png','.webp','.jpg','.jpeg') -or
                   ($key -like 'Mods\OcgScripts\*' -and $entry.Extension -in '.json','.lua','.ydk') -or
                   ($key -like 'Mods\OcgScriptsEra\*' -and $entry.Extension -in '.json','.lua','.ydk') -or
                   ($key -like 'FontAssets\*' -and $entry.Extension -in '.ttf','.otf','.json') -or
@@ -111,7 +112,16 @@ $inputs = @{}
 $changed = [Collections.Generic.List[string]]::new()
 $stale = [Collections.Generic.List[string]]::new()
 $files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets','Mods\OcgScripts','Mods\OcgScriptsEra' | Where-Object { Test-Path -LiteralPath "$source\$_" } | ForEach-Object { Get-SourceFiles $_ })
-if ($DuelPortraits) {
+if ($DuelPortraitLibrary) {
+    # Exercise the real portrait rules and both address spaces used by the generated variants.
+    Assert-PlainPath "$source\Mods"
+    Assert-PlainPath "$source\Mods\Assetpacks"
+    $config = 'Mods\Assetpacks\Image_Generation_Config.json'
+    Assert-PlainPath "$source\$config"
+    $files += $config
+    $files += @(Get-SourceFiles 'Mods\Assetpacks\_EraOCGArt')
+    $files += @(Get-SourceFiles 'Mods\Assetpacks\_DuelArt')
+} elseif ($DuelPortraits) {
     # Opt in to the normal Raye portrait and the duel loading screen's card back.
     $path = 'Mods'
     foreach ($part in 'Assetpacks','_EraOCGArt','eraocg_2000','eraocg_2000_portrait','2000_body_1.webp') {

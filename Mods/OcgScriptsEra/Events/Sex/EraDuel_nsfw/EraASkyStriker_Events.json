@@ -3,929 +3,248 @@
     "list": [
       {
         "ID": "EraDuel_39710_breast_grope",
+        "_comment": "JP 39710_A閃刀姫－アザレア.ERB L159-164. Three PRINTFORMW lines (L160-L162) followed by paired com_sex_finger_caress_B (doer=Azalea 39710, receiver=target Female, intensity 200 -> 3 segments, repeat 9).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39710"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "breast_grope"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39710"]},{"parameters":["appendStringEquals","duelTrigger","breast_grope"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39710_breast_grope_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_finger_caress_B",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_finger_caress_B", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39710_A閃刀姫－アザレア.ERB | 百合胸部爱抚"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39710_breast_grope_L160","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L161"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L161","line":"ed_39710_breast_grope_L161","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L162"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162","line":"ed_39710_breast_grope_L162","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_caress_B","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39711_expose",
-        "_comment": "Group audit pending. Compare all source recipients with the Lua notification and JSON selection.",
+        "_comment": "JP 39711_A閃刀空域－ショーエリア.ERB L117-142 (End Phase reaction). Own non-A-Sky Striker Ace Females then opp Females fan out in EraDuelEvents; each defined recipient prints L127 and L128 and runs solo com_sex_eraduel_expose (intensity 100 -> 2 segments, repeat 6).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39711"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "expose"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39711"]},{"parameters":["appendStringEquals","duelTrigger","expose"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39711_expose_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_restraint_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_restraint_expose", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39711_A閃刀空域－ショーエリア.ERB | 暴露"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39711_expose_L127","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L128"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L128","line":"ed_39711_expose_L128","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39712_caress",
+        "_comment": "JP 39712_A閃刀姫－カメリア.ERB L139-145. Two PRINTFORMW lines (L141-L142) followed by paired com_sex_eraduel_paired_caress (全身愛撫, doer=Camellia 39712, receiver=opp Female, intensity 150 -> 2 segments, repeat 6).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39712"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "caress"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39712"]},{"parameters":["appendStringEquals","duelTrigger","caress"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39712_caress_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_finger_caress_C",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_finger_caress_C", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39712_A閃刀姫－カメリア.ERB | 百合全身爱抚"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39712_caress_L141","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L142"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L142","line":"ed_39712_caress_L142","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39713_raye_service_f",
+        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L146-150 & L157-162 (Female/other target). Combined PRINTFORML+PRINTFORML+PRINTFORMW block followed by paired com_sex_eraduel_paired_caress (全身愛撫, doer=Raye 39713, receiver=opp target, intensity 50 -> 1 segment, repeat 3).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39713"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "raye_service_f"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39713"]},{"parameters":["appendStringEquals","duelTrigger","raye_service_f"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39713_raye_service_f_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_finger_caress_C",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_finger_caress_C", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39713_A閃刀隷姫－レイ.ERB | 百合全身爱抚 (Female target)"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39713_raye_service_f_L147","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":3,"forceAccept":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39713_raye_service_p",
+        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L151-156 (HasPenis target). Combined 3xPRINTFORML+PRINTFORMW block followed by paired com_sex_oral_P (フェラチオ, doer=Raye 39713, receiver=opp HasPenis target, intensity 50 -> 1 segment, repeat 3).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39713"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "raye_service_p"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39713"]},{"parameters":["appendStringEquals","duelTrigger","raye_service_p"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39713_raye_service_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_oral_P",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_oral_P", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39713_A閃刀隷姫－レイ.ERB | 口交 (HasPenis target)"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39713_raye_service_p_L152","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39713_raye_shield",
+        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L174-175. Solo EROTIC_MOVE(なぶり殺し, Raye, -1, 50) -> com_sex_eraduel_restraint_expose (BC+pain, no penetration, 1 segment, repeat 3) on Raye without inventing duelOpponent.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39713"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "raye_shield"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39713"]},{"parameters":["appendStringEquals","duelTrigger","raye_shield"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelOpponent"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39713_raye_shield_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_restraint_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_restraint_expose", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39713_A閃刀隷姫－レイ.ERB | 玩弄致死"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39713_raye_shield_L174","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39714_roze_birth",
-        "_comment": "Recipient audit pending. Identify the donor and the character who experiences the outcome separately.",
+        "_comment": "JP 39714_A閃刀隷姫－ロゼ.ERB L159-171. Separate affected birthing character (roze=duelSource, NO 2001) from energy donor (donor=duelTargets). Branch L162 (vagina/other) vs L166 (penis) via rozeDonor. Run com_sex_eraduel_pseudo_contraction (intensity 200 -> 3 segments, repeat 9) then single delivery com_sex_eraduel_pseudo_birth (repeat 1) on roze; fallback to com_sex_eraduel_full_caress if V is unavailable.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39714"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "roze_birth"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39714"]},{"parameters":["appendStringEquals","duelTrigger","roze_birth"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["roze"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["donor"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39714_roze_birth_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_simulated_birth",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_simulated_birth", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39714_A閃刀隷姫－ロゼ.ERB | 模拟分娩"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39714_roze_birth_L161","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"donor_branch"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"donor_branch","options":[{"option":"penis donor","self_chara_conditions":[{"parameters":["appendStringEquals","rozeDonor","penis"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L166"]}]},{"option":"vagina or other donor","Results":[{"Type":"JumpToLabel","arguments":["","L162"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162","line":"ed_39714_roze_birth_L162","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L166","line":"ed_39714_roze_birth_L166","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["","",""],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":3300,"objectName":"ed_birth_obj_roze_clone","forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39715_azalea_torture",
+        "_comment": "JP 39715_A閃刀姫－アザレア・インダルジェンス.ERB L185-191. Battle trigger while equipped: L188 followed by solo com_sex_eraduel_restraint_expose (なぶり殺し: BC+pain, no penetration, intensity 100 -> 2 segments, repeat 6) on opposing Female target.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39715"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "azalea_torture"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39715"]},{"parameters":["appendStringEquals","duelTrigger","azalea_torture"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39715_azalea_torture_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_restraint_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_restraint_expose", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39715_A閃刀姫－アザレア・インダルジェンス.ERB | 玩弄致死"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39715_azalea_torture_L188","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39716_living_parts",
-        "_comment": "Group audit pending. Compare all source recipients with the Lua notification and JSON selection.",
+        "_comment": "JP 39716_A強制合体閃術－ゼロ・エンゲージS.P.E.C.T.R.A.ERB L192-205 (End Phase reaction). Equipped Females fan out in EraDuelEvents; each defined recipient prints L201 and runs solo com_sex_eraduel_living_part (intensity 200 -> 3 segments, repeat 9).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39716"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "living_parts"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39716"]},{"parameters":["appendStringEquals","duelTrigger","living_parts"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39716_living_parts_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_living_part", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39716_A強制合体閃術－ゼロ・エンゲージS.P.E.C.T.R.A.ERB | 活体部件"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_99811_orgasm_laser",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "99811"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "orgasm_laser"] }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99811_orgasm_laser_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_forced_climax",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_forced_climax", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "99811_A閃刀術式－エクスタシーブラスト.ERB | 绝顶光线"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_99813_shibari",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "99813"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "shibari"] }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99813_shibari_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_restraint_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_restraint_expose", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "99813_A閃刀機－イーグルトーチャ－.ERB | 龟甲缚"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_59500_zero_torture",
-        "_comment": "Group audit pending. Compare all source recipients with the Lua notification and JSON selection.",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "59500"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "zero_torture"] }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelOpponent"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 2,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59500_zero_torture_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_restraint_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_restraint_expose", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "59500_閃刀隷＝ゼロ.ERB | なぶり殺し"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39716_living_parts_L201","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_living_part","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39823_zin_expose",
+        "_comment": "JP 39823_SSA-Raye.ERB L146-151. Two PRINTFORMW lines (L148-L149) followed by solo com_sex_eraduel_expose (晒しもの, intensity 100 -> 2 segments, repeat 6) on Raye. L170 DOT_ZIN_ACT belongs to the unimported 18.ドットZin archetype.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39823"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "zin_expose"] }
-          ]
-        },
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39823"]},{"parameters":["appendStringEquals","duelTrigger","zin_expose"]}]},
         "TargetValidators": [
-          {
-            "refKeys": ["doer"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelOwner"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": ["receiver"],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39823_zin_expose_0",
-            "UISpec": { "portraitRefKey": "receiver" },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_restraint_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_eraduel_restraint_expose", "1", "false", "false", "skip", "full"],
-                    "_comment_eraocg": "39823_SSA-Raye.ERB | 晒しもの"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
-            ],
-            "isLast": true
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39823_zin_expose_L148","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L149"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L149","line":"ed_39823_zin_expose_L149","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59500_zero_battle",
+        "_comment": "JP 59500_閃刀隷＝ゼロ.ERB L189-193 (battle damage while 0 ATK). Shared opening L191 prints once via skipOpening while Raye (2000) and Roze (2001) fan out in EraDuelEvents; each runs solo com_sex_eraduel_restraint_expose (なぶり殺し) scaled by battle damage via zeroSegments.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59500"]},{"parameters":["appendStringEquals","duelTrigger","zero_battle"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_59500_zero_battle_L191","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentCountKey":"zeroSegments","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"repeatKey":"zeroSegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59500_zero_torture",
+        "_comment": "JP 59500_閃刀隷＝ゼロ.ERB L194-205 (destroy replacement). Shared opening L198 prints once via skipOpening while Raye (2000) and Roze (2001) fan out in EraDuelEvents; each runs solo com_sex_eraduel_restraint_expose (なぶり殺し, intensity 500 -> 5 segments, repeat 15).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59500"]},{"parameters":["appendStringEquals","duelTrigger","zero_torture"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_59500_zero_torture_L198","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99811_orgasm_laser",
+        "_comment": "JP 99811_A閃刀術式－エクスタシーブラスト.ERB L114-122. Three PRINTFORMW lines (L117-L119) followed by solo com_sex_eraduel_climax_ray (絶頂光線, intensity 300 -> 4 segments, repeat 12).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99811"]},{"parameters":["appendStringEquals","duelTrigger","orgasm_laser"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99811_orgasm_laser_L117","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L118"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L118","line":"ed_99811_orgasm_laser_L118","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L119"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L119","line":"ed_99811_orgasm_laser_L119","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99813_shibari",
+        "_comment": "JP 99813_A閃刀機－イーグルトーチャ－.ERB L138-146 (End Phase reaction). Two PRINTFORMW lines (L142-L143) followed by solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 100 -> 2 segments, repeat 6).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99813"]},{"parameters":["appendStringEquals","duelTrigger","shibari"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99813_shibari_L142","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L143"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L143","line":"ed_99813_shibari_L143","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }
     ]

@@ -33,6 +33,15 @@ function c39630.initial_effect(c)
 	e3:SetTarget(c39630.fustg)
 	e3:SetOperation(c39630.fusop)
 	c:RegisterEffect(e3)
+	-- Approved Branded decision: keep initial equip trigger AND also run JP CARD_REACTION_EFFECT on Battle/Main2/End Phase entry while equipped.
+	for _,phase in ipairs({PHASE_BATTLE_START,PHASE_MAIN2,PHASE_END}) do
+		local reaction=Effect.CreateEffect(c)
+		reaction:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+		reaction:SetCode(EVENT_PHASE_START+phase)
+		reaction:SetRange(LOCATION_SZONE)
+		reaction:SetOperation(function(e) Era.EcclesiaReaction(e:GetHandler()) end)
+		c:RegisterEffect(reaction)
+	end
 end
 function c39630.albazfilter(c)
 	return c:IsCode(68468459) and c:IsAbleToRemove(tp,POS_FACEDOWN)

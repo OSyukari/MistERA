@@ -107,6 +107,7 @@ function s.bdcon(e,tp,eg,ep,ev,re,r,rp)
 	return ep==tp and c:GetAttack()==0 and (Duel.GetAttacker()==c or Duel.GetAttackTarget()==c)
 end
 function s.bdop(e,tp,eg,ep,ev,re,r,rp)
+	-- JP 59500 L189-193: distinct battle-damage line (L191) and dynamic intensity = damage taken (ev).
 	Era.NotifyCards(tp,e:GetHandler())
-	Stage.Notify("duel:59500:zero_torture",tp,id,ev,2,tp,26077387,tp,37351133)
+	Stage.Notify("duel:59500:zero_battle",tp,id,ev,2,tp,26077387,tp,37351133)
 end

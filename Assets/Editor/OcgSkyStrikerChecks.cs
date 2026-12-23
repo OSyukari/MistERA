@@ -392,12 +392,14 @@ Debug.AddCard(63288573,0,0,LOCATION_EXTRA,1,POS_FACEDOWN)
 Debug.AddCard(90673288,0,0,LOCATION_EXTRA,2,POS_FACEDOWN)
 Debug.AddCard(8491308,0,0,LOCATION_EXTRA,3,POS_FACEDOWN)
 ";
+        bool ended = false;
         var (board, hits) = RunScenario(lua3, (p, i) =>
         {
             if (p.Kind == OcgPromptKind.IdleCommand)
             {
                 int sp = FindSp(p, 39716);
                 if (sp >= 0) return p.SpSummon(sp);
+                if (!ended) { ended = true; return p.EndPhase(); }
                 return null;
             }
             if (p.Kind == OcgPromptKind.SelectChain)
@@ -410,7 +412,8 @@ Debug.AddCard(8491308,0,0,LOCATION_EXTRA,3,POS_FACEDOWN)
         var spCard = FindMZone(board.Players[0], 39716);
         Assert.IsNotNull(spCard);
         Assert.AreEqual(3000, spCard.Attack, "1500 base + 3*500 equipped Females = 3000");
-        Assert.IsTrue(HasHit(hits, "duel:39716:living_parts", out _));
+        Assert.IsTrue(HasHit(hits, "duel:39716:living_parts", out var lpHit), "End Phase living_parts fired");
+        Assert.AreEqual(3, lpHit.TargetCount, "all 3 equipped Females sent in living_parts");
     }
 
     [Test]
@@ -452,7 +455,7 @@ Debug.AddCard(39710,0,0,LOCATION_HAND,1,POS_FACEDOWN)
 Debug.AddCard(99813,0,0,LOCATION_HAND,2,POS_FACEDOWN)
 Debug.AddCard(26077387,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
 ";
-        bool engaged = false, equipped = false;
+        bool engaged = false, equipped = false, ended = false;
         var (board, hits) = RunScenario(lua, (p, i) =>
         {
             if (p.Kind == OcgPromptKind.IdleCommand)
@@ -469,6 +472,7 @@ Debug.AddCard(26077387,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
                     int act = FindAct(p, 99813);
                     if (act >= 0) { equipped = true; return p.Activate(act); }
                 }
+                if (!ended) { ended = true; return p.EndPhase(); }
                 return null;
             }
             if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
@@ -477,7 +481,7 @@ Debug.AddCard(26077387,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
         Assert.IsTrue(engaged && board.Players[0].Hand.Any(c => c.Code == 99810), "OCG Engage searched ERA 99810");
         Assert.IsTrue(equipped, "99813 activated from hand while controlling A-Sky Striker Ace");
         Assert.IsTrue(board.Players[0].SZone.Any(c => c != null && c.Code == 99813), "99813 stayed equipped in S/T Zone");
-        Assert.IsTrue(HasHit(hits, "duel:99813:shibari", out _));
+        Assert.IsTrue(HasHit(hits, "duel:99813:shibari", out _), "End Phase shibari event fired");
     }
 
     [Test]
@@ -593,7 +597,36 @@ Debug.AddCard(53129443,0,0,LOCATION_HAND,0,POS_FACEDOWN)
         Assert.IsTrue(board.Players[0].Hand.Any(c => c.Code == 99810), "59500 searched ERA Trap 99810");
         Assert.AreEqual(9500, board.Players[0].LP, "P0 gained 1500 LP");
         Assert.AreEqual(9500, board.Players[1].LP, "P1 gained 1500 LP");
-        Assert.IsTrue(HasHit(hits, "duel:59500:zero_torture", out _));
+        Assert.IsTrue(HasHit(hits, "duel:59500:zero_torture", out var zt));
+        Assert.AreEqual(2, zt.TargetCount, "59500 zero_torture sends both Raye and Roze");
+    }
+
+    [Test]
+    public static void C59500_SkyStrikerSlaveZero_BattleDamageEmitsZeroBattle()
+    {
+        string lua = @"
+Debug.AddCard(59500,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(26077387,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+";
+        bool battled = false;
+        var (_, hits) = RunScenario(lua, (p, i) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!battled) { battled = true; return p.BattlePhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (p.Attackers.Count > 0) return p.Attack(0);
+                return p.Main2();
+            }
+            if (p.Kind == OcgPromptKind.EffectYesNo) return p.Yes();
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(HasHit(hits, "duel:59500:zero_battle", out var zb), "59500 battle damage emitted zero_battle");
+        Assert.AreEqual(1500, zb.Counters, "zero_battle passes battle damage taken");
+        Assert.AreEqual(2, zb.TargetCount, "zero_battle sends both Raye and Roze");
     }
 
     [Test]

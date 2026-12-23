@@ -25,12 +25,14 @@ function New-EraImageIndex($Keys) {
     }
 }
 
-function Find-EraImage($Index, [string]$Entry) {
+function Find-EraImage($Index, [string]$Entry, [switch]$ExpandVariant) {
+    if ($ExpandVariant -and $Index.keys.Contains($Entry)) { return $Entry }
     $first = $null
     $order = [StringComparer]::OrdinalIgnoreCase
     # Folder matching in the game is a case-sensitive substring test.
     $folder = $Entry.TrimEnd('/') + '/'
     if ($Index.directoryText.Contains($folder)) {
+        if ($ExpandVariant) { return $Entry }
         foreach ($pair in $Index.folders.GetEnumerator()) {
             if ($pair.Key.Contains($folder) -and (!$first -or $order.Compare($pair.Value,$first) -lt 0)) {
                 $first = $pair.Value
@@ -38,7 +40,6 @@ function Find-EraImage($Index, [string]$Entry) {
         }
         if ($first) { return $first }
     }
-    try { $regex = [regex]::new("^(?:$Entry)$", 'IgnoreCase, CultureInvariant') } catch { return $null }
     if ($Entry -match '^(eraocg_[0-9]+_portrait)/[0-9]+_(?:body|nude)(?:_aroused)?_\[0-9\]\+\[\.\]\(webp\|png\|jpg\)$' -or
         $Entry -match '^(eraocg_[0-9]+_portrait)/[0-9]+_\(body\|nude\)\(_aroused\)\?_\[0-9\]\+\[\.\]\(webp\|png\|jpg\|jpeg\)$') {
         $candidates = $Index.buckets[$Matches[1]]
@@ -46,7 +47,18 @@ function Find-EraImage($Index, [string]$Entry) {
         $dir = $Matches[1]
         $candidates = foreach ($id in $Matches[2].Split('|')) { $Index.buckets["$dir/$id"] }
     } else {
+        # Keep custom template expressions and folder references dynamic.
+        if ($ExpandVariant) { return $Entry }
         $candidates = $Index.keys
+    }
+    try { $regex = [regex]::new("^(?:$Entry)$", 'IgnoreCase, CultureInvariant') } catch { return $null }
+    if ($ExpandVariant) {
+        # Keep every choice, with the same deterministic first image as the fixed still.
+        $images = [Collections.Generic.SortedSet[string]]::new($order)
+        foreach ($key in $candidates) {
+            if ($null -ne $key -and $regex.IsMatch($key)) { [void]$images.Add($key) }
+        }
+        return $images
     }
     foreach ($key in $candidates) {
         if ($null -ne $key -and $regex.IsMatch($key) -and (!$first -or $order.Compare($key,$first) -lt 0)) { $first = $key }

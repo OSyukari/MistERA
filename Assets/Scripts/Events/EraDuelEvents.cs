@@ -464,8 +464,13 @@ public static class EraDuelEvents
         }
         if (card is 39550 or 39669 or 59560 or 39682 or 79702 or 99710 or 79920) return Defined("duelTargets");
         // Generic material pairs are reported under card 0 regardless of the cards used.
-        if (card == 0 && trigger is ("mat_generic_mf" or "mat_generic_ff" or "mat_generic_mm"))
+        if (card == 0 && trigger is ("mat_generic_mf" or "mat_generic_ff" or "mat_generic_mm" or "mat_aluber_ecclesia_slave"))
+            return Pair("duelSource", "duelTargets");
+        if (card == 0 && trigger is ("mat_catharsister_elistella" or "mat_catharsister_sophirene"))
             return Defined("duelSource") || Defined("duelTargets");
+        if (card == 0 && trigger == "mat_catharsister_marfas")
+            return Defined("duelSource") || Defined("matSister0") || Defined("matSister1")
+                || Defined("matSister2") || Defined("matSister3");
         if (card == 0 && (trigger == "arousal_set" || trigger == "aphrodisiac_counter"))
             return Defined("duelTargets");
         if (card == 39913 && trigger == "avatar")
@@ -473,6 +478,23 @@ public static class EraDuelEvents
         if (card is >= 79640 and <= 79644 or 99700) return Defined("duelOpponent");
         if (trigger is "slime_birth" or "slime_seedbed" or "slime_shield" or "sugar_drug")
             return Defined("duelTargets");
+        if (card is >= 39710 and <= 39716 or 39823 or 59500 or 99811 or 99813)
+        {
+            if (card == 39710 && trigger == "breast_grope")
+                return Pair("duelSource", "duelTargets") && Has("duelSource", "arm") && Has("duelTargets", "breast");
+            if (card == 39712 && trigger == "caress")
+                return Pair("duelSource", "duelTargets") && COM_EraDuelPair.CanReceive(Single("duelTargets"));
+            if (card == 39713 && trigger == "raye_service_f")
+                return Pair("duelSource", "duelTargets") && COM_EraDuelPair.CanReceive(Single("duelTargets"));
+            if (card == 39713 && trigger == "raye_service_p")
+                return Pair("duelSource", "duelTargets") && Has("duelSource", "mouth") && HasPenis("duelTargets");
+            if (card == 39714 && trigger == "roze_birth")
+                return Pair("duelSource", "duelTargets") && Defined("duelSource");
+            if (card is 39711 or 39715 or 39716 or 39823 or 59500 or 99811 or 99813
+                || (card == 39713 && trigger == "raye_shield"))
+                return Defined("duelTargets");
+            return false;
+        }
         if (card is 39760 or >= 59760 and <= 59762 or 79760 or 79761 or 99760 or 99761)
             return Defined("duelTargets");
         if (card is 39700 or 39703 or 39705 or 39706 or 59701 or 59704)
@@ -526,8 +548,10 @@ public static class EraDuelEvents
                 return Pair("duelSource", "duelTargets") && HasPenis("duelTargets") && Has("duelSource", "vagina");
             if (card == 59740 && trigger == "reaction")
                 return Pair("duelSource", "duelTargets") && COM_EraDuelPair.CanReceive(Single("duelTargets"));
-            if ((card is 39633 or 39634 && trigger == "birth") || (card == 79779 && trigger == "feed"))
+            if (card is 39633 or 39634 && trigger == "birth")
                 return Defined("duelTargets");
+            if (card == 79779 && trigger == "feed")
+                return Defined("duelTargets") && Has("duelTargets", "vagina");
             return false;
         }
         if (card is 59781 or 59782 or 59784)
@@ -541,10 +565,7 @@ public static class EraDuelEvents
             if (card is 59790 or 59793 or 79693 || card == 59794 && trigger == "replace"
                 || card == 59795 && trigger == "summon")
             {
-                var actor = Single("duelTargets");
-                return Defined("duelTargets") && actor?.Body != null
-                    && (COM_MadMachine.FindOrgan(actor, 'V', false) != null
-                        || COM_MadMachine.FindOrgan(actor, 'W', false) != null);
+                return Defined("duelTargets") && Single("duelTargets")?.Body != null;
             }
             if (card == 59791 && trigger == "milk")
                 return Pair("duelSource", "duelTargets") && HasPenis("duelTargets") && Has("duelSource", "vagina");
@@ -570,6 +591,7 @@ public static class EraDuelEvents
         if (card is >= 51961 and <= 51965)
             return trigger == "equip" && Pair("duelOwner", "duelTargets") && HasPenis("duelOwner")
                 && Has("duelTargets", card switch { 51961 => "mouth", 51964 => "feet", 51965 => "vagina", _ => "arm" });
+        if (card == 39903 && trigger == "legatia") return Pair("duelTargets", "duelTrudea");
         if (card is >= 39901 and <= 39913 or >= 79891 and <= 79894 or 99665 or 99666)
             return Defined("duelTargets");
         return true;
@@ -1380,6 +1402,181 @@ public static class EraDuelEvents
         string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll);
     }
 
+    // JP 39907 L257–585. Hold the tier and all draws through redisplay. The identity
+    // prelude has its own MM09 at 500. Neither helper's unused return shortens the loop.
+    static void MaidRestore(int id, int score, bool virgin, string receiver, string master,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        const string prefix = "ed_39907_restore_";
+        bool fallen = score >= 8;
+        if (string.IsNullOrEmpty(master)) master = localize("ed_39901_call_master");
+        string Text(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiver).Replace("$master.firstname$", master);
+        string L(int line) => Text(prefix + "L" + line);
+        string H(int line) => Text(prefix + "h" + line);
+        string Join(params string[] lines) => string.Join("\n", lines);
+        void Set(string key, string value) => values["mmRestore" + key] = new List<string> { value };
+        void Entries(string name, params string[] lines)
+        {
+            Set(name + "Count", lines.Length.ToString());
+            for (int i = 0; i < lines.Length; i++) Set(name + i, lines[i]);
+        }
+
+        switch (roll(3) + (fallen ? 3 : 0))
+        {
+            case 0: Entries("Open", Join(L(260), L(261)), L(262), L(263), Join(L(264), L(265)), L(266), L(267)); break;
+            case 1: Entries("Open", Join(L(269), L(270)), L(271), L(272), L(273), L(274), L(275)); break;
+            case 2: Entries("Open", L(277), L(278), L(279), L(280), L(281), L(282), L(283), L(284)); break;
+            case 3: Entries("Open", Join(L(430), L(431), L(432)), L(433), L(434)); break;
+            case 4: Entries("Open", Join(L(436), L(437), L(438)), L(439), Join(L(440), L(441))); break;
+            case 5: Entries("Open", Join(L(443), L(444), L(445)), Join(L(446), L(447)), L(448)); break;
+        }
+
+        // LUXURY / LUXURYFALL L3879–4199 branch on NO, not the duel copy's instance ID.
+        bool magician = id is 1000 or 11000 or 41001 or 41002 or 20032 or 39820;
+        if (fallen)
+        {
+            int first = magician ? 4156 + 6 * roll(2)
+                : id is 2130 or 12131 or 42130 or 59791 ? 4175 + 6 * roll(3) : 0;
+            if (first == 0) Entries("Helper");
+            else if (first == 4187) Entries("Helper", H(4187), H(4188), H(4189), H(4190), H(4191), H(4192));
+            else Entries("Helper", H(first), H(first + 1), H(first + 2), H(first + 3), H(first + 4));
+        }
+        else
+        {
+            string helper = id switch
+            {
+                1882 or 39773 or 59773 or 159773 => Join(H(3897), H(3898)),
+                1890 or 1891 or 11891 => roll(2) == 0 ? Join(H(3905), H(3906)) : H(3908),
+                2241 => Join(H(3913), H(3914)),
+                >= 1950 and <= 1953 or 11950 or 41950 or 41951 or 54661 => roll(3) switch
+                {
+                    0 => Join(H(3920), H(3921)), 1 => Join(H(3923), H(3924)), _ => H(3926)
+                },
+                _ when magician => roll(3) switch
+                {
+                    0 => H(3934), 1 => Join(H(3936), H(3939 + 2 * roll(2))), _ => Join(H(3944), H(3945))
+                },
+                1263 => H(3953 + 2 * roll(2)),
+                1290 => roll(3) switch
+                {
+                    0 => H(3965), 1 => Join(H(3967), virgin ? H(3969) + H(3972 + 2 * roll(2)) : H(3977)), _ => H(3980)
+                },
+                >= 1340 and <= 1346 or 41340 or 41341 => Join(H(3988), H(3989)),
+                >= 1390 and <= 1399 or >= 41390 and <= 41399 or >= 2150 and <= 2160 => Join(H(3995), H(3996)),
+                >= 1370 and <= 1385 => roll(3) switch
+                {
+                    0 => Join(H(4004), H(4005)), 1 => H(4007), _ => H(4009)
+                },
+                1350 => Join(H(4015), H(4016)),
+                1445 => Join(H(4022), H(4023)),
+                // L4033 tests an unset local card ID, so L4034 is unreachable.
+                >= 2055 and <= 2061 or >= 2111 and <= 2114 => roll(2) == 0 ? H(4029) : Join(H(4031), H(4036)),
+                2110 or 12110 => H(4046 + 2 * roll(3)),
+                >= 2075 and <= 2080 or 12075 or >= 12077 and <= 12079 or 42075 => roll(3) switch
+                {
+                    0 => Join(H(4058) + H(virgin ? 4060 : 4062) + H(4064),
+                        roll(2) == 0 ? H(4066) + H(virgin ? 4068 : 4070) : H(4073)),
+                    1 => Join(H(4076), H(4077)), _ => Join(H(4079), H(4081 + 2 * roll(2)))
+                },
+                >= 2100 and <= 2104 or >= 42100 and <= 42106 => roll(3) switch
+                {
+                    0 => Join(H(4093), H(4094)), 1 => H(4096), _ => Join(H(4098), H(4099), H(4100))
+                },
+                1252 or 11252 or 20402 or 41252 or 1637 or >= 1825 and <= 1827 => Join(H(4108), H(4109)),
+                1920 => roll(2) == 0 ? H(4116) : Join(H(4118), H(4119)), // RAND:2 excludes L4121
+                _ => null
+            };
+            if (helper == null) Entries("Helper");
+            else Entries("Helper", helper);
+        }
+
+        // CSV/00.CHARA talents 123 and 124 for imported ERA templates. Generic human
+        // bodies do not imply either feature. Horns take priority in both CASE 23s.
+        bool horns = id is 1260 or 1312 or 1442 or 1445 or 1922 or 1934 or 1967 or >= 2055 and <= 2061
+            or >= 2110 and <= 2113 or 2237;
+        bool ears = id is 1263 or 1280 or 1281 or 1890 or 1891 or >= 2171 and <= 2173 or 2177;
+        string Voice(int p) => Text(fallen ? p == 6 ? "ed_39912_cycle_voice" : prefix + "f" + p
+            : p switch
+            {
+                1 => $"ed_39904_laser_L{69 + roll(20) * 2}_helpervoice",
+                4 => "ed_79893_attack_voice1",
+                6 => $"ed_39906_defeated_beg_{roll(20)}",
+                _ => prefix + "r" + p
+            });
+        // REPEAT 2 prepends the second draw to the first in a single PRINTFORML.
+        string Twice(int p)
+        {
+            string first = Voice(p);
+            return Voice(p) + " " + first;
+        }
+        for (int i = 1; i <= 4; i++)
+        {
+            string line = (roll(24) + (fallen ? 24 : 0)) switch
+            {
+                0 => Join(L(292), Twice(0), Voice(1), Voice(2)),
+                1 => Join(L(297), Voice(4), Voice(3)),
+                2 => Join(L(301), Twice(2), Voice(4)),
+                3 => Join(L(305), Voice(4), Voice(5)),
+                4 => Join(L(309), Voice(5), Voice(6)),
+                5 => Join(L(313), Twice(4), Voice(1)),
+                6 => Join(L(317), Voice(3), Voice(5)),
+                7 => Join(L(321), Voice(4), Twice(5), Voice(6)),
+                8 => Join(L(326), Voice(5), Voice(6)),
+                9 => Join(L(330), Voice(1), Voice(4), Voice(2)),
+                10 => Join(L(335), Voice(4), Voice(6), Voice(7)),
+                11 => virgin ? L(341) : Join(L(343), Voice(2), Voice(4), Voice(5)),
+                12 => Join(L(349), L(350), Voice(1), Voice(0), Voice(4)),
+                13 => Join(L(356), Voice(0), Voice(3)),
+                14 => Join(L(360), Voice(0), Voice(3), Voice(4)),
+                15 => Join(L(365), Voice(4), L(367), Twice(3), Voice(5), Voice(6)),
+                16 => Join(L(372), Voice(4)),
+                17 => Join(L(375), Voice(7), Voice(4), Twice(7)),
+                18 => Join(L(380), Voice(4), L(382), Twice(6), Voice(7)),
+                19 => Join(L(386), Voice(5), Voice(6), Voice(3)),
+                20 => Join(L(391), Voice(6), Voice(5)),
+                21 => Join(L(395), L(396), Twice(6), Voice(7)),
+                22 => Join(L(400), Voice(4), Voice(6)),
+                23 => horns ? Join(L(405), Voice(4), L(407), Voice(5), Voice(6))
+                    : ears ? Join(L(411), Voice(7), L(414), Voice(5), Voice(6))
+                    : Join(L(411), Voice(7), Voice(5), Voice(6)),
+                24 => Join(L(292), Voice(0), Voice(3)),
+                25 => Join(L(460), Voice(1), Voice(4)),
+                26 => Join(L(464), Voice(5), Voice(6), Voice(7)),
+                27 => Join(L(469), Voice(2), Voice(5)),
+                28 => Join(L(309), Voice(4), Voice(5)),
+                29 => Join(L(477), Voice(2), Voice(0), Voice(6)),
+                30 => Join(L(482), Voice(6), Voice(7)),
+                31 => Join(L(486), Voice(4), Voice(6)),
+                32 => Join(L(490), Voice(5), Voice(4)),
+                33 => Join(L(494), Voice(4), Voice(3), Voice(6)),
+                34 => "", // L499 is intentionally silent
+                35 => virgin ? Join(L(502), Voice(5), Voice(6)) : Join(L(506), Voice(6), Voice(7)),
+                36 => Join(L(511), L(512), Voice(6), Voice(5)),
+                37 => Join(L(517), Voice(2), Voice(4), Voice(6)),
+                38 => Join(L(522), Voice(0), Voice(5), Voice(2)),
+                39 => Join(L(527), L(528), Voice(1), Voice(2), Voice(4)),
+                40 => Join(L(533), L(534), Voice(7), Voice(6), Voice(7)),
+                41 => Join(L(539), L(540), Voice(6), Voice(7)),
+                42 => Join(L(544), L(545), Voice(5), Voice(7)),
+                43 => Join(L(549), Voice(5), Voice(2), Voice(7)),
+                44 => Join(L(554), Voice(5), Voice(6)),
+                45 => Join(L(558), L(559), L(560), Voice(6), Voice(7)),
+                46 => Join(L(400), Voice(5), Voice(4)),
+                _ => horns ? Join(L(569), L(570))
+                    : ears ? Join(L(572), Voice(5), Voice(3), L(576))
+                    : Join(L(572), Voice(5), Voice(3))
+            };
+            Set("Round" + i, line);
+            Set("Silent" + i, line.Length == 0 ? "1" : "0");
+        }
+        if (values.ContainsKey("mmPossession"))
+        {
+            Set("Praise", L(421));
+            Set("End", fallen ? Join(L(425), Voice(6), Voice(7)) : Join(Voice(7), Voice(5), Voice(7), L(425)));
+        }
+    }
+
     // D2. 39907 L595–700 (Tasteful Maid guard -> generate 139907).
     // Opening RAND:3 (3 PRINTFORMW entries), 2 machine rounds (mmChoice1..2: 0=50/50 chainsaw/drill
     // before MM04, 2=laser before MM10), brainwash start line, 2 hypnosis rounds (mmChoice3..4:
@@ -1754,7 +1951,26 @@ public static class EraDuelEvents
             .Replace("$master.firstname$", resolvedMaster);
     }
 
-    // D2. 39903 L348–378 (59792 Demon Knight Trudea; 52320 L150–313 deferred).
+    // JP 39903 L150–313. One opening per pair and four fresh helper draws
+    // before each round. Both characters receive the same action in order.
+    static void LegatiaPulse(int primera, int trudea, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        int tier = (primera > 5 ? 1 : 0) | (trudea > 5 ? 2 : 0);
+        int arm = roll(tier == 3 ? 4 : 3);
+        int waits = tier == 3 ? (arm == 1 ? 5 : 6) : (tier != 0 && arm == 2 ? 5 : 4);
+        values["mmLegWaits"] = new List<string> { waits.ToString() };
+        for (int i = 0; i < waits; i++)
+            values["mmLegOpen" + i] = new List<string> { localize($"ed_39903_leg_open{tier}_{arm}_{i}") };
+        string Line(int pattern) => localize($"ed_39903_leg_p{pattern}_{roll(10)}");
+        for (int i = 1; i <= 2; i++)
+            values["mmLegRound" + i] = new List<string> {
+                tier == 3 ? string.Join("\n", Line(6), Line(7), Line(8), Line(9))
+                    : string.Join("\n", Line(0), Line(1), Line(tier == 1 ? 4 : 2), Line(tier == 2 ? 5 : 3))
+            };
+    }
+
+    // D2. 39903 L348–378 (59792 Demon Knight Trudea).
     // SELECTCASE RAND:4 has CASE 0–2 (three PRINTFORMW lines each) and silent CASE 3.
     // Both RAND:2 arms call _59792_TXT patterns 0–2 before solo MM01 or MM02.
     static void TrudeaPulse(Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
@@ -1785,6 +2001,10 @@ public static class EraDuelEvents
 
         string Line(int pattern) => localize($"ed_39903_pulse_v_p{pattern}_{roll(10)}");
     }
+
+    // JP 39912 L548–640 adds resistance, which is zero for an autonomous global check.
+    // Commit the tier and RAND:10 together. Only high arms 2, 4 and 5 include MM13.
+    public static int PoisonBoxSpreadArm(int globalScore, int draw) => (globalScore < 7 ? 0 : 10) + draw;
 
     // JP 39910 L198–576. The AP budget already owns each arm. Draw both reports even
     // on zero shares, expanding each independent TOWINGSLAVE fragment once for redisplay.
@@ -1820,7 +2040,7 @@ public static class EraDuelEvents
         {
             case (39901 or 39902, "revive"): Roll(1, 4, 2, 6); break;
             case (39902, "call"): Roll(1, 3, 2, 6); break;
-            case (39903, "pulse"): Roll(1, 2, 2, 6); break;
+            case (39903, "pulse" or "legatia"): Roll(1, 2, 2, 6); break;
             case (39905, "defeated"):
                 values["mmHypnosisText"] = new List<string> { UnityEngine.Random.Range(0, 5).ToString() };
                 break;
@@ -1921,6 +2141,58 @@ public static class EraDuelEvents
     /// All duel-scoped actor lists are provided uniformly in <paramref name="duelScopes"/> so each
     /// JSON event selects and randomly picks its own participants via TargetValidators (ScopeWithinRef).
     /// </summary>
+    // Composite cards (e.g. 59781 Elistella -> 2100 Elis + 2101 Stella, 59782 Sophirene -> 2102 Sophia + 2103 Irene)
+    // expand all linked slots from EraDuelRoster in source order and filter each constituent independently.
+    public static bool ExpandCompositeTargets(int card,
+        Dictionary<string, List<Character_Trainable>> duelScopes,
+        Dictionary<string, List<string>> appendStrings,
+        MistEra.Duels.EraDuelRoster roster)
+    {
+        var eligible = new List<Character_Trainable>();
+        void AddIfEligible(Character_Trainable actor)
+        {
+            if (actor == null) return;
+            if (roster != null && !roster.HasDefinedActor(actor)) return;
+            for (int i = 0; i < eligible.Count; i++)
+                if (ReferenceEquals(eligible[i], actor) || eligible[i].SocialIdentity == actor.SocialIdentity) return;
+            eligible.Add(actor);
+        }
+
+        duelScopes.TryGetValue("duelTargets", out var incoming);
+        if (roster != null && roster.Count(card) > 1)
+        {
+            int count = roster.Count(card);
+            for (int slot = 0; slot < count; slot++)
+            {
+                var identity = roster.Resolve(card, slot);
+                if (identity == null) continue;
+                Character_Trainable existing = null;
+                if (slot == 0 && incoming != null)
+                {
+                    for (int i = 0; i < incoming.Count; i++)
+                        if (incoming[i] != null && incoming[i].SocialIdentity == identity.SocialIdentity)
+                        {
+                            existing = incoming[i];
+                            break;
+                        }
+                }
+                AddIfEligible(existing ?? roster.UnnumberedActor(card, identity));
+            }
+        }
+        else if (incoming != null)
+        {
+            for (int i = 0; i < incoming.Count; i++) AddIfEligible(incoming[i]);
+        }
+
+        if (eligible.Count == 0) return false;
+        duelScopes["duelTargets"] = new List<Character_Trainable> { eligible[0] };
+        duelScopes["duelSister2"] = eligible.Count > 1
+            ? new List<Character_Trainable> { eligible[1] }
+            : new List<Character_Trainable>();
+        appendStrings["hasSecondSister"] = new List<string> { eligible.Count > 1 ? "1" : "0" };
+        return true;
+    }
+
     public static bool TryStartTrigger(Character_Trainable selfActor,
         Dictionary<string, List<Character_Trainable>> duelScopes,
         Dictionary<string, List<string>> appendStrings,
@@ -1943,33 +2215,60 @@ public static class EraDuelEvents
         if (appendStrings.TryGetValue("duelCardId", out var ids) && ids.Count > 0 && int.TryParse(ids[0], out int card)
             && appendStrings.TryGetValue("duelTrigger", out var triggers) && triggers.Count > 0)
         {
-            if (card == 59740 && triggers[0] == "reaction" &&
-                duelScopes.TryGetValue("duelTargets", out var saints) && saints.Count > 1)
+            bool sharedGroupOpening = (card == 59740 && triggers[0] == "reaction")
+                 || (card == 39633 && triggers[0] == "place")
+                 || (card == 39634 && triggers[0] == "seed")
+                 || (card == 59500 && triggers[0] is "zero_torture" or "zero_battle");
+            bool perTargetGroup = (card == 39711 && triggers[0] == "expose")
+                 || (card == 39716 && triggers[0] == "living_parts");
+            if ((sharedGroupOpening || perTargetGroup) &&
+                duelScopes.TryGetValue("duelTargets", out var groupTargets) && groupTargets.Count > 1)
             {
-                // Each pairing must pass its own gate. Only an accepted event consumes the opening.
+                // Each pairing/recipient must pass its own gate. Only sharedGroupOpening suppresses repeat openings.
                 int index = 0;
                 bool Next(bool opened)
                 {
-                    while (index < saints.Count)
+                    while (index < groupTargets.Count)
                     {
                         var scopes = new Dictionary<string, List<Character_Trainable>>(duelScopes)
                         {
-                            ["duelTargets"] = new List<Character_Trainable> { saints[index++] }
+                            ["duelTargets"] = new List<Character_Trainable> { groupTargets[index++] }
                         };
                         var values = new Dictionary<string, List<string>>(appendStrings);
-                        if (opened) values["skipOpening"] = new List<string> { "1" };
-                        if (TryStartTrigger(selfActor, scopes, values, AdvanceSaint, onLine, onDebug, allowSafeMode, roster))
+                        if (opened && sharedGroupOpening) values["skipOpening"] = new List<string> { "1" };
+                        if (TryStartTrigger(selfActor, scopes, values, AdvanceGroupTarget, onLine, onDebug, allowSafeMode, roster))
                             return true;
                     }
                     return false;
                 }
-                void AdvanceSaint()
+                void AdvanceGroupTarget()
                 {
                     if (!Next(true)) onCompleted?.Invoke();
                 }
                 return Next(false);
             }
+            if (card == 39903 && triggers[0] == "legatia" && roster != null)
+            {
+                const int trudea = 42493140;
+                var actor = roster.UnnumberedActor(trudea, roster.Resolve(trudea));
+                if (actor == null) return false;
+                duelScopes["duelTrudea"] = new List<Character_Trainable> { actor };
+            }
+            if (card is 59781 or 59782 && triggers[0] is "capture" or "service" or "endPhase" or "attack"
+                && !ExpandCompositeTargets(card, duelScopes, appendStrings, roster)) return false;
             if (!ResolveEligibility(card, triggers[0], duelScopes, roster, out string swarmStages)) return false;
+            if (card == 39714 && triggers[0] == "roze_birth")
+            {
+                bool donorHasPenis = duelScopes.TryGetValue("duelTargets", out var donors) && donors?.Count == 1
+                    && donors[0]?.Body?.HasBodyTag("penis") == true;
+                appendStrings["rozeDonor"] = new List<string> { donorHasPenis ? "penis" : "vagina" };
+            }
+            if (card == 59500 && triggers[0] == "zero_battle")
+            {
+                if (!appendStrings.TryGetValue("duelCounters", out var dmg) || dmg?.Count != 1
+                    || !int.TryParse(dmg[0], out int battleDamage) || battleDamage <= 0) return false;
+                SetActionRange(appendStrings, "zeroSegments", battleDamage);
+            }
             if (card is >= 79640 and <= 79644 && triggers[0] != "break_duelist" && triggers[0] != "discard"
                 && !SetToyRange(appendStrings)) return false;
             recoveryKiss = card == 199631 && triggers[0] == "endPhase";
@@ -2151,6 +2450,11 @@ public static class EraDuelEvents
                     RollText(appendStrings, "laserC", 10);
                 }
             }
+            if (card == 39912 && triggers[0] == "spread")
+            {
+                int score = duelScopes["duelTargets"][0].GetEraMarkScore();
+                appendStrings["mmBoxArm"] = new List<string> { PoisonBoxSpreadArm(score, UnityEngine.Random.Range(0, 10)).ToString() };
+            }
             MachineRounds(card, triggers[0], appendStrings);
             if (card == 39910 && triggers[0] is ("tow" or "host_end"))
             {
@@ -2291,18 +2595,32 @@ public static class EraDuelEvents
                     static count => UnityEngine.Random.Range(0, count),
                     static key => LocalizeDictionary.QueryThenParse(key));
             }
+            if (card == 39903 && triggers[0] == "legatia")
+                LegatiaPulse(duelScopes["duelTargets"][0].GetEraMarkScore(), duelScopes["duelTrudea"][0].GetEraMarkScore(),
+                    appendStrings, static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
             if (card == 39903 && triggers[0] == "pulse")
                 TrudeaPulse(appendStrings, static count => UnityEngine.Random.Range(0, count),
                     static key => LocalizeDictionary.QueryThenParse(key));
             if (card == 39903 && triggers[0] == "pulse_v")
                 PrimeraPulse(appendStrings, static count => UnityEngine.Random.Range(0, count),
                     static key => LocalizeDictionary.QueryThenParse(key));
-            if (card == 39907 && triggers[0] == "restore"
-                && duelScopes.TryGetValue("duelOwner", out var masters) && masters?.Count == 1
-                && masters[0]?.Body?.HasBodyTag("penis") == true
-                && duelScopes["duelTargets"][0].Body?.HasBodyTag("vagina") == true
-                && duelScopes["duelTargets"][0].SocialIdentity != masters[0].SocialIdentity)
-                appendStrings["mmPossession"] = new List<string> { "yes" };
+            if (card == 39907 && triggers[0] == "restore")
+            {
+                var target = duelScopes["duelTargets"][0];
+                var owner = duelScopes.TryGetValue("duelOwner", out var masters) && masters?.Count == 1
+                    ? masters[0] : null;
+                if (owner?.Body?.HasBodyTag("penis") == true && target.Body?.HasBodyTag("vagina") == true
+                    && target.SocialIdentity != owner.SocialIdentity)
+                    appendStrings["mmPossession"] = new List<string> { "yes" };
+                string identity = target.baseTemplateID ?? target.BaseID;
+                int no = identity?.StartsWith("era_duel_", StringComparison.Ordinal) == true
+                    && int.TryParse(identity.Substring(9), out int parsed) ? parsed : 0;
+                MaidRestore(no, target.GetEraMarkScore(), target.Body != null && EventUtility.IsVirginAt(target, "vagina"),
+                    target.FirstName ?? "", owner?.FirstName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
         }
 
         var control = scr_System_CentralControl.current;

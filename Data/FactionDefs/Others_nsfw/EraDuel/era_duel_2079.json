@@ -68,7 +68,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_2079_portrait/2079_nude_aroused_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_2079_portrait/2079_nude_aroused_1.webp"
                         ]
                     }
                 ],
@@ -95,7 +95,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_2079_portrait/2079_nude_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_2079_portrait/2079_nude_1.webp"
                         ]
                     }
                 ],
@@ -125,7 +125,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_2079_portrait/2079_body_aroused_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_2079_portrait/2079_body_aroused_1.webp"
                         ]
                     }
                 ],
@@ -142,7 +142,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_2079_portrait/2079_body_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_2079_portrait/2079_body_1.webp"
                         ]
                     }
                 ],

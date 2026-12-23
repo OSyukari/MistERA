@@ -47,7 +47,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_1830_portrait/1830_body_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_1830_portrait/1830_body_1.webp"
                         ]
                     }
                 ],

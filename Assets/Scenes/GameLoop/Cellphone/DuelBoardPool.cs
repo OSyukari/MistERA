@@ -165,6 +165,67 @@ public abstract partial class scr_Menu_DuelCanvas
         if (parent != null && directStrips.TryGetValue(parent, out var strip)) strip.Trim();
     }
 
+    // A pair of decks plus picker previews can leave hundreds of card views
+    // queued for Unity's end-of-frame destruction if closed in one operation.
+    private System.Collections.IEnumerator ReleaseSetupTiles()
+    {
+        artwork.CancelPending();
+        m_Canvas.enabled = false;
+        int batch = 0;
+        foreach (var strip in directStrips.Values)
+            foreach (var tile in strip.tiles)
+            {
+                if (tile.root == null) continue;
+                boardTiles.Remove(tile.root);
+                Destroy(tile.root);
+                if (++batch < 12) continue;
+                batch = 0;
+                yield return null;
+            }
+        directStrips.Clear();
+    }
+
+    // DrawOcgBoard always fills five rows of seven zones. Allocate those dynamic
+    // tiles into their normal pools while the board is still hidden.
+    private System.Collections.IEnumerator PrepareBoardTiles()
+    {
+        var board = BoardCanvas;
+        fallbackBack = celestialBackTexture;
+        const double budget = 0.008;
+        double deadline = Time.realtimeSinceStartupAsDouble + budget;
+        foreach (Transform row in new Transform[] { board.frontZones, board.backZones, board.oppFront, board.oppBack, board.sharedZones })
+        {
+            for (int i = 0; i < 7; ++i)
+            {
+                TakeDirectTile(row, true);
+                if (Time.realtimeSinceStartupAsDouble < deadline) continue;
+                yield return null;
+                deadline = Time.realtimeSinceStartupAsDouble + budget;
+            }
+            TrimStrip(row);
+        }
+        // A resumed match draws both hands immediately. The opening animation
+        // creates its own views as each card arrives.
+        var host = ocgHost;
+        if (host == null || (host.OpeningPending && board.animationSettings.Speed > 0)) yield break;
+        scr_System_LoadingScreen.DuelStage("board hands");
+        for (int seat = 0; seat < 2; ++seat)
+        {
+            var row = seat == 0 ? board.hand : board.oppHand;
+            int count = host.Board.Players[host.SeatToCore(seat)].Hand.Count;
+            for (int i = 0; i < count; ++i)
+            {
+                var tile = TakeDirectTile(row, true);
+                tile.view = DuelCardView.CreateFrom(duelCardViewPrefab, tile.parts["Art"].transform);
+                tile.view.Fit();
+                if (Time.realtimeSinceStartupAsDouble < deadline) continue;
+                yield return null;
+                deadline = Time.realtimeSinceStartupAsDouble + budget;
+            }
+            TrimStrip(row);
+        }
+    }
+
     private BoardTile TakeDirectTile(Transform parent, bool boardStyle)
     {
         if (!directStrips.TryGetValue(parent, out var strip)) directStrips[parent] = strip = new TileStrip();

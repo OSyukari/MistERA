@@ -8,6 +8,8 @@ using System.Linq;
 
 public class ActionPackage_Sex : ActionPackage
 {
+    [Newtonsoft.Json.JsonIgnore] public float birthVolume = 0f;
+    [Newtonsoft.Json.JsonIgnore] public string birthObjectName = "";
     // determine package portrait
 
     //new public Job_Sex_Group job;

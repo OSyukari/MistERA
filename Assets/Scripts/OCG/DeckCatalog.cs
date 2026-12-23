@@ -394,18 +394,23 @@ namespace MistEra.Duels
             "probability", "goals", "art"
         };
 
-        public CardsDB FromJson(string deckJson)
+        public CardsDB FromJson(string deckJson) => Build(ReadPlayableJson(deckJson));
+
+        // Native matches use the validated deck entries directly. Only callers of
+        // FromJson need a private mutable copy of every installed card definition.
+        internal Dictionary<int, (bool extra, int copies)> ReadPlayableJson(string deckJson)
         {
             var root = Parse(deckJson);
-            return BuildPlayable(ReadJsonCounts(root, false), root);
+            var counts = ReadJsonCounts(root, false);
+            CheckCopyLimit(counts, root);
+            return counts;
         }
 
-        private CardsDB BuildPlayable(Dictionary<int, (bool extra, int copies)> counts, JObject metadata)
+        private void CheckCopyLimit(Dictionary<int, (bool extra, int copies)> counts, JObject metadata)
         {
             // Side cards count towards the limit but stay out of the playable CardsDB.
             if (new DuelDecks.Draft(this, counts, metadata).ExceedsCopyLimit())
                 throw new JsonSerializationException("Card copy limit exceeded across deck sections.");
-            return Build(counts);
         }
 
         // A duel started under the old ERAOCG rules must replay with its original card counts.
@@ -511,7 +516,12 @@ namespace MistEra.Duels
             return result;
         }
 
-        public CardsDB FromYdk(string ydkText) => BuildPlayable(ReadYdkCounts(ydkText), null);
+        public CardsDB FromYdk(string ydkText)
+        {
+            var counts = ReadYdkCounts(ydkText);
+            CheckCopyLimit(counts, null);
+            return Build(counts);
+        }
 
         internal Dictionary<int, (bool extra, int copies)> ReadYdkCounts(string ydkText) =>
             ReadYdkCounts(ydkText, out _);

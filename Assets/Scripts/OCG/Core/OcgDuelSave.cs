@@ -71,6 +71,7 @@ namespace MistEra.Duels.Ocg
         public string coreBuild;            // diagnostic only, never blocks loading
 
         // Table metadata (UI)
+        public OcgResponseMode? responseMode; // absent in older saves
         public bool practice;
         public int opponentRefId = -1;
         public string opponentName;

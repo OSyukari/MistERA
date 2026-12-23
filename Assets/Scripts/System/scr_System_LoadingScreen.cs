@@ -42,6 +42,46 @@ public class scr_System_LoadingScreen : MonoBehaviour
     Quaternion cardTilt;
     Coroutine cardTurn;
 
+#if UNITY_EDITOR
+    string stage;
+    double stageStart, lastTurn, longestGap;
+    double lastFrame, maximumGap;
+    int turns, steadyTurns;
+    float previousProgress;
+#endif
+
+    [System.Diagnostics.Conditional("UNITY_EDITOR")]
+    public static void DuelStage(string name)
+    {
+#if UNITY_EDITOR
+        if (current != null && current.DuelLoading) current.TraceStage(name);
+#endif
+    }
+
+#if UNITY_EDITOR
+    void TraceStage(string name)
+    {
+        double now = Time.realtimeSinceStartupAsDouble;
+        if (stage == null)
+        {
+            maximumGap = 0;
+            lastFrame = now;
+        }
+        else if (name == null)
+            Debug.Log($"Duel loading maximum card gap={System.Math.Max(maximumGap, now - lastFrame)*1000:F1}ms");
+        if (stage != null)
+        {
+            longestGap = System.Math.Max(longestGap, now - lastTurn);
+            Debug.Log($"Duel loading [{stage}] elapsed={(now-stageStart)*1000:F1}ms longest segment={longestGap*1000:F1}ms turns={turns} unchanged progress={steadyTurns}");
+        }
+        stage = name;
+        stageStart = lastTurn = now;
+        longestGap = 0;
+        turns = steadyTurns = 0;
+        previousProgress = progressBar != null ? progressBar.value : 0;
+    }
+#endif
+
     bool isLoading;
 
     void Awake()
@@ -148,12 +188,26 @@ public class scr_System_LoadingScreen : MonoBehaviour
             float degrees = (Time.unscaledTime - start) * 360f / duelRotationSeconds;
             float face = Mathf.Repeat(degrees + 90f, 180f) - 90f;
             duelCard.rectTransform.localRotation = cardTilt * Quaternion.AngleAxis(face, Vector3.up);
+#if UNITY_EDITOR
+            if (stage != null)
+            {
+                double now = Time.realtimeSinceStartupAsDouble;
+                maximumGap = System.Math.Max(maximumGap, now - lastFrame);
+                lastFrame = now;
+                longestGap = System.Math.Max(longestGap, now - lastTurn);
+                lastTurn = now;
+                turns++;
+                if (progressBar != null && progressBar.value == previousProgress) steadyTurns++;
+                if (progressBar != null) previousProgress = progressBar.value;
+            }
+#endif
             yield return null;
         }
     }
 
     void ResetDuelCard()
     {
+        DuelStage(null);
         DuelLoading = false;
         if (cardTurn != null) StopCoroutine(cardTurn);
         cardTurn = null;

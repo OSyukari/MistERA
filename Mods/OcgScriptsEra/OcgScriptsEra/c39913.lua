@@ -103,7 +103,10 @@ function c39913.plop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,c39913.plfilter,tp,LOCATION_DECK,0,1,1,nil,tp)
 	local tc=g:GetFirst()
 	if tc then
-		Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
+		-- JP L256–321. Only successful placement starts production, never the avatar effect.
+		if Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then
+			Era.MachineProduction(e:GetHandler(),tp,"produce")
+		end
 	end
 end
 function c39913.avcon(e,tp,eg,ep,ev,re,r,rp)

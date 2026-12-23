@@ -58,7 +58,12 @@ function c99665.shcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(c99665.rmfem,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,nil) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
 	local g=Duel.SelectMatchingCard(tp,c99665.rmfem,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,1,nil)
-	Duel.Remove(g,POS_FACEUP,REASON_COST)
+	-- JP L175–181. The cost is paid even when the protection later fails.
+	local tc=g:GetFirst()
+	if tc and Duel.Remove(tc,POS_FACEUP,REASON_COST)>0 then
+		local c=e:GetHandler()
+		Era.Trigger(c,"box",tc,0,Era.MadMachineDoer(tp,c,tc),tp)
+	end
 end
 function c99665.shtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c99665.mmfilter(chkc) end
@@ -78,7 +83,6 @@ function c99665.shop(e,tp,eg,ep,ev,re,r,rp)
 	e1:SetValue(1)
 	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 	tc:RegisterEffect(e1)
-	Era.Trigger(c,"shield",tc,tc:GetCounter(COUNTER_APHRODISIAC),doer)
 end
 function c99665.prcon(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.GetTurnPlayer()==tp then return false end
@@ -93,7 +97,10 @@ function c99665.prop(e,tp,eg,ep,ev,re,r,rp)
 	local d=Duel.GetAttackTarget()
 	local tc=(d and d:IsControler(tp) and d:IsSetCard(SET_MAD_MACHINE)) and d or a
 	if not tc or not tc:IsRelateToBattle() or not tc:IsFaceup() then return end
-	Era.AddAphrodisiacCounter(tc,c,1,Era.MadMachineDoer(tp,c))
+	-- JP L210–220. MM12 belongs to the protected combatant before the battle counter.
+	local doer=Era.MadMachineDoer(tp,c,tc)
+	Era.Trigger(c,"shield",tc,tc:GetCounter(COUNTER_APHRODISIAC),doer,tp)
+	Era.AddAphrodisiacCounter(tc,c,1,doer)
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)
 	e1:SetCode(EFFECT_INDESTRUCTABLE_COUNT)

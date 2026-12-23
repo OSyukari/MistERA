@@ -103,7 +103,7 @@
                                 "option": "_birth",
                                 "self_chara_conditions": [ { "parameters": [ "rollLaborBirth" ] } ],
                                 "Results": [
-                                    { "Type": "JumpToLabel", "arguments": [ "", "birth" ] }
+                                    { "Type": "JumpToLabel", "arguments": [ "", "deliver_penetration" ] }
                                 ]
                             },
                             {
@@ -126,6 +126,35 @@
                             { "Type": "SetChainNext", "arguments": [ "labor", "Labor_Contraction", "5", "15" ] }
                         ],
                         "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "deliver_penetration",
+                        "options": [
+                            {
+                                "option": "execute com_sex_birth_delivery",
+                                "apSegmentLines": [ "" ],
+                                "apPreviews": [
+                                    {
+                                        "doer": "self",
+                                        "receiver": "none",
+                                        "com": "com_sex_birth_delivery",
+                                        "repeat": 1,
+                                        "forceAccept": true,
+                                        "permissions": "skip",
+                                        "requester": "none"
+                                    }
+                                ],
+                                "apSuccessLabel": "birth",
+                                "apFailureLabel": "birth"
+                            },
+                            {
+                                "option": "continue",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "birth" ] }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",

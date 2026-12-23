@@ -106,9 +106,7 @@ function s.eqop(e,tp,eg,ep,ev,re,r,rp)
 		end
 	end
 	Duel.EquipComplete()
-	if #equipped>0 then
-		Era.Trigger(c,"living_parts",equipped,0,c)
-	end
+	-- JP 39716 L151-163 has no EROTIC_MOVE on equip; living_parts fires only in End Phase (L192-205).
 end
 
 function s.stfem(c)

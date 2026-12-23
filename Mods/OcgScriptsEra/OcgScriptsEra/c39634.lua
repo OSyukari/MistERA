@@ -77,7 +77,8 @@ function c39634.sp2op(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,c39634.bys4filter,tp,LOCATION_HAND+LOCATION_DECK,0,1,1,nil,e,tp)
 	if #g>0 and Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)>0 then
-		Era.Trigger(c,"birth",c,0,c)
+		-- Pass pre-removal Seed Counter count so EraDuel_39634_birth prints L210 when 0 (destroyed).
+		Era.Trigger(c,"birth",c,c:GetCounter(COUNTER_SEED),c)
 		if c:GetCounter(COUNTER_SEED)>0 then
 			c:RemoveCounter(tp,COUNTER_SEED,1,REASON_EFFECT)
 		else
@@ -126,9 +127,8 @@ function c39634.plop(e,tp,eg,ep,ev,re,r,rp)
 	if #placed>0 and #males>0 then
 		for tc in aux.Next(placed) do
 			tc:AddCounter(COUNTER_SEED,#males)
-			for mc in aux.Next(males) do
-				Era.Trigger(c,"seed",mc,#males,tc)
-			end
+			-- JP L239/L282 prints once per placed Seedbag before looping over field males; EraDuelEvents fans out duelTargets with skipOpening.
+			Era.Trigger(c,"seed",males,#males,tc)
 		end
 	end
 end

@@ -51,7 +51,8 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "EraCards/(1881)(_[0-9]+)?[.](webp|png|jpg)"
+                            "EraCards/1881.webp",
+                            "EraCards/1881_1.webp"
                         ]
                     }
                 ],

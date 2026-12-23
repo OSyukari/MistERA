@@ -688,6 +688,55 @@ Debug.ReloadFieldEnd()
     }
 
     [Test]
+    public void Era39630_FiresOnEquipAndSubsequentPhaseReactions()
+    {
+        const string lua = @"
+EraGenderTable={[39630]=1,[62962630]=2}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39630,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(62962630,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+";
+        var phases = new List<string>();
+        string stage = "Equip";
+        bool summoned = false;
+        RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!summoned)
+                {
+                    summoned = true;
+                    return p.Summon(0);
+                }
+                if (stage == "End") return null;
+                stage = stage == "Main2" ? "End" : "Battle";
+                return stage == "End" ? p.EndPhase() : p.BattlePhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                stage = "Main2";
+                return p.Main2();
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int a = FindAct(p, 39630);
+                return a >= 0 ? p.Chain(a) : p.Pass();
+            }
+            return DefaultSelect(p);
+        }, onHit: hit =>
+        {
+            if (hit.Id != "duel:39630:equip") return;
+            Assert.AreEqual(39630, hit.Doer);
+            Assert.AreEqual(62962630, hit.FirstTarget);
+            phases.Add(stage);
+        });
+        CollectionAssert.AreEqual(new[] { "Equip", "Battle", "Main2", "End" }, phases);
+    }
+
+    [Test]
     public void Era39633_39634_79779_SeedbagAndBystialSummon()
     {
         string lua = @"
@@ -733,6 +782,40 @@ Debug.ReloadFieldEnd()
         int magAtk = 0;
         foreach (var m in board.Players[0].MZone) if (m != null && m.Code == 33854624) magAtk = m.Attack;
         Assert.Greater(magAtk, 2500, "79779 boosted Dragon Magnamhut ATK by 200 per Seed Counter");
+    }
+
+    [Test]
+    public void Era39633_MultiMalePlaceBatchesOnceAndBirthReportsPreRemovalCounters()
+    {
+        string lua = @"
+EraGenderTable={[39633]=1,[62962630]=2,[33854624]=2}
+Debug.SetAIName('Bot')
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(62962630,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(33854624,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39633,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(33854624,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+";
+        int stage = 0;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (stage == 0) { int a = FindAct(p, 39633); if (a >= 0) { stage++; return p.Activate(a); } }
+                if (stage == 1) { int a = FindAct(p, 39633); if (a >= 0) { stage++; return p.Activate(a); } }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        var places = hits.FindAll(h => h.Id == "duel:39633:place");
+        Assert.AreEqual(1, places.Count, "39633 placement with two field males emits one batched notification");
+        Assert.AreEqual(2, places[0].TargetCount, "Batched placement notification carries both field males");
+        Assert.IsTrue(HasHit(hits, "duel:39633:birth", out var birth));
+        Assert.AreEqual(2, birth.Counters, "39633 birth reports pre-removal Seed Counter count (2 > 0)");
     }
 
     [Test]

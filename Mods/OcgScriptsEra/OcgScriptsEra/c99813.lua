@@ -18,6 +18,15 @@ function s.initial_effect(c)
 	e1:SetTarget(s.target)
 	e1:SetOperation(s.operation)
 	c:RegisterEffect(e1)
+	--Reaction event (End Phase, JP 99813 L138-146): solo shibari on equipped monster
+	local e2=Effect.CreateEffect(c)
+	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e2:SetCode(EVENT_PHASE+PHASE_END)
+	e2:SetRange(LOCATION_SZONE)
+	e2:SetCountLimit(1)
+	e2:SetCondition(s.shicon)
+	e2:SetOperation(s.shiop)
+	c:RegisterEffect(e2)
 end
 
 function s.handcon(e)
@@ -96,9 +105,21 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 			em:SetCode(mcode)
 			c:RegisterEffect(em)
 		end
-		Era.Trigger(c,"shibari",tc,0,Era.ASkyStrikerDoer(tp,c,tc))
+		-- JP 99813 L115-128 has no EROTIC_MOVE on equip; shibari fires in End Phase (L138-146).
 	else
 		c:CancelToGrave(false)
+	end
+end
+
+function s.shicon(e,tp,eg,ep,ev,re,r,rp)
+	local ec=e:GetHandler():GetEquipTarget()
+	return ec and ec:IsFaceup()
+end
+function s.shiop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	local ec=c:GetEquipTarget()
+	if ec and ec:IsFaceup() then
+		Era.Trigger(c,"shibari",ec,0,c)
 	end
 end
 

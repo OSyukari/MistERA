@@ -72,9 +72,12 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
             MistEra.Duels.ComboAcceleration.RankShader = CalculatorView.comboRankShader;
     }
 
+    private bool stagingBoard;
+
     public override void Initialize()
     {
         base.Initialize();
+        if (stagingBoard) return;
         // Register all persistent buttons authored with explicit optionIDs on this canvas.
         foreach (var button in GetComponentsInChildren<scr_SelectableText>(true))
         {
@@ -208,7 +211,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     }
 
     private static void OpenBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode,
-        scr_Menu_DuelCanvas setup = null, System.Action prepare = null)
+        scr_Menu_DuelCanvas setup = null, System.Func<System.Collections.IEnumerator> prepare = null)
     {
         var campaign = scr_System_CampaignManager.current;
         if (campaign == null || from == null || setupPrefab == null || TransitionPending ||
@@ -232,13 +235,18 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
 
         System.Collections.IEnumerator Load()
         {
-            bool prepared = false, opened = false;
+            bool prepared = false, opened = false, handedOver = false;
+            GameObject staging = null;
+            scr_Menu_DuelBoard board = null;
+            AsyncInstantiateOperation<scr_Menu_DuelBoard> clone = null;
+            bool attached = false;
             try
             {
                 using var art = new MistEra.Duels.DuelArtwork();
                 if (screen != null)
                 {
                     screen.ShowDuel(DuelText("loading"), art.Back(), setupPrefab.celestialBackTexture);
+                    scr_System_LoadingScreen.DuelStage("prepare");
                     screen.SetProgress(0f, DuelText("loading_prepare"));
                 }
                 // Present the overlay before creating the opponent, roster and engine.
@@ -247,7 +255,14 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
                 if (prepare != null)
                 {
                     if (setup == null || setup.closing || campaign.ActiveOcgDuelHost != null) yield break;
-                    prepare();
+                    var steps = DrivePortraitCache(prepare());
+                    try
+                    {
+                        while (Live() && setup != null && !setup.closing && campaign.ActiveOcgDuelHost == null && steps.MoveNext())
+                            yield return steps.Current;
+                    }
+                    finally { (steps as System.IDisposable)?.Dispose(); }
+                    if (!Live() || setup == null || setup.closing) yield break;
                     host = ocgHost;
                     if (host == null || duelPage != DuelPage.Match) yield break;
                     prepared = true;
@@ -255,7 +270,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
                 if (!Live() || host != campaign.ActiveOcgDuelHost) yield break;
                 var roster = duelRoster;
                 bool CurrentMatch() => Live() && host == ocgHost && host == campaign.ActiveOcgDuelHost &&
-                    roster == duelRoster && (!prepared || (setup != null && !setup.closing));
+                    roster == duelRoster && (!prepared || handedOver || (setup != null && !setup.closing));
                 string portraits = DuelText("loading_portraits");
                 void Progress(float value, string name)
                 {
@@ -263,6 +278,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
                 }
                 if (roster != null)
                 {
+                    scr_System_LoadingScreen.DuelStage("portraits");
                     var cache = DrivePortraitCache(roster.CacheDuelPortraits(Progress, host));
                     try
                     {
@@ -273,15 +289,86 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
                 }
                 if (!CurrentMatch()) yield break;
                 if (screen != null) screen.SetProgress(0.9f, DuelText("loading_board"));
-                yield return null;
+                scr_System_LoadingScreen.DuelStage("setup tiles");
+                // Keep the clone outside the navigation stack until it is ready. An inactive
+                // parent also lets us defer the OnEnable registration pass on active prefabs.
+                staging = new GameObject("Duel board preparation", typeof(RectTransform));
+                staging.SetActive(false);
+                clone = InstantiateAsync(setupPrefab.prefab_Board, staging.transform);
+                if (prepared)
+                {
+                    var release = setup.ReleaseSetupTiles();
+                    while (CurrentMatch() && release.MoveNext()) yield return release.Current;
+                }
+                scr_System_LoadingScreen.DuelStage("board clone");
+                while (!clone.isDone && CurrentMatch()) yield return null;
                 if (!CurrentMatch()) yield break;
-                if (prepared) setup.HandOver();
-                LoadBoard(from, setupPrefab, practiceMode);
+                board = clone.Result[0];
+                board.stagingBoard = true;
+                board.gameObject.SetActive(false);
+                var group = board.gameObject.AddComponent<CanvasGroup>();
+                group.alpha = 0;
+                group.blocksRaycasts = group.interactable = false;
+                scr_System_SceneManager.PositionCanvas(from, board);
+                scr_System_LoadingScreen.DuelStage("board activation");
+                board.gameObject.SetActive(true);
+                yield return null;
+                if (!CurrentMatch() || board == null) yield break;
+                scr_System_LoadingScreen.DuelStage("board buttons");
+                double deadline = Time.realtimeSinceStartupAsDouble + 0.004;
+                foreach (var button in board.GetComponentsInChildren<scr_SelectableText>(true))
+                {
+                    if (button.optionID <= 0) continue;
+                    board.RegisterPersistentButton(button);
+                    if (Time.realtimeSinceStartupAsDouble < deadline) continue;
+                    yield return null;
+                    if (!CurrentMatch() || board == null) yield break;
+                    deadline = Time.realtimeSinceStartupAsDouble + 0.004;
+                }
+                scr_System_LoadingScreen.DuelStage("board art");
+                board.artwork.TakeLoadingBack(art);
+                var warm = DrivePortraitCache(board.artwork.WarmBoardFrames());
+                try
+                {
+                    while (CurrentMatch() && board != null && warm.MoveNext()) yield return warm.Current;
+                }
+                finally { (warm as System.IDisposable)?.Dispose(); }
+                if (!CurrentMatch() || board == null) yield break;
+                scr_System_LoadingScreen.DuelStage("board tiles");
+                var tiles = board.PrepareBoardTiles();
+                while (CurrentMatch() && board != null && tiles.MoveNext()) yield return tiles.Current;
+                if (!CurrentMatch() || board == null) yield break;
+                scr_System_LoadingScreen.DuelStage("duelist portraits");
+                board.RefreshDuelistPortraits();
+                yield return null;
+                if (!CurrentMatch() || board == null) yield break;
+                scr_System_LoadingScreen.DuelStage("handover");
+                if (prepared)
+                {
+                    setup.HandOver();
+                    handedOver = true;
+                    yield return null;
+                    if (!CurrentMatch() || board == null) yield break;
+                }
+                scr_System_SceneManager.current.RegisterCanvas(board);
+                attached = true;
+                board.stagingBoard = false;
+                group.alpha = 1;
+                group.blocksRaycasts = group.interactable = true;
+                Destroy(group);
+                scr_System_LoadingScreen.DuelStage("board draw");
+                board.Open(from, setupPrefab, practiceMode);
                 opened = true;
                 if (screen != null && screen.DuelLoading) screen.SetProgress(1f, "");
             }
             finally
             {
+                scr_System_LoadingScreen.DuelStage(null);
+                if (clone != null && !clone.isDone) clone.Cancel();
+                if (!attached && board != null) Destroy(board.gameObject);
+                if (!opened && attached && board != null && campaign == scr_System_CampaignManager.current &&
+                    campaign.Player == player) board.HandOver();
+                if (staging != null) Destroy(staging);
                 if (transitioningPlayer == player)
                 {
                     transitioningPlayer = null;

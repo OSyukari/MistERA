@@ -139,6 +139,7 @@
           },
           {
             "id": 59554,
+            "eraCharacter": "era_duel_1818",
             "eraocgId": 59554,
             "name": "Anusphere NpNp Pilica",
             "type": "Synchro Monster",
@@ -246,6 +247,7 @@
           },
           {
             "id": 59557,
+            "eraCharacter": "era_duel_1817",
             "eraocgId": 59557,
             "name": "An Sphreez, Negustar",
             "type": "XYZ Monster",
@@ -282,6 +284,7 @@
           },
           {
             "id": 59558,
+            "eraCharacter": "era_duel_1818",
             "eraocgId": 59558,
             "name": "Negustar Pilica",
             "type": "XYZ Monster",

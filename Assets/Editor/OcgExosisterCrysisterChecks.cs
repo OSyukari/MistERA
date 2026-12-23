@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 using MistEra.Duels.Ocg;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 // Per-card automated tests for Exosister (OCG 0x172), Exosister Lucifar (42104, Original),
@@ -425,6 +428,50 @@ Debug.ReloadFieldEnd()
         Assert.GreaterOrEqual(CountZone(board.Players[1].Removed, 89631139), 1, "Awakened Fiendsmith Crysister banished opp monster");
         Assert.IsTrue(HasHit(hits, "duel:0:mat_fiendsmith_crysister", out var hit), "mat_fiendsmith_crysister fired");
         Assert.AreEqual(60764609, hit.Doer);
+        Assert.IsTrue(HasHit(hits, "duel:59784:summon", out var summonHit), "Awakened 59784 fires summon event");
+        Assert.AreEqual(59784, summonHit.Doer);
+        Assert.AreEqual(16474916, summonHit.FirstTarget);
+    }
+
+    [Test]
+    public void FiendsmithCrysister_Unawakened_SummonsWithoutTriggerOrBanish()
+    {
+        string lua = @"
+EraGenderTable={[59784]=2,[16474916]=1}
+Debug.SetAIName('Bot')
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+local xyz=Debug.AddCard(59784,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(16474916,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(89631139,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_ADJUST)
+e:SetOperation(function(ev)
+    ev:Reset()
+    Era.AddXyzMaterial(xyz,0,1)
+end)
+Duel.RegisterEffect(e,0)
+";
+        bool activated = false;
+        var (board, hits) = RunScenario(lua, (p, i) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!activated)
+                {
+                    int act = FindAct(p, 59784);
+                    if (act >= 0) { activated = true; return p.Activate(act); }
+                }
+                return null;
+            }
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(1, CountMZone(board.Players[0], 16474916), "Unawakened 59784 still summons Exosister Elis");
+        Assert.AreEqual(1, CountMZone(board.Players[1], 89631139), "Unawakened 59784 does not banish opp monster");
+        Assert.IsFalse(HasHit(hits, "duel:59784:summon", out _), "Unawakened 59784 must not fire summon event (JP L157 MZ_条達)");
     }
 
     [Test]
@@ -573,10 +620,195 @@ Debug.ReloadFieldEnd()
     {
         Init();
         foreach (int sister in new[] { 59781, 59782 })
-        foreach (string stage in new[] { "capture", "service" })
         {
-            EraEventChecks.AssertDuelNotifyMatchesComPolarity($"duel:{sister}:{stage}", sister, sister);
-            EraEventChecks.AssertDuelNotifyMatchesComPolarity($"duel:{sister}:{stage}_target", sister, 16474916);
+            foreach (string stage in new[] { "capture", "service", "endPhase" })
+                EraEventChecks.AssertDuelNotifyMatchesComPolarity($"duel:{sister}:{stage}", sister, sister);
+            foreach (string stage in new[] { "capture", "service" })
+                EraEventChecks.AssertDuelNotifyMatchesComPolarity($"duel:{sister}:{stage}_target", sister, 16474916);
+        }
+        EraEventChecks.AssertDuelNotifyMatchesComPolarity("duel:59784:summon", 59784, 16474916);
+    }
+
+    [TestCase(59781)]
+    [TestCase(59782)]
+    public void Catharsister_AttackAndEndPhase_FireTriggers(int cardId)
+    {
+        string lua = $@"
+EraGenderTable={{[{cardId}]=1}}
+Debug.SetAIName('Bot')
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard({cardId},0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(89631139,1,1,LOCATION_MZONE,0,POS_FACEUP_DEFENSE)
+Debug.ReloadFieldEnd()
+";
+        bool enteredBp = false, attacked = false, ended = false;
+        var (_, hits) = RunScenario(lua, (p, i) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!enteredBp && p.CanBattlePhase) { enteredBp = true; return p.BattlePhase(); }
+                if (!ended && p.CanEndPhase) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (!attacked && p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                if (p.CanEndPhase) { ended = true; return p.EndPhase(); }
+                return p.Main2();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(HasHit(hits, $"duel:{cardId}:attack", out var atkHit), $"{cardId} attack flavor trigger fired");
+        Assert.AreEqual(cardId, atkHit.FirstTarget);
+        Assert.IsTrue(HasHit(hits, $"duel:{cardId}:endPhase", out var epHit), $"{cardId} endPhase erosion trigger fired");
+        Assert.AreEqual(cardId, epHit.FirstTarget);
+    }
+
+    [Test]
+    public void Catharsister_ExpandCompositeTargets_HandlesBothOneAndZeroSisters()
+    {
+        var a = new Character_Trainable { FirstName = "Elis" };
+        var b = new Character_Trainable { FirstName = "Stella" };
+
+        // Both sisters present
+        var scopes2 = new Dictionary<string, List<Character_Trainable>> { ["duelTargets"] = new List<Character_Trainable> { a, b } };
+        var values2 = new Dictionary<string, List<string>>();
+        Assert.IsTrue(EraDuelEvents.ExpandCompositeTargets(59781, scopes2, values2, null));
+        Assert.AreSame(a, scopes2["duelTargets"][0]);
+        Assert.AreSame(b, scopes2["duelSister2"][0]);
+        Assert.AreEqual("1", values2["hasSecondSister"][0]);
+
+        // Only one sister present
+        var scopes1 = new Dictionary<string, List<Character_Trainable>> { ["duelTargets"] = new List<Character_Trainable> { b } };
+        var values1 = new Dictionary<string, List<string>>();
+        Assert.IsTrue(EraDuelEvents.ExpandCompositeTargets(59781, scopes1, values1, null));
+        Assert.AreSame(b, scopes1["duelTargets"][0]);
+        Assert.AreEqual(0, scopes1["duelSister2"].Count);
+        Assert.AreEqual("0", values1["hasSecondSister"][0]);
+
+        // No eligible sister
+        var scopes0 = new Dictionary<string, List<Character_Trainable>> { ["duelTargets"] = new List<Character_Trainable>() };
+        var values0 = new Dictionary<string, List<string>>();
+        Assert.IsFalse(EraDuelEvents.ExpandCompositeTargets(59781, scopes0, values0, null));
+    }
+
+    [Test]
+    public void Crysisters_AllRoutes_NarrationStructureAndLocalization()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string evDir = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraCrysisters_Events.json")));
+        var locDoc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraCrysisters_Events_loc.json")));
+        var zh = ((JObject)locDoc["Dictionary"]["Entries"]["zh-cn"]).Properties().ToDictionary(p => p.Name, p => (string)p.Value);
+        var en = ((JObject)locDoc["Dictionary"]["Entries"]["en-us"]).Properties().ToDictionary(p => p.Name, p => (string)p.Value);
+
+        CollectionAssert.AreEquivalent(zh.Keys, en.Keys, "zh-cn and en-us must have identical key sets");
+
+        var events = ((JArray)evDoc["Events"]["list"]).Cast<JObject>().ToDictionary(e => (string)e["ID"]);
+        Assert.AreEqual(13, events.Count, "Expected 13 Crysisters event definitions");
+
+        var referencedKeys = new HashSet<string>();
+        foreach (var ev in events.Values)
+            foreach (var entry in ((JArray)ev["events"]).Cast<JObject>())
+            {
+                string line = (string)entry["line"];
+                if (!string.IsNullOrEmpty(line)) referencedKeys.Add(line);
+            }
+        CollectionAssert.AreEquivalent(referencedKeys, zh.Keys, "No missing or unused localization keys in EraCrysisters_Events_loc.json");
+
+        var kana = new Regex(@"[\u3040-\u309F\u30A0-\u30FF]");
+        var placeholder = new Regex(@"\$[A-Za-z0-9_.]+\$");
+        foreach (string key in referencedKeys)
+        {
+            Assert.IsFalse(string.IsNullOrWhiteSpace(zh[key]), $"Empty zh-cn for {key}");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(en[key]), $"Empty en-us for {key}");
+            Assert.IsFalse(kana.IsMatch(zh[key]), $"Residual Japanese kana in zh-cn {key}: {zh[key]}");
+            var zhVars = placeholder.Matches(zh[key]).Cast<Match>().Select(m => m.Value).OrderBy(x => x).ToList();
+            var enVars = placeholder.Matches(en[key]).Cast<Match>().Select(m => m.Value).OrderBy(x => x).ToList();
+            CollectionAssert.AreEqual(zhVars, enVars, $"Placeholder mismatch in {key}");
+        }
+
+        // Verify both-sister composite routes (capture, service, endPhase on 59781 & 59782)
+        foreach (var (id, com) in new[] {
+            ("EraDuel_59781_capture", "com_sex_eraduel_full_assault"),
+            ("EraDuel_59781_service", "com_sex_eraduel_full_caress"),
+            ("EraDuel_59781_endPhase", "com_sex_eraduel_full_caress"),
+            ("EraDuel_59782_capture", "com_sex_eraduel_full_assault"),
+            ("EraDuel_59782_service", "com_sex_eraduel_full_caress"),
+            ("EraDuel_59782_endPhase", "com_sex_eraduel_full_caress")
+        })
+        {
+            var ev = events[id];
+            Assert.AreEqual(2, ((JArray)ev["TargetValidators"]).Count, id + " binds receiver and optional receiver2");
+            var nodes = ((JArray)ev["events"]).Cast<JObject>().ToDictionary(n => (string)n["label"]);
+            var opt1 = (JObject)nodes["resolve"]["options"][0];
+            Assert.AreEqual("receiver", (string)opt1["apPreviews"][0]["doer"], id);
+            Assert.AreEqual(com, (string)opt1["apPreviews"][0]["com"], id);
+            Assert.AreEqual(5, ((JArray)opt1["apSegmentLines"]).Count, id);
+            Assert.AreEqual(15, (int)opt1["apPreviews"][0]["repeat"], id);
+            Assert.AreEqual("check_second", (string)opt1["apSuccessLabel"], id);
+            Assert.AreEqual("check_second", (string)opt1["apFailureLabel"], id);
+            var opt2 = (JObject)nodes["resolve2"]["options"][0];
+            Assert.AreEqual("receiver2", (string)opt2["apPreviews"][0]["doer"], id);
+            Assert.AreEqual(com, (string)opt2["apPreviews"][0]["com"], id);
+            Assert.AreEqual(5, ((JArray)opt2["apSegmentLines"]).Count, id);
+            Assert.AreEqual(15, (int)opt2["apPreviews"][0]["repeat"], id);
+            Assert.AreEqual("completed", (string)opt2["apSuccessLabel"], id);
+            Assert.AreEqual("completed", (string)opt2["apFailureLabel"], id);
+        }
+
+        // Verify service and service_target routes always reach combined 2-line weapon closing
+        foreach (var (id, closeKey) in new[] {
+            ("EraDuel_59781_service", "ed_59781_service_L288"),
+            ("EraDuel_59781_service_target", "ed_59781_service_target_L300"),
+            ("EraDuel_59782_service", "ed_59782_service_L279"),
+            ("EraDuel_59782_service_target", "ed_59782_service_target_L291")
+        })
+        {
+            var nodes = ((JArray)events[id]["events"]).Cast<JObject>().ToDictionary(n => (string)n["label"]);
+            Assert.AreEqual(closeKey, (string)nodes["completed"]["line"], id);
+            Assert.AreEqual("finish", (string)nodes["completed"]["nextEntryLabel"], id);
+            Assert.AreEqual(2, zh[closeKey].Split('\n').Length, id + " zh-cn closing combines 2 lines");
+            Assert.AreEqual(2, en[closeKey].Split('\n').Length, id + " en-us closing combines 2 lines");
+            Assert.IsTrue((bool)nodes["finish"]["isLast"], id);
+        }
+
+        // Verify flavor-only attack routes (0 AP calls, 2-line combined cue)
+        foreach (var (id, lineKey) in new[] {
+            ("EraDuel_59781_attack", "ed_59781_attack_L323"),
+            ("EraDuel_59782_attack", "ed_59782_attack_L309")
+        })
+        {
+            var nodes = ((JArray)events[id]["events"]).Cast<JObject>().ToDictionary(n => (string)n["label"]);
+            Assert.AreEqual(lineKey, (string)nodes["start"]["line"], id);
+            Assert.AreEqual("finish", (string)nodes["start"]["nextEntryLabel"], id);
+            Assert.AreEqual(2, zh[lineKey].Split('\n').Length, id + " zh-cn attack combines 2 lines");
+            Assert.AreEqual(2, en[lineKey].Split('\n').Length, id + " en-us attack combines 2 lines");
+            Assert.IsTrue((bool)nodes["finish"]["isLast"], id);
+        }
+
+        // Verify capture_target routes
+        foreach (string id in new[] { "EraDuel_59781_capture_target", "EraDuel_59782_capture_target" })
+        {
+            var nodes = ((JArray)events[id]["events"]).Cast<JObject>().ToDictionary(n => (string)n["label"]);
+            var apOpt = (JObject)nodes["resolve"]["options"][0];
+            Assert.AreEqual("com_sex_eraduel_full_caress", (string)apOpt["apPreviews"][0]["com"], id);
+            Assert.AreEqual(5, ((JArray)apOpt["apSegmentLines"]).Count, id);
+            Assert.AreEqual(15, (int)apOpt["apPreviews"][0]["repeat"], id);
+        }
+
+        // Verify 59784_summon route
+        {
+            var nodes = ((JArray)events["EraDuel_59784_summon"]["events"]).Cast<JObject>().ToDictionary(n => (string)n["label"]);
+            var apOpt = (JObject)nodes["resolve"]["options"][0];
+            var preview = (JObject)apOpt["apPreviews"][0];
+            Assert.AreEqual("com_sex_P_doggy", (string)preview["com"]);
+            Assert.AreEqual(4, ((JArray)apOpt["apSegmentLines"]).Count, "59784 intensity 400 -> 4 segments");
+            Assert.AreEqual(12, (int)preview["repeat"], "59784 repeat = 12");
+            Assert.IsTrue((bool)preview["autoUndress"]);
+            Assert.IsTrue((bool)preview["allowUpgrade"]);
         }
     }
 }

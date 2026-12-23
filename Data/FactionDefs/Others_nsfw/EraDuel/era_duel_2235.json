@@ -40,7 +40,8 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "Cards/(33760966|75003700)[.](webp|png|jpg)"
+                            "Cards/33760966.jpg",
+                            "Cards/75003700.jpg"
                         ]
                     }
                 ],

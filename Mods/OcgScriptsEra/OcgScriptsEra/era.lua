@@ -541,6 +541,16 @@ function Era.LubellionReaction(c)
 	end
 end
 
+-- JP 39630_赫の聖徒隷エクレシア.ERB L252-266 (リアクション効果).
+-- Approved Branded decision: keep the initial equip trigger AND also fire on Battle/Main2/End Phase entry
+-- (and Sealed Toys 79642-79644 field reactions) while face-up and equipped in the S/T Zone.
+function Era.EcclesiaReaction(c)
+	if c and c:GetOriginalCode()==39630 and c:IsFaceup() and c:IsLocation(LOCATION_SZONE) and not c:IsDisabled() then
+		local ec=c:GetEquipTarget()
+		if ec then Era.Trigger(c,"equip",ec,0,c) end
+	end
+end
+
 Era.Toys={}
 do
 	local T=Era.Toys
@@ -609,6 +619,7 @@ do
 				for side=0,1 do
 					local player=side==0 and master or 1-master
 					for seq=0,6 do Era.LubellionReaction(Duel.GetFieldCard(player,LOCATION_MZONE,seq)) end
+					for seq=0,4 do Era.EcclesiaReaction(Duel.GetFieldCard(player,LOCATION_SZONE,seq)) end
 				end
 			end
 			operation(e,tp,...)
@@ -2548,6 +2559,21 @@ function Era.Trigger(c,trigger,targets,counters,doer,tp,frame)
 	Stage.Notify("duel:"..c:GetOriginalCode()..":"..trigger,tp,table.unpack(params))
 end
 
+-- JP 79892 L200/291, 39913 L266, 99666 L243 and 39912 L477. Select one
+-- represented female opponent deck copy, independently of the ally, group or host.
+-- Only notify: no extra deck movement, reveal prompt or changes to effect eligibility.
+local function productionCandidate(tc)
+	return Era.IsFemale(tc) and Era.HasCharacter(Era.OriginCode(tc))
+end
+function Era.MachineProduction(c,tp,trigger,doer)
+	local pool=Duel.GetMatchingGroup(productionCandidate,tp,0,LOCATION_DECK,nil)
+	if #pool==0 then return end
+	local index=#pool==1 and 0 or Duel.GetRandomNumber(0,#pool-1)
+	local tc=pool:GetFirst()
+	for i=1,index do tc=pool:GetNext() end
+	Era.Trigger(c,trigger,tc,0,doer or c,tp)
+end
+
 -- Event-only links. Do not change a fusion's name, materials or legal targets.
 -- A new field instance must never inherit a previous intake by accident.
 local machineHosts={}
@@ -2712,24 +2738,52 @@ local function matEmit(tp,trigger,doer,targets,summonKind)
 	Stage.Notify("duel:0:"..trigger,tp,table.unpack(params))
 end
 
+local function matBaseId(c)
+	if not c then return nil end
+	local tbl=EraCharacterBaseTable
+	if not tbl then return nil end
+	return tbl[Era.OriginCode(c)] or tbl[c:GetOriginalCode()] or tbl[c:GetCode()]
+end
+
+--Match a material card by its attached character baseID (resolved via OriginCode first so stored/renamed hosts still match).
+--Falls back to card code lists when EraCharacterBaseTable has no entry (e.g. standalone Lua tests without catalog baseIDs).
+--corrupted: nil = any form, true = E.R.A card only, false = non-E.R.A card only.
+local function matHasChar(c,baseId,fallbackCodes,corrupted)
+	if not c then return false end
+	if corrupted==true and not Era.IsEraCard(c) then return false end
+	if corrupted==false and Era.IsEraCard(c) then return false end
+	local bid=matBaseId(c)
+	if bid then return bid==baseId end
+	return fallbackCodes and matHasCode(c,fallbackCodes) or false
+end
+
+local function matFindChar(mg,baseId,fallbackCodes,corrupted)
+	for mc in aux.Next(mg) do
+		if matHasChar(mc,baseId,fallbackCodes,corrupted) then return mc end
+	end
+	return nil
+end
+
+local function matEmitCodes(tp,trigger,doer,targetCodes,summonKind)
+	local srcCode=doer and Era.OriginCode(doer) or (targetCodes[1] or 0)
+	local owner=doer and Era.OriginOwner(doer) or tp
+	local params={srcCode,summonKind or 0,#targetCodes}
+	for i=1,math.min(#targetCodes,12) do
+		params[#params+1]=owner
+		params[#params+1]=targetCodes[i]
+	end
+	Era.NotifyCards(tp,doer,{})
+	Stage.Notify("duel:0:"..trigger,tp,table.unpack(params))
+end
+
 local MAT_ALBAZ={68468459}
 local MAT_ALUBER={62962630,45005708}
-local MAT_ECCLESIA_PURE={60303688,55273560}
-local MAT_ECCLESIA_SLAVE={39630}
-local MAT_EXO_ELIS={16474916}
-local MAT_EXO_STELLA={43863925}
-local MAT_EXO_SOPHIA={5352328}
-local MAT_EXO_IRENE={79858629}
-local MAT_EXO_MARTHA={37343995}
-local MAT_CRY_ELIS={39780}
-local MAT_CRY_STELLA={39781}
-local MAT_CRY_SOPHIA={39782}
-local MAT_CRY_IRENE={39783}
-local MAT_CRY_MARTHA={59780}
+local MAT_ECCLESIA_ANY={60303688,55273560,39630}
 local MAT_ANY_ELIS={16474916,39780}
 local MAT_ANY_STELLA={43863925,39781}
-local MAT_ANY_SOPHIA={79858629,39782}
-local MAT_ANY_IRENE={5352328,39783}
+local MAT_ANY_SOPHIA={5352328,39782}
+local MAT_ANY_IRENE={79858629,39783}
+local MAT_ANY_MARTHA={37343995,59780}
 
 local function checkMaterialEventForCard(sc)
 	if not sc or not sc:IsFaceup() then return end
@@ -2740,37 +2794,37 @@ local function checkMaterialEventForCard(sc)
 	local kind=matSummonKind(sc)
 	local matched=false
 
-	--1. Single-material Exosister / Crysister Xyz transformations
+	--1. Single-material Exosister / Crysister Xyz transformations (distinguished by E.R.A tag)
 	if matHasCode(sc,{42741437}) then
-		local exo=matFind(mg,MAT_EXO_ELIS)
+		local exo=matFindChar(mg,"era_duel_2100",MAT_ANY_ELIS,false)
 		if exo then matEmit(tp,"mat_exo_elis",exo,{sc},kind); matched=true
 		else
-			local cry=matFind(mg,MAT_CRY_ELIS)
+			local cry=matFindChar(mg,"era_duel_2100",MAT_ANY_ELIS,true)
 			if cry then matEmit(tp,"mat_cry_elis",cry,{sc},kind); matched=true end
 		end
 	elseif matHasCode(sc,{78135071}) then
-		local exo=matFind(mg,MAT_EXO_STELLA)
+		local exo=matFindChar(mg,"era_duel_2101",MAT_ANY_STELLA,false)
 		if exo then matEmit(tp,"mat_exo_stella",exo,{sc},kind); matched=true
 		else
-			local cry=matFind(mg,MAT_CRY_STELLA)
+			local cry=matFindChar(mg,"era_duel_2101",MAT_ANY_STELLA,true)
 			if cry then matEmit(tp,"mat_cry_stella",cry,{sc},kind); matched=true end
 		end
 	elseif matHasCode(sc,{41524885}) then
-		local exo=matFind(mg,MAT_EXO_SOPHIA)
+		local exo=matFindChar(mg,"era_duel_2102",MAT_ANY_SOPHIA,false)
 		if exo then matEmit(tp,"mat_exo_sophia",exo,{sc},kind); matched=true
 		else
-			local cry=matFind(mg,MAT_CRY_SOPHIA)
+			local cry=matFindChar(mg,"era_duel_2102",MAT_ANY_SOPHIA,true)
 			if cry then matEmit(tp,"mat_cry_sophia",cry,{sc},kind); matched=true end
 		end
 	elseif matHasCode(sc,{5530780}) then
-		local exo=matFind(mg,MAT_EXO_IRENE)
+		local exo=matFindChar(mg,"era_duel_2103",MAT_ANY_IRENE,false)
 		if exo then matEmit(tp,"mat_exo_irene",exo,{sc},kind); matched=true
 		else
-			local cry=matFind(mg,MAT_CRY_IRENE)
+			local cry=matFindChar(mg,"era_duel_2103",MAT_ANY_IRENE,true)
 			if cry then matEmit(tp,"mat_cry_irene",cry,{sc},kind); matched=true end
 		end
 	elseif matHasCode(sc,{42104}) then
-		local exo=matFind(mg,MAT_EXO_MARTHA)
+		local exo=matFindChar(mg,"era_duel_2104",MAT_ANY_MARTHA,false)
 		if exo then matEmit(tp,"mat_exo_martha",exo,{sc},kind); matched=true end
 	end
 
@@ -2780,22 +2834,23 @@ local function checkMaterialEventForCard(sc)
 		if fs then matEmit(tp,"mat_fiendsmith_crysister",fs,{sc},kind); matched=true end
 	end
 
-	--3. Catharsister Marfas (59783) + Crysister Martha (59780) + Elistella (59781) + Sophirene (59782)
+	--3. Catharsister Marfas (59783) + Crysister Martha (era_duel_2104, E.R.A) + Elistella (59781) + Sophirene (59782)
+	--指定素材イベント.ERB L295–304: Martha (2104) caresses all four constituent sisters (2100..2103) in source order.
 	if matHasCode(sc,{59783}) then
-		local martha=matFind(mg,MAT_CRY_MARTHA)
+		local martha=matFindChar(mg,"era_duel_2104",MAT_ANY_MARTHA,true)
 		local elis=matFind(mg,{59781})
 		local soph=matFind(mg,{59782})
 		if martha and elis and soph then
 			Era.SetMatEvent(sc)
-			matEmit(tp,"mat_catharsister_marfas",martha,{elis,soph},kind)
+			matEmitCodes(tp,"mat_catharsister_marfas",martha,{39780,39781,39782,39783},kind)
 			matched=true
 		end
 	end
 
-	--4. Catharsister Elistella (59781) + Elis + Stella
+	--4. Catharsister Elistella (59781) + Elis (era_duel_2100) + Stella (era_duel_2101)
 	if matHasCode(sc,{59781}) then
-		local elis=matFind(mg,MAT_ANY_ELIS)
-		local stella=matFind(mg,MAT_ANY_STELLA)
+		local elis=matFindChar(mg,"era_duel_2100",MAT_ANY_ELIS,nil)
+		local stella=matFindChar(mg,"era_duel_2101",MAT_ANY_STELLA,nil)
 		if elis and stella then
 			Era.SetMatEvent(sc)
 			matEmit(tp,"mat_catharsister_elistella",elis,{stella},kind)
@@ -2803,10 +2858,10 @@ local function checkMaterialEventForCard(sc)
 		end
 	end
 
-	--5. Catharsister Sophirene (59782) + Sophia + Irene
+	--5. Catharsister Sophirene (59782) + Sophia (era_duel_2102) + Irene (era_duel_2103)
 	if matHasCode(sc,{59782}) then
-		local sophia=matFind(mg,MAT_ANY_SOPHIA)
-		local irene=matFind(mg,MAT_ANY_IRENE)
+		local sophia=matFindChar(mg,"era_duel_2102",MAT_ANY_SOPHIA,nil)
+		local irene=matFindChar(mg,"era_duel_2103",MAT_ANY_IRENE,nil)
 		if sophia and irene then
 			Era.SetMatEvent(sc)
 			matEmit(tp,"mat_catharsister_sophirene",sophia,{irene},kind)
@@ -2825,26 +2880,26 @@ local function checkMaterialEventForCard(sc)
 		end
 	end
 
-	--7. Albaz + Ecclesia (any summon)
-	local albaz=matFind(mg,MAT_ALBAZ)
+	--7. Albaz (era_duel_1884) + Ecclesia (era_duel_1880) — matches stored/renamed hosts carrying Ecclesia.
+	local albaz=matFindChar(mg,"era_duel_1884",MAT_ALBAZ,nil)
 	if albaz then
-		local ecc=matFind(mg,MAT_ECCLESIA_PURE)
-		if ecc then
+		local ecc=matFindChar(mg,"era_duel_1880",MAT_ECCLESIA_ANY,nil)
+		if ecc and ecc~=albaz then
 			matEmit(tp,"mat_albaz_ecclesia",albaz,{ecc},kind)
 			matched=true
 		end
 	end
 
-	--8. Aluber + Ecclesia (Slave 39630 takes priority over pure Ecclesia)
-	local aluber=matFind(mg,MAT_ALUBER)
+	--8. Aluber (era_duel_1885) + Ecclesia (era_duel_1880): E.R.A form fires NSFW slave scene, pure form fires SFW scene.
+	local aluber=matFindChar(mg,"era_duel_1885",MAT_ALUBER,nil)
 	if aluber then
-		local slaveEcc=matFind(mg,MAT_ECCLESIA_SLAVE)
-		if slaveEcc then
+		local slaveEcc=matFindChar(mg,"era_duel_1880",MAT_ECCLESIA_ANY,true)
+		if slaveEcc and slaveEcc~=aluber then
 			matEmit(tp,"mat_aluber_ecclesia_slave",aluber,{slaveEcc},kind)
 			matched=true
 		else
-			local pureEcc=matFind(mg,MAT_ECCLESIA_PURE)
-			if pureEcc then
+			local pureEcc=matFindChar(mg,"era_duel_1880",MAT_ECCLESIA_ANY,false)
+			if pureEcc and pureEcc~=aluber then
 				matEmit(tp,"mat_aluber_ecclesia",aluber,{pureEcc},kind)
 				matched=true
 			end

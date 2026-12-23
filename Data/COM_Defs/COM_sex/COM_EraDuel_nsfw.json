@@ -3,7 +3,8 @@
     "BodyInternal_Base": [
       {"id":"eraduel_toy_probe","displayName":"%%eraduel_toy_probe%%","tooltip":"%%eraduel_toy_probe%%","isArtificial":true,"tags":["nsfw","artificial","external","toy"]},
       {"id":"eraduel_toy_shaft","displayName":"%%eraduel_toy_shaft%%","tooltip":"%%eraduel_toy_shaft%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":13,"fixedDepth":15},
-      {"id":"eraduel_toy_dual","displayName":"%%eraduel_toy_dual%%","tooltip":"%%eraduel_toy_dual%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":12,"fixedDepth":14}
+      {"id":"eraduel_toy_dual","displayName":"%%eraduel_toy_dual%%","tooltip":"%%eraduel_toy_dual%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":12,"fixedDepth":14},
+      {"id":"eraduel_toy_birth","displayName":"%%eraduel_toy_birth%%","tooltip":"%%eraduel_toy_birth%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":22,"fixedDepth":15,"volumeShapeFactor":0.67}
     ]
   },
   "COMs": {
@@ -216,6 +217,33 @@
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_eraduel_rope_bind_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
         "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_pseudo_contraction","action":25,"channels":"V","toy":"","insertions":"","strength":2.0,"pain":0,
+        "_comment":"Pseudo-birth contraction stage: mirrors Labor_Contraction (chara_status_pain_birth +2, Stamina -3, Energy -2) with building V stimulation, before single delivery via com_sex_eraduel_pseudo_birth.",
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_pseudo_contraction_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced","naked"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_pseudo_contraction_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_pseudo_birth","action":26,"channels":"V","toy":"eraduel_toy_birth","insertions":"V","strength":3.5,"pain":0,
+        "_comment":"Pseudo-birth delivery stage: mirrors Womb.GiveBirthTo (experience_birth) + Labor_Contraction pain/drain with large V expansion (eraduel_toy_birth) and heavy V stimulation, without spawning an Ovum or postpartum bed rest.",
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_pseudo_birth_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","penetration","forced","naked"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_pseudo_birth_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_birth_delivery","action":26,"grantBirthExperience":false,"channels":"V","toy":"eraduel_toy_birth","insertions":"V","strength":3.5,"pain":0,
+        "_comment":"Natural birth delivery penetration: shares action 26 volume-scaled V penetration with com_sex_eraduel_pseudo_birth using the active IntenseLabor baby's (name, volume), without double-granting experience_birth (already granted by Womb.GiveBirthTo).",
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_birth_delivery_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_pseudo_birth","timeScale":1,
+        "comTags": ["sex","norepeat","no_masturbation","toy","penetration","naked"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_birth_delivery_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
       }
     ]
   },
@@ -225,6 +253,7 @@
         "eraduel_toy_probe": "刺激器具",
         "eraduel_toy_shaft": "插入器具",
         "eraduel_toy_dual": "双穴器具",
+        "eraduel_toy_birth": "拟态胎体",
         "com_sex_eraduel_restraint_expose_name": "拘束展示",
         "com_sex_eraduel_rope_bind_name": "龟甲缚",
         "com_sex_eraduel_vaginal_assault_name": "阴道凌辱",
@@ -250,12 +279,19 @@
         "com_sex_eraduel_clit_self_name": "阴蒂自慰",
         "com_sex_eraduel_ingest_name": "催眠吞精",
         "com_sex_eraduel_vaginal_self_name": "阴道自慰",
-        "com_sex_eraduel_aphrodisiac_mist_name": "媚毒污染"
+        "com_sex_eraduel_aphrodisiac_mist_name": "媚毒污染",
+        "com_sex_eraduel_pseudo_contraction_name": "模拟宫缩",
+        "com_sex_eraduel_pseudo_birth_name": "模拟分娩",
+        "com_sex_birth_delivery_name": "分娩",
+        "ed_birth_obj_roze_clone": "萝杰克隆体",
+        "ed_birth_obj_seedbag": "幼兽",
+        "ed_birth_obj_goblin": "哥布林幼崽"
       },
       "en-us": {
         "eraduel_toy_probe": "Stimulator",
         "eraduel_toy_shaft": "Penetrating shaft",
         "eraduel_toy_dual": "Dual penetrator",
+        "eraduel_toy_birth": "Simulated mass",
         "com_sex_eraduel_restraint_expose_name": "Restrained display",
         "com_sex_eraduel_rope_bind_name": "Rope bondage",
         "com_sex_eraduel_vaginal_assault_name": "Vaginal assault",
@@ -281,7 +317,13 @@
         "com_sex_eraduel_clit_self_name": "Clitoral self-stimulation",
         "com_sex_eraduel_ingest_name": "Swallowing under hypnosis",
         "com_sex_eraduel_vaginal_self_name": "Vaginal self-stimulation",
-        "com_sex_eraduel_aphrodisiac_mist_name": "Aphrodisiac contamination"
+        "com_sex_eraduel_aphrodisiac_mist_name": "Aphrodisiac contamination",
+        "com_sex_eraduel_pseudo_contraction_name": "Simulated contraction",
+        "com_sex_eraduel_pseudo_birth_name": "Simulated birth",
+        "com_sex_birth_delivery_name": "Delivery",
+        "ed_birth_obj_roze_clone": "Roze clone",
+        "ed_birth_obj_seedbag": "Spawn",
+        "ed_birth_obj_goblin": "Goblin spawn"
       }
     }
   }

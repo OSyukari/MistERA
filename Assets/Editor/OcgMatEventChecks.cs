@@ -15,6 +15,7 @@ public class OcgMatEventChecks
         public int SummonKind;
         public int TargetCount;
         public int FirstTarget;
+        public int[] Targets;
     }
 
     static readonly List<string> scriptErrors = new List<string>();
@@ -68,14 +69,19 @@ public class OcgMatEventChecks
                     if (b[o] == OcgMsg.StageNotify)
                     {
                         string text = OcgStage.ReadNotify(b, o, out int player, vals);
+                        int tc = vals.Count > 2 ? vals[2] : 0;
+                        var tArr = new int[tc];
+                        for (int ti = 0; ti < tc && 3 + ti * 2 + 1 < vals.Count; ti++)
+                            tArr[ti] = vals[3 + ti * 2 + 1];
                         hits.Add(new TriggerHit
                         {
                             Id = text,
                             Seat = player,
                             Doer = vals.Count > 0 ? vals[0] : 0,
                             SummonKind = vals.Count > 1 ? vals[1] : 0,
-                            TargetCount = vals.Count > 2 ? vals[2] : 0,
-                            FirstTarget = vals.Count > 4 ? vals[4] : 0
+                            TargetCount = tc,
+                            FirstTarget = vals.Count > 4 ? vals[4] : 0,
+                            Targets = tArr
                         });
                     }
                     else if (OcgPrompt.IsPrompt(b[o]))
@@ -243,5 +249,92 @@ public class OcgMatEventChecks
         Assert.IsTrue(OcgLibrary.IsEraCard(39630));
         Assert.IsTrue(OcgLibrary.IsEraCard(39650));
         Assert.IsFalse(OcgLibrary.IsEraCard(68468459));
+        Assert.AreEqual("era_duel_1880", OcgLibrary.CharacterBaseId(60303688));
+        Assert.AreEqual("era_duel_1880", OcgLibrary.CharacterBaseId(39630));
+        Assert.AreEqual("era_duel_1884", OcgLibrary.CharacterBaseId(68468459));
+        Assert.AreEqual("era_duel_1885", OcgLibrary.CharacterBaseId(62962630));
+    }
+
+    [Test]
+    public void StoredEcclesiaOnRenamedHostStillTriggersAlbazPlusEcclesia()
+    {
+        // 1. Ecclesia (60303688, era_duel_1880) is stored as internal character on another card (999001)
+        // 2. Using that host card + Albaz (68468459, era_duel_1884) as materials still triggers mat_albaz_ecclesia.
+        string lua = @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+EraGenderTable={[68468459]=2,[60303688]=1,[39650]=2}
+EraCardTable={}
+EraCharacterBaseTable={[68468459]='era_duel_1884',[60303688]='era_duel_1880'}
+local sc=Debug.AddCard(87746184,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+local albaz=Debug.AddCard(68468459,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local host=Debug.AddCard(39650,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+Era.InstallMaterialEvents()
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_PHASE_START+PHASE_MAIN1)
+e:SetCountLimit(1)
+e:SetOperation(function()
+  local mg=Duel.GetFieldGroup(0,LOCATION_MZONE,0)
+  local hostCard=mg:Filter(function(c) return c:GetOriginalCode()==39650 end,nil):GetFirst()
+  Era.SetStoredCharacter(hostCard,hostCard,60303688,0)
+  local ex=Duel.GetFieldGroup(0,LOCATION_EXTRA,0):GetFirst()
+  ex:SetMaterial(mg)
+  Duel.SendtoGrave(mg,REASON_EFFECT+REASON_MATERIAL+REASON_FUSION)
+  Duel.SpecialSummon(ex,SUMMON_TYPE_FUSION,0,0,true,false,POS_FACEUP)
+end)
+Duel.RegisterEffect(e,0)
+";
+        var hits = RunMaterialSummon(lua, 39650);
+        Assert.IsTrue(HasHit(hits, "duel:0:mat_albaz_ecclesia", out var h), "expected mat_albaz_ecclesia via stored baseID");
+        Assert.AreEqual(68468459, h.Doer);
+        Assert.AreEqual(60303688, h.FirstTarget);
+    }
+
+    [Test]
+    public void EraTagDistinguishesCorruptedEcclesiaForAluber()
+    {
+        // Custom/other card bound to era_duel_1880: E.R.A-tagged -> mat_aluber_ecclesia_slave; non-E.R.A -> mat_aluber_ecclesia.
+        string eraScript = "EraCharacterBaseTable={[62962630]='era_duel_1885',[39650]='era_duel_1880'}\n" +
+            SummonScript(87746184, new[] { 62962630, 39650 }, "SUMMON_TYPE_FUSION",
+                "{[62962630]=2,[39650]=1}", "{[39650]=true}");
+        var eraHits = RunMaterialSummon(eraScript, 39650);
+        Assert.IsTrue(HasHit(eraHits, "duel:0:mat_aluber_ecclesia_slave", out _), "E.R.A card with era_duel_1880 should trigger slave event");
+        Assert.IsFalse(HasHit(eraHits, "duel:0:mat_aluber_ecclesia", out _));
+
+        string pureScript = "EraCharacterBaseTable={[62962630]='era_duel_1885',[39650]='era_duel_1880'}\n" +
+            SummonScript(87746184, new[] { 62962630, 39650 }, "SUMMON_TYPE_FUSION",
+                "{[62962630]=2,[39650]=1}", "{}");
+        var pureHits = RunMaterialSummon(pureScript, 39650);
+        Assert.IsTrue(HasHit(pureHits, "duel:0:mat_aluber_ecclesia", out _), "non-E.R.A card with era_duel_1880 should trigger SFW event");
+        Assert.IsFalse(HasHit(pureHits, "duel:0:mat_aluber_ecclesia_slave", out _));
+    }
+
+    [Test]
+    public void CatharsisterMarfasEmitsAllFourSistersInSourceOrder()
+    {
+        var hits = RunMaterialSummon(SummonScript(
+            59783, new[] { 59780, 59781, 59782 }, "SUMMON_TYPE_XYZ",
+            "{[59780]=1,[59781]=1,[59782]=1,[59783]=1}", "{[59780]=true,[59781]=true,[59782]=true,[59783]=true}", checkMatFlag: true),
+            59783, 59780, 59781, 59782);
+        Assert.IsTrue(HasHit(hits, "duel:0:mat_catharsister_marfas", out var h), "expected mat_catharsister_marfas");
+        Assert.AreEqual(59780, h.Doer);
+        Assert.AreEqual(4, h.TargetCount);
+        CollectionAssert.AreEqual(new[] { 39780, 39781, 39782, 39783 }, h.Targets);
+        Assert.IsTrue(HasHit(hits, "check:mat_flag", out var flagHit));
+        Assert.AreEqual(1, flagHit.Doer);
+    }
+
+    [Test]
+    public void EraMatEventsUseApPreviewsAndSuccessOnlyKojo()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string jsonPath = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraMatEvents_Events.json");
+        string text = File.ReadAllText(jsonPath);
+        Assert.IsFalse(text.Contains("\"ExecuteAPOnSingleChara\""), "EraMatEvents must use apPreviews instead of legacy ExecuteAPOnSingleChara");
+        Assert.IsTrue(text.Contains("\"com_sex_eraduel_full_assault\""), "Elistella/Sophirene must use solo com_sex_eraduel_full_assault");
+        Assert.IsTrue(text.Contains("\"com_sex_eraduel_paired_caress\""), "Marfas must use paired com_sex_eraduel_paired_caress");
     }
 }

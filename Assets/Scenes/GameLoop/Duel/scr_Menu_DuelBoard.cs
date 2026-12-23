@@ -30,6 +30,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public scr_SelectableText openPhase;
 
     public RectTransform timingColumn;
+    public scr_SelectableText responseTiming;
     public scr_SelectableText playbackSpeed;
     public scr_SelectableText pauseBot;
 
@@ -98,6 +99,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     {
         victoryOverlay.gameObject.SetActive(false);
         if (animationLayer != null) animationLayer.gameObject.SetActive(true);
+        responseTiming.gameObject.SetActive(false);
         if (playbackSpeed != null) playbackSpeed.gameObject.SetActive(false);
         if (timingColumn != null) timingColumn.gameObject.SetActive(false);
         if (phaseRow != null) phaseRow.gameObject.SetActive(false);

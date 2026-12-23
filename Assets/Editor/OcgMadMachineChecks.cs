@@ -18,6 +18,7 @@ public static class OcgMadMachineChecks
         public int Doer;
         public int Counters;
         public int TargetCount;
+        public int FirstOwner;
         public int FirstTarget;
     }
 
@@ -74,6 +75,7 @@ public static class OcgMadMachineChecks
                             Doer = vals.Count > 0 ? vals[0] : 0,
                             Counters = vals.Count > 1 ? vals[1] : 0,
                             TargetCount = vals.Count > 2 ? vals[2] : 0,
+                            FirstOwner = vals.Count > 3 ? vals[3] : -1,
                             FirstTarget = vals.Count > 4 ? vals[4] : 0
                         });
                     }
@@ -351,15 +353,28 @@ Debug.ReloadFieldEnd()";
     public static void PawnAttackChecksPrimeraThresholdBeforeArousal(int attack, string trigger)
         => CheckPawnAttack(59791, trigger, attack);
 
-    static void CheckPawnAttack(int target, string trigger, int attack = 0)
+    [TestCase(1799, "legatia")]
+    [TestCase(1800, "legatia")]
+    [TestCase(1801, null)]
+    [TestCase(0, null)] // Legatia's printed 3500 ATK
+    public static void PawnAttackLegatiaUsesBothPilotsOnlyAtOrAboveThreshold(int attack, string trigger)
+        => CheckPawnAttack(15982593, trigger, attack);
+
+    [Test]
+    public static void PawnAttackRecognizesLegatiaEraOrigin()
+        => CheckPawnAttack(15982593, "legatia", 1800, 52320);
+
+    static void CheckPawnAttack(int target, string trigger, int attack = 0, int origin = 0)
     {
+        int recipient = origin == 0 ? target : origin;
         string lua = BaseHeader + $@"
-EraGenderTable[{target}]=1
+EraGenderTable[{recipient}]=1
 Debug.SetPlayerInfo(0,8000,0,0)
 Debug.SetPlayerInfo(1,8000,0,0)
 Debug.AddCard(39903,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
 local tc=Debug.AddCard({target},1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
 Debug.ReloadFieldEnd()
+if {origin}~=0 then Era.SetOrigin(tc,{origin},1) end
 if {attack}>0 then
     local e=Effect.CreateEffect(tc)
     e:SetType(EFFECT_TYPE_SINGLE)
@@ -384,7 +399,22 @@ end";
             }
             return DefaultSelect(p);
         });
-        AssertActionBeforeArousalAndCounter(hits, "duel:39903:" + trigger, target);
+        var scenes = hits.FindAll(h => h.Id.StartsWith("duel:39903:", StringComparison.Ordinal));
+        if (trigger == null)
+        {
+            Assert.IsEmpty(scenes);
+            var effects = hits.FindAll(h => h.Id == "duel:0:arousal_set" || h.Id == "duel:0:aphrodisiac_counter");
+            CollectionAssert.AreEqual(new[] { "duel:0:arousal_set", "duel:0:aphrodisiac_counter" }, effects.ConvertAll(h => h.Id));
+            Assert.AreEqual(recipient, effects[0].FirstTarget);
+            Assert.AreEqual(1, effects[1].Counters);
+        }
+        else
+        {
+            Assert.AreEqual(1, scenes.Count);
+            Assert.AreEqual(1, scenes[0].FirstOwner);
+            Assert.AreEqual(1, scenes[0].TargetCount);
+            AssertActionBeforeArousalAndCounter(hits, "duel:39903:" + trigger, recipient);
+        }
         Assert.AreEqual(39903, hits.Find(h => h.Id == "duel:0:aphrodisiac_counter").FirstTarget);
     }
 
@@ -736,6 +766,211 @@ Debug.ReloadFieldEnd()";
     }
 
     [Test]
+    public static void PrisonerContainerUsesBanishedCostBeforeProtectingAnotherCard()
+    {
+        string lua = BaseHeader + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(99665,0,0,LOCATION_SZONE,0,POS_FACEUP)
+Debug.AddCard(39904,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(38033121,1,1,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.ReloadFieldEnd()";
+        bool used = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (used) return null;
+                used = true;
+                int i = FindAct(p, 99665);
+                Assert.GreaterOrEqual(i, 0);
+                return p.Activate(i);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(1, CountList(board.Players[1].Removed, DMG));
+        Assert.IsFalse(HasHit(hits, "duel:99665:shield", out _));
+        var sequence = hits.FindAll(h => h.Id == "duel:99665:box" || h.Id == "duel:0:aphrodisiac_counter");
+        CollectionAssert.AreEqual(new[] { "duel:99665:box", "duel:0:aphrodisiac_counter" }, sequence.ConvertAll(h => h.Id));
+        Assert.AreEqual(0, sequence[0].Seat);
+        Assert.AreEqual(1, sequence[0].FirstOwner);
+        Assert.AreEqual(DMG, sequence[0].FirstTarget);
+        Assert.AreEqual(39904, sequence[1].FirstTarget);
+        Assert.AreEqual(2, sequence[1].Counters);
+    }
+
+    [Test]
+    public static void PrisonerContainerShieldsDefendingMachineBeforeBattleCounter()
+    {
+        string lua = BaseHeader.Replace("+DUEL_SIMPLE_AI", "") + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(38033121,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(99665,1,1,LOCATION_SZONE,0,POS_FACEUP)
+Debug.AddCard(39904,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()";
+        bool attacked = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand) return p.BattlePhase();
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (attacked || p.Attackers.Count == 0) return null;
+                attacked = true;
+                return p.Attack(0);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int shield = FindAct(p, 99665);
+                return attacked && shield >= 0 ? p.Chain(shield) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(attacked);
+        Assert.IsFalse(HasHit(hits, "duel:99665:box", out _));
+        var sequence = hits.FindAll(h => h.Id == "duel:99665:shield" || h.Id == "duel:0:aphrodisiac_counter");
+        CollectionAssert.AreEqual(new[] { "duel:99665:shield", "duel:0:aphrodisiac_counter" }, sequence.ConvertAll(h => h.Id));
+        Assert.AreEqual(1, sequence[0].Seat);
+        Assert.AreEqual(39904, sequence[0].FirstTarget);
+        Assert.AreEqual(39904, sequence[1].FirstTarget);
+        Assert.AreEqual(1, sequence[1].Counters);
+        Assert.IsNotNull(FindMZone(board.Players[1], 39904), "1600 ATK defender survives 2000 ATK");
+    }
+
+    // One represented female in the opponent deck and one unbound female. Production
+    // must neither move the chosen copy nor substitute an unbound body when it is absent.
+    static string ProductionHeader(bool represented) =>
+        BaseHeader.Replace("+DUEL_SIMPLE_AI", "") + (represented ? "EraCharacterTable={[38033121]=true}\n" : "EraCharacterTable={}\n") + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39905,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(38033121,1,1,LOCATION_DECK,1,POS_FACEDOWN)
+";
+
+    static void CheckProduction(OcgBoard board, List<TriggerHit> hits, string id, bool expected)
+    {
+        var production = hits.FindAll(h => h.Id == id);
+        Assert.AreEqual(expected ? 1 : 0, production.Count, id);
+        Assert.AreEqual(2, board.Players[1].DeckCount);
+        Assert.AreEqual(1, CountList(board.Players[1].Deck, DMG));
+        if (!expected) return;
+        Assert.AreEqual(0, production[0].Seat);
+        Assert.AreEqual(1, production[0].TargetCount);
+        Assert.AreEqual(1, production[0].FirstOwner);
+        Assert.AreEqual(DMG, production[0].FirstTarget);
+    }
+
+    [TestCase(2, true, true)]
+    [TestCase(1, true, true)]
+    [TestCase(2, true, false)]
+    [TestCase(2, false, true)]
+    public static void PlantBoxRefineNeedsThresholdHostAndExternalCaptive(int prior, bool host, bool captive)
+    {
+        string lua = ProductionHeader(captive) + @"
+local box=Debug.AddCard(39912,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local held=Debug.AddCard(39903,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39904,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+box:AddCounter(COUNTER_APHRODISIAC," + prior + ")" + (host ? "\nEra.MachineIntake(box,held)" : "");
+        bool used = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (used) return null;
+                used = true;
+                int i = FindAct(p, 39912);
+                Assert.GreaterOrEqual(i, 0);
+                return p.Activate(i);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(prior == 2 ? 1 : 0, CountList(board.Players[0].Hand, 39904));
+        Assert.AreEqual(host, HasHit(hits, "duel:39912:cycle", out var cycle));
+        if (host)
+        {
+            Assert.AreEqual(39903, cycle.FirstTarget);
+            Assert.AreEqual(prior + 1, cycle.Counters);
+        }
+        CheckProduction(board, hits, "duel:39912:refine", prior == 2 && host && captive);
+        if (prior == 2 && host && captive)
+            Assert.Less(hits.FindIndex(h => h.Id == "duel:39912:cycle"), hits.FindIndex(h => h.Id == "duel:39912:refine"));
+    }
+
+    [TestCase(79892, true)]
+    [TestCase(79892, false)]
+    [TestCase(39913, true)]
+    [TestCase(39913, false)]
+    public static void ProductionFollowsSuccessfulSummonOrPlacement(int card, bool captive)
+    {
+        string lua = ProductionHeader(captive) + (card == 79892
+            ? "Debug.AddCard(79892,0,0,LOCATION_SZONE,0,POS_FACEUP)"
+            : @"Debug.AddCard(39913,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(79892,0,0,LOCATION_DECK,0,POS_FACEDOWN)") + @"
+Debug.AddCard(39901,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39903,0,0,LOCATION_GRAVE,1,POS_FACEUP)
+Debug.AddCard(39904,0,0,LOCATION_GRAVE,2,POS_FACEUP)
+Debug.ReloadFieldEnd()";
+        bool used = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (used) return null;
+                used = true;
+                int i = FindAct(p, (uint)card);
+                Assert.GreaterOrEqual(i, 0);
+                return p.Activate(i);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 39913);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(1, CountMZone(board.Players[0], card == 79892 ? 39901u : 39913u));
+        Assert.AreEqual(1, CountSZone(board.Players[0], 79892));
+        Assert.IsFalse(HasHit(hits, "duel:39913:avatar", out _));
+        Assert.IsFalse(HasHit(hits, "duel:79892:customize", out _));
+        CheckProduction(board, hits, $"duel:{card}:produce", captive);
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public static void ChainHoleProductionFollowsFieldGroup(bool captive)
+    {
+        string lua = ProductionHeader(captive) + @"
+Debug.AddCard(99666,0,0,LOCATION_SZONE,0,POS_FACEUP)
+Debug.AddCard(39903,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()";
+        bool battle = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (battle) return null;
+                battle = true;
+                return p.BattlePhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand) return null;
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 99666);
+                return battle && i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(HasHit(hits, "duel:99666:spread", out var field));
+        Assert.AreEqual(39903, field.FirstTarget);
+        CheckProduction(board, hits, "duel:99666:produce", captive);
+        if (captive)
+            Assert.Less(hits.FindIndex(h => h.Id == "duel:99666:spread"), hits.FindIndex(h => h.Id == "duel:99666:produce"));
+    }
+
+    [Test]
     public static void Customize_HornetDronesKagari_RetainsRayeAndActivatingSeat()
     {
         Init();
@@ -749,18 +984,21 @@ Debug.ReloadFieldEnd()";
         uint[] draws = { 52340444, 79892, DMG };
         uint[] main = { 52340444, 79892, 39904, DMG };
         uint[] extra = { 63288573 };
-        var genders = OcgDuelHost.GenderTable(new uint[] { 52340445, 63288573, 39904 }, null);
-        using var host = new OcgDuelHost(79892, new[] { main, new[] { DMG, DMG, DMG } },
+        const uint roze = 37351133;
+        var genders = OcgDuelHost.GenderTable(new uint[] { 52340445, 63288573, 39904, roze }, null);
+        using var host = new OcgDuelHost(79892, new[] { main, new[] { DMG, DMG, roze } },
             new[] { extra, Array.Empty<uint>() }, 1, false, false, startHand: 2, genders: genders,
-            topCards: new[] { draws, null });
+            topCards: new[] { draws, new[] { DMG, DMG } });
         var snapshot = typeof(OcgDuelHost).GetMethod("CopyEventCards",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         Assert.IsNotNull(snapshot);
         int count = 0, seat = -1, action = 0;
         int originalAttack = -1;
-        int[] payload = null, records = null;
+        int[] payload = null, records = null, aroused = null;
         host.StageNotified += (id, owner, values) =>
         {
+            if (id == "duel:0:arousal_set" && values[4] == 63288573 && count == 0)
+                aroused = (int[])snapshot.Invoke(host, null);
             if (id != "duel:79892:customize") return;
             count++;
             seat = owner;
@@ -804,21 +1042,33 @@ Debug.ReloadFieldEnd()";
         Assert.IsNotNull(FindMZone(host.Board.Players[core], 63288573));
         Assert.AreEqual(1, count);
         Assert.AreEqual(0, seat);
-        CollectionAssert.AreEqual(new[] { 39904, 0, 1, core, 63288573 }, payload);
+        // JP 79892 L195–268. The target is the opponent's deck captive, not the buffed ally.
+        CollectionAssert.AreEqual(new[] { 39904, 0, 1, 1 - core, (int)roze }, payload);
+        Assert.AreEqual(1, host.Board.Players[1 - core].DeckCount);
         Assert.GreaterOrEqual(records.Length, 15);
         Assert.AreEqual(0, records[0]);
         Assert.AreEqual(39904, records[1]);
         Assert.AreEqual(1, records[5]);
         Assert.AreEqual(payload[4], records[6]);
-        Assert.AreEqual("era_duel_2000", characters[26077387]);
-        Assert.AreEqual(characters[26077387], characters[records[6]], "Kagari uses Raye's catalog identity");
+        Assert.AreEqual("era_duel_2001", characters[records[6]]);
         Assert.Greater(records[7], 0);
         Assert.AreNotEqual(records[2], records[7]);
         Assert.AreEqual(OcgEraCards.GenderFemale, records[8] & 255);
-        Assert.AreNotEqual(0, (records[8] >> 8) & 16, "Arousal precedes customize");
-        Assert.AreEqual(63288573, records[9]);
+        Assert.AreEqual(0, (records[8] >> 8) & 16, "The deck captive has no field arousal");
+        Assert.AreEqual(roze, records[9]);
+        Assert.IsNotNull(aroused, "Arousal precedes customize");
+        Assert.AreEqual(63288573, aroused[6]);
         Assert.AreEqual(-1 - core, records[10]);
-        Assert.AreEqual(records[7], records[12], "Target and field snapshot identify one physical Kagari");
+        Assert.AreEqual(63288573, records[11]);
+        Assert.AreEqual("era_duel_2000", characters[26077387]);
+        Assert.AreEqual(characters[26077387], characters[records[11]], "Kagari uses Raye's catalog identity");
+        Assert.AreEqual(aroused[7], records[12], "Arousal and field snapshot identify one physical Kagari");
+        Assert.Greater(records[12], 0);
+        Assert.AreNotEqual(records[2], records[12]);
+        Assert.AreNotEqual(records[7], records[12]);
+        Assert.AreEqual(OcgEraCards.GenderFemale, records[13] & 255);
+        Assert.AreNotEqual(0, (records[13] >> 8) & 16);
+        Assert.AreEqual(63288573, records[14]);
 
         var kagari = FindMZone(host.Board.Players[core], 63288573);
         Assert.Greater(originalAttack, 0);
@@ -855,6 +1105,77 @@ Debug.ReloadFieldEnd()";
             host.Reply(host.Prompt.Pass());
         Assert.AreEqual(OcgPromptKind.BattleCommand, host.Prompt.Kind);
         Assert.IsTrue(host.Prompt.Attackers.Exists(a => a.Card.Code == 63288573));
+    }
+
+    [TestCase(1000, true)]
+    [TestCase(1000, false)]
+    [TestCase(8000, true)]
+    public static void BattleResolvesBeforeDarkVictory(int life, bool defender)
+    {
+        Init();
+        uint[] first = { DMG, DMG, DMG };
+        uint[] second = { 39901, 39901, 39901 };
+        using var host = new OcgDuelHost(39901, new[] { first, second },
+            new[] { Array.Empty<uint>(), Array.Empty<uint>() }, 0, false, false,
+            lp: life, startHand: 1, dark: true, genders: new Dictionary<int, int> { [(int)DMG] = 1 });
+        int revivals = 0;
+        host.StageNotified += (id, seat, values) =>
+        {
+            if (id == "duel:39901:revive") revivals++;
+        };
+        host.Advance();
+        if (defender)
+            Assert.IsTrue(host.DebugMoveCard(0, OcgLocation.Hand, 0, 0, OcgLocation.MZone, 0, OcgPosition.FaceUpAttack));
+        host.Reply(host.Prompt.EndPhase());
+        Assert.AreEqual(1, host.PromptSeat);
+        Assert.IsTrue(host.DebugMoveCard(1, OcgLocation.Hand, 0, 1, OcgLocation.MZone, 0, OcgPosition.FaceUpAttack));
+        host.Reply(host.Prompt.BattlePhase());
+        Assert.AreEqual(OcgPromptKind.BattleCommand, host.Prompt.Kind);
+        host.Reply(host.Prompt.Attack(0));
+        bool checkedTrigger = false;
+        for (int i = 0; i < 30 && host.AwaitingHuman && host.Prompt.Kind != OcgPromptKind.BattleCommand; i++)
+        {
+            if (!checkedTrigger && defender && host.FirstWinner >= 0)
+            {
+                var save = host.CreateSave();
+                Assert.IsTrue(save.victoryPending);
+                using var restored = OcgDuelHost.Restore(save);
+                Assert.IsFalse(restored.RestoreFailed, restored.Error);
+                Assert.IsTrue(restored.AwaitingHuman);
+                ResolveBattlePrompts(restored);
+                Assert.IsTrue(restored.VictoryPending);
+                save.victoryPending = false; // Already continued in an older version.
+                using var continued = OcgDuelHost.Restore(save);
+                Assert.IsFalse(continued.RestoreFailed, continued.Error);
+                ResolveBattlePrompts(continued);
+                Assert.IsFalse(continued.VictoryPending);
+                Assert.IsTrue(continued.AwaitingHuman);
+                checkedTrigger = true;
+            }
+            host.Reply(DefaultSelect(host.Prompt));
+        }
+        Assert.AreEqual(defender && life == 1000, checkedTrigger);
+        int end = host.Log.FindIndex(e => e.Kind == OcgMsg.DamageStepEnd);
+        Assert.GreaterOrEqual(end, 0, host.Error);
+        Assert.AreEqual(defender ? 1 : 0, revivals);
+        Assert.AreEqual(life == 1000, host.VictoryPending);
+        if (life == 1000)
+        {
+            Assert.AreEqual(1, host.FirstWinner);
+            Assert.Greater(host.Log.FindIndex(e => e.Kind == OcgMsg.WinIntercepted), end);
+            host.ContinueAfterVictory();
+            Assert.AreEqual(1, host.Log.FindAll(e => e.Kind == OcgMsg.WinIntercepted).Count);
+            Assert.AreEqual(defender ? 1 : 0, revivals);
+        }
+        Assert.IsTrue(host.AwaitingHuman, host.Error);
+        Assert.AreEqual(OcgPromptKind.BattleCommand, host.Prompt.Kind);
+    }
+
+    static void ResolveBattlePrompts(OcgDuelHost host)
+    {
+        for (int i = 0; i < 30 && host.AwaitingHuman && host.Prompt.Kind != OcgPromptKind.BattleCommand; i++)
+            host.Reply(DefaultSelect(host.Prompt));
+        Assert.IsTrue(host.Log.Exists(e => e.Kind == OcgMsg.DamageStepEnd), host.Error);
     }
 
     [Test]

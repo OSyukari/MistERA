@@ -178,6 +178,7 @@
           },
           {
             "id": 29552709,
+            "eraCharacter": "era_duel_1817",
             "ocgId": 29552709,
             "eraocgId": 41817,
             "category": 16778240,
@@ -223,6 +224,7 @@
           },
           {
             "id": 36331074,
+            "eraCharacter": "era_duel_1817",
             "ocgId": 36331074,
             "eraocgId": 1817,
             "category": 4128,
@@ -278,6 +280,7 @@
           },
           {
             "id": 54455435,
+            "eraCharacter": "era_duel_1815",
             "ocgId": 54455435,
             "eraocgId": 1815,
             "category": 262144,
@@ -316,6 +319,7 @@
           },
           {
             "id": 71175527,
+            "eraCharacter": "era_duel_1818",
             "ocgId": 71175527,
             "eraocgId": 1818,
             "category": 262144,
@@ -335,6 +339,7 @@
           },
           {
             "id": 72439556,
+            "eraCharacter": "era_duel_1819",
             "ocgId": 72439556,
             "eraocgId": 1819,
             "category": 262144,
@@ -353,6 +358,7 @@
           },
           {
             "id": 76937326,
+            "eraCharacter": "era_duel_1818",
             "ocgId": 76937326,
             "eraocgId": 41818,
             "category": 570687488,
@@ -404,6 +410,7 @@
           },
           {
             "id": 84766279,
+            "eraCharacter": "era_duel_1815",
             "ocgId": 84766279,
             "eraocgId": 41815,
             "category": 1026,
@@ -448,6 +455,7 @@
           },
           {
             "id": 91449144,
+            "eraCharacter": "era_duel_1816",
             "ocgId": 91449144,
             "eraocgId": 1816,
             "category": 1280,

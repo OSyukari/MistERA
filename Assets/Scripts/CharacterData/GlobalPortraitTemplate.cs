@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -151,13 +152,14 @@ public static class GlobalPortraitTemplate
     {
         var folder = path.Substring(path.LastIndexOf('/') + 1);
         var available = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (stateKeywords.Count == 0) return available;
+        var prefix = folder + "_";
         var serializer = scr_System_Serializer.current;
         if (serializer != null)
             foreach (var pair in serializer.ShortFileAddress)
             {
-                if (pair.Key.Count(ch => ch == '/') != 2) continue;
+                if (!pair.Key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) || pair.Key.Count(ch => ch == '/') != 2) continue;
                 var root = pair.Key.Substring(0, pair.Key.IndexOf('/'));
-                if (!root.StartsWith(folder + "_", StringComparison.OrdinalIgnoreCase)) continue;
                 var state = root.Substring(folder.Length + 1);
                 if (!stateKeywords.ContainsKey(state) || !serializer.ImageFileExists(pair.Key)) continue;
                 if (pair.Value.Replace('\\', '/').IndexOf("/" + path + "/" + root + "/", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -255,10 +257,37 @@ public static class GlobalPortraitTemplate
         if (serializer.GlobalPortraitByFolder.TryGetValue(path, out var cached)) return cached;
 
         var folder = path.Substring(path.LastIndexOf('/') + 1);
+        var list = BuildFolder(serializer.GlobalPortraitTemplateJson, folder, ImageKeys(path, folder), pruneEmpty);
+        serializer.GlobalPortraitByFolder[path] = list;
+        return list;
+    }
+
+    // Only detached strings and newly constructed handlers cross the worker boundary.
+    // A stopped coroutine never publishes its result. A synchronous draw may win the race.
+    internal static System.Collections.IEnumerator WarmFolder(string path, bool pruneEmpty)
+    {
+        path = NormalizePath(path);
+        var serializer = scr_System_Serializer.current;
+        if (serializer == null || path.Length == 0 || serializer.GlobalPortraitByFolder.ContainsKey(path)) yield break;
+        var json = serializer.GlobalPortraitTemplateJson;
+        if (string.IsNullOrEmpty(json)) yield break;
+        int revision = Revision;
+        var folder = path.Substring(path.LastIndexOf('/') + 1);
+        var keys = ImageKeys(path, folder);
+        var work = Task.Run(() => BuildFolder(json, folder, keys, pruneEmpty));
+        do { yield return null; } while (!work.IsCompleted);
+        var result = work.GetAwaiter().GetResult();
+        if (serializer != null && serializer == scr_System_Serializer.current && revision == Revision &&
+            json == serializer.GlobalPortraitTemplateJson && !serializer.GlobalPortraitByFolder.ContainsKey(path))
+            serializer.GlobalPortraitByFolder.Add(path, result);
+    }
+
+    static List<PortraitManager.CharaPortrait> BuildFolder(string json, string folder, List<string> keys, bool pruneEmpty)
+    {
         // JSON string escape of the regex-escaped folder name (Regex.Escape adds backslashes, JSON needs them doubled)
         var escaped = JsonConvert.ToString(Regex.Escape(folder));
         escaped = escaped.Substring(1, escaped.Length - 2);
-        var list = JsonConvert.DeserializeObject<List<PortraitManager.CharaPortrait>>(serializer.GlobalPortraitTemplateJson.Replace(Placeholder, escaped), UtilityEX.SerializerSettings)
+        var list = JsonConvert.DeserializeObject<List<PortraitManager.CharaPortrait>>(json.Replace(Placeholder, escaped), UtilityEX.SerializerSettings)
             ?? new List<PortraitManager.CharaPortrait>();
         // template positions before pruning: every folder of the template lines up for GetMergedHandlers
         for (int h = 0; h < list.Count; h++)
@@ -268,10 +297,9 @@ public static class GlobalPortraitTemplate
             if (variants != null) for (int v = 0; v < variants.Count; v++) variants[v].templateIndex = v;
         }
 
-        ResolveImages(path, folder, list);
+        ResolveImages(keys, list);
         if (pruneEmpty) PruneEmpty(list);
         foreach (var h in list) h.isGenerated = true;
-        serializer.GlobalPortraitByFolder[path] = list;
         return list;
     }
 
@@ -351,7 +379,7 @@ public static class GlobalPortraitTemplate
     /// Resolve every variant's regexes against the image keys folder/category/file (registered as parent/dir/name) whose full path
     /// contains /path/, instead of PortraitVariant.RebuildImagePaths scanning every key per regex
     /// </summary>
-    static void ResolveImages(string path, string folder, List<PortraitManager.CharaPortrait> handlers)
+    static List<string> ImageKeys(string path, string folder)
     {
         var keys = new List<string>();
         var serializer = scr_System_Serializer.current;
@@ -369,6 +397,11 @@ public static class GlobalPortraitTemplate
             }
         }
 
+        return keys;
+    }
+
+    static void ResolveImages(List<string> keys, List<PortraitManager.CharaPortrait> handlers)
+    {
         var byPattern = new Dictionary<string, List<string>>();
         foreach (var h in handlers)
         {

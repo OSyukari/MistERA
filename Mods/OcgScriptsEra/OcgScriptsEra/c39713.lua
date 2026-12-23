@@ -63,9 +63,10 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetValue(-1500)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e1)
+		-- JP 39713 L146-162: HasPenis (>=2) -> oral service; Female (1) or other -> whole-body caress.
 		if Era.HasPenis(tc) then
 			Era.Trigger(c,"raye_service_p",tc,0,c)
-		elseif Era.IsFemale(tc) then
+		else
 			Era.Trigger(c,"raye_service_f",tc,0,c)
 		end
 		if c:IsRelateToEffect(e) then

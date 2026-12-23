@@ -2699,12 +2699,17 @@ public static class EventUtility
                 failureReason = "Invalid AP repeat count for " + config.repeatKey;
                 return false;
             }
+            string resolvedObjName = string.IsNullOrEmpty(config.objectName)
+                ? ""
+                : LocalizeDictionary.QueryThenParse(UtilityEX.ParseEventEntry(owner, config.objectName));
             var exec = new Event.EventEntry.Executor
             {
                 Type = untilClimax ? Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax
                     : Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
                 arguments = new List<string> { config.doer, config.receiver, config.com, repeat.ToString() },
-                stopAtFirstClimax = option.apSegmentLines != null
+                stopAtFirstClimax = option.apSegmentLines != null,
+                birthVolume = config.volume,
+                birthObjectName = resolvedObjName
             };
             if (untilClimax) exec.arguments.Add(config.requiredClimax);
             exec.arguments.Add(config.ignoreStatCost.ToString());
@@ -3227,6 +3232,11 @@ public static class EventUtility
                 ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
                 ap.ResolveInEvent = firstEventRound;
                 ap.AuthoredSexSceneEntry = sceneEntry;
+                if (ap is ActionPackage_Sex sexApVol)
+                {
+                    if (exec.birthVolume > 0f) sexApVol.birthVolume = exec.birthVolume;
+                    if (!string.IsNullOrEmpty(exec.birthObjectName)) sexApVol.birthObjectName = exec.birthObjectName;
+                }
                 if (isDevicePulse)
                 {
                     ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
@@ -3267,6 +3277,11 @@ public static class EventUtility
                         ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
                         ap.ResolveInEvent = firstEventRound;
                         ap.AuthoredSexSceneEntry = sceneEntry;
+                        if (ap is ActionPackage_Sex sexApVolFallback)
+                        {
+                            if (exec.birthVolume > 0f) sexApVolFallback.birthVolume = exec.birthVolume;
+                            if (!string.IsNullOrEmpty(exec.birthObjectName)) sexApVolFallback.birthObjectName = exec.birthObjectName;
+                        }
                         ConfigureEventRequest(owner, ap, acceptRound);
                         if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
                     }

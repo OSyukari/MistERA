@@ -57,11 +57,16 @@ function c39903.atkop(e,tp,eg,ep,ev,re,r,rp)
 	if bc and bc:IsRelateToBattle() and bc:IsFaceup() then
 		-- The combatant's event precedes arousal and the separate counter selection.
 		local code=Era.OriginCode(bc)
-		local action="counter"
-		if c:GetAttack()<bc:GetAttack() then action="counter_weak"
+		local action
+		if code==15982593 or code==52320 then
+			-- JP L149–313. Legatia represents Primera and Trudea together.
+			-- Snapshot the actual combatant once. A weaker Pawn skips only the scene.
+			if c:GetAttack()>=bc:GetAttack() then action="legatia" end
+		elseif c:GetAttack()<bc:GetAttack() then action="counter_weak"
 		elseif code==59791 then action="pulse_v"
-		elseif code==59792 or code==52320 then action="pulse" end
-		Era.Trigger(c,action,bc,0,c)
+		elseif code==59792 then action="pulse"
+		else action="counter" end
+		if action then Era.Trigger(c,action,bc,0,c) end
 		Era.SetAroused(bc,c,nil,false,c)
 	end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_COUNTER)

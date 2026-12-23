@@ -75,15 +75,17 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	local sc=g:GetFirst()
 	if sc and Duel.SpecialSummon(sc,0,tp,tp,false,false,POS_FACEUP_DEFENSE)>0 then
 		local c=e:GetHandler()
-		Era.Trigger(c,"summon",sc,0,c)
-		if c:IsRelateToEffect(e) and c:GetFlagEffect(id)>0
-			and Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,1,nil)
-			and Duel.SelectYesNo(tp,aux.Stringid(id,2)) then
-			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
-			local rg=Duel.SelectMatchingCard(tp,Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,1,1,nil)
-			if #rg>0 then
-				Duel.HintSelection(rg)
-				Duel.Remove(rg,POS_FACEUP,REASON_EFFECT)
+		--JP 59784 L157-167: summon violation and optional banish only run when Awakened (MZ_条達 / FlagEffect from Fiendsmith Engraver 60764609)
+		if c:IsRelateToEffect(e) and c:GetFlagEffect(id)>0 then
+			Era.Trigger(c,"summon",sc,0,c)
+			if Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,1,nil)
+				and Duel.SelectYesNo(tp,aux.Stringid(id,2)) then
+				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+				local rg=Duel.SelectMatchingCard(tp,Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,1,1,nil)
+				if #rg>0 then
+					Duel.HintSelection(rg)
+					Duel.Remove(rg,POS_FACEUP,REASON_EFFECT)
+				end
 			end
 		end
 	end

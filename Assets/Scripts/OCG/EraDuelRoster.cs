@@ -276,14 +276,14 @@ namespace MistEra.Duels
                 string name = actorSlot ? actor.CallName :
                     scr_System_Serializer.current?.MasterList?.Character_Bases?.GetByID(template)?.FullName;
                 progress?.Invoke((float)i / total, name);
-                // Let the name render before synchronous handler creation. Batch warm entries on resume.
+                // Let the name render before cold preparation. Batch warm entries on resume.
                 if (i == 0 || scr_System_CentralControl.current?.NeedsGlobalPortraitCache(template) == true ||
                     UnityEngine.Time.realtimeSinceStartupAsDouble - lastYield >= 0.016)
                 {
                     yield return null;
                     lastYield = UnityEngine.Time.realtimeSinceStartupAsDouble;
                 }
-                if (!actorSlot) scr_System_CentralControl.current.GetGlobalPortraitHandlers(template);
+                if (!actorSlot) yield return scr_System_CentralControl.current.CacheGlobalPortraitHandlers(template);
                 else if (actor != null) yield return actor.PortraitManager.CacheInternal(actor);
             }
             progress?.Invoke(1f, null);
@@ -586,18 +586,33 @@ namespace MistEra.Duels
             Func<int, CardsDB.CardInfo, Character_Trainable> generate)
         {
             foreach (var (card, key, bound) in Assignments(cards))
+                if (bound == null) PrepareActor(card, key, project, generate);
+        }
+
+        // Give the loader a checkpoint after each complete assignment without
+        // imposing a frame delay or an extra iterator on synchronous callers.
+        internal IEnumerable<int> PrepareAssignments(IEnumerable<CardsDB.CardInfo> cards,
+            Func<int, Character_Trainable> project, Func<int, CardsDB.CardInfo, Character_Trainable> generate)
+        {
+            foreach (var (card, key, bound) in Assignments(cards))
             {
-                if (bound != null) continue;
-                var actor = project(key);
-                if (actor == null)
-                {
-                    actor = generate(key, card);
-                    if (actor == null || !actor.isTemporaryActor || actor.RefID <= 0)
-                        throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
-                    owned.Add(actor.RefID);
-                }
-                automatic.Add(key, actor.RefID);
+                if (bound == null) PrepareActor(card, key, project, generate);
+                yield return key;
             }
+        }
+
+        void PrepareActor(CardsDB.CardInfo card, int key, Func<int, Character_Trainable> project,
+            Func<int, CardsDB.CardInfo, Character_Trainable> generate)
+        {
+            var actor = project(key);
+            if (actor == null)
+            {
+                actor = generate(key, card);
+                if (actor == null || !actor.isTemporaryActor || actor.RefID <= 0)
+                    throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
+                owned.Add(actor.RefID);
+            }
+            automatic.Add(key, actor.RefID);
         }
 
         internal void ResetBodies(Action<Character_Trainable> unregister)
@@ -688,6 +703,27 @@ namespace MistEra.Duels
                     var actor = Resolve(id, i);
                     if (actor == null) continue;
                     result.Add(id, ExactGender(actor));
+                    break;
+                }
+            }
+            return result;
+        }
+
+        /// <summary>Capture character baseIDs (baseTemplateID ?? BaseID) once at setup for Lua material matching.</summary>
+        public Dictionary<int, string> SnapshotCharacterBaseIds()
+        {
+            if (links == null) throw new InvalidOperationException("Configure the duel roster with the card catalog first.");
+            var result = new Dictionary<int, string>();
+            if (bindings.Count == 0 && automatic.Count == 0) return result;
+            foreach (int id in links.Keys)
+            {
+                int slots = Count(id);
+                for (int i = 0; i < slots; i++)
+                {
+                    var actor = Resolve(id, i);
+                    if (actor == null) continue;
+                    string baseId = !string.IsNullOrEmpty(actor.baseTemplateID) ? actor.baseTemplateID : actor.BaseID;
+                    if (!string.IsNullOrEmpty(baseId)) result.Add(id, baseId);
                     break;
                 }
             }

@@ -36,6 +36,18 @@ foreach ($ref in 'Cards/(11|111)[.](webp|png|jpg)','Cards/(1)[.](webp|png|jpg)',
     }
 }
 if (!$imageIndex.cache.ContainsKey('no-match') -or !$imageIndex.cache.ContainsKey('ABC')) { throw 'Cache missed a result' }
+function Assert-VariantImages([string]$entry, [string[]]$expected) {
+    $actual = @(Find-EraImage $imageIndex $entry -ExpandVariant)
+    if ($actual.Count -ne $expected.Count -or ($actual -join ',') -cne ($expected -join ',')) {
+        throw "Variant mismatch for $entry. Expected '$expected', got '$actual'"
+    }
+}
+Assert-VariantImages 'eraocg_12_portrait/12_body_[0-9]+[.](webp|png|jpg)' @(
+    'eraocg_12_portrait/12_body_1.png','eraocg_12_portrait/12_body_2.webp')
+Assert-VariantImages 'eraocg_12_portrait/12_nude_[0-9]+[.](webp|png|jpg)' @()
+Assert-VariantImages 'EraCards/(12|1|12)(_[0-9]+)?[.](webp|png|jpg)' @('EraCards/1.jpg','EraCards/12_2.webp')
+Assert-VariantImages 'Cards/(11)[.](webp|png|jpg)' @('Cards/11.png')
+foreach ($literal in 'ABC','A/x.jpg','custom/ABC/.*[.]png') { Assert-VariantImages $literal @($literal) }
 Write-Output 'Image index and cache checks passed.'
 if ($Installed) {
     # Preview real data, then simulate pending template and portrait changes in memory.
@@ -44,6 +56,12 @@ if ($Installed) {
     # Exercise a new character after all card catalogs have been scanned.
     $fallback = Get-Content (Join-Path $eraDuel 'era_duel_human_Female.json') -Raw | ConvertFrom-Json -AsHashtable
     $fresh = New-Definition 2000 $null $fallback
+    $body = $fresh.Portrait.portraitPriorityList[-1]
+    if ($body.Variants[0].PortraitVariantData -isnot [array] -or
+        $body.Variants[0].PortraitVariantData[0] -cne 'eraocg_2000_portrait/2000_body_1.webp' -or
+        $body.portrait_path -cne $body.Variants[0].PortraitVariantData[0]) {
+        throw 'Generated ordinary portrait lost its explicit variant list or fixed still'
+    }
     $baseline[$fresh.baseID] = $baseline[$fallback.baseID]
     Update-EraCharacterTemplate $fresh 2000 $characterCards[2000].Card $sheets[2000]
     if ('trait_SelfEsteem_high' -notin $fresh.Template.traits -or $fresh.Template.initialInventory.Count -ne 6) {

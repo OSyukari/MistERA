@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using CardZone = MistEra.Duels.CardZone;
 using MistEra.Duels.Ocg;
 using NUnit.Framework;
 using UnityEditor;
@@ -43,8 +44,50 @@ public static class DuelPickerChecks
         Assert.AreEqual(2, Badge(0));
     }
 
+    static void CheckMixedZoneChoices()
+    {
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var collect = typeof(scr_Menu_DuelCanvas).GetMethod("CollectOcgChoices", flags);
+        var number = typeof(scr_Menu_DuelCanvas).GetMethod("OcgPickNumber", flags);
+        var type = collect.GetParameters()[0].ParameterType.GetElementType();
+        var zone = type.GetField("zone", BindingFlags.NonPublic | BindingFlags.Instance);
+        var zones = new[] { CardZone.Monster, CardZone.Hand, CardZone.Graveyard, CardZone.BackRow, CardZone.Monster };
+        var cards = System.Array.CreateInstance(type, zones.Length);
+        for (int i = 0; i < zones.Length; i++)
+        {
+            var card = cards.GetValue(i);
+            zone.SetValue(card, zones[i]);
+            cards.SetValue(card, i);
+        }
+
+        var slots = new Dictionary<int, int> { [0] = 2, [1] = 0, [2] = 3, [3] = 1 };
+        var grid = new List<int>();
+        (bool, bool) Collect() => ((bool, bool))collect.Invoke(null, new object[] { cards, slots, grid });
+        Assert.AreEqual((true, true), Collect());
+        CollectionAssert.AreEquivalent(new[] { 0, 1, 2, 3 }, grid);
+
+        var prompt = new OcgPrompt { Kind = OcgPromptKind.SelectCard };
+        var picks = new List<int> { slots[1], slots[grid.Find(slot => slot == 3)] };
+        int Badge(int slot) => (int)number.Invoke(null, new object[] { prompt, slots[slot], picks });
+        Assert.AreEqual(2, Badge(3));
+        picks.Remove(slots[3]);
+        Collect();
+        Assert.AreEqual(0, Badge(3));
+        Assert.AreEqual(1, Badge(1));
+
+        slots.Remove(1);
+        slots.Remove(2);
+        Assert.AreEqual((true, false), Collect());
+        Assert.IsEmpty(grid);
+        slots.Clear();
+        slots.Add(2, 0);
+        Assert.AreEqual((false, true), Collect());
+        CollectionAssert.AreEqual(new[] { 2 }, grid);
+    }
+
     public static void Run()
     {
+        CheckMixedZoneChoices();
         CheckPickNumbers();
         var template = AssetDatabase.LoadAssetAtPath<prefab_DuelCardView>(
             "Assets/Scenes/GameLoop/Duel/Card/DuelCardView.prefab");

@@ -357,6 +357,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void CollectDuelCards(DuelDecks.Entry first, DuelDecks.Entry second)
     {
         duelCards.Clear();
+        CardsDB.CardInfo trudea = null;
         var seen = new HashSet<int>();
         var active = new HashSet<int>();
         var archetypes = new HashSet<string>();
@@ -374,11 +375,16 @@ public abstract partial class scr_Menu_DuelCanvas
             // Preserve player-first catalog order when several cards share a character.
             foreach (var card in DuelCatalog.Current.AllCards)
             {
+                if (card.id == 42493140) trudea = card;
                 bool generated = (card.type == "Token" && card.tags?.Contains("E.R.A") == true && archetypes.Contains(card.archetype)) ||
                     (card.id >= 79840 && card.id <= 79848 && archetypes.Contains("狂逝の機械"));
                 if ((active.Contains(card.id) || generated) && seen.Add(card.id)) duelCards.Add(card);
             }
         }
+        // Legatia's 39903 scene also calls Trudea by character number. Prepare
+        // her through the usual binding and practice-copy path, even off deck.
+        if (seen.Contains(39903) && seen.Contains(15982593) && !seen.Contains(42493140) && trudea != null)
+            duelCards.Add(trudea);
     }
 
     private string PracticeOpponentName => selectedBot < 0 ? DuelText("bot") : practiceBots[selectedBot].name;
@@ -468,11 +474,9 @@ public abstract partial class scr_Menu_DuelCanvas
                 hints.AddRange(created);
             }
         }
-        System.Action start = null;
+        System.Func<System.Collections.IEnumerator> start = null;
         if (ready && !blocked && canStart && (onlineRandom || practice || opponent != null))
-            start = randomDeck
-                ? (System.Action)(() => PrepareRandomDuel(first, dark))
-                : () => PrepareDuel(first, second, practice, dark);
+            start = () => PrepareDuel(first, second, randomDeck, practice, dark);
         BindButton(setup.settings.settingsRoot, setup.settings.startDuelButton, DuelText(blocked ? "ongoing" : "start"),
             start == null ? null : () => OpenBoard(opener, prefab_Setup, practice, this, start),
             string.Join("\n", hints), conflict: blocked);
@@ -565,97 +569,131 @@ public abstract partial class scr_Menu_DuelCanvas
         ShowDuelPage(DuelPage.Setup);
     }
 
-    private void PrepareRandomDuel(DuelDecks.Entry first, bool dark)
+    private System.Collections.IEnumerator PrepareDuel(DuelDecks.Entry first, DuelDecks.Entry second,
+        bool randomDeck, bool practice, bool dark)
     {
         var campaign = scr_System_CampaignManager.current;
-        if (campaign.ActiveOcgDuelHost != null) return;
+        if (campaign.ActiveOcgDuelHost != null) yield break;
+        var player = campaign.Player;
+        var roster = duelRoster;
+        bool SameRoster() => campaign != null && campaign == scr_System_CampaignManager.current &&
+            player != null && campaign.Player == player && duelRoster == roster;
+        bool CanContinue() => SameRoster() && campaign.ActiveOcgDuelHost == null && this != null && !closing;
+
+        const double budget = 0.004;
+        double deadline = Time.realtimeSinceStartupAsDouble + budget;
+        scr_System_LoadingScreen.DuelStage("deck library");
         duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
-        if (first == null || !first.Playable(duelRule, duelBan) || SelectedDeck(0)?.json != first.json || !CanStartOcgDuelDeck(first))
+        if (first == null || !first.Playable(duelRule, duelBan) || SelectedDeck(0)?.json != first.json ||
+            (randomDeck ? !CanStartOcgDuelDeck(first) :
+                second == null || !second.Playable(duelRule, duelBan) || SelectedDeck(1)?.json != second.json))
         {
             library = null;
             libraryCards.Clear();
             ShowDuelPage(DuelPage.Setup);
-            return;
+            yield break;
         }
-        var tDeck = TournamentDecks.PickRandom(isSupported: MistEra.Duels.Ocg.OcgDuelHost.Supports);
-        if (tDeck == null)
+        if (Time.realtimeSinceStartupAsDouble >= deadline)
+        {
+            yield return null;
+            if (!CanContinue()) yield break;
+            deadline = Time.realtimeSinceStartupAsDouble + budget;
+        }
+
+        scr_System_LoadingScreen.DuelStage("opponent");
+        var tournament = randomDeck ? TournamentDecks.PickRandom(isSupported: MistEra.Duels.Ocg.OcgDuelHost.Supports) : null;
+        if (randomDeck && tournament == null)
         {
             ShowDuelPage(DuelPage.Setup);
-            return;
+            yield break;
         }
         var opponent = SetupOpponent();
-        if (opponent == null && (practice ? selectedBot >= 0 : !Session.onlineRandomOpponent)) return;
-        string firstJson = first.MatchJson(duelRule);
-        decks[0] = DuelCatalog.Current.FromJson(firstJson);
-        decks[1] = null;
-        CollectDuelCards(first, null);
-        duelRoster.BindDuelist(0, duelPlayer.RefID);
-        duelRoster.BindDuelist(1, opponent?.RefID ?? -1);
+        if (opponent == null && (practice ? selectedBot >= 0 : !randomDeck || !Session.onlineRandomOpponent)) yield break;
+        if (Time.realtimeSinceStartupAsDouble >= deadline)
+        {
+            yield return null;
+            if (!CanContinue()) yield break;
+            deadline = Time.realtimeSinceStartupAsDouble + budget;
+        }
+        scr_System_LoadingScreen.DuelStage("deck validation");
+        var catalog = DuelCatalog.Current;
+        catalog.ReadPlayableJson(first.MatchJson(duelRule));
+        if (!randomDeck) catalog.ReadPlayableJson(second.MatchJson(duelRule));
+        if (!randomDeck && !CanStartOcgDuel(first, second))
+        {
+            ShowDuelPage(DuelPage.Setup);
+            yield break;
+        }
+        scr_System_LoadingScreen.DuelStage("deck actors");
+        CollectDuelCards(first, randomDeck ? null : second);
+        roster.BindDuelist(0, duelPlayer.RefID);
+        roster.BindDuelist(1, opponent?.RefID ?? -1);
+        bool started = false;
         try
         {
-            duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
-            Session.SetParticipantsAwake(campaign, true);
-            if (TryStartOcgDuelWithOpponentDeck(first, tDeck.main, tDeck.extra,
-                !practice && Session.onlineRandomOpponent ? tDeck.DisplayName : null, practice, dark, opponent))
+            if (Time.realtimeSinceStartupAsDouble >= deadline)
             {
-                duelPage = DuelPage.Match;
-                return;
+                yield return null;
+                if (!CanContinue()) yield break;
+                deadline = Time.realtimeSinceStartupAsDouble + budget;
             }
-            Session.SetParticipantsAwake(campaign, false);
-            duelRoster.Release(campaign.RemoveDuelActor);
-        }
-        catch
-        {
-            Session.SetParticipantsAwake(campaign, false);
-            duelRoster.Release(campaign.RemoveDuelActor);
-            throw;
-        }
-        ShowDuelPage(DuelPage.Setup);
-    }
+            scr_System_LoadingScreen.DuelStage("roster");
+            foreach (var key in roster.PrepareAssignments(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary))
+            {
+                if (Time.realtimeSinceStartupAsDouble < deadline) continue;
+                yield return null;
+                if (!CanContinue()) yield break;
+                deadline = Time.realtimeSinceStartupAsDouble + budget;
+            }
 
-    private void PrepareDuel(DuelDecks.Entry first, DuelDecks.Entry second, bool practice, bool dark)
-    {
-        var campaign = scr_System_CampaignManager.current;
-        if (campaign.ActiveOcgDuelHost != null) return;
-        duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
-        if (!first.Playable(duelRule, duelBan) || !second.Playable(duelRule, duelBan) ||
-            SelectedDeck(0)?.json != first.json || SelectedDeck(1)?.json != second.json)
-        {
-            library = null;
-            libraryCards.Clear();
-            ShowDuelPage(DuelPage.Setup);
-            return;
-        }
-        var opponent = SetupOpponent();
-        if (opponent == null && (!practice || selectedBot >= 0)) return;
-        string firstJson = first.MatchJson(duelRule), secondJson = second.MatchJson(duelRule);
-        decks[0] = DuelCatalog.Current.FromJson(firstJson);
-        decks[1] = DuelCatalog.Current.FromJson(secondJson);
-        if (CanStartOcgDuel(first, second))
-        {
-            CollectDuelCards(first, second);
-            duelRoster.BindDuelist(0, duelPlayer.RefID);
-            duelRoster.BindDuelist(1, opponent?.RefID ?? -1);
-            try
+            Session.SetParticipantsAwake(campaign, true);
+            if (Time.realtimeSinceStartupAsDouble >= deadline)
             {
-                duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
-                Session.SetParticipantsAwake(campaign, true);
-                if (TryStartOcgDuel(first, second, practice, dark, opponent))
+                yield return null;
+                if (!CanContinue()) yield break;
+            }
+            scr_System_LoadingScreen.DuelStage("engine");
+            var create = randomDeck
+                ? PrepareTournamentHost(first, tournament.main, tournament.extra,
+                    !practice && Session.onlineRandomOpponent ? tournament.DisplayName : null, practice, dark, opponent)
+                : PrepareOcgHost(first, second, practice, dark, opponent);
+            if (create != null)
+            {
+                var work = System.Threading.Tasks.Task.Run(create);
+                bool claimed = false;
+                try
                 {
-                    duelPage = DuelPage.Match;
-                    return;
+                    while (!work.IsCompleted) yield return null;
+                    if (!CanContinue()) yield break;
+                    scr_System_LoadingScreen.DuelStage("engine first step");
+                    var host = work.GetAwaiter().GetResult();
+                    claimed = true;
+                    started = StartOcgHost(host);
                 }
-                Session.SetParticipantsAwake(campaign, false);
-                duelRoster.Release(campaign.RemoveDuelActor);
+                finally
+                {
+                    // The native constructor cannot be cancelled midway. Release an
+                    // abandoned handle without installing it in a different campaign.
+                    if (!claimed) _ = work.ContinueWith(done =>
+                    {
+                        if (done.IsFaulted) _ = done.Exception;
+                        else if (!done.IsCanceled) done.Result.Dispose();
+                    }, System.Threading.Tasks.TaskScheduler.Default);
+                }
             }
-            catch
+            if (started) duelPage = DuelPage.Match;
+        }
+        finally
+        {
+            // Disposal also aborts an interrupted load. RefIDs can be reused in
+            // another campaign, so never look up the old roster there.
+            if (!started && SameRoster() && campaign.ActiveOcgDuelHost == null)
             {
                 Session.SetParticipantsAwake(campaign, false);
-                duelRoster.Release(campaign.RemoveDuelActor);
-                throw;
+                roster.Release(campaign.RemoveDuelActor);
             }
         }
-        ShowDuelPage(DuelPage.Setup);
+        if (!started) ShowDuelPage(DuelPage.Setup);
     }
 
     private class DuelButton : ButtonValidator, I_ButtonClickable

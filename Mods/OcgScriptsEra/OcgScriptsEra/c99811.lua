@@ -50,7 +50,8 @@ function s.desop(e,tp,eg,ep,ev,re,r,rp)
 	if not c:IsRelateToEffect(e) then return end
 	local tc=Duel.GetFirstTarget()
 	if tc and tc:IsRelateToEffect(e) and Duel.Destroy(tc,REASON_EFFECT)>0 then
-		Era.Trigger(c,"orgasm_laser",tc,0,Era.ASkyStrikerDoer(tp,c,tc))
+		-- JP 99811 L117-120: solo EROTIC_MOVE("絶頂光線", target, -1, 300).
+		Era.Trigger(c,"orgasm_laser",tc,0,c)
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 		local g=Duel.SelectMatchingCard(tp,s.tgfilter,tp,LOCATION_DECK,0,1,1,nil)
 		if #g>0 then

@@ -94,6 +94,8 @@ function c99666.sprop(e,tp,eg,ep,ev,re,r,rp)
 	end
 	if #g>0 then
 		Era.Trigger(c,"spread",g,0,doer)
+		-- JP L219–299. Field statuses precede the independent captive.
+		Era.MachineProduction(c,tp,"produce",doer)
 	end
 end
 function c99666.doncost(e,tp,eg,ep,ev,re,r,rp,chk)

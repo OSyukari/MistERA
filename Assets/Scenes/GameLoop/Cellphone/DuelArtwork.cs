@@ -100,20 +100,21 @@ namespace MistEra.Duels
             }
         }
 
-        Dictionary<string, string> ModFiles(string folder, string[] extensions)
+        Dictionary<string, string> ModFiles(string folder, string[] extensions) =>
+            IndexModFiles(folder, extensions, scr_System_Serializer.current?.AssetPacks, scr_System_Serializer.current?.Mods);
+
+        Dictionary<string, string> IndexModFiles(string folder, string[] extensions, IList<AssetPackInfo> packs, IList<ModInfo> mods)
         {
             string cacheKey = folder + "|" + string.Join(",", extensions);
             if (modFolders.TryGetValue(cacheKey, out var found)) return found;
             var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var ranks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            var packs = scr_System_Serializer.current?.AssetPacks;
             for (int i = 0; packs != null && i < packs.Count; i++)
             {
                 var pack = packs[i];
                 if (pack == null || !pack.enabled || string.IsNullOrEmpty(pack.folderPath)) continue;
                 ScanArtDirectory(new DirectoryInfo(Path.Combine(pack.folderPath, folder)), extensions, null, files, ranks);
             }
-            var mods = scr_System_Serializer.current?.Mods;
             for (int i = 0; mods != null && i < mods.Count; i++)
             {
                 var mod = mods[i];
@@ -188,11 +189,13 @@ namespace MistEra.Duels
             }
         }
 
-        Dictionary<int, int[]> PrintList()
+        Dictionary<int, int[]> PrintList() =>
+            IndexPrints(scr_System_Serializer.current?.AssetPacks, scr_System_Serializer.current?.Mods);
+
+        Dictionary<int, int[]> IndexPrints(IList<AssetPackInfo> packs, IList<ModInfo> mods)
         {
             if (printList != null) return printList;
             printList = new Dictionary<int, int[]>();
-            var packs = scr_System_Serializer.current?.AssetPacks;
             for (int i = 0; packs != null && i < packs.Count; i++)
             {
                 var pack = packs[i];
@@ -200,7 +203,6 @@ namespace MistEra.Duels
                 var file = new FileInfo(Path.Combine(pack.folderPath, "Cards", "prints.json"));
                 if (file.Exists) MergePrintListFile(file, printList);
             }
-            var mods = scr_System_Serializer.current?.Mods;
             if (mods == null) return printList;
             // Later mods take precedence, as with the images themselves.
             for (int i = 0; i < mods.Count; i++)
@@ -626,6 +628,76 @@ namespace MistEra.Duels
         }
 
         public Sprite Back() => FrameSprite(Path.Combine("Frames", "Back"));
+
+        internal void TakeLoadingBack(DuelArtwork overlay)
+        {
+            var key = Path.Combine("Frames", "Back");
+            if (overlay.frames.TryGetValue(key, out var back) && frames.TryAdd(key, back))
+                overlay.frames.Remove(key);
+        }
+
+        // The first visible hand otherwise enumerates the entire art library and parses prints.json
+        // during its first draw. Snapshot on the main thread, including independent exclusion counters.
+        internal System.Collections.IEnumerator WarmBoardFrames()
+        {
+            var serializer = scr_System_Serializer.current;
+            if (serializer == null) yield break;
+            int gen = generation;
+            var packs = new List<AssetPackInfo>();
+            foreach (var pack in serializer.AssetPacks)
+                if (pack != null && pack.enabled)
+                    packs.Add(new AssetPackInfo { enabled = true, folderPath = pack.folderPath });
+            var mods = new List<ModInfo>();
+            foreach (var mod in serializer.Mods)
+            {
+                if (!mod.enabled) continue;
+                var copy = new ModInfo { enabled = true, assetPacksPath = mod.assetPacksPath };
+                foreach (var pattern in mod.excludes)
+                    copy.excludes.Add(ModPathPattern.Parse(pattern.source, pattern.optionKey));
+                mods.Add(copy);
+            }
+            var names = new List<string> { Path.Combine("Frames", "Back") };
+            foreach (CardAttribute attr in Enum.GetValues(typeof(CardAttribute)))
+                if (attr != CardAttribute.None) names.Add(Path.Combine("Attributes", attr.ToString()));
+
+            // No Unity objects are created by this worker. A cancelled load can discard the result.
+            var scan = Task.Run(() =>
+            {
+                var index = new DuelArtwork();
+                index.IndexModFiles("Cards", Extensions, packs, mods);
+                index.IndexModFiles("Cards", VideoExtensions, packs, mods);
+                index.IndexModFiles(EraFolder, Extensions, packs, mods);
+                index.LocalFiles(Path.Combine("Picture", "Art"), ".jpg");
+                index.LocalFiles(Path.Combine("Video", "Art"), ".mp4");
+                index.IndexPrints(packs, mods);
+                var paths = new Dictionary<string, string>();
+                foreach (var name in names) paths[name] = FindMod("Cards", name, mods, packs, Extensions);
+                return (index, paths);
+            });
+            while (!scan.IsCompleted) yield return null;
+            var result = scan.GetAwaiter().GetResult();
+            using var staging = result.index;
+            if (gen != generation || serializer != scr_System_Serializer.current) yield break;
+            foreach (var pair in staging.modFolders) modFolders.TryAdd(pair.Key, pair.Value);
+            foreach (var pair in staging.localFolders) localFolders.TryAdd(pair.Key, pair.Value);
+            printList ??= staging.printList;
+
+            // Reuse the normal background decoders. Only transfer ownership of completed sprites.
+            foreach (var pair in result.paths)
+            {
+                if (frames.ContainsKey(pair.Key)) continue;
+                if (pair.Value == null) frames.Add(pair.Key, null);
+                else staging.RequestFile(pair.Value, 0, (_, sprite) =>
+                {
+                    if (frames.TryAdd(pair.Key, sprite)) staging.sprites.Remove(pair.Value);
+                });
+            }
+            while (staging.inFlight.Count != 0 && gen == generation)
+            {
+                staging.PumpAsync(out _, 2);
+                if (staging.inFlight.Count != 0) yield return null;
+            }
+        }
 
         // Attribute emblems and sleeves are shared across all pooled tiles.
         Sprite FrameSprite(string name)

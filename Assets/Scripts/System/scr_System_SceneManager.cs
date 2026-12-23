@@ -57,10 +57,14 @@ public class scr_System_SceneManager : MonoBehaviour
     /// <returns></returns>
     public RectTransform LoadCanvasIntoScene(scr_Menu from, scr_Menu prefab)
     {
-        var targetPrefab = Instantiate(prefab);
-        targetCanvas = targetPrefab.SelfRect;
+        var instance = Instantiate(prefab);
+        PositionCanvas(from, instance);
+        return RegisterCanvas(instance);
+    }
 
-        var scr_menu = targetCanvas.GetComponent<scr_Menu>();
+    internal static void PositionCanvas(scr_Menu from, scr_Menu targetPrefab)
+    {
+        var targetCanvas = targetPrefab.SelfRect;
 
         var selfRect = from.ParentCanvas != null ? from.ParentCanvas.PanelAnchor : from.m_Canvas.GetComponent<RectTransform>();
         targetCanvas.SetParent(selfRect, false);
@@ -70,8 +74,12 @@ public class scr_System_SceneManager : MonoBehaviour
         targetCanvas.offsetMin = Vector2.zero;
         targetCanvas.offsetMax = Vector2.zero;
 
-        if (scr_menu != null) scr_menu.ParentCanvas = from.ParentCanvas;
+        targetPrefab.ParentCanvas = from.ParentCanvas;
+    }
 
+    internal RectTransform RegisterCanvas(scr_Menu instance)
+    {
+        targetCanvas = instance.SelfRect;
         canvasList.Add(targetCanvas);
         return targetCanvas;
     }

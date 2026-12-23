@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39760_living_part",
+        "_comment": "JP 39760 L110-125 (opponent End Phase while banished). Solo living_part (intensity 200 -> 3 segments, repeat 9) on stored OriginCode target only; unlinked generic 39760 flavor text (L120-122) has no EROTIC_MOVE and is omitted.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,7 +17,7 @@
       },
       {
         "ID": "EraDuel_59760_living_part",
-        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
+        "_comment": "N1. JP 59760 L181-199 (awake reaction; 39600 adapted to 39760 Power Cell). Keep each linked cell's own AP budget (intensity 200 -> 3 segments, repeat 9). Framing bits suppress duplicate opening text. Unlinked cells do not consume either position.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -33,7 +34,7 @@
       },
       {
         "ID": "EraDuel_59761_living_part",
-        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
+        "_comment": "N1. JP 59761 L207-225 (awake reaction; 39600 adapted to 39760 Power Cell). Keep each linked cell's own AP budget (intensity 200 -> 3 segments, repeat 9). Framing bits suppress duplicate opening text. Unlinked cells do not consume either position.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -50,7 +51,7 @@
       },
       {
         "ID": "EraDuel_59762_living_part",
-        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
+        "_comment": "N1. JP 59762 L177-196 (awake reaction; 39600 adapted to 39760 Power Cell). Keep each linked cell's own AP budget (intensity 200 -> 3 segments, repeat 9). Framing bits suppress duplicate opening text. Unlinked cells do not consume either position.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -67,6 +68,7 @@
       },
       {
         "ID": "EraDuel_79760_torture_process",
+        "_comment": "JP 79760 L117-142 (GY ignition converting opp banished females to 39760). Solo torture (intensity 400 -> 4 segments, repeat 12) per converted defined target.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -80,6 +82,7 @@
       },
       {
         "ID": "EraDuel_79761_torture_process",
+        "_comment": "JP 79761 L132-157 (GY ignition converting opp banished females to 39760). Solo torture (intensity 400 -> 4 segments, repeat 12) per converted defined target.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -93,6 +96,7 @@
       },
       {
         "ID": "EraDuel_99760_torture_process",
+        "_comment": "JP 99760 L138-167 (Main Phase capture converting opp field/GY female to 39761). Solo torture (intensity 500 -> 5 segments, repeat 15) on captured defined target.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -106,7 +110,7 @@
       },
       {
         "ID": "EraDuel_99761_living_part",
-        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
+        "_comment": "N1. JP 99761 L142-170 (GY repair; 39600 adapted to 39760 Power Cell). Keep each linked cell's own AP budget (intensity 200 -> 3 segments, repeat 9). Framing bit skipClosing suppresses duplicate repair closing until the last linked cell. Unlinked cells do not consume either position.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

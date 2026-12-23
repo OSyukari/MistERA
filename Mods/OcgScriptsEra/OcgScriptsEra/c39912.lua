@@ -93,6 +93,9 @@ function c39912.cycop(e,tp,eg,ep,ev,re,r,rp)
 	if host then Era.Trigger(c,"cycle",host,c:GetCounter(COUNTER_APHRODISIAC),c) end
 	local ct=c:GetCounter(COUNTER_APHRODISIAC)
 	if ct>=3 and c:RemoveCounter(tp,COUNTER_APHRODISIAC,ct,REASON_EFFECT) then
+		-- JP L475–534. A second body supplies the three laser rounds. No candidate
+		-- suppresses only the scene, preserving the existing counter payment and draw.
+		if host then Era.MachineProduction(c,tp,"refine") end
 		Duel.Draw(tp,1,REASON_EFFECT)
 	end
 end

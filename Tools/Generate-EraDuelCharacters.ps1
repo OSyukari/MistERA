@@ -20,7 +20,8 @@ Definitions come from Tools/Templates/EraDuelCharacter.json. A string that is ex
 A value that is missing (no icon, say) removes the property or list item that uses it.
 An image handler in Portrait.portraitPriorityList whose images are all missing is removed, resolved the way
 the game does (exact address, else folder, else regex over image addresses), so a character without DUEL
-art gets no empty handler.
+art gets no empty handler. Ordinary numbered portraits and card-art fallbacks are emitted as explicit
+image addresses. Rerun -RefreshPortraitsOnly after installing, replacing or removing those images.
 
 Cards name their character with "eraCharacter" (the character's baseID); characters never claim cards.
 Normal generation refreshes existing Portrait blocks and applies character rules to new definitions.
@@ -419,6 +420,16 @@ function New-Definition([int]$number, $icon, $fallback) {
                     if ($null -ne $fixed) { break }
                 }
                 if ($null -ne $fixed) { $last['portrait_path'] = $fixed }
+            }
+            # Expand only after the template's skip rules and still selection have run.
+            foreach ($handler in $kept) {
+                if (!$handler.Contains('Variants') -or !([string]$handler['$type']).StartsWith('PortraitManager+CharaPortrait_Image,')) { continue }
+                foreach ($variant in $handler.Variants) {
+                    if (!$variant.Contains('PortraitVariantData')) { continue }
+                    $variant.PortraitVariantData = @(foreach ($entry in $variant.PortraitVariantData) {
+                        Find-EraImage $imageIndex $entry -ExpandVariant
+                    })
+                }
             }
             $definition.Portrait.portraitPriorityList = $kept
         } else { $definition.Portrait.Remove('portraitPriorityList') }

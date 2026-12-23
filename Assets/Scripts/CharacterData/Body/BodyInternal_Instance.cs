@@ -2120,10 +2120,12 @@ public class BodyInternal_Instance : I_TraceHolder
         }
     }
 
+    [JsonIgnore] public string customDisplayName = "";
     [JsonIgnore] public string DisplayName
     {
         get
         {
+            if (!string.IsNullOrEmpty(customDisplayName)) return customDisplayName;
             if (sourceItemRef >= 0)
             {
                 var item = Owner?.Body?.ResolveEquip(sourceItemRef)

@@ -16,6 +16,7 @@ namespace MistEra.Duels.Ocg
         public int level, atk, def, linkRating, linkMarkers, scale;
         public bool tuner;
         public bool hasCharacter;           // assigned character, authored link or imported source link
+        public string characterBaseId;      // assigned eraCharacter baseID (e.g. "era_duel_1880")
     }
 
     // Converts catalog cards (strings) into core card rows (bit fields), and maps catalog tags to set codes
@@ -361,6 +362,7 @@ namespace MistEra.Duels.Ocg
                         tuner = t["tuner"]?.Value<bool>() ?? false,
                         hasCharacter = !string.IsNullOrEmpty((string)t["eraCharacter"]) ||
                             t["eraLinks"] is JArray { Count: > 0 } || t["eraSourceLinks"] is JArray { Count: > 0 },
+                        characterBaseId = (string)t["eraCharacter"],
                     };
                 }
             }

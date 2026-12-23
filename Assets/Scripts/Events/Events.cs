@@ -453,6 +453,9 @@ public class EventAPPreview
     public int repeat = 1;
     // Optional event-local repeat count for actions sampled across several rounds.
     public string repeatKey;
+    // Optional physical volume in ml and display name for volume-scaled actions such as pseudo-birth (<= 0 / empty falls back to active baby or racial foetus).
+    public float volume = 0f;
+    public string objectName = "";
     public string requiredClimax = "";
     /// <summary>"grant" grants missing permissions, "skip" elides the checks and "request" asks normally.
     /// Executable options default to normal requests. For preview-only options this describes the scripted executor.</summary>
@@ -922,6 +925,8 @@ public class Event : I_SerializationCallbackReceiver
         public class Executor
         {   // handle a single result
             [JsonIgnore] internal bool stopAtFirstClimax;
+            [JsonIgnore] internal float birthVolume;
+            [JsonIgnore] internal string birthObjectName;
             public List<Condition> conditions = new List<Condition>();
             public ExecutionType Type = ExecutionType.None;
             public List<string> arguments = new List<string>();

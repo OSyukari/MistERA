@@ -579,6 +579,62 @@
             }
           ]
         }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_eraduel_pseudo_contraction",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_gen_contraction_1", "pd_era_gen_contraction_2", "pd_era_gen_contraction_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_eraduel_pseudo_contraction_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_gen_contraction_climax_1", "pd_era_gen_contraction_climax_2", "pd_era_gen_contraction_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_eraduel_pseudo_birth",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_gen_birth_1", "pd_era_gen_birth_2", "pd_era_gen_birth_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_eraduel_pseudo_birth_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_gen_birth_climax_1", "pd_era_gen_birth_climax_2", "pd_era_gen_birth_climax_3"]
+            }
+          ]
+        }
       }
     ]
   },
@@ -692,7 +748,19 @@
         "pd_era_gen_aphro_3": "「不行……脑子昏沉沉的……下面自己不停在流水……快停下……！」",
         "pd_era_gen_aphro_climax_1": "「啊——♥不行……只是中了媚毒，身体就自己发抖高潮了……呜啊！」",
         "pd_era_gen_aphro_climax_2": "「呜呜♥好热……胸口和下面一起痉挛去了……完全忍不住……！」",
-        "pd_era_gen_aphro_climax_3": "「去了♥全身都在烧……被媚毒逼到失神高潮了……腿站不稳了……♥」"
+        "pd_era_gen_aphro_climax_3": "「去了♥全身都在烧……被媚毒逼到失神高潮了……腿站不稳了……♥」",
+        "pd_era_gen_contraction_1": "「唔……！小腹一阵阵抽紧……里面像有什么东西正在往下挤……！」",
+        "pd_era_gen_contraction_2": "「哈啊、哈啊……子宫不停收缩……又痛又麻，全身都使不上力气了……！」",
+        "pd_era_gen_contraction_3": "「不要……宫缩越来越密了……产道被撑得发烫发酸……呜呜！」",
+        "pd_era_gen_contraction_climax_1": "「啊——♥不行！光是宫缩的挤压就让我忍不住痉挛去了……！」",
+        "pd_era_gen_contraction_climax_2": "「呜啊♥怎么回事……阵痛和快感混在一起……下面喷水高潮了……！」",
+        "pd_era_gen_contraction_climax_3": "「去了♥还没生出来就被宫缩逼到高潮了……脑子一片空白……！」",
+        "pd_era_gen_birth_1": "「啊——！！好大……阴道口被撑到极限了……硬生生挤出来了……！」",
+        "pd_era_gen_birth_2": "「唔啊啊……！痛到发抖却又满身酥麻……有什么滚烫的东西滑出体内了……！」",
+        "pd_era_gen_birth_3": "「哈啊……哈啊……被强行撑开产道生下来了……腿完全合不拢了……！」",
+        "pd_era_gen_birth_climax_1": "「啊——♥挤出来的瞬间就高潮了……产道痉挛着把一切全都推出来了……！」",
+        "pd_era_gen_birth_climax_2": "「呜啊啊♥好胀、好爽……被撑到极限的那一刻彻底失神喷水了……！」",
+        "pd_era_gen_birth_climax_3": "「去了♥一边剧烈抽搐一边产下去了……全身像被掏空一样发软……♥」"
       },
       "en-us": {
         "pd_era_mm_01_1": "“Ugh—! Get it off…! The vibration is too strong… I’m going numb down there…!”",
@@ -802,7 +870,19 @@
         "pd_era_gen_aphro_3": "“No… my head is spinning… I’m dripping wet on my own… make it stop…!”",
         "pd_era_gen_aphro_climax_1": "“Aah—♥ No… the aphrodisiac alone made my body tremble and cum… ugh!”",
         "pd_era_gen_aphro_climax_2": "“Ugh♥ so hot… my breasts and crotch spasmed together… I couldn’t hold back…!”",
-        "pd_era_gen_aphro_climax_3": "“Cumming♥ everything is on fire… the poison pushed me over the edge… my legs gave out…♥”"
+        "pd_era_gen_aphro_climax_3": "“Cumming♥ everything is on fire… the poison pushed me over the edge… my legs gave out…♥”",
+        "pd_era_gen_contraction_1": "“Ugh…! My lower belly is clenching in waves… something inside is pushing downward…!”",
+        "pd_era_gen_contraction_2": "“Haaah, haaah… my womb won’t stop contracting… it hurts and tingles until my strength gives out…!”",
+        "pd_era_gen_contraction_3": "“No… the contractions are coming faster… my passage is aching and burning wide… ugh!”",
+        "pd_era_gen_contraction_climax_1": "“Aah—♥ No! Just the squeezing of the contractions made me spasm and cum…!”",
+        "pd_era_gen_contraction_climax_2": "“Ughh♥ what is this… pain and pleasure are tangled together… I’m squirting…!”",
+        "pd_era_gen_contraction_climax_3": "“Cumming♥ the contractions pushed me over the edge before it’s even out… my mind is blank…!”",
+        "pd_era_gen_birth_1": "“Aah—!! It’s huge… my pussy is stretched to its limit… it’s forcing its way out…!”",
+        "pd_era_gen_birth_2": "“Ughhh…! Shaking from pain and tingling all over… something hot just slipped right out of me…!”",
+        "pd_era_gen_birth_3": "“Haaah… haaah… forced wide open to push it out… my legs won’t even close anymore…!”",
+        "pd_era_gen_birth_climax_1": "“Aah—♥ I came the instant it pushed through… my passage spasmed and expelled everything…!”",
+        "pd_era_gen_birth_climax_2": "“Ughhh♥ so full, so intense… the moment I stretched to the limit I blanked out and squirted…!”",
+        "pd_era_gen_birth_climax_3": "“Cumming♥ pushing it out while convulsing… my whole body feels drained and limp…♥”"
       }
     }
   }

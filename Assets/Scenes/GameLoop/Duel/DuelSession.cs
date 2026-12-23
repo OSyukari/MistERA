@@ -400,6 +400,7 @@ public sealed class DuelSession
 
     private readonly Queue<(string text, int seat, int[] values, int[] cards)> waitingOcgEvents = new();
     private bool runningOcgEvent, pumpingOcgEvents;
+    public bool OcgEventsPending => runningOcgEvent || pumpingOcgEvents || waitingOcgEvents.Count != 0;
 
     private void OnOcgStageNotified(string text, int seat, int[] values)
     {
@@ -433,7 +434,7 @@ public sealed class DuelSession
 
     private bool TouchReady => ocgHost != null && !ocgHost.Transient && ocgHost.AwaitingHuman &&
         scr_System_CampaignManager.current?.ActiveOcgDuelHost == ocgHost && duelRoster != null &&
-        !TouchSuspended && !runningOcgEvent && !pumpingOcgEvents && waitingOcgEvents.Count == 0 &&
+        !TouchSuspended && !OcgEventsPending &&
         scr_System_CentralControl.current?.isSafeMode == false;
 
     public bool CanTouch(int seat, byte location, int sequence)
@@ -645,6 +646,18 @@ public sealed class DuelSession
             append["duelSummonKind"] = new List<string> { OcgSummonKindKey(counters) };
             append["duelRandom2"] = new List<string> { Random.Range(0, 2).ToString(System.Globalization.CultureInfo.InvariantCulture) };
             append["duelRandom3"] = new List<string> { Random.Range(0, 3).ToString(System.Globalization.CultureInfo.InvariantCulture) };
+            // 指定素材イベント.ERB L295–304: Marfas summons Martha (2104) caressing all 4 sisters (2100..2103) in order.
+            if (trigger == "mat_catharsister_marfas")
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    var sister = i < targets.Count ? targets[i] : null;
+                    bool eligible = sister != null && source != null && sister != source && sister.RefID != source.RefID
+                        && (duelRoster == null || duelRoster.HasDefinedActor(source) || duelRoster.HasDefinedActor(sister));
+                    scopes["matSister" + i] = eligible ? new List<Character_Trainable> { sister } : new List<Character_Trainable>();
+                    append["matSister" + i + "Ready"] = new List<string> { eligible ? "1" : "0" };
+                }
+            }
         }
         var host = ocgEventHost;
         runningOcgEvent = true;

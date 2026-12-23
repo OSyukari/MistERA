@@ -63,7 +63,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_1962_portrait/1962_body_aroused_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_1962_portrait/1962_body_aroused_1.webp"
                         ]
                     }
                 ],
@@ -80,7 +80,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "EraCards/(1962)(_[0-9]+)?[.](webp|png|jpg)"
+                            "EraCards/1962.webp"
                         ]
                     }
                 ],

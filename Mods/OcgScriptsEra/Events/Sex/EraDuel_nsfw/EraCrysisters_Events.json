@@ -3,21 +3,23 @@
     "list": [
       {
         "ID": "EraDuel_59781_capture",
-        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
+        "_comment": "C1 approved. JP 59781 L244-248 (EROTIC_MOVE 全身凌辱 on both Elis 2100 and Stella 2101, intensity 500 -> 5 segments, repeat 15 each). EraDuelEvents.ExpandCompositeTargets resolves both linked sisters in order and filters each independently.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59781"]},{"parameters":["appendStringEquals","duelTrigger","capture"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSister2"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59781_capture_L244","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"check_second","apFailureLabel":"check_second"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","check_second"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_second","options":[{"option":"second sister","self_chara_conditions":[{"parameters":["appendStringEquals","hasSecondSister","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve2"]}]},{"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve2","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver2","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59781_capture_target",
-        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
+        "_comment": "JP 59781 L262-265 (EROTIC_MOVE 全身愛撫 on captured opp GY monster, intensity 500 -> 5 segments, repeat 15). Single captured recipient; unaffected by C1 composite-sister decision. Spell/Trap originals route to capture instead.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -31,23 +33,24 @@
       },
       {
         "ID": "EraDuel_59781_service",
-        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
+        "_comment": "C1 approved. JP 59781 L283-289 (EROTIC_MOVE 全身愛撫 on both Elis 2100 and Stella 2101, intensity 500 -> 5 segments, repeat 15 each). Evil Spirit costs take priority over monster costs. Weapon closing L288+L289 shares one log entry with newline and always runs after both actions.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59781"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSister2"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59781_service_L283","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"finish"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","finish"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59781_service_L288","nextEntryLabel":"L289","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L289","line":"ed_59781_service_L289","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"check_second","apFailureLabel":"check_second"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","check_second"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_second","options":[{"option":"second sister","self_chara_conditions":[{"parameters":["appendStringEquals","hasSecondSister","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve2"]}]},{"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve2","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver2","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59781_service_L288","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59781_service_target",
-        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
+        "_comment": "JP 59781 L291-301 (EROTIC_MOVE 全身愛撫 on sacrificed S/T monster, intensity 500 -> 5 segments, repeat 15). Single sacrificed recipient; unaffected by C1. Evil Spirit costs take priority over monster costs. Weapon closing L300 (PRINTFORML) + L301 (PRINTFORMW) shares one log entry with newline and always runs after the action (both success and failure/continue).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -55,29 +58,59 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59781_service_target_L295","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"finish"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","finish"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59781_service_target_L300","nextEntryLabel":"L301","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L301","line":"ed_59781_service_target_L301","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59781_service_target_L300","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59781_endPhase",
+        "_comment": "C1 & Blocker 2 approved. JP 59781 L313-321 (End Phase erosion on both Elis 2100 and Stella 2101, EROTIC_MOVE 全身愛撫 intensity 500 -> 5 segments, repeat 15 each).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59781"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSister2"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59781_endPhase_L317","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"check_second","apFailureLabel":"check_second"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","check_second"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_second","options":[{"option":"second sister","self_chara_conditions":[{"parameters":["appendStringEquals","hasSecondSister","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve2"]}]},{"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve2","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver2","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59781_attack",
+        "_comment": "Blocker 2 approved. JP 59781 L322-325 (Attack flavor-only cue, no EROTIC_MOVE; L323 PRINTFORML + L324 PRINTFORMW joined with newline).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59781"]},{"parameters":["appendStringEquals","duelTrigger","attack"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59781_attack_L323","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"finish"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59782_capture",
-        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
+        "_comment": "C1 approved. JP 59782 L235-239 (EROTIC_MOVE 全身凌辱 on both Sophia 2102 and Irene 2103, intensity 500 -> 5 segments, repeat 15 each). EraDuelEvents.ExpandCompositeTargets resolves both linked sisters in order and filters each independently.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59782"]},{"parameters":["appendStringEquals","duelTrigger","capture"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSister2"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59782_capture_L235","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"check_second","apFailureLabel":"check_second"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","check_second"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_second","options":[{"option":"second sister","self_chara_conditions":[{"parameters":["appendStringEquals","hasSecondSister","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve2"]}]},{"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve2","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver2","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59782_capture_target",
-        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
+        "_comment": "JP 59782 L253-256 (EROTIC_MOVE 全身愛撫 on captured opp field monster, intensity 500 -> 5 segments, repeat 15). Single captured recipient; unaffected by C1 composite-sister decision. Spell/Trap originals route to capture instead.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -91,23 +124,24 @@
       },
       {
         "ID": "EraDuel_59782_service",
-        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
+        "_comment": "C1 approved. JP 59782 L274-280 (EROTIC_MOVE 全身愛撫 on both Sophia 2102 and Irene 2103, intensity 500 -> 5 segments, repeat 15 each). Evil Spirit costs take priority over monster costs. Weapon closing L279+L280 shares one log entry with newline and always runs after both actions.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59782"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSister2"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59782_service_L274","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"finish"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","finish"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59782_service_L279","nextEntryLabel":"L280","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L280","line":"ed_59782_service_L280","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"check_second","apFailureLabel":"check_second"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","check_second"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_second","options":[{"option":"second sister","self_chara_conditions":[{"parameters":["appendStringEquals","hasSecondSister","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve2"]}]},{"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve2","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver2","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59782_service_L279","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59782_service_target",
-        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
+        "_comment": "JP 59782 L286-292 (EROTIC_MOVE 全身愛撫 on sacrificed S/T monster, intensity 500 -> 5 segments, repeat 15). Single sacrificed recipient; unaffected by C1. Evil Spirit costs take priority over monster costs. Weapon closing L291 (PRINTFORML) + L292 (PRINTFORMW) shares one log entry with newline and always runs after the action (both success and failure/continue).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -115,15 +149,43 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59782_service_target_L286","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"finish"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","finish"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59782_service_target_L291","nextEntryLabel":"L292","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L292","line":"ed_59782_service_target_L292","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59782_service_target_L291","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59782_endPhase",
+        "_comment": "C1 & Blocker 2 approved. JP 59782 L300-307 (End Phase erosion on both Sophia 2102 and Irene 2103, EROTIC_MOVE 全身愛撫 intensity 500 -> 5 segments, repeat 15 each).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59782"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSister2"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59782_endPhase_L303","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"check_second","apFailureLabel":"check_second"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","check_second"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_second","options":[{"option":"second sister","self_chara_conditions":[{"parameters":["appendStringEquals","hasSecondSister","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve2"]}]},{"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve2","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver2","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59782_attack",
+        "_comment": "Blocker 2 approved. JP 59782 L308-311 (Attack flavor-only cue, no EROTIC_MOVE; L309 PRINTFORML + L310 PRINTFORMW joined with newline).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59782"]},{"parameters":["appendStringEquals","duelTrigger","attack"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59782_attack_L309","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"finish"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59784_summon",
-        "_comment": "C1. Check the represented pair and required anatomy before the source summon cue. Resolving both named sisters remains open.",
+        "_comment": "JP 59784 L157-167. Fires only when Awakened (MZ_条達 / c59784.lua FlagEffect) using Fiendsmith Engraver (60764609). Paired EROTIC_MOVE 前穴凌辱 intensity 400 -> 4 segments, repeat 12 via com_sex_P_doggy (no requireExisting; autoUndress + allowUpgrade). EraDuelEvents gates distinct pair + HasPenis(duelSource) + Has(duelTargets, vagina).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

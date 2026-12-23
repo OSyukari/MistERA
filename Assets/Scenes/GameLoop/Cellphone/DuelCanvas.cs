@@ -76,6 +76,11 @@ public abstract partial class scr_Menu_DuelCanvas
     // Runs as the canvas is destroyed. A normal close also returns the room view.
     private void CloseCardPage(bool returnToRoom)
     {
+        if (stagingBoard)
+        {
+            artwork.Dispose();
+            return;
+        }
         // Leaving the board ends a test hand duel. It is never saved. Ending it from the board (EndDuel) has
         // already discarded it and reopened the builder.
         if (liveBoard && Session.DiscardTestDuel()) Session.builderResume = null;

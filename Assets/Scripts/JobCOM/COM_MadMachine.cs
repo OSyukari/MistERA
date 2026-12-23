@@ -14,6 +14,7 @@ public sealed class COM_MadMachine : COM_Sex
     public float strength = 1;
     public float pain;
     public float hiddenLustGain;
+    public bool grantBirthExperience = true;
     [JsonIgnore] public bool Masturbation => action == 13 || action == 14;
     [JsonIgnore] public bool Hypnotized => (comTags != null && comTags.Contains("hypnotised"))
         || (((action >= 13 && action <= 17) || action == 20) && (comTags == null || !comTags.Contains("eraduel")));
@@ -34,6 +35,16 @@ public sealed class COM_MadMachine : COM_Sex
         const string id = "chara_status_aphrodisiac";
         if ((stats.FindStatusByExactID(id)?.Severity ?? 0f) < 100f)
             stats.SetStatusSeverity(id, 100f);
+    }
+
+    // Invert BodyInternal's ellipsoid volume formula V = (C^2 / (4*pi)) * L * shapeFactor with L = aspectRatio * (C / pi).
+    public static void DimensionsFromVolume(float volumeMl, out float circumference, out float length,
+        float shapeFactor = 0.67f, float aspectRatio = 3.0f)
+    {
+        float v = Math.Max(1f, volumeMl);
+        float denom = Math.Max(0.01f, shapeFactor * aspectRatio);
+        circumference = (float)Math.Pow(4.0 * Math.PI * Math.PI * v / denom, 1.0 / 3.0);
+        length = aspectRatio * circumference / (float)Math.PI;
     }
 
     internal static float LaserGain(StatsManager stats, string channel)
@@ -68,7 +79,9 @@ public sealed class COM_MadMachine : COM_Sex
     public bool CanApply(Character_Trainable actor)
     {
         if (actor?.Body == null || actor.Stats == null) return false;
-        if (action == 12) return true;
+        // The mark itself can hurt even without a receptive V or W. Each
+        // stimulation still requires a biological organ at execution time.
+        if (action is 11 or 12) return true;
         if (toy.Length != 0)
         {
             var definition = scr_System_Serializer.current.GetByNameOrID_BodyInternal_Base(toy);
@@ -77,6 +90,8 @@ public sealed class COM_MadMachine : COM_Sex
         }
         if (surfaceToy.Length != 0 && scr_System_Serializer.current.GetByNameOrID_BodyInternal_Base(surfaceToy)?.isArtificial != true)
             return false;
+        if (action is 25 or 26)
+            return FindOrgan(actor, 'V', true) != null;
         if (action is 4 or 5 or 6 or 17)
         {
             for (int i = 0; i < insertions.Length; i++)
@@ -178,7 +193,30 @@ public partial class EvaluationPackage
         if (machine.toy.Length != 0)
         {
             tool = new BodyInternal_Instance();
-            if (!tool.InitializeArtificial(machine.toy, -1)) return;
+            float sizeOverride = 0f, depthOverride = 0f;
+            string customName = "";
+            if (machine.action == 26)
+            {
+                var activeBaby = ReproductionUtility.FindOvum(Doer, OvumState.IntenseLabor);
+                float babyVol = activeBaby?.foetusItem?.Comp_Ingestible != null
+                    ? activeBaby.foetusItem.Comp_Ingestible.amount / 1.5f
+                    : 0f;
+                float birthVol = pSex != null && pSex.birthVolume > 0f
+                    ? pSex.birthVolume
+                    : (babyVol > 0f ? babyVol
+                        : (scr_System_Serializer.current?.MasterList?.humanoid_Races?.CollectValidFoetus(Doer.Race?.ID, Doer.BaseID)?.size_end ?? 0f));
+                customName = !string.IsNullOrEmpty(pSex?.birthObjectName)
+                    ? pSex.birthObjectName
+                    : (activeBaby?.foetusItem?.DisplayName ?? "");
+                if (birthVol > 0f)
+                {
+                    var toyBase = scr_System_Serializer.current?.GetByNameOrID_BodyInternal_Base(machine.toy);
+                    float shape = toyBase != null && toyBase.volumeShapeFactor > 0f ? toyBase.volumeShapeFactor : 0.67f;
+                    COM_MadMachine.DimensionsFromVolume(birthVol, out sizeOverride, out depthOverride, shape);
+                }
+            }
+            if (!tool.InitializeArtificial(machine.toy, -1, sizeOverride, depthOverride)) return;
+            if (!string.IsNullOrEmpty(customName)) tool.customDisplayName = customName;
         }
         // In mixed actions the probe is a separate contact surface. The
         // shaft's penetration tags must never mark a surface-only contact.
@@ -189,6 +227,37 @@ public partial class EvaluationPackage
             if (!surface.InitializeArtificial(machine.surfaceToy, -1)) return;
         }
 
+        ApplyMachineChannels(m, machine, tool, surface);
+        machine.ApplyHiddenLust(Doer);
+        // Delayed first-experience recording uses this action's end time.
+        Doer.Memory.AddEntry(this);
+        if (machine.action == 15 || machine.action == 16)
+        {
+            var tags = new List<string>(DoerSelfTag) { "stomach", "cum" };
+            UtilityEX.CheckExperienceGainNoStimulate(Doer, 1, true, tags, ReceiverTargetTag, m.exp);
+            if (machine.action == 16)
+            {
+                Doer.Stats.Stamina?.ModValue(1);
+                Doer.Stats.Energy?.ModValue(1);
+            }
+        }
+        if (machine.action == 25 || machine.action == 26)
+        {
+            // Mirror Labor_Contraction (nsfw_Labor_Events.json L122-124) without postpartum bed rest or Ovum creation.
+            Doer.Stats.AddOrModStatus("chara_status_pain_birth", 2f);
+            Doer.Stats.Stamina?.ModValue(-3f);
+            Doer.Stats.Energy?.ModValue(-2f);
+            if (machine.action == 26 && machine.grantBirthExperience)
+            {
+                // Mirror Womb.GiveBirthTo (Womb.cs L526): grant experience_birth once on pseudo-birth delivery.
+                var birthTags = new List<string>(DoerSelfTag) { "birth" };
+                UtilityEX.CheckExperienceGainNoStimulate(Doer, 1, true, birthTags, ReceiverTargetTag, m.exp);
+            }
+        }
+    }
+
+    void ApplyMachineChannels(MessageCollect m, COM_MadMachine machine, BodyInternal_Instance tool, BodyInternal_Instance surface)
+    {
         stimulationBaseDoerTags = new List<string>(DoerSelfTag);
         stimulationBaseReceiverTags = new List<string>(ReceiverSelfTag);
         int pleasure = 0, toolPleasure = 0;
@@ -215,18 +284,14 @@ public partial class EvaluationPackage
             }
             remainingPain = 0;
         }
-        machine.ApplyHiddenLust(Doer);
-        // Delayed first-experience recording uses this action's end time.
-        Doer.Memory.AddEntry(this);
-        if (machine.action == 15 || machine.action == 16)
+        if (machine.action == 11 && remainingPain > 0)
         {
-            var tags = new List<string>(DoerSelfTag) { "stomach", "cum" };
-            UtilityEX.CheckExperienceGainNoStimulate(Doer, 1, true, tags, ReceiverTargetTag, m.exp);
-            if (machine.action == 16)
-            {
-                Doer.Stats.Stamina?.ModValue(1);
-                Doer.Stats.Energy?.ModValue(1);
-            }
+            // Neither channel accepted the pulse. Keep the non-organ effects
+            // without inventing stimulation, organ tags or a second pain cost.
+            if (!extraDoerTags.Contains("has_pain")) extraDoerTags.Add("has_pain");
+            var tags = new List<string>(DoerSelfTag) { "pain" };
+            Doer.Stats.AddOrModStatus("chara_status_pain_sex", remainingPain);
+            UtilityEX.CheckExperienceGainNoStimulate(Doer, remainingPain, true, tags, ReceiverTargetTag, m.exp);
         }
     }
 }

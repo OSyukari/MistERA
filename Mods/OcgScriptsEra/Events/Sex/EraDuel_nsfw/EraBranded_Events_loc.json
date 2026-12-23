@@ -4,22 +4,26 @@
       "zh-cn": {
         "ed_39630_equip_L257": "「嗯……啾……舒服吗？」",
         "ed_39630_equip_L261": "$doer.firstname$正在侍奉$receiver.firstname$。",
-        "ed_59740_revive_L267": "阿鲁伯与圣女们融为了一体。",
-        "ed_39633_place_L190": "遵照烙印的指引，$receiver.firstname$接受场上雄性的播种。",
+        "ed_59740_revive_L267": "阿鲁伯正与圣女们融为一体。",
+        "ed_39633_place_L190": "遵照烙印的指引，$receiver.firstname$被场上的雄性灌入精种。",
         "ed_39633_birth_L216": "以$receiver.firstname$为母体，深渊兽怪兽诞生了！",
-        "ed_39634_seed_L239": "遵照烙印的指引，$receiver.firstname$接受场上雄性的播种。",
+        "ed_39633_birth_L228": "产下怪兽直至极限的$receiver.firstname$力竭倒下了……",
+        "ed_39634_seed_L239": "遵照烙印的指引，$receiver.firstname$被场上的雄性灌入精种。",
         "ed_39634_birth_L198": "以$receiver.firstname$为母体，深渊兽怪兽诞生了！",
-        "ed_79779_feed_L153": "遵照烙印的指引，$receiver.firstname$接受场上雄性的播种。"
+        "ed_39634_birth_L210": "产下怪兽直至极限的$receiver.firstname$力竭倒下了……",
+        "ed_79779_feed_L153": "遵照烙印的指引，$receiver.firstname$被场上的雄性灌入精种。"
       },
       "en-us": {
         "ed_39630_equip_L257": "“Mmm… Mwah… Does that feel good?”",
-        "ed_39630_equip_L261": "$doer.firstname$ is attending to $receiver.firstname$.",
-        "ed_59740_revive_L267": "Aluber is becoming one with the saintesses.",
-        "ed_39633_place_L190": "At the Brand’s urging, $receiver.firstname$ receives the seed of the males on the field.",
+        "ed_39630_equip_L261": "$doer.firstname$ is servicing $receiver.firstname$.",
+        "ed_59740_revive_L267": "Aluber is joined as one with the saintesses.",
+        "ed_39633_place_L190": "At the Brand’s urging, $receiver.firstname$ is bred with the seed of the males on the field.",
         "ed_39633_birth_L216": "A Bystial monster is born from $receiver.firstname$’s womb!",
-        "ed_39634_seed_L239": "At the Brand’s urging, $receiver.firstname$ receives the seed of the males on the field.",
+        "ed_39633_birth_L228": "Having birthed monsters to her absolute limit, $receiver.firstname$ collapses in exhaustion…",
+        "ed_39634_seed_L239": "At the Brand’s urging, $receiver.firstname$ is bred with the seed of the males on the field.",
         "ed_39634_birth_L198": "A Bystial monster is born from $receiver.firstname$’s womb!",
-        "ed_79779_feed_L153": "At the Brand’s urging, $receiver.firstname$ receives the seed of the males on the field."
+        "ed_39634_birth_L210": "Having birthed monsters to her absolute limit, $receiver.firstname$ collapses in exhaustion…",
+        "ed_79779_feed_L153": "At the Brand’s urging, $receiver.firstname$ is bred with the seed of the males on the field."
       }
     }
   }

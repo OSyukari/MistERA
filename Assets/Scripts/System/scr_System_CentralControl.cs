@@ -798,6 +798,37 @@ public class scr_System_CentralControl : MonoBehaviour
     internal bool NeedsGlobalPortraitCache(string templateID) =>
         CanLoadGlobalPortraits(templateID) && !globalPortraitHandlers.ContainsKey(templateID);
 
+    internal IEnumerator CacheGlobalPortraitHandlers(string templateID)
+    {
+        while (this == current && NeedsGlobalPortraitCache(templateID))
+        {
+            int revision = GlobalPortraitTemplate.Revision;
+            var entries = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(templateID)?.Portrait?.useGlobalHandler;
+            // Snapshot the roots before yielding. State lists and generated assets can change between frames.
+            var folders = new List<(string path, bool prune)>();
+            if (entries != null)
+                foreach (var entry in entries)
+                {
+                    if (entry == null || entry.disabled || string.IsNullOrEmpty(entry.path)) continue;
+                    foreach (var root in GlobalPortraitTemplate.GetStateSets(entry.path)) folders.Add((root.Key, true));
+                    foreach (var root in GlobalPortraitTemplate.GetStateSets(entry.fallback)) folders.Add((root.Key, true));
+                }
+            if (GeneratedPortraitRegistry.TryGetVersion(templateID, out _))
+                foreach (var root in GeneratedPortraitRegistry.GetRoots(templateID)) folders.Add((root.Key, false));
+
+            foreach (var folder in folders)
+            {
+                yield return GlobalPortraitTemplate.WarmFolder(folder.path, folder.prune);
+                if (this != current || !NeedsGlobalPortraitCache(templateID)) yield break;
+                if (revision != GlobalPortraitTemplate.Revision) break;
+            }
+            if (revision != GlobalPortraitTemplate.Revision) continue;
+            // Reuse the normal merge, key gating and per-template copy logic on the main thread.
+            GetGlobalPortraitHandlers(templateID);
+            yield break;
+        }
+    }
+
     public List<PortraitManager.CharaPortrait> GetGlobalPortraitHandlers(string templateID, bool generatedAssets = false)
     {
         if (!CanLoadGlobalPortraits(templateID)) return emptyGlobalPortraitHandlers;

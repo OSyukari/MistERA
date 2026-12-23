@@ -3,7 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39630_equip",
-        "_comment": "N1. Each source move at 100 has its own two segments of six attempts. Keep the opening exchange before the first action.",
+        "_comment": "N1. JP 39630_赫の聖徒隷エクレシア.ERB L252-266 (リアクション効果). Approved Branded decision: fires on initial equip AND on Battle/Main2/End Phase entry (plus Sealed Toys 79642-79644 field reactions) while equipped in the S/T Zone. Each source move at 100 has its own two segments of six attempts. Keep the opening exchange (L257, L261) before the first action. Flavor-only prints in Effect 1 (L194-200) and Effect 2 (L218-226) have no EROTIC_MOVE.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -19,7 +19,7 @@
       },
       {
         "ID": "EraDuel_59740_revive",
-        "_comment": "B1. The historical ID says revive, but the field reaction runs independently. Aluber visits Ecclesia, Fleurdelis, Cartesia, Quem and White Relic in order, once per eligible identity in the controller’s starting Main or Extra Deck including linked forms. One opening per group.",
+        "_comment": "B1. JP 59740_緋劇竜ルベリオン.ERB L263-275. The historical ID says revive, but the field reaction runs independently. Aluber visits Ecclesia, Fleurdelis, Cartesia, Quem and White Relic in order, once per eligible identity in the controller’s starting Main or Extra Deck including linked forms. One opening per group. Flavor-only L230/L255 have no EROTIC_MOVE.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -35,20 +35,23 @@
       },
       {
         "ID": "EraDuel_39633_place",
+        "_comment": "JP 39633_烙印の隷獣フェリジット.ERB L187-197 and L243-256. Print L190 once per Seedbag seeding batch via skipOpening while iterating over field males; each male executes paired com_sex_P_missionary (intensity 100 -> 2 segments, repeat 6). Flavor-only Kitt mill line L270 has no EROTIC_MOVE.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39633"]},{"parameters":["appendStringEquals","duelTrigger","place"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39633_place_L190","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_39633_place_L190","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39633_birth",
-        "_comment": "Preview the birth command before the caress fallback so a future implementation can take precedence.",
+        "_comment": "JP 39633_烙印の隷獣フェリジット.ERB L210-233. Run com_sex_eraduel_pseudo_contraction (intensity 100 -> 2 segments, repeat 6) then single delivery com_sex_eraduel_pseudo_birth (repeat 1), with com_sex_eraduel_full_caress fallback when V is unavailable. When duelCounters == 0 (no Seed Counters left before removal, so the card is destroyed), print L228 after the birth action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -56,27 +59,33 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39633_birth_L216","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_pseudo_birth","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_pseudo_birth","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["",""],"apSuccessLabel":"completed","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["",""],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":3300,"objectName":"ed_birth_obj_seedbag","forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"exhaust_check","apFailureLabel":"exhaust_check"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","exhaust_check"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"exhaust_check","apFailureLabel":"exhaust_check"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","exhaust_check"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"exhaust_check","options":[{"option":"exhausted","Results":[{"Type":"JumpToLabel","arguments":["","exhausted"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","0"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"exhausted","line":"ed_39633_birth_L228","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39634_seed",
+        "_comment": "JP 39634_烙印の隷獣キット.ERB L236-247 and L279-290. Print L239 once per placed Seedbag via skipOpening while iterating over field males; each male executes paired com_sex_P_missionary (intensity 100 -> 2 segments, repeat 6). Flavor-only Ferrijit recruitment line L267 has no EROTIC_MOVE.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39634"]},{"parameters":["appendStringEquals","duelTrigger","seed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39634_seed_L239","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_39634_seed_L239","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39634_birth",
-        "_comment": "Preview the birth command before the caress fallback so a future implementation can take precedence.",
+        "_comment": "JP 39634_烙印の隷獣キット.ERB L192-215. Run com_sex_eraduel_pseudo_contraction (intensity 100 -> 2 segments, repeat 6) then single delivery com_sex_eraduel_pseudo_birth (repeat 1), with com_sex_eraduel_full_caress fallback when V is unavailable. When duelCounters == 0 (no Seed Counters left before removal, so the card is destroyed), print L210 after the birth action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -84,13 +93,17 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39634_birth_L198","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_pseudo_birth","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_pseudo_birth","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["",""],"apSuccessLabel":"completed","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["",""],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":3300,"objectName":"ed_birth_obj_seedbag","forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"exhaust_check","apFailureLabel":"exhaust_check"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","exhaust_check"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"exhaust_check","apFailureLabel":"exhaust_check"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","exhaust_check"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"exhaust_check","options":[{"option":"exhausted","Results":[{"Type":"JumpToLabel","arguments":["","exhausted"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","0"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"exhausted","line":"ed_39634_birth_L210","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_79779_feed",
+        "_comment": "JP 79779_烙印の餐道.ERB L149-184. Fires once per female Seedbag in either S/T Zone with autonomous com_sex_eraduel_vaginal_assault (intensity 100 -> 2 segments, repeat 6).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

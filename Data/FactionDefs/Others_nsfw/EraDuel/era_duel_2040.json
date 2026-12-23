@@ -61,7 +61,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_2040_portrait/2040_nude_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_2040_portrait/2040_nude_1.webp"
                         ]
                     }
                 ],
@@ -78,7 +78,7 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "eraocg_2040_portrait/2040_body_[0-9]+[.](webp|png|jpg)"
+                            "eraocg_2040_portrait/2040_body_1.webp"
                         ]
                     }
                 ],

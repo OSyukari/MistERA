@@ -6,6 +6,7 @@ namespace MistEra.Duels.Ocg
 {
     // Passive takes no optional action (the deck builder's test hand opponent). New levels go last: saves store the value.
     public enum OcgBotLevel { Simple, Easy, Medium, Passive }
+    public enum OcgResponseMode { Auto = 0, On = 1, Off = 2 }
 
     // A logged duel event. Seat is the table seat (0 = the human's side), not the core player. Text: Stage.Notify id.
     public struct OcgLogEntry
@@ -65,8 +66,14 @@ namespace MistEra.Duels.Ocg
 
         public bool Finished { get; private set; }
         public int Winner { get; private set; } = -1;     // seat, 2 = draw, -1 = none yet
-        // An intercepted victory leaves the core live. Hold its next prompt until the player chooses.
+        // Record the result immediately, but leave battle triggers and their prompts playable.
         public int FirstWinner { get; private set; } = -1;
+        bool inDamageStep, battleVictoryDeferred;
+        // HINT_EVENT 40..44 distinguish Damage Step windows even with empty timing masks.
+        public uint DamageStepHint { get; private set; }
+        public int AttackLogIndex { get; private set; } = -1;
+        public bool AttackReplay { get; private set; }
+        const byte LpVictory = 1;
         bool nephilimFightBack;
         public bool VictoryPending { get; private set; }
         public int WinReason { get; private set; }
@@ -157,6 +164,7 @@ namespace MistEra.Duels.Ocg
         // (catalog gender when none is linked). Fixed for the duel; card effects change gender on top (era.lua).
         public const int DuelistAvatarSeat0 = 100068, DuelistAvatarSeat1 = 100069;
         public readonly Dictionary<int, int> Genders;
+        public readonly Dictionary<int, string> CharacterBaseIds;
         public readonly int[] DuelistCodes;
         public readonly bool[] DuelistHasPenis;
         readonly McDuelistStats[] mcStats;
@@ -213,11 +221,13 @@ namespace MistEra.Duels.Ocg
         public OcgDuelHost(uint seed, uint[][] mains, uint[][] extras, int firstSeat, bool bot0, bool bot1,
             int lp = 8000, int startHand = 5, int drawCount = 1, Dictionary<int, int> genders = null, bool dark = false,
             int[] duelistCodes = null, int[] startHands = null, uint[][] topCards = null,
-            OcgLibrary.CardRow[] duelistRows = null, bool[] duelistHasPenis = null, McDuelistStats[] mcStats = null)
+            OcgLibrary.CardRow[] duelistRows = null, bool[] duelistHasPenis = null, McDuelistStats[] mcStats = null,
+            Dictionary<int, string> characterBaseIds = null)
         {
             this.startHands = startHands;
             this.topCards = topCards;
             Genders = genders ?? new Dictionary<int, int>();
+            CharacterBaseIds = characterBaseIds;
             DuelistCodes = duelistCodes != null && duelistCodes.Length >= 2 ? new[] { duelistCodes[0], duelistCodes[1] } : new int[2];
             DuelistHasPenis = duelistHasPenis?.Length == 2 ? (bool[])duelistHasPenis.Clone() : new bool[2];
             this.mcStats = mcStats?.Length == 2 ? (McDuelistStats[])mcStats.Clone() : new McDuelistStats[2];
@@ -298,6 +308,19 @@ namespace MistEra.Duels.Ocg
             foreach (var code in seen)
                 if (OcgLibrary.BaseId((int)code) != code && OcgLibrary.HasCharacter((int)code))
                     sb.Append('[').Append(code).Append("]=true,");
+            sb.Append("}\nEraCharacterBaseTable={");
+            var baseIds = OcgLibrary.AllCharacterBaseIds();
+            if (CharacterBaseIds != null)
+                foreach (var kv in CharacterBaseIds)
+                    if (!string.IsNullOrEmpty(kv.Value)) baseIds[kv.Key] = kv.Value;
+            foreach (var code in seen)
+            {
+                int source = OcgLibrary.BaseId((int)code);
+                if (source != code && !baseIds.ContainsKey((int)code) && baseIds.TryGetValue(source, out var srcBase))
+                    baseIds[(int)code] = srcBase;
+            }
+            foreach (var kv in baseIds)
+                sb.Append('[').Append(kv.Key).Append("]=\"").Append(kv.Value.Replace("\\", "\\\\").Replace("\"", "\\\"")).Append("\",");
             sb.Append("}\nEraDuelistAttack={");
             for (int seat = 0; seat < 2; seat++)
             {
@@ -365,11 +388,13 @@ namespace MistEra.Duels.Ocg
                 variants = CustomCards.Snapshot(mains, extras),
 #endif
                 replies = new List<OcgReply>(Replies),
-                firstWinner = FirstWinner, victoryPending = VictoryPending,
+                // The save bit means the player still owes a choice, even during a battle trigger.
+                firstWinner = FirstWinner, victoryPending = VictoryPending || battleVictoryDeferred,
                 nephilimFightBack = nephilimFightBack,
                 debugOps = DebugOps.Count > 0 ? new List<OcgDebugOp>(DebugOps) : null,
                 eraLog = new List<int>(Duel.EraLog),
                 fingerprint = Finished && !nephilimFightBack ? 0 : board.Fingerprint(), coreBuild = OcgNative.BuildId,
+                responseMode = ResponseMode,
                 practice = Practice, opponentRefId = OpponentRefId, opponentName = OpponentName, firstModule = FirstModule, secondModule = SecondModule, art = Art
             };
         }
@@ -404,6 +429,15 @@ namespace MistEra.Duels.Ocg
                 host.Finish(-1, 0, "restore");
             }
             else if (save.nephilimFightBack) host.EndNephilimFight();
+            else if (host.battleVictoryDeferred)
+            {
+                // Older versions offered Continue before the damage step ended.
+                if (!save.victoryPending)
+                {
+                    host.battleVictoryDeferred = false;
+                    host.Add(OcgMsg.WinIntercepted, host.FirstWinner, 0, LpVictory);
+                }
+            }
             else host.VictoryPending = save.victoryPending && !host.Finished;
             host.Refresh();
             return host;
@@ -427,6 +461,12 @@ namespace MistEra.Duels.Ocg
         {
             if (save.levels != null && save.levels.Length == 2) { Level[0] = save.levels[0]; Level[1] = save.levels[1]; }
             Practice = save.practice;
+            ResponseMode = save.responseMode switch
+            {
+                OcgResponseMode.Auto => OcgResponseMode.Auto,
+                OcgResponseMode.Off => OcgResponseMode.Off,
+                _ => OcgResponseMode.On
+            };
             OpponentRefId = save.opponentRefId;
             OpponentName = save.opponentName;
             FirstModule = save.firstModule;
@@ -579,6 +619,44 @@ namespace MistEra.Duels.Ocg
         // Chain prompts with nothing to activate are passed automatically (YGOPro clients do the same).
         public bool AutoPassEmptyChains = true;
 
+        // Live boards opt into Auto before the first step. Standalone hosts and
+        // older saves retain every legal window unless explicitly changed.
+        public OcgResponseMode ResponseMode { get; set; } = OcgResponseMode.On;
+
+        public bool TryTimingReply(out OcgReply reply)
+        {
+            reply = default;
+            if (Retries != 0) return false;
+            if (Prompt.Kind == OcgPromptKind.SelectChain)
+            {
+                if (Prompt.Activatable.Count == 0)
+                {
+                    if (!AutoPassEmptyChains) return false;
+                }
+                else
+                {
+                    // spe_count recommends the entire window. It is not a list
+                    // boundary: when asking, keep every legal activation.
+                    if (ResponseMode != OcgResponseMode.Off &&
+                        (ResponseMode != OcgResponseMode.Auto || Prompt.SpecialCount != 0)) return false;
+                    foreach (var activation in Prompt.Activatable)
+                        if (activation.Forced) return false;
+                }
+                reply = Prompt.Pass();
+                return true;
+            }
+
+            // Lua can reuse these descriptions for resolution choices. Only
+            // inspection can confirm the parent is a phase/point trigger.
+            if (ResponseMode == OcgResponseMode.Off && Prompt.Kind == OcgPromptKind.EffectYesNo &&
+                Prompt.Description is 0 or 221 && OcgInspection.Prompt(this, 0, out _, PromptSeat))
+            {
+                reply = Prompt.No();
+                return true;
+            }
+            return false;
+        }
+
         // The bot owes a main action (idle / battle command). Hosts that pace the bot call Step() after a pause.
         public bool BotTurn => !Finished && !VictoryPending && HasPrompt && Bot[PromptSeat];
 
@@ -654,9 +732,9 @@ namespace MistEra.Duels.Ocg
                     }
                     if (VictoryPending) return;
                     bool bot = Bot[PromptSeat];
-                    if (!bot && AutoPassEmptyChains && Prompt.Kind == OcgPromptKind.SelectChain && Prompt.Activatable.Count == 0)
+                    if (!bot && TryTimingReply(out var timingReply))
                     {
-                        Send(Prompt.Pass());
+                        Send(timingReply);
                         continue;
                     }
                     if (!bot || Prompt.Kind == OcgPromptKind.IdleCommand || Prompt.Kind == OcgPromptKind.BattleCommand) return;
@@ -731,6 +809,7 @@ namespace MistEra.Duels.Ocg
                 }
                 else if (OcgMsg.IsPrompt(id))
                 {
+                    if (id == OcgMsg.SelectBattleCmd) AttackLogIndex = -1;
                     if (promptBytes.Length != len) promptBytes = new byte[len];
                     Array.Copy(b, o, promptBytes, 0, len);
                     Prompt.Parse(promptBytes, 0);
@@ -952,6 +1031,11 @@ namespace MistEra.Duels.Ocg
             {
                 case OcgMsg.Hint:
                 {
+                    if (inDamageStep && b[o + 1] == 1)
+                    {
+                        uint hint = U32(b, o + 3);
+                        if (hint >= 40 && hint <= 44) DamageStepHint = hint;
+                    }
                     if (b[o + 1] != 11 || b[o + 2] > 1) break; // HINT_ZONE, relative to the selecting player
                     int seat = CoreToSeat(b[o + 2]);
                     uint mask = U32(b, o + 3);
@@ -966,6 +1050,8 @@ namespace MistEra.Duels.Ocg
                     break;
                 }
                 case OcgMsg.ReloadField:
+                    AttackLogIndex = -1;
+                    DamageStepHint = 0;
                     Array.Clear(historyField, 0, historyField.Length);
                     foreach (var pile in historyPiles) pile?.Clear();
                     historyLinks.Clear();
@@ -973,6 +1059,8 @@ namespace MistEra.Duels.Ocg
                     break;
                 case OcgMsg.NewTurn:
                 case OcgMsg.NewPhase:
+                    AttackLogIndex = -1;
+                    DamageStepHint = 0;
                     historyLinks.Clear();
                     historyLink = 0;
                     if (id == OcgMsg.NewTurn) Add(id, CoreToSeat(b[o + 1]), 0, 0);
@@ -1110,9 +1198,21 @@ namespace MistEra.Duels.Ocg
                     break;
                 case OcgMsg.ReverseDeck:
                 case OcgMsg.AttackDisabled:
+                    if (id == OcgMsg.AttackDisabled) AttackLogIndex = -1;
+                    Add(id, -1, 0, 0);
+                    break;
                 case OcgMsg.DamageStepStart:
                 case OcgMsg.DamageStepEnd:
+                    inDamageStep = id == OcgMsg.DamageStepStart;
+                    DamageStepHint = 0;
+                    AttackLogIndex = -1;
                     Add(id, -1, 0, 0);
+                    if (!inDamageStep && battleVictoryDeferred)
+                    {
+                        battleVictoryDeferred = false;
+                        Add(OcgMsg.WinIntercepted, FirstWinner, 0, LpVictory);
+                        VictoryPending = replay == null;
+                    }
                     break;
                 case OcgMsg.AddCounter:
                 case OcgMsg.RemoveCounter:
@@ -1152,6 +1252,12 @@ namespace MistEra.Duels.Ocg
                 {
                     var from = LookupHistoryRef(b, o + 1);
                     bool battle = id == OcgMsg.Battle;
+                    if (id == OcgMsg.Attack)
+                    {
+                        // A replay sends MSG_ATTACK again without returning to battle commands.
+                        AttackReplay = AttackLogIndex >= 0;
+                        AttackLogIndex = Log.Count;
+                    }
                     var to = LookupHistoryRef(b, o + (battle ? 14 : 5));
                     int defense = (to.Position & OcgPosition.FaceUpDefense) != 0 ? 22 : 18;
                     Add(id, from.Controller, from.Code, battle ? (int)U32(b, o + 5) : 0, from, to,
@@ -1170,11 +1276,16 @@ namespace MistEra.Duels.Ocg
                     if (Dark && seat < 2)
                     {
                         FirstWinner = seat;
-                        VictoryPending = replay == null;
                         // Card conditions must see the result before the next prompt, including on replay.
                         const string name = "era_dark_duel_victory.lua";
                         OcgLibrary.SetVirtualScript(name, "Duel.EraVictoryRecorded=true");
                         if (!Duel.LoadScript(name)) { Finish(-1, 0, "victory script"); return; }
+                        if (inDamageStep && b[o + 2] == LpVictory)
+                        {
+                            battleVictoryDeferred = true;
+                            break;
+                        }
+                        VictoryPending = replay == null;
                     }
                     Add(id, seat, 0, b[o + 2]);
                     break;

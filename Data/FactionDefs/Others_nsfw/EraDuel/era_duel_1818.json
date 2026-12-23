@@ -1,0 +1,222 @@
+{
+    "baseID": "era_duel_1818",
+    "firstName": "era_duel_1818_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_standard",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_era_generic_11",
+        "initialInventory": [
+            {
+                "ID": "clothing_skin_bra"
+            },
+            {
+                "ID": "clothing_skin_panty"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_skirt"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "Weight": 37,
+        "traits_body_sex": [
+            "trait_Size_B_A"
+        ],
+        "Height": 137
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireUndressedTags": [
+                        "lower",
+                        "torso"
+                    ],
+                    "minRevealingScore": 1,
+                    "requireStatusValue": [
+                        {
+                            "statusID": "chara_status_lust",
+                            "checkSeverityIndex": true,
+                            "operand": "gte",
+                            "value": 3
+                        }
+                    ]
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1818_portrait/1818_nude_aroused_1.webp"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1818/eraocg_1818_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireUndressedTags": [
+                        "lower",
+                        "torso"
+                    ],
+                    "minRevealingScore": 1
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1818_portrait/1818_nude_1.webp"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1818/eraocg_1818_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireStatusValue": [
+                        {
+                            "statusID": "chara_status_lust",
+                            "checkSeverityIndex": true,
+                            "operand": "gte",
+                            "value": 3
+                        }
+                    ]
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1818_portrait/1818_body_aroused_1.webp"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1818/eraocg_1818_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1818_portrait/1818_body_1.webp"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1818/eraocg_1818_icon.webp",
+                "portrait_path": "eraocg_1818_portrait/1818_body_1.webp"
+            }
+        ],
+        "useGlobalHandler": [
+            {
+                "path": "eraocg_1818/eraocg_1818_sex"
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_maid",
+                "outfitTags": [
+                    "clothing_maid_uniform",
+                    "clothing_otaku_maid_dress",
+                    "clothing_jp_inner_maid_uniform"
+                ]
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_buny",
+                "outfitTags": [
+                    "clothing_bunnygirl",
+                    "clothing_jp_bunny_leotard"
+                ]
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_swim",
+                "outfitTags": [
+                    "swimwear"
+                ]
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_cowb",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_modn",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_unif",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_amsk",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_sant",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_magi",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_idol",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_suit",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_trik",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_beas",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1818/eraocg_1818_gold",
+                "disabled": true
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1818/eraocg_1818_icon.webp"
+    }
+}

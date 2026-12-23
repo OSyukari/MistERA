@@ -140,7 +140,8 @@ public abstract partial class scr_Menu_DuelCanvas
                     linkMarkers = c.linkMarkers,
                     scale = c.scale,
                     tuner = c.tuner,
-                    hasCharacter = !string.IsNullOrEmpty(c.eraCharacter) || c.eraLinks?.Length > 0 || c.CompatibleSourceLinks() != null
+                    hasCharacter = !string.IsNullOrEmpty(c.eraCharacter) || c.eraLinks?.Length > 0 || c.CompatibleSourceLinks() != null,
+                    characterBaseId = c.eraCharacter
                 });
             }
             OcgLibrary.AddCatalogCards(rows);
@@ -231,8 +232,14 @@ public abstract partial class scr_Menu_DuelCanvas
     private bool TryStartOcgDuel(DuelDecks.Entry first, DuelDecks.Entry second, bool practice, bool dark, Character_Trainable opponent = null,
         uint[] openingHand = null, int openingSize = 0)
     {
-        if (first == null || second == null) return false;
-        if (!EnsureOcgLibrary()) return false;
+        var create = PrepareOcgHost(first, second, practice, dark, opponent, openingHand, openingSize);
+        return create != null && StartOcgHost(create());
+    }
+
+    private System.Func<OcgDuelHost> PrepareOcgHost(DuelDecks.Entry first, DuelDecks.Entry second, bool practice,
+        bool dark, Character_Trainable opponent, uint[] openingHand = null, int openingSize = 0)
+    {
+        if (first == null || second == null || !EnsureOcgLibrary()) return null;
         var mains = new uint[2][];
         var extras = new uint[2][];
         var allCodes = new List<uint>();
@@ -244,7 +251,7 @@ public abstract partial class scr_Menu_DuelCanvas
             foreach (var (card, side, cardArt) in DeckPreviewCards(seat == 0 ? first : second))
             {
                 if (side) continue;
-                if (card.id <= 0 || !OcgDuelHost.Supports((uint)card.id)) return false;
+                if (card.id <= 0 || !OcgDuelHost.Supports((uint)card.id)) return null;
                 (card.recipe == null ? main : extra).Add((uint)card.id);
                 allCodes.Add((uint)card.id);
                 if (!art.ContainsKey(card.id)) art[card.id] = cardArt;
@@ -253,29 +260,15 @@ public abstract partial class scr_Menu_DuelCanvas
             extras[seat] = extra.ToArray();
         }
         int firstSeat = openingHand != null ? 0 : firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
-        var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
-        var genders = OcgDuelHost.GenderTable(allCodes, linkedGenders);
-        ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis, out var mcStats);
-        var host = new OcgDuelHost((uint)Random.Range(1, int.MaxValue), mains, extras, firstSeat, false, true,
-            genders: genders, dark: dark, duelistCodes: duelistCodes,
-            startHands: openingHand != null ? new[] { openingSize, 5 } : null,
-            topCards: openingHand != null ? new[] { openingHand, null } : null,
-            duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats)
-        {
-            Practice = practice, Transient = openingHand != null,
-            OpponentRefId = opponent?.RefID ?? -1, FirstModule = deckChoice[0], SecondModule = deckChoice[1], Art = art
-        };
-        // Practice setup's CPU strength button. The test hand opponent never acts.
-        host.Level[1] = openingHand != null ? OcgBotLevel.Passive : practice ? PracticeBotLevel : OcgBotLevel.Medium;
-        return StartOcgHost(host);
+        return CaptureOcgHost(mains, extras, allCodes, art, firstSeat, practice, dark, opponent,
+            deckChoice[1], null, openingHand, openingSize);
     }
 
     // Starts a core duel against a raw tournament deck (seat 1) operated by the BOT, displaying its player name.
-    private bool TryStartOcgDuelWithOpponentDeck(DuelDecks.Entry first, uint[] oppMain, uint[] oppExtra,
+    private System.Func<OcgDuelHost> PrepareTournamentHost(DuelDecks.Entry first, uint[] oppMain, uint[] oppExtra,
         string opponentName, bool practice, bool dark, Character_Trainable opponent)
     {
-        if (first == null || oppMain == null || oppMain.Length == 0) return false;
-        if (!EnsureOcgLibrary()) return false;
+        if (first == null || oppMain == null || oppMain.Length == 0 || !EnsureOcgLibrary()) return null;
         var main0 = new List<uint>();
         var extra0 = new List<uint>();
         var allCodes = new List<uint>();
@@ -283,7 +276,7 @@ public abstract partial class scr_Menu_DuelCanvas
         foreach (var (card, side, cardArt) in DeckPreviewCards(first))
         {
             if (side) continue;
-            if (card.id <= 0 || !OcgDuelHost.Supports((uint)card.id)) return false;
+            if (card.id <= 0 || !OcgDuelHost.Supports((uint)card.id)) return null;
             (card.recipe == null ? main0 : extra0).Add((uint)card.id);
             allCodes.Add((uint)card.id);
             if (!art.ContainsKey(card.id)) art[card.id] = cardArt;
@@ -291,33 +284,50 @@ public abstract partial class scr_Menu_DuelCanvas
         oppExtra ??= System.Array.Empty<uint>();
         for (int i = 0; i < oppMain.Length; i++)
         {
-            if (!OcgDuelHost.Supports(oppMain[i])) return false;
+            if (!OcgDuelHost.Supports(oppMain[i])) return null;
             allCodes.Add(oppMain[i]);
         }
         for (int i = 0; i < oppExtra.Length; i++)
         {
-            if (!OcgDuelHost.Supports(oppExtra[i])) return false;
+            if (!OcgDuelHost.Supports(oppExtra[i])) return null;
             allCodes.Add(oppExtra[i]);
         }
         var mains = new[] { main0.ToArray(), (uint[])oppMain.Clone() };
         var extras = new[] { extra0.ToArray(), (uint[])oppExtra.Clone() };
         int firstSeat = firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
+        return CaptureOcgHost(mains, extras, allCodes, art, firstSeat, practice, dark, opponent,
+            null, opponentName, null, 0);
+    }
+
+    // Snapshot campaign data and Unity RNG on the main thread. Only the private
+    // core instance is built on a worker, before the campaign installs callbacks.
+    private System.Func<OcgDuelHost> CaptureOcgHost(uint[][] mains, uint[][] extras, List<uint> allCodes,
+        Dictionary<int, string> art, int firstSeat, bool practice, bool dark, Character_Trainable opponent,
+        string secondModule, string opponentName, uint[] openingHand, int openingSize)
+    {
         var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
+        var linkedBaseIds = duelRoster != null ? duelRoster.SnapshotCharacterBaseIds() : null;
         var genders = OcgDuelHost.GenderTable(allCodes, linkedGenders);
         ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis, out var mcStats);
-        var host = new OcgDuelHost((uint)Random.Range(1, int.MaxValue), mains, extras, firstSeat, false, true,
-            genders: genders, dark: dark, duelistCodes: duelistCodes, duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats)
+        uint seed = (uint)Random.Range(1, int.MaxValue);
+        int opponentId = opponent?.RefID ?? -1;
+        string firstModule = deckChoice[0];
+        var level = openingHand != null ? OcgBotLevel.Passive : practice ? PracticeBotLevel : OcgBotLevel.Medium;
+        return () =>
         {
-            Practice = practice,
-            Transient = false,
-            OpponentRefId = opponent?.RefID ?? -1,
-            OpponentName = opponentName,
-            FirstModule = deckChoice[0],
-            SecondModule = null,
-            Art = art
+            var host = new OcgDuelHost(seed, mains, extras, firstSeat, false, true,
+                genders: genders, dark: dark, duelistCodes: duelistCodes,
+                startHands: openingHand != null ? new[] { openingSize, 5 } : null,
+                topCards: openingHand != null ? new[] { openingHand, null } : null,
+                duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats, characterBaseIds: linkedBaseIds)
+            {
+                ResponseMode = OcgResponseMode.Auto,
+                Practice = practice, Transient = openingHand != null, OpponentRefId = opponentId,
+                OpponentName = opponentName, FirstModule = firstModule, SecondModule = secondModule, Art = art
+            };
+            host.Level[1] = level;
+            return host;
         };
-        host.Level[1] = practice ? PracticeBotLevel : OcgBotLevel.Medium;
-        return StartOcgHost(host);
     }
 
     private static bool StartOcgHost(OcgDuelHost host)
@@ -439,14 +449,32 @@ public abstract partial class scr_Menu_DuelCanvas
             host.OpeningPending = false;
             if (StartPlayback(host, 0, true)) return;
         }
+        // A mode change during playback waits for the live board, including
+        // reopening after playback was interrupted.
+        if (ApplyResponseTiming(host)) return;
         DrawBoard();
         if (playbackHost != null) return;
         DrawOcgSidebar(host);
         BindPlaybackControls(host);
         BindMatchActions(host);
-        if (host.VictoryPending) BindVictory(host.FirstWinner, EndDuel, ContinueDuel);
+        if (host.VictoryPending && !Session.OcgEventsPending) BindVictory(host.FirstWinner, EndDuel, ContinueDuel);
         else BoardCanvas.victoryOverlay.gameObject.SetActive(false);
+        if (host.VictoryPending && Session.OcgEventsPending && runner != null && victoryWaitHost != host)
+            runner.StartCoroutine(WaitForVictoryEvents(host));
         if (host.BotTurn && !ocgPacing && runner != null) runner.StartCoroutine(PaceOcgBot(host));
+    }
+
+    private OcgDuelHost victoryWaitHost;
+
+    private System.Collections.IEnumerator WaitForVictoryEvents(OcgDuelHost host)
+    {
+        victoryWaitHost = host;
+        while (!closing && host == ocgHost && host.VictoryPending && Session.OcgEventsPending)
+            yield return null;
+        if (victoryWaitHost != host) yield break;
+        victoryWaitHost = null;
+        if (PlaybackLive(host) && host.VictoryPending && playbackHost == null && !Session.TouchSuspended)
+            BindVictory(host.FirstWinner, EndDuel, ContinueDuel);
     }
 
     private void ContinueDuel()
@@ -992,7 +1020,8 @@ public abstract partial class scr_Menu_DuelCanvas
             return CoreLabel("ask_chain");
         }
         var last = host.Log.Count == 0 ? default : host.Log[host.Log.Count - 1];
-        if (OcgSummonTiming(host.Prompt.HintTiming | host.Prompt.OpponentHintTiming, last.Kind))
+        uint timing = host.Prompt.HintTiming | host.Prompt.OpponentHintTiming;
+        if (OcgSummonTiming(timing, last.Kind))
         {
             card = OcgCard(last.Code);
             var to = last.To;
@@ -1001,8 +1030,68 @@ public abstract partial class scr_Menu_DuelCanvas
             context = OcgLogLine(last);
             return CoreLabel("ask_response");
         }
-        context = "P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) + " · " + CoreLabel("ev_phase_" + stage);
+        string window = OcgTimingKey(timing, host.DamageStepHint);
+        if (window == "attack" && host.AttackReplay && host.AttackLogIndex >= 0) window = "replay";
+        string detail = window == null ? CoreLabel("ev_phase_" + stage) : CoreLabel("timing_" + window);
+        if (window == "main_end")
+            detail = string.Format(detail, CoreLabel("ev_phase_" + stage));
+        if ((window == "attack" || window == "replay" || window == "before_step") &&
+            (uint)host.AttackLogIndex < (uint)host.Log.Count)
+        {
+            var attack = host.Log[host.AttackLogIndex];
+            if (attack.Kind == OcgMsg.Attack && attack.Code != 0)
+            {
+                var from = attack.From;
+                card = OcgCard(attack.Code);
+                if (card != null && ocgSlots.TryGetValue(OcgKey(from.Controller, from.Location, from.Sequence), out int exact)
+                    && ocgSlotMeta[exact].info?.Code == attack.Code)
+                    slot = exact;
+                detail = OcgAttackTiming(window, OcgCardName(attack.Code), attack.To);
+            }
+        }
+        context = "P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) + " · " + detail;
         return CoreLabel("ask_timing");
+    }
+
+    private static string OcgAttackTiming(string window, string attacker, OcgCardRef target)
+    {
+        if (window == "before_step") return string.Format(CoreLabel("timing_before_attack_step"), attacker);
+        if (target.Location == 0)
+            return string.Format(CoreLabel(window == "replay" ? "timing_replay_direct" : "timing_direct"), attacker);
+        uint visible = (target.Position & OcgPosition.FaceUp) != 0 ? target.Code : 0;
+        return string.Format(CoreLabel(window == "replay" ? "timing_replay_target" : "timing_target"), attacker, HistoryCard(visible));
+    }
+
+    // field.h TIMING_* flags are cumulative. A resolved chain may retain earlier
+    // flags, and the Damage Step's first and last windows have no dedicated flag.
+    private static string OcgTimingKey(uint timing, uint damageHint)
+    {
+        if ((timing & 0x8000) != 0) return "chain_end";
+        if (damageHint >= 40 && damageHint <= 44)
+            return damageHint switch
+            {
+                40 => "damage_start", 41 => "before_calc", 42 => "calc",
+                43 => "after_calc", _ => "damage_end"
+            };
+        if ((timing & 0x8000000) != 0) return "after_calc";
+        if ((timing & 0x4000) != 0) return "calc";
+        if ((timing & 0x2000) != 0) return "before_calc";
+        if ((timing & 0x1000000) != 0) return "before_step";
+        if ((timing & 0x1000) != 0) return "attack";
+        if ((timing & 0x4000000) != 0) return "step_end";
+        if ((timing & 0x10) != 0) return "battle_end";
+        if ((timing & 0x8) != 0) return "battle_start";
+        if ((timing & 0x4) != 0) return "main_end";
+        if ((timing & 0x10000) != 0) return "draw";
+        if ((timing & 0x80000) != 0) return "destroy";
+        return timing switch
+        {
+            0x40 => "summon", 0x80 => "special", 0x100 => "flip",
+            0x200 => "monster_set", 0x400 => "spell_set", 0x800 => "position",
+            0x20000 => "damage", 0x40000 => "recover", 0x100000 => "remove",
+            0x200000 => "hand", 0x400000 => "deck", 0x800000 => "grave",
+            0x2000000 => "equip", _ => null
+        };
     }
 
     // TIMING_SUMMON / TIMING_SPSUMMON / TIMING_FLIPSUMMON in constant.lua.
@@ -1050,6 +1139,21 @@ public abstract partial class scr_Menu_DuelCanvas
         if (prompt.Kind == OcgPromptKind.SelectUnselect)
             return index < prompt.Cards.Count ? 0 : index - prompt.Cards.Count + 1;
         return localPicks.IndexOf(index) + 1;
+    }
+
+    private static (bool field, bool list) CollectOcgChoices(BoardCard[] cards,
+        Dictionary<int, int> pickSlots, List<int> gridSlots)
+    {
+        bool field = false, list = false;
+        gridSlots.Clear();
+        foreach (int slot in pickSlots.Keys)
+        {
+            if (InField(cards[slot])) field = true;
+            else list = true;
+        }
+        // Field-only prompts stay on the board. An open picker covers every eligible zone.
+        if (list) gridSlots.AddRange(pickSlots.Keys);
+        return (field, list);
     }
 
     private void DrawOcgBoard(bool popupOnly)
@@ -1264,13 +1368,7 @@ public abstract partial class scr_Menu_DuelCanvas
             DrawBoard();
         }
         void Confirm() { if (CanConfirm()) SendOcgReply(p.Select(new List<int>(ocgPicks))); }
-        bool fieldPick = false, listPick = false;
-        gridSlots.Clear();
-        foreach (var slot in pickSlots.Keys)
-        {
-            if (InField(cards[slot])) fieldPick = true;
-            else { listPick = true; gridSlots.Add(slot); }
-        }
+        var (fieldPick, listPick) = CollectOcgChoices(cards, pickSlots, gridSlots);
         if (picking && listPick && boardWindow == BoardWindow.None && !decisionFolded && decisionWindow == BoardWindow.None)
         {
             decisionWindow = boardWindow = BoardWindow.Choices;

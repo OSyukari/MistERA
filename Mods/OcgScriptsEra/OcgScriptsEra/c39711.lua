@@ -48,12 +48,18 @@ function s.posopp(e,c)
 end
 function s.expop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	local g=Duel.GetMatchingGroup(function(tc)
-		if not tc:IsFaceup() or not Era.IsFemale(tc) then return false end
-		if tc:GetControler()==tp and tc:IsSetCard(SET_A_SKY_STRIKER_ACE) then return false end
-		return true
-	end,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
+	-- JP 39711 L118-142: own field (skipping A-Sky Striker Ace) first, then opponent field.
+	-- Solo EROTIC_MOVE("晒しもの", target) with no partner; fan-out runs in EraDuelEvents.
+	local g=Group.CreateGroup()
+	local own=Duel.GetMatchingGroup(function(tc)
+		return tc:IsFaceup() and Era.IsFemale(tc) and not tc:IsSetCard(SET_A_SKY_STRIKER_ACE)
+	end,tp,LOCATION_MZONE,0,nil)
+	local opp=Duel.GetMatchingGroup(function(tc)
+		return tc:IsFaceup() and Era.IsFemale(tc)
+	end,tp,0,LOCATION_MZONE,nil)
+	g:Merge(own)
+	g:Merge(opp)
 	if #g>0 then
-		Era.Trigger(c,"expose",g,0,Era.ASkyStrikerDoer(tp,c))
+		Era.Trigger(c,"expose",g,0,c)
 	end
 end

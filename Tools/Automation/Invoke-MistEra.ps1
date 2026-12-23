@@ -22,6 +22,7 @@ param(
     [switch]$DuelNavigation,
     [switch]$DuelLoading,
     [switch]$DuelPortraits,
+    [switch]$DuelPortraitLibrary,
     [switch]$Indecenturion,
     [switch]$IndecenturionNarration,
     [switch]$PowerPatron,
@@ -64,12 +65,13 @@ param(
     [switch]$OcgHistoryView,
     [switch]$DuelPrompts,
     [switch]$DuelStatus,
-    [switch]$DuelLiveCardDisplay
+    [switch]$DuelLiveCardDisplay,
+    [switch]$MatEvents
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if ($Benchmark -and $Action -ne 'Session') { throw 'Benchmark requires Session' }
-if ($DuelPortraits -and $Action -ne 'Session') { throw 'DuelPortraits requires Session' }
+if (($DuelPortraits -or $DuelPortraitLibrary) -and $Action -ne 'Session') { throw 'Duel portrait fixtures require Session' }
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
 $root = 'E:\UnityProjects\MistEra_workspace'
 $project = "$root\Project"
@@ -94,8 +96,12 @@ if ($Era05Rewrites) {
     $testName = 'EraEventChecks.MachineActionsAndRepeatBudgets'
     $rewriteSuites = 'EraEventChecks','OcgMadMachineChecks','OcgGoblinChecks','OcgDogmatikaBrandedChecks',
         'OcgExosisterCrysisterChecks','OcgCenturIonChecks','OcgPowerPatronChecks','OcgShaddollChecks',
-        'OcgWaterKinChecks','OcgMIAChecks','OcgSealedToysChecks','OcgSugarRushChecks','OcgMindControlChecks','OcgSlavelswarmChecks'
+        'OcgWaterKinChecks','OcgMIAChecks','OcgSealedToysChecks','OcgSugarRushChecks','OcgMindControlChecks','OcgSlavelswarmChecks','OcgMatEventChecks','OcgSkyStrikerChecks'
     $rewriteFilter = '^(' + ($rewriteSuites -join '|') + ')\..+$'
+}
+if ($MatEvents) {
+    $testName = 'OcgMatEventChecks.EraMatEventsUseApPreviewsAndSuccessOnlyKojo'
+    $matFilter = '^(OcgMatEventChecks|EraEventChecks)\..+$'
 }
 if ($EraArchetypes) {
     $testName = 'OcgSealedToysChecks.ToyPreset'
@@ -108,6 +114,8 @@ if ($DuelLoading) {
     $loadingTests = @(
         'DuelCanvasPrefabChecks.DuelLoadingScreenUsesDiagonalCardAndResetsForCampaignLoads'
         'DuelCanvasPrefabChecks.DuelPortraitLoadingFinishesEmptyRosterAndUnwindsInterruptedHandlers'
+        'DuelCanvasPrefabChecks.PortraitFolderPreparationYieldsAndPublishesOnlyCurrentResults'
+        'DuelCanvasPrefabChecks.StagedBoardReusesPreparedTilesOnFirstDraw'
         'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas'
         'EraPracticeChecks.DuelSetupMemoryAndControls'
         'EraRosterChecks.SharedBindingsSurviveReload'
@@ -302,6 +310,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($IndecenturionNarration) { $exact = $knightFilter }
         if ($EraArchetypes) { $exact = $archetypeFilter }
         if ($Era05Rewrites) { $exact = $rewriteFilter }
+        if ($MatEvents) { $exact = $matFilter }
         if ($Anusphere -or $DuelTouch) { $exact = $anusphereFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
@@ -467,7 +476,7 @@ function Invoke-EditorStep([string]$Step) {
             $result.test = $testName
             if ($DuelLoading) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
-            if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration) { $result.test = $expected }
+            if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration -or $MatEvents) { $result.test = $expected }
         } else {
             if ($body -notmatch 'MISTERA_ISOLATED' -or $body -notmatch "MISTERA_OK $Step\b") { throw "Missing evidence in $log" }
             if ($Step -eq 'Discover') {
@@ -529,7 +538,7 @@ try {
     $status = 'Failed'
     try {
         Assert-EditorIdle
-        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch) -DuelPortraits:$DuelPortraits
+        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary
         Set-ProjectIdentity

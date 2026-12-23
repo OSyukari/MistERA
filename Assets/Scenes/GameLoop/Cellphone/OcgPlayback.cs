@@ -37,11 +37,51 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private OcgDuelHost pausedBot;
 
+    private bool ApplyResponseTiming(OcgDuelHost host)
+    {
+        if (host != ocgHost || Session.TouchSuspended || host.RestoreFailed || !host.AwaitingHuman ||
+            !host.TryTimingReply(out var reply)) return false;
+        // Finishing playback clears the snapshot. A deferred pass needs the
+        // pre-reply board to animate any new events it causes.
+        if (boardSnapshot == null || ocgBoardHost != host) BuildOcgSnapshot(host);
+        SendOcgReply(reply);
+        return true;
+    }
+
+    private void BindResponseTiming(OcgDuelHost host)
+    {
+        var board = BoardCanvas;
+        bool available = !host.Finished && !host.RestoreFailed && !host.Bot[OcgViewer];
+        board.responseTiming.gameObject.SetActive(available);
+        if (!available) return;
+        string key = host.ResponseMode switch
+        {
+            OcgResponseMode.Auto => "timing_Smart",
+            OcgResponseMode.Off => "timing_Off",
+            _ => "timing_All"
+        };
+        BindButton(board.timingColumn, board.responseTiming, CoreLabel(key), () =>
+        {
+            if (Session.TouchSuspended || host.Finished || host.RestoreFailed) return;
+            host.ResponseMode = host.ResponseMode switch
+            {
+                OcgResponseMode.Auto => OcgResponseMode.On,
+                OcgResponseMode.On => OcgResponseMode.Off,
+                _ => OcgResponseMode.Auto
+            };
+            BindResponseTiming(host);
+            // The journal is still rendering the previous command. Do not
+            // advance the host or replace the current animation mid-flight.
+            if (playbackHost == null) ApplyResponseTiming(host);
+        }, CoreLabel(key + "_hint"));
+    }
+
     private void BindPlaybackControls(OcgDuelHost host)
     {
         var board = BoardCanvas;
         if (pausedBot != host || host.Finished) pausedBot = null;
         board.timingColumn.gameObject.SetActive(true);
+        BindResponseTiming(host);
         board.pauseBot.gameObject.SetActive(!host.Finished);
         if (!host.Finished)
         {

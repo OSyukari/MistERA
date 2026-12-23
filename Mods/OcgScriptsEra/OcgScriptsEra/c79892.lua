@@ -90,7 +90,8 @@ function c79892.effop(e,tp,eg,ep,ev,re,r,rp)
 			e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 			tc:RegisterEffect(e2)
 			Era.SetAroused(tc,c,nil,true,Era.MadMachineDoer(tp,c,tc))
-			Era.Trigger(c,"customize",tc,0,Era.MadMachineDoer(tp,c,tc))
+			-- JP L195–268. The aroused ally and the captive are different recipients.
+			Era.MachineProduction(c,tp,"customize",Era.MadMachineDoer(tp,c,tc))
 		end
 	else
 		if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
@@ -103,7 +104,10 @@ function c79892.effop(e,tp,eg,ep,ev,re,r,rp)
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
 		local rg=rmg:FilterSelect(tp,function(y) return y~=sc end,2,2,nil)
 		if #rg==2 and Duel.Remove(rg,POS_FACEUP,REASON_EFFECT)==2 then
-			Duel.SpecialSummon(sc,0,tp,tp,false,false,POS_FACEUP)
+			if Duel.SpecialSummon(sc,0,tp,tp,false,false,POS_FACEUP)>0 then
+				-- JP L291–347. This arm prints before each action.
+				Era.MachineProduction(c,tp,"produce",sc)
+			end
 		end
 	end
 end

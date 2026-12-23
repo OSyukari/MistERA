@@ -67,6 +67,105 @@ public sealed class DuelCanvasPrefabChecks
     }
 
     [Test]
+    public void StagedBoardReusesPreparedTilesOnFirstDraw()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/GameLoop/Duel/Canvas_Duel.prefab");
+        var copy = Object.Instantiate(prefab);
+        try
+        {
+            var board = copy.GetComponent<scr_Menu_DuelBoard>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var prepare = typeof(scr_Menu_DuelCanvas).GetMethod("PrepareBoardTiles", flags);
+            var take = typeof(scr_Menu_DuelCanvas).GetMethod("TakeDirectTile", flags);
+            var rows = new Transform[] { board.frontZones, board.backZones, board.oppFront, board.oppBack, board.sharedZones };
+            var counts = System.Array.ConvertAll(rows, row => row.childCount);
+            var job = (System.Collections.IEnumerator)prepare.Invoke(board, null);
+            while (job.MoveNext()) Assert.IsNull(job.Current);
+            for (int i = 0; i < rows.Length; ++i)
+            {
+                var row = rows[i];
+                Assert.AreEqual(counts[i] + 7, row.childCount);
+                for (int column = 0; column < 7; ++column)
+                    take.Invoke(board, new object[] { row, true });
+                Assert.AreEqual(counts[i] + 7, row.childCount, "First draw allocated a second row of tiles");
+            }
+        }
+        finally { Object.DestroyImmediate(copy); }
+    }
+
+    [Test]
+    public void PortraitFolderPreparationYieldsAndPublishesOnlyCurrentResults()
+    {
+        var previous = scr_System_Serializer.current;
+        var previousControl = scr_System_CentralControl.current;
+        var root = new GameObject("Portrait folder check");
+        root.SetActive(false);
+        const string path = "pack/test+folder";
+        const string key = "test+folder/category/image.png";
+        var method = typeof(GlobalPortraitTemplate).GetMethod("WarmFolder", BindingFlags.Static | BindingFlags.NonPublic);
+        System.Collections.IEnumerator StartLoad() =>
+            (System.Collections.IEnumerator)method.Invoke(null, new object[] { path, true });
+        void Finish(System.Collections.IEnumerator job)
+        {
+            var limit = System.Diagnostics.Stopwatch.StartNew();
+            while (job.MoveNext())
+            {
+                Assert.Less(limit.ElapsedMilliseconds, 10000L);
+                System.Threading.Thread.Sleep(1);
+            }
+        }
+        try
+        {
+            var serializer = scr_System_Serializer.current = root.AddComponent<scr_System_Serializer>();
+            serializer.ShortFileAddress[key] = "/assets/pack/" + key;
+            var control = scr_System_CentralControl.current = root.AddComponent<scr_System_CentralControl>();
+            serializer.MasterList = new MasterList();
+            const string id = "testAsyncPortrait";
+            serializer.MasterList.Character_Bases.SetChara(new Character_SerializableTrainable
+            {
+                baseID = id,
+                Portrait = new PortraitManager
+                {
+                    useGlobalHandler = new List<PortraitManager.GlobalHandlerEntry> { new() { path = path } }
+                }
+            });
+            var image = new PortraitManager.CharaPortrait_Image();
+            image.Variants.Add(new PortraitManager.PortraitVariant { PortraitVariantData = { "$foldername$/category/.*" } });
+            image.Variants.Add(new PortraitManager.PortraitVariant { PortraitVariantData = { "missing" } });
+            serializer.GlobalPortraitTemplateJson = Newtonsoft.Json.JsonConvert.SerializeObject(
+                new List<PortraitManager.CharaPortrait> { image }, UtilityEX.SerializerSettings);
+            var stale = StartLoad();
+            Assert.IsTrue(stale.MoveNext());
+            Assert.IsEmpty(serializer.GlobalPortraitByFolder);
+            serializer.GlobalPortraitTemplateJson += " ";
+            Finish(stale);
+            Assert.IsEmpty(serializer.GlobalPortraitByFolder);
+            var manager = new PortraitManager { portraitBaseIDOverride = id };
+            var drive = typeof(scr_Menu_DuelCanvas).GetMethod("DrivePortraitCache", BindingFlags.NonPublic | BindingFlags.Static);
+            var load = (System.Collections.IEnumerator)drive.Invoke(null, new object[] { manager.CacheInternal(null) });
+            Assert.IsTrue(load.MoveNext());
+            Assert.IsNull(load.Current);
+            Assert.IsEmpty(serializer.GlobalPortraitByFolder);
+            Finish(load);
+            var result = serializer.GlobalPortraitByFolder[path];
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(1, result[0].Variants.Count);
+            CollectionAssert.AreEqual(new[] { key }, result[0].Variants[0].ImagePaths);
+            var handlers = control.GetGlobalPortraitHandlers(id);
+            Assert.AreEqual(1, handlers.Count);
+            Assert.AreSame(result[0].Variants[0], handlers[0].Variants[0]);
+            Assert.IsFalse(StartLoad().MoveNext());
+            Assert.AreSame(result, GlobalPortraitTemplate.GetHandlers(path, true));
+        }
+        finally
+        {
+            scr_System_Serializer.current = previous;
+            scr_System_CentralControl.current = previousControl;
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    [Test]
     public void DuelPortraitLoadingFinishesEmptyRosterAndUnwindsInterruptedHandlers()
     {
         float progress = 0f;
@@ -928,6 +1027,77 @@ public sealed class DuelCanvasPrefabChecks
         Assert.IsFalse(info.IsExpanded, "Releasing a pooled tile must clear hover even under the menu");
     }
 
+    private static void VerifyResponseWindows(LocalizeDictionary language, string lang)
+    {
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var type = typeof(scr_Menu_DuelCanvas);
+        var timingKey = type.GetMethod("OcgTimingKey", flags);
+        string Window(uint mask, uint hint = 0) =>
+            (string)timingKey.Invoke(null, new object[] { mask, hint });
+        Assert.AreEqual("battle_start", Window(8));
+        Assert.AreEqual("attack", Window(0x1000));
+        Assert.AreEqual("before_step", Window(0x1000000));
+        Assert.AreEqual("chain_end", Window(0x9000));
+        Assert.AreEqual("step_end", Window(0x4000000));
+        Assert.AreEqual("battle_end", Window(0x10));
+        Assert.AreEqual("draw", Window(0x210000));
+        Assert.IsNull(Window(0));
+        string[] damage = { "damage_start", "before_calc", "calc", "after_calc", "damage_end" };
+        for (int i = 0; i < damage.Length; ++i)
+        {
+            Assert.AreEqual(damage[i], Window(0, (uint)(40 + i)));
+            Assert.IsNotEmpty(language.Index.Entries[lang]["duel_Board_timing_" + damage[i]]);
+        }
+        var attackTiming = type.GetMethod("OcgAttackTiming", flags);
+        string Attack(string key, OcgCardRef target) =>
+            (string)attackTiming.Invoke(null, new object[] { key, "Alpha", target });
+        StringAssert.Contains(lang == "zh-cn" ? "直接攻击" : "direct attack", Attack("attack", default));
+        StringAssert.Contains(lang == "zh-cn" ? "进入伤害步骤前" : "Before the Damage Step",
+            Attack("before_step", default));
+        var setTarget = new OcgCardRef { Location = OcgLocation.MZone, Position = OcgPosition.FaceDownDefense, Code = 41350417 };
+        string targeted = Attack("attack", setTarget);
+        StringAssert.Contains("Alpha", targeted);
+        setTarget.Code = 0;
+        Assert.AreEqual(Attack("attack", setTarget), targeted);
+        StringAssert.Contains(lang == "zh-cn" ? "卷回" : "replay", Attack("replay", setTarget));
+    }
+
+    private static void VerifyAttackHistoryContext(scr_Menu_DuelBoard board)
+    {
+        OcgLibrary.InitializeDefault(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Data")));
+        uint[] main = { 46986414, 46986414 };
+        var empty = System.Array.Empty<uint>();
+        using var host = new OcgDuelHost(73, new[] { main, main }, new[] { empty, empty }, 1, false, false, startHand: 1);
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+        var record = typeof(OcgDuelHost).GetMethod("LogMessage", flags);
+        void Record(params byte[] bytes) => record.Invoke(host, new object[] { bytes, 0, bytes[0] });
+        var title = typeof(scr_Menu_DuelCanvas).GetMethod("OcgResponseTitle", flags);
+        string Context(uint timing)
+        {
+            host.Prompt.OpponentHintTiming = timing;
+            object[] args = { host, 3, null, null, -1, null };
+            title.Invoke(board, args);
+            return (string)args[2];
+        }
+        StringAssert.Contains("战斗阶段开始", Context(8));
+        typeof(OcgDuelHost).GetMethod("RememberField", flags).Invoke(host, new object[] {
+            new OcgCardRef { Controller = 1, Location = OcgLocation.MZone, Position = OcgPosition.FaceUpAttack }, 46986414u });
+        byte[] direct = { OcgMsg.Attack, 0, OcgLocation.MZone, 0, OcgPosition.FaceUpAttack, 0, 0, 0, 0 };
+        Record(direct);
+        StringAssert.Contains("宣言直接攻击", Context(0x1000));
+        StringAssert.Contains("进入伤害步骤前", Context(0x1000000));
+        Record(direct);
+        StringAssert.Contains("卷回", Context(0x1000));
+        Record(OcgMsg.DamageStepStart);
+        Record(OcgMsg.Hint, 1, 0, 40, 0, 0, 0);
+        StringAssert.Contains("伤害步骤开始", Context(0));
+        Record(OcgMsg.Hint, 1, 0, 44, 0, 0, 0);
+        StringAssert.Contains("伤害步骤结束", Context(0));
+        Record(OcgMsg.DamageStepEnd);
+        Assert.AreEqual(0u, host.DamageStepHint);
+        Assert.AreEqual(-1, host.AttackLogIndex);
+    }
+
     [Test]
     public void OcgHistoryPresentation()
     {
@@ -977,6 +1147,8 @@ public sealed class DuelCanvasPrefabChecks
             {
                 language.Index.cachedLang = active ? "en-us" : "zh-cn";
                 LocalizeDictionary.ClearCache();
+                VerifyResponseWindows(language, language.Index.cachedLang);
+                if (!active) VerifyAttackHistoryContext(board);
                 var selected = new OcgLogEntry { Kind = OcgMsg.Hint, Seat = 1, To = new OcgCardRef {
                     Controller = 0, Location = OcgLocation.MZone, Sequence = 2 } };
                 string zoneLabel = (string)format.Invoke(null, new object[] { selected });
@@ -1125,6 +1297,7 @@ public sealed class DuelCanvasPrefabChecks
             Assert.AreEqual(boardUi.phaseRow, boardUi.openPhase.transform.parent);
             Assert.AreEqual(boardUi.timingColumn, boardUi.playbackSpeed.transform.parent);
             Assert.AreEqual(boardUi.timingColumn, boardUi.pauseBot.transform.parent);
+            Assert.AreSame(boardUi.timingColumn, boardUi.responseTiming.transform.parent);
             var phone = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
                 Path.Combine(Path.GetDirectoryName(path), "dictionary_Phone.json"))).Dictionary;
             var bind = type.GetMethod("BindTurnStatus", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -1317,9 +1490,194 @@ public sealed class DuelCanvasPrefabChecks
         board.PrepareInitialVisibility();
     }
 
+    private static void VerifyResponseModes(scr_Menu_DuelBoard board)
+    {
+        const uint maxx = 23434538, blue = 89631139, dugg = 24079759, entrance = 90711610;
+        uint[] empty = System.Array.Empty<uint>();
+        // The same direct attack with a free-chain effect in hand. Record the
+        // three real core windows that originally shared a single phase label.
+        uint BattleWindows(OcgResponseMode mode)
+        {
+            const uint elf = 15025844;
+            uint[] first = { blue, blue, blue, blue }, second = { maxx, elf, blue, blue };
+            using var duel = new OcgDuelHost(73, new[] { first, second }, new[] { empty, empty },
+                0, false, false, startHand: 2, topCards: new[] { new[] { blue, blue }, new[] { maxx, elf } })
+                { ResponseMode = mode };
+            duel.Step();
+            uint seen = 0;
+            bool summoned = false, attacked = false;
+            for (int i = 0; i < 48 && duel.AwaitingHuman; ++i)
+            {
+                var p = duel.Prompt;
+                if (p.Kind == OcgPromptKind.SelectChain)
+                {
+                    seen |= (p.HintTiming | p.OpponentHintTiming) & 0x1001008u;
+                    duel.Reply(p.Pass());
+                }
+                else if (p.Kind == OcgPromptKind.IdleCommand && duel.PromptSeat == 0) duel.Reply(p.EndPhase());
+                else if (p.Kind == OcgPromptKind.IdleCommand && !summoned)
+                {
+                    int index = p.Summonable.FindIndex(c => c.Code == elf);
+                    Assert.GreaterOrEqual(index, 0);
+                    summoned = true;
+                    duel.Reply(p.Summon(index));
+                }
+                else if (p.Kind == OcgPromptKind.SelectPlace)
+                {
+                    var places = new List<OcgPlace>();
+                    p.AvailablePlaces(places);
+                    duel.Reply(p.Place(new[] { places[0] }));
+                }
+                else if (p.Kind == OcgPromptKind.IdleCommand && p.CanBattlePhase) duel.Reply(p.BattlePhase());
+                else if (p.Kind == OcgPromptKind.BattleCommand)
+                {
+                    if (attacked) return seen;
+                    Assert.IsTrue(p.Attackers[0].DirectAttack);
+                    attacked = true;
+                    duel.Reply(p.Attack(0));
+                }
+                else Assert.Fail($"Unexpected {mode} prompt {p.Kind}");
+            }
+            Assert.Fail($"Did not finish {mode} attack. {duel.Error}");
+            return seen;
+        }
+        Assert.AreEqual(0x1001008u, BattleWindows(OcgResponseMode.On));
+        Assert.AreEqual(0x1000u, BattleWindows(OcgResponseMode.Auto));
+        Assert.Zero(BattleWindows(OcgResponseMode.Off));
+
+        uint[] main = { maxx, dugg, entrance, blue, blue, blue };
+        OcgDuelHost Open(uint first, OcgResponseMode mode) => new OcgDuelHost(73,
+            new[] { main, main }, new[] { empty, empty }, 0, false, false, startHand: 1,
+            topCards: new[] { new[] { first, blue }, new[] { blue } }) { ResponseMode = mode };
+
+        using (var host = Open(maxx, OcgResponseMode.Auto))
+        {
+            var bind = typeof(scr_Menu_DuelCanvas).GetMethod("BindPlaybackControls", BindingFlags.Instance | BindingFlags.NonPublic);
+            var button = board.responseTiming;
+            foreach (bool active in new[] { false, true, false })
+            {
+                button.gameObject.SetActive(active);
+                board.timingColumn.gameObject.SetActive(active);
+                bind.Invoke(board, new object[] { host });
+                foreach (var mode in new[] { OcgResponseMode.Auto, OcgResponseMode.On, OcgResponseMode.Off })
+                {
+                    Assert.AreEqual(mode, host.ResponseMode);
+                    Assert.IsTrue(board.timingColumn.gameObject.activeSelf && button.gameObject.activeSelf);
+                    Assert.IsTrue(button.Validator.IsButtonValid());
+                    StringAssert.Contains(mode.ToString().ToUpperInvariant(), button.Text.text);
+                    board.Notify(button.optionID);
+                }
+                Assert.AreEqual(OcgResponseMode.Auto, host.ResponseMode);
+            }
+            Assert.IsEmpty(host.Replies);
+            host.Step();
+            Assert.AreEqual(OcgPromptKind.IdleCommand, host.Prompt.Kind);
+            Assert.IsTrue(host.Prompt.Activatable.Exists(a => a.Card.Code == maxx), "Auto must preserve manual activations");
+            Assert.IsTrue(host.Replies.Exists(r => !r.IsBytes && r.Value == -1), "Skipped windows must be recorded");
+            var save = Newtonsoft.Json.JsonConvert.DeserializeObject<OcgDuelSave>(
+                Newtonsoft.Json.JsonConvert.SerializeObject(host.CreateSave()));
+            using var restored = OcgDuelHost.Restore(save);
+            Assert.IsFalse(restored.RestoreFailed);
+            Assert.AreEqual(OcgResponseMode.Auto, restored.ResponseMode);
+            Assert.AreEqual(host.Prompt.Kind, restored.Prompt.Kind);
+            Assert.AreEqual(host.Replies.Count, restored.Replies.Count);
+            save.responseMode = null;
+            using var legacy = OcgDuelHost.Restore(save);
+            Assert.IsFalse(legacy.RestoreFailed);
+            Assert.AreEqual(OcgResponseMode.On, legacy.ResponseMode);
+        }
+
+        using (var host = Open(maxx, OcgResponseMode.On))
+        {
+            host.Step();
+            var p = host.Prompt;
+            Assert.AreEqual(OcgPromptKind.SelectChain, p.Kind);
+            Assert.Zero(p.SpecialCount);
+            Assert.IsTrue(p.Activatable.Exists(a => a.Card.Code == maxx));
+            Assert.IsFalse(host.TryTimingReply(out _));
+            var panel = board.decision;
+            panel.SetState(true, true, true, true);
+            Assert.IsTrue(panel.blocker.blocksRaycasts);
+            panel.SetState(true, false, false, false);
+            Assert.IsFalse(panel.blocker.blocksRaycasts);
+            Assert.IsTrue(panel.titleRow.gameObject.activeSelf);
+            typeof(scr_Menu_DuelCanvas).GetMethod("BindPlaybackControls", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(board, new object[] { host });
+            board.Notify(board.responseTiming.optionID);
+            Assert.AreEqual(OcgResponseMode.Off, host.ResponseMode);
+            Assert.IsTrue(host.TryTimingReply(out var foldedPass));
+            Assert.AreEqual(p.Pass(), foldedPass);
+            panel.SetState(false, false, false, false);
+            int before = host.Replies.Count;
+            host.Step();
+            Assert.AreEqual(foldedPass, host.Replies[before]);
+            Assert.AreEqual(OcgPromptKind.IdleCommand, host.Prompt.Kind);
+        }
+
+        using (var host = Open(maxx, OcgResponseMode.On))
+        {
+            host.Step();
+            var p = host.Prompt;
+            Assert.AreEqual(OcgPromptKind.SelectChain, p.Kind);
+            host.ResponseMode = OcgResponseMode.Auto;
+            Assert.IsTrue(host.TryTimingReply(out var pass));
+            Assert.AreEqual(p.Pass(), pass);
+            p.Activatable.Add(new OcgActivation());
+            p.SpecialCount = 1;
+            int choices = p.Activatable.Count;
+            Assert.IsFalse(host.TryTimingReply(out _));
+            Assert.AreEqual(choices, p.Activatable.Count, "A recommended window keeps all choices");
+            host.ResponseMode = OcgResponseMode.Off;
+            Assert.IsTrue(host.TryTimingReply(out pass));
+            Assert.AreEqual(p.Pass(), pass);
+            p.SpecialCount = 0;
+            p.Activatable.Add(new OcgActivation { Forced = true });
+            Assert.IsFalse(host.TryTimingReply(out _));
+            host.ResponseMode = OcgResponseMode.Auto;
+            Assert.IsFalse(host.TryTimingReply(out _));
+        }
+
+        using (var host = Open(dugg, OcgResponseMode.Auto))
+        {
+            host.Step();
+            var p = host.Prompt;
+            int index = p.Summonable.FindIndex(c => c.Code == dugg);
+            Assert.GreaterOrEqual(index, 0);
+            host.Reply(p.Summon(index));
+            if (p.Kind == OcgPromptKind.SelectPlace)
+            {
+                var places = new List<OcgPlace>();
+                p.AvailablePlaces(places);
+                host.Reply(p.Place(new[] { places[0] }));
+            }
+            Assert.AreEqual(OcgPromptKind.EffectYesNo, p.Kind);
+            Assert.AreEqual(dugg, p.Card.Code);
+            Assert.IsFalse(host.TryTimingReply(out _));
+            host.ResponseMode = OcgResponseMode.Off;
+            Assert.IsTrue(OcgInspection.Prompt(host, 0, out _, host.PromptSeat), "Expected a native optional trigger");
+            Assert.IsTrue(host.TryTimingReply(out var decline));
+            Assert.AreEqual(p.No(), decline);
+            host.Step();
+            Assert.AreEqual(OcgPromptKind.IdleCommand, p.Kind);
+            using var restored = OcgDuelHost.Restore(host.CreateSave());
+            Assert.IsFalse(restored.RestoreFailed);
+            Assert.AreEqual(OcgResponseMode.Off, restored.ResponseMode);
+            p.Kind = OcgPromptKind.EffectYesNo;
+            p.Description = 221;
+            Assert.IsFalse(host.TryTimingReply(out _), "Description alone cannot identify a trigger");
+            foreach (var kind in new[] { OcgPromptKind.YesNo, OcgPromptKind.SelectCard, OcgPromptKind.Option,
+                OcgPromptKind.SelectPlace, OcgPromptKind.StageAsk })
+            {
+                p.Kind = kind;
+                Assert.IsFalse(host.TryTimingReply(out _), kind.ToString());
+            }
+        }
+    }
+
     private static void VerifyCurtainPrompt(scr_Menu_DuelBoard board)
     {
         OcgLibrary.InitializeDefault(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Data")));
+        VerifyResponseModes(board);
         const uint curtain = 41350417, magician = 46986414;
         uint[] main = { curtain, magician, magician, magician, magician, magician };
         var empty = System.Array.Empty<uint>();
