@@ -51,11 +51,14 @@ public class Message_Question : MessageLog
         return box;
     }
 
-    public void NavigateCommands(bool reverse, string folder)
+    public void SwapCommands(bool reverse)
     {
-        if (answered) return;
-        if (boxA is scr_QuestionCommands first && first != null) first.ShowPage(reverse, folder);
-        if (boxB is scr_QuestionCommands second && second != null) second.ShowPage(reverse, folder);
+        if (answered || !(question is Event.EventEntry.EventEntry_QuestionCommands query)) return;
+        // Resolve fresh packages once for both presentations. Only static COM candidates are cached.
+        var choices = EventUtility.ExpandOptions(parentEvent, query.ForDisplay(null));
+        query.resolvedOptions = choices;
+        if (boxA is scr_QuestionCommands first && first != null) first.DisplayDirection(query, choices, reverse);
+        if (boxB is scr_QuestionCommands second && second != null) second.DisplayDirection(query, choices, reverse);
     }
 
     /// <summary>

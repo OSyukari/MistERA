@@ -7,24 +7,17 @@ using CommandQuestion = Event.EventEntry.EventEntry_QuestionCommands;
 /// <summary>One log question with local navigation. Only an event option can finish the question.</summary>
 public sealed class scr_QuestionCommands : scr_menu_question
 {
-    public RectTransform Header, Navigation, LeftColumn, RightColumn, Preparation, ExtraOptions;
-    public ScrollRect CommandScroll;
-    public scr_SelectableText Direction, Back, Exit;
+    public RectTransform Header, Navigation, Preparation, ExtraOptions;
+    public GridLayoutGroup CommandGrid;
+    public scr_SelectableText Direction, Exit;
 
-    const int SwapID = 1, BackID = 2, ExitID = 3;
+    const int SwapID = 1, ExitID = 3;
     int nextID = ExitID + 1;
-    readonly List<Row> rows = new List<Row>();
+    readonly List<scr_SelectableText> rows = new List<scr_SelectableText>();
+    readonly List<scr_SelectableText> popupRows = new List<scr_SelectableText>();
+    scr_childCOMs popup;
     bool reverse, canSwap;
-    string from, to, directionLabel, entryLabel;
-
-    sealed class Row
-    {
-        public bool reverse, preparation;
-        public string page;
-        public Choice choice;
-        public string folder;
-        public scr_SelectableText button;
-    }
+    string directionLabel, entryLabel;
 
     public override void Initialize()
     {
@@ -32,14 +25,8 @@ public sealed class scr_QuestionCommands : scr_menu_question
         Header.gameObject.SetActive(true);
         Text.gameObject.SetActive(true);
         Grid.gameObject.SetActive(false);
-        BindControl(Direction, SwapID);
-        BindControl(Back, BackID);
-        BindControl(Exit, ExitID);
-    }
-
-    void BindControl(scr_SelectableText button, int id)
-    {
-        RegisterButton(id, button, new NavigationButton(this, id), button.transform.parent);
+        RegisterButton(SwapID, Direction, new NavigationButton(this, SwapID), Direction.transform.parent);
+        RegisterButton(ExitID, Exit, new NavigationButton(this, ExitID), Exit.transform.parent);
     }
 
     protected override void BuildOptions(EventInstance instance, Event.EventEntry.EventEntry_Question query)
@@ -47,54 +34,78 @@ public sealed class scr_QuestionCommands : scr_menu_question
         var block = (CommandQuestion)query;
         entryLabel = block.label;
         SelfGroup.interactable = SelfGroup.blocksRaycasts = true;
-        LeftColumn.gameObject.SetActive(true);
-        RightColumn.gameObject.SetActive(true);
-        CommandScroll.content.gameObject.SetActive(true);
-        var choices = block.resolvedOptions ?? EventUtility.ExpandOptions(instance, block);
-        var folders = new HashSet<(bool reverse, bool preparation, string folder)>();
-        bool forward = false, backward = false, extras = false;
+        var choices = EventUtility.ExpandOptions(instance, block);
         foreach (var choice in choices)
         {
-            if (!choice.isCommand)
-            {
-                var extra = AddOption(choice, ExtraOptions);
-                if (choice.isDefaultCancel && defaultCancel == null) defaultCancel = extra;
-                extras = true;
-                continue;
-            }
-
-            forward |= !choice.commandReverse;
-            backward |= choice.commandReverse;
-            var page = choice.commandFolder ?? "";
-            if (page.Length > 0 && folders.Add((choice.commandReverse, choice.commandPreparation, page)))
-                rows.Add(new Row { reverse = choice.commandReverse, preparation = choice.commandPreparation, page = "", folder = page });
-            rows.Add(new Row { reverse = choice.commandReverse, preparation = choice.commandPreparation, page = page, choice = choice });
+            if (choice.isCommand) continue;
+            var extra = AddOption(choice, ExtraOptions, prefab_text_linkbutton);
+            if (choice.isDefaultCancel && defaultCancel == null) defaultCancel = extra;
         }
+        ExtraOptions.gameObject.SetActive(options.Count > 0);
+        Exit.gameObject.SetActive(defaultCancel != null);
+        DisplayDirection(block, choices, false);
+    }
 
+    internal void DisplayDirection(CommandQuestion block, List<Choice> choices, bool reversed)
+    {
+        ClosePopup();
+        RemoveRows(rows);
+        bool forward = choices.Exists(c => c.isCommand && !c.commandReverse);
+        bool backward = choices.Exists(c => c.isCommand && c.commandReverse);
+        reverse = backward && (reversed || !forward);
+        canSwap = forward && backward;
+        string from = "", to = "";
         if (block.commandGroups.Count > 0)
         {
             var first = block.commandGroups[0];
-            from = EventUtility.ResolvePreviewActor(instance, first.template, first.doer)?.FullName ?? "";
+            from = EventUtility.ResolvePreviewActor(evInstance, first.template, first.doer)?.FullName ?? "";
             foreach (var group in block.commandGroups)
             {
                 var key = group.doer == first.doer ? group.receiver : group.doer;
-                var other = EventUtility.ResolvePreviewActor(instance, group.template, key);
+                var other = EventUtility.ResolvePreviewActor(evInstance, group.template, key);
                 if (other == null) continue;
                 to = other.FullName;
                 break;
             }
         }
-        canSwap = forward && backward;
-        ExtraOptions.gameObject.SetActive(extras);
-        Exit.gameObject.SetActive(defaultCancel != null);
-        Navigation.gameObject.SetActive(rows.Count > 0);
-        Direction.gameObject.SetActive(rows.Count > 0);
-        ShowPage(!forward && backward, "");
+        directionLabel = string.IsNullOrEmpty(to) ? from : LocalizeDictionary.QueryThenParse("qc_direction")
+            .Replace("$from$", reverse ? to : from).Replace("$to$", reverse ? from : to);
+        Navigation.gameObject.SetActive(forward || backward);
+        Direction.gameObject.SetActive(forward || backward);
+        var folders = new Dictionary<(bool, string), NavigationButton>();
+        bool commands = false, preparation = false;
+        foreach (var choice in choices)
+        {
+            if (!choice.isCommand || choice.commandReverse != reverse) continue;
+            if (choice.commandPreparation) preparation = true;
+            else commands = true;
+            var parent = choice.commandPreparation ? Preparation : (RectTransform)CommandGrid.transform;
+            if (string.IsNullOrEmpty(choice.commandFolder))
+            {
+                rows.Add(AddOption(choice, parent, prefab_text_linkbutton).button);
+                continue;
+            }
+            var key = (choice.commandPreparation, choice.commandFolder);
+            if (!folders.TryGetValue(key, out var nav))
+            {
+                nav = new NavigationButton(this, 0, choice.commandFolder);
+                folders.Add(key, nav);
+                var button = Instantiate(prefab_text_linkbutton, parent, false).GetComponent<scr_SelectableText>();
+                button.gameObject.SetActive(true);
+                RegisterButton(nextID++, button, nav, parent);
+                button.SetText(LocalizeDictionary.QueryThenParse("qc_open_folder").Replace("$folder$", nav.Folder));
+                rows.Add(button);
+            }
+            nav.Choices.Add(choice);
+        }
+        CommandGrid.gameObject.SetActive(commands);
+        Preparation.gameObject.SetActive(preparation);
+        ValidateAll();
     }
 
-    Button_OptionBtn AddOption(Choice choice, RectTransform container)
+    Button_OptionBtn AddOption(Choice choice, RectTransform container, RectTransform prefab)
     {
-        var button = Instantiate(prefab_text_linkbutton, container, false).GetComponent<scr_SelectableText>();
+        var button = Instantiate(prefab, container, false).GetComponent<scr_SelectableText>();
         button.gameObject.SetActive(true);
         var validator = new Button_OptionBtn(this, button, evInstance, choice);
         RegisterButton(nextID++, button, validator, container);
@@ -103,41 +114,52 @@ public sealed class scr_QuestionCommands : scr_menu_question
         return validator;
     }
 
-    // Build each visited row once. Changing direction or opening a folder never expands or executes event options.
-    public void ShowPage(bool reversed, string page)
+    void RemoveRows(List<scr_SelectableText> buttons)
     {
-        reverse = reversed;
-        directionLabel = string.IsNullOrEmpty(to) ? from ?? "" : LocalizeDictionary.QueryThenParse("qc_direction")
-            .Replace("$from$", reversed ? to : from).Replace("$to$", reversed ? from : to);
-        Back.gameObject.SetActive(page.Length > 0);
-        int count = 0;
-        bool preparation = false;
-        foreach (var row in rows)
+        foreach (var button in buttons)
         {
-            bool visible = row.reverse == reversed && row.page == page;
-            if (row.button != null) row.button.gameObject.SetActive(visible);
-            if (!visible) continue;
-            preparation |= row.preparation;
-            var parent = row.preparation ? Preparation : count++ % 2 == 0 ? LeftColumn : RightColumn;
-            if (row.button != null) continue;
-            if (row.choice != null)
-            {
-                row.button = AddOption(row.choice, parent).button;
-            }
-            else
-            {
-                row.button = Instantiate(prefab_text_linkbutton, parent, false).GetComponent<scr_SelectableText>();
-                row.button.gameObject.SetActive(true);
-                RegisterButton(nextID++, row.button, new NavigationButton(this, 0, row.folder), parent);
-                row.button.SetText(LocalizeDictionary.QueryThenParse("qc_open_folder").Replace("$folder$", row.folder));
-            }
+            if (button == null) continue;
+            if (button.Validator is Button_OptionBtn option) options.Remove(option);
+            buttonsByID.Remove(button.optionID);
+            validatorsByID.Remove(button.optionID);
+            button.Validator.Destroy();
+            button.gameObject.SetActive(false);
+            if (Application.isPlaying) Destroy(button.gameObject);
+            else DestroyImmediate(button.gameObject);
         }
-        Preparation.gameObject.SetActive(preparation);
-        CommandScroll.gameObject.SetActive(count > 0);
-        CommandScroll.enabled = true;
-        CommandScroll.StopMovement();
-        CommandScroll.content.anchoredPosition = Vector2.zero;
+        buttons.Clear();
+    }
+
+    void OpenFolder(NavigationButton folder, RectTransform anchor)
+    {
+        var manager = scr_System_CampaignManager.current.COMmanager;
+        manager.OpenQuestionFolder(this, folder.Folder, anchor);
+        popup = manager.childCOMPanel;
+        foreach (var choice in folder.Choices)
+        {
+            var button = AddOption(choice, popup.comList, manager.buttonPrefab_COM).button;
+            button.AttachOnRightClick(ClosePopup);
+            popupRows.Add(button);
+        }
         ValidateAll();
+    }
+
+    internal void ReleasePopup()
+    {
+        popup = null;
+        RemoveRows(popupRows);
+    }
+
+    void ClosePopup()
+    {
+        if (popup != null && popup.questionOwner == this) popup.Active = false;
+    }
+
+    void OnDisable() => ClosePopup();
+
+    void LateUpdate()
+    {
+        if (popup != null && !Waiting) ClosePopup();
     }
 
     bool Waiting => Active && InnerQuestion != null && !InnerQuestion.answered && evInstance != null &&
@@ -150,7 +172,8 @@ public sealed class scr_QuestionCommands : scr_menu_question
         {
             if (!nav.IsButtonValid()) return;
             if (optionID == ExitID) base.Notify(defaultCancel.button.optionID);
-            else InnerQuestion.NavigateCommands(optionID == SwapID ? !reverse : reverse, nav.Folder);
+            else if (optionID == SwapID) InnerQuestion.SwapCommands(!reverse);
+            else OpenFolder(nav, (RectTransform)button.transform);
         }
         else base.Notify(optionID);
     }
@@ -164,16 +187,18 @@ public sealed class scr_QuestionCommands : scr_menu_question
             if (opt.button.transform.parent != ExtraOptions) collector.message += "\n" + directionLabel;
             collector.options.Add(new QuestionBoxCollector.QuestionBoxOptions(opt));
         }
+        ClosePopup();
         return collector;
     }
 
     protected override void ClearOptions()
     {
+        ClosePopup();
+        RemoveRows(rows);
         base.ClearOptions();
-        rows.Clear();
         Exit.gameObject.SetActive(false);
         Navigation.gameObject.SetActive(false);
-        CommandScroll.gameObject.SetActive(false);
+        CommandGrid.gameObject.SetActive(false);
         Preparation.gameObject.SetActive(false);
         ExtraOptions.gameObject.SetActive(false);
         Grid.gameObject.SetActive(true);
@@ -184,12 +209,14 @@ public sealed class scr_QuestionCommands : scr_menu_question
         readonly scr_QuestionCommands menu;
         readonly int id;
         public readonly string Folder;
+        public readonly List<Choice> Choices;
 
         public NavigationButton(scr_QuestionCommands menu, int id, string folder = "") : base(menu)
         {
             this.menu = menu;
             this.id = id;
             Folder = folder;
+            if (!string.IsNullOrEmpty(folder)) Choices = new List<Choice>();
         }
 
         public override bool IsButtonValid()
@@ -200,10 +227,6 @@ public sealed class scr_QuestionCommands : scr_menu_question
                     menu.Direction.SetText(menu.directionLabel ?? "");
                     tooltip = menu.canSwap ? LocalizeDictionary.QueryThenParse("qc_swap_tooltip") : "";
                     return menu.canSwap && menu.Waiting;
-                case BackID:
-                    menu.Back.SetText("qc_back");
-                    tooltip = LocalizeDictionary.QueryThenParse("qc_back_tooltip");
-                    break;
                 case ExitID:
                     menu.Exit.SetText("qc_exit");
                     tooltip = menu.defaultCancel?.Tooltip ?? "";

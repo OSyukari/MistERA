@@ -66,6 +66,15 @@ public class RelationshipManager
     {
         pride += value;
     }
+
+    public bool ReduceHighPrideToMedium()
+    {
+        if (CurrentPride != PrideLevel.High) return false;
+        double max = Personality != null && Personality.maxPrideValue > 0 ? Personality.maxPrideValue : 100.0;
+        pride = Math.Min(pride, max * 0.74);
+        CurrentPride = PrideLevel.Medium;
+        return true;
+    }
     public float CheckPrideChange(List<string> ownerTags, List<string> comTags, float amount, ExperienceLog m = null, bool ignoreOwnerStatus = false)
     {
         if (!ignoreOwnerStatus)

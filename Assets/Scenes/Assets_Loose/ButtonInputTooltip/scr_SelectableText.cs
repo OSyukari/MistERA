@@ -67,6 +67,7 @@ public class scr_SelectableText : MonoBehaviour, IPointerEnterHandler, IPointerE
     private ActionScript onHoverEnter = null;
     private ActionScript onHoverExit = null;
     private ActionScript onClick = null;
+    private ActionScript onRightClick;
 
     public delegate void ActionScript();
 
@@ -112,6 +113,7 @@ public class scr_SelectableText : MonoBehaviour, IPointerEnterHandler, IPointerE
     public void AttachOnHoverEnter(ActionScript script) { this.onHoverEnter = script; }
     public void AttachOnHoverExit(ActionScript script) { this.onHoverExit = script; }
     public void AttachOnClick(ActionScript script) { this.onClick = script; }
+    public void AttachOnRightClick(ActionScript script) { onRightClick = script; }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -128,6 +130,11 @@ public class scr_SelectableText : MonoBehaviour, IPointerEnterHandler, IPointerE
         hoverable.DismissTooltip();
 
         if(forbidNotify) return;
+        if (eventData.button == PointerEventData.InputButton.Right && onRightClick != null)
+        {
+            if (UtilityEX.isClickBelowDragThreshold(eventData)) onRightClick();
+            return;
+        }
         if (eventData.pointerId == -1 && isValid && optionID != -1)
         {
             //Debug.Log("SelectableText Notify Parent : optionID [" + optionID + "]");

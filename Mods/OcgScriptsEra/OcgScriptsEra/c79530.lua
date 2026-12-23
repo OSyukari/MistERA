@@ -146,7 +146,8 @@ end
 function c79530.slavedmgop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local a=Duel.GetAttacker()
-	Era.Trigger(c,"slave_torment",nil,ev,a)
+	-- Optional frame bit 0 marks a female monster originally owned by the opponent (ERB L505).
+	Era.Trigger(c,"slave_torment",nil,ev,a,nil,a:GetOwner()~=tp and 1 or nil)
 end
 function c79530.ctcon(e,tp,eg,ep,ev,re,r,rp)
 	return rp==tp and re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsSetCard(SET_SHADDOLL)
@@ -252,15 +253,18 @@ function c79530.reactop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetMatchingGroup(c79530.reactfilter,tp,LOCATION_MZONE,0,nil)
 	if #g==0 then return end
 	for tc in aux.Next(g) do
-		-- S1-B1, ERB 630-633 and 695. Each ordinary captive gets its own duel RNG roll.
-		-- Meshachrer keeps the separate guaranteed counter until S1-B2. No roll on replays of the text.
+		-- S1-B1 (captives, ERB L680-707) & S1-B2 (Meshachrer 32467459, ERB L639-672 + 特殊テキスト).
+		-- Captives roll 1/6 independently; Meshachrer queries replay-safe Era.Get for the (obedience, strength) threshold.
 		local captive=not tc:IsCode(32467459)
 		local before=c:GetCounter(COUNTER_MAGIC_STONE)
-		if (not captive or Duel.GetRandomNumber(1,6)==1) and before<30 then
+		local shouldGain=captive and (Duel.GetRandomNumber(1,6)==1)
+			or (not captive and Era.Get("pulsate_meshachrer_counter",tp,32467459)>=1)
+		if shouldGain and before<30 then
 			c:AddCounter(COUNTER_MAGIC_STONE,1)
 		end
 		local after=c:GetCounter(COUNTER_MAGIC_STONE)
 		-- Optional frame: bit 0 identifies a captive, bit 1 confirms a counter actually landed.
-		Era.Trigger(c,"reaction",tc,after,c,nil,captive and (after>before and 3 or 1) or nil)
+		local frame=captive and (after>before and 3 or 1) or (after>before and 2 or nil)
+		Era.Trigger(c,"reaction",tc,after,c,nil,frame)
 	end
 end

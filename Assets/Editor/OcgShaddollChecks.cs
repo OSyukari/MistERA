@@ -617,7 +617,7 @@ Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
 
             if (id is "EraDuel_59530_doll" or "EraDuel_59532_torment" or "EraDuel_59535_flame")
             {
-                var resolveOpt = nodes["resolve"]["options"][0];
+                var resolveOpt = nodes["resolve_ap"]["options"][0];
                 Assert.AreEqual("damageSegments", (string)resolveOpt["apSegmentCountKey"], id);
                 Assert.AreEqual(5, resolveOpt["apSegmentLines"].Count(), id);
                 var ap = resolveOpt["apPreviews"].Single();
@@ -628,7 +628,7 @@ Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
         }
 
         CollectionAssert.AreEquivalent(usedKeys, zh.Keys, "Every loc key must be used and every referenced key must exist");
-        var allowedTokens = new HashSet<string> { "$receiver.firstname$", "$master.firstname$", "$duelCounters$" };
+        var allowedTokens = new HashSet<string> { "$receiver.firstname$", "$master.firstname$", "$attacker.firstname$", "$duelCounters$" };
         foreach (var key in zh.Keys)
         {
             Assert.IsFalse(JapaneseKana.IsMatch(zh[key]), "Japanese kana found in zh-cn key " + key);
@@ -636,6 +636,108 @@ Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
                 Assert.IsTrue(allowedTokens.Contains(m.Value), $"Unexpected zh-cn placeholder {m.Value} on {key}");
             foreach (Match m in PlaceholderToken.Matches(en[key]))
                 Assert.IsTrue(allowedTokens.Contains(m.Value), $"Unexpected en-us placeholder {m.Value} on {key}");
+        }
+    }
+
+    [Test]
+    public static void Pulsate79530_MeshachrerConditionalCounterAndStolenAttackerFrame()
+    {
+        // Meshachrer counter gain is gated by replay-safe Era.Get("pulsate_meshachrer_counter", tp, 32467459).
+        var (boardNo, hitsNo) = RunScenario(@"
+Debug.AddCard(79530,0,0,LOCATION_SZONE,5,POS_FACEUP)
+Debug.AddCard(32467459,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, step) => p.Kind == OcgPromptKind.IdleCommand ? p.EndPhase() : DefaultSelect(p),
+            eraSource: (key, pl, code) => key == "pulsate_meshachrer_counter" ? 0 : 0);
+        var reactNo = hitsNo.First(h => h.Id == "duel:79530:reaction");
+        Assert.AreEqual(0, reactNo.Counters, "Meshachrer must not add a counter when Era.Get returns 0");
+        Assert.AreEqual(0, reactNo.Frame, "Meshachrer no-gain frame must be 0");
+
+        var (boardYes, hitsYes) = RunScenario(@"
+Debug.AddCard(79530,0,0,LOCATION_SZONE,5,POS_FACEUP)
+Debug.AddCard(32467459,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, step) => p.Kind == OcgPromptKind.IdleCommand ? p.EndPhase() : DefaultSelect(p),
+            eraSource: (key, pl, code) => key == "pulsate_meshachrer_counter" ? 1 : 0);
+        var reactYes = hitsYes.First(h => h.Id == "duel:79530:reaction");
+        Assert.AreEqual(1, reactYes.Counters, "Meshachrer must add 1 counter when Era.Get returns 1");
+        Assert.AreEqual(2, reactYes.Frame, "Meshachrer gain frame must set bit 1 (2)");
+
+        // slave_torment passes frame bit 0 when the enslaved attacker was originally owned by the opponent.
+        bool attacked = false;
+        var (_, hitsStolen) = RunScenario(@"
+Debug.AddCard(79530,0,0,LOCATION_SZONE,5,POS_FACEUP)
+Debug.AddCard(14558127,1,1,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(95401059,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, step) =>
+        {
+            if (p.Player != 0) return null;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!attacked && p.CanBattlePhase) return p.BattlePhase();
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                return p.Main2();
+            }
+            return DefaultSelect(p);
+        }, postReloadLua: "Duel.GetFieldCard(0,LOCATION_FZONE,0):AddCounter(COUNTER_MAGIC_STONE,2); local tc=Duel.GetFieldGroup(1,LOCATION_GRAVE,0):GetFirst(); Duel.SpecialSummon(tc,0,0,0,true,false,POS_FACEUP_ATTACK)");
+        var torment = hitsStolen.Single(h => h.Id == "duel:79530:slave_torment");
+        Assert.AreEqual(1, torment.Frame, "Stolen attacker must set frame bit 0");
+    }
+
+    [Test]
+    public static void PulsateMeshachrerProfileAndShadowTraitLossMatchApprovedRules()
+    {
+        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        var applyTrait = typeof(EraDuelEvents).GetMethod("ApplyShadowTraitLoss", flags);
+        Assert.IsNotNull(applyTrait);
+
+        var target = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+        var owner = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            var instFlags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+            typeof(Character_Trainable).GetField("_template", instFlags).SetValue(target, new CharaTrainableTemplate { Appearance = Humanoid_GenderAppearance.Female });
+            target.Appearance = Humanoid_GenderAppearance.Female;
+            target.Relationships = new RelationshipManager();
+            target.Relationships.CurrentPride = PrideLevel.High;
+            _ = target.Stats;
+
+            // Default (0 perms) -> obedience 0, closing "0", gain true
+            EraDuelEvents.PulsateMeshachrerProfile(target, owner, out int ob0, out int str0, out string close0, out bool gain0);
+            Assert.AreEqual(0, ob0);
+            Assert.GreaterOrEqual(str0, 50);
+            Assert.AreEqual("0", close0);
+            Assert.IsTrue(gain0);
+
+            // 59530: High pride drops to Medium; subsequent check returns false
+            Assert.IsTrue((bool)applyTrait.Invoke(null, new object[] { 59530, target, true }));
+            Assert.AreEqual(PrideLevel.Medium, target.Relationships.CurrentPride);
+            Assert.IsFalse((bool)applyTrait.Invoke(null, new object[] { 59530, target, false }));
+
+            // 59532: loses trait_PainSensitivity_insensitive
+            target.Stats.AddTrait(Newtonsoft.Json.JsonConvert.DeserializeObject<Traits>("{\"trait_ID\":\"trait_PainSensitivity_insensitive\"}"));
+            Assert.IsTrue(target.Stats.HasTrait("trait_PainSensitivity_insensitive"));
+            Assert.IsTrue((bool)applyTrait.Invoke(null, new object[] { 59532, target, true }));
+            Assert.IsFalse(target.Stats.HasTrait("trait_PainSensitivity_insensitive"));
+
+            // 59535: loses trait_Chastity_caring
+            target.Stats.AddTrait(Newtonsoft.Json.JsonConvert.DeserializeObject<Traits>("{\"trait_ID\":\"trait_Chastity_caring\"}"));
+            Assert.IsTrue(target.Stats.HasTrait("trait_Chastity_caring"));
+            Assert.IsTrue((bool)applyTrait.Invoke(null, new object[] { 59535, target, true }));
+            Assert.IsFalse(target.Stats.HasTrait("trait_Chastity_caring"));
+
+            // AddAbnormalExperience no-op stub exists and does not throw
+            target.AddAbnormalExperience("shaddoll_pulsate_self_torment", "test");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(target);
+            UnityEngine.Object.DestroyImmediate(owner);
         }
     }
 }

@@ -1131,7 +1131,10 @@ public class EraEventChecks
         {
             var values = new Dictionary<string, List<string>>();
             EraDuelEvents.PulsateCaptive(values, 0, copy, opponent);
-            Assert.IsEmpty(values, "Unframed Meshachrer stays on the existing route.");
+            Assert.IsEmpty(values, "Unframed Meshachrer with no counter gain leaves values empty.");
+            EraDuelEvents.PulsateCaptive(values, 2, copy, opponent);
+            CollectionAssert.AreEquivalent(new[] { "pulsateGain" }, values.Keys, "Framed Meshachrer gain sets pulsateGain.");
+            values.Clear();
             EraDuelEvents.PulsateCaptive(values, 3, copy, opponent);
             CollectionAssert.AreEquivalent(new[] { "pulsateCaptive", "pulsateGain" }, values.Keys);
             values.Clear();
@@ -1174,9 +1177,8 @@ public class EraEventChecks
             Assert.AreEqual(next, (string)options[0]["apFailureLabel"]);
             Assert.AreEqual(next, (string)options[1]["Results"][0]["arguments"][1]);
         }
-        Assert.AreEqual("route", (string)nodes["start"]["nextEntryLabel"]);
-        Branch("route", "pulsateCaptive", "rope", "resolve");
-        ActionAt("resolve", "restraint_expose", 2, "completed");
+        Branch("start", "pulsateCaptive", "captive_start", "meshachrer_start");
+        Assert.AreEqual("rope", (string)nodes["captive_start"]["nextEntryLabel"]);
         ActionAt("rope", "rope_bind", 1, "mirror");
         Branch("mirror", "pulsateMirror", "L689", "counter");
         Assert.AreEqual("L690", (string)nodes["L689"]["nextEntryLabel"]);
@@ -1184,6 +1186,13 @@ public class EraEventChecks
         ActionAt("display", "restraint_expose", 5, "counter");
         Branch("counter", "pulsateGain", "L703", "completed");
         Assert.AreEqual("L704", (string)nodes["L703"]["nextEntryLabel"]);
+        Assert.AreEqual("meshachrer_open", (string)nodes["meshachrer_start"]["nextEntryLabel"]);
+        Assert.AreEqual(4, nodes["meshachrer_open"]["options"].Count());
+        ActionAt("resolve", "restraint_expose", 5, "meshachrer_after");
+        Assert.AreEqual("meshachrerSegments", (string)nodes["resolve"]["options"][0]["apSegmentCountKey"]);
+        Assert.AreEqual(13, nodes["meshachrer_after"]["options"].Count());
+        Branch("meshachrer_counter", "pulsateGain", "m_gain_L664", "completed");
+        Assert.AreEqual("m_gain_L665", (string)nodes["m_gain_L664"]["nextEntryLabel"]);
         var rope = Read("COM_Defs/COM_sex/COM_EraDuel_nsfw.json")["COMs"]["list"]
             .Single(c => (string)c["ID"] == "com_sex_eraduel_rope_bind");
         Assert.AreEqual("BC", (string)rope["channels"]);
@@ -5041,7 +5050,8 @@ public class EraEventChecks
                     or "EraDuel_59781_attack" or "EraDuel_59782_attack"
                     or "EraDuel_59771_intercept" or "EraDuel_99550_wind"
                     or "EraDuel_79680_sugar_control" or "EraDuel_79682_sugar_defense"
-                    or "EraDuel_99680_sugar_nomaterial" or "EraDuel_99682_sugar_noattack")
+                    or "EraDuel_99680_sugar_nomaterial" or "EraDuel_99682_sugar_noattack"
+                    or "EraDuel_79530_pulsate")
                     Assert.AreEqual(0, apCalls, id);
                 else Assert.GreaterOrEqual(apCalls, 1, $"{id} missing ExecuteAPOnSingleChara");
             }

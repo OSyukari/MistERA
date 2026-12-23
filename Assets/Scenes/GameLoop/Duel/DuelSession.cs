@@ -317,6 +317,17 @@ public sealed class DuelSession
                     var opp = duelRoster?.ResolveDuelist(1 - ownerSeat);
                     return PermissionService.CountGrantedPermissions(opp, owner);
                 }
+                if (key == "pulsate_meshachrer_counter")
+                {
+                    var actor = code != 0 ? duelRoster?.Resolve((int)code) : null;
+                    if (actor == null && code != 0)
+                    {
+                        var card = scr_Menu_DuelCanvas.OcgCard(code);
+                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
+                    }
+                    EraDuelEvents.PulsateMeshachrerProfile(actor, owner, out _, out _, out _, out bool gain);
+                    return gain ? 1 : 0;
+                }
                 if (key == "spirit_seller_draw")
                 {
                     if (owner == null || code == 0) return 1;
@@ -630,10 +641,13 @@ public sealed class DuelSession
         };
         if (targetCount >= 1 && values != null && values.Length > 4)
             append["duelTargetCardId"] = new List<string> { values[4].ToString(System.Globalization.CultureInfo.InvariantCulture) };
-        // S1-B1. Only ordinary captives carry a frame. Use the event-time result from c79530
-        // because the next monster may already have changed the counter total on the board.
+        // S1-B1/S1-B2. Use the event-time result from c79530 because the next monster may already have
+        // changed the counter total on the board. Captives set bit 0; both captives and Meshachrer set bit 1 on gain.
         if (cardId == 79530 && trigger == "reaction" && targetCount == 1 && values.Length == 6)
             EraDuelEvents.PulsateCaptive(append, values[5], targets.Count == 1 ? targets[0] : null, opponent);
+        // Pulsate slave_torment (ERB L505): bit 0 marks a female monster originally owned by the opponent.
+        if (cardId == 79530 && trigger == "slave_torment" && targetCount == 0 && values.Length == 4 && (values[3] & 1) != 0)
+            append["pulsateStolen"] = new List<string> { "1" };
         // A multi-recipient scene carries framing bits after its one owner/code pair.
         if (targetCount == 1 && values.Length == 6 && trigger == "living_part")
         {

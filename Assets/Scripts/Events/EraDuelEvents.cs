@@ -671,16 +671,130 @@ public static class EraDuelEvents
         if (card == 79847 && commandRank >= 5) RollText(appendStrings, "mcApproach", 2);
     }
 
-    // S1-B1, Pulsate L683-695. Compare represented characters, not physical bodies or card owners.
-    // The extra display runs on the captive body. Counter gain is independent of this match.
+    // S1-B1/S1-B2, Pulsate L639-707. Compare represented characters, not physical bodies or card owners.
+    // Bit 0 identifies an ordinary captive; bit 1 confirms a counter actually landed (for either captive or Meshachrer).
     public static void PulsateCaptive(Dictionary<string, List<string>> values, int frame,
         Character_Trainable captive, Character_Trainable opponent)
     {
+        if ((frame & 2) != 0) values["pulsateGain"] = new List<string> { "1" };
         if ((frame & 1) == 0) return;
         values["pulsateCaptive"] = new List<string> { "1" };
         if (captive != null && opponent != null && captive.SocialIdentity == opponent.SocialIdentity)
             values["pulsateMirror"] = new List<string> { "1" };
-        if ((frame & 2) != 0) values["pulsateGain"] = new List<string> { "1" };
+    }
+
+    // S1-B2, 影牢の呪縛_特殊テキスト.ERB L36-153. Obedience level = granted permissions / 3 (0..3);
+    // strength is positively/negatively modified by (goodwill + desire + fear + trust - badwill),
+    // target masochism, obedience level, and owner technique/sadism, then soft-capped above 1000 (max 1900).
+    public static void PulsateMeshachrerProfile(Character_Trainable target, Character_Trainable owner,
+        out int obedience, out int strength, out string closing, out bool gain)
+    {
+        var identity = target?.SocialIdentity;
+        var ownerId = owner?.SocialIdentity;
+        int perms = identity != null && ownerId != null
+            ? PermissionService.CountGrantedPermissions(identity, ownerId)
+            : 0;
+        obedience = Math.Clamp(perms / 3, 0, 3);
+
+        int val = 50;
+        var rel = identity != null && ownerId != null ? identity.Relationships?.PeekRelationshipWith(ownerId) : null;
+        if (rel != null)
+        {
+            float mood = (rel.Goodwill + rel.Desire + rel.Fear + rel.Trust - rel.Badwill) / 4f;
+            val += Math.Clamp((int)Math.Round(mood), -100, 350);
+        }
+        int SafeSkillLevel(Character_Trainable c, string id) =>
+            c != null && scr_System_Serializer.current != null ? c.GetSkillLevel(id) : 0;
+
+        if (identity != null)
+        {
+            val += Math.Clamp(SafeSkillLevel(identity, "skill_sexSkill_maso"), 0, 10) * 50;
+            if (identity.Stats?.HasTrait("trait_Singular_Masochist") == true) val += 100;
+        }
+        if (ownerId != null)
+        {
+            val += Math.Clamp(SafeSkillLevel(ownerId, "skill_sexSkill_service"), 0, 10) * 50;
+            val += Math.Clamp(SafeSkillLevel(ownerId, "skill_sexSkill_sado"), 0, 10) * 25;
+        }
+        if (obedience > 0) val = val * (10 + obedience * 3) / 10;
+        if (ownerId?.Stats?.HasTrait("trait_Singular_Sadist") == true) val *= 2;
+
+        val = Math.Clamp(val, 50, 10000);
+        if (val >= 1000) val = 900 + (val / 10);
+        strength = val;
+
+        switch (obedience)
+        {
+            case 3:
+                if (strength >= 1200) { closing = "3_hi"; gain = true; }
+                else if (strength >= 800) { closing = "3_mid"; gain = true; }
+                else if (strength >= 400) { closing = "3_low"; gain = false; }
+                else { closing = "3_min"; gain = false; }
+                break;
+            case 2:
+                if (strength >= 1000) { closing = "2_hi"; gain = true; }
+                else if (strength >= 500) { closing = "2_mid"; gain = true; }
+                else if (strength >= 250) { closing = "2_low"; gain = false; }
+                else { closing = "2_min"; gain = false; }
+                break;
+            case 1:
+                if (strength >= 600) { closing = "1_hi"; gain = true; }
+                else if (strength >= 300) { closing = "1_mid"; gain = true; }
+                else if (strength >= 150) { closing = "1_low"; gain = false; }
+                else { closing = "1_min"; gain = false; }
+                break;
+            default:
+                closing = "0";
+                gain = true;
+                break;
+        }
+    }
+
+    // ShadDOLL >= 8000 damage trait loss on female targets:
+    // 59530 [気丈] -> High pride drops to Medium; 59532 [痛みに強い] -> lose trait_PainSensitivity_insensitive;
+    // 59535 [自制心] -> lose trait_Chastity_caring.
+    internal static bool ApplyShadowTraitLoss(int card, Character_Trainable recipient, bool apply)
+    {
+        var identity = recipient?.SocialIdentity;
+        if (identity == null || MistEra.Duels.EraDuelRoster.ExactGender(recipient) != "Female") return false;
+        switch (card)
+        {
+            case 59530:
+                if (identity.Relationships == null || identity.Relationships.CurrentPride != PrideLevel.High)
+                    return false;
+                if (apply) identity.Relationships.ReduceHighPrideToMedium();
+                return true;
+            case 59532:
+                if (identity.Stats == null || !identity.Stats.HasTrait("trait_PainSensitivity_insensitive"))
+                    return false;
+                if (apply)
+                {
+                    var neutral = scr_System_Serializer.current?.MasterList?.Traits_Groups?.GetTraitByID("trait_PainSensitivity_default");
+                    if (neutral != null) identity.Stats.AddTrait(neutral);
+                    else
+                    {
+                        var cur = identity.Stats.Traits.Find(t => t != null && t.ID == "trait_PainSensitivity_insensitive");
+                        if (cur != null) identity.Stats.RemoveTrait(cur);
+                    }
+                }
+                return true;
+            case 59535:
+                if (identity.Stats == null || !identity.Stats.HasTrait("trait_Chastity_caring"))
+                    return false;
+                if (apply)
+                {
+                    var neutral = scr_System_Serializer.current?.MasterList?.Traits_Groups?.GetTraitByID("trait_Chastity_normal");
+                    if (neutral != null) identity.Stats.AddTrait(neutral);
+                    else
+                    {
+                        var cur = identity.Stats.Traits.Find(t => t != null && t.ID == "trait_Chastity_caring");
+                        if (cur != null) identity.Stats.RemoveTrait(cur);
+                    }
+                }
+                return true;
+            default:
+                return false;
+        }
     }
 
     // S1-A follows the release ERBs. Keep raw damage for LP, dialogue and ShadowHistory.
@@ -2207,6 +2321,9 @@ public static class EraDuelEvents
         Character_Trainable finisherTarget = null;
         Character_Trainable sugarDrugTarget = null;
         Character_Trainable commandUser = null;
+        Character_Trainable abnormalExpTarget = null;
+        Character_Trainable shadowTraitTarget = null;
+        int shadowTraitCard = 0;
         bool recoveryKiss = false;
         int commandId = 0, commandRank = 0, commandIntensity = 0;
         bool channel = false;
@@ -2286,11 +2403,42 @@ public static class EraDuelEvents
                     bool master = card == 59532 && appendStrings.TryGetValue("shadowScene", out var scene)
                         && scene.Count == 1 && scene[0] == "master";
                     duelScopes.TryGetValue("duelSource", out var sources);
+                    var attacker = sources?.Count == 1 ? sources[0] : null;
                     intensity = ShadowIntensity(card, amountDealt,
                         MistEra.Duels.EraDuelRoster.ExactGender(recipient) == "Male", master,
-                        sources?.Count == 1 ? sources[0] : null, recipient);
+                        attacker, recipient);
+                    if (card == 79530)
+                    {
+                        bool selfCopy = attacker != null && recipient != null && attacker.SocialIdentity == recipient.SocialIdentity;
+                        bool stolen = appendStrings.TryGetValue("pulsateStolen", out var st) && st.Count == 1 && st[0] == "1";
+                        appendStrings["pulsateAttacker"] = new List<string> { selfCopy ? "self" : stolen ? "stolen" : "own" };
+                        if (selfCopy) abnormalExpTarget = recipient.SocialIdentity;
+                    }
+                    else if (amountDealt >= 8000 && !master && ApplyShadowTraitLoss(card, recipient, apply: false))
+                    {
+                        appendStrings["shadowTraitLost"] = new List<string> { "1" };
+                        shadowTraitCard = card;
+                        shadowTraitTarget = recipient;
+                    }
                 }
                 SetActionRange(appendStrings, "damageSegments", intensity);
+            }
+            if (card == 79530 && triggers[0] == "pulsate")
+            {
+                var stolenTarget = duelScopes.TryGetValue("duelTargets", out var pt) && pt.Count == 1 ? pt[0] : null;
+                var oppDuelist = duelScopes.TryGetValue("duelOpponent", out var po) && po.Count == 1 ? po[0] : null;
+                bool selfCopy = stolenTarget != null && oppDuelist != null && stolenTarget.SocialIdentity == oppDuelist.SocialIdentity;
+                appendStrings["pulsateSelfCopy"] = new List<string> { selfCopy ? "1" : "0" };
+            }
+            if (card == 79530 && triggers[0] == "reaction"
+                && !(appendStrings.TryGetValue("pulsateCaptive", out var pc) && pc.Count == 1 && pc[0] == "1"))
+            {
+                var target = duelScopes.TryGetValue("duelTargets", out var rt) && rt.Count == 1 ? rt[0] : null;
+                var owner = duelScopes.TryGetValue("duelOwner", out var ro) && ro.Count == 1 ? ro[0] : null;
+                PulsateMeshachrerProfile(target, owner, out int obedience, out int strength, out string closing, out _);
+                appendStrings["meshachrerObedience"] = new List<string> { obedience.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+                appendStrings["meshachrerClosing"] = new List<string> { closing };
+                SetActionRange(appendStrings, "meshachrerSegments", strength);
             }
             if (IsMindControlCommand(card) || card is 59840 or 99737 or 79884 ||
                 card == 79885 && triggers[0] == "massage" || card == 199631 && triggers[0] == "direct")
@@ -2798,6 +2946,9 @@ public static class EraDuelEvents
         finisherTarget?.Skills.AddExperienceByID("experience_sex_A_expansion", UnityEngine.Random.Range(1, 3));
         if (birthActor != null) birthActor.SocialIdentity.tentacleBirths++;
         if (sugarDrugTarget?.Stats != null) COM_MadMachine.ApplyAphrodisiac(sugarDrugTarget.Stats);
+        if (abnormalExpTarget != null)
+            abnormalExpTarget.AddAbnormalExperience("shaddoll_pulsate_self_torment", "E.R.A.ShadDOLL.Pulsate self-copy whipping");
+        if (shadowTraitTarget != null) ApplyShadowTraitLoss(shadowTraitCard, shadowTraitTarget, apply: true);
         // These two ERB awards precede the action and do not depend on its availability.
         if (seedbedActor != null)
         {

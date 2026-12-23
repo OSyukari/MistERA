@@ -2884,10 +2884,9 @@ public class scr_panel_COMmanager : scr_Menu
     /// <summary> Opens childCOMPanel at the mouse for sourceAP, its previous buttons removed. </summary>
     void ResetChildCOMPanel(ActionPackage sourceAP)
     {
-        Vector2 mousePos = Input.mousePosition;
+        if (childCOMPanel.questionOwner != null) childCOMPanel.Active = false;
         childCOMPanel.ap = sourceAP;
-        //Debug.Log($"mouse position {mousePos.x}");
-        childCOMPanel.verticalAlignment.anchoredPosition = new Vector2(mousePos.x - 400, childCOMPanel.verticalAlignment.anchoredPosition.y);
+        childCOMPanel.verticalAlignment.anchoredPosition = new Vector2(Input.mousePosition.x - 400, childCOMPanel.verticalAlignment.anchoredPosition.y);
         Utility.DestroyAllChildrenFrom(childCOMPanel.comList, 1);
         // destroy button id — GameObjects already destroyed above, so only clean up dictionaries
         foreach(var id in childCOMPanel.trackedIDs)
@@ -2908,6 +2907,25 @@ public class scr_panel_COMmanager : scr_Menu
             if (matchKey != null) indexCOM.Remove(matchKey);
         }
         childCOMPanel.trackedIDs.Clear();
+    }
+
+    internal void OpenQuestionFolder(scr_QuestionCommands owner, string title, RectTransform anchor)
+    {
+        childCOMPanel.gameObject.SetActive(true);
+        for (Transform node = childCOMPanel.comList; node != null && node != childCOMPanel.transform; node = node.parent)
+            node.gameObject.SetActive(true);
+        childCOMPanel.title.gameObject.SetActive(true);
+        ResetChildCOMPanel(null);
+        var panel = childCOMPanel.verticalAlignment;
+        var parent = (RectTransform)panel.parent;
+        float x = parent.InverseTransformPoint(anchor.TransformPoint(anchor.rect.center)).x;
+        var position = panel.localPosition;
+        position.x = Mathf.Clamp(x - panel.rect.xMax, parent.rect.xMin - panel.rect.xMin,
+            parent.rect.xMax - panel.rect.xMax);
+        panel.localPosition = position;
+        childCOMPanel.title.SetText(title);
+        childCOMPanel.questionOwner = owner;
+        childCOMPanel.Active = true;
     }
 
     /// <summary>

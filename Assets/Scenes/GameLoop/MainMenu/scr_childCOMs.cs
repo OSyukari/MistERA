@@ -13,6 +13,8 @@ public class scr_childCOMs : MonoBehaviour, IPointerClickHandler
     public List<int> trackedIDs = new List<int>();
     public Image selfImage;
     public ActionPackage ap = null;
+    // A question owns its temporary validators. Sandbox rows stay owned by COMmanager.
+    internal scr_QuestionCommands questionOwner;
 
     void Awake()
     {
@@ -24,7 +26,7 @@ public class scr_childCOMs : MonoBehaviour, IPointerClickHandler
     {
         bool unload = false;
         // if click outside box
-        if (eventData.rawPointerPress.GetComponent<scr_childCOMs>() != null) unload = true;
+        if (eventData.rawPointerPress == gameObject) unload = true;
         // inside box
         else if (eventData.button == PointerEventData.InputButton.Right && UtilityEX.isClickBelowDragThreshold(eventData)) unload = true;
         //Debug.Log("scr_Menu_CharaDetail: OnPointerClick! Data["+eventData.pointerPress+"] rawData["+ eventData.rawPointerPress + "]");
@@ -46,6 +48,12 @@ public class scr_childCOMs : MonoBehaviour, IPointerClickHandler
             SelfCanvasGroup.alpha = value ? 1 : 0;
             SelfCanvasGroup.interactable = value;
             SelfCanvasGroup.blocksRaycasts = value;
+            if (!value && questionOwner != null)
+            {
+                var owner = questionOwner;
+                questionOwner = null;
+                owner.ReleasePopup();
+            }
         }
     }
 }

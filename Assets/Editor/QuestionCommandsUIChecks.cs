@@ -49,27 +49,25 @@ public sealed class QuestionCommandsUIChecks
     }
 
     [Test]
-    public void CommandBoxHasIndependentColumnsAndSerializedControls()
+    public void CommandBoxUsesAuthoredGridAndSerializedControls()
     {
         var menu = Source.CommandsPrefab;
         Assert.NotNull(menu);
         Assert.AreSame(menu.Header, menu.Exit.transform.parent);
         Assert.AreSame(menu.Header, menu.Text.transform.parent);
         Assert.AreSame(menu.Navigation, menu.Direction.transform.parent);
-        Assert.AreSame(menu.Navigation, menu.Back.transform.parent);
-        Assert.IsInstanceOf<ScrollRect>(menu.CommandScroll);
-        Assert.AreSame(menu.CommandScroll.content, menu.LeftColumn.parent);
-        Assert.AreSame(menu.CommandScroll.content, menu.RightColumn.parent);
-        Assert.AreNotSame(menu.LeftColumn, menu.RightColumn);
-        Assert.AreSame(menu.CommandScroll.transform, menu.CommandScroll.viewport);
-        Assert.NotNull(menu.CommandScroll.viewport.GetComponent<RectMask2D>());
-        Assert.IsTrue(menu.CommandScroll.vertical);
+        Assert.NotNull(menu.CommandGrid);
+        Assert.AreNotSame(menu.Grid, menu.CommandGrid);
+        Assert.IsNull(menu.CommandGrid.GetComponent<ScrollRect>());
+        Assert.IsNull(menu.CommandGrid.GetComponent<RectMask2D>());
+        Assert.AreEqual(new Vector2(250, 26), menu.CommandGrid.cellSize);
+        Assert.AreEqual(GridLayoutGroup.Constraint.Flexible, menu.CommandGrid.constraint);
         Assert.NotNull(menu.Preparation);
         Assert.NotNull(menu.ExtraOptions);
         Assert.NotNull(menu.Grid);
         Assert.NotNull(menu.SelfGroup);
         Assert.NotNull(menu.SelfImage);
-        Assert.AreEqual(3, menu.GetComponentsInChildren<scr_SelectableText>(true).Length);
+        Assert.AreEqual(2, menu.GetComponentsInChildren<scr_SelectableText>(true).Length);
         Assert.NotNull(menu.prefab_text_linkbutton.GetComponent<scr_SelectableText>());
         foreach (var label in menu.GetComponentsInChildren<TMP_Text>(true)
             .Concat(menu.prefab_text_linkbutton.GetComponentsInChildren<TMP_Text>(true)))
@@ -89,12 +87,18 @@ public sealed class QuestionCommandsUIChecks
         var previousCache = cache.GetValue(null);
         var host = new GameObject("QuestionCommands UI checks");
         host.SetActive(false);
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene("Assets/Scenes/GameLoop/Menu_Game.unity");
         try
         {
             scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
             scr_System_Time.current = host.AddComponent<scr_System_Time>();
             scr_UpdateHandler.current = host.AddComponent<scr_UpdateHandler>();
             scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            var manager = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<scr_panel_COMmanager>(true)).Single();
+            scr_System_CampaignManager.current.COMmanager = manager;
+            var popup = manager.childCOMPanel;
+            popup.Active = false;
             var localize = host.AddComponent<LocalizeDictionary>();
             localize.Index.cachedLang = "en-us";
             language.SetValue(null, localize);
@@ -112,6 +116,10 @@ public sealed class QuestionCommandsUIChecks
                         new Choice { isCommand = true, commandName = "Prepare", commandPreparation = true }
                     }
                 };
+                // The initial display snapshot and the definition diverge before the first swap.
+                // Reusing the original rows would leave the obsolete label and tooltip visible.
+                block.options.AddRange(block.resolvedOptions);
+                block.options[2] = new Choice { isCommand = true, commandName = "Reverse refreshed", commandReverse = true, tooltip = "Updated hint" };
                 var owner = new EventInstance(null, "", "", immediateInit: false);
                 typeof(EventInstance).GetField("currentEntry", Private).SetValue(owner, block);
                 var message = new Message_Question((PortraitManager)null, block, owner, block, System.DateTime.Today);
@@ -136,15 +144,60 @@ public sealed class QuestionCommandsUIChecks
                 Assert.IsFalse(left.ExtraOptions.gameObject.activeSelf);
                 Assert.IsTrue(left.Preparation.gameObject.activeSelf);
                 Assert.IsTrue(left.Direction.Validator.IsButtonValid());
-                Assert.IsFalse(left.Back.gameObject.activeSelf);
-                var folder = left.RightColumn.GetChild(0).GetComponent<scr_SelectableText>();
+                Assert.AreEqual(2, left.CommandGrid.transform.childCount);
+                var folder = left.CommandGrid.transform.GetChild(1).GetComponent<scr_SelectableText>();
+                popup.gameObject.SetActive(savedActive);
+                popup.verticalAlignment.gameObject.SetActive(savedActive);
+                popup.comList.gameObject.SetActive(savedActive);
+                popup.title.gameObject.SetActive(savedActive);
+                // The preview scene has no Game view to size its stretched overlay.
+                var panel = popup.verticalAlignment;
+                var overlay = (RectTransform)panel.parent;
+                overlay.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, panel.rect.width * 2);
+                var bounds = overlay.rect;
+                folder.transform.position = overlay.TransformPoint(new Vector3(
+                    savedActive ? bounds.xMin - panel.rect.width : bounds.xMax + panel.rect.width, 0));
                 left.Notify(folder.optionID);
-                Assert.IsTrue(right.Back.gameObject.activeSelf);
-                Assert.IsFalse(right.Preparation.gameObject.activeSelf);
-                Assert.IsTrue(right.options.Any(o => o.button.gameObject.activeSelf && o.button.Text.text.Contains("Variant")));
-                right.Notify(right.Back.optionID);
-                Assert.IsFalse(left.Back.gameObject.activeSelf);
+                Assert.True(popup.Active);
+                Assert.True(popup.gameObject.activeSelf && popup.verticalAlignment.gameObject.activeSelf);
+                Assert.True(popup.comList.gameObject.activeSelf && popup.title.gameObject.activeSelf);
+                Assert.Greater(bounds.width, panel.rect.width);
+                Assert.GreaterOrEqual(panel.localPosition.x + panel.rect.xMin, bounds.xMin - 0.01f);
+                Assert.LessOrEqual(panel.localPosition.x + panel.rect.xMax, bounds.xMax + 0.01f);
+                Assert.AreEqual(2, left.CommandGrid.transform.childCount);
+                Assert.IsTrue(right.Preparation.gameObject.activeSelf);
+                Assert.AreEqual(2, popup.comList.childCount);
+                var item = popup.comList.GetChild(1).GetComponent<scr_SelectableText>();
+                StringAssert.Contains("Variant", item.Text.text);
+                Assert.IsInstanceOf<scr_menu_question.Button_OptionBtn>(item.Validator);
+                Assert.IsEmpty(popup.trackedIDs);
+                item.OnPointerClick(new UnityEngine.EventSystems.PointerEventData(null)
+                {
+                    button = UnityEngine.EventSystems.PointerEventData.InputButton.Right,
+                    pointerId = -2
+                });
+                Assert.False(popup.Active);
+                Assert.AreEqual(1, popup.comList.childCount);
+                Assert.False(message.answered);
+                left.Notify(folder.optionID);
+                var sandboxAP = new ActionPackage_Sex();
+                typeof(scr_panel_COMmanager).GetMethod("ResetChildCOMPanel", Private).Invoke(manager, new object[] { sandboxAP });
+                Assert.AreSame(sandboxAP, popup.ap);
+                Assert.AreEqual(1, popup.comList.childCount);
+                Assert.False(message.answered);
+                left.Notify(folder.optionID);
+                Assert.True(popup.Active);
+                Assert.IsNull(popup.ap);
                 right.Notify(right.Direction.optionID);
+                Assert.False(popup.Active);
+                Assert.AreEqual(1, popup.comList.childCount);
+                foreach (var box in new[] { left, right })
+                {
+                    Assert.AreEqual(1, box.CommandGrid.transform.childCount);
+                    var button = box.CommandGrid.transform.GetChild(0).GetComponent<scr_SelectableText>();
+                    StringAssert.Contains("Reverse refreshed", button.Text.text);
+                    StringAssert.Contains("Updated hint", button.Validator.Tooltip);
+                }
                 Assert.IsFalse(left.Preparation.gameObject.activeSelf);
                 Assert.IsTrue(left.options.Any(o => o.button.gameObject.activeSelf && o.button.Text.text.Contains("Reverse")));
                 Assert.IsFalse(message.answered);
@@ -197,6 +250,7 @@ public sealed class QuestionCommandsUIChecks
             scr_System_Time.current = previousClock;
             scr_UpdateHandler.current = previousHandler;
             scr_System_CampaignManager.current = previousCampaign;
+            UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
             Object.DestroyImmediate(host);
         }
     }

@@ -3139,6 +3139,13 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         GetEraMark(EraMark.Pleasure, targetRel) + GetEraMark(EraMark.Pain, targetRel)
         + GetEraMark(EraMark.Submission, targetRel) - GetEraMark(EraMark.Resistance, targetRel);
 
+    /// <summary>
+    /// Placeholder for the future abnormal-experience system; call sites record the source ID and description.
+    /// </summary>
+    public void AddAbnormalExperience(string abnExpID, string description)
+    {
+    }
+
     public SkillInstance GetSkill(string skillID) => Skills.GetSkill(skillID);
     public int GetSkillLevel(string skillID) => Skills.LevelById(skillID);
 
