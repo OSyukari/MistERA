@@ -611,7 +611,9 @@ public sealed class DuelCanvasPrefabChecks
         var large = CardTemplate(true);
 
         var smallAperture = (RectTransform)small.View.transform.Find("Face/Aperture");
-        Assert.AreEqual(0f, smallAperture.offsetMax.y, 0.01f, "Small aperture should stay flush with top edge");
+        var smallHeader = (RectTransform)small.View.transform.Find("Face/SmallHeader");
+        Assert.AreEqual(-smallHeader.sizeDelta.y, smallAperture.offsetMax.y, 0.01f,
+            "Small aperture top edge should sit flush below SmallHeader");
 
         var largeAperture = (RectTransform)large.View.transform.Find("Face/Aperture");
         var largeHeader = (RectTransform)large.View.transform.Find("Face/Inscriptions/Header");

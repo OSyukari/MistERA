@@ -42,9 +42,17 @@ public sealed class OcgMindControlChecks
         return $"Debug.AddCard({id},{player},{player},LOCATION_{zone},{slot},{pos})\n";
     }
 
+    static string FaceUpExtra(uint id) => $"Debug.AddCard({id},0,0,LOCATION_EXTRA,0,POS_FACEUP_DEFENSE)\n";
+
+    static string Scales(uint left, uint right) => Add(left, "PZONE") + Add(right, "PZONE", 0, 1);
+
+    // Whether the last Run was offered the special summon it asked for.
+    bool specialOffered;
+
     OcgBoard Run(string setup, uint activate = 0, bool endPhase = false, int choice = 0, int startSeat = 0,
-        bool directAttack = false)
+        bool directAttack = false, uint special = 0)
     {
+        specialOffered = false;
         const string name = "ocg_mc_setup.lua";
         string lua = @"EraMasterPlayer=0
 Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
@@ -104,6 +112,18 @@ Debug.SetPlayerInfo(1,8000,0,0)
                                     off += len;
                                     continue;
                                 }
+                                if (special != 0)
+                                {
+                                    int summon = prompt.SpSummonable.FindIndex(x => x.Code == special);
+                                    special = 0;
+                                    if (summon >= 0)
+                                    {
+                                        specialOffered = true;
+                                        duel.Respond(prompt.SpSummon(summon));
+                                        off += len;
+                                        continue;
+                                    }
+                                }
                                 if (activate == 0 && endPhase)
                                 {
                                     endPhase = false;
@@ -151,6 +171,8 @@ Debug.SetPlayerInfo(1,8000,0,0)
                 return p.Select(Enumerable.Range(0, Math.Max(1, p.Min)).ToArray());
             case OcgPromptKind.SelectTribute:
                 return p.Select(Enumerable.Range(0, Math.Max(1, p.Min)).ToArray());
+            case OcgPromptKind.SelectUnselect:
+                return p.Cards.Count > 0 ? p.Pick(0) : p.Finish();
             case OcgPromptKind.EffectYesNo:
             case OcgPromptKind.YesNo: return p.Yes();
             case OcgPromptKind.SelectChain: return p.Activatable.Count > 0 ? p.Chain(0) : p.Pass();
@@ -203,6 +225,62 @@ Debug.SetPlayerInfo(1,8000,0,0)
         var card = p.SZone.Single(c => c != null && c.Code == code);
         Assert.AreEqual(scale, card.LeftScale);
         Assert.AreEqual(scale, card.RightScale);
+        Assert.AreEqual("Spell Card", OcgEraCards.CardTypeName(card.Type));
+        Assert.AreEqual("Pendulum", OcgEraCards.SpellTrapSubType(card.Type));
+    }
+
+    [Test]
+    public void PendulumSummonsFromHandAndFaceUpExtraTogether()
+    {
+        var p = Run(Scales(39870, 39871) + Add(39870, "HAND") + FaceUpExtra(39872), special: 39870).Players[0];
+        Assert.IsTrue(specialOffered);
+        Assert.IsTrue(p.MZone.Take(5).Any(c => c?.Code == 39870));
+        Assert.IsTrue(p.MZone.Skip(5).Any(c => c?.Code == 39872), "No Link: the Extra Deck monster needs an Extra Monster Zone");
+        Assert.IsEmpty(p.Hand);
+        Assert.IsEmpty(p.Extra);
+    }
+
+    [TestCase(39872, 39870), TestCase(39871, 14558127)]
+    public void PendulumSummonNeedsBracketingScalesAndLevelThreeMC(int right, int hand)
+    {
+        // 14558127 is a non-MC Level 3 monster.
+        var p = Run(Scales(39870, (uint)right) + Add((uint)hand, "HAND"), special: 39870).Players[0];
+        Assert.IsFalse(specialOffered);
+        Assert.AreEqual(1, p.Hand.Count);
+    }
+
+    [Test]
+    public void OneScaleCannotPendulumSummon()
+    {
+        Run(Add(39870, "PZONE") + Add(39870, "HAND"), special: 39870);
+        Assert.IsFalse(specialOffered);
+    }
+
+    [TestCase(true), TestCase(false)]
+    public void FaceUpExtraMonsterNeedsAnOpenLinkedZone(bool blocked)
+    {
+        // Re-Mind Controller in the left Extra Monster Zone points to the first three Main Monster Zones.
+        var p = Run(Scales(39872, 39871) + FaceUpExtra(39870) + Add(59840, "MZONE", 0, 5)
+            + (blocked ? Add(14558127, "MZONE") : "") + Add(14558127, "MZONE", 0, 1) + Add(14558127, "MZONE", 0, 2),
+            special: 39872).Players[0];
+        Assert.AreEqual(!blocked, specialOffered);
+        Assert.AreEqual(blocked ? 14558127 : 39870, p.MZone[0].Code);
+        Assert.AreEqual(blocked ? 1 : 0, p.Extra.Count);
+    }
+
+    [TestCase(39870, true, false), TestCase(39871, true, false), TestCase(39872, true, false)]
+    [TestCase(39870, true, true), TestCase(39870, false, false), TestCase(39870, false, true)]
+    public void ControllerLeavingTheMonsterZoneReachesAScaleOrStaysInExtra(int code, bool battle, bool full)
+    {
+        // Destroyed attacking Dark Magician, or used as the Link Material for MC Power Source.
+        string setup = Add((uint)code, "MZONE") + (full ? Scales(39871, 39872) : "")
+            + (battle ? Add(46986414, "MZONE", 1) : Add(59842, "EXTRA"));
+        var p = Run(setup, directAttack: battle, special: battle ? 0u : 59842u).Players[0];
+        Assert.AreEqual(!battle, specialOffered);
+        Assert.IsFalse(p.MZone.Any(c => c?.Code == code));
+        Assert.IsEmpty(p.Grave);
+        Assert.AreEqual(!full, p.SZone.Any(c => c?.Code == code));
+        Assert.AreEqual(full, p.Extra.Any(c => c.Code == code && c.FaceUp));
     }
 
     [TestCase(59840, 3, 7), TestCase(59841, 6, 455), TestCase(59842, 1, 2)]

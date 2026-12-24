@@ -45,6 +45,8 @@ public static class DuelGlowChecks
             }
 
             Assert.IsTrue(DuelSourceHighlight.HighlightSpecialSummon(OcgLocation.Extra));
+            Assert.IsTrue(DuelSourceHighlight.HighlightSpecialSummon(OcgLocation.SZone));
+            Assert.IsFalse(DuelSourceHighlight.HighlightSpecialSummon(OcgLocation.MZone));
             highlight.SetCommandOutline(null, CardZone.ExtraDeck, true, true);
             highlight.SetCommandOutline(view, CardZone.Hand, true,
                 DuelSourceHighlight.HighlightSpecialSummon(OcgLocation.Hand));

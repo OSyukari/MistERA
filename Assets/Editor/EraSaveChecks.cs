@@ -2610,7 +2610,7 @@ public static class EraSaveChecks
             Assert.AreEqual(aperture.offsetMax.x, strip.offsetMax.x);
         }
         Assert.AreEqual(aperture.anchorMax.y, header.anchorMax.y);
-        Assert.AreEqual(aperture.offsetMax.y, header.offsetMax.y);
+        Assert.AreEqual(0f, header.offsetMax.y, 0.01f);
         Assert.AreEqual(aperture.anchorMin.y, footer.anchorMin.y);
         Assert.AreEqual(aperture.offsetMin.y, footer.offsetMin.y);
         Assert.IsTrue(labels.Find("TypeRow/Type").GetComponent<TMPro.TMP_Text>().richText);
@@ -2623,7 +2623,8 @@ public static class EraSaveChecks
         var small = view.Find("Face/SmallHeader/SmallName").GetComponent<TMPro.TextMeshProUGUI>();
         var smallHeader = (UnityEngine.RectTransform)small.transform.parent;
         Assert.AreEqual(aperture.anchorMax.y, smallHeader.anchorMax.y);
-        Assert.AreEqual(aperture.offsetMax.y, smallHeader.offsetMax.y);
+        Assert.AreEqual(0f, smallHeader.offsetMax.y, 0.01f);
+        Assert.AreEqual(smallHeader.offsetMin.y, aperture.offsetMax.y, 0.01f, "Art starts below the small header");
         Assert.AreEqual(TMPro.HorizontalAlignmentOptions.Left, small.horizontalAlignment);
         CheckAttributeBadge(small.transform.parent, "SmallName");
         Assert.AreEqual(TMPro.TextOverflowModes.Ellipsis, small.overflowMode);

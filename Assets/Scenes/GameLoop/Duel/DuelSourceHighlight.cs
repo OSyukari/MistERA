@@ -10,8 +10,9 @@ public sealed class DuelSourceHighlight : MonoBehaviour
 
     private void OnEnable() => SetHighlighted(false);
 
+    // The core offers a Pendulum Summon on the left Pendulum card, which it reports in the Spell & Trap Zone.
     public static bool HighlightSpecialSummon(byte location) =>
-        location is OcgLocation.Hand or OcgLocation.Extra;
+        location is OcgLocation.Hand or OcgLocation.Extra or OcgLocation.SZone;
 
     public void SetCommandOutline(DuelCardView view, CardZone zone, bool playable, bool activates)
     {

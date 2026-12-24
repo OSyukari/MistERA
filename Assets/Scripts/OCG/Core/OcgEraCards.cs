@@ -181,6 +181,7 @@ namespace MistEra.Duels.Ocg
             if ((type & TypeQuickPlay) != 0) return "Quick-Play";
             if ((type & TypeRitual) != 0) return "Ritual";
             if ((type & TypeCounter) != 0) return "Counter";
+            if ((type & TypePendulum) != 0) return "Pendulum";
             return "Normal";
         }
 
