@@ -1,0 +1,12 @@
+-- 159451 Weaned Aberration (乳離れの異形)
+local s,id=GetID()
+function s.initial_effect(c)
+	-- Always treated as "Newborn Aberration" (159450)
+	local e1=Effect.CreateEffect(c)
+	e1:SetType(EFFECT_TYPE_SINGLE)
+	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	e1:SetCode(EFFECT_ADD_CODE)
+	e1:SetRange(LOCATION_MZONE+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_HAND+LOCATION_DECK)
+	e1:SetValue(159450)
+	c:RegisterEffect(e1)
+end

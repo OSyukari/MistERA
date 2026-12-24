@@ -1,0 +1,310 @@
+{
+  "Cards": {
+    "modules": {
+      "EraTraptrix": {
+        "order": 378,
+        "data": [
+          {
+            "id": 39570,
+            "eraocgId": 39570,
+            "name": "Moisture Hole - Nepenthes",
+            "type": "Effect Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 800,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              99823
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① When this card is Normal or Special Summoned: You can Special Summon 1 \"Traptrix\" monster from your Deck.\n② During your Main Phase: You can discard 1 card; send 1 \"Traptrix\" card from your Deck to the GY.\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 39571,
+            "eraocgId": 39571,
+            "name": "Cave Hole - Vesiculo",
+            "type": "Effect Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1400,
+            "def": 1400,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              99823
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase, if this card is in your hand or GY: You can send 1 card from your Spell & Trap Zone to the GY; Special Summon this card.\n② When this card is Normal or Special Summoned: You can add 1 Normal Trap from your Deck to your hand.\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 39572,
+            "eraocgId": 39572,
+            "name": "Wet Hole - Dionaea",
+            "type": "Effect Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1700,
+            "def": 1100,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              99823
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① When this card is Normal Summoned: You can Special Summon 1 \"Trap Hole\" monster from your GY in Defense Position.\n② When this card is Special Summoned: You can place 1 \"Trap Hole\" monster from your GY face-up in your Spell & Trap Zone as a Continuous Trap.\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 39573,
+            "eraocgId": 39573,
+            "name": "Gloomy Hole - Genlisea",
+            "type": "Effect Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1200,
+            "def": 1600,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              99823
+            ],
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① During your Main Phase: You can Tribute this card; place 1 \"Trap Hole\" monster from your Deck and 1 \"Trap Hole\" monster from your GY face-up in your Spell & Trap Zone as Continuous Traps.\n② If this card is sent from the field to the GY: You can add 1 \"Fusion\" card or 1 \"Traptrix\" monster from your Deck to your hand.\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 39574,
+            "eraocgId": 39574,
+            "name": "Flexible Hole - Pudica",
+            "type": "Effect Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 900,
+            "def": 1900,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              99823
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① When this card is Normal Summoned: You can add 1 \"Traptrix\" Spell/Trap from your Deck to your hand.\n② If this card is Special Summoned: You can return 1 Special Summoned monster your opponent controls to the hand, or if you have a \"Traptrix\" Fusion Monster in your GY, return all Special Summoned monsters your opponent controls to the hand.\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59810,
+            "eraocgId": 59810,
+            "name": "Under Hole - Sera",
+            "type": "Link Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "atk": 800,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "generatedCards": [
+              99823
+            ],
+            "desc": "1 non-Link \"Traptrix\" monster\nYou can only use each of effects ① and ② of this card's name once per turn.\n① When this card is Special Summoned: You can gain 500 LP for each differently named \"Traptrix\" monster in both GYs.\n② During your Main Phase, if you have a \"Traptrix\" Fusion Monster in your GY: You can send 1 \"Traptrix\" card from your Deck to the GY.\n③ Unaffected by Trap effects while in the Monster Zone. Your opponent's monsters must attack this card if able, and all monsters your opponent controls lose 200 ATK/DEF for each differently named \"Traptrix\" monster in both GYs. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59811,
+            "eraocgId": 59811,
+            "name": "Snowcave Hole - Cularia",
+            "type": "Link Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "atk": 1800,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "generatedCards": [
+              99823
+            ],
+            "desc": "2 \"Traptrix\" monsters\nYou can only use each of effects ① and ② of this card's name once per turn.\n① During your End Phase: You can place 1 \"Trap Hole\" monster from your GY face-up in your Spell & Trap Zone as a Continuous Trap.\n② During either Main Phase (Quick Effect): You can Fusion Summon 1 \"Traptrix\" Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from either GY.\n③ Unaffected by Trap effects while in the Monster Zone. \"Traptrix\" monsters you control gain 200 ATK/DEF for each differently named \"Traptrix\" monster in both GYs. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59812,
+            "eraocgId": 59812,
+            "name": "Glory Hole - Rafflesia",
+            "type": "Fusion Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 8,
+            "atk": 300,
+            "def": 2500,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              99823
+            ],
+            "desc": "4 \"Traptrix\" monsters\n① While this card is in your GY, face-up \"Trap Hole\" monster cards in your Spell & Trap Zone gain the effect: \"When your opponent Normal or Special Summons a monster(s): You can destroy this card and that monster(s).\"\n② During your Main Phase, if this card is on the field or in your GY, and the total number of differently named \"Traptrix\" monsters in both GYs plus the number of \"Traptrick Squeeze Honey\" in your GY is 28 or more: You can activate this effect; devour your opponent and win the Duel.\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59813,
+            "eraocgId": 59813,
+            "name": "Honor Hole - Pinguicula",
+            "type": "Fusion Monster",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 8,
+            "atk": 2500,
+            "def": 300,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              99823
+            ],
+            "desc": "4 \"Traptrix\" monsters\nYou can only use effect ① of this card's name once per turn.\n① If this card is sent from the field to the GY: You can destroy all cards in your opponent's Spell & Trap Zone.\n② While this card is in your GY, face-up \"Trap Hole\" monster cards in your Spell & Trap Zone gain the effect: \"When an opponent's monster declares an attack: You can send this card to the GY; that attacking monster's ATK becomes 0, it cannot change its battle position, and its effects are negated.\"\n③ Unaffected by Trap effects while in the Monster Zone. During your End Phase, while this card is face-up in your Spell & Trap Zone, milk your master to generate 1 \"Traptrick Squeeze Honey\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 99820,
+            "eraocgId": 99820,
+            "name": "Traptrick Nesthole",
+            "type": "Trap Card",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Place 2 \"Trap Hole\" monsters from your Deck face-up in your Spell & Trap Zone as Continuous Traps.\n② During the End Phase, if this card is in your GY and you did not activate effect ① of \"Traptrick Nesthole\" this turn: You can place up to 2 \"Trap Hole\" monsters from your GY face-up in your Spell & Trap Zone as Continuous Traps.\n③ While this card is in your GY, all monsters in both GYs are treated as \"Traptrix\" monsters.",
+            "abilities": []
+          },
+          {
+            "id": 99821,
+            "eraocgId": 99821,
+            "name": "Honey Pod - Holeutea",
+            "type": "Trap Card",
+            "archetype": "Traptrix",
+            "tags": [
+              "TrapHole",
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "eraGender": "Female",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn. You can activate this card the turn it was Set, by discarding 1 \"Trap Hole\" card.\n① Special Summon this card in Defense Position as a Normal Monster (Plant/WATER/Level 4/ATK 400/DEF 2400). (This card is NOT treated as a Trap.)\n② During your Main Phase: You can banish this card from your GY; return up to 4 banished cards to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 99823,
+            "eraocgId": 99823,
+            "name": "Traptrick Squeeze Honey",
+            "type": "Trap Card",
+            "archetype": "Traptrix",
+            "tags": [
+              "Traptrix",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "① If you control a face-up \"Traptrix\" monster card in your Spell & Trap Zone: Have sex with each face-up \"Traptrix\" monster card in your Spell & Trap Zone, and draw 1 card for each.\n② While this card is in your GY, \"Traptrix\" monsters you control gain 100 ATK/DEF.\n③ When your opponent activates a Spell/Trap Card while you control 5 or more \"Traptrix\" monster cards in your Monster Zone and/or Spell & Trap Zone: You can banish this card from your GY; negate the activation, and if you do, destroy it.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

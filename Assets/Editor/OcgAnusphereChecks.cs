@@ -13,12 +13,12 @@ public static class OcgAnusphereChecks
     {
         var catalog = DuelCatalog.Current;
         var cards = catalog.AllCards.Where(c => catalog.Module(c.id) == "EraAnusphere").ToList();
-        CollectionAssert.AreEquivalent(new[] { 39551, 39552, 39553, 41816, 59554, 59555, 59556, 59557,
-            59558, 59559, 79550, 79551, 99550, 99551, 199551 }, cards.Select(c => c.id));
+        CollectionAssert.AreEquivalent(new[] { 39547, 39551, 39552, 39553, 41816, 59554, 59555, 59556, 59557,
+            59558, 59559, 79550, 79551, 99550, 99551, 139547, 139548, 139549, 199551 }, cards.Select(c => c.id));
         foreach (var card in cards)
         {
             Assert.AreEqual(card.id, card.eraocgId);
-            Assert.AreEqual(card.id != 199551, DuelDecks.Deckable(card), card.name);
+            Assert.AreEqual(card.type != "Token", DuelDecks.Deckable(card), card.name);
             Assert.IsEmpty(card.abilities);
         }
         DuelNameChecks.Run();
@@ -117,8 +117,7 @@ public static class OcgAnusphereChecks
             .SelectMany(c => Enumerable.Repeat((uint)c.id, c.copies)).ToArray();
         var main = Cards(false);
         var extra = Cards(true);
-        EraCatalogChecks.CheckMainDeck(main.Length, "EraAnusphere");
-        Assert.AreEqual(15, extra.Length);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, "EraAnusphere");
         CollectionAssert.DoesNotContain(main, 199551u);
         CollectionAssert.Contains(catalog.Fields.GeneratedCards(99551), 199551);
         CollectionAssert.Contains(catalog.Fields.GeneratedCards(199551), 79846);

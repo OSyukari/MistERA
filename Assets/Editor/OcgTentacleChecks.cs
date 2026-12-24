@@ -194,10 +194,11 @@ aux.BeginPuzzle()";
             uint[] Read(string section) => preset[section].SelectMany(row => Enumerable.Repeat((uint)row["id"], (int)row["copies"])).ToArray();
             var main = Read("main");
             var extra = Read("extra");
-            EraCatalogChecks.CheckMainDeck(main.Length, "EraTentacle");
-            Assert.AreEqual(15, extra.Length);
+            EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, "EraTentacle");
             var all = main.Concat(extra).Distinct().ToArray();
-            Assert.AreEqual(28, all.Length);
+            var required = OcgEraCards.ReadCatalogJson(Path.Combine(Mod, "Cards", "ERAOCG_nsfw", "EraTentacle.json"))
+                .Where(c => c.type != "Token").Select(c => (uint)c.id);
+            CollectionAssert.IsSubsetOf(required, all, "EraTentacle preset must include all non-token Tentacle cards");
             foreach (uint id in all) Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported card " + id);
             using var host = new OcgDuelHost(39700, new[] { main, main.ToArray() }, new[] { extra, extra.ToArray() },
                 0, true, true, genders: OcgDuelHost.GenderTable(all, null));

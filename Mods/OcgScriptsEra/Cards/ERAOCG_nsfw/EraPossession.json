@@ -1,0 +1,81 @@
+{
+  "Cards": {
+    "modules": {
+      "EraPossession": {
+        "order": 366,
+        "data": [
+          {
+            "id": 79790,
+            "eraocgId": 79790,
+            "name": "Possession Hunting Ground",
+            "type": "Spell Card",
+            "archetype": "Possession",
+            "tags": [
+              "Possession",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "① When an opponent's monster declares an attack: You can send 1 \"Possession\" Trap from your hand or field to the GY, then activate 1 of these effects;\n● Negate that attack, inflict damage to your opponent equal to half that attacking monster's ATK, and gain LP equal to the damage inflicted.\n● Add 1 \"Possession\" Trap from your Deck or GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79791,
+            "eraocgId": 79791,
+            "name": "Possession Return",
+            "type": "Spell Card",
+            "archetype": "Possession",
+            "tags": [
+              "Possession",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "① While this card is face-up on the field, \"Possession\" cards you control, except \"Possession Return\", cannot be destroyed by card effects.\n② Once per turn: You can target 3 \"Possession\" cards in your GY; shuffle them into the Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 99790,
+            "eraocgId": 99790,
+            "name": "Resonating Possession Ghost",
+            "type": "Trap Card",
+            "archetype": "Possession",
+            "tags": [
+              "Possession",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Target 1 face-up female monster your opponent controls; equip this card to that target and take control of it. If \"Possession Hunting Ground\" is face-up in your Field Zone, you can activate this card from your hand.\n② During your End Phase, if this card is face-up in your Spell & Trap Zone: You can add 1 \"Possession\" card from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 99791,
+            "eraocgId": 99791,
+            "name": "Mimicking Possession Ghost",
+            "type": "Trap Card",
+            "archetype": "Possession",
+            "tags": [
+              "Possession",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Target 1 face-up female monster your opponent controls; equip this card to that target and take control of it. If \"Possession Hunting Ground\" is face-up in your Field Zone, you can activate this card from your hand.\n② During your Main Phase: You can activate this effect; the equipped monster can attack directly this turn.",
+            "abilities": []
+          },
+          {
+            "id": 99792,
+            "eraocgId": 99792,
+            "name": "Corrupting Possession Ghost",
+            "type": "Trap Card",
+            "archetype": "Possession",
+            "tags": [
+              "Possession",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ③ of this card's name once per turn.\n① Target 1 face-up female monster your opponent controls; equip this card to that target and take control of it. If \"Possession Hunting Ground\" is face-up in your Field Zone, you can activate this card from your hand.\n② The equipped monster gains 500 ATK for each Pollution Counter on this card. While this card has 2 or fewer Pollution Counters, the equipped monster cannot declare an attack and its effects are negated.\n③ During either player's End Phase: Place 1 Pollution Counter on this card (max. 3).",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

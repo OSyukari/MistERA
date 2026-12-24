@@ -1,0 +1,16 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_179717_publish_0": "$receiver.firstname$果断拒绝了威胁！",
+        "ed_179717_publish_1": "由于无视了威胁，\n捏造出来的$receiver.firstname$的羞耻淫秽照片被传遍了网络！\n尽管明知是伪造的，$receiver.firstname$却依然因自己不堪入目的淫态暴露在不特定多数的陌生人眼前而感到强烈的羞耻与兴奋。",
+        "ed_179717_banish_publish_0": "捏造出来的$receiver.firstname$的羞耻淫秽照片被传遍了网络！\n尽管明知是伪造的，$receiver.firstname$却依然因自己不堪入目的淫态暴露在不特定多数的陌生人眼前而感到强烈的羞耻与兴奋。"
+      },
+      "en-us": {
+        "ed_179717_publish_0": "$receiver.firstname$ flatly rejected the blackmail!",
+        "ed_179717_publish_1": "Because the threat was ignored,\nfabricated lewd photos of $receiver.firstname$ were leaked all over the internet!\nEven knowing they were fake, $receiver.firstname$ felt a rush of humiliation and arousal at having such shameful images exposed to countless strangers.",
+        "ed_179717_banish_publish_0": "Fabricated lewd photos of $receiver.firstname$ were leaked all over the internet!\nEven knowing they were fake, $receiver.firstname$ felt a rush of humiliation and arousal at having such shameful images exposed to countless strangers."
+      }
+    }
+  }
+}

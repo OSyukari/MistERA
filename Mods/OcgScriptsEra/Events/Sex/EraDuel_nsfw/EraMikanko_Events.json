@@ -1,0 +1,249 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_79500_activate",
+        "_comment": "JP 79500_岩戸隠しの淫社殿.ERB L230-266. MASTER (duelOwner) indoctrinates the summoned Mikanko (duelTargets): forced kiss (200), forced breast caress (300, ignoreRequireExisting for upgradeFrom), forced full-body caress (500), forced missionary (500 x1 + x3), then consensual cowgirl (500, receiver=doer -> master=receiver), consensual fealty kiss (300), and badwill clear.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79500"]},{"parameters":["appendStringEquals","duelTrigger","activate"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79500_act_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open2","line":"ed_79500_act_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[
+            {"option":"execute com_sex_oral_kiss","apSegmentLines":["","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_oral_kiss","repeat":9,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_79500_act_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"stage2","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_finger_caress_B_force","repeat":12,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_79500_act_4","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"stage3","Results":[{"Type":"FlushAPReport","arguments":["stage2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage3","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_79500_act_5","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"bridge","Results":[{"Type":"FlushAPReport","arguments":["stage3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bridge","line":"ed_79500_act_6","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"stage4"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage4","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line4","apFailureLabel":"line4"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4","line":"ed_79500_act_7","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"stage5","Results":[{"Type":"FlushAPReport","arguments":["stage4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage5","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"stage6","apFailureLabel":"stage6"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage6"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage6","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line6","apFailureLabel":"line6"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line6"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line6","line":"ed_79500_act_8","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage6"},"nextEntryLabel":"line7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line7","line":"ed_79500_act_9","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage6"},"nextEntryLabel":"flush6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush6","line":"","nextEntryLabel":"stage7","Results":[{"Type":"FlushAPReport","arguments":["stage6"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage7","options":[
+            {"option":"execute com_sex_oral_kiss","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_oral_kiss","repeat":12,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"calm","apFailureLabel":"calm"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","calm"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"calm","line":"ed_79500_act_10","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed","Results":[{"Type":"MindAlterCalmAndReduceBadwill","arguments":["receiver","master"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79500_ritual",
+        "_comment": "JP 79500_岩戸隠しの淫社殿.ERB L176-187. MASTER summons the targeted Mikanko (duelTargets) for consensual cowgirl (500 x4) to pour divine power into her womb.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79500"]},{"parameters":["appendStringEquals","duelTrigger","ritual"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79500_rit_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"close","apFailureLabel":"close"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","close"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_79500_rit_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79500_capture",
+        "_comment": "JP 79500_岩戸隠しの淫社殿.ERB L277-446. Attacking Mikanko (duelSource=helper) delivers defeated Female (duelTargets=receiver) to MASTER (duelOwner=master). Forced full assault (500 x4) with accomplice taunts, consensual cowgirl conversion (500), and optional 1/4 post-ritual cleanup (mikankoCleanup=1: oral 100 + cowgirl 500 x2 on helper). Character-specific IWATO_HASEI branches documented in ADAPTATIONS.md.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79500"]},{"parameters":["appendStringEquals","duelTrigger","capture"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["helper"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79500_cap_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open2","line":"ed_79500_cap_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open3","line":"ed_79500_cap_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open4","line":"ed_79500_cap_4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"assault"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"assault","options":[
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"taunt","apFailureLabel":"taunt","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","taunt"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"taunt","line":"ed_79500_cap_taunt","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"assault"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"finale","Results":[{"Type":"FlushAPReport","arguments":["assault"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"finale","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"conv1","apFailureLabel":"conv1","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","conv1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"conv1","line":"ed_79500_cap_5","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"finale"},"nextEntryLabel":"conv2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"conv2","line":"ed_79500_cap_6","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"finale"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"clean_check","Results":[{"Type":"FlushAPReport","arguments":["finale"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"clean_check","options":[
+            {"option":"go clean_open","self_chara_conditions":[{"parameters":["appendStringEquals","mikankoCleanup","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","clean_open"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"clean_open","line":"ed_79500_cap_clean_1","UISpec":{"portraitRefKey":"helper"},"nextEntryLabel":"clean_oral"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"clean_oral","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"helper","receiver":"master","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"clean_reward","apFailureLabel":"clean_reward"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","clean_reward"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"clean_reward","line":"ed_79500_cap_clean_2","UISpec":{"portraitRefKey":"helper","portraitFromAP":"clean_oral"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"clean_ride","Results":[{"Type":"FlushAPReport","arguments":["clean_oral"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"clean_ride","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"helper","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79501_standby",
+        "_comment": "JP 79501_御巫ももささげ.ERB L160-192. Narration-only Standby Phase whisper; no EROTIC_MOVE in source ERB.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79501"]},{"parameters":["appendStringEquals","duelTrigger","standby"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79501_st_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"whisper"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"whisper","line":"ed_79501_st_2","UISpec":{"portraitRefKey":"receiver"},"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79503_harvest",
+        "_comment": "JP 79503_御巫舞踊－豊穣舞.ERB L147-200. Female Mikanko (duelTargets) performs the naked Harvest Dance prayer and consensual cowgirl (500 x5) with MASTER (duelOwner).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79503"]},{"parameters":["appendStringEquals","duelTrigger","harvest"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79503_har_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"pray"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pray","line":"ed_79503_har_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"react","apFailureLabel":"react","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","react"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_79503_har_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"seduce","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"seduce","line":"ed_79503_har_4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79504_ritual",
+        "_comment": "JP 79504_日蝕の孕神楽.ERB L144-210. Ohime (duelTargets) dragged from banishment: forced full assault (500 x4) with 13 Ohime-specific accomplice taunts, then consensual cowgirl (500) and rebirth as Lewd-Fallen Mikanko Ohime.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79504"]},{"parameters":["appendStringEquals","duelTrigger","ritual"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79504_rit_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open2","line":"ed_79504_rit_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"assault"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"assault","options":[
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"taunt","apFailureLabel":"taunt","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","taunt"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"taunt","line":"ed_79504_rit_taunt","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"assault"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"finale","Results":[{"Type":"FlushAPReport","arguments":["assault"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"finale","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"rebirth1","apFailureLabel":"rebirth1","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","rebirth1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"rebirth1","line":"ed_79504_rit_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"finale"},"nextEntryLabel":"rebirth2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"rebirth2","line":"ed_79504_rit_4","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"finale"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["finale"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99500_dance",
+        "_comment": "JP 99500_御巫神楽－天鈿女の舞.ERB L129-156. Narration-only strip-dance and public fondling; no EROTIC_MOVE in source ERB.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99500"]},{"parameters":["appendStringEquals","duelTrigger","dance"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99500_dan_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"part2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"part2","line":"ed_99500_dan_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"part3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"part3","line":"ed_99500_dan_3","UISpec":{"portraitRefKey":"receiver"},"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99500_ohime",
+        "_comment": "JP 99500_御巫神楽－天鈿女の舞.ERB L176-207. Ohime (duelTargets) caught masturbating (solo 100), then yields to MASTER (duelOwner) in consensual cowgirl (500 x4) and is reborn as Lewd-Fallen Mikanko Ohime.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99500"]},{"parameters":["appendStringEquals","duelTrigger","ohime"]}]},
+        "TargetValidators": [
+          {"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99500_ohi_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"masturbate"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"masturbate","options":[
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"catch1","apFailureLabel":"catch1","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","catch1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"catch1","line":"ed_99500_ohi_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate"},"nextEntryLabel":"catch2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"catch2","line":"ed_99500_ohi_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"cowgirl","Results":[{"Type":"FlushAPReport","arguments":["masturbate"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"cowgirl","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"rebirth","apFailureLabel":"rebirth","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","rebirth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"rebirth","line":"ed_99500_ohi_4","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"cowgirl"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["cowgirl"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

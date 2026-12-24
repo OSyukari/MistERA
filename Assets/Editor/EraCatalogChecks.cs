@@ -7,9 +7,10 @@ using UnityEngine;
 
 public static class EraCatalogChecks
 {
-    internal static void CheckMainDeck(int count, string preset)
+    internal static void CheckPresetSize(int main, int extra, string preset)
     {
-        Assert.GreaterOrEqual(count, 30, preset + " ERAOCG Main Deck");
+        Assert.GreaterOrEqual(main, 30, preset + " ERAOCG Main Deck");
+        Assert.LessOrEqual(extra, 15, preset + " ERAOCG Extra Deck");
     }
 
     // Same 12-bit family and 4-bit subtype test as ocgcore's check_setcode.
@@ -46,6 +47,54 @@ public static class EraCatalogChecks
                 CollectionAssert.Contains(catalog.Fields.Members(id), field, id + " missing " + field);
         }
         RequireField("Winda", 39960, 59565, 11830, 94977269, 32467459);
+        RequireField("Orc", 39920, 39921, 39922, 39923, 79895, 79896);
+        RequireField("ERANSOM", 79715, 79716, 79717, 79718, 99715, 179716, 179717, 179718);
+        RequireField("Maliss", 79715, 99715);
+        RequireField("Possession", 79790, 79791, 99790, 99791, 99792);
+        RequireField("Mikanko", 79501, 79503, 79504, 99500);
+        RequireField("SecretHoney", 39721, 39722, 39723, 39724, 39725, 59720, 79755, 79756);
+        RequireField("SecretBee", 39721, 39722, 39723, 39724, 39725, 59720);
+        RequireField("CorruptedMercenary", 39620, 39621, 39622, 39623, 39624, 79870, 79871);
+        RequireField("GropingMagician", 39690, 39691, 39692, 39693, 79660, 79661, 99660);
+        RequireField("BestialLust", 39940, 39941, 39942, 39943, 39944, 59940, 79950, 79951, 79952, 79953);
+        RequireField("Harpie", 39730, 39731, 39732, 39733, 39734, 39735, 59732, 59733, 79730);
+        RequireField("HarpieLady", 39733);
+        RequireField("EraAbyssActor", 39873, 39874, 59830, 59831, 79805, 179805);
+        RequireField("EraAbyssScript", 79806, 79807, 79808, 79809);
+        RequireField("Sabbatrice", 39850, 39851, 39852, 39853, 39854, 39855, 59820, 59821, 59822, 59823, 79820, 179820, 79821, 79822);
+        RequireField("Crysisters", 39855);
+        RequireField("TripAroma", 39800, 39801, 39802, 39803, 39804, 39807, 59800, 59801, 59802, 59803, 79800, 79801, 99800);
+        RequireField("Vaalmonica", 39643, 59643, 79625, 79626, 79627, 79628, 79632, 99640, 99641, 99642);
+        RequireField("Conjuring", 1669, 39590, 59591, 59592, 59593, 79580, 79581, 79582, 79583, 79585, 79586, 99580, 99581);
+        RequireField("MagicianGirl", 1669, 59591, 59592, 59593);
+        RequireField("RUM", 79586);
+        RequireField("Traptrix", 39570, 39571, 39572, 39573, 39574, 59810, 59811, 59812, 59813, 99820, 99821, 99823);
+        RequireField("TrapHole", 39570, 39571, 39572, 39573, 39574, 59810, 59811, 59812, 59813, 99820, 99821);
+        RequireField("SlavePredictionPrincess", 59520, 59521, 59522, 59523, 59524, 59525, 59526, 79526);
+        RequireField("PredictionPrincess", 59520, 59521, 59522, 59523, 59524, 59525, 59526, 79526);
+        RequireField("SuccubusGirl", 59850, 59851, 59852, 59853, 59854, 79900, 79901, 79902, 79903, 79904, 79905, 99625, 99626);
+        RequireField("DoremiIdol", 39830, 39831, 39832, 39833, 39834, 39835, 39836, 59884, 59885, 59886, 79860, 79861, 99645, 99647);
+        RequireField("Solfachord", 39830, 39831, 39832, 39833, 39834, 39835, 39836, 59884, 59885, 59886, 79860, 79861, 99645, 99647);
+        RequireField("SuckingStatue", 39840, 39841, 39842, 59660, 59661, 59662, 79595, 79596, 79597, 99675, 99676, 99677, 99678);
+        RequireField("Phallicism", 59900, 59901, 59902, 59903, 59904, 159904, 59909, 59910, 59911, 79910, 79911, 99320, 99321);
+        RequireField("Wakuranma", 40070, 40071, 40072, 40073, 40074, 40075, 40076, 40077, 40078, 40079, 40080, 40081, 40083, 40084, 77510, 77511, 77512, 99073);
+        RequireField("HoneyHole", 99070, 99071, 99072, 99074);
+        RequireField("DotZin", 39820, 39821, 39822, 39823, 39824, 79830, 79831);
+        RequireField("EraPainting", 39880, 59710, 59711, 79700, 79701, 79702, 79703, 79704, 79705, 79710, 79711, 99710, 99711);
+        RequireField("DotAlc", 59870, 59871, 59872, 59873, 79920, 79921, 79922, 79923, 79924, 79925, 79926, 79927);
+        RequireField("ClimaxMagic", 39860, 39861, 39862, 39863, 59832, 59833, 59834, 59835, 59836, 59837, 79810, 79811, 79812, 79813, 79814, 99630, 99631);
+        RequireField("GrayLoveDoll", 8006, 8007, 31056, 55551, 55552);
+        RequireField("Graydle", 8006, 8007, 31056, 55551, 55552);
+        RequireField("Parasite", 39601, 39602, 39603, 39604, 39605, 59540);
+        RequireField("You", 79880, 79881, 79882, 79883, 79884);
+        RequireField("Yougan", 39547, 139547, 139548, 139549);
+        RequireField("WombPrison", 59450, 59451, 59452, 59453, 59454, 59455, 59456, 79450, 79451, 99450, 99451, 99452, 159450, 159451, 159452, 179450);
+        RequireField("Hornytrick", 59570, 59571, 59572, 59573, 59574, 79765, 99670, 99671, 99672);
+        RequireField("Ghostrick", 59570, 59571, 59572, 59573, 59574, 79765, 99670, 99671, 99672);
+        RequireField("FallenNekroz", 39950, 39951, 39952, 39953, 39954, 39955, 39956, 79795, 79796, 79797, 79798, 79799);
+        RequireField("Nekroz", 39950, 39951, 39952, 39953, 39954, 39955, 39956, 79795, 79796, 79797, 79798, 79799);
+        RequireField("GroomRitualBeast", 59670, 59671, 59672, 59673, 59674, 59675, 59676, 59677, 59678, 79732, 79733, 79734, 79735, 79736, 79737);
+        RequireField("RitualBeast", 59670, 59671, 59672, 59673, 59674, 59675, 59676, 59677, 59678, 79732, 79733, 79734, 79735, 79736, 79737);
         RequireField("Anusphere", 39550, 39551, 39552, 39553, 59554, 59559, 59560, 79550, 99551, 199551);
         RequireField("Negustar", 59555, 59556, 59557, 59558, 59559, 79550, 79551);
         RequireField("Gusto", 41816, 59555, 59556, 59557, 59558, 59559, 79550, 79551);
@@ -75,14 +124,24 @@ public static class EraCatalogChecks
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
         foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12), ("EraPinzhen", 12), ("EraEcM", 14),
-            ("EraSealedToys", 8), ("EraMIA", 11), ("EraSlime", 18), ("EraTentacle", 28), ("EraSugarRush", 12), ("EraAnusphere", 14),
-            ("EraHolstein", 9), ("EraKaikanju", 15), ("EraSlavelswarm", 9), ("EraIllusionEyes", 11), ("EraRogue", 12) })
+            ("EraSealedToys", 8), ("EraMIA", 11), ("EraSlime", 18), ("EraTentacle", 28), ("EraSugarRush", 12), ("EraAnusphere", 15),
+            ("EraHolstein", 9), ("EraKaikanju", 15), ("EraSlavelswarm", 9), ("EraIllusionEyes", 11), ("EraRogue", 12), ("EraOrc", 6),
+            ("EraERANSOM", 5), ("EraPossession", 5), ("EraMikanko", 5),
+            ("EraSecretBee", 8), ("EraCorruptedMercenary", 7), ("EraGropingMagician", 7),
+            ("EraBestialLust", 10), ("EraHarpie", 9), ("EraAbyssActor", 9),
+            ("EraSabbatrice", 13), ("EraTripAroma", 13), ("EraVaalmonica", 10),
+            ("EraConjuring", 14), ("EraTraptrix", 12), ("EraPredictionPrincess", 8),
+            ("EraSuccubusGirl", 13), ("EraSolfachord", 14), ("EraSuckingStatue", 13),
+            ("EraPhallicism", 12), ("EraWakuranma", 22), ("EraDotZin", 6),
+            ("EraPainting", 11), ("EraDotAlc", 11), ("EraClimaxMagic", 16),
+            ("EraGrayLoveDoll", 4), ("EraParasite", 5), ("EraYou", 4),
+            ("EraWombPrison", 12), ("EraHornytrick", 9), ("EraFallenNekroz", 12),
+            ("EraGroomRitualBeast", 15) })
         {
             var deck = Load(module);
             int mainCount = deck.data.Where(c => c.recipe == null).Sum(c => c.copies);
             int extraCount = deck.data.Where(c => c.recipe != null).Sum(c => c.copies);
-            CheckMainDeck(mainCount, module);
-            Assert.LessOrEqual(extraCount, 15, module + " extra");
+            CheckPresetSize(mainCount, extraCount, module);
             var members = deck.data.Where(c => catalog.Module(c.id) == module && c.type != "Token").ToArray();
             Assert.AreEqual(count, members.Length, module);
             foreach (var card in members)
@@ -95,13 +154,14 @@ public static class EraCatalogChecks
         foreach (var deckName in new[] { "EraAlive", "EraCrysisters" })
         {
             var deck = Load(deckName);
-            CheckMainDeck(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), deckName);
-            Assert.LessOrEqual(deck.data.Where(c => c.recipe != null).Sum(c => c.copies), 15, deckName);
+            CheckPresetSize(
+                deck.data.Where(c => c.recipe == null).Sum(c => c.copies),
+                deck.data.Where(c => c.recipe != null).Sum(c => c.copies), deckName);
         }
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(494, era.Length);
+        Assert.AreEqual(833, era.Length);
         var playerMonster = era.Single(c => c.id == DeckCatalog.PlayerCardId);
         Assert.AreEqual("Normal Monster", playerMonster.type);
         Assert.IsEmpty(playerMonster.abilities);
@@ -109,7 +169,8 @@ public static class EraCatalogChecks
         Assert.IsTrue(era.All(c => c.copies == 0));
         CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714,
                 128162, 179556, 179557, 179558, 179559, 179813, 179851, 188005, 188009, 199615, 199551, 199631,
-                159560, 39760, 100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },
+                159560, 39760, 100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067,
+                179716, 179717, 179718, 179805, 179820, 159850, 179860, 159904, 199711, 1079924, 159837, 139547, 139548, 139549, 159450, 159451, 159452, 179450 },
             era.Where(c => c.type == "Token").Select(c => c.id));
         CollectionAssert.AreEquivalent(Enumerable.Range(79840, 20).Concat(new[] { 39870, 39871, 39872, 59840, 59841, 59842,
                 79884, 79885, 99631, 99730, 99731, 99734, 99735, 99736, 99737, 179813, 179851, 199631 }),

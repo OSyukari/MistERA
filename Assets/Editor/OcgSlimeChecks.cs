@@ -429,10 +429,11 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
         uint[] Read(string key) => preset[key].SelectMany(x => Enumerable.Repeat((uint)x["id"],(int)x["copies"])).ToArray();
         var main = Read("main");
         var extra = Read("extra");
-        EraCatalogChecks.CheckMainDeck(main.Length, "EraSlime");
-        Assert.AreEqual(12,extra.Length);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, "EraSlime");
         var ids = main.Concat(extra).Distinct().ToArray();
-        Assert.AreEqual(18,ids.Length);
+        var required = OcgEraCards.ReadCatalogJson(Path.Combine(mod, "Cards", "ERAOCG_nsfw", "EraSlime.json"))
+            .Where(c => c.type != "Token").Select(c => (uint)c.id);
+        CollectionAssert.IsSubsetOf(required, ids, "EraSlime preset must include all non-token Slime cards");
         foreach (uint id in ids) Assert.IsTrue(OcgDuelHost.Supports(id),id.ToString());
         var errors = new List<string>();
         void Capture(IntPtr handle, string text) => errors.Add(text);

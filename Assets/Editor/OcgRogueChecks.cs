@@ -441,12 +441,14 @@ src:RegisterEffect(e)
     [Test]
     public void PresetPlaysToCompletion()
     {
+        // The preset also uses Metal Invasion - Assault and Dragonmaid Chamber.
+        foreach (string module in new[] { "EraMIA", "EraDragonmaid" })
+            OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(Mod, "Cards", "ERAOCG_nsfw", module + ".json")));
         var deck = JObject.Parse(File.ReadAllText(Path.Combine(Mod, "Presets", "Decks", "ERAOCG", "EraRogue.json")));
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        EraCatalogChecks.CheckMainDeck(main.Length, "EraRogue");
-        Assert.AreEqual(7, extra.Length);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, "EraRogue");
         var all = main.Concat(extra).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());
         using var host = new OcgDuelHost(59865, new[] { main, main.ToArray() }, new[] { extra, extra.ToArray() },

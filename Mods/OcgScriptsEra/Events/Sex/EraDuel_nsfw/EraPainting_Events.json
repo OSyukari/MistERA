@@ -1,0 +1,559 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59710_paint_over",
+        "_comment": "EraPainting import (JP 59710 L195-198). Narration-only when Composite Painting copies the female Fusion Material's identity (no EROTIC_MOVE in JP ERB).",
+        "_comment_eraocg": "59710_合わせ絵の淫画.ERB L195-198",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59710"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "paint_over"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59710_paint_over_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59710_reaction",
+        "_comment": "EraPainting import (JP 59710 L175-184). End Phase reaction on Composite Painting's copied female identity: forced silent solo com_sex_eraduel_full_caress (全身愛撫 100 -> 2 segs, repeat 6; comTags forced, doerTags raped, permissions request) before the reaction line (portraitFromAP + FlushAPReport).",
+        "_comment_eraocg": "59710_合わせ絵の淫画.ERB L175-184",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59710"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "reaction"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": ["", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "reaction_0",
+                "apFailureLabel": "reaction_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "reaction_0"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "reaction_0",
+            "line": "ed_59710_reaction_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["start"] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59711_capture",
+        "_comment": "EraPainting import (JP 59711 L159-166). Synchro Summon equip capture: forced silent solo com_sex_eraduel_full_assault (全身凌辱 300 -> 4 segs, repeat 12; comTags forced, doerTags raped, permissions request) before the capture line (portraitFromAP + FlushAPReport).",
+        "_comment_eraocg": "59711_囚われた姫騎士の淫画.ERB L159-166",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59711"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "capture"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "capture_0",
+                "apFailureLabel": "capture_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "capture_0"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "capture_0",
+            "line": "ed_59711_capture_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["start"] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79701_painting_capture",
+        "_comment": "EraPainting import (JP 79701 L178-185). Goblin Horde Painting equip capture: forced silent solo com_sex_eraduel_restraint_expose (拘束晒し 300 -> 4 segs, repeat 12; comTags forced, doerTags raped, permissions request) before the capture line (portraitFromAP + FlushAPReport).",
+        "_comment_eraocg": "79701_子鬼群れの淫画.ERB L178-185",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79701"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "painting_capture"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "capture_0",
+                "apFailureLabel": "capture_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "capture_0"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "capture_0",
+            "line": "ed_79701_painting_capture_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["start"] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79703_banquet_capture",
+        "_comment": "EraPainting import (JP 79703 L193-201). Lewd Cult Banquet control/revive capture: forced silent solo com_sex_eraduel_full_assault (全身凌辱 500 -> 5 segs, repeat 15; comTags forced, doerTags raped, permissions request) before the capture line (portraitFromAP + FlushAPReport).",
+        "_comment_eraocg": "79703_淫教夜宴の淫画.ERB L193-201",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79703"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "banquet_capture"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": ["", "", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "capture_0",
+                "apFailureLabel": "capture_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "capture_0"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "capture_0",
+            "line": "ed_79703_banquet_capture_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["start"] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79704_painting_capture",
+        "_comment": "EraPainting import (JP 79704 L152-159, L178-185). Demon Beast Horde Painting equip capture (① & ②): forced silent solo com_sex_eraduel_restraint_expose (拘束晒し 300 -> 4 segs, repeat 12; comTags forced, doerTags raped, permissions request) before the capture line (portraitFromAP + FlushAPReport).",
+        "_comment_eraocg": "79704_魔獣群れの淫画.ERB L152-159, L178-185",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79704"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "painting_capture"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "capture_0",
+                "apFailureLabel": "capture_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "capture_0"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "capture_0",
+            "line": "ed_79704_painting_capture_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["start"] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79705_summon",
+        "_comment": "EraPainting import (JP 79705 L145-149). Narration-only when Artmage Painting Finmel Special Summons itself from the painting (no EROTIC_MOVE in JP ERB).",
+        "_comment_eraocg": "79705_神芸淫画 ファインメルト.ERB L145-149",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79705"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "summon"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79705_summon_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79705_repaint",
+        "_comment": "EraPainting import (JP 79705 L170-183). Finmel repaints a female S/T card into a Slave Token: forced silent solo com_sex_eraduel_full_caress (全身愛撫 500 -> 5 segs, repeat 15; comTags forced, doerTags raped, permissions request) before the 2-step repaint narration (portraitFromAP + FlushAPReport).",
+        "_comment_eraocg": "79705_神芸淫画 ファインメルト.ERB L170-183",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79705"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "repaint"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": ["", "", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "repaint_0",
+                "apFailureLabel": "repaint_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "repaint_0"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "repaint_0",
+            "line": "ed_79705_repaint_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "repaint_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "repaint_1",
+            "line": "ed_79705_repaint_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["start"] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  }
+}

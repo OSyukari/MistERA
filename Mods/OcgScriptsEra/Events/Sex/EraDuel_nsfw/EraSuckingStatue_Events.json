@@ -1,0 +1,185 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59660_battle_female",
+        "_comment": "JP 59660 L221-229 (攻撃後誘発 vs surviving Female monster with Malignant Counter). Unified 2-stage paired scene: Stage 1 com_sex_oral_B (Witch -> opp Female, 300->4 segs, forced) + Stage 2 com_sex_oral_kiss_tongue (Witch -> MASTER, 400->5 segs, ignoreRequireExisting, consensual, MilestonesOnly because Witch speaks). Silent AP portraits + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59660"]},{"parameters":["appendStringEquals","duelTrigger","battle_female"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_oral_B","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_oral_B","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["rape"],"receiverTags":["raped"],"comTags":["forced"]}],"apSilent":true,"apSuccessLabel":"line_b","apFailureLabel":"line_b"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_b","line":"ed_ss_59660_bf_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"start"},"nextEntryLabel":"flush_b"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_b","line":"","nextEntryLabel":"act_k","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":15,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59660_bf_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_59660_bf_3","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59660_battle_female_destroyed",
+        "_comment": "JP 59660 L231-236 (攻撃後誘発 vs battle-destroyed Female monster with Malignant Counter). Opening shattering line -> com_sex_oral_kiss_tongue (Witch -> MASTER, 300->4 segs, ignoreRequireExisting, consensual, MilestonesOnly) -> closing line.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59660"]},{"parameters":["appendStringEquals","duelTrigger","battle_female_destroyed"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59660_bfd_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59660_bfd_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_59660_bfd_3","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59660_battle_other",
+        "_comment": "JP 59660 L240-245 (攻撃後誘発 vs non-Female monster with Malignant Counter). Opening drain line -> com_sex_oral_kiss_tongue (Witch -> MASTER, 200->3 segs, ignoreRequireExisting, consensual, MilestonesOnly) -> closing line.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59660"]},{"parameters":["appendStringEquals","duelTrigger","battle_other"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59660_bo_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59660_bo_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_59660_bo_3","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59661_battle_female",
+        "_comment": "JP 59661 L243-251 (攻撃後誘発 vs surviving Female monster with Malignant Counter). Unified 2-stage paired scene: Stage 1 com_sex_oral_V (Archwitch -> opp Female, 300->4 segs, forced) + Stage 2 com_sex_oral_kiss_tongue (Archwitch -> MASTER, 300->4 segs, ignoreRequireExisting, consensual, MilestonesOnly). Silent AP portraits + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59661"]},{"parameters":["appendStringEquals","duelTrigger","battle_female"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_oral_V","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_oral_V","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["rape"],"receiverTags":["raped"],"comTags":["forced"]}],"apSilent":true,"apSuccessLabel":"line_v","apFailureLabel":"line_v"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_v","line":"ed_ss_59661_bf_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"start"},"nextEntryLabel":"flush_v"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_v","line":"","nextEntryLabel":"act_k","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59661_bf_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_59661_bf_3","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59661_battle_female_destroyed",
+        "_comment": "JP 59661 L253-258 (攻撃後誘発 vs battle-destroyed Female monster with Malignant Counter). Opening shattering line -> com_sex_oral_kiss_tongue (Archwitch -> MASTER, 300->4 segs, ignoreRequireExisting, consensual, MilestonesOnly) -> closing line.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59661"]},{"parameters":["appendStringEquals","duelTrigger","battle_female_destroyed"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59661_bfd_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59661_bfd_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_59661_bfd_3","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59661_battle_other",
+        "_comment": "JP 59661 L262-267 (攻撃後誘発 vs non-Female monster with Malignant Counter). Opening drain line -> com_sex_oral_kiss_tongue (Archwitch -> MASTER, 200->3 segs, ignoreRequireExisting, consensual, MilestonesOnly) -> closing line.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59661"]},{"parameters":["appendStringEquals","duelTrigger","battle_other"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59661_bo_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59661_bo_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_59661_bo_3","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59662_petrify_win",
+        "_comment": "JP 59662 L196-201 (相手エンドフェイズ 10+ player Malignant Counters special victory). Narration-only petrification line; no EROTIC_MOVE in source ERB.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59662"]},{"parameters":["appendStringEquals","duelTrigger","petrify_win"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59662_win_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79597_lure",
+        "_comment": "JP 79597 L172-180 (① after opponent Special Summons a Female monster from Deck). Lured by golden eyes -> Gorgon (duelSource = summoned Sucking Statue monster) deep-kisses dazed target (duelTargets = opp Female) via com_sex_oral_kiss_tongue (200->3 segs, ignoreRequireExisting, hypnotised receiver) -> target snaps back to senses.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79597"]},{"parameters":["appendStringEquals","duelTrigger","lure"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_79597_lure_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act_k"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"permissions":"skip","requester":"none","receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_79597_lure_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_end","line":"ed_ss_79597_lure_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

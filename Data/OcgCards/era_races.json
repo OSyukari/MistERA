@@ -1,9 +1,9 @@
 {
   "_comment": "eraOCG races the official game does not have (Docs/OCG/EraCards_OnCore.md). Each gets its own race bit. A card of that race also counts as every race in alsoCountsAs, and a card of any race in alsoCountsAs also counts as this race. 'name' is the race string used in the card catalog. Editable: applied when card data is read, no code change.",
   "races": [
-    { "name": "Scaled Beast", "era": "鳞兽族",   "bit": "0x4000000",  "alsoCountsAs": [ "Reptile", "Dinosaur", "Sea Serpent" ] },
+    { "name": "Scaled Beast", "era": "鳞兽族",   "bit": "0x4000000",  "alsoCountsAs": [ "Reptile", "Dinosaur" ] },
     { "name": "Elemental",    "era": "元素灵族", "bit": "0x8000000",  "alsoCountsAs": [ "Aqua", "Pyro", "Thunder", "Rock" ] },
     { "name": "Sea Creature", "era": "海生族",   "bit": "0x10000000", "alsoCountsAs": [ "Fish", "Sea Serpent", "Aqua" ] },
-    { "name": "Unconfirmed",  "era": "未确认族", "bit": "0x20000000", "alsoCountsAs": [ ] }
+    { "name": "Unconfirmed",  "era": "未确认族", "bit": "0x20000000", "alsoCountsAs": [ "Illusion" ] }
   ]
 }

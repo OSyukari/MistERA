@@ -1,0 +1,273 @@
+{
+  "Cards": {
+    "modules": {
+      "EraFallenNekroz": {
+        "order": 394,
+        "data": [
+          {
+            "id": 39950,
+            "eraocgId": 39950,
+            "eraSourceLinks": [
+              1811
+            ],
+            "eraCharacter": "era_duel_1811",
+            "name": "Emilia, Dance Priestess of the Fallen Nekroz",
+            "type": "Effect Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "level": 3,
+            "atk": 1600,
+            "def": 800,
+            "eraGender": "Female",
+            "typeline": [
+              "Spellcaster",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Emilia, Dance Priestess of the Fallen Nekroz\" once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Fallen Nekroz\" Spell from your Deck to your hand.\n② (Quick Effect): If this card is equipped with a Ritual Monster Card: You can shuffle 1 card from your hand into the Deck, and if you do, banish 1 card your opponent controls.\n③ If this card is sent to the GY or banished: You can add 1 \"Fallen Nekroz\" card from your GY or banishment to your hand, except \"Emilia, Dance Priestess of the Fallen Nekroz\".",
+            "abilities": []
+          },
+          {
+            "id": 39951,
+            "eraocgId": 39951,
+            "eraSourceLinks": [
+              1810
+            ],
+            "eraCharacter": "era_duel_1810",
+            "name": "Ariel, Service Priestess of the Fallen Nekroz",
+            "type": "Effect Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "Ariel",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WATER",
+            "level": 3,
+            "atk": 1000,
+            "def": 1800,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Ariel, Service Priestess of the Fallen Nekroz\" once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Fallen Nekroz\" monster from your Deck to your hand, except \"Ariel, Service Priestess of the Fallen Nekroz\".\n② When your opponent activates a card or effect while this card is equipped with a Ritual Monster Card (Quick Effect): You can shuffle 1 card from your hand into the Deck, and if you do, negate the activation, and if you do that, shuffle that card into the Deck.\n③ If this card is sent to the GY or banished: You can add 1 \"Fallen Nekroz\" card from your GY or banishment to your hand, except \"Ariel, Service Priestess of the Fallen Nekroz\".",
+            "abilities": []
+          },
+          {
+            "id": 39952,
+            "eraocgId": 39952,
+            "name": "Fallen Nekroz of the Tentacle Palace",
+            "type": "Ritual Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "Tentacle",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "specialOnly": true,
+            "typeline": [
+              "Fiend",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with any \"Fallen Nekroz\" Ritual Spell. A monster equipped with this card is also treated as a \"Seedbed\" monster. You can only use the ① effect of \"Fallen Nekroz of the Tentacle Palace\" once per turn.\n① You can discard this card; send 1 Female monster from either player's Deck to the GY.\n② (Quick Effect): You can place this card from your Monster Zone into your Spell & Trap Zone, Special Summon 1 Female monster from either player's GY or banishment to your field, and equip this card to it.\n③ While this card is equipped to a monster, the equipped monster cannot be targeted by your opponent's card effects, and cannot be destroyed by battle.",
+            "abilities": []
+          },
+          {
+            "id": 39953,
+            "eraocgId": 39953,
+            "name": "Fallen Nekroz of the Crysisters",
+            "type": "Ritual Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "specialOnly": true,
+            "typeline": [
+              "Fiend",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with any \"Fallen Nekroz\" Ritual Spell. A monster equipped with this card is also treated as a \"Crysisters\" monster. You can only use each of the ① and ③ effects of \"Fallen Nekroz of the Crysisters\" once per turn.\n① You can discard this card; send 1 \"Fallen Nekroz\" card from your Deck to the GY.\n② (Quick Effect): You can place this card from your Monster Zone into your Spell & Trap Zone, Special Summon 1 Female monster from either player's GY or banishment to your field, and equip this card to it.\n③ While this card is equipped to a monster: You can shuffle up to 1 card from your opponent's field and up to 1 card from your opponent's GY into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39954,
+            "eraocgId": 39954,
+            "name": "Fallen Nekroz of Climax Magic",
+            "type": "Ritual Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "specialOnly": true,
+            "typeline": [
+              "Spellcaster",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with any \"Fallen Nekroz\" Ritual Spell. A monster equipped with this card is also treated as a \"Climax Magic\" monster. You can only use each of the ① and ③ effects of \"Fallen Nekroz of Climax Magic\" once per turn.\n① You can discard this card; add 1 \"Fallen Nekroz\" Spell from your Deck to your hand.\n② (Quick Effect): You can place this card from your Monster Zone into your Spell & Trap Zone, Special Summon 1 Female monster from either player's GY or banishment to your field, and equip this card to it.\n③ If an \"E.R.A\" Spell/Trap Card or effect is activated while this card is equipped to a monster: You can shuffle 1 \"E.R.A\" Normal Spell or Normal Trap from your GY or banishment into the Deck, and apply its effect that activates in the Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 39955,
+            "eraocgId": 39955,
+            "name": "Fallen Nekroz of the Kaikan Maiden",
+            "type": "Ritual Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "KaikanMaiden",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "specialOnly": true,
+            "typeline": [
+              "Fairy",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with any \"Fallen Nekroz\" Ritual Spell. A monster equipped with this card is also treated as a \"Kaikan Maiden\" monster. You can only use each of the ① and ③ effects of \"Fallen Nekroz of the Kaikan Maiden\" once per turn.\n① You can discard this card; destroy 1 card in your opponent's Spell & Trap Zone.\n② (Quick Effect): You can place this card from your Monster Zone into your Spell & Trap Zone, Special Summon 1 gendered monster from either player's GY or banishment to your opponent's field, and equip this card to it. That monster becomes Female and cannot activate its effects.\n③ While this card is equipped to a monster: You can add 1 \"E.R.A\" card from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 39956,
+            "eraocgId": 39956,
+            "name": "Fallen Nekroz of Holstein",
+            "type": "Ritual Monster",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "Holstein",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "WATER",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "specialOnly": true,
+            "typeline": [
+              "Beast",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with any \"Fallen Nekroz\" Ritual Spell. A monster equipped with this card is also treated as a \"Holstein\" monster. You can only use the ① effect of \"Fallen Nekroz of Holstein\" once per turn.\n① You can discard this card; add 1 non-Ritual \"Fallen Nekroz\" Effect Monster from your Deck to your hand.\n② (Quick Effect): You can place this card from your Monster Zone into your Spell & Trap Zone, Special Summon 1 Female monster from either player's GY or banishment to your field, and equip this card to it.\n③ Once per Battle Phase, while this card is equipped to a monster (Quick Effect): You can milk the equipped monster; it gains 1000 ATK/DEF, and you gain 1000 LP.",
+            "abilities": []
+          },
+          {
+            "id": 79795,
+            "eraocgId": 79795,
+            "name": "Lewd Mirror of the Fallen Nekroz",
+            "type": "Spell Card",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "E.R.A"
+            ],
+            "race": "Ritual",
+            "desc": "You can only use each of the ① and ② effects of \"Lewd Mirror of the Fallen Nekroz\" once per turn.\n① Ritual Summon 1 \"Fallen Nekroz\" Ritual Monster from your hand or GY, by Tributing 1 Female monster from your hand or Deck as Ritual Material. For the rest of this turn after this card resolves, you cannot activate the effects of monsters Special Summoned from the Extra Deck.\n② If a monster(s) is Special Summoned to your opponent's field: You can banish this card and 1 Female card from your GY; apply this card's ① effect, and when doing so, you can also Tribute 1 Female monster from your opponent's Deck or Extra Deck as Ritual Material.",
+            "abilities": []
+          },
+          {
+            "id": 79796,
+            "eraocgId": 79796,
+            "name": "Fallen Soul Art of the Fallen Nekroz",
+            "type": "Spell Card",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "E.R.A"
+            ],
+            "race": "Ritual",
+            "desc": "You can only use each of the ① and ② effects of \"Fallen Soul Art of the Fallen Nekroz\" once per turn.\n① Ritual Summon 1 \"Fallen Nekroz\" Ritual Monster from your hand, Deck, or GY, by Tributing 1 Female monster from either field as Ritual Material. For the rest of this turn after this card resolves, you cannot activate the effects of monsters Special Summoned from the Extra Deck.\n② If a monster(s) is Special Summoned to your opponent's field: You can banish this card and 1 Female card from your GY; apply this card's ① effect, and when doing so, you can also Tribute 1 Female monster from either player's hand as Ritual Material.",
+            "abilities": []
+          },
+          {
+            "id": 79797,
+            "eraocgId": 79797,
+            "name": "Garment Palace of the Fallen Nekroz",
+            "type": "Spell Card",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only use each of the ① and ② effects of \"Garment Palace of the Fallen Nekroz\" once per turn.\n① You can discard 1 card; equip 1 \"Fallen Nekroz\" Ritual Monster from your Deck or GY to 1 Female monster you control that is not equipped with an Equip Card.\n② If a \"Fallen Nekroz\" Monster Card(s) you control is destroyed by battle or card effect: You can Tribute 1 monster your opponent controls as Ritual Material, and Ritual Summon 1 \"Fallen Nekroz\" Ritual Monster from your GY.\n③ Monsters you control that are equipped with an Equip Card gain 1000 ATK/DEF and cannot be destroyed by card effects.",
+            "abilities": []
+          },
+          {
+            "id": 79798,
+            "eraocgId": 79798,
+            "name": "Night Service Rite of the Fallen Nekroz",
+            "type": "Trap Card",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can activate this card from your hand by sending 1 other \"Fallen Nekroz\" card from your hand or field to the GY. You can only use each of the ① and ② effects of \"Night Service Rite of the Fallen Nekroz\" once per turn.\n① Tribute 1 Female \"Fallen Nekroz\" monster from your Deck, then if your opponent controls a Fusion, Synchro, Xyz, or Link Monster, you can also Tribute 1 Female monster of the same card type from your Extra Deck, then Special Summon \"Fallen Nekroz\" Ritual Monsters from your hand, Deck, and/or GY, up to the number Tributed (this is treated as a Ritual Summon).\n② During the Battle Phase: You can banish this card from your GY; 1 Female monster on the field equipped with a card gains 500 ATK for each face-up Ritual Monster Card in your Spell & Trap Zone, until the end of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 79799,
+            "eraocgId": 79799,
+            "name": "Wardrobe Change of the Fallen Nekroz",
+            "type": "Trap Card",
+            "archetype": "FallenNekroz",
+            "tags": [
+              "FallenNekroz",
+              "Nekroz",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "If you have a face-up Ritual Monster Card in your Spell & Trap Zone, you can activate this card from your hand. You can only use each of the ① and ② effects of \"Wardrobe Change of the Fallen Nekroz\" once per turn.\n① Destroy face-up cards on the field, up to the number of face-up Ritual Monster Cards you control.\n② If a Ritual Monster Card(s) you control is destroyed by battle or card effect: You can banish this card from your GY; Tribute 1 Female monster you control as Ritual Material, and Ritual Summon 1 \"Fallen Nekroz\" Ritual Monster from your GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

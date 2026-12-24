@@ -476,6 +476,110 @@
             ],
             "desc": "Equip only to a female monster you control with at least 50 ATK. ① It loses 800 ATK and can attack directly. While its ATK is 0, treat it as a “Seedbed” monster and negate its effects. ② It becomes aroused and cannot be targeted for attacks. ③ During your Main Phase, if “Venom Wind” is face-up on either field, you can shuffle this card from your GY into your Deck to add 1 “Mind Control - Anal Play” from outside the Duel to your hand.",
             "abilities": []
+          },
+          {
+            "id": 39547,
+            "eraocgId": 39547,
+            "name": "Yougan's Young Flame",
+            "type": "Effect Monster",
+            "archetype": "Yougan",
+            "tags": [
+              "Yougan",
+              "Gusto",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "level": 8,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "generatedCards": [
+              139547,
+              139548,
+              139549
+            ],
+            "references": {
+              "cards": [
+                139547,
+                139548,
+                139549
+              ],
+              "tags": [
+                "E.R.A"
+              ]
+            },
+            "desc": "【MAXIMUM】Send this card and 2 other \"E.R.A\" cards from your hand to the GY (cards and effects cannot be activated in response); Maximum Summon \"Yougan Little Girl Lava❤Golem\", \"Yougan❤Arm\", and \"Yougan❤Foot\" from outside the Duel to your Monster Zones.\nYou can only use the ① and ② effects of this card's name once per turn.\n① During your Standby Phase, if this card is in your hand: Reveal this card.\n② During your Main Phase, if this card was revealed by its ① effect this turn: Add 1 random non-Female \"E.R.A\" Effect or Ritual Monster from your Deck to your hand, then shuffle 1 card from your hand into the Deck. If no such monster is in your Deck, send this card to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 139547,
+            "eraocgId": 139547,
+            "name": "Yougan Little Girl Lava❤Golem",
+            "type": "Token",
+            "typeline": [
+              "Effect",
+              "Persistent"
+            ],
+            "archetype": "Yougan",
+            "tags": [
+              "Yougan",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "level": 10,
+            "atk": 3000,
+            "def": 2500,
+            "eraGender": "Female",
+            "desc": "You can only use the ③ effect of this card's name once per turn.\n① If Maximum Summoned: Tribute all monsters your opponent controls, give control of all monsters you control to your opponent, then return all cards in both players' Spell & Trap Zones to the hand.\n② While this card is face-up on the field, apply these effects:\n● Cannot be Tributed or used as Fusion, Synchro, Xyz, or Link Material.\n● Its controller cannot Special Summon monsters, and the Levels of monsters in their hand are increased by 4.\n● Each time the opposing player activates a non-\"Yougan\" card or effect, this card gains 500 ATK and its controller takes 500 damage.\n③ During either player's Battle Phase (Quick Effect): You can discard 1 Spell Card; change all face-up cards the opposing player controls to face-down position.",
+            "abilities": []
+          },
+          {
+            "id": 139548,
+            "eraocgId": 139548,
+            "name": "Yougan❤Arm",
+            "type": "Token",
+            "typeline": [
+              "Effect",
+              "Persistent"
+            ],
+            "archetype": "Yougan",
+            "tags": [
+              "Yougan",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "level": 10,
+            "atk": 1000,
+            "def": 3000,
+            "eraGender": "Female",
+            "desc": "(Cannot declare an attack unless its ② effect was activated this turn.)\nYou can only use the ② and ③ effects of this card's name once per turn.\n① While this card is face-up on the field, apply these effects:\n● Unaffected by other cards' effects, and cannot be Tributed or used as Fusion, Synchro, Xyz, or Link Material.\n● Its controller cannot activate Spell/Trap Cards.\n② During your Battle Phase (Quick Effect): You can discard 1 Monster Card; this turn, this card can attack while in Defense Position (using its DEF for damage calculation) and inflicts piercing battle damage.\n③ During the End Phase: Take 500 damage, then add 1 card from your GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 139549,
+            "eraocgId": 139549,
+            "name": "Yougan❤Foot",
+            "type": "Token",
+            "typeline": [
+              "Effect",
+              "Persistent"
+            ],
+            "archetype": "Yougan",
+            "tags": [
+              "Yougan",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "level": 10,
+            "atk": 1000,
+            "def": 3000,
+            "eraGender": "Female",
+            "desc": "(Cannot declare an attack unless its ② effect was activated this turn.)\nYou can only use the ② and ③ effects of this card's name once per turn.\n① While this card is face-up on the field, apply these effects:\n● Unaffected by other cards' effects, and cannot be Tributed or used as Fusion, Synchro, Xyz, or Link Material.\n● Its controller cannot activate monster effects in the hand.\n② During your Battle Phase (Quick Effect): You can discard 1 Trap Card; this turn, this card can attack while in Defense Position (using its DEF for damage calculation) and inflicts piercing battle damage.\n③ During the End Phase: Take 500 damage, then return all face-down cards in both players' Spell & Trap Zones to the hand.",
+            "abilities": []
           }
         ]
       }

@@ -1,0 +1,28 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_59710_paint_over_0": "合绘的淫画上被覆涂了$receiver.firstname$的画像……！",
+        "ed_59710_reaction_0": "合绘的淫画中描绘的$receiver.firstname$的画像正以各种方式遭受羞辱……！",
+        "ed_59711_capture_0": "$receiver.firstname$被拖入了淫画之中，正惨遭士兵和平民轮番侵犯！",
+        "ed_79701_painting_capture_0": "$receiver.firstname$被拖入了哥布林肆虐的淫画之中！",
+        "ed_79703_banquet_capture_0": "被拖入淫教夜宴淫画之中的$receiver.firstname$，被覆写成了对方的卡牌……！",
+        "ed_79704_painting_capture_0": "$receiver.firstname$被拖入了魔兽肆虐的淫画之中！",
+        "ed_79705_summon_0": "菲茵美特从绘有她赤裸淫荡姿态的画中一跃而出！",
+        "ed_79705_repaint_0": "菲茵美特露出了施虐的笑容，开始改绘被囚禁在画里的$receiver.firstname$的姿态……",
+        "ed_79705_repaint_1": "……………\n…………\n……\n$receiver.firstname$被改绘成了奴隶衍生物！"
+      },
+      "en-us": {
+        "ed_59710_paint_over_0": "A painting of $receiver.firstname$ is painted over the Composite Painting...!",
+        "ed_59710_reaction_0": "The painting of $receiver.firstname$ depicted in the Composite Painting is being humiliated in all sorts of ways...!",
+        "ed_59711_capture_0": "$receiver.firstname$ is dragged into the painting and violated by soldiers and commoners!",
+        "ed_79701_painting_capture_0": "$receiver.firstname$ is dragged into the painting swarming with goblins!",
+        "ed_79703_banquet_capture_0": "Dragged into the painting of the lewd cult banquet, $receiver.firstname$ is overwritten as the opponent's card...!",
+        "ed_79704_painting_capture_0": "$receiver.firstname$ is dragged into the painting swarming with demon beasts!",
+        "ed_79705_summon_0": "Finmel leaps straight out of the painting depicting her in a lewd, exposed state!",
+        "ed_79705_repaint_0": "With a sadistic smile, Finmel begins repainting the form of $receiver.firstname$ trapped inside the painting...",
+        "ed_79705_repaint_1": "...........\n........\n....\n$receiver.firstname$ has been repainted into a Slave Token!"
+      }
+    }
+  }
+}

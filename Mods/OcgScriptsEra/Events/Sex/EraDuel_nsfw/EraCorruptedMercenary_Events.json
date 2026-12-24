@@ -1,0 +1,109 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39620_endPhase",
+        "_comment": "JP 39620 L146-151, L192-197. Fires when penalty payer has >=3 Aphrodisiac Counters and is female/futanari (has vagina). Mercenary (duelSource, Male) rapes penalty payer (duelOwner) via com_sex_P_missionary (intensity 300 -> 4 segments, repeat 12).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39620"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39620_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39621_endPhase",
+        "_comment": "JP 39621 L143-149, L160-166. EROTIC_MOVE アナル解し intensity 300 -> 4 segments, repeat 12. Mercenary (duelSource) fingers penalty payer (duelOwner) via com_sex_finger_caress_A.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39621"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_finger_caress_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_A","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39621_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39622_endPhase",
+        "_comment": "JP 39622 L145-159, L175-189. Fires on tails. EROTIC_MOVE パンツ晒し intensity 300 -> 4 segments, repeat 12. Solo forced exposure on penalty payer (duelOwner) via com_sex_eraduel_expose.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39622"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39622_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39623_endPhase",
+        "_comment": "JP 39623 L145-160, L176-191. Fires on tails. EROTIC_MOVE 亀甲縛り intensity 300 -> 4 segments, repeat 12. Solo forced rope bondage on penalty payer (duelOwner) via com_sex_eraduel_rope_bind.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39623"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39623_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39624_endPhase",
+        "_comment": "JP 39624 L144-150, L163-169. EROTIC_MOVE バスト調教 intensity 300 -> 4 segments, repeat 12. Mercenary (duelSource) forcibly gropes penalty payer's (duelOwner) breasts via com_sex_finger_caress_B_force (ignoreRequireExisting: true for upgradeFrom).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39624"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","repeat":12,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39624_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

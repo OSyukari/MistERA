@@ -1,0 +1,565 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39860_lust_mark",
+        "_comment": "JP 39860 L176-179. Lust mark throbs on Genni; solo com_sex_eraduel_lust_mark_pulse (intensity 100 -> 2 segments, repeat 6). apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39860_絶頂魔導 ジェニー.ERB L176-179",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39860"]},{"parameters":["appendStringEquals","duelTrigger","lust_mark"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_climax_39860_mark_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39861_lust_mark",
+        "_comment": "JP 39861 L170-173. Lust mark throbs on Edel; solo com_sex_eraduel_lust_mark_pulse (intensity 100 -> 2 segments, repeat 6).",
+        "_comment_eraocg": "39861_絶頂魔導 エーデル.ERB L170-173",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39861"]},{"parameters":["appendStringEquals","duelTrigger","lust_mark"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_climax_39861_mark_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39862_lust_mark",
+        "_comment": "JP 39862 L180-183. Lust mark throbs on Haine; solo com_sex_eraduel_lust_mark_pulse (intensity 100 -> 2 segments, repeat 6).",
+        "_comment_eraocg": "39862_絶頂魔導 ハイネ.ERB L180-183",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39862"]},{"parameters":["appendStringEquals","duelTrigger","lust_mark"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_climax_39862_mark_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39863_lust_mark",
+        "_comment": "JP 39863 L187-190. Lust mark throbs on Marka; solo com_sex_eraduel_lust_mark_pulse (intensity 100 -> 2 segments, repeat 6).",
+        "_comment_eraocg": "39863_絶頂魔導 マルカ.ERB L187-190",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39863"]},{"parameters":["appendStringEquals","duelTrigger","lust_mark"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_climax_39863_mark_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59833_drain",
+        "_comment": "JP 59833 L229-263 (normal LP). Verre channels mana into owner's penis and kisses/licks it (com_sex_oral_P, doer=verre, receiver=owner, intensity 300 -> 4 segments, repeat 12). Consensual; apKojoMode MilestonesOnly due to authored Verre dialogue.",
+        "_comment_eraocg": "59833_絶頂魔導師ヴェール.ERB L229-263",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59833"]},{"parameters":["appendStringEquals","duelTrigger","drain"]}]},
+        "TargetValidators": [
+          {"refKeys":["verre"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_climax_59833_drain_1","UISpec":{"portraitRefKey":"verre"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59833_drain_2","UISpec":{"portraitRefKey":"verre"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"verre","receiver":"owner","com":"com_sex_oral_P","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L3","apFailureLabel":"L3","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L3"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59833_drain_norm_speech","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"L4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L4","line":"ed_climax_59833_drain_norm_end","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59833_drain_mega",
+        "_comment": "JP 59833 L229-252 (LP>=20000 mega penis branch). Verre is overwhelmed by owner's swollen penis and kisses it (com_sex_oral_P, 4 segments, repeat 12). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59833_絶頂魔導師ヴェール.ERB L229-252",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59833"]},{"parameters":["appendStringEquals","duelTrigger","drain_mega"]}]},
+        "TargetValidators": [
+          {"refKeys":["verre"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_climax_59833_drain_1","UISpec":{"portraitRefKey":"verre"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59833_drain_2","UISpec":{"portraitRefKey":"verre"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"verre","receiver":"owner","com":"com_sex_oral_P","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L3","apFailureLabel":"L3","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L3"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59833_drain_mega_speech","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"L4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L4","line":"ed_climax_59833_drain_mega_end","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59833_transform",
+        "_comment": "JP 59833 L272-317 (normal LP). Verre rides owner to charge mana for Sandrion transformation (com_sex_P_cowgirl, doer=verre, receiver=owner, intensity 500 -> 5 segments, repeat 15). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59833_絶頂魔導師ヴェール.ERB L272-317",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59833"]},{"parameters":["appendStringEquals","duelTrigger","transform"]}]},
+        "TargetValidators": [
+          {"refKeys":["verre"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"verre"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"verre","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59833_tf_norm_1","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59833_tf_norm_speech","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59833_tf_norm_end","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59833_transform_mega",
+        "_comment": "JP 59833 L272-302 (LP>=20000 mega penis branch). Owner thrusts deeply into Verre's womb (com_sex_P_missionary, doer=owner, receiver=verre, intensity 500 -> 5 segments, repeat 15). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59833_絶頂魔導師ヴェール.ERB L272-302",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59833"]},{"parameters":["appendStringEquals","duelTrigger","transform_mega"]}]},
+        "TargetValidators": [
+          {"refKeys":["verre"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"verre"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"verre","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59833_tf_mega_1","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59833_tf_mega_speech","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59833_tf_mega_end","UISpec":{"portraitRefKey":"verre","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59834_heal_oral",
+        "_comment": "JP 59834 L304-316. Tri-Servants kneel and perform oral service on owner (com_sex_oral_P, doer=servants, receiver=owner, intensity 100 -> 2 segments, repeat 6).",
+        "_comment_eraocg": "59834_絶頂魔導トライ・サーヴァンツ.ERB L304-316",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59834"]},{"parameters":["appendStringEquals","duelTrigger","heal_oral"]}]},
+        "TargetValidators": [
+          {"refKeys":["servants"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"servants"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"servants","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59834_oral_1","UISpec":{"portraitRefKey":"servants","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59834_oral_2","UISpec":{"portraitRefKey":"servants","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59834_heal_caress",
+        "_comment": "JP 59834 L317-328. Tri-Servants surround and caress non-penis owner (com_sex_eraduel_paired_caress, doer=servants, receiver=owner, intensity 100 -> 2 segments, repeat 6).",
+        "_comment_eraocg": "59834_絶頂魔導トライ・サーヴァンツ.ERB L317-328",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59834"]},{"parameters":["appendStringEquals","duelTrigger","heal_caress"]}]},
+        "TargetValidators": [
+          {"refKeys":["servants"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"servants"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"servants","receiver":"owner","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59834_caress_1","UISpec":{"portraitRefKey":"servants","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59835_extra_attack",
+        "_comment": "JP 59835 L155-184 (normal LP). Sandrion rides owner to milk mana for extra attack (com_sex_P_cowgirl, doer=sandrion, receiver=owner, intensity 500 -> 5 segments, repeat 15). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59835_絶頂大魔導サンドリヨン.ERB L155-184",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59835"]},{"parameters":["appendStringEquals","duelTrigger","extra_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["sandrion"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"sandrion"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"sandrion","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59835_atk_norm_speech","UISpec":{"portraitRefKey":"sandrion","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59835_atk_norm_end","UISpec":{"portraitRefKey":"sandrion","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59835_atk_charged","UISpec":{"portraitRefKey":"sandrion"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59835_extra_attack_mega",
+        "_comment": "JP 59835 L155-171 (LP>=20000 mega penis branch). Sandrion rides owner's overwhelming penis (com_sex_P_cowgirl, 5 segments, repeat 15). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59835_絶頂大魔導サンドリヨン.ERB L155-171",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59835"]},{"parameters":["appendStringEquals","duelTrigger","extra_attack_mega"]}]},
+        "TargetValidators": [
+          {"refKeys":["sandrion"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"sandrion"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"sandrion","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59835_atk_mega_speech","UISpec":{"portraitRefKey":"sandrion","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59835_atk_mega_end","UISpec":{"portraitRefKey":"sandrion","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59835_atk_charged","UISpec":{"portraitRefKey":"sandrion"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59836_equip",
+        "_comment": "JP 59836 L228-237. Aruru pins opponent monster between her breasts and thighs; solo com_sex_eraduel_restraint_expose (intensity 300 -> 4 segments, repeat 12), forced.",
+        "_comment_eraocg": "59836_絶頂魔導人形アルル.ERB L228-237",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59836"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59836_equip_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59836_equip_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_59836_equip_3","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59837_harem_monster",
+        "_comment": "JP 59837 L232-270. 20-material King You harem submission on opponent field female; com_sex_P_cowgirl (doer=victim, receiver=owner, intensity 1000 -> 5 segments, repeat 15).",
+        "_comment_eraocg": "59837_絶頂魔導王あなたマン.ERB L232-270",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59837"]},{"parameters":["appendStringEquals","duelTrigger","harem_monster"]}]},
+        "TargetValidators": [
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"victim","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59837_harem_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59837_harem_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59837_harem_duelist",
+        "_comment": "JP 59837 L232-298. 20-material King You enslaves female opponent duelist as 159837; com_sex_P_cowgirl (doer=opp, receiver=owner, intensity 1000 -> 5 segments, repeat 15).",
+        "_comment_eraocg": "59837_絶頂魔導王あなたマン.ERB L232-298",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59837"]},{"parameters":["appendStringEquals","duelTrigger","harem_duelist"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_59837_duelist_1","UISpec":{"portraitRefKey":"opp","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_59837_duelist_2","UISpec":{"portraitRefKey":"opp","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_159837_slave_negate",
+        "_comment": "JP 59837 L498-522 (normal LP). Female Slave receives owner's penis while negating her own card (com_sex_P_cowgirl, doer=slave, receiver=owner, intensity 500 -> 5 segments, repeat 15). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59837_絶頂魔導王あなたマン.ERB L498-522",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","159837"]},{"parameters":["appendStringEquals","duelTrigger","slave_negate"]}]},
+        "TargetValidators": [
+          {"refKeys":["slave"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"slave"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"slave","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_159837_slave_1","UISpec":{"portraitRefKey":"slave","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_159837_moan_norm","UISpec":{"portraitRefKey":"slave","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_159837_slave_negate_mega",
+        "_comment": "JP 59837 L498-522 (LP>=20000 mega penis branch). Female Slave receives owner's mega penis while negating her own card (com_sex_P_cowgirl, 5 segments, repeat 15). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "59837_絶頂魔導王あなたマン.ERB L498-522",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","159837"]},{"parameters":["appendStringEquals","duelTrigger","slave_negate_mega"]}]},
+        "TargetValidators": [
+          {"refKeys":["slave"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"slave"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"slave","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_159837_slave_1","UISpec":{"portraitRefKey":"slave","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_159837_moan_mega","UISpec":{"portraitRefKey":"slave","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79810_tank_absorb",
+        "_comment": "JP 79810 L185-194. Female bound in Laboratory tank and branded with lust mark; solo com_sex_eraduel_lust_mark_pulse (intensity 200 -> 3 segments, repeat 9), forced.",
+        "_comment_eraocg": "79810_絶頂魔導研究所.ERB L185-194",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79810"]},{"parameters":["appendStringEquals","duelTrigger","tank_absorb"]}]},
+        "TargetValidators": [{"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["","",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_79810_absorb_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_79810_absorb_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_79810_absorb_3","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79810_tank_pulse",
+        "_comment": "JP 79810 L205-212. Mana tank captive's lust mark throbs; solo com_sex_eraduel_lust_mark_pulse (intensity 100 -> 2 segments, repeat 6).",
+        "_comment_eraocg": "79810_絶頂魔導研究所.ERB L205-212",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79810"]},{"parameters":["appendStringEquals","duelTrigger","tank_pulse"]}]},
+        "TargetValidators": [{"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_climax_79810_pulse_0","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79812_boost_sex",
+        "_comment": "JP 79812 L201-214. Owner penetrates willing lust-marked female to charge 3 Spell Counters (com_sex_P_cowgirl, doer=target, receiver=owner, intensity 300 -> 4 segments, repeat 12).",
+        "_comment_eraocg": "79812_絶頂魔導加速.ERB L201-214",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79812"]},{"parameters":["appendStringEquals","duelTrigger","boost_sex"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_79812_sex_1","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_79812_sex_2","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79812_boost_mark",
+        "_comment": "JP 79812 L216-223. Solo lust mark boost stimulation (com_sex_eraduel_lust_mark_pulse, intensity 300 -> 4 segments, repeat 12).",
+        "_comment_eraocg": "79812_絶頂魔導加速.ERB L216-223",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79812"]},{"parameters":["appendStringEquals","duelTrigger","boost_mark"]}]},
+        "TargetValidators": [{"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["","","",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_79812_mark_1","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79813_capture_sex",
+        "_comment": "JP 79813 L152-171 (normal LP). Unified 2-stage capture: Stage 1 com_sex_eraduel_restraint_expose (100 -> 2 seg, repeat 6, forced) -> Stage 2 com_sex_P_missionary (doer=owner, receiver=victim, 500 -> 5 seg, repeat 15, forced). apKojoMode MilestonesOnly on stage 2.",
+        "_comment_eraocg": "79813_絶頂魔導次元淫術.ERB L152-171",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79813"]},{"parameters":["appendStringEquals","duelTrigger","capture_sex"]}]},
+        "TargetValidators": [
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"S1Desc","apFailureLabel":"S1Desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","S1Desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S1Desc","line":"ed_climax_79813_cap_bind","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage1"},"nextEntryLabel":"S1Flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S1Flush","line":"","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}],"nextEntryLabel":"stage2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"victim","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"S2Desc","apFailureLabel":"S2Desc","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","S2Desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2Desc","line":"ed_climax_79813_cap_sex_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"S2Moan"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2Moan","line":"ed_climax_79813_moan_resist","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"S2End"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2End","line":"ed_climax_79813_cap_sex_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["stage2"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79813_capture_sex_mega",
+        "_comment": "JP 79813 L152-171 (LP>=20000 mega penis branch). Unified 2-stage capture with mega-penis ACMAGE_SEX_TEXT.",
+        "_comment_eraocg": "79813_絶頂魔導次元淫術.ERB L152-171",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79813"]},{"parameters":["appendStringEquals","duelTrigger","capture_sex_mega"]}]},
+        "TargetValidators": [
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"S1Desc","apFailureLabel":"S1Desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","S1Desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S1Desc","line":"ed_climax_79813_cap_bind","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage1"},"nextEntryLabel":"S1Flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S1Flush","line":"","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}],"nextEntryLabel":"stage2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"victim","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"S2Desc","apFailureLabel":"S2Desc","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","S2Desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2Desc","line":"ed_climax_79813_cap_sex_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"S2Moan"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2Moan","line":"ed_climax_159837_moan_mega","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"S2End"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2End","line":"ed_climax_79813_cap_sex_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["stage2"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79813_capture_mark",
+        "_comment": "JP 79813 L173-188. Unified 2-stage solo capture: Stage 1 com_sex_eraduel_restraint_expose (100 -> 2 seg, repeat 6) -> Stage 2 com_sex_eraduel_lust_mark_pulse (500 -> 5 seg, repeat 15), forced.",
+        "_comment_eraocg": "79813_絶頂魔導次元淫術.ERB L173-188",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79813"]},{"parameters":["appendStringEquals","duelTrigger","capture_mark"]}]},
+        "TargetValidators": [{"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"S1Desc","apFailureLabel":"S1Desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","S1Desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S1Desc","line":"ed_climax_79813_cap_bind","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage1"},"nextEntryLabel":"S1Flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S1Flush","line":"","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}],"nextEntryLabel":"stage2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"S2Desc","apFailureLabel":"S2Desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","S2Desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"S2Desc","line":"ed_climax_79813_cap_mark_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"stage2"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["stage2"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79813_harvest_sex",
+        "_comment": "JP 79813 L218-232 (normal LP). Lust-marked female willingly offers body for mana harvest (com_sex_P_cowgirl, doer=target, receiver=owner, 3 segments, repeat 9). apKojoMode MilestonesOnly.",
+        "_comment_eraocg": "79813_絶頂魔導次元淫術.ERB L218-232",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79813"]},{"parameters":["appendStringEquals","duelTrigger","harvest_sex"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_79813_harv_sex_1","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_159837_moan_norm","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_79813_harv_sex_2","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79813_harvest_sex_mega",
+        "_comment": "JP 79813 L218-232 (LP>=20000 mega penis branch). Willing mana harvest with mega-penis ACMAGE_SEX_TEXT.",
+        "_comment_eraocg": "79813_絶頂魔導次元淫術.ERB L218-232",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79813"]},{"parameters":["appendStringEquals","duelTrigger","harvest_sex_mega"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true,"apKojoMode":"MilestonesOnly"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_79813_harv_sex_1","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_159837_moan_mega","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"L3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L3","line":"ed_climax_79813_harv_sex_2","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79813_harvest_mark",
+        "_comment": "JP 79813 L233-241. Solo mana harvest via lust mark pulse (com_sex_eraduel_lust_mark_pulse, 3 segments, repeat 9).",
+        "_comment_eraocg": "79813_絶頂魔導次元淫術.ERB L233-241",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79813"]},{"parameters":["appendStringEquals","duelTrigger","harvest_mark"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["","",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_79813_harv_mark_1","UISpec":{"portraitRefKey":"target","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99630_ray_monster",
+        "_comment": "JP 99630 L166-184. Climax Ray hits opponent gendered monster; solo com_sex_eraduel_climax_ray (intensity 1000 -> 5 segments, repeat 15), forced.",
+        "_comment_eraocg": "99630_絶頂魔導キャノン.ERB L166-184",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99630"]},{"parameters":["appendStringEquals","duelTrigger","ray_monster"]}]},
+        "TargetValidators": [{"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"victim","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_99630_ray_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_99630_ray_2","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99630_ray_duelist",
+        "_comment": "JP 99630 L282-304. Climax Ray hits opponent duelist; solo com_sex_eraduel_climax_ray (doer=opp, receiver=none, 5 segments, repeat 15), forced.",
+        "_comment_eraocg": "99630_絶頂魔導キャノン.ERB L282-304",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99630"]},{"parameters":["appendStringEquals","duelTrigger","ray_duelist"]}]},
+        "TargetValidators": [{"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L1","apFailureLabel":"L1","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L1","line":"ed_climax_99630_duelist_1","UISpec":{"portraitRefKey":"opp","portraitFromAP":"resolve"},"nextEntryLabel":"L2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L2","line":"ed_climax_99630_duelist_2","UISpec":{"portraitRefKey":"opp","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

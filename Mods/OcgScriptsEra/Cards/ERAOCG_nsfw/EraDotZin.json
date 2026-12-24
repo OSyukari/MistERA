@@ -1,0 +1,147 @@
+{
+  "Cards": {
+    "modules": {
+      "EraDotZin": {
+        "order": 385,
+        "data": [
+          {
+            "id": 39820,
+            "eraocgId": 39820,
+            "eraCharacter": "era_duel_1000",
+            "eraLinks": [
+              1000
+            ],
+            "name": "BlaMaG.zin",
+            "type": "Effect Monster",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2000,
+            "def": 1700,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Effect"
+            ],
+            "desc": "You can only use the ① effect of \"BlaMaG.zin\" once per turn.\n① During your Main Phase, if this card is in your hand: You can discard 1 other card, then target 1 monster your opponent controls; it becomes an \"E.R.A\" card and you take control of it, then Special Summon this card from your hand to your opponent's field in Attack Position (it becomes Touchable), and then you can add 1 \".zin\" card from your GY to your hand.\n② Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.\n③ \"E.R.A\" monsters on your opponent's field gain 300 ATK for each card in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 39821,
+            "eraocgId": 39821,
+            "eraCharacter": "era_duel_2110",
+            "eraLinks": [
+              2110
+            ],
+            "name": "LovelyLab.zin",
+            "type": "Effect Monster",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2900,
+            "def": 1900,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Effect"
+            ],
+            "desc": "You can only use the ① effect of \"LovelyLab.zin\" once per turn.\n① During your Main Phase, if this card is in your hand: You can discard 1 other card, then target 1 monster your opponent controls; it becomes an \"E.R.A\" card and you take control of it, then Special Summon this card from your hand to your opponent's field in Attack Position (it becomes Touchable), and then you can Special Summon 1 \"E.R.A\" monster from your hand or GY.\n② Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.\n③ While you control another \".zin\" monster, negate the effects of all Trap Cards you control.",
+            "abilities": []
+          },
+          {
+            "id": 39822,
+            "eraocgId": 39822,
+            "eraCharacter": "era_duel_1335",
+            "eraLinks": [
+              1335
+            ],
+            "name": "MasQurena.zin",
+            "type": "Effect Monster",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 800,
+            "def": 800,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Effect"
+            ],
+            "desc": "You can only use the ① effect of \"MasQurena.zin\" once per turn.\n① During your Main Phase, if you control no monsters and this card is in your hand: You can Special Summon this card to your opponent's field in Attack Position (it becomes Touchable), then Special Summon 1 gendered monster from your Extra Deck, ignoring its Summoning conditions, with its effects negated. That monster is treated as an \"E.R.A\" card, cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon, and while it is face-up on the field other monsters you control cannot attack, also for the rest of this Duel, you cannot activate the effects of monsters with that card's name.\n② Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.\n③ While this card is face-up on the field, \"E.R.A\" cards on the field cannot be destroyed by card effects.",
+            "abilities": []
+          },
+          {
+            "id": 39824,
+            "eraocgId": 39824,
+            "eraCharacter": "era_duel_1110",
+            "eraLinks": [
+              1110
+            ],
+            "name": "GA-Gir.zin",
+            "type": "Effect Monster",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 1000,
+            "def": 800,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Effect"
+            ],
+            "desc": "You can only use the ① effect of \"GA-Gir.zin\" once per turn.\n① During your Main Phase, if a \".zin\" card is on the field and this card is in your hand: You can Special Summon this card to your opponent's field in Attack Position (it becomes Touchable), then choose 1 \".zin\" monster your opponent controls and change its ATK to 0.\n② Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.",
+            "abilities": []
+          },
+          {
+            "id": 79830,
+            "eraocgId": 79830,
+            "name": "LoveDo-Zin.net",
+            "type": "Spell Card",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only activate 1 \"LoveDo-Zin.net\" per turn, and you can only use its ② effect once per turn.\n① When this card is activated: You can add 1 \".zin\" monster from your Deck to your hand.\n② If a \".zin\" monster(s) is Normal or Special Summoned to either field: You can add 1 \"E.R.A\" Spell Card from your Deck to your hand, except \"LoveDo-Zin.net\".\n③ \"E.R.A\" monsters on the field cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon.",
+            "abilities": []
+          },
+          {
+            "id": 79831,
+            "eraocgId": 79831,
+            "name": "ZinUp.plz",
+            "type": "Spell Card",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"ZinUp.plz\" per turn.\n① If there are 2 or more \".zin\" monsters in the Monster Zones: Pay 2500 LP; look at your opponent's Deck and Extra Deck, and Special Summon 1 Female monster from them to your opponent's field in Attack Position, ignoring its Summoning conditions. It is treated as a \".zin\" card, becomes Touchable, its effects are negated, it cannot change its battle position, and it cannot be destroyed by battle.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

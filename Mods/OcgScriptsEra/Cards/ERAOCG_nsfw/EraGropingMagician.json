@@ -1,0 +1,141 @@
+{
+  "Cards": {
+    "modules": {
+      "EraGropingMagician": {
+        "order": 370,
+        "data": [
+          {
+            "id": 39690,
+            "eraocgId": 39690,
+            "name": "Groping Magician Momi-Momi Hand",
+            "type": "Effect Monster",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 500,
+            "def": 500,
+            "typeline": [
+              "Unconfirmed",
+              "Effect"
+            ],
+            "desc": "① If this card battles a monster, neither can be destroyed by that battle.\n② Once per turn (Quick Effect): You can target 1 face-up female monster your opponent controls; it loses 500 ATK/DEF, also it cannot attack until the end of this turn.\n③ If this card is sent from the Monster Zone to the GY by destruction or Tribute: You can target 1 face-up female monster your opponent controls; equip this card to it.\n④ When an opponent's monster equipped with this card declares an attack: Negate the attack.",
+            "abilities": []
+          },
+          {
+            "id": 39691,
+            "eraocgId": 39691,
+            "name": "Groping Magician Zupo-Zupo Finger",
+            "type": "Effect Monster",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 500,
+            "def": 500,
+            "typeline": [
+              "Unconfirmed",
+              "Effect"
+            ],
+            "desc": "① If this card battles a monster, neither can be destroyed by that battle.\n② Once per turn (Quick Effect): You can target 1 face-up female monster your opponent controls; it loses 500 ATK/DEF, also it cannot be used as material for a Special Summon until the end of this turn.\n③ If this card is sent from the Monster Zone to the GY by destruction or Tribute: You can target 1 face-up female monster your opponent controls; equip this card to it.\n④ An opponent's monster equipped with this card cannot be used as material for a Special Summon.",
+            "abilities": []
+          },
+          {
+            "id": 39692,
+            "eraocgId": 39692,
+            "name": "Groping Magician Buchu-Buchu Lip",
+            "type": "Effect Monster",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "FIRE",
+            "level": 1,
+            "atk": 500,
+            "def": 500,
+            "typeline": [
+              "Unconfirmed",
+              "Effect"
+            ],
+            "desc": "① If this card battles a monster, neither can be destroyed by that battle.\n② Once per turn (Quick Effect): You can target 1 face-up gendered monster your opponent controls; it loses 500 ATK/DEF, also it cannot activate its effects until the end of this turn.\n③ If this card is sent from the Monster Zone to the GY by destruction or Tribute: You can target 1 face-up gendered monster your opponent controls; equip this card to it.\n④ An opponent's monster equipped with this card cannot activate its effects.",
+            "abilities": []
+          },
+          {
+            "id": 39693,
+            "eraocgId": 39693,
+            "name": "Groping Magician Guni-Guni Finger",
+            "type": "Effect Monster",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 500,
+            "def": 500,
+            "typeline": [
+              "Unconfirmed",
+              "Effect"
+            ],
+            "desc": "① If this card battles a monster, neither can be destroyed by that battle.\n② Once per turn (Quick Effect): You can target 1 face-up gendered monster your opponent controls; it loses 500 ATK/DEF, change it to Defense Position, also its battle position cannot be changed until the end of this turn.\n③ If this card is sent from the Monster Zone to the GY by destruction or Tribute: You can target 1 face-up gendered monster your opponent controls; equip this card to it.\n④ When an opponent's monster equipped with this card declares an attack: Change the equipped monster to Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 79660,
+            "eraocgId": 79660,
+            "name": "Groping Magician Summoning Ritual",
+            "type": "Spell Card",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Pay 500 LP; Special Summon 1 \"Groping Magician\" monster from your Deck.\n② During your Main Phase, if this card is in your GY: You can Tribute 1 \"Groping Magician\" monster you control; add this card to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79661,
+            "eraocgId": 79661,
+            "name": "Groping Magician Three-Set",
+            "type": "Spell Card",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Target 3 \"Groping Magician\" monsters in your GY; Special Summon 1 of them, add 1 of them to your hand, and place 1 of them on the bottom of your Deck.\n② During your Main Phase, if this card is in your GY: You can Tribute 1 \"Groping Magician\" monster you control; add this card to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 99660,
+            "eraocgId": 99660,
+            "name": "Groping Magician's Circle",
+            "type": "Trap Card",
+            "archetype": "GropingMagician",
+            "tags": [
+              "GropingMagician",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "① When a monster declares an attack: Apply these effects to each player.\n● You: Special Summon 1 Unconfirmed monster with 1000 or less ATK from your Deck, and if the attacking monster is an opponent's monster, change the attack target to it.\n● Opponent: Special Summon 1 female monster from their Deck in Defense Position, and its effects are negated until the end of this turn.\n② (Quick Effect): You can banish this card from your GY; Special Summon 1 \"Groping Magician\" monster from your Spell & Trap Zone.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

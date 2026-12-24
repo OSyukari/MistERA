@@ -1,0 +1,201 @@
+{
+  "Cards": {
+    "modules": {
+      "EraPredictionPrincess": {
+        "order": 379,
+        "data": [
+          {
+            "id": 59520,
+            "eraocgId": 59520,
+            "name": "Slave Prediction Princess Tarotslave",
+            "type": "Xyz Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 9,
+            "atk": 1000,
+            "def": 2900,
+            "eraGender": "Female",
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 9 Fairy monsters\nOnce per turn, you can also Xyz Summon \"Slave Prediction Princess Tarotslave\" by using 1 face-down Defense Position \"Prediction Princess\" Ritual Monster you control as material.\n① If this card is Special Summoned: Change all face-down Defense Position monsters on the field to face-up Defense Position. Then, if a face-up \"Slave Prediction Princess Bibliomuse\" is on the field, force your opponent to expose their hidden parts.\n② Once per turn, at the start of either turn: You can detach 1 material from this card; look at your opponent's hand and shuffle 1 card from it into the Deck, while forcing your opponent to expose themselves under hypnosis (and masturbate if a face-up \"Slave Prediction Princess Bibliomuse\" is on the field).\n③ Up to 10 times per turn, when you activate the effect of another \"Prediction Princess\" monster or a \"Prediction Princess\" Ritual Spell while a face-up \"Slave Prediction Princess Bibliomuse\" is on the field: You can force your opponent to expose themselves and masturbate under hypnosis.",
+            "abilities": []
+          },
+          {
+            "id": 59521,
+            "eraocgId": 59521,
+            "name": "Slave Prediction Princess Coinorma",
+            "type": "Pendulum Effect Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 3,
+            "scale": 1,
+            "atk": 800,
+            "def": 1400,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can use the Pendulum Effect of this card's name up to 3 times per turn.\n① During your Main Phase, if you control a face-up \"Slave Prediction Princess\" Monster Card other than \"Slave Prediction Princess Coinorma\": You can choose 1 monster on the field (or your opponent player if a face-up \"Slave Prediction Princess Bibliomuse\" is on the field); if you chose your opponent, force them to expose themselves under hypnosis; otherwise change that monster's battle position (face-down becomes face-up Defense Position; face-up becomes face-down Defense Position).\n【Monster Effect】You can only use Monster Effect ② of this card's name once per turn.\n① If you Ritual Summon a DARK Ritual Monster, this 1 card can be used as the entire requirement. While you control another face-up \"Prediction Princess\" Monster Card, this card's Level in the Monster Zone becomes 9.\n② If this card is Normal or Special Summoned, or Tributed for a Ritual Summon: You can toss a coin 3 times; return up to the number of Tails of cards in your opponent's Spell & Trap Zone to the hand, and for each Heads, force your opponent to expose themselves under hypnosis.",
+            "abilities": []
+          },
+          {
+            "id": 59522,
+            "eraocgId": 59522,
+            "name": "Slave Prediction Princess Petalelf",
+            "type": "Pendulum Effect Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 3,
+            "scale": 1,
+            "atk": 0,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can target 1 card your opponent controls; destroy this card, and if you do, return that card to the hand.\n【Monster Effect】You can only use Monster Effect ② of this card's name once per turn.\n① If you Ritual Summon a DARK Ritual Monster, this 1 card can be used as the entire requirement. While you control another face-up \"Prediction Princess\" Monster Card, this card's Level in the Monster Zone becomes 9.\n② If this card is Normal or Special Summoned, or Tributed for a Ritual Summon: You can send 1 Level 9 or higher Ritual Monster or 1 \"Prediction Princess\" Ritual Spell from your Deck to the GY, then you can Tribute 1 \"Slave Prediction Princess Petalelf\" you control, and if you do, add 1 \"Slave Prediction Princess\" monster from your Deck to your hand, except \"Slave Prediction Princess Petalelf\".",
+            "abilities": []
+          },
+          {
+            "id": 59523,
+            "eraocgId": 59523,
+            "name": "Slave Prediction Princess Astromorrigan",
+            "type": "Pendulum Effect Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 3,
+            "scale": 1,
+            "atk": 0,
+            "def": 1300,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn, and you cannot Special Summon monsters the turn you activate this effect, except \"Prediction Princess\" monsters.\n① During your Main Phase: You can destroy this card, and if you do, Special Summon 1 \"Slave Prediction Princess\" monster from your Deck or GY to your opponent's field in face-down Defense Position, then you can add 1 Level 9 \"Prediction Princess\" monster from your Deck to your hand.\n【Monster Effect】You can only use Monster Effect ② of this card's name once per turn.\n① If you Ritual Summon a DARK Ritual Monster, this 1 card can be used as the entire requirement. While you control another face-up \"Prediction Princess\" Monster Card, this card's Level in the Monster Zone becomes 9.\n② If this card is Normal or Special Summoned, or Tributed for a Ritual Summon: You can add 1 \"Prediction Princess\" monster, except \"Slave Prediction Princess Astromorrigan\", or 1 \"Prediction Princess\" Ritual Spell from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59524,
+            "eraocgId": 59524,
+            "name": "Slave Prediction Princess Arrowsylph",
+            "type": "Pendulum Effect Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 9,
+            "scale": 10,
+            "atk": 1000,
+            "def": 2400,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use Pendulum Effect ② of this card's name once per turn.\n① While this card is face-up in your Spell & Trap Zone and your opponent controls no face-up monsters other than \"Slave Prediction Princess Bibliomuse\", \"Prediction Princess\" monsters you control can attack directly.\n② During your Main Phase: You can Special Summon 1 \"Prediction Princess\" Main Deck monster from your hand or face-up Extra Deck, then, if you control a face-up Level 9 \"Prediction Princess\" monster, look at the top card of your opponent's Deck, and you can place it on the bottom of their Deck (and if a face-up \"Slave Prediction Princess Bibliomuse\" is on the field, force your opponent to expose themselves under hypnosis).\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned, or Tributed for a Ritual Summon: You can add 1 \"Slave Prediction Princess\" Pendulum Monster from your Deck to your Extra Deck face-up, then you can place 1 \"Slave Prediction Princess Arrowsylph\" from your field or face-up Extra Deck face-up in your Pendulum Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59525,
+            "eraocgId": 59525,
+            "name": "Slave Prediction Princess Crystaldine",
+            "type": "Pendulum Effect Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 9,
+            "scale": 10,
+            "atk": 1400,
+            "def": 2200,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use Pendulum Effect ② of this card's name once per turn.\n① While this card is face-up in your Spell & Trap Zone, \"Prediction Princess\" monsters you control can attack while in face-up Defense Position (apply their DEF for damage calculation).\n② During your Main Phase: You can Special Summon 1 \"Prediction Princess\" Main Deck monster from your hand or face-up Extra Deck, then, if you control a face-up Level 9 \"Prediction Princess\" monster, look at your opponent's Extra Deck, and you can choose 1 monster from it to record its name on this card (and if a face-up \"Slave Prediction Princess Bibliomuse\" is on the field, force your opponent to expose themselves under hypnosis). While this card remains face-up on the field, monsters with that recorded name cannot activate their effects on the field.\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned, or Tributed for a Ritual Summon: You can add 1 \"Slave Prediction Princess\" monster from your GY or face-up Extra Deck to your hand, then you can place 1 \"Slave Prediction Princess Crystaldine\" from your field or face-up Extra Deck face-up in your Pendulum Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59526,
+            "eraocgId": 59526,
+            "name": "Slave Prediction Princess Bibliomuse",
+            "type": "Effect Monster",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 9,
+            "atk": 2500,
+            "def": 2500,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① During your Main Phase: You can reveal this card in your hand; shuffle this card into the Deck, add 1 \"Slave Prediction Ritual\" and 1 \"Prediction Princess\" monster from your Deck to your hand, except \"Slave Prediction Princess Bibliomuse\", then discard 1 card, also you cannot Special Summon monsters for the rest of this turn, except \"Prediction Princess\" monsters.\n② While you control no other \"Prediction Princess\" Monster Cards, this card cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon.\n③ While your opponent controls a face-up Level 9 or Rank 9 \"Prediction Princess\" monster other than \"Slave Prediction Princess Bibliomuse\", negate the effects of all face-up non-\"Prediction Princess\" monsters you control.",
+            "abilities": []
+          },
+          {
+            "id": 79526,
+            "eraocgId": 79526,
+            "name": "Slave Prediction Ritual",
+            "type": "Spell Card",
+            "archetype": "SlavePredictionPrincess",
+            "tags": [
+              "SlavePredictionPrincess",
+              "PredictionPrincess",
+              "E.R.A"
+            ],
+            "race": "Ritual",
+            "desc": "You can only use effect ② of this card's name once per turn.\n① Ritual Summon 1 DARK Ritual Monster or 1 \"Prediction Princess Tarotrei\" from your hand or GY, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level. If you control a face-up \"Slave Prediction Princess\" Pendulum Monster in your Spell & Trap Zone, you can also Tribute Monster Cards in your Spell & Trap Zone as Ritual Material.\n② During your Main Phase, if \"Prediction Princess Tarotreith\" is on your field or in your GY: You can activate 1 of these effects, also you cannot Special Summon monsters for the rest of this turn, except \"Prediction Princess\" monsters.\n● Shuffle this card from your GY into the Deck, and if you do, change 1 face-down Defense Position monster on the field to face-up Defense Position.\n● Change 1 face-up monster you control to face-down Defense Position, and if you do, add this card from your GY to your hand.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

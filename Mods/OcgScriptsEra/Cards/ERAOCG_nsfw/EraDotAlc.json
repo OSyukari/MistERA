@@ -1,0 +1,268 @@
+{
+  "Cards": {
+    "modules": {
+      "EraDotAlc": {
+        "order": 387,
+        "data": [
+          {
+            "id": 59870,
+            "eraocgId": 59870,
+            "eraCharacter": "era_duel_1445",
+            "eraLinks": [
+              1445
+            ],
+            "name": "Lacrima.alc",
+            "type": "Link Monster",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 \"E.R.A\" monster\nCannot be Link Summoned unless you control an \"E.R.A\" Equip Spell in your Spell & Trap Zone. You can only Link Summon \"Lacrima.alc\" once per turn. You can only use each of the ① and ② effects of \"Lacrima.alc\" once per turn.\n① If this card is Special Summoned: You can add 1 \"E.R.A\" Equip Spell from your GY to your hand.\n② During your opponent's turn (Quick Effect): You can return this card from your GY to the Extra Deck; equip 1 \"E.R.A\" Equip Spell from your GY to 1 face-up female monster on the field.",
+            "abilities": []
+          },
+          {
+            "id": 59871,
+            "eraocgId": 59871,
+            "eraCharacter": "era_duel_2048",
+            "eraLinks": [
+              2048
+            ],
+            "generatedCards": [
+              79650
+            ],
+            "name": "Sandrion.alc",
+            "type": "Link Monster",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including an \"E.R.A\" monster\nCannot be Link Summoned unless you control an \"E.R.A\" Equip Spell in your Spell & Trap Zone. You can only use each of the ① and ② effects of \"Sandrion.alc\" once per turn.\n① (Quick Effect): You can create 1 \"Glass Dress\" outside the Deck and equip it to 1 face-up female monster you control.\n② If an \"E.R.A\" Equip Spell is sent to the GY: You can destroy 1 card on the field.\n③ If a \".alc\" card(s) you control would be destroyed by card effect, you can destroy 1 Equip Spell in your Spell & Trap Zone instead.",
+            "abilities": []
+          },
+          {
+            "id": 59872,
+            "eraocgId": 59872,
+            "eraSourceLinks": [
+              51473
+            ],
+            "name": "Isolde.alc",
+            "type": "Link Monster",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including an \"E.R.A\" monster\nCannot be Link Summoned unless you control an \"E.R.A\" Equip Spell in your Spell & Trap Zone. You can only use each of the ① and ② effects of \"Isolde.alc\" once per turn.\n① If this card is Special Summoned: You can send 2 \"E.R.A\" Equip Spells with different names from your Deck to the GY; Special Summon 1 Level 4 or lower female monster from your Deck, but negate its effects.\n② (Quick Effect): You can return 1 \"E.R.A\" Equip Spell from your Spell & Trap Zone to the hand, then you can equip 1 \"E.R.A\" Equip Spell from your hand to 1 face-up female monster on the field.\n③ Monsters you control equipped with an \"E.R.A\" card can attack directly.",
+            "abilities": []
+          },
+          {
+            "id": 59873,
+            "eraocgId": 59873,
+            "eraSourceLinks": [
+              2124
+            ],
+            "name": "Arahime.alc",
+            "type": "Link Monster",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "eraGender": "Female",
+            "typeline": [
+              "Cyberse",
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3
+            },
+            "desc": "2+ monsters, including an \"E.R.A\" monster\nCannot be Link Summoned unless you control an \"E.R.A\" Equip Spell in your Spell & Trap Zone. You can only use each of the ① and ② effects of \"Arahime.alc\" once per turn.\n① If this card is Special Summoned: You can send 1 \".alc\" card from your Deck to the GY.\n② During either player's Main Phase (Quick Effect): You can equip 1 \"E.R.A\" Equip Spell from your GY to 1 face-up female monster on the field.\n③ Gains 600 ATK for each \"E.R.A\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 79921,
+            "eraocgId": 79921,
+            "name": "Maid Outfit.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "race": "Equip",
+            "desc": "Equip only to a female monster. You can only use each of the ② and ③ effects of \"Maid Outfit.alc\" once per turn.\n① At the start of the Battle Phase, if the equipped monster is controlled by your opponent: You can take control of the equipped monster until the End Phase.\n② During your Main Phase: You can add 1 \".alc\" or \"Dragonmaid\" Spell from your Deck to your hand, then discard 1 card.\n③ During your Main Phase, if this card is in your GY: You can return 1 \"E.R.A\" Equip Spell from your Spell & Trap Zone to the hand, then you can equip this card from your GY to 1 face-up female monster on the field.",
+            "abilities": []
+          },
+          {
+            "id": 79922,
+            "eraocgId": 79922,
+            "name": "Cow-Print Bikini.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "Holstein",
+              "E.R.A"
+            ],
+            "race": "Equip",
+            "desc": "Equip only to a female monster.\n① Negate the equipped monster's effects, and it must attack, if able.\n② At the start of the Battle Phase: You can make 1 face-up monster on the field become Aroused (when it declares an attack, it has a 50% + 10% per \"E.R.A\" card in your Spell & Trap Zone chance to have its attack negated).\n③ If a monster's attack is negated: You can draw 1 card and gain 1000 LP.",
+            "abilities": []
+          },
+          {
+            "id": 79923,
+            "eraocgId": 79923,
+            "name": "High-Leg.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "Alive",
+              "E.R.A"
+            ],
+            "race": "Equip",
+            "desc": "Equip only to a female monster. You can only use the ① effect of \"High-Leg.alc\" once per turn.\n① Activate this card by Special Summoning 1 female Cyberse monster from your Extra Deck or GY, and equip it with this card. If you Special Summoned from the Extra Deck, lose LP equal to its Link Rating (or Level/Rank) × 1000.\n② The equipped monster cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon. If it is not an \"E.R.A\" monster, negate its effects.\n③ At the start of the Battle Phase: Your opponent loses 200 LP for each \"E.R.A\" card in your Spell & Trap Zone, and you gain the same amount of LP.",
+            "abilities": []
+          },
+          {
+            "id": 79924,
+            "eraocgId": 79924,
+            "generatedCards": [
+              1079924
+            ],
+            "name": "Alluring Costume.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Equip",
+            "desc": "Equip only to a female monster.\n① While you have 5 or more \"E.R.A\" Equip Spells in your Spell & Trap Zone and/or GY, this card gains these effects:\n● The equipped monster gains 200 ATK for each \"E.R.A\" Equip Spell in your GY.\n● Once per turn, when your opponent activates a Spell/Trap Card or effect: You can banish 2 \"E.R.A\" Spells from your GY; negate the activation, and if you do, destroy that card.\n② During your End Phase: You can pay 500 LP; create 1 \"Succubus Pink Curtain.alc\" in your GY, then you can add 1 \".alc\" Spell from your GY or banishment to your hand, and if you do, you can Set 1 \".alc\" Spell from your hand to your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 79925,
+            "eraocgId": 79925,
+            "name": "Cosplay Area.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only use each of the ① and ② effects of \"Cosplay Area.alc\" once per turn.\n① When this card is activated: You can add 1 \".alc\" Spell from your Deck to your hand.\n② If an \"E.R.A\" Equip Spell is sent to the GY: You can equip 1 \"E.R.A\" Equip Spell from your GY to 1 face-up female monster on the field.\n③ All face-up monsters on the field become Cyberse and female. \".alc\" monsters on the field gain 200 ATK/DEF for each \"E.R.A\" Equip Spell you control, while non-\".alc\" monsters on the field lose 200 ATK/DEF for each \"E.R.A\" Equip Spell you control.",
+            "abilities": []
+          },
+          {
+            "id": 79926,
+            "eraocgId": 79926,
+            "name": "Live Change.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of \"Live Change.alc\" once per turn.\n① Add 1 \".alc\" Equip Spell from your Deck to your hand, then you can send any number of \"E.R.A\" Equip Spells from your hand and/or field to the GY, and if you do, Special Summon 1 \".alc\" Link Monster from your Extra Deck whose Link Rating equals the number of cards sent.\n② If your opponent Special Summons a monster(s): You can banish this card from your GY; equip 1 \"E.R.A\" Equip Spell from your GY to 1 face-up female monster your opponent controls.",
+            "abilities": []
+          },
+          {
+            "id": 79927,
+            "eraocgId": 79927,
+            "name": "Photo Shoot.alc",
+            "type": "Spell Card",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of \"Photo Shoot.alc\" once per turn.\n① Equip 1 \".alc\" Equip Spell from your Deck or banishment to 1 face-up female monster your opponent controls, then \".alc\" monsters you control cannot be targeted by opponent's card effects until the end of this turn.\n② When an opponent's monster declares an attack while you control an \"E.R.A\" Equip Spell in your Spell & Trap Zone: You can banish this card from your GY; negate the attack.",
+            "abilities": []
+          },
+          {
+            "id": 1079924,
+            "eraocgId": 1079924,
+            "name": "Succubus Pink Curtain.alc",
+            "type": "Token",
+            "archetype": "DotAlc",
+            "tags": [
+              "DotAlc",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Equip",
+            "typeline": [
+              "Spell",
+              "Equip"
+            ],
+            "desc": "Generated by \"Alluring Costume.alc\". Equip only to a female monster.\n① If the equipped monster is an \"E.R.A\" monster, it gains 700 ATK.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

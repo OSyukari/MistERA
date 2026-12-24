@@ -1,0 +1,259 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSuckingStatue": {
+        "order": 382,
+        "data": [
+          {
+            "id": 39840,
+            "eraocgId": 39840,
+            "name": "Sucking Statue Gorgon Alee",
+            "type": "Effect Monster",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "EARTH",
+            "level": 3,
+            "atk": 1600,
+            "def": 1200,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Effect"
+            ],
+            "desc": "You can only Special Summon \"Sucking Statue Gorgon Alee\" once per turn with its ① effect, and you can only use each of its ② and ③ effects once per turn.\n① If you control no face-up monsters other than EARTH Elemental monsters, you can Special Summon this card (from your hand).\n② If this card is Normal or Special Summoned: You can target 1 face-up monster on the field; place 1 Malignant Counter on it, and if you control a face-up \"Sucking Statue Ruins\", also place 1 Malignant Counter on your opponent.\n③ During your Main Phase: You can add 1 \"Sucking Statue\" monster from your Deck to your hand, also you cannot activate the effects of non-EARTH monsters for the rest of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 39841,
+            "eraocgId": 39841,
+            "name": "Sucking Statue Gorgon Tenoo",
+            "type": "Effect Monster",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "EARTH",
+            "level": 3,
+            "atk": 1300,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Sucking Statue Gorgon Tenoo\" once per turn.\n① You can discard this card; add 1 \"Sucking Statue Ruins\" from your Deck to your hand, or if you control a face-up \"Sucking Statue Ruins\", add 1 \"Sucking Statue\" Spell/Trap from your Deck to your hand instead.\n② If this card is Normal or Special Summoned: You can target 1 face-up monster on the field; place 1 Malignant Counter on it, and if you control a face-up \"Sucking Statue Ruins\", also place 1 Malignant Counter on your opponent.\n③ If you control a face-up \"Sucking Statue\" monster other than \"Sucking Statue Gorgon Tenoo\": You can Special Summon this card from your GY.",
+            "abilities": []
+          },
+          {
+            "id": 39842,
+            "eraocgId": 39842,
+            "name": "Sucking Statue Gorgon Duu",
+            "type": "Effect Monster",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "EARTH",
+            "level": 3,
+            "atk": 1000,
+            "def": 1800,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Sucking Statue Gorgon Duu\" once per turn.\n① During the Main Phase, if you control a face-up \"Sucking Statue Ruins\" (Quick Effect): You can Fusion Summon 1 EARTH Elemental Fusion Monster from your Extra Deck, using monsters you control as material. If a monster with 3 or more Malignant Counters is on the field, you can also use monsters your opponent controls as material.\n② If this card is Normal or Special Summoned: You can target 1 face-up monster on the field; place 1 Malignant Counter on it, and if you control a face-up \"Sucking Statue Ruins\", also place 1 Malignant Counter on your opponent.\n③ If this card is in your GY: You can shuffle 4 other \"Sucking Statue\" cards from your GY into the Deck; add this card to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59660,
+            "eraocgId": 59660,
+            "name": "Sucking Statue Witch",
+            "type": "Fusion Monster",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "EARTH",
+            "level": 6,
+            "atk": 2100,
+            "def": 1700,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 EARTH Elemental monster + 1 Female monster\nYou can only use the ① effect of \"Sucking Statue Witch\" once per turn.\n① If this card is Fusion Summoned: You can Set 1 \"Sucking Statue\" Spell/Trap directly from your Deck.\n② At the end of the Damage Step, if this card battled a monster that had a Malignant Counter: You can gain LP equal to half that monster's original ATK (or its full original ATK if its original gender is Female).\n③ Before damage calculation, if your Fusion Monster whose original Attribute, Race, and gender are EARTH, Elemental, and Female battles an opponent's monster: You can activate this effect; until the end of the Battle Phase, your monster inflicts piercing battle damage, and neither battling monster can be destroyed by battle.",
+            "abilities": []
+          },
+          {
+            "id": 59661,
+            "eraocgId": 59661,
+            "name": "Sucking Statue Archwitch",
+            "type": "Fusion Monster",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "EARTH",
+            "level": 9,
+            "atk": 2800,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 EARTH Elemental Fusion Monster + 1 Female monster\nYou can only control 1 \"Sucking Statue Archwitch\". You can only use the ① effect of \"Sucking Statue Archwitch\" once per turn.\n① If this card is Fusion Summoned: Place 1 Malignant Counter on all face-up monsters on the field.\n② Gains 300 ATK for each Malignant Counter on the field.\n③ At the end of the Damage Step, if this card battled a monster that had a Malignant Counter: You can make this card gain ATK equal to half that monster's original ATK (or its full original ATK if its original gender is Female).\n④ While your opponent has 5 or more Malignant Counters on them, your opponent cannot add cards from the Deck to the hand except by drawing them, and cannot activate card effects in the GY or banishment.",
+            "abilities": []
+          },
+          {
+            "id": 59662,
+            "eraocgId": 59662,
+            "name": "Sucking Statue Gorgon Ceto",
+            "type": "Fusion Monster",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "EARTH",
+            "level": 6,
+            "atk": 1000,
+            "def": 2700,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "2 \"Sucking Statue\" monsters\nYou can only use each of the ① and ② effects of \"Sucking Statue Gorgon Ceto\" once per turn.\n① If this card is Fusion Summoned: You can Set \"Sucking Statue\" Normal Traps with different names directly from your Deck, up to the number of Level 3 \"Sucking Statue\" monsters with different names in your GY.\n② If you control a face-up \"Sucking Statue Ruins\" and a monster(s) your opponent controls leaves the field: You can place 1 Malignant Counter on your opponent.\n③ During your opponent's End Phase, if your opponent has 10 or more Malignant Counters on them: Your opponent is turned into a Statue and you win the Duel.",
+            "abilities": []
+          },
+          {
+            "id": 79595,
+            "eraocgId": 79595,
+            "name": "Sucking Statue Ruins",
+            "type": "Spell Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only activate 1 \"Sucking Statue Ruins\" per turn.\n① When this card is activated: You can add 1 \"Sucking Statue\" monster from your Deck to your hand.\n② Apply the following effects to monsters your opponent controls based on the number of Malignant Counters on each:\n● 1+: Cannot activate its effects.\n● 2+: During your opponent's turn, cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon, and cannot change its battle position.\n● 3+: Its ATK/DEF become 0.\n③ While you control an EARTH Elemental Fusion Monster, your opponent cannot target this card with card effects.",
+            "abilities": []
+          },
+          {
+            "id": 79596,
+            "eraocgId": 79596,
+            "name": "Sucking Statue Arts",
+            "type": "Spell Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of \"Sucking Statue Arts\" once per turn.\n① Target 1 face-up monster on the field; place 1 Malignant Counter on it, then draw 1 card (+1 for each monster on the field with 3 or more Malignant Counters, max 3 total), then discard 1 card.\n② During your Main Phase: You can banish this card from your GY; Fusion Summon 1 EARTH Elemental Fusion Monster from your Extra Deck, using monsters from your hand or field as material, also you cannot Special Summon monsters for the rest of this turn, except EARTH monsters.",
+            "abilities": []
+          },
+          {
+            "id": 79597,
+            "eraocgId": 79597,
+            "name": "Sucking Statue Temptation",
+            "type": "Spell Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Sucking Statue Temptation\" per turn, and you can only use its ② effect once per turn.\n① If your opponent has a Malignant Counter(s) on them: Special Summon 1 \"Sucking Statue\" monster from your Deck or GY, then your opponent Special Summons 1 Female monster from their Deck (if possible), and if they do, place 1 Malignant Counter on it.\n② During your Main Phase: You can banish this card from your GY; Fusion Summon 1 EARTH Elemental Fusion Monster from your Extra Deck, using monsters from your hand or field as material, also you cannot Special Summon monsters for the rest of this turn, except EARTH monsters.",
+            "abilities": []
+          },
+          {
+            "id": 99675,
+            "eraocgId": 99675,
+            "name": "Instant Sucking Statue",
+            "type": "Trap Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use the ① effect of \"Instant Sucking Statue\" once per turn.\n① Special Summon 1 \"Sucking Statue\" monster from your GY in Defense Position.\n② If a \"Sucking Statue\" Spell/Trap(s) you control would be destroyed by card effect, you can banish this card from your GY instead.",
+            "abilities": []
+          },
+          {
+            "id": 99676,
+            "eraocgId": 99676,
+            "name": "Curse of Sucking Statue",
+            "type": "Trap Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use the ① effect of \"Curse of Sucking Statue\" once per turn.\n① Send 1 \"Sucking Statue\" monster from your Deck to the GY; place 1 Malignant Counter on all face-up monsters on the field.\n② If a \"Sucking Statue\" Spell/Trap(s) you control would be destroyed by card effect, you can banish this card from your GY instead.",
+            "abilities": []
+          },
+          {
+            "id": 99677,
+            "eraocgId": 99677,
+            "name": "Sucking Statue Sacrifice",
+            "type": "Trap Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only use each of the ① and ② effects of \"Sucking Statue Sacrifice\" once per turn.\n① When your opponent activates a monster effect, or a Spell/Trap Card or effect: You can send 1 monster on the field with 3 or more Malignant Counters to the GY; negate the activation, and if you do, destroy it.\n② If an EARTH Elemental Fusion Monster(s) you control would be destroyed by battle or card effect, you can send 1 monster on the field with 3 or more Malignant Counters to the GY instead.",
+            "abilities": []
+          },
+          {
+            "id": 99678,
+            "eraocgId": 99678,
+            "name": "Sucking Statue Sight",
+            "type": "Trap Card",
+            "archetype": "SuckingStatue",
+            "tags": [
+              "SuckingStatue",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use 1 of the ① and ② effects of \"Sucking Statue Sight\" per turn, and only once that turn.\n① Special Summon 1 \"Sucking Statue\" monster from your GY, or if your opponent controls a monster with 3 or more Malignant Counters, you can Special Summon 1 Level 6 EARTH Elemental Fusion Monster from your Extra Deck instead (ignoring its Summoning conditions).\n② If a monster(s) is Normal or Special Summoned: You can banish this card from your GY; place 1 Malignant Counter on 1 face-up monster on the field, and reduce its Level by 1.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

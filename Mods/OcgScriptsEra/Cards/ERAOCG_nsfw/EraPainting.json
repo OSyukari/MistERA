@@ -1,0 +1,212 @@
+{
+  "Cards": {
+    "modules": {
+      "EraPainting": {
+        "order": 386,
+        "data": [
+          {
+            "id": 39880,
+            "eraocgId": 39880,
+            "name": "Maestro of the Lewd Painting",
+            "type": "Effect Monster",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "tuner": true,
+            "eraGender": "Female",
+            "desc": "You can only use each of the ①② effects of this card's name once per turn.\n① During your Main Phase: You can discard this card; add 1 \"Painting\" Spell/Trap from your Deck to your hand.\n② During the Main Phase, if this card is face-up in your Spell & Trap Zone (Quick Effect): You can Special Summon this card.",
+            "abilities": []
+          },
+          {
+            "id": 59710,
+            "eraocgId": 59710,
+            "name": "Composite Painting",
+            "type": "Fusion Monster",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "level": 6,
+            "atk": 0,
+            "def": 0,
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 \"Painting\" monster + 1 female monster\nYou can only use the ③ effect of this card's name once per turn.\n① If Fusion Summoned, this card's name is also treated as the name of the female monster used as its Fusion Material.\n② Gains 800 ATK for each female card with a different name on the field and in the GYs.\n③ If this card on the field is sent to the GY: You can Set up to 2 \"Painting\" Spells/Traps from your GY and/or banishment.",
+            "abilities": []
+          },
+          {
+            "id": 59711,
+            "eraocgId": 59711,
+            "name": "Painting of the Captive Princess Knight",
+            "type": "Synchro Monster",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "level": 12,
+            "atk": 2500,
+            "def": 3000,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Painting\" Tuner + 1+ non-Tuner monsters\nYou can only use each of the ①③ effects of this card's name once per turn.\n① If this card is Synchro Summoned: You can equip 1 female monster from either Deck to this card, and this card's name is also treated as that equipped monster's name.\n② \"Painting\" Spells/Traps you control cannot be destroyed by card effects.\n③ During your End Phase: You can add 1 \"Painting\" card from your GY or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79700,
+            "eraocgId": 79700,
+            "name": "Museum of Lewd Painting Memories",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Field",
+            "desc": "You can only activate 1 \"Museum of Lewd Painting Memories\" per turn.\n① Activate this card by making your opponent pay 800 LP. When this card resolves, excavate the top 5 cards of your Deck, add up to 2 \"Painting\" cards among them to your hand, and shuffle the rest back into the Deck.\n② \"Painting\" monsters you control gain 200 ATK/DEF for each female card with a different name in the GYs.\n③ Once per turn, if your \"Painting\" card(s) is destroyed: You can send 1 female card from your Deck to the GY, and if you do, add 1 \"Painting\" card that can Special Summon itself as a monster from your GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79701,
+            "eraocgId": 79701,
+            "name": "Painting of the Goblin Horde",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Continuous",
+            "desc": "You can only use each of the ①② effects of this card's name once per turn. If you control \"Museum of Lewd Painting Memories\" and your opponent controls a face-up female monster, you can activate this card's ① effect from your GY.\n① Special Summon this card as an Effect Monster (Warrior/EARTH/Level 3/ATK 1500/DEF 0) with the following effect.\n② During your Main Phase, if this card is not equipped with a monster: You can equip 1 face-up female monster your opponent controls with ATK less than or equal to the total ATK of all \"Painting\" monsters you control to this card (max. 1), and this card's name is also treated as that equipped monster's name.",
+            "abilities": []
+          },
+          {
+            "id": 79703,
+            "eraocgId": 79703,
+            "name": "Painting of the Lewd Cult Banquet",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Continuous",
+            "desc": "You can only use each of the ①② effects of this card's name once per turn.\n① Special Summon this card as an Effect Monster (Spellcaster/LIGHT/Level 4/ATK 1400/DEF 1400) with the following effect, then you can add 1 \"Painting\" card that can Special Summon itself as a monster from your Deck to your hand, and if you do, Special Summon 1 female monster from your opponent's Deck or GY to their field with its effects negated.\n② During your Main Phase: You can send any number of \"Painting\" monsters you control to the GY; choose 1 female monster on your opponent's field or in their GY whose Level is less than or equal to the number sent × 4, and if it is on the field, take control of it, or if it is in the GY, Special Summon it to your field ignoring its Summoning conditions.",
+            "abilities": []
+          },
+          {
+            "id": 79704,
+            "eraocgId": 79704,
+            "name": "Painting of the Demon Beast Horde",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Continuous",
+            "desc": "You can only use the ① effect of this card's name once per turn.\n① If there is a female monster in either GY: Special Summon this card as an Effect Monster (Beast/DARK/Level 8/ATK 0/DEF 0) with the following effects, then equip 1 female monster from either GY to this card. This card gains ATK equal to the equipped monster's ATK, and its name is also treated as that monster's name.\n② During your opponent's End Phase: You can equip 1 female monster from either GY to this card, and this card gains ATK equal to the equipped monster's ATK.\n③ If this card would be destroyed, you can send 1 monster equipped to this card by its own effect to the GY instead.",
+            "abilities": []
+          },
+          {
+            "id": 79705,
+            "eraocgId": 79705,
+            "eraSourceLinks": [
+              1961
+            ],
+            "name": "Artmage Painting Finmel",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "Artmage",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Continuous",
+            "eraGender": "Female",
+            "desc": "You can only use each of the ①②③ effects of this card's name once per turn.\n① Special Summon this card as an Effect Monster (Warrior/DARK/Level 7/ATK 1500/DEF 2400/Tuner) with the following effects.\n② During your Main Phase (Quick Effect): You can transform 1 face-up female card in either Spell & Trap Zone, except a \"Painting\" card, into a racial \"Slave Token\" (ATK 50/DEF 50) in the same Spell & Trap Zone.\n③ During your opponent's Main Phase (Quick Effect): You can Fusion Summon 1 \"Painting\" Fusion Monster from your Extra Deck, using monsters from your Monster Zone and cards from your opponent's Spell & Trap Zone as Fusion Material.",
+            "abilities": []
+          },
+          {
+            "id": 79710,
+            "eraocgId": 79710,
+            "name": "Painting Overcoat",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Normal",
+            "desc": "You can only use each of the ①② effects of this card's name once per turn.\n① Send 1 face-up \"Painting\" card you control to the GY; place 1 \"Painting\" Spell/Trap that can Special Summon itself as a monster from your Deck face-up in your Spell & Trap Zone.\n② During your Main Phase: You can banish this card from your GY; banish 1 \"Painting\" card that can Special Summon itself as a monster from your GY and 1 female monster from either GY, and if you do, Special Summon 1 \"Painting\" Fusion Monster from your Extra Deck (this is treated as a Fusion Summon).",
+            "abilities": []
+          },
+          {
+            "id": 79711,
+            "eraocgId": 79711,
+            "name": "Painting Plagiarism",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Painting Plagiarism\" per turn.\n① Target 1 face-up \"Painting\" monster you control that has copied another card's name; add 1 Spell/Trap from your opponent's Deck or GY that shares an archetype with the copied card to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 99711,
+            "eraocgId": 99711,
+            "name": "Painting Switcheroo",
+            "type": "Trap Card",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Normal",
+            "generatedCards": [
+              199711
+            ],
+            "desc": "You can only activate 1 \"Painting Switcheroo\" per turn.\n① When your opponent activates a card or effect on the field while you control a face-up \"Painting\" card: Shuffle this card and the activated card face-down, and your opponent chooses 1 of them. If they choose the activated card, its effect resolves normally. If they choose this card, negate that activation, add the activated card to your hand, and generate 1 \"Forged Painting\" in your opponent's hand.",
+            "abilities": []
+          },
+          {
+            "id": 199711,
+            "eraocgId": 199711,
+            "name": "Forged Painting",
+            "type": "Token",
+            "tags": [
+              "EraPainting",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Normal",
+            "typeline": [
+              "Spell",
+              "Normal"
+            ],
+            "desc": "The strongest card I could think of. (Generated by \"Painting Switcheroo\".)",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

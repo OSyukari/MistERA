@@ -1,0 +1,87 @@
+{
+  "Cards": {
+    "modules": {
+      "EraYou": {
+        "order": 391,
+        "data": [
+          {
+            "id": 79880,
+            "eraocgId": 79880,
+            "name": "Trainer's Skill - Ecstasy Break",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "You",
+            "tags": [
+              "You",
+              "E.R.A"
+            ],
+            "references": {
+              "cards": [
+                79882
+              ]
+            },
+            "desc": "① If your opponent controls a monster: Caress all face-up gendered monsters your opponent controls and inflict 300 damage to your opponent for each climax induced (scaling with your Technique). If you control \"Magical Dick\" or have a giant penis (Duelist ATK 2500+), repeat this caress a second time.",
+            "abilities": []
+          },
+          {
+            "id": 79881,
+            "eraocgId": 79881,
+            "name": "Duel Intruder",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "You",
+            "tags": [
+              "You",
+              "E.R.A"
+            ],
+            "generatedCards": [
+              9990,
+              79882
+            ],
+            "references": {
+              "cards": [
+                9990,
+                79882
+              ]
+            },
+            "desc": "① If you control no monsters: Special Summon 1 \"Duelist\" from outside the Duel in Attack Position. Then, if you have a giant penis (Duelist ATK 2500+), add 1 \"Magical Dick\" from outside the Duel to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79882,
+            "eraocgId": 79882,
+            "name": "Magical Dick",
+            "type": "Spell Card",
+            "race": "Equip",
+            "archetype": "You",
+            "tags": [
+              "You",
+              "E.R.A"
+            ],
+            "references": {
+              "cards": [
+                9990
+              ]
+            },
+            "desc": "Equip only to a \"Duelist\" you control. You can only control 1 face-up \"Magical Dick\".\n① The equipped monster's ATK becomes double its original ATK (or triple its original ATK if you have a giant penis / Duelist ATK 2500+).\n② The equipped monster inflicts piercing battle damage. If you have a giant penis (Duelist ATK 2500+), it is also unaffected by your opponent's card effects.\n③ While you control \"Duelist\" and have a giant penis (Duelist ATK 2500+), this card cannot be destroyed by your opponent's card effects.",
+            "abilities": []
+          },
+          {
+            "id": 79883,
+            "eraocgId": 79883,
+            "name": "Sex Match Battle",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "You",
+            "tags": [
+              "You",
+              "E.R.A"
+            ],
+            "desc": "① Pay 2000 LP: Challenge your opponent to a 3-round sex match. If your opponent is a valid duelist, both players take turns stimulating each other's genitals across 3 rounds and each player takes 200 damage for each climax they suffer (scaling with each duelist's Technique and penis size).",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

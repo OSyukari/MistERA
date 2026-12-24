@@ -693,9 +693,12 @@ Duel.RegisterEffect(e,0)");
             var main = db.data.Where(c => c.recipe == null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
             var extra = db.data.Where(c => c.recipe != null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
             if (new DuelDecks.Draft(db, presetJson).Ruleset == DuelDecks.Ruleset.NoRules)
-                EraCatalogChecks.CheckMainDeck(main.Length, deckName);
-            else Assert.AreEqual(40, main.Length, deckName + " main");
-            Assert.LessOrEqual(extra.Length, 15, deckName + " extra");
+                EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, deckName);
+            else
+            {
+                Assert.AreEqual(40, main.Length, deckName + " main");
+                Assert.LessOrEqual(extra.Length, 15, deckName + " extra");
+            }
 
             var sb = new System.Text.StringBuilder();
             for (int p = 0; p < 2; p++)

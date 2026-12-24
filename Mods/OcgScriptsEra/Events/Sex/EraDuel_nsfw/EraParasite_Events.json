@@ -1,0 +1,216 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39601_equip",
+        "_comment": "JP 39601_ネオ・パラサイト・フュージョナー.ERB L199-208 (F素材時効果 equip). One PRINTFORMW line (L204) + solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 200 -> 3 segments, repeat 9). Forced parasitic restraint (comTags forced, doerTags raped); apSilent -> portraitFromAP on L204 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39601_ネオ・パラサイト・フュージョナー.ERB L199-208",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39601"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L204","apFailureLabel":"L204","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L204"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L204","line":"ed_par_39601_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39601_reaction",
+        "_comment": "JP 39601_ネオ・パラサイト・フュージョナー.ERB L214-224 (リアクション効果 End Phase). One PRINTFORML line (L220) + solo com_sex_eraduel_full_caress (全身愛撫, intensity 100 -> 2 segments, repeat 6). Forced parasitic crawling/caress (comTags forced, doerTags raped); apSilent -> portraitFromAP on L220 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39601_ネオ・パラサイト・フュージョナー.ERB L214-224",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39601"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L220","apFailureLabel":"L220","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L220"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L220","line":"ed_par_39601_reaction_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39602_equip",
+        "_comment": "JP 39602_パラサイト・シンクロン.ERB L234-243 (S素材時効果 equip). One PRINTFORMW line (L239) + solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 200 -> 3 segments, repeat 9). Forced parasitic restraint (comTags forced, doerTags raped); apSilent -> portraitFromAP on L239 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39602_パラサイト・シンクロン.ERB L234-243",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39602"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L239","apFailureLabel":"L239","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L239"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L239","line":"ed_par_39602_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39602_reaction",
+        "_comment": "JP 39602_パラサイト・シンクロン.ERB L249-259 (リアクション効果 End Phase). One PRINTFORML line (L255) + solo com_sex_eraduel_full_caress (全身愛撫, intensity 100 -> 2 segments, repeat 6). Forced parasitic crawling/caress (comTags forced, doerTags raped); apSilent -> portraitFromAP on L255 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39602_パラサイト・シンクロン.ERB L249-259",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39602"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L255","apFailureLabel":"L255","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L255"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L255","line":"ed_par_39602_reaction_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39603_equip",
+        "_comment": "JP 39603_パラサイト・エクシーズ.ERB L295-304 (X素材時効果 equip). One PRINTFORMW line (L300) + solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 200 -> 3 segments, repeat 9). Forced parasitic restraint (comTags forced, doerTags raped); apSilent -> portraitFromAP on L300 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39603_パラサイト・エクシーズ.ERB L295-304",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39603"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L300","apFailureLabel":"L300","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L300"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L300","line":"ed_par_39603_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39603_reaction",
+        "_comment": "JP 39603_パラサイト・エクシーズ.ERB L310-320 (リアクション効果 End Phase). One PRINTFORML line (L316) + solo com_sex_eraduel_full_caress (全身愛撫, intensity 100 -> 2 segments, repeat 6). Forced parasitic crawling/caress (comTags forced, doerTags raped); apSilent -> portraitFromAP on L316 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39603_パラサイト・エクシーズ.ERB L310-320",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39603"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L316","apFailureLabel":"L316","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L316"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L316","line":"ed_par_39603_reaction_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39604_equip",
+        "_comment": "JP 39604_パラサイト・リチュアル.ERB L194-203 (R素材時効果 equip). One PRINTFORMW line (L199) + solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 200 -> 3 segments, repeat 9). Forced parasitic restraint (comTags forced, doerTags raped); apSilent -> portraitFromAP on L199 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39604_パラサイト・リチュアル.ERB L194-203",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39604"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L199","apFailureLabel":"L199","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L199"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L199","line":"ed_par_39604_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39604_reaction",
+        "_comment": "JP 39604_パラサイト・リチュアル.ERB L209-219 (リアクション効果 End Phase). One PRINTFORML line (L215) + solo com_sex_eraduel_full_caress (全身愛撫, intensity 100 -> 2 segments, repeat 6). Forced parasitic crawling/caress (comTags forced, doerTags raped); apSilent -> portraitFromAP on L215 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39604_パラサイト・リチュアル.ERB L209-219",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39604"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L215","apFailureLabel":"L215","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L215"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L215","line":"ed_par_39604_reaction_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39605_equip",
+        "_comment": "JP 39605_パラサイト・アドバンス.ERB L160-169 (戦場起動 equip). One PRINTFORMW line (L165) + solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 200 -> 3 segments, repeat 9). Forced parasitic restraint (comTags forced, doerTags raped); apSilent -> portraitFromAP on L165 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39605_パラサイト・アドバンス.ERB L160-169",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39605"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L165","apFailureLabel":"L165","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L165"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L165","line":"ed_par_39605_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39605_reaction",
+        "_comment": "JP 39605_パラサイト・アドバンス.ERB L175-185 (リアクション効果 End Phase). One PRINTFORML line (L181) + solo com_sex_eraduel_full_caress (全身愛撫, intensity 100 -> 2 segments, repeat 6). Forced parasitic crawling/caress (comTags forced, doerTags raped); apSilent -> portraitFromAP on L181 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39605_パラサイト・アドバンス.ERB L175-185",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39605"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L181","apFailureLabel":"L181","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L181"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L181","line":"ed_par_39605_reaction_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

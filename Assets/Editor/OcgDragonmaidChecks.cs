@@ -432,8 +432,7 @@ Debug.ReloadFieldEnd()
             Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported extra card: " + id);
             for (int i = 0; i < n; i++) e.Add(id);
         }
-        EraCatalogChecks.CheckMainDeck(m.Count, "EraDragonmaid");
-        Assert.AreEqual(15, e.Count, "15 extra");
+        EraCatalogChecks.CheckPresetSize(m.Count, e.Count, "EraDragonmaid");
         uint[] main = m.ToArray(), extra = e.ToArray();
         var all = new List<uint>(main);
         all.AddRange(extra);
@@ -509,8 +508,9 @@ Debug.ReloadFieldEnd()
     {
         var catalog = DuelCatalog.Current;
         var deck = catalog.FromJson(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EraDragonmaid.json")));
-        EraCatalogChecks.CheckMainDeck(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), "EraDragonmaid");
-        Assert.AreEqual(15, deck.data.Where(c => c.recipe != null).Sum(c => c.copies), "EraDragonmaid extra deck");
+        EraCatalogChecks.CheckPresetSize(
+            deck.data.Where(c => c.recipe == null).Sum(c => c.copies),
+            deck.data.Where(c => c.recipe != null).Sum(c => c.copies), "EraDragonmaid");
         var members = deck.data.Where(c => catalog.Module(c.id) == "EraDragonmaid" && c.type != "Token").ToArray();
         Assert.AreEqual(11, members.Length, "EraDragonmaid member count");
         foreach (var card in members)

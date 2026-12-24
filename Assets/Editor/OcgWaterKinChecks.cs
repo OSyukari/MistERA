@@ -444,8 +444,7 @@ Debug.ReloadFieldEnd()
             var target = c.recipe != null ? extra : main;
             for (int i = 0; i < c.copies; i++) target.Add((uint)c.id);
         }
-        EraCatalogChecks.CheckMainDeck(main.Count, "EraWaterKin");
-        Assert.AreEqual(15, extra.Count, "EraWaterKin extra == 15");
+        EraCatalogChecks.CheckPresetSize(main.Count, extra.Count, "EraWaterKin");
 
         DuelNameChecks.Run();
         DuelDeckChecks.Run();

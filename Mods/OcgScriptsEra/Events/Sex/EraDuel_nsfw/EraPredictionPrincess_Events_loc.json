@@ -1,0 +1,58 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_pp_biblio_t1": "{『占卜的结果就是命运。这是指引你、也是你必须顺从的“宿命”哦……』|『没关系的，不只是你一个人。许许多多的人都是在这场占卜的引导下走向“幸福”的呢……』|『觉得害羞吗？可不行哦，这是占卜的结果，必须老老实实照做才行……』|『复杂的事情什么都不用去想啦……只要乖乖听从占卜就好，那样的话……就能变得“＊＊＊＊”哦』|『解放真正的自己吧……占卜上说，只要这么做你就能获得“幸福”呢』}",
+        "ed_pp_biblio_t2": "{『脸红红的真可爱呢。就这样把一切全都敞开展示出来，大家一定会夸你更可爱的哦……』|『占卜的结果出来了呢……你啊，嘴上说着讨厌，其实心里已经兴奋得不行了吧？』|『胸口扑通扑通直跳……感觉很“舒服”对吧？占卜早就把你看穿了哦』|『觉得这是变态才会做的事？是呢，平常人可绝对做不到。但你只是听从占卜的命令罢了，所以“没关系”的哦』|『没错哦。“这是占卜的结果所以没办法”。来，在心里一遍遍默念吧……一遍，又一遍』}",
+        "ed_pp_biblio_t3": "{『占卜的结果是……“肆无忌惮地做最变态的露出”哦。呵呵，对现在的你来说简直是奖赏呢』|『哎呀呀，你很想要露出吗？真希望等会儿能占出你心里渴望的结果呢……』|『很开心吧？大家全都盯着即将当众露出的你呢……真受欢迎啊，你这个“变态”』|『不用勉强装出一副不甘心的样子哦。还是说……假装不情愿会让你更加兴奋起来呢？』|『发动动作魔法“露出”！你可以把全身毫无保留地敞开，尽情享受露出快感了呢，真是太好了』}",
+        "ed_pp_biblio_t4": "{『哎呀？占卜的结果我还没说呢，你这副想要露出得发狂的露出受虐狂表情是怎么回事呀……』|『表情越来越下流了呢……就这样把一切全都献出来吧。身体也好，思考也好，尊严也好，全部都献出来吧』|『胯下都已经湿得一塌糊涂了……真是个“不知廉耻的露出受虐狂”呢。马上就能让你尽情露个够，稍微再忍耐一下吧』|『想一边被人在耳边低语着“变态”一边当众露出吗？真拿你没办法，既然是占卜那就帮帮你吧，“大变态受虐狂”小姐』|『占卜的结果显示……对你而言决斗的终极进化形态就是“露出自慰决斗”呢。真是了不起的变态露出受虐狂才能呀』|『占卜的结果是……哎呀？水晶球好像有点不对劲呢。不过你心里渴望着怎样的占卜结果……根本不用多说吧』}",
+        "ed_pp_59520_ss_1": "『隶占术姬 塔罗奴巫女』降临的余波席卷全场，场上的怪兽卡接连被翻开！\n看着隐藏的怪兽逐一公开，书本缪斯凑到$receiver.firstname$耳边轻声低语起来……",
+        "ed_pp_59520_ss_2": "被书本缪斯甜腻低语融化了理智的$receiver.firstname$，\n在中了“自己也必须转为表侧表示”的催眠暗示后，主动扯开衣衫，向对手赤裸裸地敞开了私处……",
+        "ed_pp_59520_ts_open": "在塔罗奴巫女的效果确认手卡之际，\n对方决斗者也必须把身上所有隐藏的部位全都毫无保留地公开出来……",
+        "ed_pp_59520_ts_nobib": "占卜的结果必须绝对服从。陷入催眠暗示的$receiver.firstname$，眼神空洞地掀开衣物露出了内裤……",
+        "ed_pp_59520_ts_bib1": "『隶占术姬 塔罗奴巫女』与『隶占术姬 书本缪斯』挂着诡异的浅笑步步逼近猎物，\n早已沦为命运囚徒的$receiver.firstname$眼神失去神采，毫无反抗地将手卡尽数摊开。",
+        "ed_pp_59520_ts_bib2": "『隶占术姬』们不断灌输着“必须公开的不只是手卡而已”的催眠暗示……\n$receiver.firstname$顺从着暗示的指引，眼神迷离地拨开衣物，将私处一点点裸露出来……",
+        "ed_pp_59520_ts_mast": "能不能再给这具敞开的躯体叠加上当众自慰的暗示呢？\n领会了这份意图的『隶占术姬』回以妖冶的微笑，进一步向$receiver.firstname$灌注了更深的暗示……",
+        "ed_pp_59520_ts_shuf1": "将卡牌洗回卡组后请求切洗的$receiver.firstname$，脸上依旧一片空洞呆滞。\n……趁着现在，岂不是连只有传说中的决斗者才能施展的“身体洗切”也能做到？",
+        "ed_pp_59520_ts_shuf2": "（嘿嘿，今天运气真是好到爆啊）\n···\n··\n·",
+        "ed_pp_59520_chain_1": "借着「占术姬」怪兽占卜的动作作为掩护，『隶占术姬 塔罗奴巫女』与『隶占术姬 书本缪斯』悄然贴近$receiver.firstname$两侧，\n向毫无防备的耳畔吹吐着甜腻热气，将催眠低语深深烙印进脑海……",
+        "ed_pp_59520_chain_2": "结结实实承受了『隶占术姬』们蕴含太古秘术的低语后，$receiver.firstname$对暗示毫无抵抗之力，\n呆滞地拨开衣裙露出私处，就这么当众缓缓抚慰起自己的身体……",
+        "ed_pp_59521_p_1": "硬币地精向上抛出一枚金币，滴溜溜旋转的金币正面朝上落在了地面。\n既然掷出了正面……$receiver.firstname$刚想到这里，双眸中的神采便骤然熄灭了……",
+        "ed_pp_59521_p_2": "被书本缪斯等『隶占术姬』反复灌输的催眠暗示彻底支配，$receiver.firstname$眼神失焦、脸上挂着僵硬而顺从的笑容，\n为了方便对手看清，主动掀起衣物露出了内裤……",
+        "ed_pp_59521_c_open": "硬币地精的硬币占卜结果揭晓，\n掷出正面的次数里，对方决斗者必须把隐藏的部位尽数翻为表侧展示……",
+        "ed_pp_59521_c_nobib": "占卜的结果必须绝对服从。陷入催眠暗示的$receiver.firstname$，眼神空洞地掀开衣物露出了内裤……",
+        "ed_pp_59521_c_bib": "被不断施加诱导暗示的书本缪斯的甜腻低语融化了理智，$receiver.firstname$眼神失焦、脸上挂着顺从的笑容，\n为了方便对手看清，主动掀起衣物露出了内裤……",
+        "ed_pp_59524_peek_1": "在弓箭风精的效果确认卡组顶端的卡牌之际，\n对方决斗者也必须把身上隐藏的部位一并公开出来……",
+        "ed_pp_59524_peek_2": "在书本缪斯的催眠暗示下，眼神失焦空洞的$receiver.firstname$，\n在$self.firstname$查看卡组期间始终挂着顺从的笑容，拨开衣物持续展示着自己的内裤……",
+        "ed_pp_59525_peek_1": "在水晶球水精的效果确认额外卡组之际，\n对方决斗者也必须把身上隐藏的部位一并公开出来……",
+        "ed_pp_59525_peek_2": "在书本缪斯的催眠暗示下，眼神失焦空洞的$receiver.firstname$，\n在$self.firstname$查看额外卡组期间始终挂着顺从的笑容，拨开衣物持续展示着自己的内裤……"
+      },
+      "en-us": {
+        "ed_pp_biblio_t1": "{\"A fortune's result is destiny—the fate meant to guide you, the fate you must obey...\"|\"It's alright. You aren't the only one. Countless people have been led to 'happiness' by this fortune...\"|\"Embarrassed? Oh no, you can't refuse—this is what the fortune foretold, so you must obey...\"|\"Don't trouble your head with complicated thoughts... Just follow the fortune, and you will become '****'...\"|\"Set your true self free... The fortune clearly says that is how you will find 'happiness'.\"}",
+        "ed_pp_biblio_t2": "{\"Blushing so brightly—how adorable. If you bare everything just like that, everyone will call you even cuter...\"|\"The fortune is in... Your mouth says no, yet deep down you're truly aroused, aren't you?\"|\"Your heart is pounding so fast... It feels 'good,' doesn't it? My divination sees right through you.\"|\"You think only a pervert would do this? True, an ordinary person never could—but you're only obeying the fortune, so it's 'all right.'\"|\"That's right. 'It is the fortune's result, so it can't be helped.' Repeat it in your mind... over and over again.\"}",
+        "ed_pp_biblio_t3": "{\"The fortune foretells... 'shameless, perverted exhibitionism.' Heehee, for you now, that's practically a reward.\"|\"Oh my, do you want to expose yourself? Let's hope the fortune gives you the exact result you're craving...\"|\"Doesn't it make you happy? Everyone is watching as you strip and expose yourself... You're so popular, you little 'pervert.'\"|\"No need to pretend you're mortified. Or... does pretending to hate it only turn you on even more?\"|\"Action Magic 'Exhibitionism,' activate! You get to bare everything and revel in exposing yourself—how wonderful for you.\"}",
+        "ed_pp_biblio_t4": "{\"Oh my? I haven't even read the fortune yet, and you're already making the face of a masochistic exhibitionist desperate to strip...\"|\"What a lewd expression you've developed... Keep offering everything up—your body, your thoughts, your dignity, all of it.\"|\"Already soaking wet between your thighs... What a 'shameless exhibitionist masochist.' Hold on just a moment longer and you can expose yourself all you want.\"|\"You want 'pervert' whispered into your ear while you expose yourself? Very well, since it's a fortune, I'll oblige you, Ms. 'Total Pervert Masochist.'\"|\"The fortune reveals that your ultimate evolution of dueling is an 'Exhibitionist Masturbation Duel.' What magnificent talent as a perverted exhibitionist masochist.\"|\"The fortune says... oh? My crystal ball seems a little foggy. Still, what kind of result you're begging for... hardly needs saying.\"}",
+        "ed_pp_59520_ss_1": "Shockwaves from the descent of \"Slave Prediction Princess Tarotslave\" flip the monsters on the field face-up!\nAs the hidden cards are exposed, Bibliomuse leans in and whispers softly into $receiver.firstname$'s ear...",
+        "ed_pp_59520_ss_2": "Mind melted by Bibliomuse's honeyed whispers, $receiver.firstname$ falls under the hypnotic suggestion that they too must turn face-up,\nparting their clothes to brazenly expose their private parts to their opponent...",
+        "ed_pp_59520_ts_open": "Whenever Tarotslave inspects the opponent's hand,\nthe opposing duelist must also lay bare every hidden part of themselves...",
+        "ed_pp_59520_ts_nobib": "The fortune must be obeyed. Trapped in hypnotic suggestion, $receiver.firstname$ blankly lifts their clothes and flashes their panties...",
+        "ed_pp_59520_ts_bib1": "\"Slave Prediction Princess Tarotslave\" and \"Slave Prediction Princess Bibliomuse\" close in on their prey with eerie smiles.\nAlready a prisoner of fate, $receiver.firstname$ turns hollow, lightless eyes forward and reveals their hand without resistance.",
+        "ed_pp_59520_ts_bib2": "The \"Slave Prediction Princesses\" layer on the suggestion that their hand is not the only thing they must reveal...\nGuided by the trance, $receiver.firstname$ stares blankly as they pull their clothes aside and expose their private parts...",
+        "ed_pp_59520_ts_mast": "Could a further suggestion be layered on—to masturbate while laid bare like this?\nReading that intent, the \"Slave Prediction Princess\" flashes a bewitching smile and deepens the trance over $receiver.firstname$...",
+        "ed_pp_59520_ts_shuf1": "Even while offering the Deck to be cut and shuffled after returning a card, $receiver.firstname$ still wears a vacant, entranced stare.\n...Right now, couldn't even the legendary \"Body Shuffle\" be pulled off?",
+        "ed_pp_59520_ts_shuf2": "(Heh, today is my lucky day!)\n...\n..\n.",
+        "ed_pp_59520_chain_1": "Using the \"Prediction Princess\" monster's divination gestures as cover, \"Slave Prediction Princess Tarotslave\" and \"Slave Prediction Princess Bibliomuse\" slip up on both sides of $receiver.firstname$,\nbreathing hot, sweet whispers straight into their defenseless ears...",
+        "ed_pp_59520_chain_2": "Hit full-force by the ancient, forbidden whispers of the \"Slave Prediction Princesses,\" $receiver.firstname$ cannot resist the trance at all,\npulling their clothes aside to bare their private parts and slowly beginning to pleasure themselves...",
+        "ed_pp_59521_p_1": "Coinorma flips a golden coin into the air; spinning end over end, it lands face-up on the floor.\nHeads means... the moment $receiver.firstname$ realizes it, the light snaps right out of their eyes...",
+        "ed_pp_59521_p_2": "Utterly dominated by the hypnotic suggestions implanted by Bibliomuse and the \"Slave Prediction Princesses,\" $receiver.firstname$ wears a plastered smile with unfocused eyes,\nlifting their clothes so their opponent gets a clear view of their panties...",
+        "ed_pp_59521_c_open": "By the result of Coinorma's coin divination,\nfor every Heads tossed, the opposing duelist must turn their hidden parts face-up...",
+        "ed_pp_59521_c_nobib": "The fortune must be obeyed. Trapped in hypnotic suggestion, $receiver.firstname$ blankly lifts their clothes and flashes their panties...",
+        "ed_pp_59521_c_bib": "Mind melted by Bibliomuse's sweet, guiding whispers, $receiver.firstname$ wears a plastered smile with unfocused eyes,\nlifting their clothes so their opponent gets a clear view of their panties...",
+        "ed_pp_59524_peek_1": "Whenever Arrowsylph inspects the top card of the opponent's Deck,\nthe opposing duelist must also reveal what they keep hidden...",
+        "ed_pp_59524_peek_2": "Under Bibliomuse's hypnotic suggestion, $receiver.firstname$ stares vacantly with a fixed smile,\nholding their clothes aside to keep flashing their panties the whole time $self.firstname$ inspects the Deck...",
+        "ed_pp_59525_peek_1": "Whenever Crystaldine inspects the opponent's Extra Deck,\nthe opposing duelist must also reveal what they keep hidden...",
+        "ed_pp_59525_peek_2": "Under Bibliomuse's hypnotic suggestion, $receiver.firstname$ stares vacantly with a fixed smile,\nholding their clothes aside to keep flashing their panties the whole time $self.firstname$ inspects the Extra Deck..."
+      }
+    }
+  }
+}

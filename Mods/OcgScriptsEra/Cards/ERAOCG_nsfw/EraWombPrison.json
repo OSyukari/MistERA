@@ -1,0 +1,425 @@
+{
+  "Cards": {
+    "modules": {
+      "EraWombPrison": {
+        "order": 392,
+        "data": [
+          {
+            "id": 59450,
+            "eraocgId": 59450,
+            "name": "Spawn of the Abyssal Womb",
+            "type": "Effect Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 800,
+            "def": 200,
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              159450
+            ],
+            "references": {
+              "cards": [
+                159450,
+                179450
+              ]
+            },
+            "desc": "You can only Special Summon \"Spawn of the Abyssal Womb\" once per turn by the ① procedure, and you can only use each of its ②, ③, and ④ effects once per turn.\n① If you have a monster temporarily banished by your \"Abyssal Womb\" card's effect, or a face-up \"Guest of the Abyssal Womb\" in your Spell & Trap Zone, you can Special Summon this card (from your hand) in Attack Position.\n② If this card is Normal or Special Summoned: You can add 1 \"Abyssal Womb\" Spell/Trap from your Deck to your hand.\n③ During your Main Phase: You can temporarily banish 1 face-up Female monster you control; it returns to its original owner's field during your next Standby Phase, and if its original gender is Female, Special Summon 1 \"Newborn Aberration\" Token (Fiend/DARK/Level 2/ATK 700/DEF 700) in Attack Position.\n④ During your Main Phase, if this card is in your GY and you control \"Newborn Aberration\": You can Special Summon this card in Attack Position.",
+            "abilities": []
+          },
+          {
+            "id": 59451,
+            "eraocgId": 59451,
+            "name": "Princess of the Abyssal Womb",
+            "type": "Effect Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1000,
+            "def": 1800,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              159451,
+              179450
+            ],
+            "references": {
+              "cards": [
+                159451,
+                179450
+              ]
+            },
+            "desc": "You can only Special Summon \"Princess of the Abyssal Womb\" once per turn by the ① procedure, and you can only use each of its ② and ③ effects once per turn.\n① If you have a monster temporarily banished by your \"Abyssal Womb\" card's effect, or a face-up \"Guest of the Abyssal Womb\" in your Spell & Trap Zone, you can Special Summon this card (from your hand) in Attack Position.\n② If this card, while temporarily banished by an \"Abyssal Womb\" card's effect, returns to your field during the designated Standby Phase: Add 1 \"Abyssal Womb\" monster or Female monster from your Deck to your hand.\n③ During your Main Phase: You can discard this card; apply 1 of the following effects.\n● Temporarily banish 1 face-up Female monster you control; it returns to its original owner's field during your 2nd Standby Phase after this, and if its original gender is Female, Special Summon 1 \"Weaned Aberration\" Token (Fiend/DARK/Level 4/ATK 1400/DEF 1400) in Attack Position. If the banished monster was not an \"Abyssal Womb\" monster, draw 1 card, and if it is neither an \"Abyssal Womb\" card nor a Female monster, send it to the GY.\n● If you are a Female duelist, have an open Spell & Trap Zone, and do not control \"Guest of the Abyssal Womb\": Place 1 \"Guest of the Abyssal Womb\" face-up in your Spell & Trap Zone as a Continuous Spell with 2 Womb-Return Counters, then draw 1 card, and if it is neither an \"Abyssal Womb\" card nor a Female monster, send it to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 59452,
+            "eraocgId": 59452,
+            "name": "Gatekeeper of the Abyssal Womb",
+            "type": "Effect Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2000,
+            "def": 2800,
+            "typeline": [
+              "Effect"
+            ],
+            "generatedCards": [
+              159452
+            ],
+            "references": {
+              "cards": [
+                159452,
+                179450
+              ]
+            },
+            "desc": "You can only use each of the ① and ③ effects of \"Gatekeeper of the Abyssal Womb\" once per turn.\n① During your Main Phase, if you have an open Monster Zone: You can activate 1 of these effects.\n● If you control 2 or more face-up Female monsters: Choose 2 of them, Special Summon this card from your hand in Attack Position, then temporarily banish those 2 monsters; they return to their original owners' fields during your 3rd Standby Phase after this, and for each whose original gender is Female, Special Summon 1 \"Fledgling Aberration\" Token (Fiend/DARK/Level 6/ATK 2100/DEF 2100) in Attack Position.\n● If you have a monster temporarily banished by your \"Abyssal Womb\" card's effect, or a face-up \"Guest of the Abyssal Womb\" in your Spell & Trap Zone: Special Summon this card from your hand in Attack Position, but banish it when it leaves the field.\n② Gains 300 ATK for each \"Abyssal Womb\" monster and 600 ATK for each non-\"Abyssal Womb\" monster temporarily banished by your \"Abyssal Womb\" card effects.\n③ Once per turn, when a monster temporarily banished by an \"Abyssal Womb\" card's effect returns to your field during the designated Standby Phase for the first time this turn (while this card was already face-up on your field): You can draw 1 card, then discard 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 59453,
+            "eraocgId": 59453,
+            "name": "Broodbeast of the Abyssal Womb",
+            "type": "Link Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2000,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "references": {
+              "cards": [
+                159450
+              ]
+            },
+            "desc": "1 \"Newborn Aberration\"\nYou can only use the ② effect of \"Broodbeast of the Abyssal Womb\" once per turn.\n① Gains ATK equal to the original Level of the \"Newborn Aberration\" used as its Link Material x 150. If a \"Newborn Aberration\" with original Level 6 was used as its Link Material, once per turn, this card cannot be destroyed by battle or card effects.\n② During your Main Phase: You can target 1 face-up monster your opponent controls; until the end of this turn, it loses ATK equal to the original Level of the \"Newborn Aberration\" used as this card's Link Material x 150.",
+            "abilities": []
+          },
+          {
+            "id": 59454,
+            "eraocgId": 59454,
+            "name": "Warden of the Abyssal Womb",
+            "type": "XYZ Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2500,
+            "def": 3000,
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "Once per turn, you can Xyz Summon \"Warden of the Abyssal Womb\" by using 1 face-up non-Token \"Abyssal Womb\" monster you control as material. You can only use the ② effect of \"Warden of the Abyssal Womb\" once per turn.\n① If this card is Xyz Summoned: Add 1 \"Abyssal Womb\" Spell/Trap from your Deck to your hand.\n② If a monster is temporarily banished by your \"Abyssal Womb\" card's effect: You can add 1 \"Abyssal Womb\" card from your GY to your hand.\n③ While you have a monster temporarily banished by your \"Abyssal Womb\" card's effect, this card cannot be destroyed by card effects.",
+            "abilities": []
+          },
+          {
+            "id": 59455,
+            "eraocgId": 59455,
+            "name": "Mother Within the Abyssal Womb",
+            "type": "Link Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "generatedCards": [
+              159451
+            ],
+            "references": {
+              "cards": [
+                159450,
+                159451
+              ]
+            },
+            "desc": "1 \"Newborn Aberration\" + 1 Female monster\nYou can only use the ③ effect of \"Mother Within the Abyssal Womb\" once per turn.\n① Gains ATK equal to the original Level of the \"Newborn Aberration\" used as its Link Material x 250.\n② If this card is Link Summoned: You can apply the following effects in sequence, based on the original Level of the \"Newborn Aberration\" used as its Link Material (skip any that cannot be applied).\n● 2+: Add 1 \"Abyssal Womb\" card from your Deck or GY to your hand.\n● 4+: Banish 1 card your opponent controls.\n● 6: Draw 1 card.\n③ During your Main Phase: You can temporarily banish 1 other face-up Female monster you control; it returns to its original owner's field during your 2nd Standby Phase after this, and if its original gender is Female, Special Summon 1 \"Weaned Aberration\" Token (Fiend/DARK/Level 4/ATK 1400/DEF 1400) in Attack Position.",
+            "abilities": []
+          },
+          {
+            "id": 59456,
+            "eraocgId": 59456,
+            "name": "Mimic of the Abyssal Womb",
+            "type": "Effect Monster",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 500,
+            "def": 1150,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "references": {
+              "cards": [
+                179450
+              ]
+            },
+            "desc": "You can only Special Summon \"Mimic of the Abyssal Womb\" once per turn by the ① procedure, and you can only use each of its ② and ③ effects once per turn.\n① If you control no monsters, or if you have a monster temporarily banished by your \"Abyssal Womb\" card's effect or a face-up \"Guest of the Abyssal Womb\" in your Spell & Trap Zone, you can Special Summon this card (from your hand) in Attack Position.\n② If this card is Normal or Special Summoned: You can add 1 of your banished \"Abyssal Womb\" monsters to your hand (except a monster currently temporarily banished by an \"Abyssal Womb\" card's effect).\n③ If an \"Abyssal Womb\" monster or Female monster you control (other than \"Mimic of the Abyssal Womb\") is sent to the GY or banished while this card is in your GY: You can Special Summon this card.\n④ Once per turn, each non-\"Abyssal Womb\" Female monster and each \"Abyssal Womb\" Continuous Spell you control cannot be destroyed by battle or card effects.",
+            "abilities": []
+          },
+          {
+            "id": 79450,
+            "eraocgId": 79450,
+            "name": "Gift from the Abyssal Womb",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "generatedCards": [
+              159450,
+              159451,
+              159452,
+              179450
+            ],
+            "references": {
+              "cards": [
+                159450,
+                159451,
+                159452,
+                179450
+              ]
+            },
+            "desc": "① Choose a number from 1 to 3 (not exceeding the number of cards in your Deck) and apply 1 of the following effects, then excavate that many cards from the top of your Deck, add 1 excavated \"Abyssal Womb\" card to your hand, and send the rest to the GY.\n● Temporarily banish 1 face-up Female monster you control; it returns to its original owner's field during your Nth Standby Phase after this (N = chosen number), and if its original gender is Female, Special Summon 1 corresponding Token in Attack Position (1: \"Newborn Aberration\", 2: \"Weaned Aberration\", 3: \"Fledgling Aberration\").\n● If you are a Female duelist, have an open Spell & Trap Zone, and do not control \"Guest of the Abyssal Womb\": Place 1 \"Guest of the Abyssal Womb\" face-up in your Spell & Trap Zone as a Continuous Spell with N Womb-Return Counters.",
+            "abilities": []
+          },
+          {
+            "id": 79451,
+            "eraocgId": 79451,
+            "name": "Farewell of the Abyssal Womb",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "desc": "You can only use the ② effect of \"Farewell of the Abyssal Womb\" once per turn.\n① Choose 1 monster temporarily banished by your \"Abyssal Womb\" card's effect; Special Summon it to its original owner's field.\n② During either player's turn (Quick Effect): You can banish this card from your GY; add 1 \"Abyssal Womb\" card or Female monster from your GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 99450,
+            "eraocgId": 99450,
+            "name": "Yell from the Abyssal Womb",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "generatedCards": [
+              159451
+            ],
+            "references": {
+              "cards": [
+                159451,
+                179450
+              ]
+            },
+            "desc": "① When an opponent's monster declares an attack: Halve the ATK of all face-up monsters your opponent controls until the end of this turn, then reduce the remaining Standby Phase count by 1 for each monster temporarily banished by your \"Abyssal Womb\" card effects that has 2 or more remaining, and remove 1 Womb-Return Counter from any face-up \"Guest of the Abyssal Womb\" in your Spell & Trap Zone with 2 or more Counters.\n② During either player's turn (Quick Effect): You can banish this card from your GY; temporarily banish 1 face-up Female monster you control; it returns to its original owner's field during your 2nd Standby Phase after this, and if its original gender is Female, Special Summon 1 \"Weaned Aberration\" Token (Fiend/DARK/Level 4/ATK 1400/DEF 1400) in Attack Position.",
+            "abilities": []
+          },
+          {
+            "id": 99451,
+            "eraocgId": 99451,
+            "name": "Lullaby of the Abyssal Womb",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "desc": "① Once per turn, during your End Phase, if you have 2 or more monsters temporarily banished by your \"Abyssal Womb\" card effects: Draw 1 card.\n② Face-up monsters your opponent controls lose 400 ATK for each non-\"Abyssal Womb\" monster and 100 ATK for each \"Abyssal Womb\" monster temporarily banished by your \"Abyssal Womb\" card effects.\n③ Face-up \"Abyssal Womb\" monsters you control gain 300 DEF for each non-\"Abyssal Womb\" monster and 100 DEF for each \"Abyssal Womb\" monster temporarily banished by your \"Abyssal Womb\" card effects.",
+            "abilities": []
+          },
+          {
+            "id": 99452,
+            "eraocgId": 99452,
+            "name": "Shelter of the Abyssal Womb",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "generatedCards": [
+              159451,
+              179450
+            ],
+            "references": {
+              "cards": [
+                159451,
+                179450
+              ]
+            },
+            "desc": "① Activate 1 of the following effects; if you banish a monster or place \"Guest of the Abyssal Womb\", you cannot Special Summon monsters from the Extra Deck until the end of your next turn, except \"Abyssal Womb\" monsters.\n● When a face-up Female monster you control is targeted for an opponent's attack: Temporarily banish that monster (returns during your 2nd Standby Phase after this, summoning 1 \"Weaned Aberration\" Token if originally Female), negate the attack, and destroy the attacking monster.\n● When a monster on your opponent's field activates its effect: Temporarily banish 1 face-up Female monster you control (returns during your 2nd Standby Phase after this, summoning 1 \"Weaned Aberration\" Token if originally Female), negate the activation, and destroy it.\n● When an opponent's monster declares a direct attack, if you are a Female duelist, have an open Spell & Trap Zone, and do not control \"Guest of the Abyssal Womb\": Place 1 \"Guest of the Abyssal Womb\" face-up in your Spell & Trap Zone as a Continuous Spell with 2 Womb-Return Counters, then take 2000 damage, negate the attack, and destroy the attacking monster.",
+            "abilities": []
+          },
+          {
+            "id": 159450,
+            "eraocgId": 159450,
+            "name": "Newborn Aberration",
+            "type": "Token",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 700,
+            "def": 700,
+            "typeline": [
+              "Normal"
+            ],
+            "desc": "A newly born denizen of the Abyssal Womb that clings to the mother who birthed it. With its still-unformed body, it refuses to leave her feet.",
+            "abilities": []
+          },
+          {
+            "id": 159451,
+            "eraocgId": 159451,
+            "name": "Weaned Aberration",
+            "type": "Token",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1400,
+            "def": 1400,
+            "typeline": [
+              "Normal"
+            ],
+            "references": {
+              "cards": [
+                159450
+              ]
+            },
+            "desc": "(This card is always treated as \"Newborn Aberration\".)\nA denizen of the Abyssal Womb that has left its mother's side to walk on its own legs. Whenever it encounters something unfamiliar, it strokes it over and over to be sure.",
+            "abilities": []
+          },
+          {
+            "id": 159452,
+            "eraocgId": 159452,
+            "name": "Fledgling Aberration",
+            "type": "Token",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2100,
+            "def": 2100,
+            "typeline": [
+              "Normal"
+            ],
+            "references": {
+              "cards": [
+                159450
+              ]
+            },
+            "desc": "(This card is always treated as \"Newborn Aberration\".)\nA denizen of the Abyssal Womb that has spent ample time within and grown to maturity. Having learned to protect its mother, it stands silently before any who approach.",
+            "abilities": []
+          },
+          {
+            "id": 179450,
+            "eraocgId": 179450,
+            "name": "Guest of the Abyssal Womb",
+            "type": "Token",
+            "race": "Continuous",
+            "archetype": "WombPrison",
+            "tags": [
+              "WombPrison",
+              "E.R.A"
+            ],
+            "generatedCards": [
+              159450,
+              159451,
+              159452
+            ],
+            "references": {
+              "cards": [
+                159450,
+                159451,
+                159452
+              ]
+            },
+            "desc": "① While this card is face-up in your Spell & Trap Zone, your opponent cannot attack directly, and any battle damage you take is halved.\n② Your opponent cannot target this card with card effects.\n③ Once per turn, during your Standby Phase: If this card has a Womb-Return Counter, remove 1 Womb-Return Counter from it and take 1000 damage.\n④ After the above resolves (or during your Standby Phase if it already has 0 Womb-Return Counters), if this card has 0 Womb-Return Counters: Make this card vanish, then if you have an open Monster Zone, Special Summon 1 Token matching its initial Womb-Return Counter count (1: \"Newborn Aberration\", 2: \"Weaned Aberration\", 3: \"Fledgling Aberration\") in Attack Position, and draw 1 card.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "Cards": {
+    "modules": {
+      "EraWakuranma": {
+        "order": 384,
+        "data": [
+          {
+            "id": 40070,
+            "eraocgId": 40070,
+            "name": "Wakuranma Myrmeleo",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 800,
+            "def": 2000,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1372
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Trap Hole\" or \"Honey Hole\" Normal Trap from your Deck to your hand.\n② During either player's turn, while this card is in Attack Position (Quick Effect): You can target 1 Spell/Trap your opponent controls; destroy it, and change this card to Defense Position.\n③ When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).",
+            "abilities": []
+          },
+          {
+            "id": 40071,
+            "eraocgId": 40071,
+            "name": "Wakuranma Dionaea",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 850,
+            "def": 1950,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1375
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can Special Summon 1 \"Wakuranma\" monster from your GY in Defense Position, but its ATK/DEF become 0.\n② During either player's turn, while this card is in Attack Position (Quick Effect): You can target 1 other \"Wakuranma\" monster you control and 1 face-up monster your opponent controls; stamp both this card's and your targeted monster's Insect Marks onto that opponent's monster, and change this card to Defense Position.\n③ When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).",
+            "abilities": []
+          },
+          {
+            "id": 40072,
+            "eraocgId": 40072,
+            "name": "Wakuranma Mantis",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 750,
+            "def": 2050,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1376
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Wakuranma\" monster from your Deck to your hand.\n② During either player's turn, while this card is in Attack Position (Quick Effect): You can target 1 \"Wakuranma\" monster you control; return it to the hand, change this card to Defense Position, then you can Special Summon 1 \"Wakuranma\" monster from your hand, except \"Wakuranma Mantis\".\n③ When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).",
+            "abilities": []
+          },
+          {
+            "id": 40073,
+            "eraocgId": 40073,
+            "name": "Wakuranma Arachnocampa",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 650,
+            "def": 2150,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1382
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① During either player's turn, if you control a \"Wakuranma\" monster (Quick Effect): You can Special Summon this card from your hand (or from your GY if your opponent controls a monster with 4 or more Insect Marks).\n② While this card is in Attack Position, your opponent cannot activate monster effects in the GY.\n③ When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).",
+            "abilities": []
+          },
+          {
+            "id": 40074,
+            "eraocgId": 40074,
+            "name": "Wakuranma Pudica",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 450,
+            "def": 2350,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1381
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① During either player's turn, if this card is in your hand (Quick Effect): You can target 1 face-up monster your opponent controls; Special Summon this card, and stamp this card's Insect Mark onto that monster.\n② While this card is in Attack Position, monsters your opponent controls with \"Wakuranma Pudica\"'s Insect Mark cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon.\n③ When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).",
+            "abilities": []
+          },
+          {
+            "id": 40075,
+            "eraocgId": 40075,
+            "name": "Wakuranma Sera",
+            "type": "Link Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "atk": 400,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1370
+            ],
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 non-Link \"Traptrix\" or \"Wakuranma\" monster\nYou can only use each of effects ①, ③, and ④ of this card's name once per turn.\n① If this card is Link Summoned: You can Special Summon 1 monster from your opponent's Deck to their field in Attack Position, and stamp this card's Insect Mark onto it.\n② While you control another \"Wakuranma\" monster, your opponent's monsters cannot target this card for attacks.\n③ If your opponent Normal or Special Summons a monster(s): You can Tribute this card; Special Summon 1 \"Wakuranma\" monster from your Deck, and stamp the Summoned monster's Insect Mark onto that opponent's monster.\n④ At the end of the Damage Step, if this card is in your GY and an opponent's monster attacked without any \"Wakuranma\" monster leaving your field during that battle: You can either Special Summon this card, or return it to the Extra Deck and then Set 1 \"Trap Hole\" or \"Honey Hole\" Normal Trap from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 40076,
+            "eraocgId": 40076,
+            "name": "Wakuranma Rafflesia",
+            "type": "XYZ Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 150,
+            "def": 2650,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1371
+            ],
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2+ Level 4 \"Traptrix\" or \"Wakuranma\" monsters\nYou can only use effect ③ of this card's name once per turn.\n① Opponent's monsters with an Insect Mark are changed to Attack Position and lose 200 ATK for each Insect Mark type they have.\n② While this card has Xyz Material, it is unaffected by opponent's card effects. Outside the Battle Phase, other \"Wakuranma\" monsters you control cannot be targeted or destroyed by opponent's card effects.\n③ During your opponent's turn (Quick Effect): You can detach 1 material from this card; stamp this card's Insect Mark onto all face-up monsters your opponent controls, and this turn, opponent's monsters with an Insect Mark must attack if able.\n④ When this card is targeted for an attack: You can detach 1 material from this card; the attacking monster loses ATK equal to the total ATK of \"Wakuranma\" monsters you control, stamp this card's Insect Mark onto it, and change this card to Defense Position (if the attacker is Male or Futanari with ATK exceeding this card's DEF plus that total ATK, equip this card to it as Meat Armor instead and set all your \"Wakuranma\" monsters' ATK/DEF to 0).",
+            "abilities": []
+          },
+          {
+            "id": 40077,
+            "eraocgId": 40077,
+            "name": "Wakuranma Pinguicula",
+            "type": "XYZ Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1250,
+            "def": 1550,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1385
+            ],
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2+ Level 4 \"Traptrix\" or \"Wakuranma\" monsters\nOnce per turn, if your opponent controls a monster with 4 or more Insect Marks, you can also Xyz Summon \"Wakuranma Pinguicula\" by using 1 \"Wakuranma\" monster you control as material. You can only use each of effects ② and ③ of this card's name once per turn.\n① During your opponent's turn, gains ATK/DEF equal to the highest DEF among other monsters you control.\n② During your opponent's turn (Quick Effect): You can choose 1 face-up monster your opponent controls; stamp random unowned Insect Marks onto it up to this card's Xyz Materials, then apply effects based on its total Insect Marks (4+: reduce its Level by its Insect Marks and you can change 1 \"Wakuranma\" monster you control to Attack Position; 8+: it becomes Plant and its effects are negated; 12+: it loses its original name/archetype identity and cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon).\n③ During your End Phase: You can choose 1 face-up monster your opponent controls; stamp this card's Insect Mark onto it, attach Xyz Materials to this card equal to its Insect Marks, and if it is an Xyz Monster, detach all its materials.",
+            "abilities": []
+          },
+          {
+            "id": 40078,
+            "eraocgId": 40078,
+            "name": "Wakuranma Atypus",
+            "type": "Link Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "EARTH",
+            "linkRating": 3,
+            "linkMarkers": 42,
+            "atk": 900,
+            "eraGender": "Futanari",
+            "eraSourceLinks": [
+              1384
+            ],
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3
+            },
+            "desc": "2+ monsters, including a \"Traptrix\" or \"Wakuranma\" monster\nYou can only use each of effects ③ and ④ of this card's name once per turn.\n① Opponent's monsters with \"Wakuranma Atypus\"'s Insect Mark cannot be destroyed by battle. Negate the effects of opponent's monsters with 0 ATK or 4 or more Insect Marks.\n② Gains 200 ATK for each Insect Mark across all opponent's monsters. If all monsters your opponent controls have an Insect Mark, this card can attack directly (when it declares a direct attack with ATK greater than or equal to your opponent's LP, you win the Duel).\n③ During either player's turn (Quick Effect): You can target 1 face-up monster your opponent controls; stamp this card's Insect Mark onto it, and its ATK/DEF become 0.\n④ When this card battles an opponent's monster: You can equip that monster to this card, and this card gains 200 ATK for each Insect Mark that monster had.",
+            "abilities": []
+          },
+          {
+            "id": 40079,
+            "eraocgId": 40079,
+            "name": "Wakuranma Allomerus",
+            "type": "XYZ Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1100,
+            "def": 1700,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1377
+            ],
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2+ Level 4 \"Traptrix\" or \"Wakuranma\" monsters\nOnce per turn, if your opponent controls a monster with 4 or more Insect Marks, you can also Xyz Summon \"Wakuranma Allomerus\" by using 1 \"Wakuranma\" monster you control as material. You can only use 1 of effects ② and ④ of this card's name per turn, and only once that turn.\n① Gains 400 ATK for each Xyz Material attached to this card.\n② During either player's turn (Quick Effect): You can Tribute this card; take control of 1 face-up monster your opponent controls until the End Phase (if it has 4+ Insect Marks or \"Wakuranma Allomerus\"'s Insect Mark, take control of it permanently and it is also treated as a \"Wakuranma\" monster).\n③ If your opponent Normal or Special Summons a monster(s): You can detach 1 material from this card; stamp this card's Insect Mark onto that monster.\n④ During your Main Phase, if this card is in your GY: You can target 1 face-up monster you control; Special Summon this card, and if that target has an Insect Mark, banish it face-down and attach Xyz Materials to this card equal to its Insect Marks.",
+            "abilities": []
+          },
+          {
+            "id": 40080,
+            "eraocgId": 40080,
+            "name": "Wakuranma Cularia",
+            "type": "Link Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "atk": 900,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1380
+            ],
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including a \"Traptrix\" or \"Wakuranma\" monster\nYou can only use each of effects ①, ②, and ③ of this card's name once per turn.\n① If this card is Link Summoned: You can Special Summon 1 monster from your opponent's GY or banishment to their field in Attack Position (its effects are negated and stamp 4 random Insect Marks onto it), then you can add to your hand or Special Summon 1 \"Wakuranma\" monster from your GY.\n② During your opponent's turn (Quick Effect): You can target 1 face-up monster your opponent controls; it can make 1 additional attack this turn, and stamp this card's Insect Mark onto it.\n③ When this card is targeted for an attack: You can target 1 face-up monster your opponent controls; if it has 4 or more Insect Marks, this card cannot be destroyed by battle this turn, gains ATK equal to that target's ATK until the end of this turn, and stamp this card's Insect Mark onto that target (and the attacking monster if different).\n④ At the end of the Damage Step, if an opponent's monster attacked without any \"Wakuranma\" monster leaving your field during that battle: Stamp 1 random unowned Insect Mark onto the attacking monster.",
+            "abilities": []
+          },
+          {
+            "id": 40081,
+            "eraocgId": 40081,
+            "name": "Wakuranma Genlisea",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 600,
+            "def": 2200,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1378
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can Set 1 \"Wakuranma\" Spell or 1 \"Trap Hole\" or \"Honey Hole\" Normal Trap directly from your Deck or GY.\n② If you activate a \"Wakuranma\" Spell or a Normal Trap while this card is in Attack Position: You can banish 1 monster your opponent controls until the End Phase, and change this card to Defense Position.\n③ When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).",
+            "abilities": []
+          },
+          {
+            "id": 40083,
+            "eraocgId": 40083,
+            "name": "Wakuranma Vesiculo",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 700,
+            "def": 2100,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1379
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ③ of this card's name once per turn.\n① During your Main Phase: You can discard 1 other \"Wakuranma\" monster or 1 \"Trap Hole\" or \"Honey Hole\" Normal Trap; Special Summon this card from your hand, then send 1 \"Wakuranma\" monster from your Deck to the GY, except \"Wakuranma Vesiculo\".\n② When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).\n③ During your opponent's turn (Quick Effect): You can shuffle this card from your GY and any number of face-up \"Wakuranma\" monsters from your field and/or GY into the Deck; Special Summon 1 \"Wakuranma\" Xyz or Link Monster from your Extra Deck (if Xyz, attach Xyz Materials equal to the additional monsters shuffled; if Link and total shuffled is less than its Link Rating, its effects are negated).",
+            "abilities": []
+          },
+          {
+            "id": 40084,
+            "eraocgId": 40084,
+            "name": "Wakuranma Nepenthes",
+            "type": "Effect Monster",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 400,
+            "def": 2400,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1373
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ③ of this card's name once per turn.\n① When a monster on your opponent's field activates its effect while this card is in Attack Position (Quick Effect): You can negate the activation, change this card to Defense Position, and if that monster had an Insect Mark, you can equip it to this card (gaining DEF equal to its original DEF), or if you do not, stamp this card's Insect Mark onto it and negate its effects.\n② When this Attack Position card is targeted for an attack by an opponent's monster: You can stamp this card's Insect Mark onto the attacking monster and change this card to Defense Position (if the attacker is Male or Futanari with ATK greater than this card's DEF, equip this card to it as Meat Armor giving +ATK equal to this card's ATK instead).\n③ If your opponent Normal or Special Summons a monster(s) while this card is in your GY: You can Special Summon this card, and stamp this card's Insect Mark onto that monster.",
+            "abilities": []
+          },
+          {
+            "id": 77510,
+            "eraocgId": 77510,
+            "name": "Wakuranma Hunting Ground",
+            "type": "Spell Card",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only control 1 \"Wakuranma Hunting Ground\". You can only use each of effects ① and ③ of this card's name once per turn.\n① When this card is activated: You can add 1 \"Wakuranma\" monster from your Deck to your hand.\n② \"Wakuranma\" monsters you control are unaffected by opponent's Trap effects.\n③ During the End Phase: You can choose 1 face-up monster your opponent controls and 1 \"Wakuranma\" Xyz Monster you control; stamp the Insect Marks of all \"Wakuranma\" monsters you control onto that opponent's monster, then if it has 4 or more Insect Marks, you can attach it to that Xyz Monster as material.",
+            "abilities": []
+          },
+          {
+            "id": 77511,
+            "eraocgId": 77511,
+            "name": "Wakuranma Baited Jaws",
+            "type": "Spell Card",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Wakuranma Baited Jaws\" per turn.\n① You can also discard 1 \"Wakuranma\" monster when activating this card. Your opponent Special Summons 1 monster from their Deck, then you can add 1 \"Trap Hole\" or \"Honey Hole\" Normal Trap from your Deck to your hand. If you discarded a \"Wakuranma\" monster, the monster Special Summoned by your opponent has its effects negated until the end of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 77512,
+            "eraocgId": 77512,
+            "name": "Wakuranma Curtained Love Nest",
+            "type": "Spell Card",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "Your opponent cannot activate cards or effects in response to this card's activation.\n① Target any number of \"Wakuranma\" monsters you control with different names; stamp all their Insect Marks onto all monsters your opponent controls, set the DEF of your targeted non-Link monsters to 0, and all opponent's monsters lose ATK equal to the total DEF of those targeted monsters (Defense Position monsters contribute half their DEF), and negate the effects of any opponent's monster whose ATK becomes 0 by this effect (if your opponent controls a Male or Futanari monster whose ATK exceeds that total DEF, equip all your targeted monsters to the leftmost such monster as Meat Armor instead).",
+            "abilities": []
+          },
+          {
+            "id": 99070,
+            "eraocgId": 99070,
+            "name": "Bewildering Honey Hole",
+            "type": "Trap Card",
+            "archetype": "HoneyHole",
+            "tags": [
+              "HoneyHole",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn. If you control no monsters, or only \"Wakuranma\" monsters, you can activate this card from your hand.\n① Special Summon 1 \"Wakuranma\" monster from your Deck, but its ATK/DEF become 0.\n② During either player's turn (Quick Effect): You can banish this card from your GY; return 1 \"Wakuranma\" monster you control to the hand, and Special Summon 1 \"Wakuranma\" monster from your GY.",
+            "abilities": []
+          },
+          {
+            "id": 99071,
+            "eraocgId": 99071,
+            "name": "Lure of the Honey Hole",
+            "type": "Trap Card",
+            "archetype": "HoneyHole",
+            "tags": [
+              "HoneyHole",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "① Choose 1 \"Wakuranma\" monster you control and 1 face-up monster your opponent controls; that opponent's monster loses ATK equal to your monster's DEF, and stamp your monster's Insect Mark onto it.\n② During either player's turn (Quick Effect): You can banish this card from your GY, then choose 1 face-up monster your opponent controls and 1 \"Wakuranma\" monster you control; if that opponent's monster has an Insect Mark, your chosen monster cannot be destroyed by battle this turn.",
+            "abilities": []
+          },
+          {
+            "id": 99072,
+            "eraocgId": 99072,
+            "name": "Lewd-Coated Honey Hole",
+            "type": "Trap Card",
+            "archetype": "HoneyHole",
+            "tags": [
+              "HoneyHole",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only control 1 face-up \"Lewd-Coated Honey Hole\". You can only use each of effects ① and ② of this card's name once per turn.\n① If you have a \"Wakuranma\" monster in your GY: Target 1 face-up monster your opponent controls; capture it (banish it) and keep this card face-up in your Spell & Trap Zone.\n② While this card is face-up and holds a captured monster, if you have a \"Wakuranma\" monster in your GY (Quick Effect): Special Summon that captured monster to either player's field, stamp the Insect Marks of all \"Wakuranma\" monsters in your GY onto it, then send this card to the GY (or if it has 4 or more Insect Marks, you can Set this card face-down instead).\n③ If you have no \"Wakuranma\" monsters in your GY or no captured monster while this card is face-up, destroy it.",
+            "abilities": []
+          },
+          {
+            "id": 99073,
+            "eraocgId": 99073,
+            "name": "Wakuranma Holeutea",
+            "type": "Trap Card",
+            "archetype": "Wakuranma",
+            "tags": [
+              "Wakuranma",
+              "HoneyHole",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1383
+            ],
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn. You can activate this card the turn it was Set, by discarding 1 \"Wakuranma\" monster or 1 \"Trap Hole\" or \"Honey Hole\" Normal Trap.\n① Special Summon this card in Defense Position as a Normal Monster (Plant/EARTH/Level 4/ATK 200/DEF 2600; NOT treated as a Trap), then, immediately after this effect resolves, you can Xyz or Link Summon 1 \"Wakuranma\" monster using monsters you control.\n② During either player's turn (Quick Effect): You can banish this card from your GY; Special Summon 1 \"Wakuranma\" monster from your GY, then you can stamp that Summoned monster's Insect Mark onto 1 face-up monster your opponent controls.",
+            "abilities": []
+          },
+          {
+            "id": 99074,
+            "eraocgId": 99074,
+            "name": "Infatuating Honey Hole",
+            "type": "Trap Card",
+            "archetype": "HoneyHole",
+            "tags": [
+              "HoneyHole",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use effect ① of this card's name once per turn.\n① Target up to 2 face-up non-Link monsters on the field with different names; until the end of this turn, switch their ATK and DEF, and change them to Attack Position.\n② When a \"Wakuranma\" monster you control is targeted for an attack: You can banish this card from your GY; change the attack target to 1 \"Wakuranma\" monster you control, and change that monster to Defense Position.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

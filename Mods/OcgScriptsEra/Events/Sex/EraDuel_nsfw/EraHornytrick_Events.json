@@ -1,0 +1,203 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59570_prank_f",
+        "_comment": "JP 59570_ハゥニィトリック・サキュバス.ERB L234-237 (リアクション効果 vs Female face-down monster). One PRINTFORML line (L235) + paired com_sex_eraduel_paired_caress (全身愛撫, intensity 300 -> 4 segments, repeat 12). Forced dream prank (comTags forced, doerTags rape, receiverTags raped); apSilent -> portraitFromAP on L235 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59570_ハゥニィトリック・サキュバス.ERB L234-237",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59570"]},{"parameters":["appendStringEquals","duelTrigger","prank_f"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":12,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L235","apFailureLabel":"L235","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L235"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L235","line":"ed_ht_59570_prank_f_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59570_prank_m",
+        "_comment": "JP 59570_ハゥニィトリック・サキュバス.ERB L239-242 (リアクション効果 vs Male/Futanari face-down monster). One PRINTFORML line (L240) + paired com_sex_P_cowgirl (逆レイプ, intensity 300 -> 4 segments, repeat 12; doer vagina, receiver penis). Forced dream prank (comTags forced, doerTags rape, receiverTags raped); apSilent -> portraitFromAP on L240 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59570_ハゥニィトリック・サキュバス.ERB L239-242",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59570"]},{"parameters":["appendStringEquals","duelTrigger","prank_m"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L240","apFailureLabel":"L240","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L240"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L240","line":"ed_ht_59570_prank_m_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59571_prank_f",
+        "_comment": "JP 59571_ハゥニィトリック・ウィッチ.ERB L233-236 (リアクション効果 vs Female face-down monster). Fixes upstream copy-paste NO_TO_CHARANUM(1360) to Witch (59571 / 1357) via duelSource. One PRINTFORML line (L234) + paired com_sex_finger_insert_V (指入れ, intensity 100 -> 2 segments, repeat 6; doer arm, receiver vagina). Forced dream prank; apSilent -> portraitFromAP on L234 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59571_ハゥニィトリック・ウィッチ.ERB L233-236",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59571"]},{"parameters":["appendStringEquals","duelTrigger","prank_f"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L234","apFailureLabel":"L234","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L234"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L234","line":"ed_ht_59571_prank_f_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59571_prank_m",
+        "_comment": "JP 59571_ハゥニィトリック・ウィッチ.ERB L238-241 (リアクション効果 vs Male/Futanari face-down monster). Fixes upstream copy-paste NO_TO_CHARANUM(1360) to Witch (59571 / 1357) via duelSource. One PRINTFORML line (L239) + paired com_sex_finger_P (手コキ, intensity 100 -> 2 segments, repeat 6; doer arm, receiver penis). Forced dream prank; apSilent -> portraitFromAP on L239 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59571_ハゥニィトリック・ウィッチ.ERB L238-241",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59571"]},{"parameters":["appendStringEquals","duelTrigger","prank_m"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_finger_P","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L239","apFailureLabel":"L239","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L239"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L239","line":"ed_ht_59571_prank_m_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59572_prank_f",
+        "_comment": "JP 59572_ハゥニィトリック・エンジェル.ERB L242-245 (リアクション効果 vs Female face-down monster). One PRINTFORML line (L243) + paired com_sex_legs_caress_C (Ｃ単発/foot clit play, intensity 100 -> 2 segments, repeat 6; doer leg/knee, receiver clit/vagina). Forced dream prank; apSilent -> portraitFromAP on L243 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59572_ハゥニィトリック・エンジェル.ERB L242-245",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59572"]},{"parameters":["appendStringEquals","duelTrigger","prank_f"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_legs_caress_C","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_legs_caress_C","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L243","apFailureLabel":"L243","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L243"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L243","line":"ed_ht_59572_prank_f_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59572_prank_m",
+        "_comment": "JP 59572_ハゥニィトリック・エンジェル.ERB L247-250 (リアクション効果 vs Male/Futanari face-down monster). One PRINTFORML line (L248) + paired com_sex_legs_P (足コキ, intensity 100 -> 2 segments, repeat 6; doer feet, receiver penis). Forced dream prank; apSilent -> portraitFromAP on L248 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59572_ハゥニィトリック・エンジェル.ERB L247-250",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59572"]},{"parameters":["appendStringEquals","duelTrigger","prank_m"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_legs_P","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_legs_P","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L248","apFailureLabel":"L248","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L248"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L248","line":"ed_ht_59572_prank_m_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59573_prank",
+        "_comment": "JP 59573_ハゥニィトリック・マリー.ERB L249-252 (リアクション効果 vs any gendered face-down monster). One PRINTFORML line (L250) + solo com_sex_eraduel_expose (晒しもの, intensity 100 -> 2 segments, repeat 6). Forced dream exposure (comTags forced, doerTags raped); apSilent -> portraitFromAP on L250 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59573_ハゥニィトリック・マリー.ERB L249-252",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59573"]},{"parameters":["appendStringEquals","duelTrigger","prank"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L250","apFailureLabel":"L250","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L250"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L250","line":"ed_ht_59573_prank_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59574_prank_f",
+        "_comment": "JP 59574_ハゥニィトリック・ゆきにゃんこ.ERB L218-222 (リアクション効果 vs Female face-down monster). One PRINTFORML line (L219) + paired com_sex_oral_B (Ｂ愛撫 x2 for Yuki-onna 1356 + Nekomusume 1358, combined intensity 120 -> 2 segments, repeat 6; doer mouth, receiver breast). Forced dream prank; apSilent -> portraitFromAP on L219 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59574_ハゥニィトリック・ゆきにゃんこ.ERB L218-222",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59574"]},{"parameters":["appendStringEquals","duelTrigger","prank_f"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_oral_B","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_B","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L219","apFailureLabel":"L219","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L219"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L219","line":"ed_ht_59574_prank_f_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59574_prank_m",
+        "_comment": "JP 59574_ハゥニィトリック・ゆきにゃんこ.ERB L224-228 (リアクション効果 vs Male/Futanari face-down monster). One PRINTFORML line (L225) + paired com_sex_oral_P_lick (受フェラ x2 for Yuki-onna 1356 + Nekomusume 1358, combined intensity 120 -> 2 segments, repeat 6; doer mouth, receiver penis). Forced dream prank; apSilent -> portraitFromAP on L225 -> FlushAPReport in completed.",
+        "_comment_eraocg": "59574_ハゥニィトリック・ゆきにゃんこ.ERB L224-228",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59574"]},{"parameters":["appendStringEquals","duelTrigger","prank_m"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_oral_P_lick","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P_lick","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L225","apFailureLabel":"L225","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L225"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L225","line":"ed_ht_59574_prank_m_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

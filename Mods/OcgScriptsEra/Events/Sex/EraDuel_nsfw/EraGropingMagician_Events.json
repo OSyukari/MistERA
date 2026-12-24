@@ -1,0 +1,424 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39690_grope",
+        "_comment_eraocg": "JP 39690_ＯＭもみもみハンド.ERB L174-175 (② Quick Effect, Ｂ単発 1000).",
+        "_comment": "Autonomous disembodied hand groping target's breasts. Solo COM_MadMachine com_sex_eraduel_breast_toy (intensity 1000 -> 5 segs / repeat 15), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39690"]},{"parameters":["appendStringEquals","duelTrigger","grope"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":15,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39690_grope_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39690_equip",
+        "_comment_eraocg": "JP 39690_ＯＭもみもみハンド.ERB L205-206 (③ GY equip, Ｂ単発 10).",
+        "_comment": "Autonomous hand latches onto target's chest. Solo com_sex_eraduel_breast_toy (intensity 10 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39690"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39690_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39690_attack_stop",
+        "_comment_eraocg": "JP 39690_ＯＭもみもみハンド.ERB L224-226 (④ attack-negate trigger, Ｂ単発 1000).",
+        "_comment": "Equipped hand violently kneads target's breasts on attack declaration. Solo com_sex_eraduel_breast_toy (intensity 1000 -> 5 segs / repeat 15), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39690"]},{"parameters":["appendStringEquals","duelTrigger","attack_stop"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":15,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39690_attack_stop_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39690_battle",
+        "_comment_eraocg": "JP 39690_ＯＭもみもみハンド.ERB L246-247 (攻撃後強制誘発 vs monster, Ｂ単発 200).",
+        "_comment": "After-battle breast squeeze against opposing monster. Solo com_sex_eraduel_breast_toy (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39690"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39690_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39690_battle_direct",
+        "_comment_eraocg": "JP 39690_ＯＭもみもみハンド.ERB L241-242 (攻撃後強制誘発 direct attack on opponent duelist, Ｂ単発 200).",
+        "_comment": "After-direct-attack breast squeeze against opposing duelist (duelOpponent). Solo com_sex_eraduel_breast_toy (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39690"]},{"parameters":["appendStringEquals","duelTrigger","battle_direct"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39690_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39690_reaction",
+        "_comment_eraocg": "JP 39690_ＯＭもみもみハンド.ERB L261-262 (リアクション効果 while equipped, Ｂ単発 50).",
+        "_comment": "Ongoing breast kneading while equipped. Solo com_sex_eraduel_breast_toy (intensity 50 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39690"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39690_reaction_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39691_grope",
+        "_comment_eraocg": "JP 39691_ＯＭずぽずぽフィンガー.ERB L171-172 (② Quick Effect, 指入れ 1000).",
+        "_comment": "Autonomous disembodied fingers thrusting into target's vagina. Solo com_sex_eraduel_vaginal_assault (intensity 1000 -> 5 segs / repeat 15), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39691"]},{"parameters":["appendStringEquals","duelTrigger","grope"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39691_grope_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39691_equip",
+        "_comment_eraocg": "JP 39691_ＯＭずぽずぽフィンガー.ERB L202-203 (③ GY equip, 指入れ 10).",
+        "_comment": "Autonomous fingers latch onto target's crotch and stir inside vagina. Solo com_sex_eraduel_vaginal_assault (intensity 10 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39691"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39691_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39691_battle",
+        "_comment_eraocg": "JP 39691_ＯＭずぽずぽフィンガー.ERB L222-223 (攻撃後強制誘発 vs monster, 指入れ 200).",
+        "_comment": "After-battle vaginal fingering against opposing female monster. Solo com_sex_eraduel_vaginal_assault (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39691"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39691_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39691_battle_direct",
+        "_comment_eraocg": "JP 39691_ＯＭずぽずぽフィンガー.ERB L217-218 (攻撃後強制誘発 direct attack on female opponent duelist, 指入れ 200).",
+        "_comment": "After-direct-attack vaginal fingering against opposing female duelist (duelOpponent). Solo com_sex_eraduel_vaginal_assault (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39691"]},{"parameters":["appendStringEquals","duelTrigger","battle_direct"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39691_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39691_reaction",
+        "_comment_eraocg": "JP 39691_ＯＭずぽずぽフィンガー.ERB L243-244 (リアクション効果 while equipped, 指入れ 50).",
+        "_comment": "Ongoing vaginal fingering while equipped. Solo com_sex_eraduel_vaginal_assault (intensity 50 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39691"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39691_reaction_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39692_grope",
+        "_comment_eraocg": "JP 39692_ＯＭぶちゅぶちゅリップ.ERB L169-170 (② Quick Effect, ディープキス 1000).",
+        "_comment": "Autonomous disembodied lips forcing a deep kiss on target. Solo com_sex_eraduel_mouth_toy (intensity 1000 -> 5 segs / repeat 15), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39692"]},{"parameters":["appendStringEquals","duelTrigger","grope"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":15,"forceAccept":true,"autoUndress":false,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39692_grope_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39692_equip",
+        "_comment_eraocg": "JP 39692_ＯＭぶちゅぶちゅリップ.ERB L200-201 (③ GY equip, ディープキス 10).",
+        "_comment": "Autonomous lips latch onto target's lips. Solo com_sex_eraduel_mouth_toy (intensity 10 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39692"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":3,"forceAccept":true,"autoUndress":false,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39692_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39692_battle",
+        "_comment_eraocg": "JP 39692_ＯＭぶちゅぶちゅリップ.ERB L220-221 (攻撃後強制誘発 vs monster, ディープキス 200).",
+        "_comment": "After-battle mouth suction against opposing gendered monster. Solo com_sex_eraduel_mouth_toy (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39692"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":9,"forceAccept":true,"autoUndress":false,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39692_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39692_battle_direct",
+        "_comment_eraocg": "JP 39692_ＯＭぶちゅぶちゅリップ.ERB L215-216 (攻撃後強制誘発 direct attack on opponent duelist, ディープキス 200).",
+        "_comment": "After-direct-attack mouth suction against opposing duelist (duelOpponent). Solo com_sex_eraduel_mouth_toy (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39692"]},{"parameters":["appendStringEquals","duelTrigger","battle_direct"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":9,"forceAccept":true,"autoUndress":false,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39692_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39692_reaction",
+        "_comment_eraocg": "JP 39692_ＯＭぶちゅぶちゅリップ.ERB L241-242 (リアクション効果 while equipped, ディープキス 50).",
+        "_comment": "Ongoing lip suction while equipped. Solo com_sex_eraduel_mouth_toy (intensity 50 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39692"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":3,"forceAccept":true,"autoUndress":false,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39692_reaction_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39693_grope",
+        "_comment_eraocg": "JP 39693_ＯＭぐにぐにフィンガー.ERB L177-178 (② Quick Effect, アナル解し 1000).",
+        "_comment": "Autonomous disembodied fingers loosening target's anus. Solo com_sex_eraduel_anal_loosen (intensity 1000 -> 5 segs / repeat 15), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39693"]},{"parameters":["appendStringEquals","duelTrigger","grope"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":15,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39693_grope_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39693_equip",
+        "_comment_eraocg": "JP 39693_ＯＭぐにぐにフィンガー.ERB L218-219 (③ GY equip, アナル解し 10; bypasses dead JP L214 LOCAL==10000102 guard).",
+        "_comment": "Autonomous fingers latch onto target's rear. Solo com_sex_eraduel_anal_loosen (intensity 10 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39693"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39693_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39693_attack_stop",
+        "_comment_eraocg": "JP 39693_ＯＭぐにぐにフィンガー.ERB L236-238 (④ attack-stop Defense Position trigger, アナル解し 1000).",
+        "_comment": "Equipped fingers violently stimulate target's anus on attack declaration. Solo com_sex_eraduel_anal_loosen (intensity 1000 -> 5 segs / repeat 15), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39693"]},{"parameters":["appendStringEquals","duelTrigger","attack_stop"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":15,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39693_attack_stop_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39693_battle",
+        "_comment_eraocg": "JP 39693_ＯＭぐにぐにフィンガー.ERB L252-253 (攻撃後強制誘発 vs monster, アナル解し 200).",
+        "_comment": "After-battle anal loosening against opposing gendered monster. Solo com_sex_eraduel_anal_loosen (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39693"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39693_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39693_battle_direct",
+        "_comment_eraocg": "JP 39693_ＯＭぐにぐにフィンガー.ERB L247-248 (攻撃後強制誘発 direct attack on opponent duelist, アナル解し 200).",
+        "_comment": "After-direct-attack anal loosening against opposing duelist (duelOpponent). Solo com_sex_eraduel_anal_loosen (intensity 200 -> 3 segs / repeat 9), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39693"]},{"parameters":["appendStringEquals","duelTrigger","battle_direct"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39693_battle_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39693_reaction",
+        "_comment_eraocg": "JP 39693_ＯＭぐにぐにフィンガー.ERB L271-272 (リアクション効果 while equipped, アナル解し 50).",
+        "_comment": "Ongoing anal loosening while equipped. Solo com_sex_eraduel_anal_loosen (intensity 50 -> 1 seg / repeat 3), forced/raped, silent AP portrait binding.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39693"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"desc_0","apFailureLabel":"desc_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc_0","line":"ed_39693_reaction_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

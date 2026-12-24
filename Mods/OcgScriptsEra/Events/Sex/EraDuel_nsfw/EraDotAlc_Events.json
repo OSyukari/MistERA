@@ -1,0 +1,332 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59870_equip",
+        "_comment": "DA-01 (JP 59870 L184-190). Lacrima.alc GY Quick Effect equips an E.R.A Equip Spell to a female monster; forced silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "59870_ラクリモーサ.alc.ERB L184-190",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59870"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_59870_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59871_glass_dress",
+        "_comment": "DA-01 (JP 59871 L207-213). Sandrion.alc generates Glass Dress and equips it to a female monster; forced silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "59871_サンドリヨン.alc.ERB L207-213",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59871"]},{"parameters":["appendStringEquals","duelTrigger","glass_dress"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_59871_glass_dress_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59872_equip",
+        "_comment": "DA-01 (JP 59872 L219-225). Isolde.alc Quick Effect equips an E.R.A Equip Spell from hand; forced silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "59872_イゾルデ.alc.ERB L219-225",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59872"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_59872_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59873_equip",
+        "_comment": "DA-01 (JP 59873 L191-197). Arahime.alc Quick Effect equips an E.R.A Equip Spell from GY; forced silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "59873_アラヒメ.alc.ERB L191-197",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59873"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_59873_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79921_equip_affinity",
+        "_comment": "DA-01 (JP 79921 L199-203). Dragonmaid or .alc monster willingly wears Maid Outfit.alc; silent solo com_sex_eraduel_expose (晒しもの 50 -> 1 seg / repeat 3; permissions skip) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79921_メイド服.alc.ERB L199-203",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79921"]},{"parameters":["appendStringEquals","duelTrigger","equip_affinity"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79921_equip_affinity_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79921_equip",
+        "_comment": "DA-01 (JP 79921 L204-210). Non-affinity female forced into Maid Outfit.alc; silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before 2-step narration (L206 PRINTFORMW -> L207 PRINTFORML) with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79921_メイド服.alc.ERB L204-210",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79921"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79921_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_79921_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79921_serve",
+        "_comment": "DA-01 (JP 79921 L225-231). Maid Outfit.alc steals control at Battle Phase start; silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79921_メイド服.alc.ERB L225-231",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79921"]},{"parameters":["appendStringEquals","duelTrigger","serve"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79921_serve_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79922_equip_affinity",
+        "_comment": "DA-01 (JP 79922 L134-138). Holstein or .alc monster willingly wears Cow-Print Bikini.alc; silent solo com_sex_eraduel_expose (晒しもの 50 -> 1 seg / repeat 3; permissions skip) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79922_牛柄ビキニ.alc.ERB L134-138",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79922"]},{"parameters":["appendStringEquals","duelTrigger","equip_affinity"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79922_equip_affinity_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79922_equip",
+        "_comment": "DA-01 (JP 79922 L139-145). Non-affinity female forced into Cow-Print Bikini.alc; silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before 2-step narration (L141 PRINTFORMW -> L142 PRINTFORML) with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79922_牛柄ビキニ.alc.ERB L139-145",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79922"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79922_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_79922_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79922_arouse",
+        "_comment": "DA-01 (JP 79922 L170-176). Cow-Print Bikini.alc ② Battle Phase start rich milk scent arouses target; silent solo com_sex_eraduel_breast_self (バスト調教 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79922_牛柄ビキニ.alc.ERB L170-176",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79922"]},{"parameters":["appendStringEquals","duelTrigger","arouse"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_breast_self","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_self","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79922_arouse_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79922_milk",
+        "_comment": "DA-01 (JP 79922 L197-203). Cow-Print Bikini.alc ③ attack-negated trigger milks the equipped monster; silent solo com_sex_eraduel_breast_self (バスト調教 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79922_牛柄ビキニ.alc.ERB L197-203",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79922"]},{"parameters":["appendStringEquals","duelTrigger","milk"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_breast_self","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_self","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79922_milk_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79923_equip_affinity",
+        "_comment": "DA-01 (JP 79923 L148-152). AliVe♡Twin or .alc monster willingly wears High-Leg.alc; silent solo com_sex_eraduel_expose (晒しもの 50 -> 1 seg / repeat 3; permissions skip) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79923_ハイレグ.alc.ERB L148-152",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79923"]},{"parameters":["appendStringEquals","duelTrigger","equip_affinity"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79923_equip_affinity_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79923_equip",
+        "_comment": "DA-01 (JP 79923 L153-159). Non-affinity female forced into High-Leg.alc; silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before 2-step narration (L155 PRINTFORMW -> L156 PRINTFORML) with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79923_ハイレグ.alc.ERB L153-159",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79923"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79923_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_79923_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79924_equip_affinity",
+        "_comment": "DA-01 (JP 79924 L197-201). Succubus Girl or .alc monster willingly wears Alluring Costume.alc; silent solo com_sex_eraduel_expose (晒しもの 50 -> 1 seg / repeat 3; permissions skip) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79924_魅惑のコスチューム.alc.ERB L197-201",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79924"]},{"parameters":["appendStringEquals","duelTrigger","equip_affinity"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79924_equip_affinity_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79924_equip",
+        "_comment": "DA-01 (JP 79924 L202-208). Non-affinity female forced into Alluring Costume.alc; silent solo com_sex_eraduel_expose (晒しもの 150 -> 3 segs / repeat 9; comTags forced, doerTags raped) before 2-step narration (L204 PRINTFORMW -> L205 PRINTFORML) with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79924_魅惑のコスチューム.alc.ERB L202-208",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79924"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79924_equip_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_79924_equip_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79926_live_change",
+        "_comment": "DA-01 (JP 79926 L208-232). Live Change.alc ② GY banish equip: prints countdown opening, then branches on duelCounters (0 -> 晒しもの 100 / 2 segs / repeat 6; 1 -> 晒しもの 200 / 3 segs / repeat 9; 2 -> 晒しもの 300 / 4 segs / repeat 12) with forced silent com_sex_eraduel_expose, portraitFromAP, and FlushAPReport.",
+        "_comment_eraocg": "79926_生着替.alc.ERB L208-232",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79926"]},{"parameters":["appendStringEquals","duelTrigger","live_change"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79926_live_change_open","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"branch"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"branch","options":[
+            {"option":"case 0: changed in time","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve_0"]}]},
+            {"option":"case 1: wardrobe slip","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]},
+            {"option":"case 2: failed in time","Results":[{"Type":"JumpToLabel","arguments":["","resolve_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_0","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79926_live_change_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve_0"},"Results":[{"Type":"FlushAPReport","arguments":["resolve_0"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_1","apFailureLabel":"line_1","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_79926_live_change_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve_1"},"Results":[{"Type":"FlushAPReport","arguments":["resolve_1"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_2","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_2","apFailureLabel":"line_2","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_2","line":"ed_79926_live_change_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve_2"},"Results":[{"Type":"FlushAPReport","arguments":["resolve_2"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79927_shoot",
+        "_comment": "DA-01 (JP 79927 L144-150). Photo Shoot.alc ① alters opponent female's outfit and flashes cameras at her; forced silent solo com_sex_eraduel_expose (晒しもの 300 -> 4 segs / repeat 12; comTags forced, doerTags raped) before narration with portraitFromAP + FlushAPReport.",
+        "_comment_eraocg": "79927_撮影会.alc.ERB L144-150",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79927"]},{"parameters":["appendStringEquals","duelTrigger","shoot"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"allowUpgrade":false,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line_0","apFailureLabel":"line_0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_0","line":"ed_79927_shoot_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"Results":[{"Type":"FlushAPReport","arguments":["start"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      }
+    ]
+  }
+}

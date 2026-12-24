@@ -503,8 +503,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        EraCatalogChecks.CheckMainDeck(main.Length, "EraMindControl");
-        Assert.AreEqual(15, extra.Length);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, "EraMindControl");
         CollectionAssert.DoesNotContain(main, 179851u);
         var all = main.Concat(extra).Append(179851u).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());

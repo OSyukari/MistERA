@@ -1,0 +1,175 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_179717_publish",
+        "_comment": "JP 79717 L363-378 (179717 Option 2). Opponent rejects blackmail; fabricated lewd photos leak online, triggering solo forced exposure (晒しもの, intensity 300 -> 4 segs / repeat 12) via com_sex_eraduel_expose on duelOpponent with comTags forced and doerTags raped. L363 is pre-AP framing; silent AP runs before L365-367 leak narration with portraitFromAP and FlushAPReport. Requires Defined(duelOpponent) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79717_E.R.ANSOM トロイコード1.ERB L363-378 | CALL EROTIC_MOVE(\"晒しもの\",RESULT,MASTER,300)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "179717" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "publish" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOpponent" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_179717_publish_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "act"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "act",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSilent": true,
+                "apSuccessLabel": "leak",
+                "apFailureLabel": "leak"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": [ "", "leak" ] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "leak",
+            "line": "ed_179717_publish_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "act" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "act" ] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179717_banish_publish",
+        "_comment": "JP 79717 L387-400 (179717 Effect 2 when banished). Fabricated lewd photos leak online, triggering solo forced exposure (晒しもの, intensity 300 -> 4 segs / repeat 12) via com_sex_eraduel_expose on duelOpponent with comTags forced and doerTags raped. Silent AP runs before L393-394 leak narration with portraitFromAP and FlushAPReport. Requires Defined(duelOpponent) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79717_E.R.ANSOM トロイコード1.ERB L387-400 | CALL EROTIC_MOVE(\"晒しもの\",RESULT,MASTER,300)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "179717" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "banish_publish" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOpponent" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "nextEntryLabel": "act"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "act",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSilent": true,
+                "apSuccessLabel": "leak",
+                "apFailureLabel": "leak"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": [ "", "leak" ] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "leak",
+            "line": "ed_179717_banish_publish_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "act" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "act" ] }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39920_destroy",
+        "_comment": "L161–214. Directed score below 7 uses restraint. Above it the oral branch uses the Orc as actor and the other two use restraint. L210 follows the report only on the final branch.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39920"]},{"parameters":["appendStringEquals","duelTrigger","destroy"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_restraint_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","restrain"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_oral_P_Force","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","oral"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P_Force","repeat":12,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go after","Results":[{"Type":"JumpToLabel","arguments":["","after"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"after","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"after","options":[
+            {"option":"go close","self_chara_conditions":[{"parameters":["appendStringEquals","orcAfter","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","close"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_orc_2_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39920_battle",
+        "_comment": "JP 229 onward. The positive mark total selects the opening. Four independent rounds preserve the original moves and text. The Orc performs paired actions. Restraint and exposure use the affected body alone. OrcNarration skips ineligible stages without replacing them.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39920"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_restraint_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","restrain"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go act2","Results":[{"Type":"JumpToLabel","arguments":["","act2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"more1_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more1_1","options":[
+            {"option":"go flush1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush1"]}]},
+            {"option":"go line1_2","Results":[{"Type":"JumpToLabel","arguments":["","line1_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_2","line":"ed_orc_1_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction2","v"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line2_1","apFailureLabel":"line2_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go act3","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_1","line":"ed_orc_2_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_1","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_2","Results":[{"Type":"JumpToLabel","arguments":["","line2_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_2","line":"ed_orc_2_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_2","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_3","Results":[{"Type":"JumpToLabel","arguments":["","line2_3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_3","line":"ed_orc_2_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line3_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line3_1"]}]},
+            {"option":"go act4","Results":[{"Type":"JumpToLabel","arguments":["","act4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_1","line":"ed_orc_3_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"act4","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line4_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line4_1"]}]},
+            {"option":"go act5","Results":[{"Type":"JumpToLabel","arguments":["","act5"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_1","line":"ed_orc_4_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"act5","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act5","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line5_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount5","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line5_1"]}]},
+            {"option":"go act6","Results":[{"Type":"JumpToLabel","arguments":["","act6"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line5_1","line":"ed_orc_5_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act5"},"nextEntryLabel":"flush5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush5","line":"","nextEntryLabel":"act6","Results":[{"Type":"FlushAPReport","arguments":["act5"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act6","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line6_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount6","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line6_1"]}]},
+            {"option":"go act7","Results":[{"Type":"JumpToLabel","arguments":["","act7"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line6_1","line":"ed_orc_6_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act6"},"nextEntryLabel":"flush6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush6","line":"","nextEntryLabel":"act7","Results":[{"Type":"FlushAPReport","arguments":["act6"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act7","options":[
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction7","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line7_1","apFailureLabel":"line7_1"},
+            {"option":"go line7_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount7","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line7_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line7_1","line":"ed_orc_7_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act7"},"nextEntryLabel":"flush7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush7","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act7"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39921_battle",
+        "_comment": "JP 185 onward. The positive mark total selects the opening. Four independent rounds preserve the original moves and text. The Orc performs paired actions. Restraint and exposure use the affected body alone. OrcNarration skips ineligible stages without replacing them.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39921"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_restraint_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","restrain"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go act2","Results":[{"Type":"JumpToLabel","arguments":["","act2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"more1_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more1_1","options":[
+            {"option":"go flush1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush1"]}]},
+            {"option":"go line1_2","Results":[{"Type":"JumpToLabel","arguments":["","line1_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_2","line":"ed_orc_1_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction2","v"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line2_1","apFailureLabel":"line2_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go act3","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_1","line":"ed_orc_2_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_1","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_2","Results":[{"Type":"JumpToLabel","arguments":["","line2_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_2","line":"ed_orc_2_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_2","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_3","Results":[{"Type":"JumpToLabel","arguments":["","line2_3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_3","line":"ed_orc_2_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line3_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line3_1"]}]},
+            {"option":"go act4","Results":[{"Type":"JumpToLabel","arguments":["","act4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_1","line":"ed_orc_3_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"act4","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line4_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line4_1"]}]},
+            {"option":"go act5","Results":[{"Type":"JumpToLabel","arguments":["","act5"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_1","line":"ed_orc_4_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"act5","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act5","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line5_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount5","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line5_1"]}]},
+            {"option":"go act6","Results":[{"Type":"JumpToLabel","arguments":["","act6"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line5_1","line":"ed_orc_5_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act5"},"nextEntryLabel":"flush5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush5","line":"","nextEntryLabel":"act6","Results":[{"Type":"FlushAPReport","arguments":["act5"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act6","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line6_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount6","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line6_1"]}]},
+            {"option":"go act7","Results":[{"Type":"JumpToLabel","arguments":["","act7"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line6_1","line":"ed_orc_6_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act6"},"nextEntryLabel":"flush6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush6","line":"","nextEntryLabel":"act7","Results":[{"Type":"FlushAPReport","arguments":["act6"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act7","options":[
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction7","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line7_1","apFailureLabel":"line7_1"},
+            {"option":"go line7_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount7","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line7_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line7_1","line":"ed_orc_7_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act7"},"nextEntryLabel":"flush7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush7","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act7"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39922_battle",
+        "_comment": "JP 185 onward. The positive mark total selects the opening. Four independent rounds preserve the original moves and text. The Orc performs paired actions. Restraint and exposure use the affected body alone. OrcNarration skips ineligible stages without replacing them.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39922"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_restraint_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","restrain"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go act2","Results":[{"Type":"JumpToLabel","arguments":["","act2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"more1_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more1_1","options":[
+            {"option":"go flush1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush1"]}]},
+            {"option":"go line1_2","Results":[{"Type":"JumpToLabel","arguments":["","line1_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_2","line":"ed_orc_1_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction2","v"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line2_1","apFailureLabel":"line2_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go act3","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_1","line":"ed_orc_2_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_1","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_2","Results":[{"Type":"JumpToLabel","arguments":["","line2_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_2","line":"ed_orc_2_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_2","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_3","Results":[{"Type":"JumpToLabel","arguments":["","line2_3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_3","line":"ed_orc_2_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line3_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line3_1"]}]},
+            {"option":"go act4","Results":[{"Type":"JumpToLabel","arguments":["","act4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_1","line":"ed_orc_3_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"act4","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line4_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line4_1"]}]},
+            {"option":"go act5","Results":[{"Type":"JumpToLabel","arguments":["","act5"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_1","line":"ed_orc_4_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"act5","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act5","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line5_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount5","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line5_1"]}]},
+            {"option":"go act6","Results":[{"Type":"JumpToLabel","arguments":["","act6"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line5_1","line":"ed_orc_5_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act5"},"nextEntryLabel":"flush5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush5","line":"","nextEntryLabel":"act6","Results":[{"Type":"FlushAPReport","arguments":["act5"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act6","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line6_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount6","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line6_1"]}]},
+            {"option":"go act7","Results":[{"Type":"JumpToLabel","arguments":["","act7"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line6_1","line":"ed_orc_6_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act6"},"nextEntryLabel":"flush6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush6","line":"","nextEntryLabel":"act7","Results":[{"Type":"FlushAPReport","arguments":["act6"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act7","options":[
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction7","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line7_1","apFailureLabel":"line7_1"},
+            {"option":"go line7_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount7","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line7_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line7_1","line":"ed_orc_7_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act7"},"nextEntryLabel":"flush7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush7","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act7"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39923_battle",
+        "_comment": "JP 325 onward. The positive mark total selects the opening. Four independent rounds preserve the original moves and text. The Orc performs paired actions. Restraint and exposure use the affected body alone. OrcNarration skips ineligible stages without replacing them.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39923"]},{"parameters":["appendStringEquals","duelTrigger","battle"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_restraint_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","restrain"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go act2","Results":[{"Type":"JumpToLabel","arguments":["","act2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"more1_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more1_1","options":[
+            {"option":"go flush1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush1"]}]},
+            {"option":"go line1_2","Results":[{"Type":"JumpToLabel","arguments":["","line1_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_2","line":"ed_orc_1_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction2","v"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line2_1","apFailureLabel":"line2_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go act3","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_1","line":"ed_orc_2_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_1","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_2","Results":[{"Type":"JumpToLabel","arguments":["","line2_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_2","line":"ed_orc_2_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"more2_2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more2_2","options":[
+            {"option":"go flush2","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush2"]}]},
+            {"option":"go line2_3","Results":[{"Type":"JumpToLabel","arguments":["","line2_3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_3","line":"ed_orc_2_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line3_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line3_1"]}]},
+            {"option":"go act4","Results":[{"Type":"JumpToLabel","arguments":["","act4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_1","line":"ed_orc_3_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"act4","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line4_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line4_1"]}]},
+            {"option":"go act5","Results":[{"Type":"JumpToLabel","arguments":["","act5"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_1","line":"ed_orc_4_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"act5","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act5","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line5_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount5","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line5_1"]}]},
+            {"option":"go act6","Results":[{"Type":"JumpToLabel","arguments":["","act6"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line5_1","line":"ed_orc_5_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act5"},"nextEntryLabel":"flush5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush5","line":"","nextEntryLabel":"act6","Results":[{"Type":"FlushAPReport","arguments":["act5"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act6","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","v"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","full"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_double_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","double"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_double_assault","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction6","a"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line6_1","apFailureLabel":"line6_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line6_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount6","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line6_1"]}]},
+            {"option":"go act7","Results":[{"Type":"JumpToLabel","arguments":["","act7"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line6_1","line":"ed_orc_6_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act6"},"nextEntryLabel":"flush6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush6","line":"","nextEntryLabel":"act7","Results":[{"Type":"FlushAPReport","arguments":["act6"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act7","options":[
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction7","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line7_1","apFailureLabel":"line7_1"},
+            {"option":"go line7_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount7","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line7_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line7_1","line":"ed_orc_7_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act7"},"nextEntryLabel":"flush7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush7","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act7"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39923_revive",
+        "_comment": "L209–270. The Warboss orders a crowd. The revived character alone receives four group actions followed by one exposure.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39923"]},{"parameters":["appendStringEquals","duelTrigger","revive"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","crowd"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go act2","Results":[{"Type":"JumpToLabel","arguments":["","act2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction2","crowd"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line2_1","apFailureLabel":"line2_1"},
+            {"option":"go line2_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_1"]}]},
+            {"option":"go act3","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_1","line":"ed_orc_2_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction3","crowd"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line3_1","apFailureLabel":"line3_1"},
+            {"option":"go line3_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line3_1"]}]},
+            {"option":"go act4","Results":[{"Type":"JumpToLabel","arguments":["","act4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_1","line":"ed_orc_3_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"act4","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_eraduel_full_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction4","crowd"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line4_1","apFailureLabel":"line4_1"},
+            {"option":"go line4_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line4_1"]}]},
+            {"option":"go act5","Results":[{"Type":"JumpToLabel","arguments":["","act5"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_1","line":"ed_orc_4_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"act5","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act5","options":[
+            {"option":"execute com_sex_eraduel_expose","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction5","expose"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line5_1","apFailureLabel":"line5_1"},
+            {"option":"go line5_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount5","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line5_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line5_1","line":"ed_orc_5_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act5"},"nextEntryLabel":"flush5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush5","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act5"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39923_equip",
+        "_comment": "L294–302. The Warboss and equipped character form the pair.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39923"]},{"parameters":["appendStringEquals","duelTrigger","equip"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","v"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"receiverTags":["raped"],"comTags":["forced"],"doerTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79896_capture",
+        "_comment": "L200–208. One group action for the card placed in the back row. The Spell is never a participant.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79896"]},{"parameters":["appendStringEquals","duelTrigger","capture"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","group"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79896_endPhase",
+        "_comment": "L216–340. One notification per qualifying Seedbag. Preserve three independent draws and the two print blocks, then one group action.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79896"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","self_chara_conditions":[{"parameters":["appendStringEquals","orcAction1","group"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1_1","apFailureLabel":"line1_1","apKojoMode":"MilestonesOnly"},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go line1_1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_1"]}]},
+            {"option":"go completed","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_1","line":"ed_orc_1_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"more1_1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"more1_1","options":[
+            {"option":"go flush1","self_chara_conditions":[{"parameters":["appendStringEquals","orcCount1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","flush1"]}]},
+            {"option":"go line1_2","Results":[{"Type":"JumpToLabel","arguments":["","line1_2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_2","line":"ed_orc_1_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

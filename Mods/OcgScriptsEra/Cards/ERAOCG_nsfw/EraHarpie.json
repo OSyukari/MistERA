@@ -1,0 +1,219 @@
+{
+  "Cards": {
+    "modules": {
+      "EraHarpie": {
+        "order": 372,
+        "data": [
+          {
+            "id": 39730,
+            "eraocgId": 39730,
+            "name": "Harpie's Master Dragon",
+            "type": "Effect Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Dragon",
+            "attribute": "WIND",
+            "level": 7,
+            "atk": 2500,
+            "def": 2000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① If a female \"Harpie\" monster's effect is activated: You can make 1 face-up female \"Harpie\" monster you control gain 500 ATK, then Special Summon 1 \"Dragon's Baby Harpie\" or \"Harpie's Child Dragon\" from your hand or Deck.\n② During your Main Phase: You can Special Summon 1 female \"Harpie\" monster from your hand or GY.\n③ If this card would be destroyed by battle or card effect, you can send 1 face-up female \"Harpie\" monster you control to the GY instead.",
+            "abilities": []
+          },
+          {
+            "id": 39731,
+            "eraocgId": 39731,
+            "name": "Dragon's Baby Harpie",
+            "type": "Effect Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 1,
+            "atk": 500,
+            "def": 500,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① During your Main Phase: You can Tribute this card; Special Summon 1 Level 2 or higher female \"Harpie\" monster from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39732,
+            "eraocgId": 39732,
+            "name": "Harpie's Child Dragon",
+            "type": "Effect Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Dragon",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1500,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use effect ① of this card's name once per turn.\n① During your Main Phase, if you do not control a face-up male \"Harpie\" monster with a higher Level than this card: You can Tribute this card; Special Summon 1 \"Harpie's Master Dragon\" from your Deck.\n② While you control a face-up female \"Harpie\" monster, monsters your opponent controls cannot target this card for attacks, and this card gains 200 ATK for each face-up female \"Harpie\" monster you control.",
+            "abilities": []
+          },
+          {
+            "id": 39733,
+            "eraocgId": 39733,
+            "name": "Dragon's Pet Harpie",
+            "type": "Effect Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "HarpieLady",
+              "E.R.A"
+            ],
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1800,
+            "def": 1400,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1050
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "(This card is always treated as \"Harpie Lady\".)\nYou can only use effect ① of this card's name once per turn.\n① During your Main Phase, if you do not control a face-up male \"Harpie\" monster: You can Special Summon 1 \"Harpie's Master Dragon\" from your hand or Deck.\n② Once per turn, when this card destroys an opponent's monster by battle: You can make all face-up male \"Harpie\" monsters you control gain ATK equal to that destroyed monster's original ATK.",
+            "abilities": []
+          },
+          {
+            "id": 39734,
+            "eraocgId": 39734,
+            "name": "Dragon's Pet Harpie Queen",
+            "type": "Effect Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1900,
+            "def": 1200,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1055
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "(This card is always treated as \"Harpie Queen\".)\nYou can only use effect ① of this card's name once per turn.\n① During your Main Phase: You can discard this card to the GY; add 1 \"Harpie's Love Nest\" from your Deck to your hand.\n② If a male \"Harpie\" monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+            "abilities": []
+          },
+          {
+            "id": 39735,
+            "eraocgId": 39735,
+            "name": "Dragon's Pet Harpie Girl",
+            "type": "Effect Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 500,
+            "def": 500,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1056
+            ],
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "(This card is always treated as \"Harpie Girl\".)\nYou can only use effect ① of this card's name once per turn.\n① During your Main Phase, if you control a face-up male \"Harpie\" monster: You can Special Summon this card from your hand or GY.\n② Face-up male \"Harpie\" monsters you control gain 100 ATK for each female \"Harpie\" monster on your field and in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59732,
+            "eraocgId": 59732,
+            "name": "Hybrid Dragon Harpie",
+            "type": "Fusion Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Dragon",
+            "attribute": "WIND",
+            "level": 6,
+            "atk": 2300,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 WIND female \"Harpie\" monster + 1 male Dragon monster\nYou can only Special Summon \"Hybrid Dragon Harpie\" once per turn. You can only use effect ③ of this card's name once per turn. Once per turn, during your Main Phase, you can also Fusion Summon this card from your Extra Deck by banishing its Fusion Materials from your GY, and if you do, you cannot Special Summon monsters for the rest of this turn, except WIND monsters.\n① Once per turn (Quick Effect): You can place 1 \"Harpie\" card from your GY or banishment on the bottom of the Deck, and if you do, place 1 card in your opponent's Spell & Trap Zone on the bottom of the Deck.\n② When an attack is declared involving this card and an opponent's male monster: Destroy that male monster, inflict damage to your opponent equal to its ATK, and place 1 Hybrid Counter on this card.\n③ During the End Phase: You can remove 1 Hybrid Counter from this card; Special Summon 1 Level 4 or lower \"Harpie\" monster from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 59733,
+            "eraocgId": 59733,
+            "name": "Dragon's Slave Harpie",
+            "type": "Link Monster",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "atk": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link"
+            },
+            "desc": "2 \"Harpie\" monsters\nYou can only use effect ① of this card's name once per turn.\n① During your Main Phase: You can target 1 face-up female \"Harpie\" monster you control and 2 cards your opponent controls; destroy them.\n② While you control a face-up male \"Harpie\" monster, this card cannot be destroyed by battle, and monsters your opponent controls cannot target other monsters for attacks.\n③ After damage calculation, if this card battled: You can make all monsters your opponent currently controls lose 500 ATK, and all face-up female \"Harpie\" monsters you currently control gain 200 ATK.",
+            "abilities": []
+          },
+          {
+            "id": 79730,
+            "eraocgId": 79730,
+            "name": "Harpie's Love Nest",
+            "type": "Spell Card",
+            "archetype": "Harpie",
+            "tags": [
+              "Harpie",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only use effect ① of \"Harpie's Love Nest\" once per turn.\n① During your Main Phase, if you control a face-up female \"Harpie\" monster: You can add 1 female \"Harpie\" monster from your Deck to your hand.\n② Face-up male \"Harpie\" monsters you control gain 200 ATK, and your opponent cannot target face-up female \"Harpie\" monsters you control with card effects.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

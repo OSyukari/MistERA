@@ -1,0 +1,374 @@
+{
+  "Cards": {
+    "modules": {
+      "EraGroomRitualBeast": {
+        "order": 395,
+        "data": [
+          {
+            "id": 59670,
+            "eraocgId": 59670,
+            "eraSourceLinks": [
+              1820
+            ],
+            "eraCharacter": "era_duel_1820",
+            "name": "Groom Ritual Beast Lara",
+            "type": "Flip Effect Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 3,
+            "atk": 100,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Flip",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ③ effects of \"Groom Ritual Beast Lara\" once per turn.\n① You can banish this card from your hand or GY; Set 1 \"Groom Ritual Beast\" card from your Deck to your field (if it is a monster, Special Summon it in face-down Defense Position).\n② Once while face-up after being flipped face-up, this card cannot be destroyed by battle or card effects.\n③ FLIP: You can banish 1 card your opponent controls.",
+            "abilities": []
+          },
+          {
+            "id": 59671,
+            "eraocgId": 59671,
+            "eraSourceLinks": [
+              1821
+            ],
+            "eraCharacter": "era_duel_1821",
+            "name": "Groom Ritual Beast Wen",
+            "type": "Flip Effect Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 3,
+            "atk": 1500,
+            "def": 1000,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Flip",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ③ effects of \"Groom Ritual Beast Wen\" once per turn.\n① You can banish this card from your hand or GY; Set 1 \"Groom Ritual Beast\" card from your Deck to your field (if it is a monster, Special Summon it in face-down Defense Position).\n② Once while face-up after being flipped face-up, this card cannot be destroyed by battle or card effects.\n③ FLIP: You can Special Summon 1 \"Groom Ritual Beast\" monster from your Deck in face-down Defense Position, except \"Groom Ritual Beast Wen\".",
+            "abilities": []
+          },
+          {
+            "id": 59672,
+            "eraocgId": 59672,
+            "eraSourceLinks": [
+              1815
+            ],
+            "eraCharacter": "era_duel_1815",
+            "name": "Groom Ritual Beast Winda",
+            "type": "Flip Effect Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 3,
+            "atk": 1600,
+            "def": 1800,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Flip",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ③ effects of \"Groom Ritual Beast Winda\" once per turn.\n① You can banish this card from your hand or GY; Set 1 \"Groom Ritual Beast\" card from your Deck to your field (if it is a monster, Special Summon it in face-down Defense Position).\n② Once while face-up after being flipped face-up, this card cannot be destroyed by battle or card effects.\n③ FLIP: You can choose 1 other monster on the field and apply the following effect depending on its battle position.\n● Face-up: Change it to face-down Defense Position.\n● Face-down: Change it to face-up Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 59673,
+            "eraocgId": 59673,
+            "eraSourceLinks": [
+              1818
+            ],
+            "eraCharacter": "era_duel_1818",
+            "name": "Groom Ritual Beast Pilica",
+            "type": "Flip Effect Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 3,
+            "atk": 1000,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Flip",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ③ effects of \"Groom Ritual Beast Pilica\" once per turn.\n① You can banish this card from your hand or GY; Set 1 \"Groom Ritual Beast\" card from your Deck to your field (if it is a monster, Special Summon it in face-down Defense Position).\n② Once while face-up after being flipped face-up, this card cannot be destroyed by battle or card effects.\n③ FLIP: You can add 1 \"Groom Ritual Beast\" card from your GY or banishment to your hand, then you can Special Summon 1 monster from your hand in face-down Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 59674,
+            "eraocgId": 59674,
+            "eraSourceLinks": [
+              1820
+            ],
+            "eraCharacter": "era_duel_1820",
+            "name": "Groom Ritual Beast Ulti-Lara",
+            "type": "XYZ Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 2400,
+            "def": 1900,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "3 Level 2 monsters\nYou can only use each of the ① and ② effects of \"Groom Ritual Beast Ulti-Lara\" once per turn.\n① When your opponent activates a card or effect (Quick Effect): You can detach 1 material from this card; banish 1 card your opponent controls.\n② (Quick Effect): You can return this card from the field to the Extra Deck, Special Summon 1 \"Groom Ritual Beast\" monster from your GY or banishment in face-down Defense Position, and add 1 \"Groom Ritual Beast\" card from your GY or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59675,
+            "eraocgId": 59675,
+            "eraSourceLinks": [
+              1821
+            ],
+            "eraCharacter": "era_duel_1821",
+            "name": "Groom Ritual Beast Ulti-Wen",
+            "type": "XYZ Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 200,
+            "def": 2800,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "3 Level 2 monsters\nYou can only use each of the ① and ② effects of \"Groom Ritual Beast Ulti-Wen\" once per turn.\n① You can detach 1 material from this card; send 1 face-down card on the field to the GY, and if you do, add 1 Spell/Trap from your GY to your hand.\n② (Quick Effect): You can return this card from the field to the Extra Deck, Special Summon 1 \"Groom Ritual Beast\" monster from your GY or banishment in face-down Defense Position, and add 1 \"Groom Ritual Beast\" card from your GY or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59676,
+            "eraocgId": 59676,
+            "eraSourceLinks": [
+              1815
+            ],
+            "eraCharacter": "era_duel_1815",
+            "name": "Groom Ritual Beast Ulti-Winda",
+            "type": "XYZ Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 2200,
+            "def": 800,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "3 Level 2 monsters\nYou can only use each of the ① and ② effects of \"Groom Ritual Beast Ulti-Winda\" once per turn.\n① When your opponent would Special Summon a monster(s) (Quick Effect): You can detach 1 material from this card; negate the Special Summon, and if you do, banish that monster(s).\n② (Quick Effect): You can return this card from the field to the Extra Deck, Special Summon 1 \"Groom Ritual Beast\" monster from your GY or banishment in face-down Defense Position, and add 1 \"Groom Ritual Beast\" card from your GY or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59677,
+            "eraocgId": 59677,
+            "eraSourceLinks": [
+              1818
+            ],
+            "eraCharacter": "era_duel_1818",
+            "name": "Groom Ritual Beast Ulti-Pilica",
+            "type": "XYZ Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 1900,
+            "def": 2600,
+            "eraGender": "Female",
+            "typeline": [
+              "Psychic",
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "3 Level 2 monsters\nYou can only use each of the ① and ② effects of \"Groom Ritual Beast Ulti-Pilica\" once per turn.\n① You can detach 1 material from this card; add 1 \"Ritual Beast\" card from your Deck to your hand.\n② (Quick Effect): You can return this card from the field to the Extra Deck, Special Summon 1 \"Groom Ritual Beast\" monster from your GY or banishment in face-down Defense Position, and add 1 \"Groom Ritual Beast\" card from your GY or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59678,
+            "eraocgId": 59678,
+            "name": "Groom Ritual Beast Ulti-Ochiuutari",
+            "type": "XYZ Monster",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "specialOnly": true,
+            "typeline": [
+              "Psychic",
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "Can only be Special Summoned by card effect, and you can only Special Summon \"Groom Ritual Beast Ulti-Ochiuutari\" once per turn.\n① Gains 500 ATK/DEF for each material attached to this card.\n② Each time a card(s) is Set on the field: Attach 1 Xyz Material to this card, all monsters your opponent controls lose 500 ATK, then banish all monsters your opponent controls with 0 ATK.\n③ If this card leaves the field: You can return this card to the Extra Deck, and Special Summon up to 4 \"Groom Ritual Beast\" monsters with different names from your GY and/or banishment in face-down Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 79732,
+            "eraocgId": 79732,
+            "name": "Rank-Down-Magic Reverse Desire Mating",
+            "type": "Spell Card",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of \"Rank-Down-Magic Reverse Desire Mating\" once per turn.\n① Choose 1 Level/Rank 2 or higher Female \"Groom Ritual Beast\" monster on your field or in your banishment, overlay it onto your duelist, and Special Summon 1 corresponding \"Groom Ritual Beast\" Xyz Monster with 1 lower Rank than its Level/Rank from your Extra Deck, using it as material (this is treated as an Xyz Summon; transfer its materials if any, or attach 1 additional material if it was a non-Xyz monster on the field).\n② During your Main Phase: You can banish this card from your GY; change 1 face-down monster on the field to face-up Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 79733,
+            "eraocgId": 79733,
+            "name": "Love Nest of the Groom Ritual Beasts",
+            "type": "Spell Card",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only use the ② effect of \"Love Nest of the Groom Ritual Beasts\" once per turn.\n① While you control a face-down monster, this card and face-down monsters you control cannot be destroyed by card effects.\n② You can target 1 face-down monster on the field; change it to face-up Defense Position, then you can change 1 other face-up monster on the field to face-down Defense Position.\n③ When your Female \"Groom Ritual Beast\" monster's Flip effect resolves, apply this additional effect:\n● You can overlay that card onto your duelist and Special Summon 1 corresponding \"Groom Ritual Beast\" Xyz Monster from your Extra Deck, using it as material (this is treated as an Xyz Summon, with 1 additional material).",
+            "abilities": []
+          },
+          {
+            "id": 79734,
+            "eraocgId": 79734,
+            "name": "Breeding Prayer of the Groom Ritual Beasts",
+            "type": "Spell Card",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Breeding Prayer of the Groom Ritual Beasts\" once per turn.\n① Add 1 \"Groom Ritual Beast\" monster from your Deck to your hand.\n② If a card(s) is Set to your field: You can banish this card from your GY; discard 1 card, and if you do, send 1 \"Groom Ritual Beast\" card from your Deck to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 79735,
+            "eraocgId": 79735,
+            "name": "Night Visit of the Groom Ritual Beasts",
+            "type": "Spell Card",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only use the ② effect of \"Night Visit of the Groom Ritual Beasts\" once per turn.\n① Your opponent cannot activate cards or effects in response to the activation of your Flip monsters' effects.\n② You can target 1 face-down card on the field; send it to the GY, and if you do, Set 1 \"Groom Ritual Beast\" card from your Deck to your field (if it is a monster, Special Summon it in face-down Defense Position).",
+            "abilities": []
+          },
+          {
+            "id": 79736,
+            "eraocgId": 79736,
+            "name": "Offering Festival of the Groom Ritual Beasts",
+            "type": "Trap Card",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only use the ② effect of \"Offering Festival of the Groom Ritual Beasts\" once per turn.\n① \"Groom Ritual Beast\" monsters you control gain 300 ATK for each face-down monster you control and each Xyz Material on your field.\n② You can target 1 face-up card on the field; shuffle 2 \"Groom Ritual Beast\" cards from your GY and/or banishment into the Deck, and destroy that target. If the target is a Female monster other than a \"Groom Ritual Beast\" monster, instead grant it the following effect and change it to face-down Defense Position:\n● FLIP: This card becomes a \"Groom Ritual Beast\", \"Ritual Beast\", and \"E.R.A\" monster, switch control of this card to the opponent, and that player adds 1 \"E.R.A\" card from their Deck or GY to their hand.",
+            "abilities": []
+          },
+          {
+            "id": 79737,
+            "eraocgId": 79737,
+            "name": "Groom Ritual Beast Steeds",
+            "type": "Trap Card",
+            "archetype": "GroomRitualBeast",
+            "tags": [
+              "GroomRitualBeast",
+              "RitualBeast",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Groom Ritual Beast Steeds\" once per turn. When your opponent activates a card or effect, you can activate this card's ① effect the turn it was Set.\n① Change any number of face-down Defense Position monsters you control to face-up Defense Position, then you can negate the effects of face-up cards your opponent controls, up to the number of face-up \"Groom Ritual Beast\" monsters you control, until the end of this turn.\n② If this card is sent to the GY: You can discard 1 card, and if you do, place 1 \"Groom Ritual Beast\" Field Spell or Continuous Trap from your Deck or GY face-up in your Field Zone or Spell & Trap Zone.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

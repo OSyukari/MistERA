@@ -193,12 +193,12 @@ public class EraEventChecks
         Assert.AreEqual(1, events["59740:reaction"].Count);
     }
 
-    static List<string> DispatchBrandedEvent(int card, string trigger, string language,
+    static List<string> DispatchNarration(int card, string trigger, string language,
         Action<Func<int, string, string[], Character_Trainable>, Dictionary<string, List<Character_Trainable>>, Dictionary<string, List<string>>> configure,
-        out Dictionary<string, string> loc, out bool started, out int completed)
+        out Dictionary<string, string> loc, out bool started, out int completed, string module = "EraBranded")
     {
         var dir = EraDuelEventsDir();
-        var data = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraBranded_Events.json")));
+        var data = JObject.Parse(File.ReadAllText(Path.Combine(dir, module + "_Events.json")));
         var ev = data["Events"]["list"].Single(e =>
             e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelCardId" && (string)c["parameters"][2] == card.ToString())
             && e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelTrigger" && (string)c["parameters"][2] == trigger));
@@ -206,6 +206,13 @@ public class EraEventChecks
         var lineType = (string)nodes.First(n => n["line"] != null)["$type"];
         foreach (var branch in nodes.Where(n => n.SelectTokens("options[*].apPreviews").Any()).ToArray())
         {
+            // The Orc definition has explicit fall-through routes that retain the
+            // selected line count, including skipped stages. Exercise those routes.
+            if (module == "EraOrc")
+            {
+                foreach (var option in branch["options"].Where(o => o["apPreviews"] != null).ToArray()) option.Remove();
+                continue;
+            }
             var previewOpt = branch["options"].First(o => o["apPreviews"] != null);
             string com = (string)previewOpt["apPreviews"][0]["com"];
             string target = (string)previewOpt["apSuccessLabel"];
@@ -216,7 +223,7 @@ public class EraEventChecks
                 ["nextEntryLabel"] = target
             });
         }
-        loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraBranded_Events_loc.json")))
+        loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, module + "_Events_loc.json")))
             ["Dictionary"]["Entries"][language].ToObject<Dictionary<string, string>>();
         var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
         var oldCache = cache.GetValue(null);
@@ -227,7 +234,7 @@ public class EraEventChecks
         var serializer = scr_System_Serializer.current;
         var time = scr_System_Time.current;
         var update = scr_UpdateHandler.current;
-        var host = new GameObject("Branded narration dispatch");
+        var host = new GameObject(module + " narration dispatch");
         host.SetActive(false);
         var actors = new Dictionary<int, Character_Trainable>();
         var tagCacheField = typeof(Character_Body).GetField("_bodyTagCache", InstanceFields);
@@ -308,9 +315,106 @@ public class EraEventChecks
 
     [TestCase("zh-cn")]
     [TestCase("en-us")]
+    public void OrcNarrationDispatchResolvesGroupsAndKeepsEachPause(string language)
+    {
+        foreach (var (card, trigger, count) in new[] {
+            (79896, "capture", 1), (79896, "endPhase", 2), (39923, "revive", 5), (39923, "equip", 1)
+        })
+        {
+            var lines = DispatchNarration(card, trigger, language, (make, scopes, _) =>
+            {
+                if (card == 39923) scopes["duelSource"] = new List<Character_Trainable> { make(1, "Boss", new[] { "penis", "arm" }) };
+                scopes["duelTargets"] = new List<Character_Trainable> { make(2, "Alice", new[] { "vagina", "anus", "mouth" }) };
+            }, out var loc, out bool started, out int completed, "EraOrc");
+            Assert.IsTrue(started, trigger);
+            Assert.AreEqual(1, completed, trigger);
+            Assert.AreEqual(count, lines.Count, trigger);
+            foreach (var line in lines)
+            {
+                StringAssert.DoesNotContain("$", line);
+                StringAssert.DoesNotContain("{", line);
+                StringAssert.DoesNotContain("ed_orc_", line);
+            }
+            if (trigger == "capture") Assert.AreEqual(loc["era_orc_79896_205"].Replace("$target$", "Alice"), lines[0]);
+            if (trigger == "revive") StringAssert.Contains("\n", lines[0]);
+        }
+    }
+
+    [TestCase(79896, "capture")]
+    [TestCase(79896, "endPhase")]
+    [TestCase(39923, "revive")]
+    [TestCase(39923, "equip")]
+    [TestCase(39920, "destroy")]
+    [TestCase(39921, "battle")]
+    public void OrcGeneratedParticipantsSkipBeforeNarration(int card, string trigger)
+    {
+        var lines = DispatchNarration(card, trigger, "en-us", (make, scopes, _) =>
+        {
+            var target = make(2, "Generated", new[] { "vagina", "anus", "mouth" });
+            target.isTemporaryActor = true;
+            scopes["duelTargets"] = new List<Character_Trainable> { target };
+            if (card == 79896) return;
+            var source = make(1, "Orc", new[] { "penis", "arm" });
+            source.isTemporaryActor = trigger != "revive";
+            scopes["duelSource"] = new List<Character_Trainable> { source };
+        }, out _, out bool started, out int completed, "EraOrc");
+        Assert.IsFalse(started);
+        Assert.IsEmpty(lines);
+        Assert.AreEqual(0, completed);
+    }
+
+    [Test]
+    public void OrcMarkBoundariesActionDrawsAndTranslationCoverage()
+    {
+        var method = typeof(EraDuelEvents).GetMethod("OrcNarration", BindingFlags.NonPublic | BindingFlags.Static);
+        var flags = method.GetParameters()[3].ParameterType;
+        var all = Enum.Parse(flags, "Solo, Vaginal, Anal, Oral, Full, Double");
+        var used = new HashSet<string>();
+        Dictionary<string,List<string>> Draw(int id, string trigger, int score, int choice)
+        {
+            var values = new Dictionary<string,List<string>>();
+            Func<int,int> roll = n => choice % n;
+            Func<string,string> line = key => { used.Add(key); return key; };
+            Assert.IsTrue((bool)method.Invoke(null, new object[] { id, trigger, score, all, "Alice", values, roll, line }));
+            return values;
+        }
+        var actions = new[] { "v", "full", "double", "a" };
+        for (int choice = 0; choice < 10; choice++)
+        {
+            foreach (int score in new[] { 6, 7 })
+            {
+                var crush = Draw(39920, "destroy", score, choice);
+                Assert.AreEqual(score == 7 && choice % 3 == 1 ? "oral" : "restrain", crush["orcAction1"][0]);
+                Assert.AreEqual(score == 7 && choice % 3 == 2, crush.ContainsKey("orcAfter"));
+                for (int card = 39920; card <= 39923; card++)
+                {
+                    var battle = Draw(card, "battle", score, choice);
+                    Assert.AreEqual(score == 7 ? "expose" : "restrain", battle["orcAction1"][0]);
+                    Assert.AreEqual("v", battle["orcAction2"][0]);
+                    for (int i = 3; i <= 6; i++) Assert.AreEqual(actions[choice % 4], battle["orcAction" + i][0]);
+                    Assert.AreEqual("expose", battle["orcAction7"][0]);
+                }
+            }
+            Draw(39923, "revive", 0, choice);
+            Draw(39923, "equip", 0, choice);
+            Draw(79896, "capture", 0, choice);
+            Draw(79896, "endPhase", 0, choice);
+        }
+        var dict = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), "EraOrc_Events_loc.json")))["Dictionary"]["Entries"];
+        foreach (var language in new[] { "en-us", "zh-cn" })
+            foreach (var key in used)
+            {
+                string value = (string)dict[language][key];
+                Assert.IsFalse(string.IsNullOrWhiteSpace(value), language + " " + key);
+                StringAssert.DoesNotMatch(@"[ぁ-ヿ]", value, language + " " + key);
+            }
+    }
+
+    [TestCase("zh-cn")]
+    [TestCase("en-us")]
     public void Branded39630EquipPrintsOpeningAndServiceLines(string language)
     {
-        var lines = DispatchBrandedEvent(39630, "equip", language, (make, scopes, _) =>
+        var lines = DispatchNarration(39630, "equip", language, (make, scopes, _) =>
         {
             scopes["duelSource"] = new List<Character_Trainable> { make(1, "Ecclesia", new[] { "mouth", "breast", "arm" }) };
             scopes["duelTargets"] = new List<Character_Trainable> { make(2, "Aluber", new[] { "penis" }) };
@@ -330,7 +434,7 @@ public class EraEventChecks
     public void BrandedSeedbagGroupsPrintOpeningOnceAcrossMales(int card, string trigger, string key, string language)
     {
         // First male is ineligible (no penis); second and third are eligible. Opening must print once on the second.
-        var lines = DispatchBrandedEvent(card, trigger, language, (make, scopes, _) =>
+        var lines = DispatchNarration(card, trigger, language, (make, scopes, _) =>
         {
             scopes["duelSource"] = new List<Character_Trainable> { make(1, "Seedbag", new[] { "vagina" }) };
             scopes["duelTargets"] = new List<Character_Trainable> {
@@ -352,7 +456,7 @@ public class EraEventChecks
     [TestCase(39634, "ed_39634_birth_L198", "ed_39634_birth_L210", "2", "en-us")]
     public void BrandedBirthFallbackAndExhaustionLine(int card, string openKey, string exhaustKey, string counters, string language)
     {
-        var lines = DispatchBrandedEvent(card, "birth", language, (make, scopes, values) =>
+        var lines = DispatchNarration(card, "birth", language, (make, scopes, values) =>
         {
             scopes["duelTargets"] = new List<Character_Trainable> { make(1, "Host", new[] { "vagina" }) };
             values["duelCounters"] = new List<string> { counters };
@@ -368,7 +472,7 @@ public class EraEventChecks
     [TestCase("en-us")]
     public void LubellionReactionPrintsOpeningOnceAcrossSaints(string language)
     {
-        var lines = DispatchBrandedEvent(59740, "reaction", language, (make, scopes, _) =>
+        var lines = DispatchNarration(59740, "reaction", language, (make, scopes, _) =>
         {
             var aluber = make(1, "Aluber", new[] { "penis" });
             var saint1 = make(2, "Ecclesia", new[] { "organ" });
@@ -387,7 +491,7 @@ public class EraEventChecks
     [TestCase("zh-cn", false)]
     public void Branded79779FeedChecksVaginaBeforeNarration(string language, bool hasVagina)
     {
-        var lines = DispatchBrandedEvent(79779, "feed", language, (make, scopes, _) =>
+        var lines = DispatchNarration(79779, "feed", language, (make, scopes, _) =>
         {
             scopes["duelTargets"] = new List<Character_Trainable> {
                 make(1, "Ferrijit", hasVagina ? new[] { "vagina" } : Array.Empty<string>())

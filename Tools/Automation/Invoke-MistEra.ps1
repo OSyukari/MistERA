@@ -111,7 +111,18 @@ if ($Era05Rewrites) {
         'OcgWaterKinChecks','OcgMIAChecks','OcgSealedToysChecks','OcgSugarRushChecks','OcgMindControlChecks',
         'OcgSlavelswarmChecks','OcgMatEventChecks','OcgSkyStrikerChecks',
         'OcgHolsteinChecks','OcgNegastarSupportChecks','OcgPaintingChecks','OcgIllusionEyesChecks',
-        'OcgSlimeChecks','OcgKaikanjuChecks','OcgTentacleChecks',
+        'OcgSlimeChecks','OcgKaikanjuChecks','OcgTentacleChecks','OcgOrcChecks',
+        'OcgERANSOMChecks','OcgPossessionChecks','OcgMikankoChecks',
+        'OcgSecretBeeChecks','OcgCorruptedMercenaryChecks','OcgGropingMagicianChecks',
+        'OcgBestialLustChecks','OcgHarpieChecks','OcgAbyssActorChecks',
+        'OcgSabbatriceChecks','OcgTripAromaChecks','OcgVaalmonicaChecks',
+        'OcgConjuringChecks','OcgEraTraptrixChecks','OcgPredictionPrincessChecks',
+        'OcgSuccubusGirlChecks','OcgSolfachordChecks','OcgSuckingStatueChecks',
+        'OcgPhallicismChecks','OcgWakuranmaChecks','OcgDotZinChecks',
+        'OcgDotAlcChecks','OcgClimaxMagicChecks',
+        'OcgGrayLoveDollChecks','OcgParasiteChecks','OcgYouChecks',
+        'OcgWombPrisonChecks','OcgHornytrickChecks','OcgFallenNekrozChecks',
+        'OcgGroomRitualBeastChecks',
         'OcgAnusphereChecks','OcgAnusphereTailChecks','OcgNegustarChecks','OcgRogueChecks'
     $rewriteFilter = '^(' + ($rewriteSuites -join '|') + ')\..+$'
 }
@@ -121,7 +132,7 @@ if ($MatEvents) {
 }
 if ($EraArchetypes) {
     $testName = 'OcgSealedToysChecks.ToyPreset'
-    $archetypeFilter = '^(?:Ocg(SealedToys|SugarRush|MIA|Slime|Tentacle|B1Support|Painting|NegastarSupport|Slavelswarm|Rogue|Holstein|IllusionEyes|Kaikanju|MindControl)Checks\..+|DuelCanvasPrefabChecks\.HyperdimensionFramesRespectRitualSubtypeAndLiveTypeChanges\(.+\))$'
+    $archetypeFilter = '^(?:Ocg(SealedToys|SugarRush|MIA|Slime|Orc|Tentacle|B1Support|Painting|NegastarSupport|Slavelswarm|Rogue|Holstein|IllusionEyes|Kaikanju|MindControl)Checks\..+|DuelCanvasPrefabChecks\.HyperdimensionFramesRespectRitualSubtypeAndLiveTypeChanges\(.+\))$'
 }
 if ($PlayerCards) { $testName = 'CardDefinitionTests.PlayerAndPortableCards' }
 if ($DuelSetup) { $testName = 'EraPracticeChecks.DuelSetupMemoryAndControls' }
@@ -465,6 +476,14 @@ function Invoke-EditorStep([string]$Step) {
                     if (@($expected -clike "Ocg${school}Checks.*").Count -lt $minimum[$school]) {
                         throw "Incomplete $school test discovery"
                     }
+                }
+            }
+            if ($testName -ceq 'OcgArgostarsChecks') {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (OcgArgostarsChecks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 7 -or $expected -cnotcontains 'OcgArgostarsChecks.PresetDeck_Catalog_Localization_And_Events_AreValid') {
+                    throw 'Incomplete Argostars discovery'
                 }
             }
             if ($testName -ceq 'OcgDragonmaidChecks') {

@@ -74,12 +74,11 @@ public static class DuelDeckChecks
         CollectionAssert.AreEquivalent(new[] { 35552985 }, Results(c => c.id == 35552986));
 
         // Collectible commands keep their generator links but appear directly in search.
-        var generators = new[] { 59539, 99665, 99666, 188009, 39870, 39871, 39872, 79849, 79852, 79859, 99731, 99734, 99735, 99736, 99550, 99631 };
-        foreach (int generated in new[] { 199631, 179813 })
-        {
-            CollectionAssert.AreEquivalent(new[] { 99631 }, fields.ParentCards(generated));
-            CollectionAssert.AreEquivalent(new[] { 99631 }, Results(c => c.id == generated));
-        }
+        var generators = new[] { 59539, 99665, 99666, 188009, 39870, 39871, 39872, 79849, 79852, 79859, 99731, 99734, 99735, 99736, 99550, 99631, 99715, 179717, 179718 };
+        CollectionAssert.AreEquivalent(new[] { 99631 }, fields.ParentCards(199631));
+        CollectionAssert.AreEquivalent(new[] { 99631 }, Results(c => c.id == 199631));
+        CollectionAssert.AreEquivalent(new[] { 99631, 79813 }, fields.ParentCards(179813));
+        CollectionAssert.AreEquivalent(new[] { 99631, 79813 }, Results(c => c.id == 179813));
         var allGenerators = generators.Append(99737).ToArray();
         foreach (int id in Enumerable.Range(79840, 9))
         {
@@ -89,7 +88,7 @@ public static class DuelDeckChecks
         CollectionAssert.AreEquivalent(new[] { 99551 }, Results(c => c.id == 199551));
         CollectionAssert.AreEquivalent(Enumerable.Range(79840, 9).Append(59539),
             Results(c => c.id == 59539 || c.id >= 79840 && c.id <= 79848));
-        CollectionAssert.AreEquivalent(new[] { 99631 }, Results(c => c.id == 99631 || c.id == 179813 || c.id == 199631));
+        CollectionAssert.AreEquivalent(new[] { 99631, 79813 }, Results(c => c.id == 99631 || c.id == 179813 || c.id == 199631));
 
         // Being generated does not, by itself, prevent a card from appearing in a deck.
         CollectionAssert.AreEquivalent(new[] { 79760, 79761, 99760 }, fields.ParentCards(39760));
@@ -587,7 +586,7 @@ public static class DuelDeckChecks
         foreach (var entry in library)
         {
             if (!entry.custom && entry.ruleset == DuelDecks.Ruleset.NoRules)
-                EraCatalogChecks.CheckMainDeck(entry.main, entry.key);
+                EraCatalogChecks.CheckPresetSize(entry.main, entry.extra, entry.key);
             var counts = entry.sideDetails;
             Assert.AreEqual(entry.side, counts.Main + counts.Extra, entry.key);
             Assert.AreEqual(counts.Main, counts.Monsters + counts.Spells + counts.Traps, entry.key);

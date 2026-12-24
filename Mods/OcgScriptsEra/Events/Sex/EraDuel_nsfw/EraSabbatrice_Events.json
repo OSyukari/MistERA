@@ -1,0 +1,138 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_79821_endPhase",
+        "_comment": "JP 79821_サバトリスの饗宴.ERB L163-204 (ターン終了時強制). Each face-up non-Sabbatrice monster on either field is exposed to the girls' aphrodisiac scent (EROTIC_MOVE 媚毒汚染, -1, 400 -> solo com_sex_eraduel_aphrodisiac_mist, 4 segments / repeat 12, forced) before Malignant Counter and Arousal are applied in Lua. Silent AP captures portrait tags before printing narration and flushing report.",
+        "_comment_eraocg": "79821_サバトリスの饗宴.ERB L163-204",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79821"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_aphrodisiac_mist",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_aphrodisiac_mist",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "desc_0",
+                "apFailureLabel": "desc_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "desc_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc_0",
+            "line": "ed_79821_endPhase_0",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "nextEntryLabel": "completed",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

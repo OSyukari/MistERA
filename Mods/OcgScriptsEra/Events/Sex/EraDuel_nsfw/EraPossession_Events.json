@@ -1,0 +1,213 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_99790_attack",
+        "_comment": "JP 99790_呼応する憑依霊.ERB L214-238 (攻撃時強制誘発 vs female monster). Possessed equipped monster (duelSource) forcibly French-kisses defending female monster (duelTargets). com_sex_oral_kiss_tongue uses ignoreRequireExisting:true because no prior kiss is running; intensity 100 -> 2 segments (repeat 6).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99790"]},{"parameters":["appendStringEquals","duelTrigger","attack"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"L234","apFailureLabel":"L234"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L234","line":"ed_99790_attack_L234","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"L236","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L236","line":"ed_99790_attack_L236","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99790_attack_direct",
+        "_comment": "JP 99790_呼応する憑依霊.ERB L214-238 (攻撃時強制誘発 direct attack vs non-male opponent duelist). Possessed equipped monster (duelSource) forcibly French-kisses female opponent duelist (duelOpponent).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99790"]},{"parameters":["appendStringEquals","duelTrigger","attack_direct"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"L234","apFailureLabel":"L234"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L234","line":"ed_99790_attack_L234","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"L236","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L236","line":"ed_99790_attack_L236","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99791_attack",
+        "_comment": "JP 99791_擬態する憑依霊.ERB L206-230 (攻撃時強制誘発 vs female monster). Possessed equipped monster (duelSource) forcibly caresses defending female monster (duelTargets); intensity 100 -> 2 segments (repeat 6).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99791"]},{"parameters":["appendStringEquals","duelTrigger","attack"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"L225","apFailureLabel":"L225"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L225","line":"ed_99791_attack_L225","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"L227"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L227","line":"ed_99791_attack_L227","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99791_attack_direct",
+        "_comment": "JP 99791_擬態する憑依霊.ERB L206-230 (攻撃時強制誘発 direct attack vs non-male opponent duelist). Possessed equipped monster (duelSource) forcibly caresses female opponent duelist (duelOpponent).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99791"]},{"parameters":["appendStringEquals","duelTrigger","attack_direct"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"L225","apFailureLabel":"L225"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L225","line":"ed_99791_attack_L225","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"L227"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L227","line":"ed_99791_attack_L227","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99792_endPhase_1",
+        "_comment": "JP 99792_汚染する憑依霊.ERB L205-218 (1st Pollution Counter). Equipped female (duelTargets) masturbates twice under ghost possession (altered mindstate -> hypnotised tag, solo com_sex_eraduel_masturbate, default intensity 100 -> 2 segments / repeat 6 per loop).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99792"]},{"parameters":["appendStringEquals","duelTrigger","endPhase_1"]}]},
+        "TargetValidators": [{"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99792_ep1_L209","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop1","apFailureLabel":"loop1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop1","line":"ed_99792_ep1_L212","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop2","apFailureLabel":"loop2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop2","line":"ed_99792_ep1_L212","UISpec":{"portraitRefKey":"target","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"L215","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L215","line":"ed_99792_ellipsis","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"L216"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L216","line":"ed_99792_ep1_L216","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99792_endPhase_2",
+        "_comment": "JP 99792_汚染する憑依霊.ERB L219-235 (2nd Pollution Counter). Equipped female (duelTargets, doer) performs 3 loops of possessed blowjob (憑依フェラ, 認識阻害=3 -> hypnotised) on MASTER (duelOwner, receiver); intensity 200 -> 3 segments (repeat 9) per loop.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99792"]},{"parameters":["appendStringEquals","duelTrigger","endPhase_2"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99792_ep2_L224","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P","repeat":9,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop1","apFailureLabel":"loop1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop1","line":"ed_99792_ep2_L227","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P","repeat":9,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop2","apFailureLabel":"loop2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop2","line":"ed_99792_ep2_L227","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P","repeat":9,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop3","apFailureLabel":"loop3"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop3","line":"ed_99792_ep2_L227","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"L232","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L232","line":"ed_99792_ellipsis","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"L233"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L233","line":"ed_99792_ep2_L233","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99792_endPhase_3",
+        "_comment": "JP 99792_汚染する憑依霊.ERB L236-257 (3rd Pollution Counter). Equipped female (duelTargets, doer) performs 4 loops of possessed cowgirl (憑依騎乗位, 認識阻害=3 -> hypnotised) on MASTER (duelOwner, receiver); intensity 300 -> 4 segments (repeat 12) per loop. Out-of-duel CARD_GET_SINGLE collection mutation is omitted in Master Rule; closing narration preserved faithfully.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99792"]},{"parameters":["appendStringEquals","duelTrigger","endPhase_3"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99792_ep3_L242","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop1","apFailureLabel":"loop1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop1","line":"ed_99792_ep3_L245","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop2","apFailureLabel":"loop2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop2","line":"ed_99792_ep3_L245","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"act3","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop3","apFailureLabel":"loop3"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop3","line":"ed_99792_ep3_L245","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"act4","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"loop4","apFailureLabel":"loop4"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"loop4","line":"ed_99792_ep3_L245","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"L250","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L250","line":"ed_99792_ellipsis","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"L251"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L251","line":"ed_99792_ep3_L251","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"L252"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L252","line":"ed_99792_ep3_L252","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"L253"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L253","line":"ed_99792_ep3_L253","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"L254"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L254","line":"ed_99792_ep3_L254","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99792_attack",
+        "_comment": "JP 99792_汚染する憑依霊.ERB L261-285 (攻撃時強制誘発 vs female monster). Possessed equipped monster (duelSource) aggressively caresses defending female monster (duelTargets); intensity 300 -> 4 segments (repeat 12).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99792"]},{"parameters":["appendStringEquals","duelTrigger","attack"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"L279","apFailureLabel":"L279"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L279","line":"ed_99792_attack_L279","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"L281"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L281","line":"ed_99792_attack_L281","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99792_attack_direct",
+        "_comment": "JP 99792_汚染する憑依霊.ERB L261-285 (攻撃時強制誘発 direct attack vs non-male opponent duelist). Possessed equipped monster (duelSource) aggressively caresses female opponent duelist (duelOpponent).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99792"]},{"parameters":["appendStringEquals","duelTrigger","attack_direct"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"L279","apFailureLabel":"L279"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L279","line":"ed_99792_attack_L279","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"L281"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L281","line":"ed_99792_attack_L281","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

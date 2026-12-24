@@ -1,0 +1,221 @@
+{
+  "Cards": {
+    "modules": {
+      "EraAbyssActor": {
+        "order": 373,
+        "data": [
+          {
+            "id": 39873,
+            "eraocgId": 39873,
+            "name": "Lewd Abyss Actor - Libido Dramatist",
+            "type": "Pendulum Effect Monster",
+            "archetype": "EraAbyssActor",
+            "tags": [
+              "AbyssActor",
+              "EraAbyssActor",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "scale": 8,
+            "atk": 1500,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① If your Spell/Trap Card or effect is activated while this card is in your Spell & Trap Zone: You can Special Summon this card from your Spell & Trap Zone.\n【Monster Effect】You can only use each of the ① and ② Monster Effects of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Lewd Abyss Script\" Spell/Trap from your Deck to your hand, or, if you do not add a card, destroy 1 Set Spell/Trap your opponent controls.\n② If this face-up card in the Monster Zone is added to your Extra Deck face-up: You can shuffle 1 \"Lewd Abyss Script\" Spell/Trap from your GY into the Deck, and if you do, place this card from your face-up Extra Deck face-up in your opponent's Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 39874,
+            "eraocgId": 39874,
+            "name": "Lewd Abyss Actor - Wallow Madonna",
+            "type": "Pendulum Effect Monster",
+            "archetype": "EraAbyssActor",
+            "tags": [
+              "AbyssActor",
+              "EraAbyssActor",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 7,
+            "scale": 0,
+            "atk": 1800,
+            "def": 2500,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use each of the ① and ② Pendulum Effects of this card's name once per turn.\n① During your Main Phase: You can pay 1000 LP; Special Summon this card from your Spell & Trap Zone, and if you do, place 1 \"Lewd Abyss Actor\" Pendulum Monster from your Deck face-up in your Spell & Trap Zone, except \"Lewd Abyss Actor - Wallow Madonna\", also you cannot Special Summon monsters for the rest of this turn, except \"Abyss Actor\" monsters.\n② When a \"Lewd Abyss Script\" Spell/Trap Card or effect is activated while this card is in the Spell & Trap Zone: Special Summon 1 Female monster from your Deck to your opponent's field, then destroy this card.\n【Monster Effect】You can only use the Monster Effect of this card's name once per turn.\n① If another Female monster(s) you control is destroyed by battle or card effect while this card is face-up in your Extra Deck: You can place this card from your Extra Deck face-up in your opponent's Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59830,
+            "eraocgId": 59830,
+            "name": "Lewd Abyss Actor - Tingle Little Star",
+            "type": "Link Monster",
+            "archetype": "EraAbyssActor",
+            "tags": [
+              "AbyssActor",
+              "EraAbyssActor",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "atk": 1000,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 non-Link \"Lewd Abyss Actor\" monster\nYou can only use each of the ①, ② and ④ effects of this card's name once per turn.\n① If this card is Link Summoned: You can add 1 \"Lewd Abyss Theater \\\"Passione Studio\\\"\" from your Deck or GY to your hand.\n② During your Main Phase: You can target 1 Monster Card in your Spell & Trap Zone; Special Summon it, and if you do, place this card face-up in your Spell & Trap Zone as a Continuous Spell.\n③ While this card is face-up in your Spell & Trap Zone, if your \"Lewd Abyss Theater \\\"Passione Studio\\\"\" would be destroyed by a card effect, you can destroy this card instead.\n④ At the start of the Battle Phase, while this card is face-up in your Spell & Trap Zone: You can target 1 monster controlled by the turn player; this turn, it can make up to 3 attacks during this Battle Phase, cannot attack directly, must attack if able, and its controller cannot declare attacks with other monsters, then destroy this card.",
+            "abilities": []
+          },
+          {
+            "id": 59831,
+            "eraocgId": 59831,
+            "name": "Lewd Abyss Actor - Sexy Heroine",
+            "type": "Link Monster",
+            "archetype": "EraAbyssActor",
+            "tags": [
+              "AbyssActor",
+              "EraAbyssActor",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "linkRating": 4,
+            "linkMarkers": 135,
+            "atk": 2500,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link"
+            },
+            "desc": "2+ monsters, including a \"Lewd Abyss Actor\" monster\nYou can only use each of the ③ and ⑤ effects of this card's name once per turn.\n① All monsters on the field are changed to Attack Position, cannot change their battle positions, and cannot be destroyed by battle.\n② Whenever either player takes damage: All face-up monsters your opponent controls lose ATK equal to the damage taken, and this card gains ATK equal to the damage taken.\n③ During your Main Phase: You can target 1 Monster Card in your Spell & Trap Zone; Special Summon it, and if you do, place this card face-up in your Spell & Trap Zone as a Continuous Spell.\n④ While this card is face-up in your Spell & Trap Zone, whenever either player takes damage: All face-up monsters your opponent controls lose ATK equal to the damage taken.\n⑤ During either Battle Phase, while this card is face-up in your Spell & Trap Zone (Quick Effect): You can shuffle 1 \"Lewd Abyss Script\" Spell/Trap from your GY into the Deck, and if you do, Special Summon this card from your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 79805,
+            "eraocgId": 79805,
+            "name": "Lewd Abyss Theater \"Passione Studio\"",
+            "type": "Spell Card",
+            "archetype": "EraAbyssActor",
+            "tags": [
+              "EraAbyssActor",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "generatedCards": [
+              179805
+            ],
+            "desc": "You can only use each of the ② and ③ effects of this card's name once per turn.\n① Female monsters you control are also treated as \"Lewd Abyss Actor\" monsters.\n② When your opponent activates a monster effect while you control a \"Lewd Abyss Actor\" monster: You can change that activated effect to \"Destroy 1 Set Spell/Trap your opponent controls\".\n③ If a \"Lewd Abyss Actor\" monster's effect is activated: You can Set 1 \"Lewd Abyss Script\" Spell/Trap directly from your Deck to your Spell & Trap Zone.\n④ Whenever your \"Lewd Abyss Script\" Spell/Trap resolves its filming effect while you control this face-up card, generate 1 \"Lewd Abyss Film\" face-up in your opponent's Spell & Trap Zone recording the featured actress.",
+            "abilities": []
+          },
+          {
+            "id": 179805,
+            "eraocgId": 179805,
+            "name": "Lewd Abyss Film",
+            "type": "Token",
+            "archetype": "EraAbyssActor",
+            "tags": [
+              "EraAbyssActor",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "typeline": [
+              "Spell",
+              "Continuous"
+            ],
+            "desc": "Generated by \"Lewd Abyss Theater \\\"Passione Studio\\\"\" and \"Lewd Abyss Script\" cards.\n① While a Monster Card with the recorded actress's name is face-up on your opponent's field, each time you Normal or Special Summon a monster(s): Take 300 damage, and your opponent gains 300 LP.\n② During your opponent's End Phase: If no face-up card with the recorded actress's name is on your opponent's field, destroy this card.",
+            "abilities": []
+          },
+          {
+            "id": 79806,
+            "eraocgId": 79806,
+            "name": "Lewd Abyss Script - Forced Audition",
+            "type": "Spell Card",
+            "archetype": "EraAbyssScript",
+            "tags": [
+              "AbyssScript",
+              "EraAbyssScript",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "generatedCards": [
+              179805
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① If you control a \"Lewd Abyss Actor\" card: Target 1 face-up Female monster your opponent controls; take control of it until the End Phase.\n② If this card is destroyed by an opponent's card effect while a \"Lewd Abyss Actor\" card is on either field: You can Special Summon 1 Female monster from your opponent's Deck or Extra Deck to your field.",
+            "abilities": []
+          },
+          {
+            "id": 79807,
+            "eraocgId": 79807,
+            "name": "Lewd Abyss Script - Heroine in Pinch!?",
+            "type": "Spell Card",
+            "archetype": "EraAbyssScript",
+            "tags": [
+              "AbyssScript",
+              "EraAbyssScript",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "generatedCards": [
+              179805
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① When a Female monster(s) is destroyed by battle: Special Summon 1 of those destroyed Female monsters from either GY or face-up Extra Deck to your field, and if you do, inflict damage to your opponent equal to its original ATK.\n② If this card is destroyed by an opponent's card effect while a \"Lewd Abyss Actor\" card is on either field: Look at your opponent's hand, choose 1 card from it, and if it is a Female monster, Special Summon it to your field; otherwise, add it to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79808,
+            "eraocgId": 79808,
+            "name": "Lewd Abyss Script - Abyss Harem",
+            "type": "Trap Card",
+            "archetype": "EraAbyssScript",
+            "tags": [
+              "AbyssScript",
+              "EraAbyssScript",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179805
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① If you control 2 or more Female \"Lewd Abyss Actor\" monsters: Negate the effects of face-up cards your opponent controls, up to the number of Female \"Lewd Abyss Actor\" monsters you control.\n② If this card is destroyed by an opponent's card effect while a \"Lewd Abyss Actor\" card is on either field: Add 2 Female monsters with different names from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79809,
+            "eraocgId": 79809,
+            "name": "Lewd Abyss Script - Shooting Preparation",
+            "type": "Spell Card",
+            "archetype": "EraAbyssScript",
+            "tags": [
+              "AbyssScript",
+              "EraAbyssScript",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① Place 1 Female \"Lewd Abyss Actor\" monster from your Deck face-up in your Spell & Trap Zone (or, if your opponent controls a card, you can choose any Female monster from either player's Deck instead). While face-up in the Spell & Trap Zone, it is also treated as an \"Abyss Actor\" and \"Lewd Abyss Actor\" card.\n② If this card is destroyed by an opponent's card effect while a \"Lewd Abyss Actor\" card is on either field: You can Set any number of \"Lewd Abyss Script\" Spells/Traps from your Deck and/or GY to your Spell & Trap Zone, except \"Lewd Abyss Script - Shooting Preparation\", and they can be activated this turn.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

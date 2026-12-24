@@ -1,0 +1,203 @@
+{
+  "Cards": {
+    "modules": {
+      "EraBestialLust": {
+        "order": 371,
+        "data": [
+          {
+            "id": 39940,
+            "eraocgId": 39940,
+            "name": "Bestial Lust Varg",
+            "type": "Effect Monster",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "FIRE",
+            "level": 6,
+            "atk": 2500,
+            "def": 200,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ③ effects of this card's name once per turn.\n① During either player's Battle Phase (Quick Effect): You can Special Summon this card from your hand in Attack Position.\n② When this card destroys a female monster by battle and sends it to the GY: You can place that monster face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card), then apply 1 of the following effects.\n● Special Summon 1 \"Bestial Lust\" monster from your Deck in Attack Position, except \"Bestial Lust Varg\".\n● Add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.\n③ If this card is Normal or Special Summoned: If you do not control \"Bestial Lust Mating Den\" in your Spell & Trap Zone, you can place 1 \"Bestial Lust Mating Den\" from your hand, Deck, or GY face-up in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 39941,
+            "eraocgId": 39941,
+            "name": "Bestial Lust Curse",
+            "type": "Effect Monster",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "FIRE",
+            "level": 6,
+            "atk": 2500,
+            "def": 200,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ③ effects of this card's name once per turn.\n① During either player's Battle Phase (Quick Effect): You can Special Summon this card from your hand in Attack Position.\n② When this card destroys a female monster by battle and sends it to the GY: You can place that monster face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card), then apply 1 of the following effects.\n● Special Summon 1 \"Bestial Lust\" monster from your Deck in Attack Position, except \"Bestial Lust Curse\".\n● Add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.\n③ If this card is Normal or Special Summoned: You can add 1 \"Bestial Lust\" monster from your Deck to your hand, except \"Bestial Lust Curse\".",
+            "abilities": []
+          },
+          {
+            "id": 39942,
+            "eraocgId": 39942,
+            "name": "Bestial Lust Gait",
+            "type": "Effect Monster",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "FIRE",
+            "level": 6,
+            "atk": 2500,
+            "def": 200,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of this card's name once per turn.\n① During either player's Battle Phase (Quick Effect): You can Special Summon this card from your hand in Attack Position.\n② When this card destroys a female monster by battle and sends it to the GY: You can place that monster face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card), then apply 1 of the following effects.\n● Special Summon 1 \"Bestial Lust\" monster from your Deck in Attack Position, except \"Bestial Lust Gait\".\n● Add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.\n③ If this card is Normal or Special Summoned: You can add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 39943,
+            "eraocgId": 39943,
+            "name": "Bestial Lust Scra",
+            "type": "Effect Monster",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "FIRE",
+            "level": 6,
+            "atk": 2500,
+            "def": 200,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of this card's name once per turn.\n① During either player's Battle Phase (Quick Effect): You can Special Summon this card from your hand in Attack Position.\n② When this card destroys a female monster by battle and sends it to the GY: You can place that monster face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card), then apply 1 of the following effects.\n● Special Summon 1 \"Bestial Lust\" monster from your Deck in Attack Position, except \"Bestial Lust Scra\".\n● Add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.\n③ If this card is Normal or Special Summoned: You can target 1 face-up monster your opponent controls; its ATK and DEF become 0.",
+            "abilities": []
+          },
+          {
+            "id": 39944,
+            "eraocgId": 39944,
+            "name": "Bestial Lust Gally",
+            "type": "Effect Monster",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "FIRE",
+            "level": 6,
+            "atk": 2500,
+            "def": 200,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of this card's name once per turn.\n① During either player's Battle Phase (Quick Effect): You can Special Summon this card from your hand in Attack Position.\n② When this card destroys a female monster by battle and sends it to the GY: You can place that monster face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card), then apply 1 of the following effects.\n● Special Summon 1 \"Bestial Lust\" monster from your Deck in Attack Position, except \"Bestial Lust Gally\".\n● Add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.\n③ If this card is Normal or Special Summoned: You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 59940,
+            "eraocgId": 59940,
+            "name": "Bestial Lust King Mosa Doog",
+            "type": "Fusion Monster",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Beast",
+            "attribute": "FIRE",
+            "level": 8,
+            "atk": 3000,
+            "def": 200,
+            "eraGender": "Male",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "2 \"Bestial Lust\" monsters\nOnce per turn, during either player's Battle Phase, if you control a \"Broodmare\" card (Quick Effect): You can shuffle 2 \"Bestial Lust\" monsters from your Monster Zone into the Deck; Special Summon this card from your Extra Deck in Attack Position (this is treated as a Fusion Summon).\nYou can only use each of the ① and ② effects of this card's name once per turn.\n① At the end of your opponent's Battle Phase, if you control a \"Broodmare\" card: You can skip your opponent's next Main Phase 2.\n② During either player's Battle Phase (Quick Effect): You can target 1 \"Broodmare\" card you control; Special Summon 1 \"Bestial Lust\" monster from your hand, Deck, or GY in Attack Position, except \"Bestial Lust King Mosa Doog\".\n③ When this card destroys a female monster by battle and sends it to the GY: You can place that monster face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card), then apply 1 of the following effects.\n● Special Summon 1 \"Bestial Lust\" monster from your Deck in Attack Position.\n● Add 1 \"Bestial Lust\" Quick-Play Spell from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79950,
+            "eraocgId": 79950,
+            "name": "Bestial Lust Mating Den",
+            "type": "Trap Card",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only use the ① effect of this card's name once per turn.\n① During either player's Battle Phase: You can add 1 \"Bestial Lust\" monster from your Deck to your hand, then, if your opponent controls no face-up female monsters, you can Special Summon 1 female monster from your hand, Deck, or Extra Deck to your opponent's field with its effects negated.\n② If this card would be destroyed by a card effect, you can send 1 \"Broodmare\" card you control to the GY instead.\n③ While you control a \"Broodmare\" card, \"Bestial Lust\" monsters you control gain 500 ATK for each \"Broodmare\" card you control, all monsters your opponent controls are changed to Attack Position, and must attack if able.",
+            "abilities": []
+          },
+          {
+            "id": 79951,
+            "eraocgId": 79951,
+            "name": "Bestial Lust Drive",
+            "type": "Spell Card",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\nIf your opponent controls a face-up female monster, you can activate this card from your hand during your opponent's Battle Phase.\n① Special Summon 1 \"Bestial Lust\" monster from your GY in Attack Position. If you control a \"Broodmare\" card, you can Special Summon it from your Deck instead.\n② During the End Phase, if this card is in your GY: You can target this card and 1 \"Bestial Lust\" monster in your GY; shuffle them into the Deck, and if you do, draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 79952,
+            "eraocgId": 79952,
+            "name": "Bestial Lust Vigilance",
+            "type": "Spell Card",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\nIf your opponent controls a face-up female monster, you can activate this card from your hand during your opponent's Battle Phase.\n① Target 1 \"Bestial Lust\" monster you control; return it to the hand, and if you do, banish 1 Spell/Trap your opponent controls.\n② During the End Phase, if this card is in your GY: You can target this card and 1 \"Bestial Lust\" monster in your GY; shuffle them into the Deck, and if you do, draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 79953,
+            "eraocgId": 79953,
+            "name": "Bestial Lust of Prey",
+            "type": "Spell Card",
+            "archetype": "BestialLust",
+            "tags": [
+              "BestialLust",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\nIf your opponent controls a face-up female monster, you can activate this card from your hand during your opponent's Battle Phase.\n① Target 1 \"Bestial Lust\" monster you control; return it to the hand, and if you do, place 1 face-up female monster your opponent controls face-up in your Spell & Trap Zone as a Continuous Spell (treated as a \"Broodmare\" card).\n② During the End Phase, if this card is in your GY: You can target this card and 1 \"Bestial Lust\" monster in your GY; shuffle them into the Deck, and if you do, draw 1 card.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

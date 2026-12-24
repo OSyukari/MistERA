@@ -1,0 +1,536 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59670_ride",
+        "_comment": "JP 婿霊獣_口上関数.ERB L57-66, L174-224, L305-343 (shared 自発騎乗位 wrapper called by 59670-59677, 79732, and 79736/3000920). Female Groom Ritual Beast pushes down MASTER and rides him in reverse-rape cowgirl (EROTIC_MOVE 自発騎乗位 target MASTER 300 -> paired com_sex_P_cowgirl, doer=doer [duelTargets], receiver=owner [duelOwner], 4 segments, repeat 12). Forced reverse-rape -> omit permissions, comTags forced, doerTags rape, receiverTags raped. Authors direct speech -> apKojoMode MilestonesOnly. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "婿霊獣_口上関数.ERB L57-66, L174-224, L305-343",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59670"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "ride"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "doer" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": ["", "", "", ""],
+                "apKojoMode": "MilestonesOnly",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "owner",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["rape"],
+                    "receiverTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "before_desc",
+                "apFailureLabel": "before_desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "before_desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_desc",
+            "line": "ed_grb_ride_before_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "before_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_speech",
+            "line": "ed_grb_ride_before_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_desc"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_desc",
+            "line": "ed_grb_ride_climax_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_speech",
+            "line": "ed_grb_ride_climax_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59678_kiss",
+        "_comment": "JP 59678_婿霊獣騎 オチウウタリ.ERB L114-126 & 婿霊獣_口上関数.ERB L63-64, L92-120, L242-254. Ulti-Ochiuutari set-trigger random service branch 1/3: deep kiss (EROTIC_MOVE ディープキス target MASTER 300 -> paired com_sex_oral_kiss_tongue with ignoreRequireExisting=true, doer=doer, receiver=owner, 4 segments, repeat 12). Forced reverse-rape -> comTags forced, doerTags rape, receiverTags raped. Authors direct speech -> apKojoMode MilestonesOnly. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "婿霊獣_口上関数.ERB L63-64, L92-120, L242-254",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59678"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "kiss"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "doer" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_kiss_tongue",
+                "apSegmentLines": ["", "", "", ""],
+                "apKojoMode": "MilestonesOnly",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "owner",
+                    "com": "com_sex_oral_kiss_tongue",
+                    "ignoreRequireExisting": true,
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["rape"],
+                    "receiverTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "before_desc",
+                "apFailureLabel": "before_desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "before_desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_desc",
+            "line": "ed_grb_kiss_before_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "before_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_speech",
+            "line": "ed_grb_kiss_before_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_desc"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_desc",
+            "line": "ed_grb_kiss_climax_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_speech",
+            "line": "ed_grb_kiss_climax_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59678_oral",
+        "_comment": "JP 59678_婿霊獣騎 オチウウタリ.ERB L114-126 & 婿霊獣_口上関数.ERB L57-59, L122-146, L256-277. Ulti-Ochiuutari set-trigger random service branch 2/3: blowjob (EROTIC_MOVE 自発フェラ target MASTER 300 -> paired com_sex_oral_P, doer=doer, receiver=owner, 4 segments, repeat 12). Forced reverse-rape -> comTags forced, doerTags rape, receiverTags raped. Authors direct speech -> apKojoMode MilestonesOnly. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "婿霊獣_口上関数.ERB L57-59, L122-146, L256-277",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59678"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "oral"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "doer" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": ["", "", "", ""],
+                "apKojoMode": "MilestonesOnly",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "owner",
+                    "com": "com_sex_oral_P",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["rape"],
+                    "receiverTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "before_desc",
+                "apFailureLabel": "before_desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "before_desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_desc",
+            "line": "ed_grb_oral_before_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "before_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_speech",
+            "line": "ed_grb_oral_before_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_desc"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_desc",
+            "line": "ed_grb_oral_climax_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_speech",
+            "line": "ed_grb_oral_climax_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59678_breast",
+        "_comment": "JP 59678_婿霊獣騎 オチウウタリ.ERB L114-126 & 婿霊獣_口上関数.ERB L60-62, L148-172, L279-303. Ulti-Ochiuutari set-trigger random service branch 3/3: paizuri (EROTIC_MOVE 自発パイズリ target MASTER 300 -> paired com_sex_breast_P, doer=doer, receiver=owner, 4 segments, repeat 12). Forced reverse-rape -> comTags forced, doerTags rape, receiverTags raped. Authors direct speech -> apKojoMode MilestonesOnly. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "婿霊獣_口上関数.ERB L60-62, L148-172, L279-303",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59678"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "breast"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "doer" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": ["", "", "", ""],
+                "apKojoMode": "MilestonesOnly",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "owner",
+                    "com": "com_sex_breast_P",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["rape"],
+                    "receiverTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "before_desc",
+                "apFailureLabel": "before_desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "before_desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_desc",
+            "line": "ed_grb_breast_before_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "before_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "before_speech",
+            "line": "ed_grb_breast_before_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_desc"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_desc",
+            "line": "ed_grb_breast_climax_desc",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "climax_speech"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "climax_speech",
+            "line": "ed_grb_breast_climax_speech",
+            "UISpec": { "portraitRefKey": "doer", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79736_feast",
+        "_comment": "JP 79736_婿霊獣の奉納祭.ERB L129-144. Offering Festival celebratory banquet feeding MASTER stamina/aphrodisiac dishes. No EROTIC_MOVE in source ERB -> narration-only event.",
+        "_comment_eraocg": "79736_婿霊獣の奉納祭.ERB L129-144",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79736"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "feast"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_grb_79736_feast_1",
+            "UISpec": { "portraitRefKey": "owner" },
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79736_feast_female",
+        "_comment": "JP 79736_婿霊獣の奉納祭.ERB L129-144 & L167-172. Offering Festival celebratory banquet + female guest drinks aphrodisiac sacred sake and crouches trembling with wild breeding heat before flipping face-down. No EROTIC_MOVE in source ERB (actual mating fires on flip via EraDuel_59670_ride) -> narration-only event.",
+        "_comment_eraocg": "79736_婿霊獣の奉納祭.ERB L129-172",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79736"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "feast_female"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_grb_79736_feast_1",
+            "UISpec": { "portraitRefKey": "owner" },
+            "nextEntryLabel": "guest"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "guest",
+            "line": "ed_grb_79736_feast_female_1",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  }
+}

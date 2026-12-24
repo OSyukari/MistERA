@@ -1,0 +1,586 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39830_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L26-42 (Doremi_business 2086 Cutia). After-live pillow sales: deep kiss (ディープキス 100 -> 2 segs, repeat 6). Paired com_sex_oral_kiss_tongue (doer: idol mouth, receiver: owner mouth) with ignoreRequireExisting:true (upgrades from com_sex_oral_kiss). Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39830"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39830_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_39830_biz_2","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":6,"forceAccept":true,"autoUndress":false,"ignoreRequireExisting":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_39830_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39831_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L43-68 (Doremi_business 2087 Dreamia). Hotel throat training: fellatio (フェラチオ 100 -> 2 segs, repeat 6). Branches on doremiOwnerHasPenis (JP L55 HAS_PENIS(MASTER)): paired com_sex_oral_P (doer: idol mouth, receiver: owner penis) vs dildo solo com_sex_eraduel_mouth_toy (doer: idol, receiver: none). Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39831"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39831_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"branch_p"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"branch_p","options":[
+            {"option":"owner_has_penis","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_p"]}]},
+            {"option":"owner_no_penis","Results":[{"Type":"JumpToLabel","arguments":["","line2_d"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_p","line":"ed_sc_39831_biz_2p","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act_p"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_p","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3_p","apFailureLabel":"line3_p","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3_p"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_p","line":"ed_sc_39831_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act_p"},"nextEntryLabel":"flush_p"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_p","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_p"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_d","line":"ed_sc_39831_biz_2d","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act_d"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_d","options":[
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3_d","apFailureLabel":"line3_d","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3_d"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_d","line":"ed_sc_39831_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act_d"},"nextEntryLabel":"flush_d"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_d","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_d"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39832_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L69-90 (Doremi_business 2088 Eliteia). Private study session: full-body caress (全身愛撫 100 -> 2 segs, repeat 6). Paired com_sex_eraduel_paired_caress (doer: owner, receiver: idol). Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39832"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39832_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_39832_biz_2","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_39832_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39833_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L91-116 (Doremi_business 2089 Fancia). Hotel protest turned into filmed sex: vaginal penetration (前穴凌辱 100 -> 2 segs, repeat 6). Paired com_sex_P_missionary (doer: owner penis, receiver: idol vagina) when owner has penis, else solo com_sex_eraduel_vaginal_assault. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39833"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39833_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_39833_biz_2","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_missionary","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_39833_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39834_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L117-143 (Doremi_business 2090 Gracia). Hotel bromide pose practice: 晒しもの (100 -> 2 segs, repeat 6) + 拘束晒し (100 -> 2 segs, repeat 6). Solo com_sex_eraduel_expose -> com_sex_eraduel_restraint_expose on idol. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39834"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39834_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_39834_biz_2","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_39834_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39835_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L144-174 (Doremi_business 2091 Angelia). Under-desk paizuri & blowjob while producer works overtime: パイズリ (100 -> 2 segs, repeat 6) + フェラチオ (100 -> 2 segs, repeat 6). Paired com_sex_breast_P + com_sex_oral_P (doer: idol, receiver: owner penis) when owner has penis, else solo breast_self + mouth_toy. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39835"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39835_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_39835_biz_2","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_breast_P","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_breast_self","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_breast_self","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_39835_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_oral_P","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39836_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L260-289 (Doremi_business 2094 Primoa). Backstage anal energy charge: 後穴凌辱 (100 -> 2 segs, repeat 6). Branches on doremiOwnerHasPenis (JP L278 HAS_PENIS(MASTER)): paired com_sex_P_doggy_A (doer: owner penis, receiver: idol anus) vs dildo solo com_sex_eraduel_anal_assault. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39836"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_39836_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"branch_p"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"branch_p","options":[
+            {"option":"owner_has_penis","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_p"]}]},
+            {"option":"owner_no_penis","Results":[{"Type":"JumpToLabel","arguments":["","line2_d"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_p","line":"ed_sc_39836_biz_2p","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act_p"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_p","options":[
+            {"option":"execute com_sex_P_doggy_A","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3_p","apFailureLabel":"line3_p","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3_p"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_p","line":"ed_sc_39836_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act_p"},"nextEntryLabel":"flush_p"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_p","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_p"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_d","line":"ed_sc_39836_biz_2d","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act_d"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_d","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3_d","apFailureLabel":"line3_d","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3_d"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_d","line":"ed_sc_39836_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act_d"},"nextEntryLabel":"flush_d"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_d","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_d"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59884_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L175-202 (Doremi_business 2092 Beautia). Lap-pillow mama pampering: バスト調教 (100 -> 2 segs, repeat 6) + 手コキ (100 -> 2 segs, repeat 6). Paired com_sex_oral_B (doer: owner mouth, receiver: idol breast) -> com_sex_finger_P (doer: idol arm, receiver: owner penis, gated by doremiOwnerHasPenis). Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59884"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_59884_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_59884_biz_2","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_B","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_oral_B","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_59884_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_finger_P","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"idol","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59885_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L203-233 (Doremi_business 2085 Coolia). Hotel suite consumption: two rounds of 前穴凌辱 (300 -> 4 segs, repeat 12 each). Paired com_sex_P_missionary (doer: owner penis, receiver: idol vagina) when owner has penis, else solo com_sex_eraduel_vaginal_assault. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59885"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_59885_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_missionary r1","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_vaginal_assault r1","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_59885_biz_2","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_missionary r2","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_vaginal_assault r2","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_59885_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59886_business",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L234-259 (Doremi_business 2093 Musecia). Hotel oil massage & anal penetration: 全身愛撫 (200 -> 3 segs, repeat 9) + 後穴凌辱 (200 -> 3 segs, repeat 9). Paired com_sex_eraduel_paired_caress (doer: owner, receiver: idol) -> com_sex_P_doggy_A (doer: owner penis, receiver: idol anus) or solo anal_assault. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59886"]},{"parameters":["appendStringEquals","duelTrigger","business"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_59886_biz_1","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_eraduel_paired_caress","repeat":9,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_sc_59886_biz_2","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_doggy_A","self_chara_conditions":[{"parameters":["appendStringEquals","doremiOwnerHasPenis","1"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"owner","receiver":"idol","com":"com_sex_P_doggy_A","repeat":9,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":9,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_sc_59886_biz_3","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39830_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-615, L720-724 (Doremi_FansAttack 2086 Cutia). Alone with obsessed fan at End Phase: anonymous fan (-1) executes 全身愛撫(300->4 segs), 前穴凌辱(1000->5 segs), 後穴凌辱(1000->5 segs) via forced solo COM_MadMachine APs with comTags:[forced], doerTags:[raped]. Silent AP portrait + FlushAPReport + MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39830"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39830_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39831_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L616-622, L720-724 (Doremi_FansAttack 2087 Dreamia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39831"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39831_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39832_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L623-629, L720-724 (Doremi_FansAttack 2088 Eliteia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39832"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39832_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39833_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L630-636, L720-724 (Doremi_FansAttack 2089 Fancia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39833"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39833_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39834_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L637-643, L720-724 (Doremi_FansAttack 2090 Gracia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39834"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39834_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39835_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L644-650, L720-724 (Doremi_FansAttack 2091 Angelia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39835"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39835_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39836_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L711-717, L720-724 (Doremi_FansAttack 2094 Primoa). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39836"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_39836_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59884_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L651-667, L720-724 (Doremi_FansAttack 2092 Beautia). Preserves both RAND:2 branches (blackmail audio vs forceful ambush) via {a|b}. Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59884"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_59884_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59885_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L668-675, L720-724 (Doremi_FansAttack 2085 Coolia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59885"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_59885_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59886_fans_attack",
+        "_comment": "JP ドレミアイドル_FUNCTION.ERB L603-605, L676-683, L720-724 (Doremi_FansAttack 2093 Musecia). Forced solo full_caress(4) + vaginal_assault(5) + anal_assault(5).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59886"]},{"parameters":["appendStringEquals","duelTrigger","fans_attack"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["idol"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sc_fa_intro","UISpec":{"portraitRefKey":"idol"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"speech","apFailureLabel":"speech","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","speech"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"speech","line":"ed_sc_59886_fa_1","UISpec":{"portraitRefKey":"idol","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"act2","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"act3","apFailureLabel":"act3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"idol","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

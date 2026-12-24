@@ -1,0 +1,291 @@
+{
+  "Cards": {
+    "modules": {
+      "EraPhallicism": {
+        "order": 383,
+        "data": [
+          {
+            "id": 59900,
+            "eraocgId": 59900,
+            "name": "Phallicism Manua",
+            "type": "Effect Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 0,
+            "def": 100,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Phallicism Manua\" once per turn.\n① During your Main Phase: You can send this card from your hand to the GY; add 1 \"Phallicism\" monster from your Deck to your hand, except \"Phallicism Manua\".\n② During your Main Phase, if this card is in your GY and you control a \"Sacred Phallus\" card: You can Special Summon this card.\n③ During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card: You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both).\n● Banish all monsters your opponent controls.\n● Force your opponent to serve you with a handjob, then inflict 100 damage to your opponent and place 1 Faith Counter on a \"Sacred Phallus\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59901,
+            "eraocgId": 59901,
+            "name": "Phallicism Blow",
+            "type": "Effect Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 0,
+            "def": 200,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Phallicism Blow\" once per turn.\n① During your Main Phase: You can send this card from your hand to the GY; place 1 \"Sacred Phallus\" from your Extra Deck face-up in your Spell & Trap Zone as a Continuous Spell.\n② During either player's turn (Quick Effect), if this card is in your GY and you control a \"Sacred Phallus\" card: You can Special Summon this card.\n③ During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card: You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both).\n● Banish all Spells and Traps your opponent controls.\n● Force your opponent to serve you with a blowjob, then inflict 100 damage to your opponent and place 1 Faith Counter on a \"Sacred Phallus\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59902,
+            "eraocgId": 59902,
+            "name": "Phallicism Izuri",
+            "type": "Effect Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 0,
+            "def": 300,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Phallicism Izuri\" once per turn.\n① During your Main Phase: You can send this card from your hand to the GY; add 1 \"Phallicism\" Spell/Trap from your Deck to your hand.\n② During your Main Phase, if this card is in your GY and you control a \"Sacred Phallus\" card: You can Special Summon this card.\n③ During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card: You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both).\n● Banish 2 random cards from your opponent's hand.\n● Force your opponent to serve you with a paizuri, then inflict 100 damage to your opponent and place 1 Faith Counter on a \"Sacred Phallus\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59903,
+            "eraocgId": 59903,
+            "name": "Phallicism Seraph",
+            "type": "Effect Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 0,
+            "def": 400,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ①, ②, and ③ effects of \"Phallicism Seraph\" once per turn.\n① If a \"Sacred Phallus\" card you control would be destroyed by battle or card effect, you can send this card from your hand or field to the GY instead.\n② During your Main Phase, if this card is in your GY: You can banish 1 card from your hand or field, except \"Phallicism Seraph\" or a \"Sacred Phallus\" card; Special Summon this card, then you can add 1 \"Phallicism\" card from your GY to your hand, except \"Phallicism Seraph\".\n③ During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card: You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both).\n● Your opponent cannot activate Spell/Trap cards for the rest of this turn.\n● Force your opponent to masturbate in public, then inflict 100 damage to your opponent and place 1 Faith Counter on a \"Sacred Phallus\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 59904,
+            "eraocgId": 59904,
+            "name": "Sacred Phallus",
+            "type": "Hyperdimension Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 11,
+            "atk": 0,
+            "def": 4000,
+            "eraGender": "Male",
+            "typeline": [
+              "Hyperdimension",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "generatedCards": [
+              159904
+            ],
+            "desc": "Can only be placed from your Extra Deck into your Spell & Trap Zone by card effects.\n① While this card is in your Spell & Trap Zone: Your monsters cannot attack directly, you cannot Special Summon monsters from the Extra Deck except \"Phallicism\" monsters, and this card cannot be targeted by card effects.\n② Once per turn (Quick Effect), while this card is in your Spell & Trap Zone: You can remove 1 Faith Counter from this card; place 1 monster from your opponent's field or GY face-up in your Spell & Trap Zone as a Continuous Spell (\"Phallicism Slave\").\n③ Each time a \"Phallicism\" Spell/Trap card or effect (other than a \"Sacred Phallus\" card) is activated while this card is in your Spell & Trap Zone: Place 1 Faith Counter on this card (max. 20 by this effect).\n④ Once per turn, during the End Phase, while this card is in your Spell & Trap Zone: Each \"Phallicism Slave\" in your Spell & Trap Zone serves you and places 1 Faith Counter on this card. During your End Phase, inflict 100 damage to your opponent for each Faith Counter on this card, then, if you control 4 or more \"Phallicism Slaves\", you can return this card to your Extra Deck and Special Summon 1 \"Phallicism Order - Breed Them All\".",
+            "abilities": []
+          },
+          {
+            "id": 159904,
+            "eraocgId": 159904,
+            "name": "Phallicism Order - Breed Them All",
+            "type": "Token",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 11,
+            "atk": 0,
+            "def": 4000,
+            "eraGender": "Male",
+            "typeline": [
+              "Hyperdimension",
+              "Effect"
+            ],
+            "desc": "Generated by \"Sacred Phallus\". You can only use effect ③ of this card's name once per turn.\n① If this card would leave the field, instead place 1 \"Sacred Phallus\" from your Extra Deck face-up in your Spell & Trap Zone as a Continuous Spell.\n② Cannot be targeted by card effects. Whenever a \"Phallicism\" card's effect makes your opponent choose 1 effect, apply both effects instead.\n③ During either player's turn (Quick Effect): You can place 1 monster from your opponent's field or GY face-up in your Spell & Trap Zone as a Continuous Spell (\"Phallicism Slave\").\n④ Once per turn, during the End Phase: Each \"Phallicism Slave\" in your Spell & Trap Zone receives your blessing, then inflict 2000 damage to your opponent.",
+            "abilities": []
+          },
+          {
+            "id": 59909,
+            "eraocgId": 59909,
+            "name": "Phallicism Mahamena",
+            "type": "Link Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 0,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including a \"Phallicism\" monster\nYou can only use each of the ① and ② effects of \"Phallicism Mahamena\" once per turn.\n① If this card is Link Summoned: You can send 1 \"Phallicism\" card from your hand to the GY; draw 1 card.\n② During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card and have 2 or more other \"Phallicism\" monsters in your GY (except \"Phallicism Mahamena\"): You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both). You cannot Special Summon monsters the turn you activate this effect, except \"Phallicism\" monsters.\n● Set 1 Trap from your Deck or GY (it can be activated this turn), or add it to your hand if your Spell & Trap Zone is full.\n● Fuck your opponent raw, then Special Summon 2 \"Phallicism\" monsters from your GY, except \"Phallicism Mahamena\".",
+            "abilities": []
+          },
+          {
+            "id": 59910,
+            "eraocgId": 59910,
+            "name": "Phallicism Rectum",
+            "type": "Link Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 0,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including a \"Phallicism\" monster\nYou can only use each of the ① and ② effects of \"Phallicism Rectum\" once per turn.\n① If this card is Link Summoned: You can shuffle 1 of your banished \"Phallicism\" cards into the Deck; destroy 1 card your opponent controls.\n② During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card and have 2 or more other \"Phallicism\" monsters in your GY (except \"Phallicism Rectum\"): You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both). You cannot Special Summon monsters the turn you activate this effect, except \"Phallicism\" monsters.\n● Add 1 Spell from your Deck or GY to your hand.\n● Have anal sex with your opponent, then Special Summon 2 \"Phallicism\" monsters from your GY, except \"Phallicism Rectum\".",
+            "abilities": []
+          },
+          {
+            "id": 59911,
+            "eraocgId": 59911,
+            "name": "Phallicism Isk",
+            "type": "Link Monster",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 non-Link \"Phallicism\" monster\nYou can only use each of the ①, ②, and ③ effects of \"Phallicism Isk\" once per turn.\n① If this card is Link Summoned: You can make your opponent Special Summon 1 Female monster from their hand (if able), with its effects negated.\n② During your Main Phase, if this card is in your GY and you control a \"Sacred Phallus\" card: You can Special Summon this card.\n③ During either player's turn (Quick Effect), if you control a \"Sacred Phallus\" card: You can send this card from the field to the GY; your opponent chooses 1 of the following effects to apply (if you control \"Phallicism Order - Breed Them All\", apply both).\n● Banish 2 random cards from your opponent's Extra Deck.\n● Deep kiss your opponent, then inflict 100 damage to your opponent and place 1 Faith Counter on a \"Sacred Phallus\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 79910,
+            "eraocgId": 79910,
+            "name": "Phallicism Fanaticism",
+            "type": "Spell Card",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Phallicism Fanaticism\" once per turn. While you control a \"Sacred Phallus\" card, your opponent cannot activate cards or effects in response to the activation of this card's ② effect.\n① Add 1 \"Phallicism\" monster from your Deck to your hand.\n② During your Main Phase: You can banish this card from your GY; shuffle any number of \"Phallicism\" cards from your GY into the Deck (up to the number of cards your opponent controls), then destroy up to that many cards your opponent controls.",
+            "abilities": []
+          },
+          {
+            "id": 79911,
+            "eraocgId": 79911,
+            "name": "Phallicism Temptation",
+            "type": "Spell Card",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Phallicism Temptation\" once per turn. While you control a \"Sacred Phallus\" card, your opponent cannot activate cards or effects in response to this card's effect activations.\n① Discard 1 \"Phallicism\" card; draw 2 cards, then your opponent can add 1 Female monster from their Deck to their hand, and this turn \"Phallicism\" training intensity increases. You cannot Special Summon monsters the turn you activate this effect, except \"Phallicism\" monsters.\n② During your Main Phase, if you control a \"Sacred Phallus\" card: You can banish this card from your GY; shuffle 1 of your \"Phallicism\" cards from your GY or banishment into the Deck, except \"Phallicism Temptation\", then send up to 2 Female monsters from your opponent's Extra Deck to the GY, and place 2 Faith Counters on a \"Sacred Phallus\" card in your Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 99320,
+            "eraocgId": 99320,
+            "name": "Phallicism Protection",
+            "type": "Trap Card",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Phallicism Protection\" once per turn.\n① Send 1 card from your hand or field to the GY, except \"Phallicism Protection\" or a \"Sacred Phallus\" card; this turn, you take no battle or effect damage, and \"Phallicism\" training intensity is doubled.\n② During either player's turn: You can banish this card from your GY; send 1 \"Phallicism\" monster from your Deck to the GY, then you can negate the effects of 1 face-up monster your opponent controls until the end of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 99321,
+            "eraocgId": 99321,
+            "name": "Phallicism Baptism",
+            "type": "Trap Card",
+            "archetype": "Phallicism",
+            "tags": [
+              "Phallicism",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use 1 of the ① and ② effects of \"Phallicism Baptism\" per turn, and only once that turn.\n① Place 1 monster from your opponent's field or GY face-up in your Spell & Trap Zone as a Continuous Spell (\"Phallicism Slave\"), then you can send 1 card you control to the GY, except a \"Sacred Phallus\" card.\n② During either player's turn, if you control a \"Sacred Phallus\" card: You can banish this card from your GY and send 1 \"Phallicism\" card from your Deck to the GY, except \"Phallicism Baptism\"; place 4 Faith Counters on a \"Sacred Phallus\" card in your Spell & Trap Zone, then you can send 1 Female monster from your opponent's Deck to the GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

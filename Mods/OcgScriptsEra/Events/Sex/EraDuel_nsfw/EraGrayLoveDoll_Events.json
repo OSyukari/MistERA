@@ -1,0 +1,929 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_8006_gen_master",
+        "_comment": "JP 8006_グレイラブドル・リクィア.ERB L171-186. Grey viscous slime liquid wraps around female MASTER (duelOwner) to generate Duelist (9990) in hand. EROTIC_MOVE('全身愛撫', MASTER, 8007, 300) -> 4 segments, repeat 12. 8007 has no defined character template, so solo forced com_sex_eraduel_full_caress on duelOwner (comTags: forced, doerTags: raped, permissions omitted/request); apSilent -> portraitFromAP on closing line -> FlushAPReport.",
+        "_comment_eraocg": "8006_グレイラブドル・リクィア.ERB L171-186",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "8006" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "gen_master" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_gld_8006_gen_open",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "after",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after",
+            "line": "ed_gld_8006_gen_close",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_8006_caress_target",
+        "_comment": "JP 8006_グレイラブドル・リクィア.ERB L205-209 -> グレイラブドル口上.ERB GL_H_TXT(target, 1) (20 variants) + EROTIC_MOVE('全身愛撫', 8006, target, 200) & reverse. 8006 has no defined character template, so solo forced com_sex_eraduel_full_caress on duelTargets (intensity 200 -> 3 segments, repeat 9, comTags: forced, doerTags: raped); apKojoMode: MilestonesOnly (authored Liquia speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "8006_グレイラブドル・リクィア.ERB L205-209; グレイラブドル口上.ERB GL_H_TXT(1)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "8006" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "caress_target" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_liquia_target",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_8006_caress_master",
+        "_comment": "JP 8006_グレイラブドル・リクィア.ERB L200-204 -> グレイラブドル口上.ERB GL_H_MASTER_TXT(9990, 1) (20 variants) + EROTIC_MOVE('全身愛撫', 8006, MASTER, 200) & reverse. Solo forced com_sex_eraduel_full_caress on duelOwner (3 segments, repeat 9); apKojoMode: MilestonesOnly; apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "8006_グレイラブドル・リクィア.ERB L200-204; グレイラブドル口上.ERB GL_H_MASTER_TXT(1)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "8006" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "caress_master" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_liquia_master",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_8007_egg",
+        "_comment": "JP 8007_グレイラブドル・ルアーベル.ERB L167-170 -> グレイラブドル口上.ERB GL_EGG_TXT(0) (10 variants) + EROTIC_MOVE('疑似出産', 8007, -1, 200). Consensual egg-laying (permissions: skip) via com_sex_eraduel_pseudo_contraction (3 segments, repeat 9) -> com_sex_eraduel_pseudo_birth (fallback com_sex_eraduel_full_caress). Requires Defined(duelTargets).",
+        "_comment_eraocg": "8007_グレイラブドル・ルアーベル.ERB L167-170; グレイラブドル口上.ERB GL_EGG_TXT(0)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "8007" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "egg" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [ "owner" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_gld_egg_lurebelle_open",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_contraction",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_contraction",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "deliver",
+                "apFailureLabel": "fallback",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "fallback",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "deliver",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_birth",
+                "apSegmentLines": [ "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_birth",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "speech",
+                "apFailureLabel": "speech",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "speech" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "speech",
+                "apFailureLabel": "speech",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "speech" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "speech",
+            "line": "ed_gld_egg_lurebelle_quote",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "deliver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushAPReport", "arguments": [ "deliver" ] },
+              { "Type": "FlushAPReport", "arguments": [ "fallback" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_8007_caress_target",
+        "_comment": "JP 8007_グレイラブドル・ルアーベル.ERB L195-199 -> グレイラブドル口上.ERB GL_H_TXT(target, 0) (20 variants) + EROTIC_MOVE('全身愛撫', 8007, target, 200) & reverse. Solo forced com_sex_eraduel_full_caress on duelTargets (3 segments, repeat 9, comTags: forced, doerTags: raped); apKojoMode: MilestonesOnly; apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "8007_グレイラブドル・ルアーベル.ERB L195-199; グレイラブドル口上.ERB GL_H_TXT(0)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "8007" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "caress_target" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_lurebelle_target",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_8007_caress_master",
+        "_comment": "JP 8007_グレイラブドル・ルアーベル.ERB L190-194 -> グレイラブドル口上.ERB GL_H_MASTER_TXT(9990, 0) (20 variants) + EROTIC_MOVE('全身愛撫', 8007, MASTER, 200) & reverse. Solo forced com_sex_eraduel_full_caress on duelOwner (3 segments, repeat 9); apKojoMode: MilestonesOnly; apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "8007_グレイラブドル・ルアーベル.ERB L190-194; グレイラブドル口上.ERB GL_H_MASTER_TXT(0)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "8007" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "caress_master" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_lurebelle_master",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_55551_caress_target",
+        "_comment": "JP 55551_グレイラブドル・ルアーベルスター.ERB L221-225 -> グレイラブドル口上.ERB GL_H_TXT(target, 0) (20 variants) + EROTIC_MOVE('全身愛撫', 8007, target, 200) & reverse. Solo forced com_sex_eraduel_full_caress on duelTargets (3 segments, repeat 9); apKojoMode: MilestonesOnly; apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "55551_グレイラブドル・ルアーベルスター.ERB L221-225; グレイラブドル口上.ERB GL_H_TXT(0)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "55551" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "caress_target" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_lurebelle_target",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_55551_caress_master",
+        "_comment": "JP 55551_グレイラブドル・ルアーベルスター.ERB L216-220 -> グレイラブドル口上.ERB GL_H_MASTER_TXT(9990, 0) (20 variants) + EROTIC_MOVE('全身愛撫', 8007, MASTER, 200) & reverse. Solo forced com_sex_eraduel_full_caress on duelOwner (3 segments, repeat 9); apKojoMode: MilestonesOnly; apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "55551_グレイラブドル・ルアーベルスター.ERB L216-220; グレイラブドル口上.ERB GL_H_MASTER_TXT(0)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "55551" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "caress_master" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_lurebelle_master",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_55552_egg",
+        "_comment": "JP 55552_グレイラブドル・リクィアーベル.ERB L182-186 -> グレイラブドル口上.ERB GL_EGG_TXT(1) (10 variants) + EROTIC_MOVE('疑似出産', 8006, -1, 200). Consensual egg-laying (permissions: skip) via com_sex_eraduel_pseudo_contraction (3 segments, repeat 9) -> com_sex_eraduel_pseudo_birth (fallback com_sex_eraduel_full_caress). Requires Defined(duelTargets).",
+        "_comment_eraocg": "55552_グレイラブドル・リクィアーベル.ERB L182-186; グレイラブドル口上.ERB GL_EGG_TXT(1)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "55552" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "egg" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_gld_egg_liquia_open",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_contraction",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_contraction",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "deliver",
+                "apFailureLabel": "fallback",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "fallback",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "deliver",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_birth",
+                "apSegmentLines": [ "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_birth",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "speech",
+                "apFailureLabel": "speech",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "speech" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "speech",
+                "apFailureLabel": "speech",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "speech" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "speech",
+            "line": "ed_gld_egg_liquia_quote",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "deliver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushAPReport", "arguments": [ "deliver" ] },
+              { "Type": "FlushAPReport", "arguments": [ "fallback" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_55552_negate_barrier",
+        "_comment": "JP 55552_グレイラブドル・リクィアーベル.ERB L202-204 -> グレイラブドル口上.ERB GL_H_TXT(..., 2) (20 variants) + EROTIC_MOVE('全身愛撫', 8007, 8006, 200) & reverse. Consensual mutual caress between Lurebelle & Liquia forming a negation barrier (permissions: skip, 3 segments, repeat 9); apSilent -> portraitFromAP -> FlushAPReport. Requires Defined(duelTargets).",
+        "_comment_eraocg": "55552_グレイラブドル・リクィアーベル.ERB L202-204; グレイラブドル口上.ERB GL_H_TXT(2)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "55552" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "negate_barrier" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "scene",
+                "apFailureLabel": "scene",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "scene" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "scene",
+            "line": "ed_gld_gl_h_pair_barrier",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

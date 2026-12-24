@@ -1,0 +1,222 @@
+{
+  "Cards": {
+    "modules": {
+      "EraERANSOM": {
+        "order": 365,
+        "data": [
+          {
+            "id": 79715,
+            "eraocgId": 79715,
+            "name": "E.R.ANSOM M∀licious Code",
+            "type": "Spell Card",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "Maliss",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179716
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① Banish 1 Cyberse monster from your Monster Zone; gain LP equal to that banished monster's original ATK, then you can add 1 \"ERANSOM\" Spell from your Deck to your hand, except \"E.R.ANSOM M∀licious Code\".\n② If this card is banished: You can place 1 generated \"E.R.ANSOM Worm\" on the bottom of your opponent's Deck.",
+            "abilities": []
+          },
+          {
+            "id": 79716,
+            "eraocgId": 79716,
+            "name": "E.R.ANSOM Worm Pass",
+            "type": "Spell Card",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179716
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① Send 1 Cyberse monster from your Deck to the GY; place 2 generated \"E.R.ANSOM Worm\" on the bottom of your opponent's Deck, then you can add 1 \"ERANSOM\" Spell from your Deck to your hand, except \"E.R.ANSOM Worm Pass\".\n② During your Main Phase, if this card is in your GY: You can banish 1 \"E.R.ANSOM Worm\" from your opponent's GY; add this card to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79717,
+            "eraocgId": 79717,
+            "name": "E.R.ANSOM Trojan Code 1",
+            "type": "Spell Card",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179717
+            ],
+            "references": {
+              "cards": [
+                79716,
+                179716
+              ],
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "You can only use the ② effect of this card's name once per turn.\n① Banish 1 Cyberse monster from your GY; if your opponent's Deck does not contain \"E.R.ANSOM Worm\", add 1 \"E.R.ANSOM Worm Pass\" from your Deck to your hand. If it does, add 1 generated \"E.R.ANSOM Photo\" to your hand.\n② During your Main Phase, if this card is in your GY: You can banish 3 cards from your opponent's GY, each of which is \"E.R.ANSOM Worm\" or an \"MC\" Normal Spell; add this card to your hand, and inflict 900 damage to your opponent.",
+            "abilities": []
+          },
+          {
+            "id": 79718,
+            "eraocgId": 79718,
+            "name": "E.R.ANSOM Trojan Code 2",
+            "type": "Spell Card",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179718
+            ],
+            "references": {
+              "cards": [
+                79716,
+                179716
+              ],
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "You can only use the ② effect of this card's name once per turn.\n① Shuffle 1 Cyberse monster from your hand into the Deck; if your opponent's Deck does not contain \"E.R.ANSOM Worm\", add 1 \"E.R.ANSOM Worm Pass\" from your Deck to your hand. If it does, look at your opponent's hand, Deck, and Extra Deck, choose 1 card from them, and place 1 generated \"E.R.ANSOM Card Lock\" face-up in your opponent's Spell & Trap Zone. While that \"E.R.ANSOM Card Lock\" is face-up on the field, its controller cannot activate the effects of cards with the chosen card's name.\n② During your Main Phase, if this card is in your GY: You can vanish 3 of your opponent's banished cards, each of which is \"E.R.ANSOM Worm\" or an \"MC\" Normal Spell; add this card to your hand, and gain 900 LP.",
+            "abilities": []
+          },
+          {
+            "id": 99715,
+            "eraocgId": 99715,
+            "name": "E.R.ANSOM M∀licious Ware",
+            "type": "Trap Card",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "Maliss",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "references": {
+              "cards": [
+                179716
+              ],
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "Activate this card only while you control a Cyberse monster.\n① Once per turn, during your opponent's Main Phase, if your opponent's Deck contains \"E.R.ANSOM Worm\": Your opponent chooses 1 of the following effects to apply.\n● Place 1 random standard \"MC\" Normal Spell on top of your opponent's Deck and add 1 random standard \"MC\" Normal Spell to their hand.\n● Escalate the duel wager (up to 3 times per Duel), and your opponent adds 1 \"E.R.ANSOM Worm\" from their Deck to their hand.\n② While your opponent's Deck contains \"E.R.ANSOM Worm\", this card cannot be destroyed by card effects, also your opponent cannot target this card with card effects.\n③ During your opponent's End Phase, if your opponent's GY has 4 or more total \"MC\" Normal Spells and/or \"E.R.ANSOM Worm\": Send this card to the GY, and your opponent can add any number of \"E.R.ANSOM Worm\" from their Deck to their hand.",
+            "abilities": []
+          },
+          {
+            "id": 179716,
+            "eraocgId": 179716,
+            "name": "E.R.ANSOM Worm",
+            "type": "Token",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "level": 2,
+            "atk": 500,
+            "def": 500,
+            "typeline": [
+              "Effect",
+              "Persistent"
+            ],
+            "desc": "Generated by \"ERANSOM\" card effects.\n① During your Main Phase: You can send this card from your hand or field to the GY.\n② If this card is sent to the GY: Both players draw 1 card and gain 500 LP.",
+            "abilities": []
+          },
+          {
+            "id": 179717,
+            "eraocgId": 179717,
+            "name": "E.R.ANSOM Photo",
+            "type": "Token",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "typeline": [
+              "Spell",
+              "Quick-Play"
+            ],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "Generated by \"E.R.ANSOM Trojan Code 1\".\n① Your opponent chooses 1 of the following effects to apply.\n● The activating player draws 1 card and gains 1000 LP.\n● Add 2 random standard \"MC\" Normal Spells to the opponent's hand.\n● Publish this activated card online to expose your opponent, and vanish this card from the Duel.\n② If this card is banished: You can publish this card online to expose your opponent, and vanish this card from the Duel.",
+            "abilities": []
+          },
+          {
+            "id": 179718,
+            "eraocgId": 179718,
+            "name": "E.R.ANSOM Card Lock",
+            "type": "Token",
+            "archetype": "ERANSOM",
+            "tags": [
+              "ERANSOM",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "typeline": [
+              "Spell",
+              "Continuous"
+            ],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "Generated by \"E.R.ANSOM Trojan Code 2\".\n① Cannot be destroyed by card effects, also your opponent cannot target this card with card effects. While this card is face-up on the field, its controller cannot activate the effects of cards with the locked card's name.\n② Once per turn, during your Main Phase: You can banish 4 \"MC\" Normal Spells from your GY, and if you do, vanish this card from the Duel; otherwise, add 2 random standard \"MC\" Normal Spells to your hand.\n③ If this face-up card leaves the field by any method other than vanishing: Your opponent looks at your hand and Deck, chooses 1 card, and adds it to their hand with its ownership rewritten.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

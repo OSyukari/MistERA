@@ -632,7 +632,7 @@ local function st(id,i,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_SZONE,i
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        EraCatalogChecks.CheckMainDeck(main.Length, module);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, module);
         var all = main.Concat(extra).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());
         var errors = new List<string>();

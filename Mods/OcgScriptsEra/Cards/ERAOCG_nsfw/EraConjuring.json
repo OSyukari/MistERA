@@ -1,0 +1,263 @@
+{
+  "Cards": {
+    "modules": {
+      "EraConjuring": {
+        "order": 377,
+        "data": [
+          {
+            "id": 1669,
+            "eraocgId": 1669,
+            "name": "Conjuring Show Assistant: Pandora Magician Girl",
+            "type": "Effect Monster",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "MagicianGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2000,
+            "def": 1700,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ①, ②, and ③ of this card's name once per turn.\n① During your Main Phase: You can send 1 other card from your hand or field to the GY; Special Summon this card from your hand or GY, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Xyz Monsters.\n② If this card is Normal or Special Summoned: You can Set 1 \"Conjuring\" Spell/Trap directly from your Deck.\n③ During your turn, when your opponent activates a monster effect in the hand or GY (Quick Effect): You can Tribute this card from your field; negate the activation.",
+            "abilities": []
+          },
+          {
+            "id": 39590,
+            "eraocgId": 39590,
+            "name": "Conjuring Show Clown: Dark Magician",
+            "type": "Effect Monster",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 7,
+            "atk": 2500,
+            "def": 2100,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "(This card is never treated as \"Dark Magician\" or a \"Dark Magician\" card.)\nYou can only use each of effects ① and ③ of this card's name once per turn.\n① If this card is in your hand or GY, during your Main Phase: You can send 1 other \"Conjuring\" card from your hand or Deck to the GY; apply the following effect depending on where that card was sent from, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Xyz Monsters.\n● Hand: Special Summon this card.\n● Deck: Place this card on the bottom of the Deck, and if you returned it from your hand, draw 1 card.\n② If you use this card you control as material for an Xyz Summon, you can treat it as a Level 6 monster.\n③ If this card is banished: You can shuffle up to 3 of your \"Conjuring\" cards that are banished and/or in your GY into the Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 59591,
+            "eraocgId": 59591,
+            "name": "Conjuring Show Idol: Pandora Magician Girl",
+            "type": "XYZ Monster",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "MagicianGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2600,
+            "def": 1700,
+            "eraGender": "Female",
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 6 Spellcaster monsters\nOnce per turn, you can also Xyz Summon \"Conjuring Show Idol: Pandora Magician Girl\" by using 1 Level 6 DARK Spellcaster female Effect Monster or 1 Level 7 \"Conjuring\" monster you control as material.\nYou can only use each of effects ① and ③ of this card's name once per turn.\n① If this card is Special Summoned: You can send 1 \"Conjuring\" Spell/Trap from your Deck to the GY.\n② While this card is in the Monster Zone, your opponent cannot activate Spell/Trap Cards unless they were Set first.\n③ Once per turn (Quick Effect): You can detach 1 material from this card, then target 1 face-up card your opponent controls; destroy it.",
+            "abilities": []
+          },
+          {
+            "id": 59592,
+            "eraocgId": 59592,
+            "name": "Conjuring Show Heroine: Pandora Magician Girl",
+            "type": "XYZ Monster",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "MagicianGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 7,
+            "atk": 2700,
+            "def": 1700,
+            "eraGender": "Female",
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 7 Spellcaster monsters\nOnce per turn, you can also Xyz Summon \"Conjuring Show Heroine: Pandora Magician Girl\" by using 1 non-Rank 7 \"Conjuring\" Xyz Monster you control as material.\nYou can only use each of effects ① and ③ of this card's name once per turn.\n① If this card is Special Summoned: You can send 1 \"Conjuring\" Quick-Play Spell from your Deck to the GY; Set 1 \"Conjuring\" Trap directly from your Deck.\n② While this card is in the Monster Zone, your opponent cannot activate Spell/Trap Cards unless they were Set first.\n③ During your opponent's turn (Quick Effect): You can detach 1 material from this card, then target 1 \"Conjuring\" Quick-Play Spell or Normal Trap that is banished or in your GY; this effect becomes that card's effect when that card is activated.",
+            "abilities": []
+          },
+          {
+            "id": 59593,
+            "eraocgId": 59593,
+            "name": "Conjuring Show ★Star★: Pandora Magician Girl",
+            "type": "XYZ Monster",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "MagicianGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 9,
+            "atk": 2900,
+            "def": 1700,
+            "eraGender": "Female",
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 9 monsters\nIf this card is Xyz Summoned using a \"Conjuring\" monster as material, it becomes Awakened.\n① While this card is Awakened, it can make up to 2 attacks during each Battle Phase, and if it attacks a Defense Position monster, inflict piercing battle damage to your opponent.\n② During the Battle Phase, this card gains 300 ATK for each material attached to it.\n③ (Quick Effect): You can detach 2 materials from this card; shuffle 1 card your opponent controls into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 79580,
+            "eraocgId": 79580,
+            "name": "\"Conjuring Show Curtain Rise\"",
+            "type": "Spell Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn. You cannot Special Summon monsters from the Extra Deck the turn you activate either effect, except Xyz Monsters.\n① Add 1 \"Conjuring Show Assistant: Pandora Magician Girl\" from your Deck, GY, or banishment to your hand, or you can Tribute 1 monster from your hand or field to Special Summon it instead.\n② During your Main Phase: You can banish this card from your GY; shuffle 1 other \"Conjuring\" card from your GY or banishment into the Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 79581,
+            "eraocgId": 79581,
+            "name": "Conjuring Card \"Beckoning to Darkness\"",
+            "type": "Spell Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① If you control a face-up Spellcaster monster: Target 1 monster your opponent controls (while your field is \"P.M.G Showtime♪\", you can activate this card from your hand during your opponent's turn); destroy it, then you can banish 1 other \"Conjuring\" card from your GY, and if you do, banish 1 card your opponent controls.\n② During your Main Phase: You can banish this card from your GY; Set 1 other \"Conjuring\" Spell/Trap from your GY or banishment to your field, but banish it when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 79582,
+            "eraocgId": 79582,
+            "name": "Conjuring Card \"Anti-Magic Arrows\"",
+            "type": "Spell Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① If you control a face-up Spellcaster monster (while your field is \"P.M.G Showtime♪\", you can activate this card from your hand during your opponent's turn): Banish 1 Spell/Trap your opponent controls, then you can shuffle 1 other \"Conjuring\" card from your GY or banishment into the Deck, and if you do, shuffle 1 card your opponent controls into the Deck.\n② During your Main Phase: You can banish this card from your GY; Set 1 other \"Conjuring\" Spell/Trap from your GY or banishment to your field, but banish it when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 79583,
+            "eraocgId": 79583,
+            "name": "Conjuring Card \"Ectoplasmer of Betrayal\"",
+            "type": "Spell Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① If you control a face-up Spellcaster monster: Target 1 face-up DARK Spellcaster monster on the field (while your field is \"P.M.G Showtime♪\", you can activate this card from your hand during your opponent's turn); destroy it, and if you do, inflict damage to both players equal to its ATK.\n② During your Main Phase: You can banish this card from your GY; shuffle 5 other \"Conjuring\" cards from your GY and/or banishment into the Deck/Extra Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 79585,
+            "eraocgId": 79585,
+            "name": "Grand Conjuring \"P.M.G Showtime♪\"",
+            "type": "Spell Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "While you control a face-up \"Pandora Magician Girl\" monster in your Monster Zone, your field is \"P.M.G Showtime♪\".\nYou can only activate 1 \"Grand Conjuring \"P.M.G Showtime♪\"\" per turn, and you can only use each of its effects ② and ③ once per turn.\n① When this card is activated: You can place 1 \"\"Eternal Calamity\"\" from your hand or Deck face-up in your Spell & Trap Zone.\n② During your Main Phase: You can pay 300 LP; shuffle 3 Spells/Traps from your GY and/or banishment into the Deck, then draw 1 card (or, if you control a \"Pandora Magician Girl\" monster, you can add 1 \"Conjuring\" card from your Deck to your hand instead).\n③ If you activate a \"Conjuring\" Quick-Play Spell or Normal Trap: You can banish 1 card your opponent controls.",
+            "abilities": []
+          },
+          {
+            "id": 79586,
+            "eraocgId": 79586,
+            "name": "Grand Conjuring \"Magnificent R.U.M Show♪\"",
+            "type": "Spell Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "RUM",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① Target 1 Level/Rank 6 or 7 DARK Spellcaster monster you control; Special Summon from your Extra Deck, 1 \"Conjuring\" Xyz Monster (with a higher Rank if the target is an Xyz Monster, or with a Rank equal to its Level otherwise), by using that target as material (this is treated as an Xyz Summon, transfer its materials to the Summoned monster). Then attach Xyz Materials to it equal to the number of \"Conjuring\" monsters with different names in your GY.\n② During your Main Phase: You can banish this card from your GY; shuffle up to 5 \"Conjuring\" monsters from your GY into the Deck/Extra Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 99580,
+            "eraocgId": 99580,
+            "name": "Conjuring Card \"Nightmare Cross\"",
+            "type": "Trap Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "If you control no cards, or your field is \"P.M.G Showtime♪\", you can activate this card from your hand.\nYou can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① Target 1 face-up card your opponent controls; negate its effects until the end of this turn. Then, if you control a DARK Spellcaster monster, you can choose 1 monster your opponent controls; until the end of this turn, it cannot attack and cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon.\n② During the End Phase, if this card is in your GY and you control a DARK Spellcaster monster that was Special Summoned from the Extra Deck: You can Set 1 \"Conjuring\" Normal Trap from your GY to your field, but banish it when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 99581,
+            "eraocgId": 99581,
+            "name": "Conjuring Card \"Devil's Scales\"",
+            "type": "Trap Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "Conjuring",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use 1 of effects ① and ② of this card's name per turn, and only once that turn.\n① Target 1 face-up monster your opponent controls (while your field is \"P.M.G Showtime♪\", you can activate this card from your hand); Tribute it, then either Tribute 1 monster you control or banish 1 other \"Conjuring\" card from your GY.\n② During the End Phase: You can banish this card from your GY; add 1 other \"Conjuring\" Spell/Trap from your Deck, GY, or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 99584,
+            "eraocgId": 99584,
+            "name": "\"Eternal Calamity\"",
+            "type": "Trap Card",
+            "archetype": "Conjuring",
+            "tags": [
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only use each of effects ① and ③ of this card's name once per turn.\n① Activate 1 of these effects:\n● Special Summon 1 \"Pandora Magician Girl\" monster from your GY or banishment.\n● Add 1 \"Conjuring\" Spell/Trap from your Deck to your hand.\n② While this card is in your Spell & Trap Zone, you cannot Special Summon monsters from the Extra Deck except Xyz Monsters, and \"Pandora Magician Girl\" monsters you control are unaffected by your opponent's monster and Spell effects, and gain 300 ATK/DEF for each \"Conjuring\" card with a different name in your GY and/or banishment.\n③ During the End Phase, if this card is in your GY or banishment: If you have no open Spell & Trap Zone, destroy all Spell/Trap Cards on the field, then place this card face-up in your Spell & Trap Zone (this effect cannot be negated).",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

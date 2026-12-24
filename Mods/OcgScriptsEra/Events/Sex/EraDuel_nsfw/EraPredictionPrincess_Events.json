@@ -1,0 +1,272 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59520_ss",
+        "_comment": "JP 59520 L191-226 (EX召喚時強制/特殊召喚時強制 with face-up 59526 on field). Bibliomuse whispers (4-tier ROSYUTSU_LV_CHECK -> BIBLIOMUSE_TEXT_PRINT 59526) then solo hypnotised exposure (催眠パンツ晒し, intensity 150/200/300/500 -> 2/3/4/5 segs) via com_sex_eraduel_expose on duelOpponent. Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59520"]},{"parameters":["appendStringEquals","duelTrigger","ss"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59520_ss_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_expose t4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t1","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59520_ss_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59520_turnStart",
+        "_comment": "JP 59520 L238-326 (ターン開始時 after hand-peek shuffle). duelCounters==1 means face-up 59526 is on field: Bibliomuse whisper -> stronger com_sex_eraduel_expose (4/5 segs) -> 3-way hypnotised masturbation (breast_self/clit_self/masturbate) -> optional body-shuffle com_sex_eraduel_full_caress (4 segs) when ppBodyShuffle==1 (TEXT>=90). Without 59526: solo com_sex_eraduel_expose (2 segs).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59520"]},{"parameters":["appendStringEquals","duelTrigger","turnStart"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59520_ts_open","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"check_biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_biblio","options":[
+            {"option":"with_biblio","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib1"]}]},
+            {"option":"no_biblio","Results":[{"Type":"JumpToLabel","arguments":["","nobib_act"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"nobib_act","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"nobib_line","apFailureLabel":"nobib_line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"nobib_line","line":"ed_pp_59520_ts_nobib","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"nobib_act"},"nextEntryLabel":"nobib_flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"nobib_flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["nobib_act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib1","line":"ed_pp_59520_ts_bib1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"exp_act","options":[
+            {"option":"execute com_sex_eraduel_expose high","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"bib2","apFailureLabel":"bib2"},
+            {"option":"execute com_sex_eraduel_expose mid","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"bib2","apFailureLabel":"bib2"},
+            {"option":"execute com_sex_eraduel_expose std","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"bib2","apFailureLabel":"bib2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib2","line":"ed_pp_59520_ts_bib2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"exp_act"},"nextEntryLabel":"exp_flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"exp_flush","line":"","nextEntryLabel":"mast_intro","Results":[{"Type":"FlushAPReport","arguments":["exp_act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"mast_intro","line":"ed_pp_59520_ts_mast","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"mast_act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"mast_act","options":[
+            {"option":"execute com_sex_eraduel_breast_self","self_chara_conditions":[{"parameters":["appendStringEquals","ppMast","b"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_self","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSuccessLabel":"check_shuffle","apFailureLabel":"check_shuffle"},
+            {"option":"execute com_sex_eraduel_clit_self","self_chara_conditions":[{"parameters":["appendStringEquals","ppMast","c"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSuccessLabel":"check_shuffle","apFailureLabel":"check_shuffle"},
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSuccessLabel":"check_shuffle","apFailureLabel":"check_shuffle"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check_shuffle","options":[
+            {"option":"body_shuffle","self_chara_conditions":[{"parameters":["appendStringEquals","ppBodyShuffle","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","shuf1"]}]},
+            {"option":"done","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"shuf1","line":"ed_pp_59520_ts_shuf1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"shuf_act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"shuf_act","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"shuf2","apFailureLabel":"shuf2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"shuf2","line":"ed_pp_59520_ts_shuf2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"shuf_act"},"nextEntryLabel":"shuf_flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"shuf_flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["shuf_act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59520_chain",
+        "_comment": "JP 59520 L339-388 (発動誘発 up to 10x/turn with face-up 59526 on field). Bibliomuse whisper -> solo hypnotised exposure (com_sex_eraduel_expose, 2/3/4/5 segs) -> 3-way hypnotised masturbation (breast_self/clit_self/masturbate, 3 segs) on duelOpponent.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59520"]},{"parameters":["appendStringEquals","duelTrigger","chain"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59520_chain_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"exp_act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"exp_act","options":[
+            {"option":"execute com_sex_eraduel_expose t4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t1","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59520_chain_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"exp_act"},"nextEntryLabel":"exp_flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"exp_flush","line":"","nextEntryLabel":"mast_act","Results":[{"Type":"FlushAPReport","arguments":["exp_act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"mast_act","options":[
+            {"option":"execute com_sex_eraduel_breast_self","self_chara_conditions":[{"parameters":["appendStringEquals","ppMast","b"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_self","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"execute com_sex_eraduel_clit_self","self_chara_conditions":[{"parameters":["appendStringEquals","ppMast","c"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59521_p_expose",
+        "_comment": "JP 59521 L224-253 (魔罠起動 targeting opponent player while face-up 59526 is on field). Bibliomuse whisper -> solo hypnotised exposure (com_sex_eraduel_expose, 2/3/4/5 segs) on duelOpponent.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59521"]},{"parameters":["appendStringEquals","duelTrigger","p_expose"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59521_p_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_expose t4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t1","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59521_p_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59521_coin_expose",
+        "_comment": "JP 59521 L283-326 (coin toss Heads without face-up 59526). duelCounters holds Heads count (1/2/3); scales solo com_sex_eraduel_expose segments (2/4/6 segs, repeat 6/12/18) on duelOpponent.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59521"]},{"parameters":["appendStringEquals","duelTrigger","coin_expose"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59521_c_open","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_expose x3","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","3"]}],"apSegmentLines":["","","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":18,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose x2","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose x1","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59521_c_nobib","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59521_coin_expose_biblio",
+        "_comment": "JP 59521 L283-326 (coin toss Heads with face-up 59526 on field). Bibliomuse whisper -> solo com_sex_eraduel_expose scaled by Heads count (duelCounters 1/2/3 -> 3/4/6 segs) on duelOpponent.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59521"]},{"parameters":["appendStringEquals","duelTrigger","coin_expose_biblio"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59521_c_open","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_expose x3","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","3"]}],"apSegmentLines":["","","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":18,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose x2","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose x1","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59521_c_bib","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59524_peek",
+        "_comment": "JP 59524 L224-253 (魔罠起動 deck-top peek while face-up 59526 is on field). Bibliomuse whisper -> solo hypnotised exposure (com_sex_eraduel_expose, 2/3/4/5 segs) on duelOpponent.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59524"]},{"parameters":["appendStringEquals","duelTrigger","peek"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59524_peek_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_expose t4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t1","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59524_peek_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59525_peek",
+        "_comment": "JP 59525 L226-255 (魔罠起動 Extra Deck peek while face-up 59526 is on field). Bibliomuse whisper -> solo hypnotised exposure (com_sex_eraduel_expose, 2/3/4/5 segs) on duelOpponent.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59525"]},{"parameters":["appendStringEquals","duelTrigger","peek"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pp_59525_peek_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"biblio"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"biblio","options":[
+            {"option":"tier4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t4"]}]},
+            {"option":"tier3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t3"]}]},
+            {"option":"tier2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","bib_t2"]}]},
+            {"option":"tier1","Results":[{"Type":"JumpToLabel","arguments":["","bib_t1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t1","line":"ed_pp_biblio_t1","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t2","line":"ed_pp_biblio_t2","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t3","line":"ed_pp_biblio_t3","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"bib_t4","line":"ed_pp_biblio_t4","nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_eraduel_expose t4","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","4"]}],"apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t3","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","3"]}],"apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t2","self_chara_conditions":[{"parameters":["appendStringEquals","ppTier","2"]}],"apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":9,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"execute com_sex_eraduel_expose t1","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_pp_59525_peek_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

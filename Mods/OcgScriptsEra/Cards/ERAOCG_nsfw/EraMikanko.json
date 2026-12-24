@@ -1,0 +1,80 @@
+{
+  "Cards": {
+    "modules": {
+      "EraMikanko": {
+        "order": 367,
+        "data": [
+          {
+            "id": 79500,
+            "eraocgId": 79500,
+            "name": "Lewd Shrine of the Hidden Rock-Cave",
+            "type": "Spell Card",
+            "archetype": "Mikanko",
+            "tags": [
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only use each of effects ①, ② and ③ of this card's name once per turn.\n① When this card is activated: Banish all \"Mikanko\" Ritual Monsters from your hand, Deck, and GY, then Special Summon 1 \"Mikanko\" Effect Monster (non-Ritual) from your hand, Deck, or GY. If a card was banished from your hand by this effect, you can add 1 \"Mikanko\" Spell from your Deck to your hand.\n② During your Main Phase: You can target 1 face-up \"Mikanko\" monster you control; pay half your LP, and if you do, that monster gains ATK equal to the LP paid.\n③ When your \"Mikanko\" monster destroys an opponent's monster by battle and sends it to the GY: You can Special Summon that monster to your field in Defense Position, then if it is a Female monster, it is treated as a \"Mikanko\" monster, and you gain LP equal to its original ATK.\n④ Face-up Female monsters you control are in contact.",
+            "abilities": []
+          },
+          {
+            "id": 79501,
+            "eraocgId": 79501,
+            "name": "Mikanko Peach Offering",
+            "type": "Spell Card",
+            "archetype": "Mikanko",
+            "tags": [
+              "Mikanko",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only use each of effects ① and ③ of this card's name once per turn.\n① During each Standby Phase, if you control a face-up \"Mikanko\" monster: Gain 500 LP for each face-up \"Mikanko\" monster you control.\n② While you control a face-up \"Mikanko\" monster, each \"E.R.A\" card you control cannot be destroyed by battle or card effects once per turn.\n③ During your Main Phase: You can target 1 face-up Equip Spell you control; return it to the hand.",
+            "abilities": []
+          },
+          {
+            "id": 79503,
+            "eraocgId": 79503,
+            "name": "Mikanko Dance - Harvest Dance",
+            "type": "Spell Card",
+            "archetype": "Mikanko",
+            "tags": [
+              "Mikanko",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① If you control a face-up \"Mikanko\" monster and your opponent controls a face-up gendered monster: Make all face-up gendered monsters your opponent controls aroused, and they lose 800 ATK for each face-up \"Mikanko\" monster you control. Then, gain 800 LP for each face-up Female monster on the field, and take control of as many face-up Female monsters your opponent controls with 800 or less ATK as possible, and treat them as \"Mikanko\" monsters.\n② During your Main Phase: You can banish this card from your GY; add 1 \"Mikanko\" Ritual Spell from your Deck or banishment to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79504,
+            "eraocgId": 79504,
+            "name": "Eclipse of the Impregnating Kagura",
+            "type": "Spell Card",
+            "archetype": "Mikanko",
+            "tags": [
+              "Mikanko",
+              "E.R.A"
+            ],
+            "race": "Ritual",
+            "desc": "This card is used to Ritual Summon \"Ohime the Manifested Mikanko\". You can only activate 1 \"Eclipse of the Impregnating Kagura\" per turn, and you can only use effect ② of this card's name once per turn.\n① Tribute monsters from your hand or field whose total Levels equal 6 or more, then Ritual Summon 1 of your banished \"Ohime the Manifested Mikanko\". While face-up on the field, it is treated as \"Lewd-Fallen Mikanko Ohime\" (still a \"Mikanko\" monster).\n② During your Main Phase: You can banish this card from your GY; add 1 \"Lewd Shrine of the Hidden Rock-Cave\" from your Deck or GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 99500,
+            "eraocgId": 99500,
+            "name": "Mikanko Kagura - Dance of Ame-no-Uzume",
+            "type": "Trap Card",
+            "archetype": "Mikanko",
+            "tags": [
+              "Mikanko",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Target 1 face-up \"Mikanko\" monster you control; this turn, it cannot be destroyed by battle, also your opponent's monsters cannot target monsters for attacks, except that monster. For the rest of this Duel, \"Ohime the Manifested Mikanko\" you control is treated as \"Lewd-Fallen Mikanko Ohime\".\n② During your opponent's turn, if you have applied effect ① of this card's name this Duel: You can banish this card from your GY; Special Summon 1 of your banished \"Ohime the Manifested Mikanko\", ignoring its Summoning conditions, and make it aroused, also return it to the hand during the End Phase.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

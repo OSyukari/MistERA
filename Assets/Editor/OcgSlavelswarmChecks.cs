@@ -138,8 +138,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        EraCatalogChecks.CheckMainDeck(main.Length, Module);
-        Assert.LessOrEqual(extra.Length, 15);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, Module);
         var all = main.Concat(extra).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());
         using var host = new OcgDuelHost(59565, new[] { main, main.ToArray() }, new[] { extra, extra.ToArray() },

@@ -343,8 +343,7 @@ cell(26077387)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        EraCatalogChecks.CheckMainDeck(main.Length, "EraMIA");
-        Assert.LessOrEqual(extra.Length, 15);
+        EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, "EraMIA");
         CollectionAssert.DoesNotContain(main, 39760u);
         var all = main.Concat(extra).Append(39760u).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());

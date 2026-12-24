@@ -1,0 +1,30 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_par_39601_equip_1": "暗黑寄生融合虫寄生在了$receiver.firstname$的身体上！",
+        "ed_par_39601_reaction_1": "暗黑寄生融合虫正在$receiver.firstname$的身体上四处爬行。",
+        "ed_par_39602_equip_1": "同调寄生虫寄生在了$receiver.firstname$的身体上！",
+        "ed_par_39602_reaction_1": "同调寄生虫正在$receiver.firstname$的身体上四处爬行。",
+        "ed_par_39603_equip_1": "超量寄生虫寄生在了$receiver.firstname$的身体上！",
+        "ed_par_39603_reaction_1": "超量寄生虫正在$receiver.firstname$的身体上四处爬行。",
+        "ed_par_39604_equip_1": "仪式寄生虫寄生在了$receiver.firstname$的身体上！",
+        "ed_par_39604_reaction_1": "仪式寄生虫正在$receiver.firstname$的身体上四处爬行。",
+        "ed_par_39605_equip_1": "上级寄生虫寄生在了$receiver.firstname$的身体上！",
+        "ed_par_39605_reaction_1": "上级寄生虫正在$receiver.firstname$的身体上四处爬行。"
+      },
+      "en-us": {
+        "ed_par_39601_equip_1": "Dark Parasite Fusioner has latched onto $receiver.firstname$'s body!",
+        "ed_par_39601_reaction_1": "Dark Parasite Fusioner is crawling all over $receiver.firstname$'s body.",
+        "ed_par_39602_equip_1": "Parasite Synchron has latched onto $receiver.firstname$'s body!",
+        "ed_par_39602_reaction_1": "Parasite Synchron is crawling all over $receiver.firstname$'s body.",
+        "ed_par_39603_equip_1": "Parasite Xyz has latched onto $receiver.firstname$'s body!",
+        "ed_par_39603_reaction_1": "Parasite Xyz is crawling all over $receiver.firstname$'s body.",
+        "ed_par_39604_equip_1": "Parasite Ritual has latched onto $receiver.firstname$'s body!",
+        "ed_par_39604_reaction_1": "Parasite Ritual is crawling all over $receiver.firstname$'s body.",
+        "ed_par_39605_equip_1": "Parasite Advance has latched onto $receiver.firstname$'s body!",
+        "ed_par_39605_reaction_1": "Parasite Advance is crawling all over $receiver.firstname$'s body."
+      }
+    }
+  }
+}

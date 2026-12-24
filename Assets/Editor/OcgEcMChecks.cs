@@ -415,8 +415,8 @@ Debug.ReloadFieldEnd()
                 else main.Add((uint)c.id);
             }
         }
-        EraCatalogChecks.CheckMainDeck(main.Count, "EraEcM");
-        Assert.GreaterOrEqual(extra.Count, 3, "EraEcM extra deck should include 59694");
+        EraCatalogChecks.CheckPresetSize(main.Count, extra.Count, "EraEcM");
+        CollectionAssert.Contains(extra, 59694u, "EraEcM Extra Deck");
 
         EraCatalogChecks.Run();
         var ev = new EraEventChecks();

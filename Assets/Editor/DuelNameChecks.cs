@@ -141,8 +141,8 @@ public static class DuelNameChecks
             }
             if (card.type != "Token" && card.type != "Normal Monster") StringAssert.Contains("①：", eraDesc, card.name);
         }
-        Assert.AreEqual(494, eraCount);
-        Assert.AreEqual(1167, officialCount);
+        Assert.AreEqual(833, eraCount);
+        Assert.AreEqual(1524, officialCount);
         Assert.AreEqual(59, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));
         Assert.AreEqual("淫教导的天使", translation.QueryThenParse("duel_card_39770"));

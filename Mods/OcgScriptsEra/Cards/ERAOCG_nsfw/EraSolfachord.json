@@ -1,0 +1,417 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSolfachord": {
+        "order": 381,
+        "data": [
+          {
+            "id": 39830,
+            "eraocgId": 39830,
+            "eraSourceLinks": [
+              2086
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Rookie Solfachord Idol Cutia",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 1,
+            "scale": 8,
+            "atk": 100,
+            "def": 100,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Pendulum",
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 \"Solfachord\" Spell/Trap from your Deck to your hand, also you cannot Special Summon monsters for the rest of this turn, except Fairy monsters. Then, if your opponent controls 2 or more face-up \"Cutia Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effect ② of this card's name once per turn.\n① If this card is Special Summoned: You can immediately after this effect resolves, Synchro or Link Summon 1 monster using monsters you control including a \"Solfachord Idol\" monster.\n② During your Main Phase: You can Special Summon 1 Level 4 or higher face-up \"Solfachord Idol\" Pendulum Monster from your Extra Deck, and if you do, increase this card's Level by 2.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Cutia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 39831,
+            "eraocgId": 39831,
+            "eraSourceLinks": [
+              2087
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Rookie Solfachord Idol Dreamia",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "WIND",
+            "level": 2,
+            "scale": 7,
+            "atk": 500,
+            "def": 100,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 \"Solfachord\" Spell/Trap from your Deck to your hand, also you cannot Special Summon monsters for the rest of this turn, except Fairy monsters. Then, if your opponent controls 2 or more face-up \"Dreamia Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① During your Main Phase, if you control a \"Solfachord Idol\" monster: You can Special Summon this face-up card from your Extra Deck.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Dreamia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 39832,
+            "eraocgId": 39832,
+            "eraSourceLinks": [
+              2088
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Rookie Solfachord Idol Eliteia",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "WATER",
+            "level": 3,
+            "scale": 6,
+            "atk": 900,
+            "def": 100,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 \"Solfachord\" Spell/Trap from your Deck to your hand, also you cannot Special Summon monsters for the rest of this turn, except Fairy monsters. Then, if your opponent controls 2 or more face-up \"Eliteia Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned while you control a Level 4 or higher \"Solfachord Idol\" monster: You can add 1 \"Solfachord\" Spell/Trap from your Deck to your hand.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is an \"Eliteia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 39833,
+            "eraocgId": 39833,
+            "eraSourceLinks": [
+              2089
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Solfachord Idol Fancia",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "FIRE",
+            "level": 4,
+            "scale": 5,
+            "atk": 1200,
+            "def": 1200,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 Level 3 or lower \"Solfachord Idol\" Pendulum Monster from your Deck to your hand. Then, if your opponent controls 2 or more face-up \"Fancia Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can place 1 \"Solfachord Idol\" Pendulum Monster from your Deck face-up in your Pendulum Zone, except \"Solfachord Idol Fancia\".\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Fancia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 39834,
+            "eraocgId": 39834,
+            "eraSourceLinks": [
+              2090
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Solfachord Idol Gracia",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "WATER",
+            "level": 5,
+            "scale": 4,
+            "atk": 1500,
+            "def": 1200,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Pendulum",
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 Level 3 or lower \"Solfachord Idol\" Pendulum Monster from your Deck to your hand. Then, if your opponent controls 2 or more face-up \"Gracia Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① If this card is Special Summoned: You can target 1 \"Solfachord\" card in your GY; add it to your hand.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Gracia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 39835,
+            "eraocgId": 39835,
+            "eraSourceLinks": [
+              2091
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Solfachord Idol Angelia",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "FIRE",
+            "level": 6,
+            "scale": 3,
+            "atk": 1800,
+            "def": 1200,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 Level 3 or lower \"Solfachord Idol\" Pendulum Monster from your Deck to your hand. Then, if your opponent controls 2 or more face-up \"Angelia Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effects ① and ② of this card's name once per turn.\n① If this card is Special Summoned: You can choose 1 face-up monster your opponent controls; make it an \"Angelia Fan\".\n② When your opponent activates a monster effect on the field (Quick Effect): You can Special Summon this card from your hand, and if you do, negate that effect, also during the End Phase of this turn, place this Special Summoned card face-up in your Pendulum Zone.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is an \"Angelia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 39836,
+            "eraocgId": 39836,
+            "eraSourceLinks": [
+              2094
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Solfachord Idol Trainee Primoa",
+            "type": "Pendulum Effect Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 1,
+            "scale": 8,
+            "atk": 0,
+            "def": 100,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① During your Main Phase: You can add this card to your Extra Deck face-up, then add 1 \"Solfachord\" Spell/Trap from your Deck to your hand, also you cannot Special Summon monsters for the rest of this turn, except Fairy monsters. Then, if your opponent controls 2 or more face-up \"Primoa Fan\" or \"Solfachord All-Fan\" monsters, send them all to the GY (ignoring protection) and take 700 damage for each.\n【Monster Effect】You can only use Monster Effect ① of this card's name once per turn.\n① During the Main Phase (Quick Effect): You can target 1 other face-up \"Solfachord Idol\" Pendulum Monster Card you control, except \"Solfachord Idol Trainee Primoa\"; apply that target's ① Monster Effect, ignoring its activation conditions (if you target \"Solfachord Idol Angelia\", make the opponent's monster a \"Primoa Fan\" instead).\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Primoa Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 59884,
+            "eraocgId": 59884,
+            "eraSourceLinks": [
+              2092
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Dazzling Solfachord Idol Beautia",
+            "type": "Synchro Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 7,
+            "atk": 2000,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 Fairy Tuner + 1+ non-Tuner monsters\n① If this card is Special Summoned: You can target 1 face-up monster your opponent controls; make it a \"Beautia Fan\".\n② During your opponent's turn, when your \"Solfachord\" Quick-Play Spell or Normal Trap Card resolves: You can shuffle 1 Level 3 or lower and 1 Level 4 or higher face-up \"Solfachord\" Pendulum Monster from your Extra Deck into the Deck; Set 1 \"Solfachord Idol\" Spell/Trap with a different name from that activated card directly from your Deck, and it can be activated this turn.\n③ During your Standby Phase: You can return this card to the Extra Deck, then shuffle 5 \"Solfachord\" cards from your GY and/or banishment into the Deck, and if you do, draw 2 cards.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Beautia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 59885,
+            "eraocgId": 59885,
+            "eraSourceLinks": [
+              2085
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Dazzling Solfachord Idol Coolia",
+            "type": "Synchro Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "WIND",
+            "level": 8,
+            "atk": 2200,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 Fairy Tuner + 1+ non-Tuner monsters\n① If this card is Special Summoned: You can target 1 face-up monster your opponent controls; make it a \"Coolia Fan\".\n② When your opponent Normal or Special Summons a monster(s): You can shuffle 1 Level 3 or lower and 1 Level 4 or higher face-up \"Solfachord\" Pendulum Monster from your Extra Deck into the Deck; make that face-up monster(s) \"Coolia Fan\"(s).\n③ During your Standby Phase, if your opponent controls a \"Fan\" monster and a Spell/Trap: You can return this card to the Extra Deck, then you can destroy Spells/Traps your opponent controls up to the number of \"Fan\" monsters your opponent controls.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Coolia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 59886,
+            "eraocgId": 59886,
+            "eraSourceLinks": [
+              2093
+            ],
+            "generatedCards": [
+              179860
+            ],
+            "name": "Dazzling Solfachord Idol Musecia",
+            "type": "Synchro Monster",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 9,
+            "atk": 2400,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 Fairy Tuner + 1+ non-Tuner monsters\n① If this card is Special Summoned: You can target 1 face-up monster your opponent controls; make it a \"Musecia Fan\".\n② Your opponent cannot target face-up \"Solfachord Idol\" cards you control with card effects. Also, \"Fan\" monsters your opponent controls must attack, if able.\n③ If this card would be destroyed by battle or card effect, you can return this card to the Extra Deck instead.\n(Hidden: During the End Phase, if this is the only monster you control and your opponent controls only 1 monster, which is a \"Musecia Fan\" or \"Solfachord All-Fan\", this card is assaulted by the obsessed fan and becomes aroused and touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 79860,
+            "eraocgId": 79860,
+            "generatedCards": [
+              179860
+            ],
+            "name": "Solfachord Idol Live Gate",
+            "type": "Spell Card",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only activate 1 \"Solfachord Idol Live Gate\" per turn.\n① When this card is activated: If your opponent controls no monsters, Special Summon 1 \"Solfachord Idol - First Audience\" (Fairy/EARTH/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position.\n② When your \"Solfachord Idol\" monster battles an opponent's monster: You can negate that attack and make that opponent's monster a \"Fan\" of your battling \"Solfachord Idol\" monster, also, if that opponent's monster was not already a \"Fan\", place your battling \"Solfachord Idol\" monster face-up in your Pendulum Zone (or Spell & Trap Zone as a Continuous Spell).\n③ During your opponent's turn, if you Special Summon a \"Solfachord\" Extra Deck monster: Make all face-up monsters your opponent controls \"Fans\" of that monster.",
+            "abilities": []
+          },
+          {
+            "id": 79861,
+            "eraocgId": 79861,
+            "name": "Solfachord Idol Light Change",
+            "type": "Spell Card",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "During your turn, you can only activate 1 \"Solfachord Idol Light Change\" per turn.\n① Target 1 face-up \"Solfachord Idol\" Pendulum Monster Card you control; add it to your Extra Deck face-up, and if you do, Special Summon 1 \"Solfachord Idol\" Pendulum Monster with a different Level from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 99645,
+            "eraocgId": 99645,
+            "name": "Solfachord Idol Chain Up",
+            "type": "Trap Card",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Solfachord Idol Chain Up\" per turn.\n① If a \"Solfachord Idol\" monster(s) you control leaves the field: Special Summon up to 2 \"Solfachord Idol\" Pendulum Monsters from your Deck and/or face-up Extra Deck.\n② During your Main Phase: You can banish this card from your GY, then target 1 face-up \"Solfachord Idol\" monster you control and 1 face-up monster your opponent controls; make that opponent's monster a \"Fan\" of your targeted \"Solfachord Idol\" monster.",
+            "abilities": []
+          },
+          {
+            "id": 99647,
+            "eraocgId": 99647,
+            "name": "Solfachord Idol Cleaning",
+            "type": "Trap Card",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Solfachord Idol Cleaning\" per turn.\n① When your opponent activates a Spell/Trap Card or effect while you control a face-up \"Solfachord Idol\" monster and your opponent controls a face-up \"Fan\" monster: Negate that activation, and if you do, shuffle it into the Deck.\n② During your Main Phase: You can banish this card from your GY, then target 1 face-up \"Solfachord Idol\" monster you control and 1 face-up monster your opponent controls; make that opponent's monster a \"Fan\" of your targeted \"Solfachord Idol\" monster.",
+            "abilities": []
+          },
+          {
+            "id": 179860,
+            "eraocgId": 179860,
+            "name": "Solfachord Idol - First Audience",
+            "type": "Token",
+            "archetype": "DoremiIdol",
+            "tags": [
+              "DoremiIdol",
+              "Solfachord",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Male",
+            "typeline": [
+              "Normal"
+            ],
+            "desc": "Special Summoned by \"Solfachord Idol Live Gate\".\nMonsters that become a \"Fan\" of a \"Solfachord Idol\" gain these properties:\n① While the opponent controls that corresponding \"Solfachord Idol\" Monster Card (or any \"Solfachord Idol\" Monster Card for a \"Solfachord All-Fan\"), this \"Fan\" monster's effects are negated.\n② If a monster that is already a \"Fan\" of that idol (or a \"Solfachord All-Fan\") becomes a \"Fan\" again, randomly apply 1 of the following: send 1 random card from its controller's hand to the GY and the idol's controller gains 700 LP; OR its controller takes 700 damage and the idol's controller gains 700 LP.\n③ If a monster becomes a \"Fan\" of 3 different idols, it becomes a \"Solfachord All-Fan\".\nWarning: Never leave a \"Solfachord Idol\" alone with her \"Fan\"!",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

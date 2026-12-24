@@ -872,7 +872,8 @@ public class CombatInstance
         // get natural armor ?
         // from.Attack.damageTypes;
 
-        var hpdmg = Mathf.Ceil(-amount - posDmg);
+        // posture damage is rounded up, so on very weak hits it can exceed the whole damage (1.4 -> posture -2): never turn the difference into healing
+        var hpdmg = Mathf.Min(0f, Mathf.Ceil(-amount - posDmg));
         float hpChange = stat.HP.ApplyAndGetDelta(hpdmg);
         if (hpdmg < 0) stat.AddOrModStatus("chara_status_pain_physical", -hpdmg);
         ActorStats[target.RefID].Reset(this);

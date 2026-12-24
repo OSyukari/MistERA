@@ -1,0 +1,73 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39730_breed",
+        "_comment": "JP 39730_ハーピィズマスタードラゴン.ERB L168-174 (効果後誘発 -> 疑似出産 default intensity 100 -> 2 segments / repeat 6). Solo physiological pseudo-birth on the chosen female Harpie (receiver=duelTargets): com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 1500, ed_birth_obj_harpie_child), with com_sex_eraduel_full_caress fallback if V is unavailable. apSilent on resolve/deliver/resolve_fallback -> portraitFromAP on L170 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39730_ハーピィズマスタードラゴン.ERB L168-174",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39730"]},{"parameters":["appendStringEquals","duelTrigger","breed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback","apSilent":true},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":1500,"objectName":"ed_birth_obj_harpie_child","forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L170","apFailureLabel":"L170","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L170"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L170_fb","apFailureLabel":"L170_fb","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L170_fb"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L170","line":"ed_39730_breed_L170","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"deliver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L170_fb","line":"ed_39730_breed_L170","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve_fallback"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushAPReport","arguments":["deliver"]},{"Type":"FlushAPReport","arguments":["resolve_fallback"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_39730_serve",
+        "_comment": "JP 39730_ハーピィズマスタードラゴン.ERB L186-194 (戦場起動 -> フェラチオ default intensity 100 -> 2 segments / repeat 6). Paired com_sex_oral_P: summoned female Harpie (receiver=duelTargets, mouth) performs forced oral service on Master Dragon (doer=duelSource, penis). apSilent on act -> portraitFromAP on L188 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39730_ハーピィズマスタードラゴン.ERB L186-194",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39730"]},{"parameters":["appendStringEquals","duelTrigger","serve"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"doer","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSuccessLabel":"L188","apFailureLabel":"L188","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L188"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L188","line":"ed_39730_serve_L188","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["act"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_39735_reaction",
+        "_comment": "JP 39735_ドラゴンズペットハーピィ・ガール.ERB L138-143 (リアクション効果 -> フェラチオ 100 -> 2 segments / repeat 6). Paired com_sex_oral_P: Dragon's Pet Harpie Girl (receiver=duelTargets, mouth) performs oral service on the field male Harpie dragon (doer=duelSource, penis). apSilent on act -> portraitFromAP on L140 -> FlushAPReport in completed.",
+        "_comment_eraocg": "39735_ドラゴンズペットハーピィ・ガール.ERB L138-143",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39735"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"doer","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSuccessLabel":"L140","apFailureLabel":"L140","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L140"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L140","line":"ed_39735_reaction_L140","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["act"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79730_nest",
+        "_comment": "JP 79730_ハーピィの愛の巣.ERB L159-179 (リアクション効果 -> 前穴凌辱 default intensity 100 -> 2 segments / repeat 6 per female Harpie). Paired com_sex_P_missionary: field male Harpie dragon (doer=duelSource, penis) breeds each female Harpie (receiver=duelTargets, vagina) in the nest. Never binds Field Spell 79730 as doer. apSilent on act -> portraitFromAP on L161 -> FlushAPReport in completed.",
+        "_comment_eraocg": "79730_ハーピィの愛の巣.ERB L159-179",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79730"]},{"parameters":["appendStringEquals","duelTrigger","nest"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L161","apFailureLabel":"L161","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L161"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L161","line":"ed_79730_nest_L161","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["act"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      }
+    ]
+  }
+}

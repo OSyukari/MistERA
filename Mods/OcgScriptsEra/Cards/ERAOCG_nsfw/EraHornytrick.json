@@ -1,0 +1,220 @@
+{
+  "Cards": {
+    "modules": {
+      "EraHornytrick": {
+        "order": 393,
+        "data": [
+          {
+            "id": 59570,
+            "eraocgId": 59570,
+            "eraLinks": [
+              1360
+            ],
+            "name": "Hornytrick Socuteboss",
+            "type": "Ritual Monster",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 200,
+            "def": 2400,
+            "eraGender": "Female",
+            "typeline": [
+              "Spellcaster",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with \"Hornytrick Goodnight\". You can only use each of the ① and ③ effects of \"Hornytrick Socuteboss\" once per turn.\n① During your Main Phase: You can reveal 1 \"Ghostrick\" card in your hand, except \"Hornytrick Socuteboss\"; apply the following effect based on the revealed card's type.\n● Monster: Special Summon the revealed monster in face-up or face-down Defense Position (ignoring its Summoning conditions), then you can add 1 \"Hornytrick\" Spell/Trap from your Deck to your hand.\n● Spell/Trap: Set the revealed card to your field (it can be activated this turn), then you can add 1 \"Ghostrick\" monster from your Deck to your hand.\n② While this card is face-up or in face-down Defense Position on the field, face-down Defense Position monsters you control cannot be targeted by your opponent's card effects, and cannot be destroyed by card effects.\n③ If this card is in your GY: You can target 1 other \"Ghostrick\" card in your GY or banishment; shuffle this card into the Deck, and if you do, add that target to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59571,
+            "eraocgId": 59571,
+            "eraLinks": [
+              1357
+            ],
+            "name": "Hornytrick Witch",
+            "type": "Ritual Monster",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 100,
+            "def": 2200,
+            "eraGender": "Female",
+            "typeline": [
+              "Spellcaster",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with \"Hornytrick Goodnight\". You can only use each of the ② and ③ effects of \"Hornytrick Witch\" once per turn.\n① If this card is Ritual Summoned: You can Set 1 \"Ghostrick\" Spell/Trap from your Deck or GY, then you can change 1 face-up monster on the field to face-down Defense Position.\n② When your opponent activates a Spell Card or effect while this card is in face-down Defense Position on the field (Quick Effect): You can change that activated effect to \"Change 1 face-up monster on the field to face-down Defense Position\".\n③ During your Main Phase, if this card is in your GY: You can shuffle 1 \"Ghostrick\" Spell/Trap from your hand, field, or GY into the Deck, and if you do, Special Summon this card from your GY in face-down Defense Position (ignoring its Summoning conditions).",
+            "abilities": []
+          },
+          {
+            "id": 59572,
+            "eraocgId": 59572,
+            "eraLinks": [
+              1355
+            ],
+            "name": "Hornytrick Angel of Mischief",
+            "type": "Ritual Monster",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1300,
+            "def": 3100,
+            "eraGender": "Female",
+            "typeline": [
+              "Fairy",
+              "Ritual",
+              "Effect"
+            ],
+            "desc": "You can Ritual Summon this card with \"Hornytrick Goodnight\". You can only use each of the ①, ②, and ③ effects of \"Hornytrick Angel of Mischief\" once per turn.\n① (Quick Effect): You can send 1 \"Ghostrick\" card from your Deck to the GY, OR generate 1 random \"Hornytrick\" Spell/Trap in your GY, then you can change 1 face-up monster on the field to face-down Defense Position.\n② During the End Phase, if this card is in face-down Defense Position on the field: You can Special Summon 1 \"Ghostrick\" Xyz Monster from your Extra Deck, using this card as material (this is treated as an Xyz Summon), then attach Xyz Materials to it equal to the number of face-down Defense Position monsters on the field.\n③ During your Main Phase, if this card is in your GY: You can target 1 Spell/Trap in your opponent's GY; Set it to your opponent's field (it cannot be activated while Set), and if you do, Special Summon this card from your GY in face-down Defense Position (ignoring its Summoning conditions).",
+            "abilities": []
+          },
+          {
+            "id": 59573,
+            "eraocgId": 59573,
+            "eraLinks": [
+              1361
+            ],
+            "name": "Hornytrick Mary",
+            "type": "Link Monster",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "typeline": [
+              "Fiend",
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 non-Link \"Ghostrick\" monster\nOnce per turn, you can also Link Summon \"Hornytrick Mary\" by sending 1 face-down Defense Position monster from either field to the GY as Link Material. You can only use each of the ① and ② effects of \"Hornytrick Mary\" once per turn.\n① During your Main Phase: You can Special Summon 1 non-Link \"Ghostrick\" monster from your Deck or Extra Deck whose Level/Rank is less than or equal to the number of Set cards on the field. If you Special Summoned an Xyz Monster by this effect, attach 1 Xyz Material to it.\n② When an opponent's monster declares an attack while you control a face-down Defense Position monster: You can negate that attack.",
+            "abilities": []
+          },
+          {
+            "id": 59574,
+            "eraocgId": 59574,
+            "eraLinks": [
+              1356,
+              1358
+            ],
+            "name": "Hornytrick Yuki-Nekomusume",
+            "type": "XYZ Monster",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 900,
+            "def": 2200,
+            "eraGender": "Female",
+            "typeline": [
+              "Spellcaster",
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 2 \"Ghostrick\" monsters\nOnce per turn, you can also Xyz Summon \"Hornytrick Yuki-Nekomusume\" by using 1 face-down Defense Position \"Ghostrick\" monster you control as material. (Transfer its materials to this card.) You can only use the ② effect of \"Hornytrick Yuki-Nekomusume\" once per turn.\n① Once per turn (Quick Effect): You can detach 1 material from this card; change 2 face-up monsters on the field to face-down Defense Position, and if you do, they cannot change their battle positions.\n② If this card is sent to the GY, or becomes an Xyz Material: You can Special Summon 1 \"Ghostrick\" monster from your GY in face-down Defense Position, except \"Hornytrick Yuki-Nekomusume\", ignoring its Summoning conditions.",
+            "abilities": []
+          },
+          {
+            "id": 79765,
+            "eraocgId": 79765,
+            "name": "Hornytrick Goodnight",
+            "type": "Spell Card",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Ritual",
+            "desc": "You can only use the ② effect of \"Hornytrick Goodnight\" once per turn.\n① Ritual Summon 1 \"Hornytrick\" Ritual Monster from your hand or GY, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level, then you can change 1 face-up monster you control to face-down Defense Position. If you Ritual Summoned \"Hornytrick Socuteboss\" by this effect, you can also change all face-up monsters your opponent controls to face-down Defense Position.\n② During your Main Phase, if this card is in your GY: You can target 1 face-down Defense Position monster on the field; return both that monster and this card to the hand.",
+            "abilities": []
+          },
+          {
+            "id": 99670,
+            "eraocgId": 99670,
+            "name": "Hornytrick Ghostlive",
+            "type": "Trap Card",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "① Your opponent chooses 1 face-up monster they control and changes it to face-down Defense Position.\n② During your opponent's Standby Phase, if this card is in your GY, you control a \"Hornytrick\" monster (face-up or in face-down Defense Position), and your opponent controls no face-up monsters: You can activate this effect; you take no battle damage this turn.",
+            "abilities": []
+          },
+          {
+            "id": 99671,
+            "eraocgId": 99671,
+            "name": "Hornytrick Lure Dance",
+            "type": "Trap Card",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "① Your opponent Special Summons 1 monster from their hand or Deck, then your opponent chooses 1 face-up monster they control and changes it to face-down Defense Position.\n② Once per turn, during your End Phase, if this card is in your GY, you control a \"Hornytrick\" monster (face-up or in face-down Defense Position), and your opponent controls no face-up monsters: You can activate this effect; your opponent can banish 1 card from their hand or Extra Deck face-down, otherwise skip your opponent's next Draw Phase.",
+            "abilities": []
+          },
+          {
+            "id": 99672,
+            "eraocgId": 99672,
+            "name": "Hornytrick Ban-tation",
+            "type": "Trap Card",
+            "archetype": "Hornytrick",
+            "tags": [
+              "Hornytrick",
+              "Ghostrick",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use the ① effect of \"Hornytrick Ban-tation\" once per turn.\n① When an opponent's monster on the field activates its effect: Negate that activation, and if you do, change that monster to face-down Defense Position, then, if there are 5 or more face-down Defense Position monsters on the field, your opponent cannot activate Spell/Trap Cards or effects for the rest of this turn.\n② During your opponent's Standby Phase, if this card is in your GY, you control a \"Hornytrick\" monster (face-up or in face-down Defense Position), and your opponent controls no face-up monsters: You can activate this effect; your opponent cannot Tribute Summon monsters this turn.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSabbatrice": {
+        "order": 374,
+        "data": [
+          {
+            "id": 39850,
+            "eraocgId": 39850,
+            "name": "Sabbatrice Novice Maiden Lily",
+            "type": "Effect Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 500,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase: You can discard this card; Special Summon 1 Level 4 or lower \"Sabbatrice\" monster from your hand or GY, except \"Sabbatrice Novice Maiden Lily\".\n② During your Main Phase: You can banish this card from your GY; Special Summon 1 Level 4 or lower \"Sabbatrice\" monster from your GY, except \"Sabbatrice Novice Maiden Lily\".",
+            "abilities": []
+          },
+          {
+            "id": 39851,
+            "eraocgId": 39851,
+            "name": "Sabbatrice Maiden Lily",
+            "type": "Effect Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase: You can Tribute this card; Special Summon 1 Level 4 or lower \"Sabbatrice\" monster from your Deck.\n② If this card is in your GY: You can place 1 card from your hand on the bottom of the Deck; Special Summon this card, but banish it when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 39852,
+            "eraocgId": 39852,
+            "name": "Sabbatrice Maiden Knight",
+            "type": "Effect Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 1600,
+            "def": 900,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase: You can target 1 face-up monster with a gender on the field; place 1 Malignant Counter on it, and Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can Special Summon 1 Level 4 or lower \"Sabbatrice\" monster from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39853,
+            "eraocgId": 39853,
+            "name": "Sabbatrice Maiden Scout",
+            "type": "Effect Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 1000,
+            "def": 500,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase: You can reveal this card in your hand; send this card to the GY, and if you do, add 1 Level 4 or lower \"Sabbatrice\" monster from your Deck to your hand, except \"Sabbatrice Maiden Scout\".\n② During either End Phase, if this card is in your GY: You can pay 500 LP; shuffle 3 \"Sabbatrice\" cards from your GY into the Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 39854,
+            "eraocgId": 39854,
+            "name": "Sabbatrice Believer",
+            "type": "Effect Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 500,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase, if a face-up monster with a gender is on the field: You can Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can add 1 \"Sabbatrice\" card from your Deck to your hand, then place 1 Malignant Counter on this card, make it Aroused, and put it in contact.",
+            "abilities": []
+          },
+          {
+            "id": 39855,
+            "eraocgId": 39855,
+            "name": "Sabbatrice Fallen Saint Seravie",
+            "type": "Effect Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 2,
+            "atk": 200,
+            "def": 1000,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Exosister\", \"Crysister\", \"Sisterhood\", or \"Sabbatrice\" Spell from your Deck or GY to your hand.\n② If this card is sent to the GY as Synchro or Link Material: You can place 1 Malignant Counter on 1 face-up monster your opponent controls, and if that monster has a gender, also make it Aroused and put it in contact.",
+            "abilities": []
+          },
+          {
+            "id": 59820,
+            "eraocgId": 59820,
+            "name": "Sabbatrice Young Succubus Demon Lilith",
+            "type": "Link Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "atk": 2500,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link"
+            },
+            "desc": "2 \"Sabbatrice\" monsters, including a \"Sabbatrice\" Synchro Monster\nYou can only use each of effects ① and ② of this card's name once per turn.\n① During your Main Phase: You can Special Summon 1 Level 4 or lower \"Sabbatrice\" monster from your hand or GY.\n② When your opponent activates the effect of a monster with a gender on the field (Quick Effect): You can negate the activation, place 1 Malignant Counter on that monster, negate its effects, and if it has a gender, make it Aroused and put it in contact.\n③ While you control another \"Sabbatrice\" monster, your opponent cannot target this card for attacks or with card effects.",
+            "abilities": []
+          },
+          {
+            "id": 59821,
+            "eraocgId": 59821,
+            "name": "Sabbatrice Maiden Pope Seravie",
+            "type": "Synchro Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1400,
+            "def": 2500,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Sabbatrice\" Tuner + 1+ non-Tuner monsters\nYou can only use effect ② of this card's name once per turn.\n① Face-up \"Sabbatrice Feast\" you control cannot be targeted or destroyed by card effects.\n② During your Main Phase: You can Special Summon 1 monster with a gender from your Deck or GY. If the Special Summoned monster is not a \"Sabbatrice\" monster, place 1 Malignant Counter on it, make it Aroused, and put it in contact.",
+            "abilities": []
+          },
+          {
+            "id": 59822,
+            "eraocgId": 59822,
+            "name": "Sabbatrice Maiden Succubus Laura",
+            "type": "Synchro Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 1800,
+            "def": 800,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Sabbatrice\" Tuner + 1+ non-Tuner monsters\nYou can only use effect ① of this card's name once per turn.\n① At the start of the Damage Step, if this card battles an opponent's monster with a gender: You can negate that opponent's monster's effects and destroy it, then place 1 Malignant Counter on this card, and this card gains 200 ATK/DEF.",
+            "abilities": []
+          },
+          {
+            "id": 59823,
+            "eraocgId": 59823,
+            "name": "Sabbatrice Magical Girl Sitri",
+            "type": "Synchro Monster",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 1800,
+            "def": 500,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Synchro",
+              "Tuner",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Sabbatrice\" Tuner + 1+ non-Tuner monsters\nYou can only use effect ① of this card's name once per turn.\n① During your Main Phase, if your opponent controls a face-up monster with a gender: You can place 1 Malignant Counter on 1 face-up monster your opponent controls, make it Aroused, and put it in contact.\n② While this card is face-up on the field, opponent's monsters with a Malignant Counter cannot declare attacks, cannot activate their effects, have their effects negated, cannot be destroyed by battle, and cannot change their battle positions.",
+            "abilities": []
+          },
+          {
+            "id": 79820,
+            "eraocgId": 79820,
+            "name": "Sabbatrice Offering",
+            "type": "Spell Card",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179820
+            ],
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Special Summon 1 \"Sabbatrice Offering Token\" (Fiend/LIGHT/Level 2/Tuner/ATK 0/DEF 0/Female) to your field.\n② During your Main Phase: You can banish this card from your GY; Special Summon 1 \"Sabbatrice\" monster from your GY.",
+            "abilities": []
+          },
+          {
+            "id": 179820,
+            "eraocgId": 179820,
+            "name": "Sabbatrice Offering Token",
+            "type": "Token",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "level": 2,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Normal",
+              "Tuner",
+              "Token"
+            ],
+            "desc": "Devout believers of the Sabbatrice—young girls with precociously mature bodies who willingly give their lives for their own pleasure and their patron deity.",
+            "abilities": []
+          },
+          {
+            "id": 79821,
+            "eraocgId": 79821,
+            "name": "Sabbatrice Feast",
+            "type": "Spell Card",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only use each of effects ① and ③ of this card's name once per turn.\n① When this card is activated: You can add 1 Level 4 or lower \"Sabbatrice\" monster from your Deck to your hand.\n② \"Sabbatrice\" monsters you control gain 100 ATK/DEF for each Malignant Counter on all monsters on the field, and inflict piercing battle damage.\n③ During your Main Phase: You can shuffle 3 \"Sabbatrice\" cards from your GY and/or banishment into the Deck, then draw 1 card.\n④ Once per turn, during the End Phase: Place 1 Malignant Counter on every face-up non-\"Sabbatrice\" monster on the field, make them Aroused, and put them in contact.",
+            "abilities": []
+          },
+          {
+            "id": 79822,
+            "eraocgId": 79822,
+            "name": "Sabbatrice Invitation",
+            "type": "Spell Card",
+            "archetype": "Sabbatrice",
+            "tags": [
+              "Sabbatrice",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of effects ① and ② of this card's name once per turn.\n① Add 1 \"Sabbatrice\" card from your Deck to your hand, except \"Sabbatrice Invitation\".\n② During either Main Phase (Quick Effect): You can banish this card from your GY; choose 1 face-up monster your opponent controls, place 1 Malignant Counter on it, make it Aroused, and put it in contact. While on the field, that monster cannot activate its effects, its ATK/DEF become 0, it cannot be destroyed by battle, and it cannot change its battle position.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

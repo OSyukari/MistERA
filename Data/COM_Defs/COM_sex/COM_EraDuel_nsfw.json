@@ -65,6 +65,89 @@
     "list": [
       {
         "$type": "COM_SexPackage, Assembly-CSharp",
+        "ID": "com_sex_eraduel_paired_double_assault",
+        "subCommands": [
+          "com_sex_P_missionary",
+          "com_sex_P_doggy_A"
+        ],
+        "minRepeatPerSubCommand": 30,
+        "requireDoerClimax": true,
+        "clearClimaxDebuffBetweenSteps": true,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_paired_double_assault_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "PairDistinct",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "penetration",
+          "forced"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 1,
+            "req_Doers": {
+              "BodyTags": [
+                "penis"
+              ],
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "BodyTags": ["vagina", "anus"],
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_paired_double_assault_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 1,
+                "req_Doers": {
+                  "BodyTags": [
+                    "penis"
+                  ],
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "BodyTags": ["vagina", "anus"],
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v",
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "missionary"
+        ],
+        "portraitTags_Receiver": [
+          "portrait_lower",
+          "restrained"
+        ]
+      },
+      {
+        "$type": "COM_SexPackage, Assembly-CSharp",
         "ID": "com_sex_eraduel_paired_full_assault",
         "subCommands": [
           "com_sex_P_missionary",
@@ -2408,6 +2491,7 @@
         "com_sex_eraduel_lust_mark_pulse_name": "淫纹搏动",
         "com_sex_eraduel_full_caress_name": "全身爱抚",
         "com_sex_eraduel_paired_full_assault_name": "双人全身凌辱",
+        "com_sex_eraduel_paired_double_assault_name": "双人双穴凌辱",
         "com_sex_eraduel_paired_hypnosis_massage_name": "双人催眠按摩",
         "com_sex_eraduel_hypnosis_massage_name": "催眠按摩",
         "com_sex_eraduel_paired_caress_name": "双人全身爱抚",
@@ -2450,6 +2534,7 @@
         "com_sex_eraduel_lust_mark_pulse_name": "Lust crest pulse",
         "com_sex_eraduel_full_caress_name": "Full-body caress",
         "com_sex_eraduel_paired_full_assault_name": "Paired full-body assault",
+        "com_sex_eraduel_paired_double_assault_name": "Paired double assault",
         "com_sex_eraduel_paired_hypnosis_massage_name": "Paired hypnosis massage",
         "com_sex_eraduel_hypnosis_massage_name": "Hypnosis massage",
         "com_sex_eraduel_paired_caress_name": "Whole-body caress",

@@ -1,0 +1,307 @@
+{
+  "Cards": {
+    "modules": {
+      "EraTripAroma": {
+        "order": 375,
+        "data": [
+          {
+            "id": 39800,
+            "eraocgId": 39800,
+            "name": "Trip Aromage Rosemary",
+            "type": "Effect Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1800,
+            "def": 700,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aromage Rosemary\" once per turn.\n① During your Main Phase: You can Special Summon 1 Level 4 or lower Plant monster from your GY or banishment, except \"Trip Aromage Rosemary\", then place 1 Aphrodisiac Counter on 1 face-up monster your opponent controls and arouse it, also you cannot Special Summon monsters for the rest of this turn, except Plant monsters.\n② During your Main Phase, if this card is in your GY and your opponent does not control \"Trip Aromage Rosemary\" in their Spell & Trap Zone: You can pay 800 LP; place this card face-up in your opponent's Spell & Trap Zone as a Continuous Spell.\n③ Once per turn, during either player's End Phase, if this card is face-up in the Spell & Trap Zone and its controller controls a monster: Place 1 Aphrodisiac Counter on every face-up monster its controller controls and arouse them, then the other player gains 400 LP for each Aphrodisiac Counter on this card's controller's field.",
+            "abilities": []
+          },
+          {
+            "id": 39801,
+            "eraocgId": 39801,
+            "name": "Trip Aromage Jasmine",
+            "type": "Effect Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "LIGHT",
+            "level": 2,
+            "atk": 100,
+            "def": 1900,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aromage Jasmine\" once per turn.\n① If this card is Normal or Special Summoned: You can Special Summon 1 Level 4 or lower Plant monster from your Deck, except \"Trip Aromage Jasmine\", then place 1 Aphrodisiac Counter on 1 face-up monster your opponent controls and arouse it, also you cannot Special Summon monsters for the rest of this turn, except Plant monsters.\n② During your Main Phase, if this card is in your GY and your opponent does not control \"Trip Aromage Jasmine\" in their Spell & Trap Zone: You can pay 800 LP; place this card face-up in your opponent's Spell & Trap Zone as a Continuous Spell.\n③ Once per turn, during either player's End Phase, if this card is face-up in the Spell & Trap Zone: Place 1 Aphrodisiac Counter on this card's controller, and the other player gains 200 LP for each Aphrodisiac Counter on this card's controller.",
+            "abilities": []
+          },
+          {
+            "id": 39802,
+            "eraocgId": 39802,
+            "name": "Trip Aromage Marjoram",
+            "type": "Effect Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "DARK",
+            "level": 5,
+            "atk": 2000,
+            "def": 1600,
+            "eraGender": "Female",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aromage Marjoram\" once per turn.\n① During your Main Phase, if you control a Plant monster other than \"Trip Aromage Marjoram\": You can Special Summon this card from your hand and 1 Level 1 \"Trip Aroma\" monster from your Deck, then place 1 Aphrodisiac Counter on 1 face-up monster your opponent controls and arouse it, also you cannot Special Summon monsters for the rest of this turn, except Plant monsters.\n② During your Main Phase, if this card is in your GY and your opponent does not control \"Trip Aromage Marjoram\" in their Spell & Trap Zone: You can pay 800 LP; place this card face-up in your opponent's Spell & Trap Zone as a Continuous Spell.\n③ While this card is face-up in the Spell & Trap Zone, reduce the Levels, Ranks, and Link Ratings of monsters its controller controls with Aphrodisiac Counters by 1 (min. 1).",
+            "abilities": []
+          },
+          {
+            "id": 39803,
+            "eraocgId": 39803,
+            "name": "Trip Aromage Cananga",
+            "type": "Effect Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "EARTH",
+            "level": 3,
+            "atk": 1400,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aromage Cananga\" once per turn.\n① If this card is sent to the GY: You can add 1 \"Trip Aroma\" card from your Deck to your hand, then place 1 Aphrodisiac Counter on your opponent.\n② During your Main Phase, if this card is in your GY and your opponent does not control \"Trip Aromage Cananga\" in their Spell & Trap Zone: You can pay 800 LP; place this card face-up in your opponent's Spell & Trap Zone as a Continuous Spell.\n③ Once per turn, during either player's End Phase, if this card is face-up in the Spell & Trap Zone: Place 1 Aphrodisiac Counter on this card's controller, and inflict 100 damage to this card's controller for each Aphrodisiac Counter on them.",
+            "abilities": []
+          },
+          {
+            "id": 39804,
+            "eraocgId": 39804,
+            "name": "Trip Aromage Laurel",
+            "type": "Effect Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "WIND",
+            "level": 1,
+            "atk": 800,
+            "def": 0,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aromage Laurel\" once per turn.\n① During your Main Phase: You can Fusion Summon 1 Plant Fusion Monster from your Extra Deck, using cards from your hand, Monster Zone, or face-up Spell & Trap Zone as material, including this card on the field, then place 1 Aphrodisiac Counter on your opponent.\n② During your Main Phase from Turn 2 onward, if this card is in your GY and your opponent does not control \"Trip Aromage Laurel\" in their Spell & Trap Zone: You can pay 800 LP; place this card face-up in your opponent's Spell & Trap Zone as a Continuous Spell.\n③ While this card is face-up in the Spell & Trap Zone, each time its controller activates a Spell Card or effect, both players draw 1 card. While its controller has 5 \"Trip Aroma\" cards in their Spell & Trap Zone including this card, its controller cannot activate Spell Cards or effects.",
+            "abilities": []
+          },
+          {
+            "id": 39807,
+            "eraocgId": 39807,
+            "name": "Trip Aromalilith Rosalina",
+            "type": "Effect Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aromalilith Rosalina\" once per turn.\n① During your Main Phase: You can Tribute this card; Special Summon 1 Level 2 or higher Plant monster from your Deck, then place 1 Aphrodisiac Counter on 1 face-up monster your opponent controls and arouse it, also you cannot Special Summon monsters for the rest of this turn, except Plant monsters.\n② During your Main Phase: You can banish this card from your GY; send 1 \"Aroma\" card from your Deck to the GY, except \"Trip Aromalilith Rosalina\".",
+            "abilities": []
+          },
+          {
+            "id": 59800,
+            "eraocgId": 59800,
+            "name": "Trip Aromalilith Magnolia",
+            "type": "Fusion Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2600,
+            "def": 1800,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 \"Trip Aroma\" monster + 1 Plant monster\nYou can only use each of the ① and ② effects of \"Trip Aromalilith Magnolia\" once per turn.\n① During your Main Phase: You can send 1 Spell/Trap your opponent controls to the GY, then place 1 Aphrodisiac Counter on your opponent.\n② When your opponent activates a Spell/Trap Card or effect (Quick Effect): You can Tribute 1 monster your opponent controls with an Aphrodisiac Counter, and if you do, negate the activation and destroy it, then place 1 Aphrodisiac Counter on your opponent.",
+            "abilities": []
+          },
+          {
+            "id": 59801,
+            "eraocgId": 59801,
+            "name": "Trip Aromalilith Rosemary",
+            "type": "Synchro Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "DARK",
+            "level": 5,
+            "atk": 2000,
+            "def": 900,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Synchro",
+              "Tuner",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Trip Aroma\" Tuner + 1+ non-Tuner monsters\nYou can only use the ① effect of \"Trip Aromalilith Rosemary\" once per turn.\n① If this card is Synchro Summoned: You can add 1 \"Trip Aroma\" Spell/Trap from your Deck to your hand, then place 1 Aphrodisiac Counter on your opponent.\n② If your opponent Normal or Special Summons a monster(s): Place 1 Aphrodisiac Counter on that monster(s) and arouse them.\n③ While your opponent controls a monster with an Aphrodisiac Counter, \"Aroma\" monsters you control gain 200 ATK for each monster your opponent controls with an Aphrodisiac Counter, and cannot be destroyed by battle.",
+            "abilities": []
+          },
+          {
+            "id": 59802,
+            "eraocgId": 59802,
+            "name": "Trip Aromalilith Sweet Marjoram",
+            "type": "Synchro Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2200,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 Plant Tuner + 1+ non-Tuner monsters\nYou can only use the ① effect of \"Trip Aromalilith Sweet Marjoram\" once per turn.\n① During your Main Phase, if your LP is at least 10000 higher than your opponent's: You can make your opponent gain LP until their LP equals yours, and if you do, add 1 Spell Card from your Deck to your hand, then place 1 Aphrodisiac Counter on your opponent.\n② During your turn, when your \"Aroma\" monster inflicts battle damage to your opponent: Gain LP equal to the battle damage inflicted.\n③ \"Aroma\" monsters you control gain 100 ATK for each Aphrodisiac Counter on your opponent, and if they attack a Defense Position monster, inflict piercing battle damage to your opponent.",
+            "abilities": []
+          },
+          {
+            "id": 59803,
+            "eraocgId": 59803,
+            "name": "Trip Aromalilith Jasmine",
+            "type": "Link Monster",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 0,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link"
+            },
+            "desc": "2+ Effect Monsters, including a \"Trip Aroma\" monster\nYou can only use the ① effect of \"Trip Aromalilith Jasmine\" once per turn.\n① During either Main Phase (Quick Effect): You can Special Summon 1 \"Trip Aroma\" monster from your GY, except \"Trip Aromalilith Jasmine\", then place 1 Aphrodisiac Counter on 1 face-up monster your opponent controls and arouse it, also you cannot Special Summon monsters for the rest of this turn, except Plant monsters.\n② Monsters your opponent controls with Aphrodisiac Counters cannot declare attacks, cannot activate their effects, and have their effects negated.",
+            "abilities": []
+          },
+          {
+            "id": 79800,
+            "eraocgId": 79800,
+            "name": "Trip Aroma Forest",
+            "type": "Spell Card",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only activate 1 \"Trip Aroma Forest\" per turn.\n① When this card is activated: You can add 1 \"Aroma\" monster from your Deck to your hand.\n② Once per turn, during either player's End Phase: Place 1 Aphrodisiac Counter on all face-up non-\"Aroma\" monsters on the field and arouse them, also place 1 Aphrodisiac Counter on your opponent.\n③ Monsters on the field with Aphrodisiac Counters are changed to Attack Position, lose 800 ATK, and cannot be destroyed by battle.",
+            "abilities": []
+          },
+          {
+            "id": 79801,
+            "eraocgId": 79801,
+            "name": "Trip Aroma Blooming",
+            "type": "Spell Card",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use 1 of the ① and ② effects of \"Trip Aroma Blooming\" per turn, and only once that turn.\n① Tribute 1 Plant monster you control; Special Summon 2 \"Trip Aroma\" monsters from your Deck, also you cannot Special Summon monsters for the rest of this turn, except \"Aroma\" monsters.\n② During your Main Phase: You can banish this card from your GY; return 4 Plant monsters from your GY to the bottom of the Deck, then draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 99800,
+            "eraocgId": 99800,
+            "name": "Trip Aroma Pollination",
+            "type": "Trap Card",
+            "archetype": "TripAroma",
+            "tags": [
+              "TripAroma",
+              "Aroma",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Trip Aroma Pollination\" once per turn.\n① Tribute 1 monster your opponent controls with an Aphrodisiac Counter; Special Summon 1 \"Trip Aroma\" monster from your Deck or GY.\n② During your Main Phase, if your opponent controls a monster with an Aphrodisiac Counter: You can Set this card from your GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

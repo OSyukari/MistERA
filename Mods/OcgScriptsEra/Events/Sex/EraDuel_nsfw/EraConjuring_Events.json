@@ -1,0 +1,178 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_99580_cross",
+        "_comment": "JP 99580 L191-199 (拘束晒し, partner -1, intensity 150 -> 2 segs / repeat 6). Triggered when Nightmare Cross bonus lock resolves while field is P.M.G Showtime. Solo com_sex_eraduel_restraint_expose on duelTargets with forced context (comTags forced, doerTags raped), silent AP portrait, and FlushAPReport after narration. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "99580_奇術「悪夢の十字架」.ERB L191-199 | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,150)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99580" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "cross" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_99580_cross_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "nextEntryLabel": "completed",
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "start" ] } ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99581_scales",
+        "_comment": "JP 99581 L195-203 (丸飲み, partner -1, intensity 300 -> 4 segs / repeat 12). Triggered when Devil's Scales tributes an opponent monster and banishes a Conjuring card from GY while field is P.M.G Showtime. Retains unimplemented com_eraduel_vore_sacrifice stub in Option 0 + solo com_sex_eraduel_restraint_expose fallback (4 segs / repeat 12, forced) in Option 1 + continue. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "99581_奇術「悪魔の天秤」.ERB L195-203 | CALL EROTIC_MOVE(\"丸飲み\",調教対象,-1,300)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99581" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "scales" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_99581_scales_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_vore_sacrifice",
+                "apSegmentLines": [ "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_vore_sacrifice",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "fallback com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "requester": "none",
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

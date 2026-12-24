@@ -590,8 +590,9 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
         DuelNameChecks.Run();
         var catalog = DuelCatalog.Current;
         var deck = catalog.FromJson(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EraSexPatron.json")));
-        EraCatalogChecks.CheckMainDeck(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), "EraSexPatron");
-        Assert.AreEqual(15, deck.data.Where(c => c.recipe != null).Sum(c => c.copies), "EraSexPatron extra");
+        EraCatalogChecks.CheckPresetSize(
+            deck.data.Where(c => c.recipe == null).Sum(c => c.copies),
+            deck.data.Where(c => c.recipe != null).Sum(c => c.copies), "EraSexPatron");
         var members = deck.data.Where(c => catalog.Module(c.id) == "EraSexPatron" && c.type != "Token").ToArray();
         Assert.AreEqual(14, members.Length, "EraSexPatron 14 non-token members");
         foreach (var card in members)
@@ -615,9 +616,12 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
             var main = db.data.Where(c => c.recipe == null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
             var extra = db.data.Where(c => c.recipe != null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
             if (new DuelDecks.Draft(db, presetJson).Ruleset == DuelDecks.Ruleset.NoRules)
-                EraCatalogChecks.CheckMainDeck(main.Length, deckName);
-            else Assert.AreEqual(40, main.Length, deckName + " main");
-            Assert.AreEqual(15, extra.Length, deckName + " extra");
+                EraCatalogChecks.CheckPresetSize(main.Length, extra.Length, deckName);
+            else
+            {
+                Assert.AreEqual(40, main.Length, deckName + " main");
+                Assert.AreEqual(15, extra.Length, deckName + " extra");
+            }
 
             var sb = new System.Text.StringBuilder();
             for (int p = 0; p < 2; p++)

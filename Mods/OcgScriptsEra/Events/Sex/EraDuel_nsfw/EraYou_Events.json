@@ -1,0 +1,5165 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_79880_caress",
+        "_comment": "JP 79880_調教師のスキル.ERB L99-106. Paired full-body caress (全身愛撫, 2 segments, repeat 6) by duelOwner on each opponent gendered monster. Forced duel caress (comTags forced, doerTags rape, receiverTags raped); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "79880_調教師のスキル.ERB L99-106",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79880"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "caress"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L102",
+                "apFailureLabel": "L102",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L102"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L102",
+            "line": "ed_you_79880_caress_1",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79880_caress_bonus",
+        "_comment": "JP 79880_調教師のスキル.ERB L142-154. Bonus caress round when Magical Dick / giant penis is active; skipOpening (frame bit 0) prints banner once across multi-target loop. Forced paired caress (2 segments, repeat 6); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "79880_調教師のスキル.ERB L142-154",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79880"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "caress_bonus"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "skipOpening",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "skipOpening",
+                      "1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "banner",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "banner"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "banner",
+            "line": "ed_you_79880_bonus_banner",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L151",
+                "apFailureLabel": "L151",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L151"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L151",
+            "line": "ed_you_79880_caress_1",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79881_entry",
+        "_comment": "JP 79881_決闘の闖入者.ERB L89-95. Narration-only entry (no EROTIC_MOVE). Branches on duelCounters=='1' for Magical Dick bonus line. Requires Defined(duelOwner).",
+        "_comment_eraocg": "79881_決闘の闖入者.ERB L89-95",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79881"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "entry"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_79881_entry_1",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "check_bonus"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "check_bonus",
+            "options": [
+              {
+                "option": "bonus",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bonus_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "done",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonus_line",
+            "line": "ed_you_79881_entry_bonus",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79882_react",
+        "_comment": "JP 79882_マジカルチンポ.ERB L151-190. End Phase reaction on duelOpponent. EraDuelEvents.Prepare sets youReactBranch (resist/riveted/masturbate/throat) from Desire ABL (<5 -> 3-way random; >=5 -> throat). Source passes partner=-1 so all 3 AP branches run solo hypnotised COMs (expose/masturbate/mouth_toy, 2 segments, repeat 6); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "79882_マジカルチンポ.ERB L151-190",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79882"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "react"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_79882_open_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "open_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "open_2",
+            "line": "ed_you_79882_open_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "branch"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "branch",
+            "options": [
+              {
+                "option": "throat",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "youReactBranch",
+                      "throat"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "ap_throat"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "masturbate",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "youReactBranch",
+                      "masturbate"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "ap_mast"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "riveted",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "youReactBranch",
+                      "riveted"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "ap_rivet"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "resist",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resist_line"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "resist_line",
+            "line": "ed_you_79882_resist",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_rivet",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "rivet_line",
+                "apFailureLabel": "rivet_line",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "rivet_line"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "rivet_line",
+            "line": "ed_you_79882_riveted",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "ap_rivet"
+            },
+            "nextEntryLabel": "flush_rivet"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_rivet",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_rivet"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_mast",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "mast_line",
+                "apFailureLabel": "mast_line",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "mast_line"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "mast_line",
+            "line": "ed_you_79882_masturbate",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "ap_mast"
+            },
+            "nextEntryLabel": "flush_mast"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_mast",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_mast"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_throat",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "throat_line",
+                "apFailureLabel": "throat_line",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "throat_line"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "throat_line",
+            "line": "ed_you_79882_throat",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "ap_throat"
+            },
+            "nextEntryLabel": "flush_throat"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_throat",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_throat"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79883_no_target",
+        "_comment": "JP 79883_性交三本勝負.ERB L103-114. Narration-only fallback when opponent is not a valid duelist (dummy). Requires Defined(duelOwner).",
+        "_comment_eraocg": "79883_性交三本勝負.ERB L103-114",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79883"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "no_target"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_79883_notarget_1",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "line2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line2",
+            "line": "ed_you_79883_notarget_2",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79883_match_female",
+        "_comment": "JP 79883_性交三本勝負.ERB L121-196. 3-round mutual sex match vs Female opponent (owner paired_caress -> opp com_sex_P_cowgirl with paired_caress fallback if owner lacks penis). Mutual duel challenge (permissions skip); apSilent -> portraitFromAP -> FlushAPReport per half-round.",
+        "_comment_eraocg": "79883_性交三本勝負.ERB L121-196",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79883"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "match_female"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "opp"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_79883_start",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "r1a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r1a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1a_ln",
+                "apFailureLabel": "r1a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r1a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1a_ln",
+            "line": "ed_you_79883_r1_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r1a_ap"
+            },
+            "nextEntryLabel": "r1a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r1a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r1b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r1b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1b_ln",
+                "apFailureLabel": "r1b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1b_ln",
+                "apFailureLabel": "r1b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r1b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1b_ln",
+            "line": "ed_you_79883_r1_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r1b_ap"
+            },
+            "nextEntryLabel": "r1b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r1b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r2a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r2a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2a_ln",
+                "apFailureLabel": "r2a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r2a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2a_ln",
+            "line": "ed_you_79883_r2_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r2a_ap"
+            },
+            "nextEntryLabel": "r2a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r2a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r2b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r2b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2b_ln",
+                "apFailureLabel": "r2b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2b_ln",
+                "apFailureLabel": "r2b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r2b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2b_ln",
+            "line": "ed_you_79883_r2_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r2b_ap"
+            },
+            "nextEntryLabel": "r2b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r2b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r3a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r3a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3a_ln",
+                "apFailureLabel": "r3a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r3a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3a_ln",
+            "line": "ed_you_79883_r3_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r3a_ap"
+            },
+            "nextEntryLabel": "r3a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r3a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r3b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r3b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3b_ln",
+                "apFailureLabel": "r3b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3b_ln",
+                "apFailureLabel": "r3b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r3b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3b_ln",
+            "line": "ed_you_79883_r3_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r3b_ap"
+            },
+            "nextEntryLabel": "r3b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r3b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "finish"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "finish",
+            "line": "ed_you_79883_end",
+            "UISpec": {
+              "portraitRefKey": "opp"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79883_match_male",
+        "_comment": "JP 79883_性交三本勝負.ERB L199-270. 3-round mutual sex match vs Male opponent (both halves com_sex_P_doggy_A with paired_caress fallback). Mutual duel challenge (permissions skip); apSilent -> portraitFromAP -> FlushAPReport per half-round.",
+        "_comment_eraocg": "79883_性交三本勝負.ERB L199-270",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79883"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "match_male"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "opp"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_79883_start",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "r1a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r1a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1a_ln",
+                "apFailureLabel": "r1a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1a_ln",
+                "apFailureLabel": "r1a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r1a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1a_ln",
+            "line": "ed_you_79883_r1_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r1a_ap"
+            },
+            "nextEntryLabel": "r1a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r1a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r1b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r1b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1b_ln",
+                "apFailureLabel": "r1b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1b_ln",
+                "apFailureLabel": "r1b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r1b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1b_ln",
+            "line": "ed_you_79883_r1_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r1b_ap"
+            },
+            "nextEntryLabel": "r1b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r1b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r2a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r2a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2a_ln",
+                "apFailureLabel": "r2a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2a_ln",
+                "apFailureLabel": "r2a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r2a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2a_ln",
+            "line": "ed_you_79883_r2_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r2a_ap"
+            },
+            "nextEntryLabel": "r2a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r2a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r2b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r2b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2b_ln",
+                "apFailureLabel": "r2b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2b_ln",
+                "apFailureLabel": "r2b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r2b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2b_ln",
+            "line": "ed_you_79883_r2_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r2b_ap"
+            },
+            "nextEntryLabel": "r2b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r2b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r3a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r3a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3a_ln",
+                "apFailureLabel": "r3a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3a_ln",
+                "apFailureLabel": "r3a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r3a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3a_ln",
+            "line": "ed_you_79883_r3_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r3a_ap"
+            },
+            "nextEntryLabel": "r3a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r3a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r3b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r3b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3b_ln",
+                "apFailureLabel": "r3b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3b_ln",
+                "apFailureLabel": "r3b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r3b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3b_ln",
+            "line": "ed_you_79883_r3_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r3b_ap"
+            },
+            "nextEntryLabel": "r3b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r3b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "finish"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "finish",
+            "line": "ed_you_79883_end",
+            "UISpec": {
+              "portraitRefKey": "opp"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79883_match_futa",
+        "_comment": "JP 79883_性交三本勝負.ERB L273-344. 3-round mutual sex match vs Futanari opponent (owner paired_caress -> opp com_sex_P_doggy_A with paired_caress fallback). Mutual duel challenge (permissions skip); apSilent -> portraitFromAP -> FlushAPReport per half-round.",
+        "_comment_eraocg": "79883_性交三本勝負.ERB L273-344",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79883"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "match_futa"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "opp"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_79883_start",
+            "UISpec": {
+              "portraitRefKey": "owner"
+            },
+            "nextEntryLabel": "r1a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r1a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1a_ln",
+                "apFailureLabel": "r1a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r1a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1a_ln",
+            "line": "ed_you_79883_r1_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r1a_ap"
+            },
+            "nextEntryLabel": "r1a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r1a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r1b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r1b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1b_ln",
+                "apFailureLabel": "r1b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r1b_ln",
+                "apFailureLabel": "r1b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r1b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1b_ln",
+            "line": "ed_you_79883_r1_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r1b_ap"
+            },
+            "nextEntryLabel": "r1b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r1b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r1b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r2a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r2a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2a_ln",
+                "apFailureLabel": "r2a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r2a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2a_ln",
+            "line": "ed_you_79883_r2_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r2a_ap"
+            },
+            "nextEntryLabel": "r2a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r2a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r2b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r2b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2b_ln",
+                "apFailureLabel": "r2b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r2b_ln",
+                "apFailureLabel": "r2b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r2b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2b_ln",
+            "line": "ed_you_79883_r2_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r2b_ap"
+            },
+            "nextEntryLabel": "r2b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r2b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r2b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r3a_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r3a_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "opp",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3a_ln",
+                "apFailureLabel": "r3a_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r3a_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3a_ln",
+            "line": "ed_you_79883_r3_a",
+            "UISpec": {
+              "portraitRefKey": "opp",
+              "portraitFromAP": "r3a_ap"
+            },
+            "nextEntryLabel": "r3a_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3a_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r3a_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "r3b_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "r3b_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3b_ln",
+                "apFailureLabel": "r3b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "opp",
+                    "receiver": "owner",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "r3b_ln",
+                "apFailureLabel": "r3b_ln",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "r3b_ln"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3b_ln",
+            "line": "ed_you_79883_r3_b",
+            "UISpec": {
+              "portraitRefKey": "owner",
+              "portraitFromAP": "r3b_ap"
+            },
+            "nextEntryLabel": "r3b_fl"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "r3b_fl",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "r3b_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "finish"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "finish",
+            "line": "ed_you_79883_end",
+            "UISpec": {
+              "portraitRefKey": "opp"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_imprison_f",
+        "_comment": "JP 39547_幼玩の幼火.ERB L825-834. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L825-834",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "imprison_f"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139547_imprison_f_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_imprison_f_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_imprison_f_3",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_imprison_m",
+        "_comment": "JP 39547_幼玩の幼火.ERB L836-845. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L836-845",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "imprison_m"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139547_imprison_m_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_imprison_m_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_imprison_m_3",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_atk_golem",
+        "_comment": "JP 39547_幼玩の幼火.ERB L789-795. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L789-795",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "atk_golem"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139547_atk_golem_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_atk_golem_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139548_atk_arm",
+        "_comment": "JP 39547_幼玩の幼火.ERB L797-804. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L797-804",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139548"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "atk_arm"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139548_atk_arm_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139548_atk_arm_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139549_atk_foot",
+        "_comment": "JP 39547_幼玩の幼火.ERB L806-812. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L806-812",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139549"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "atk_foot"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139549_atk_foot_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139549_atk_foot_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139548_end_arm",
+        "_comment": "JP 39547_幼玩の幼火.ERB L814-817. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L814-817",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139548"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "end_arm"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139548_end_arm_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139548_end_arm_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139549_end_foot",
+        "_comment": "JP 39547_幼玩の幼火.ERB L819-824. Narration-only YOUGAN_KOJO route (no EROTIC_MOVE). Target is imprisoned controller (duelOwner).",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L819-824",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139549"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "end_foot"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_you_139549_end_foot_1",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139549_end_foot_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_kiss_m",
+        "_comment": "JP 39547_幼玩の幼火.ERB L848-862. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_mouth_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L848-862",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "kiss_m"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_kiss_m_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_kiss_m_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_kiss_m_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_handjob",
+        "_comment": "JP 39547_幼玩の幼火.ERB L864-886. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_clit_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L864-886",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "handjob"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_clit_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_handjob_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_handjob_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_handjob_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_blowjob",
+        "_comment": "JP 39547_幼玩の幼火.ERB L888-909. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_clit_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L888-909",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "blowjob"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_clit_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_blowjob_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_blowjob_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_blowjob_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_sex_m",
+        "_comment": "JP 39547_幼玩の幼火.ERB L911-934. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_full_caress (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L911-934",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "sex_m"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_sex_m_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_sex_m_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_sex_m_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_anal_m",
+        "_comment": "JP 39547_幼玩の幼火.ERB L936-959. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_anal_assault (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L936-959",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "anal_m"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_anal_assault",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_anal_assault",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_anal_m_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_anal_m_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_anal_m_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_kiss_f",
+        "_comment": "JP 39547_幼玩の幼火.ERB L962-975. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_mouth_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L962-975",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "kiss_f"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_kiss_f_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_kiss_f_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_kiss_f_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_breast_suck",
+        "_comment": "JP 39547_幼玩の幼火.ERB L977-1017. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_breast_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L977-1017",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "breast_suck"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_breast_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_breast_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_breast_suck_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_breast_suck_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_breast_suck_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_fingering",
+        "_comment": "JP 39547_幼玩の幼火.ERB L1018-1036. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_vaginal_assault (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L1018-1036",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "fingering"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vaginal_assault",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_assault",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "fallback com_sex_eraduel_clit_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_fingering_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_fingering_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_fingering_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_cunnilingus",
+        "_comment": "JP 39547_幼玩の幼火.ERB L1038-1057. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_clit_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L1038-1057",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "cunnilingus"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_clit_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_cunnilingus_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_cunnilingus_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_cunnilingus_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_tribadism",
+        "_comment": "JP 39547_幼玩の幼火.ERB L1059-1078. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_clit_toy (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L1059-1078",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "tribadism"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_clit_toy",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_tribadism_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_tribadism_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_tribadism_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_rimming",
+        "_comment": "JP 39547_幼玩の幼火.ERB L1080-1114. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_anal_loosen (2 segments, repeat 6, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L1080-1114",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "rimming"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_anal_loosen",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_anal_loosen",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_rimming_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_rimming_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_rimming_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_finish_f",
+        "_comment": "JP 39547_幼玩の幼火.ERB L1116-1138. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_mouth_toy (5 segments, repeat 15, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L1116-1138",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "finish_f"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_finish_f_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_finish_f_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_finish_f_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L4"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L4",
+            "line": "ed_you_139547_finish_f_4",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L5"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L5",
+            "line": "ed_you_139547_finish_f_5",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_139547_finish_m",
+        "_comment": "JP 39547_幼玩の幼火.ERB L1140-1161. Autonomous Lava Golem clone (partner=-1) forced solo com_sex_eraduel_mouth_toy (5 segments, repeat 15, comTags forced, doerTags raped, apKojoMode MilestonesOnly for Golem speech); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39547_幼玩の幼火.ERB L1140-1161",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "139547"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "finish_m"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "victim"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "victim",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "L1",
+                "apFailureLabel": "L1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L1",
+            "line": "ed_you_139547_finish_m_1",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L2",
+            "line": "ed_you_139547_finish_m_2",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L3",
+            "line": "ed_you_139547_finish_m_3",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L4"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L4",
+            "line": "ed_you_139547_finish_m_4",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "L5"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L5",
+            "line": "ed_you_139547_finish_m_5",
+            "UISpec": {
+              "portraitRefKey": "victim",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_99580_cross_0": "潘多拉·魔导女孩挥动魔杖，地面上立刻出现了十字架形状的拘束具！\n拘束具上延伸出绳索，将$receiver$五花大绑地捆住并钉上了十字架。\n动弹不得、被不断收紧的绳索勒紧身体的$receiver$露出痛苦的神情呻吟着……",
+        "ed_99581_scales_0": "潘多拉·魔导女孩挥动魔杖，地面上突然冒出一架带有诡异装饰的天秤！\n被放到秤盘上的$receiver$正困惑不已时，秤盘转眼间就变形成了怪物的巨口。\n伴随着被怪物整口吞噬的$receiver$那临终般的悲鸣，恶魔之天秤沉入地面，消失不见了……"
+      },
+      "en-us": {
+        "ed_99580_cross_0": "Pandora Magician Girl waves her wand, and a cross-shaped restraint rises from the ground!\nRopes lash out from the frame, binding $receiver$ tightly and crucifying them upon it.\nUnable to move as the ropes bite deeper into their body, $receiver$ groans in agony...",
+        "ed_99581_scales_0": "Pandora Magician Girl waves her wand, and an eerily ornate pair of scales bursts up from the ground!\nAs $receiver$ looks on in confusion upon the pan, the scales rapidly warp into the maw of a monster.\nWith $receiver$'s dying scream as the beast swallows them whole, the Devil's Scales sink back beneath the earth and vanish..."
+      }
+    }
+  }
+}

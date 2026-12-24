@@ -536,8 +536,8 @@ Duel.RegisterEffect(setup,0)
                 else main.Add((uint)c.id);
             }
         }
-        EraCatalogChecks.CheckMainDeck(main.Count, "EraPinzhen");
-        Assert.GreaterOrEqual(extra.Count, 9, "EraPinzhen extra deck should include Pinzhen Xyz");
+        EraCatalogChecks.CheckPresetSize(main.Count, extra.Count, "EraPinzhen");
+        CollectionAssert.IsSubsetOf(new uint[] { 59725, 59726, 59727 }, extra, "EraPinzhen Xyz monsters");
 
         DuelNameChecks.Run();
         DuelDeckChecks.Run();

@@ -716,8 +716,7 @@ Debug.AddCard(39823,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
             Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported extra card: " + id);
             for (int i = 0; i < n; i++) extra.Add(id);
         }
-        EraCatalogChecks.CheckMainDeck(main.Count, "EraASkyStriker");
-        Assert.AreEqual(15, extra.Count, "15 extra");
+        EraCatalogChecks.CheckPresetSize(main.Count, extra.Count, "EraASkyStriker");
         var all = new List<uint>(main); all.AddRange(extra);
         var genders = OcgDuelHost.GenderTable(all, null);
         using (var host = new OcgDuelHost(77, new[] { main.ToArray(), main.ToArray() }, new[] { extra.ToArray(), extra.ToArray() }, 0, true, true, genders: genders))

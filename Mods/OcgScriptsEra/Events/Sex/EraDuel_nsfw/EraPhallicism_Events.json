@@ -1,0 +1,555 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59900_service",
+        "_comment": "JP 59900_ファリシズム・マニュア.ERB + ファリシズム口上_FUNCTION.ERB @KOJO_SYMMETRIA_MONSTER('マニュア'). Branches on phaBranch (0=service, 1=bonus only, 3=both with 159904). Forced handjob: opp (duelOpponent, arm) serves owner (duelOwner, penis) via com_sex_finger_P (5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59900"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59900_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59900_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59900_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_finger_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_finger_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59900_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_finger_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_finger_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59900_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59901_summon_fortress",
+        "_comment": "JP 59901_ファリシズム・ブロゥ.ERB L158 + ファリシズム口上_FUNCTION.ERB @KOJO_SYMMETRIA_BLOW_SS (L341-379). Pure narration-only event (no EROTIC_MOVE in JP ERB). Branches on phaOwnerFemale (1=female MASTER, 0=male/futa MASTER).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59901"]},{"parameters":["appendStringEquals","duelTrigger","summon_fortress"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"female","self_chara_conditions":[{"parameters":["appendStringEquals","phaOwnerFemale","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line_f"]}]},
+            {"option":"male","Results":[{"Type":"JumpToLabel","arguments":["","line_m"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_f","line":"ed_pha_59901_fort_f","UISpec":{"portraitRefKey":"owner"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_m","line":"ed_pha_59901_fort_m","UISpec":{"portraitRefKey":"owner"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59901_service",
+        "_comment": "JP 59901_ファリシズム・ブロゥ.ERB + @KOJO_SYMMETRIA_MONSTER('ブロゥ'). Forced fellatio: opp (duelOpponent, mouth) serves owner (duelOwner, penis) via com_sex_oral_P (5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59901"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59901_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59901_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59901_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59901_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59901_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59902_service",
+        "_comment": "JP 59902_ファリシズム・イズリー.ERB + @KOJO_SYMMETRIA_MONSTER('イズリー'). Forced paizuri: opp (duelOpponent, breast+arm) serves owner (duelOwner, penis) via com_sex_breast_P (5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59902"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59902_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59902_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59902_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_breast_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59902_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_breast_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59902_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59903_service",
+        "_comment": "JP 59903_ファリシズム・セラフ.ERB + @KOJO_SYMMETRIA_MONSTER('セラフ'). Forced public masturbation: solo com_sex_eraduel_masturbate on opp (duelOpponent, receiver none, 5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59903"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59903_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59903_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59903_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59903_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59903_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59904_enslave",
+        "_comment": "JP 59904_御神体.ERB L185-218 + @KOJO_SYMMETRIA_59904(状況フラグ=1). Pure narration-only enslavement (no EROTIC_MOVE in JP ERB). Branches on phaTargetMale and phaRoll3.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59904"]},{"parameters":["appendStringEquals","duelTrigger","enslave"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_59904_enslave_open","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"gender"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"gender","options":[
+            {"option":"male","self_chara_conditions":[{"parameters":["appendStringEquals","phaTargetMale","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","male"]}]},
+            {"option":"f0","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll3","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","f0"]}]},
+            {"option":"f1","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","f1"]}]},
+            {"option":"f2","Results":[{"Type":"JumpToLabel","arguments":["","f2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"male","line":"ed_pha_enslave_male","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"f0","line":"ed_pha_59904_enslave_f0","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"f1","line":"ed_pha_59904_enslave_f1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"f2","line":"ed_pha_59904_enslave_f2","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59904_ep_service",
+        "_comment": "JP ファリシズム_FUNCTION.ERB @CARD_HOSTAGE_FORT_59904 (L227-260) + @KOJO_SYMMETRIA_59904_EP. Brainwashed female Pha-Slave serves owner (MASTER): 4-way random (0=kiss_tongue, 1=paired_caress, 2=oral_P, 3=breast_P, intensity 500 -> 5 segs, repeat 15). Hypnotised context tags, silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59904"]},{"parameters":["appendStringEquals","duelTrigger","ep_service"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_59904_ep_open","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"pick"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pick","options":[
+            {"option":"kiss","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll4","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_kiss"]}]},
+            {"option":"caress","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_caress"]}]},
+            {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll4","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_oral"]}]},
+            {"option":"breast","Results":[{"Type":"JumpToLabel","arguments":["","act_breast"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_kiss","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_kiss","apFailureLabel":"line_kiss"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_kiss","line":"ed_pha_59904_ep_kiss","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_kiss"},"nextEntryLabel":"flush_kiss"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_kiss","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_kiss"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_caress","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_eraduel_paired_caress","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_caress","apFailureLabel":"line_caress"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_caress","line":"ed_pha_59904_ep_caress","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_caress"},"nextEntryLabel":"flush_caress"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_caress","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_caress"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_oral","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_oral","apFailureLabel":"line_oral"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_oral","line":"ed_pha_59904_ep_oral","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_oral"},"nextEntryLabel":"flush_oral"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_oral","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_oral"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_breast","options":[
+            {"option":"execute com_sex_breast_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_breast","apFailureLabel":"line_breast"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_breast","line":"ed_pha_59904_ep_breast","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_breast"},"nextEntryLabel":"flush_breast"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_breast","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_breast"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_pha_59904_ep_close","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59904_ep_service_male",
+        "_comment": "JP ファリシズム_FUNCTION.ERB @CARD_HOSTAGE_FORT_59904 (L205-225) + @KOJO_SYMMETRIA_59904_EP. Male Pha-Slave naked dogeza humiliation (no EROTIC_MOVE in JP ERB).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59904"]},{"parameters":["appendStringEquals","duelTrigger","ep_service_male"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_59904_ep_male","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"close"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_pha_59904_ep_close","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59904_ep_damage",
+        "_comment": "JP ファリシズム_FUNCTION.ERB @CARD_DAMAGE_59904 (L161-170). Pleasure damage via EROTIC_MOVE('調教部屋') -> solo com_sex_eraduel_full_caress on opp (duelOpponent, receiver none, 3 segs, repeat 9). Forced context tags + silent AP portrait.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59904"]},{"parameters":["appendStringEquals","duelTrigger","ep_damage"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"opp","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line","line":"ed_pha_pleasure_dmg","UISpec":{"portraitRefKey":"opp","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59904_awaken",
+        "_comment": "JP 59904_御神体.ERB L253-260. Pure narration-only awakening into Phallicism Order - Breed Them All (159904).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59904"]},{"parameters":["appendStringEquals","duelTrigger","awaken"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_59904_awaken","UISpec":{"portraitRefKey":"owner"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_159904_enslave",
+        "_comment": "JP 59904_御神体.ERB L463-490 + @KOJO_SYMMETRIA_59904(状況フラグ=2). Pure narration-only enslavement by awakened 159904 (no EROTIC_MOVE in JP ERB).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","159904"]},{"parameters":["appendStringEquals","duelTrigger","enslave"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_159904_enslave_open","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"gender"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"gender","options":[
+            {"option":"male","self_chara_conditions":[{"parameters":["appendStringEquals","phaTargetMale","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","male"]}]},
+            {"option":"f0","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll3","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","f0"]}]},
+            {"option":"f1","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","f1"]}]},
+            {"option":"f2","Results":[{"Type":"JumpToLabel","arguments":["","f2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"male","line":"ed_pha_enslave_male","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"f0","line":"ed_pha_159904_enslave_f0","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"f1","line":"ed_pha_159904_enslave_f1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"f2","line":"ed_pha_159904_enslave_f2","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_159904_ep_blessing",
+        "_comment": "JP ファリシズム_FUNCTION.ERB @CARD_HOSTAGE_MONSTER_59904 (L341-380). Awakened 159904 full-intercourse blessing on brainwashed female Pha-Slave: 4-way random (0=cowgirl, 1=missionary, 2=doggy_A, 3=paired_full_assault, intensity 2500 -> 5 segs, repeat 15). Hypnotised context tags + silent AP portrait.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","159904"]},{"parameters":["appendStringEquals","duelTrigger","ep_blessing"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_59904_ep_open","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"pick"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pick","options":[
+            {"option":"cowgirl","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll4","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_cow"]}]},
+            {"option":"vaginal","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll4","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_v"]}]},
+            {"option":"anal","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll4","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_a"]}]},
+            {"option":"full","Results":[{"Type":"JumpToLabel","arguments":["","act_full"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_cow","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_cow","apFailureLabel":"line_cow"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_cow","line":"ed_pha_159904_ep_cow","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_cow"},"nextEntryLabel":"flush_cow"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_cow","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_cow"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_v","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_v","apFailureLabel":"line_v"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_v","line":"ed_pha_159904_ep_v","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_v"},"nextEntryLabel":"flush_v"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_v","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_v"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_a","options":[
+            {"option":"execute com_sex_P_doggy_A","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_P_doggy_A","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_a","apFailureLabel":"line_a"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_a","line":"ed_pha_159904_ep_a","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_a"},"nextEntryLabel":"flush_a"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_a","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_a"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_full","options":[
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none","comTags":["hypnotised"],"receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_full","apFailureLabel":"line_full"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_full","line":"ed_pha_159904_ep_full","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_full"},"nextEntryLabel":"flush_full"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_full","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act_full"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_pha_159904_ep_close","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_159904_ep_blessing_male",
+        "_comment": "JP ファリシズム_FUNCTION.ERB @CARD_HOSTAGE_MONSTER_59904 (L302-339). Male Pha-Slave branch: cultist orgy narration (no EROTIC_MOVE in JP ERB).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","159904"]},{"parameters":["appendStringEquals","duelTrigger","ep_blessing_male"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_159904_ep_male","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"close"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_pha_159904_ep_close","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_159904_ep_damage",
+        "_comment": "JP 59904_御神体.ERB L406 + @CARD_DAMAGE_59904 (2000 pleasure damage). Solo com_sex_eraduel_full_caress on opp (duelOpponent, receiver none, 5 segs, repeat 15). Forced context tags + silent AP portrait.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","159904"]},{"parameters":["appendStringEquals","duelTrigger","ep_damage"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line","line":"ed_pha_159904_dmg","UISpec":{"portraitRefKey":"opp","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59909_service",
+        "_comment": "JP 59909_ファリシズム・マハメナ.ERB + @KOJO_SYMMETRIA_MONSTER('マハメナ'). Forced raw vaginal sex: owner (duelOwner, penis) penetrates opp (duelOpponent, vagina) via com_sex_P_missionary (5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59909"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59909_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59909_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59909_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"opp","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59909_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"opp","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59909_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59910_service",
+        "_comment": "JP 59910_ファリシズム・レクタム.ERB + @KOJO_SYMMETRIA_MONSTER('レクタム'). Forced anal sex: owner (duelOwner, penis) penetrates opp (duelOpponent, anus) via com_sex_P_doggy_A (5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59910"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59910_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59910_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59910_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_P_doggy_A","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"opp","com":"com_sex_P_doggy_A","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59910_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_P_doggy_A","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"opp","com":"com_sex_P_doggy_A","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59910_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59911_service",
+        "_comment": "JP 59911_ファリシズム・イスク.ERB + @KOJO_SYMMETRIA_MONSTER('イスク'). Forced deep kiss: opp (duelOpponent, mouth) kisses owner (duelOwner, mouth) via com_sex_oral_kiss_tongue with ignoreRequireExisting=true (5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59911"]},{"parameters":["appendStringEquals","duelTrigger","service"]}]},
+        "TargetValidators": [
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"both","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_both"]}]},
+            {"option":"bonus","self_chara_conditions":[{"parameters":["appendStringEquals","phaBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","open_bonus"]}]},
+            {"option":"service","Results":[{"Type":"JumpToLabel","arguments":["","open_service"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_bonus","line":"ed_pha_59911_open_bonus","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_both","line":"ed_pha_59911_open_both","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_service","line":"ed_pha_59911_open_service","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act_service"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_both","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_both","apFailureLabel":"body_both"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_both","line":"ed_pha_59911_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_both"},"nextEntryLabel":"flush_both"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_both","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_both"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_service","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"body_service","apFailureLabel":"body_service"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body_service","line":"ed_pha_59911_body","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act_service"},"nextEntryLabel":"flush_service"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_service","line":"","nextEntryLabel":"sober","Results":[{"Type":"FlushAPReport","arguments":["act_service"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"sober","line":"ed_pha_sober","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99320_protect",
+        "_comment": "JP 99320_ファリシズムの加護.ERB L131-133. Pure narration-only flesh-wall protection (no EROTIC_MOVE in JP ERB).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99320"]},{"parameters":["appendStringEquals","duelTrigger","protect"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_99320_protect","UISpec":{"portraitRefKey":"owner"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99321_baptism",
+        "_comment": "JP 99321_ファリシズムの洗礼.ERB + @KOJO_SYMMETRIA_99321 (L382-433). Forced baptism of female target: 3-way random (0,1=com_sex_P_missionary, 2=com_sex_oral_P, intensity 500 -> 5 segs, repeat 15). Forced context tags + silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99321"]},{"parameters":["appendStringEquals","duelTrigger","baptism"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_99321_open","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"pick"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pick","options":[
+            {"option":"v0","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll3","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_v0"]}]},
+            {"option":"v1","self_chara_conditions":[{"parameters":["appendStringEquals","phaRoll3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act_v1"]}]},
+            {"option":"oral","Results":[{"Type":"JumpToLabel","arguments":["","act_oral"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_v0","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line_v0","apFailureLabel":"line_v0"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_v0","line":"ed_pha_99321_v0","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_v0"},"nextEntryLabel":"flush_v0"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_v0","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_v0"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_v1","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line_v1","apFailureLabel":"line_v1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_v1","line":"ed_pha_99321_v1","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_v1"},"nextEntryLabel":"flush_v1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_v1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_v1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_oral","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"],"receiverTags":["rape"]}],"apSilent":true,"apSuccessLabel":"line_oral","apFailureLabel":"line_oral"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_oral","line":"ed_pha_99321_oral","UISpec":{"portraitRefKey":"target","portraitFromAP":"act_oral"},"nextEntryLabel":"flush_oral"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_oral","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act_oral"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99321_baptism_male",
+        "_comment": "JP 99321_ファリシズムの洗礼.ERB + @KOJO_SYMMETRIA_99321 (L434-441). Male target intimidation (no EROTIC_MOVE in JP ERB).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99321"]},{"parameters":["appendStringEquals","duelTrigger","baptism_male"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_pha_enslave_male","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

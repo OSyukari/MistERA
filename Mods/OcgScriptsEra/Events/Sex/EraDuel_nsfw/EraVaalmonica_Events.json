@@ -1,0 +1,358 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39643_ss_dimonno",
+        "_comment": "JP 39643 L247-263. Succube presents Dimonno to MASTER for cowgirl (COM65). Paired com_sex_P_cowgirl (doer: target vagina, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39643"]},{"parameters":["appendStringEquals","duelTrigger","ss_dimonno"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_39643_dimonno","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39643_ss_angello",
+        "_comment": "JP 39643 L273-289. Succube presents Angello to MASTER for cowgirl (COM65). Paired com_sex_P_cowgirl (doer: target vagina, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39643"]},{"parameters":["appendStringEquals","duelTrigger","ss_angello"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_39643_angello","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59643_counter",
+        "_comment": "JP 59643 L192-198. Lascivia gains a Resonance Counter in Pendulum Zone: EROTIC_MOVE 淫紋の疼き (100 -> 2 seg). Solo com_sex_eraduel_lust_mark_pulse.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59643"]},{"parameters":["appendStringEquals","duelTrigger","counter"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_lust_mark_pulse","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_lust_mark_pulse","repeat":6,"forceAccept":true,"autoUndress":false,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_vm_59643_counter","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79626_breast",
+        "_comment": "JP 79626 L239-307. Cerimonia damage branch: Selettrice unbuttons her dress and MASTER licks, sucks, and bites her nipples. EROTIC_MOVE Ｂ愛撫 (100+25*ct -> 2 seg). Paired com_sex_oral_B (doer: owner mouth, receiver: target breast).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79626"]},{"parameters":["appendStringEquals","duelTrigger","breast"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_79626_1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_79626_2","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_B","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_oral_B","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_vm_79626_3","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"line4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4","line":"ed_vm_79626_4","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79627_angel_arrow",
+        "_comment": "JP 79627 L207-230. Esserfreccia heal branch at 10+ counters: opponent female duelist struck by angel arrow embraces MASTER and deep-kisses. EROTIC_MOVE ディープキス (350+ -> 3 seg). Paired com_sex_oral_kiss_tongue with ignoreRequireExisting=true.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79627"]},{"parameters":["appendStringEquals","duelTrigger","angel_arrow"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["opp"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["helper"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_79627_a1","UISpec":{"portraitRefKey":"opp"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"opp","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":9,"forceAccept":true,"autoUndress":false,"ignoreRequireExisting":true,"doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_79627_a2","UISpec":{"portraitRefKey":"opp","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"line3","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_vm_79627_a3","UISpec":{"portraitRefKey":"helper"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79627_devil_arrow_self",
+        "_comment": "JP 79627 L305-355. Esserfreccia damage branch targeting Selettrice herself: devil arrow curves back, she lifts her skirt and begs MASTER to tease her pussy. EROTIC_MOVE 全身愛撫 (100+25*ct -> 2 seg). Paired com_sex_eraduel_paired_caress (doer: owner, receiver: target).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79627"]},{"parameters":["appendStringEquals","duelTrigger","devil_arrow_self"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_79627_ds1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_79627_ds2","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_vm_79627_ds3","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"line4","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4","line":"ed_vm_79627_ds4","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79627_devil_arrow_other",
+        "_comment": "JP 79627 L356-384. Esserfreccia damage branch targeting another female monster: struck by devil arrow, she loses reason and masturbates. EROTIC_MOVE 自慰 (100+25*ct -> 2 seg). Solo com_sex_eraduel_masturbate.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79627"]},{"parameters":["appendStringEquals","duelTrigger","devil_arrow_other"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_79627_do1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_79627_do2","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"line3","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_vm_79627_do3","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79628_suck_breast",
+        "_comment": "JP 79628 L161-175. Succhiare heal branch (COM11 breast sucking). Paired com_sex_oral_B (doer: owner mouth, receiver: target breast).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79628"]},{"parameters":["appendStringEquals","duelTrigger","suck_breast"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_B","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"target","com":"com_sex_oral_B","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_vm_79628_breast","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79628_oral",
+        "_comment": "JP 79628 L199-213. Succhiare damage branch (COM81 fellatio). Paired com_sex_oral_P (doer: target mouth, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79628"]},{"parameters":["appendStringEquals","duelTrigger","oral"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_vm_79628_oral","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99640_anal",
+        "_comment": "JP 99640 L170-185. Induzione heal branch (COM66 anal cowgirl). Paired com_sex_P_cowgirl_A (doer: target anus, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99640"]},{"parameters":["appendStringEquals","duelTrigger","anal"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_cowgirl_A","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl_A","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_vm_99640_anal","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99640_vaginal",
+        "_comment": "JP 99640 L207-222. Induzione damage branch (COM65 vaginal cowgirl). Paired com_sex_P_cowgirl (doer: target vagina, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99640"]},{"parameters":["appendStringEquals","duelTrigger","vaginal"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_vm_99640_vaginal","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99641_kiss",
+        "_comment": "JP 99641 L190-220. Amorhythm heal branch: magic barrier surrounds field, Selettrice embraces MASTER and deep-kisses. EROTIC_MOVE ディープキス (100+25*ct -> 2 seg). Paired com_sex_oral_kiss_tongue with ignoreRequireExisting=true.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99641"]},{"parameters":["appendStringEquals","duelTrigger","kiss"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_99641_k1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":6,"forceAccept":true,"autoUndress":false,"ignoreRequireExisting":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_99641_k2","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99641_expose",
+        "_comment": "JP 99641 L260-322. Amorhythm damage branch: opponent monsters turned face-down, Selettrice lifts her skirt to expose herself for MASTER alone. EROTIC_MOVE 晒しもの (100+25*ct -> 2 seg). Solo com_sex_eraduel_expose.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99641"]},{"parameters":["appendStringEquals","duelTrigger","expose"]}]},
+        "TargetValidators": [
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_99641_e1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_99641_e2","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99642_oral",
+        "_comment": "JP 99642 L180-217. Melodemon heal branch: Selettrice kneels and gives a blowjob as a reward, swallowing every drop. EROTIC_MOVE フェラチオ (100+25*ct -> 2 seg). Paired com_sex_oral_P (doer: target mouth, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99642"]},{"parameters":["appendStringEquals","duelTrigger","oral"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_99642_o1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_99642_o2","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99642_paizuri",
+        "_comment": "JP 99642 L255-333. Melodemon damage branch: Selettrice unbuttons her dress and gives a titjob as a reward. EROTIC_MOVE パイズリ (100+25*ct -> 2 seg). Paired com_sex_breast_P (doer: target breast+arm, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99642"]},{"parameters":["appendStringEquals","duelTrigger","paizuri"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_99642_p1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_breast_P","apSegmentLines":["",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_99642_p2","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99642_paizuri_oral",
+        "_comment": "JP 99642 L370-443. Melodemon both branch: Selettrice sandwiches MASTER's cock between her breasts while licking the glans and swallows every drop. EROTIC_MOVE パイズリスロート (100+25*ct -> 3 seg). Paired com_sex_breast_oral_P (doer: target breast+mouth+arm, receiver: owner penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99642"]},{"parameters":["appendStringEquals","duelTrigger","paizuri_oral"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_vm_99642_po1","UISpec":{"portraitRefKey":"target"},"nextEntryLabel":"act1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_breast_oral_P","apSegmentLines":["","",""],"apPreviews":[{"doer":"target","receiver":"owner","com":"com_sex_breast_oral_P","repeat":9,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2","apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_vm_99642_po2","UISpec":{"portraitRefKey":"target","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

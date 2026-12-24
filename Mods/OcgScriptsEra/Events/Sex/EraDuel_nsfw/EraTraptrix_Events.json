@@ -1,0 +1,432 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59810_spsummon",
+        "_comment": "JP 59810_ぷにあなのセラ.ERB L214-219 (特殊召喚時 -> ディープキス 50 -> 1 seg / repeat 3). Paired consensual deep kiss with Sera (duelSource) as doer and MASTER (duelOwner) as receiver; ignoreRequireExisting=true because com_sex_oral_kiss_tongue upgrades from com_sex_oral_kiss.",
+        "_comment_eraocg": "59810_ぷにあなのセラ.ERB L214-219",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59810"]},{"parameters":["appendStringEquals","duelTrigger","spsummon"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":3,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true,"apKojoMode":"MilestonesOnly"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_59810_spsummon_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_59810_spsummon_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39570_hole_milk",
+        "_comment": "JP 39570_潤窪のカズーラ.ERB L268-281 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl (vagina doer=duelSource, penis receiver=duelOwner) with tongue-kiss fallback when duelOwner has no penis.",
+        "_comment_eraocg": "39570_潤窪のカズーラ.ERB L268-281",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39570"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_39570","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39571_hole_milk",
+        "_comment": "JP 39571_濡洞のジーナ.ERB L270-283 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "39571_濡洞のジーナ.ERB L270-283",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39571"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_39571","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39572_hole_milk",
+        "_comment": "JP 39572_湿窪のティオ.ERB L260-273 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "39572_湿窪のティオ.ERB L260-273",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39572"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_39572","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39573_hole_milk",
+        "_comment": "JP 39573_陰蔵のリセ.ERB L279-292 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "39573_陰蔵のリセ.ERB L279-292",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39573"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_39573","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39574_hole_milk",
+        "_comment": "JP 39574_軟穴のプティカ.ERB L271-284 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "39574_軟穴のプティカ.ERB L271-284",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39574"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_39574","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59810_hole_milk",
+        "_comment": "JP 59810_ぷにあなのセラ.ERB L327-340 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "59810_ぷにあなのセラ.ERB L327-340",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59810"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_59810","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59811_hole_milk",
+        "_comment": "JP 59811_もち雪のクラリア.ERB L374-387 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "59811_もち雪のクラリア.ERB L374-387",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59811"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_59811","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59812_hole_milk",
+        "_comment": "JP 59812_栄没のフレシア.ERB L309-322 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "59812_栄没のフレシア.ERB L309-322",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59812"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_59812","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59813_hole_milk",
+        "_comment": "JP 59813_誉門のシトリス.ERB L250-263 (リアクション効果 -> 蟲惑魔の搾精 300 -> 3 segs / repeat 9). Paired cowgirl with tongue-kiss fallback.",
+        "_comment_eraocg": "59813_誉門のシトリス.ERB L250-263",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59813"]},{"parameters":["appendStringEquals","duelTrigger","hole_milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":9,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_milk_59813","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_milk_after","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39570_predation",
+        "_comment": "JP 39570_潤窪のカズーラ.ERB L249-266 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced). Paired finger insert / breast grope / deep kiss with Traptrix (duelSource) as doer and captured female monster (duelTargets) as receiver.",
+        "_comment_eraocg": "39570_潤窪のカズーラ.ERB L249-266",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39570"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_39570","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39571_predation",
+        "_comment": "JP 39571_濡洞のジーナ.ERB L251-268 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "39571_濡洞のジーナ.ERB L251-268",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39571"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_39571","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39572_predation",
+        "_comment": "JP 39572_湿窪のティオ.ERB L241-258 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "39572_湿窪のティオ.ERB L241-258",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39572"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_39572","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39573_predation",
+        "_comment": "JP 39573_陰蔵のリセ.ERB L260-277 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "39573_陰蔵のリセ.ERB L260-277",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39573"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_39573","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39574_predation",
+        "_comment": "JP 39574_軟穴のプティカ.ERB L252-269 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "39574_軟穴のプティカ.ERB L252-269",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39574"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_39574","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59810_predation",
+        "_comment": "JP 59810_ぷにあなのセラ.ERB L305-325 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "59810_ぷにあなのセラ.ERB L305-325",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59810"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_59810","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59811_predation",
+        "_comment": "JP 59811_もち雪のクラリア.ERB L353-372 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "59811_もち雪のクラリア.ERB L353-372",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59811"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_59811","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59812_predation",
+        "_comment": "JP 59812_栄没のフレシア.ERB L229-247 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "59812_栄没のフレシア.ERB L229-247",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59812"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_59812","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59813_predation",
+        "_comment": "JP 59813_誉門のシトリス.ERB L230-248 + 蟲惑魔地の文.ERB PREDATION_RAFFLESIA / KOWAKUMA_RAPE (intensity 100 -> 2 segs / repeat 6, forced).",
+        "_comment_eraocg": "59813_誉門のシトリス.ERB L230-248",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59813"]},{"parameters":["appendStringEquals","duelTrigger","predation"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_finger_insert_V","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_V","repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":6,"forceAccept":true,"autoUndress":false,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_traptrix_pred_59813","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_traptrix_pred_rape","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59812_predate_player",
+        "_comment": "JP 59812_栄没のフレシア.ERB L249-307 (戦場起動/墓地起動 28+ win -> 全身愛撫, opponent, -1, 500+ -> solo com_sex_eraduel_full_caress, 5 segs / repeat 15, forced).",
+        "_comment_eraocg": "59812_栄没のフレシア.ERB L249-307",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59812"]},{"parameters":["appendStringEquals","duelTrigger","predate_player"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_59812_predate_0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"line1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_59812_predate_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99823_squeeze_honey",
+        "_comment": "JP 99823_蟲惑魔の濃搾蜜.ERB L102-147 (魔罠起動 -> 騎乗位 200 -> 2 segs / repeat 6, or ディープキス 300 -> 3 segs / repeat 9 if MASTER has no penis). Traptrix monster in S&T Zone (duelTargets) is doer, MASTER (duelOwner) is receiver.",
+        "_comment_eraocg": "99823_蟲惑魔の濃搾蜜.ERB L102-147",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99823"]},{"parameters":["appendStringEquals","duelTrigger","squeeze_honey"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"autoUndress":false}],"apSuccessLabel":"line0","apFailureLabel":"line0","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_99823_squeeze","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

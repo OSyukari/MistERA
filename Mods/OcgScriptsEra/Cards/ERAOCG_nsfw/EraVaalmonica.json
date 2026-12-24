@@ -1,0 +1,180 @@
+{
+  "Cards": {
+    "modules": {
+      "EraVaalmonica": {
+        "order": 376,
+        "data": [
+          {
+            "id": 39643,
+            "eraocgId": 39643,
+            "name": "Succube Vaalmonica",
+            "type": "Pendulum Effect Monster",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "WATER",
+            "level": 4,
+            "scale": 3,
+            "atk": 1200,
+            "def": 2100,
+            "eraGender": "Female",
+            "tuner": true,
+            "typeline": [
+              "Pendulum",
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the ② Pendulum Effect of this card's name once per turn.\n① Each time your LP changes, place 1 Resonance Counter on this card.\n② During the End Phase, if this card has 3 or more Resonance Counters on it: You can Special Summon this card from your Pendulum Zone.\n③ Once per turn, during your Main Phase: You can Special Summon 1 \"Selettrice Vaalmonica\" from your hand, Deck, or GY. (While this card is in your Pendulum Zone, \"Selettrice Vaalmonica\" you control becomes aroused and touchable.)\n【Monster Effect】You can only use the ② Monster Effect of this card's name once per turn.\n① When this card is Special Summoned, if you control \"Selettrice Vaalmonica\": You can take 500 damage for each \"Dimonno Vaalmonica\" in your field, face-up Extra Deck, and GY (applied 500 at a time), then gain 500 LP for each \"Angello Vaalmonica\" in your field, face-up Extra Deck, and GY (applied 500 at a time), then immediately after this effect resolves, you can Synchro Summon 1 Synchro Monster using only \"Vaalmonica\" monsters you control as material.\n② During your Main Phase: You can send 1 \"Vaalmonica Succhiare\" or \"Vaalmonica Induzione\" from your Deck to the GY; apply that Spell/Trap's activation effect.",
+            "abilities": []
+          },
+          {
+            "id": 59643,
+            "eraocgId": 59643,
+            "eraSourceLinks": [
+              2140
+            ],
+            "name": "Lascivia, Vaalmonican Lewd Deity",
+            "type": "Synchro Pendulum Effect Monster",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "WATER",
+            "level": 8,
+            "scale": 5,
+            "atk": 2500,
+            "def": 3000,
+            "eraGender": "Female",
+            "typeline": [
+              "Synchro",
+              "Pendulum",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "【Pendulum Effect】\n① Each time your LP changes, place 1 Resonance Counter on this card.\n② Monsters you control gain 100 ATK for each Resonance Counter on \"Vaalmonica\" cards you control.\n③ During your Main Phase: You can Tribute 1 \"Selettrice Vaalmonica\" you control; Special Summon this card from your Pendulum Zone.\n【Monster Effect】1 \"Vaalmonica\" Tuner + 1+ non-Tuner monsters\nYou can only use the ② Monster Effect of this card's name once per turn.\n① If this card is Special Summoned: You can banish all Male monsters on the field.\n② During either player's turn (Quick Effect): You can target 1 \"Vaalmonica Succhiare\" or \"Vaalmonica Induzione\" in your GY or banishment; apply that card's activation effect.\n③ If this card in the Monster Zone is destroyed by battle or card effect: You can place this card in your Pendulum Zone. (This card on the field is always touchable.)",
+            "abilities": []
+          },
+          {
+            "id": 79625,
+            "eraocgId": 79625,
+            "name": "Vaalmonica Lettaramore",
+            "type": "Spell Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Lettaramore\" per turn. Your opponent cannot activate cards or effects in response to this card's activation.\n① Special Summon 1 \"Selettrice Vaalmonica\" from your hand, Deck, GY, or banishment, and if you do, it is unaffected by card effects. If you control \"Selettrice Vaalmonica\", add 1 \"Vaalmonica\" card from your Deck, GY, or banishment to your hand instead, except \"Vaalmonica Lettaramore\".\n② When your opponent activates an \"E.R.A\" card or effect while you control a \"Vaalmonica\" card (Quick Effect): You can banish this card from your GY; negate the activation, and if you do, banish it.",
+            "abilities": []
+          },
+          {
+            "id": 79626,
+            "eraocgId": 79626,
+            "name": "Vaalmonica Cerimonia",
+            "type": "Spell Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Cerimonia\" per turn.\n① Place 1 Resonance Counter on 1 face-up card in your Pendulum Zone that you can place a Resonance Counter on, then apply 1 of the following effects.\n● Gain 500 LP, then 1 \"Vaalmonica\" monster you control gains 200 ATK for each Resonance Counter on your field.\n● Take 500 damage, then you can send the top 3 cards of your Deck to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 79627,
+            "eraocgId": 79627,
+            "name": "Vaalmonica Esserfreccia",
+            "type": "Spell Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Esserfreccia\" per turn.\n① Place 1 Resonance Counter on 1 face-up card in your Pendulum Zone that you can place a Resonance Counter on, then apply 1 of the following effects.\n● Gain 500 LP, then look at your opponent's hand, and if you have 6 or more Resonance Counters on your field, your opponent chooses 1 card from their hand and shuffles it into the Deck.\n● Take 500 damage, then choose 1 face-up monster on the field; until the end of this turn, it becomes aroused and touchable, and its ATK/DEF become 0.",
+            "abilities": []
+          },
+          {
+            "id": 79628,
+            "eraocgId": 79628,
+            "name": "Vaalmonica Succhiare",
+            "type": "Spell Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Succhiare\" per turn.\n① Place 1 Resonance Counter on 1 face-up card in your Pendulum Zone that you can place a Resonance Counter on, then apply 1 of the following effects.\n● Gain 500 LP, then banish 1 card your opponent controls.\n● Take 500 damage, then you can add 1 \"Vaalmonica\" monster from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79632,
+            "eraocgId": 79632,
+            "name": "Vaalmonica, the Lascivious Voice",
+            "type": "Spell Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "You can only activate 1 \"Vaalmonica, the Lascivious Voice\" per turn, and you can only use its ② effect once per turn.\n① When this card is activated: You can add 1 \"Vaalmonica\" Pendulum Effect Monster (non-Synchro) from your Deck or face-up Extra Deck to your hand, and if you do, you can send 1 \"Vaalmonica\" Spell/Trap from your Deck to the GY.\n② During your Main Phase, if you control \"Selettrice Vaalmonica\" or \"Lascivia, Vaalmonican Lewd Deity\" and have 3 or more Resonance Counters on your field: You can send this card from the Field Zone to the GY; Special Summon 1 Female monster from your opponent's Deck or GY to their field with its effects negated (for the rest of this turn, neither player can activate the effects of monsters with that Special Summoned monster's original name), then you can take control of 1 monster your opponent controls, and if you do, it becomes aroused and touchable.",
+            "abilities": []
+          },
+          {
+            "id": 99640,
+            "eraocgId": 99640,
+            "name": "Vaalmonica Induzione",
+            "type": "Trap Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Induzione\" per turn.\n① If you control a \"Vaalmonica\" Monster Card: Apply 1 of the following effects, or if you control a \"Vaalmonica\" Synchro Monster, you can apply both in sequence.\n● Gain 500 LP, also for the rest of this turn, \"Vaalmonica\" cards you control cannot be destroyed by opponent's card effects.\n● Take 500 damage, then you can Special Summon 1 \"Vaalmonica\" monster from your Deck or GY.",
+            "abilities": []
+          },
+          {
+            "id": 99641,
+            "eraocgId": 99641,
+            "name": "Vaalmonica Amorhythm",
+            "type": "Trap Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Amorhythm\" per turn.\n① If you control a \"Vaalmonica\" Monster Card: Apply 1 of the following effects, or if you control a \"Vaalmonica\" Synchro or Link Monster, you can apply both in sequence.\n● Gain 500 LP, also for the rest of this turn, \"Vaalmonica\" cards you control cannot be destroyed by card effects.\n● Take 500 damage, then change all face-up monsters your opponent controls to face-down Defense Position, and during the End Phase of this turn, change all face-down Defense Position monsters your opponent controls to face-up Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 99642,
+            "eraocgId": 99642,
+            "name": "Vaalmonica Melodemon",
+            "type": "Trap Card",
+            "archetype": "Vaalmonica",
+            "tags": [
+              "Vaalmonica",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Vaalmonica Melodemon\" per turn.\n① If you control a \"Vaalmonica\" Monster Card: Apply 1 of the following effects, or if you control a \"Vaalmonica\" Synchro or Link Monster, you can apply both in sequence.\n● Gain 500 LP, then destroy all face-up Spells/Traps your opponent controls.\n● Take 500 damage, then banish 1 card your opponent controls.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

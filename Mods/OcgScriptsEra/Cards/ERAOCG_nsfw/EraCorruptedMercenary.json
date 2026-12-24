@@ -1,0 +1,149 @@
+{
+  "Cards": {
+    "modules": {
+      "EraCorruptedMercenary": {
+        "order": 369,
+        "data": [
+          {
+            "id": 39620,
+            "eraocgId": 39620,
+            "name": "Corrupted Mercenary Drug",
+            "type": "Effect Monster",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 2500,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "① During your Main Phase, if your opponent does not control \"Corrupted Mercenary Drug\": You can Special Summon this card from your hand to your opponent's field in Attack Position.\n② Cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot attack the turn it is Special Summoned.\n③ Once per turn, during your End Phase: Place 1 Aphrodisiac Counter on this card's controller and this card gains 500 ATK, then, if that player has 3 or more Aphrodisiac Counters, inflict damage to that player equal to their Aphrodisiac Counters × 200.",
+            "abilities": []
+          },
+          {
+            "id": 39621,
+            "eraocgId": 39621,
+            "name": "Corrupted Mercenary Pety",
+            "type": "Effect Monster",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 2500,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "① During your Main Phase, if your opponent does not control \"Corrupted Mercenary Pety\": You can Special Summon this card from your hand to your opponent's field in Attack Position.\n② Cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot attack the turn it is Special Summoned.\n③ Once per turn, during your End Phase: This card's controller takes 800 damage, and this card gains 500 ATK.",
+            "abilities": []
+          },
+          {
+            "id": 39622,
+            "eraocgId": 39622,
+            "name": "Corrupted Mercenary Wairo",
+            "type": "Effect Monster",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 2500,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "① During your Main Phase, if your opponent does not control \"Corrupted Mercenary Wairo\": You can Special Summon this card from your hand to your opponent's field in Attack Position.\n② Cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot attack the turn it is Special Summoned.\n③ Once per turn, during your End Phase: This card gains 500 ATK, then toss a coin, and if the result is tails, your opponent draws 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 39623,
+            "eraocgId": 39623,
+            "name": "Corrupted Mercenary Taida",
+            "type": "Effect Monster",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 2500,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "① During your Main Phase, if your opponent does not control \"Corrupted Mercenary Taida\": You can Special Summon this card from your hand to your opponent's field in Attack Position.\n② Cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot attack the turn it is Special Summoned.\n③ Once per turn, during your End Phase: This card gains 500 ATK, then toss a coin, and if the result is tails, skip your next Battle Phase.",
+            "abilities": []
+          },
+          {
+            "id": 39624,
+            "eraocgId": 39624,
+            "name": "Corrupted Mercenary Izuri",
+            "type": "Effect Monster",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 2500,
+            "def": 1000,
+            "eraGender": "Male",
+            "typeline": [
+              "Effect"
+            ],
+            "desc": "① During your Main Phase, if your opponent does not control \"Corrupted Mercenary Izuri\": You can Special Summon this card from your hand to your opponent's field in Attack Position.\n② Cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot attack the turn it is Special Summoned.\n③ Once per turn, during your End Phase: This card's controller takes damage equal to the number of cards they control × 200, and this card gains 500 ATK.",
+            "abilities": []
+          },
+          {
+            "id": 79870,
+            "eraocgId": 79870,
+            "name": "Corrupted Mercenary's Fraudulent Contract",
+            "type": "Spell Card",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only activate 1 \"Corrupted Mercenary's Fraudulent Contract\" per turn.\n① When this card is activated: You can add 1 \"Corrupted Mercenary\" monster from your Deck to your hand.\n② While this card is in your Spell & Trap Zone, your opponent pays the End Phase penalties of \"Corrupted Mercenary\" monsters you control.\n③ While this card is in your Spell & Trap Zone, \"Corrupted Mercenary\" monsters on the field cannot be destroyed by battle.",
+            "abilities": []
+          },
+          {
+            "id": 79871,
+            "eraocgId": 79871,
+            "name": "Corrupted Mercenary Outpost",
+            "type": "Spell Card",
+            "archetype": "CorruptedMercenary",
+            "tags": [
+              "CorruptedMercenary",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "desc": "① While a \"Corrupted Mercenary\" monster is on the field, this card cannot be destroyed by your opponent's card effects.\n② While this card is on the field, \"Corrupted Mercenary\" monsters on the field apply their End Phase effects 1 additional time.\n③ While this card is on the field, during your Main Phase, you can Normal Summon 1 \"Corrupted Mercenary\" monster in addition to your Normal Summon/Set.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

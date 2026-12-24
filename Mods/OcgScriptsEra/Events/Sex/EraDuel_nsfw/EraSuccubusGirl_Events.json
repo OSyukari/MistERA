@@ -1,0 +1,495 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_79900_bedroom",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_FUSION_BEDROOM (L1-162). Paired consensual ritual: duelSource (Succubus Girl) rides duelOwner (MASTER) via com_sex_P_cowgirl (intensity 500 -> 5 segs, repeat 15). duelCounters=shortFlag (0=full, 1=shortened unless sgIsDmg==1, 2=shortened). Full path branches on sgIsDmg, sgLove, sgDesire (low/mid/high). Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly for authored DMG speech.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79900"]},{"parameters":["appendStringEquals","duelTrigger","bedroom"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"short_always","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","short_act"]}]},
+            {"option":"short_nondmg","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]},{"parameters":["appendStringEquals","sgIsDmg","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","short_act"]}]},
+            {"option":"full","Results":[{"Type":"JumpToLabel","arguments":["","open"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open","line":"ed_sg_79900_open","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"react","options":[
+            {"option":"dmg_love_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_dmg_ll"]}]},
+            {"option":"dmg_love_mid","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","mid"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_dmg_lm"]}]},
+            {"option":"dmg_love_high","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_dmg_lh"]}]},
+            {"option":"dmg_nolove_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_dmg_nl"]}]},
+            {"option":"dmg_nolove_high","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_dmg_nh"]}]},
+            {"option":"other_love_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_oth_ll"]}]},
+            {"option":"other_love_mid","self_chara_conditions":[{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","mid"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_oth_lm"]}]},
+            {"option":"other_love_high","self_chara_conditions":[{"parameters":["appendStringEquals","sgLove","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_oth_lh"]}]},
+            {"option":"other_nolove_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","r_oth_nl"]}]},
+            {"option":"other_nolove_high","Results":[{"Type":"JumpToLabel","arguments":["","r_oth_nh"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_dmg_ll","line":"ed_sg_79900_dmg_ll","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_dmg_lm","line":"ed_sg_79900_dmg_lm","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_dmg_lh","line":"ed_sg_79900_dmg_lh","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_dmg_nl","line":"ed_sg_79900_dmg_nl","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_dmg_nh","line":"ed_sg_79900_dmg_nh","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_ll","line":"ed_sg_79900_oth_ll","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_lm","line":"ed_sg_79900_oth_lm","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_lh","line":"ed_sg_79900_oth_lh","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_nl","line":"ed_sg_79900_oth_nl","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_nh","line":"ed_sg_79900_oth_nh","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body1","apFailureLabel":"body1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body1","line":"ed_sg_79900_body1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"body2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body2","line":"ed_sg_79900_body2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"body3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body3","line":"ed_sg_79900_body3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"close_branch","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"close_branch","options":[
+            {"option":"dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","close_dmg"]}]},
+            {"option":"other","Results":[{"Type":"JumpToLabel","arguments":["","close_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_dmg","line":"ed_sg_79900_close_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_oth","line":"ed_sg_79900_close_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"short_act","options":[
+            {"option":"execute com_sex_P_cowgirl short","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"short_line","apFailureLabel":"short_line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_line","line":"ed_sg_79900_short","UISpec":{"portraitRefKey":"doer","portraitFromAP":"short_act"},"nextEntryLabel":"short_flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["short_act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79901_pink_curtain",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_FUSION_PINKCURTAIN (L164-322). Paired consensual ritual inside pink curtain: duelSource (Succubus Girl) rides duelOwner (MASTER) via com_sex_P_cowgirl (intensity 500 -> 5 segs, repeat 15). Branches on duelCounters (shortFlag), sgIsDmg, sgLove, sgDesire. Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79901"]},{"parameters":["appendStringEquals","duelTrigger","pink_curtain"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"short_always","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","short_act"]}]},
+            {"option":"short_nondmg","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]},{"parameters":["appendStringEquals","sgIsDmg","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","short_act"]}]},
+            {"option":"full","Results":[{"Type":"JumpToLabel","arguments":["","act"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body_branch","apFailureLabel":"body_branch"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body_branch","options":[
+            {"option":"dmg_love_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b_dmg_ll"]}]},
+            {"option":"dmg_love_mid","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","mid"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b_dmg_lm"]}]},
+            {"option":"dmg_love_high","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b_dmg_lh"]}]},
+            {"option":"dmg_nolove_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b_dmg_nl"]}]},
+            {"option":"dmg_nolove_high","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b_dmg_nh"]}]},
+            {"option":"other","Results":[{"Type":"JumpToLabel","arguments":["","b_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b_dmg_ll","line":"ed_sg_79901_dmg_ll","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b_dmg_lm","line":"ed_sg_79901_dmg_lm","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b_dmg_lh","line":"ed_sg_79901_dmg_lh","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b_dmg_nl","line":"ed_sg_79901_dmg_nl","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b_dmg_nh","line":"ed_sg_79901_dmg_nh","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b_oth","line":"ed_sg_79901_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"close_branch","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"close_branch","options":[
+            {"option":"dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","close_dmg"]}]},
+            {"option":"other","Results":[{"Type":"JumpToLabel","arguments":["","close_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_dmg","line":"ed_sg_79901_close_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_oth","line":"ed_sg_79901_close_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"short_act","options":[
+            {"option":"execute com_sex_P_cowgirl short","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"short_line","apFailureLabel":"short_line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_line","line":"ed_sg_79901_short","UISpec":{"portraitRefKey":"doer","portraitFromAP":"short_act"},"nextEntryLabel":"short_flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["short_act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79902_paizuri",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_PAIZURI (L324-478). Paired breast service: duelSource (Succubus Girl, breast+arm) serves duelOwner (MASTER, penis) via com_sex_breast_P (intensity 300 -> 4 segs, repeat 12). Branches on duelCounters (1/2/3 girls) and sgIsDmg. Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79902"]},{"parameters":["appendStringEquals","duelTrigger","paizuri"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_breast_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body","options":[
+            {"option":"3_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","3"]},{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_dmg"]}]},
+            {"option":"3_oth","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_oth"]}]},
+            {"option":"2_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]},{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p2_dmg"]}]},
+            {"option":"2_oth","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p2_oth"]}]},
+            {"option":"1_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p1_dmg"]}]},
+            {"option":"1_oth","Results":[{"Type":"JumpToLabel","arguments":["","p1_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_dmg","line":"ed_sg_79902_3_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_oth","line":"ed_sg_79902_3_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_dmg","line":"ed_sg_79902_2_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_oth","line":"ed_sg_79902_2_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_dmg","line":"ed_sg_79902_1_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_oth","line":"ed_sg_79902_1_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79903_blowjob",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_BLOWJOB (L480-597). Paired oral service: duelSource (Succubus Girl, mouth) serves duelOwner (MASTER, penis) via com_sex_oral_P (intensity 300 -> 4 segs, repeat 12). Branches on sgCountTier (1 / 2 / 4+) and sgIsDmg. Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79903"]},{"parameters":["appendStringEquals","duelTrigger","blowjob"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body","options":[
+            {"option":"4_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","4"]},{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b4_dmg"]}]},
+            {"option":"4_oth","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b4_oth"]}]},
+            {"option":"2_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","2"]},{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b2_dmg"]}]},
+            {"option":"2_oth","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b2_oth"]}]},
+            {"option":"1_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b1_dmg"]}]},
+            {"option":"1_oth","Results":[{"Type":"JumpToLabel","arguments":["","b1_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b4_dmg","line":"ed_sg_79903_4_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b4_oth","line":"ed_sg_79903_4_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b2_dmg","line":"ed_sg_79903_2_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b2_oth","line":"ed_sg_79903_2_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b1_dmg","line":"ed_sg_79903_1_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"b1_oth","line":"ed_sg_79903_1_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79904_kisshame",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_KISSHAME (L599-699). Paired lovey-dovey kiss-fuck: duelSource (Succubus Girl, vagina) rides duelOwner (MASTER, penis) via com_sex_P_cowgirl (intensity 300 -> 4 segs, repeat 12). Branches on sgIsDmg. Silent AP portrait + FlushAPReport + post-ejaculation still-hard closing; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79904"]},{"parameters":["appendStringEquals","duelTrigger","kisshame"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body","options":[
+            {"option":"dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","k_dmg"]}]},
+            {"option":"oth","Results":[{"Type":"JumpToLabel","arguments":["","k_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"k_dmg","line":"ed_sg_79904_dmg","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"k_oth","line":"ed_sg_79904_oth","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"after_branch","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"after_branch","options":[
+            {"option":"dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","after_dmg"]}]},
+            {"option":"oth","Results":[{"Type":"JumpToLabel","arguments":["","after_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"after_dmg","line":"ed_sg_79904_after_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"after_oth","line":"ed_sg_79904_after_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79905_expand",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_EXPAND (L701-824). Pure narration-only event (no EROTIC_MOVE in JP ERB). Branches on duelCounters (1 / 2 / 3+ Succubus Girl monsters) and sgIsDmg.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79905"]},{"parameters":["appendStringEquals","duelTrigger","expand"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"dmg1","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","t1_dmg"]}]},
+            {"option":"oth1","Results":[{"Type":"JumpToLabel","arguments":["","t1_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"t1_dmg","line":"ed_sg_79905_1_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"check2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"t1_oth","line":"ed_sg_79905_1_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"check2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check2","options":[
+            {"option":"stop1","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]},
+            {"option":"dmg2","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","t2_dmg"]}]},
+            {"option":"oth2","Results":[{"Type":"JumpToLabel","arguments":["","t2_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"t2_dmg","line":"ed_sg_79905_2_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"check3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"t2_oth","line":"ed_sg_79905_2_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"check3"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"check3","options":[
+            {"option":"stop2","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]},
+            {"option":"dmg3","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","t3_dmg"]}]},
+            {"option":"oth3","Results":[{"Type":"JumpToLabel","arguments":["","t3_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"t3_dmg","line":"ed_sg_79905_3_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"t3_oth","line":"ed_sg_79905_3_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99625_pheromone",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_PHEROMONES (L826-841). Solo C-stimulation on duelOwner (MASTER) via com_sex_eraduel_clit_self (intensity 100 -> 2 segs, repeat 6). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99625"]},{"parameters":["appendStringEquals","duelTrigger","pheromone"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_clit_self","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line","line":"ed_sg_99625_pheromone","UISpec":{"portraitRefKey":"owner","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99626_coffin_start",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_BLACKCOFFIN_START (L843-876). Pure narration-only event (no EROTIC_MOVE). Branches on sgIsDmg.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99626"]},{"parameters":["appendStringEquals","duelTrigger","coffin_start"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","l_dmg"]}]},
+            {"option":"oth","Results":[{"Type":"JumpToLabel","arguments":["","l_oth"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_dmg","line":"ed_sg_99626_start_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oth","line":"ed_sg_99626_start_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_99626_coffin_end",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SPELL_BLACKCOFFIN_END (L878-935). Solo C-stimulation on duelOwner (MASTER) via com_sex_eraduel_clit_self (intensity 500 -> 5 segs, repeat 15). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99626"]},{"parameters":["appendStringEquals","duelTrigger","coffin_end"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"execute com_sex_eraduel_clit_self","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line","line":"ed_sg_99626_end","UISpec":{"portraitRefKey":"owner","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59850_price",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_PRICE_TURNEND (L937-995) for 59850 Dark Succubus Girl. 4-way random sgPriceAct (0=handjob com_sex_finger_P, 1=blowjob com_sex_oral_P, 2=paizuri com_sex_breast_P, 3=cowgirl com_sex_P_cowgirl; intensity 100 -> 2 segs, repeat 6). Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59850"]},{"parameters":["appendStringEquals","duelTrigger","price"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
+            {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
+            {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_dmg_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_dmg_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_breast","line":"ed_sg_price_dmg_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_cowgirl","line":"ed_sg_price_dmg_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59851_price",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_PRICE_TURNEND (L937-995) for 59851 Apple Succubus Girl. 4-way random sgPriceAct (hand/oral/breast/cowgirl; intensity 100 -> 2 segs, repeat 6). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59851"]},{"parameters":["appendStringEquals","duelTrigger","price"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
+            {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
+            {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_oth_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_oth_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_breast","line":"ed_sg_price_oth_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_cowgirl","line":"ed_sg_price_oth_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59852_price",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_PRICE_TURNEND (L937-995) for 59852 Chocolate Succubus Girl. 4-way random sgPriceAct (hand/oral/breast/cowgirl; intensity 100 -> 2 segs, repeat 6). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59852"]},{"parameters":["appendStringEquals","duelTrigger","price"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
+            {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
+            {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_oth_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_oth_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_breast","line":"ed_sg_price_oth_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_cowgirl","line":"ed_sg_price_oth_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59853_price",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_PRICE_TURNEND (L937-995) for 59853 Lemon Succubus Girl. 4-way random sgPriceAct (hand/oral/breast/cowgirl; intensity 100 -> 2 segs, repeat 6). Silent AP portrait + FlushAPReport.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59853"]},{"parameters":["appendStringEquals","duelTrigger","price"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
+            {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
+            {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_oth_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_oth_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_breast","line":"ed_sg_price_oth_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_cowgirl","line":"ed_sg_price_oth_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59854_price",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_PRICE_TURNEND (L937-995) for 59854 Mistress of Succubus Magia. 4-way random sgPriceAct (hand/oral/breast/cowgirl; intensity 100 -> 2 segs, repeat 6). Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59854"]},{"parameters":["appendStringEquals","duelTrigger","price"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
+            {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
+            {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_dmg_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_dmg_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_breast","line":"ed_sg_price_dmg_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_cowgirl","line":"ed_sg_price_dmg_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_59854_summon_magia",
+        "_comment": "JP サキュバス・ガール_口上関数.ERB @SUCCUGIRL_SUMMON_SUCCUBUSMAGIA (L997-1095). Ultimate Succubus Magia ritual: intro -> 3 distinct random positions (sgMagiaPos1/2/3 from 0..4) -> missionary finale -> com_sex_P_cowgirl (intensity 500 -> 5 segs, repeat 15) -> transformation & declaration. Silent AP portrait + FlushAPReport; apKojoMode MilestonesOnly.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59854"]},{"parameters":["appendStringEquals","duelTrigger","summon_magia"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sg_59854_open","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"pos1","apFailureLabel":"pos1"}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pos1","options":[
+            {"option":"p0","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos1","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p1_0"]}]},
+            {"option":"p1","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos1","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p1_1"]}]},
+            {"option":"p2","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos1","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p1_2"]}]},
+            {"option":"p3","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos1","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p1_3"]}]},
+            {"option":"p4","Results":[{"Type":"JumpToLabel","arguments":["","p1_4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_0","line":"ed_sg_59854_pos_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_1","line":"ed_sg_59854_pos_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_2","line":"ed_sg_59854_pos_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_3","line":"ed_sg_59854_pos_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p1_4","line":"ed_sg_59854_pos_4","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos2"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pos2","options":[
+            {"option":"p0","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos2","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p2_0"]}]},
+            {"option":"p1","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos2","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p2_1"]}]},
+            {"option":"p2","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos2","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p2_2"]}]},
+            {"option":"p3","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos2","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p2_3"]}]},
+            {"option":"p4","Results":[{"Type":"JumpToLabel","arguments":["","p2_4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_0","line":"ed_sg_59854_pos_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_1","line":"ed_sg_59854_pos_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_2","line":"ed_sg_59854_pos_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_3","line":"ed_sg_59854_pos_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p2_4","line":"ed_sg_59854_pos_4","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"pos3"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pos3","options":[
+            {"option":"p0","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos3","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_0"]}]},
+            {"option":"p1","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos3","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_1"]}]},
+            {"option":"p2","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos3","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_2"]}]},
+            {"option":"p3","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos3","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_3"]}]},
+            {"option":"p4","Results":[{"Type":"JumpToLabel","arguments":["","p3_4"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_0","line":"ed_sg_59854_pos_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"finale"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_1","line":"ed_sg_59854_pos_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"finale"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_2","line":"ed_sg_59854_pos_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"finale"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_3","line":"ed_sg_59854_pos_3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"finale"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"p3_4","line":"ed_sg_59854_pos_4","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"finale"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finale","line":"ed_sg_59854_finale","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"flush"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"close","Results":[{"Type":"FlushAPReport","arguments":["act"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close","line":"ed_sg_59854_close","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

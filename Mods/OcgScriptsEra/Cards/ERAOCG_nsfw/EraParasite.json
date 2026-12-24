@@ -1,0 +1,126 @@
+{
+  "Cards": {
+    "modules": {
+      "EraParasite": {
+        "order": 390,
+        "data": [
+          {
+            "id": 39601,
+            "eraocgId": 39601,
+            "name": "Dark Parasite Fusioner",
+            "type": "Effect Monster",
+            "archetype": "Parasite",
+            "tags": [
+              "Parasite",
+              "PolymerizationFusion",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 300,
+            "typeline": [
+              "Insect",
+              "Effect"
+            ],
+            "desc": "(This card is always treated as a \"Fusion\" card.)\nThis card can be used as a substitute for any 1 Fusion Material whose name is mentioned on the Fusion Monster Card, but the other material(s) must be correct. You can only use each of the ① and ② effects of \"Dark Parasite Fusioner\" once per turn.\n① If you control a Female monster: You can Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can Fusion Summon 1 Female Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material, including this card on the field.\n③ If this card is sent to the GY as Fusion Material: You can equip this card from your GY to 1 Female Fusion Monster you control as an Equip Card that gives it 500 ATK/300 DEF. A monster equipped with this card by this effect is treated as a \"Parasite\" card, and if it would be destroyed by battle or card effect, destroy this card instead.",
+            "abilities": []
+          },
+          {
+            "id": 39602,
+            "eraocgId": 39602,
+            "name": "Parasite Synchron",
+            "type": "Effect Monster",
+            "archetype": "Parasite",
+            "tags": [
+              "Parasite",
+              "Synchron",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 300,
+            "tuner": true,
+            "typeline": [
+              "Insect",
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "If you use this card you control as Synchro Material, you can treat it as a non-Tuner. You can only use each of the ① and ② effects of \"Parasite Synchron\" once per turn.\n① If you control a Female monster: You can Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can reveal 1 Female Synchro Monster in your Extra Deck and choose 1 other face-up monster you control with a lower Level; this card's Level becomes the difference between their Levels, and its Type and Attribute become the same as the revealed monster's, then you can immediately Synchro Summon 1 Female Synchro Monster.\n③ If this card is sent to the GY as Synchro Material: You can equip this card from your GY to 1 Female Synchro Monster you control as an Equip Card that gives it 500 ATK/300 DEF. A monster equipped with this card by this effect is treated as a \"Parasite\" card, and if it would be destroyed by battle or card effect, destroy this card instead.",
+            "abilities": []
+          },
+          {
+            "id": 39603,
+            "eraocgId": 39603,
+            "name": "Parasite Xyz",
+            "type": "Effect Monster",
+            "archetype": "Parasite",
+            "tags": [
+              "Parasite",
+              "Xyz",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 300,
+            "typeline": [
+              "Insect",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Parasite Xyz\" once per turn.\n① If you control a Female monster: You can Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can reveal 1 Female Xyz Monster in your Extra Deck whose Rank equals the Level of another face-up monster you control; until the end of this turn, this card's Type, Attribute, and Level become the same as the revealed monster's Type, Attribute, and Rank, and the Levels of all other monsters you currently control become equal to that Rank, then you can immediately Xyz Summon 1 Female Xyz Monster.\n③ If this card is used as material for an Xyz Summon: You can equip this card to 1 Female Xyz Monster you control as an Equip Card that gives it 500 ATK/300 DEF, and attach 1 Xyz Material to it. A monster equipped with this card by this effect is treated as a \"Parasite\" card, and if it would be destroyed by battle or card effect, destroy this card instead.",
+            "abilities": []
+          },
+          {
+            "id": 39604,
+            "eraocgId": 39604,
+            "name": "Parasite Ritual",
+            "type": "Effect Monster",
+            "archetype": "Parasite",
+            "tags": [
+              "Parasite",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 300,
+            "typeline": [
+              "Insect",
+              "Effect"
+            ],
+            "desc": "If you Ritual Summon any Ritual Monster, this 1 card can be used as the entire requirement. You can only use each of the ① and ② effects of \"Parasite Ritual\" once per turn.\n① If you control a Female monster: You can Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can Tribute this card, and Ritual Summon 1 Female Ritual Monster from your hand or GY, ignoring its Summoning conditions.\n③ If this card is sent to the GY as Ritual Material: You can equip this card from your GY to 1 Female Ritual Monster you control as an Equip Card that gives it 500 ATK/300 DEF. A monster equipped with this card by this effect is treated as a \"Parasite\" card, and if it would be destroyed by battle or card effect, destroy this card instead.",
+            "abilities": []
+          },
+          {
+            "id": 39605,
+            "eraocgId": 39605,
+            "name": "Parasite Advance",
+            "type": "Effect Monster",
+            "archetype": "Parasite",
+            "tags": [
+              "Parasite",
+              "E.R.A"
+            ],
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 300,
+            "typeline": [
+              "Insect",
+              "Effect"
+            ],
+            "desc": "You can only use each of the ② and ③ effects of \"Parasite Advance\" once per turn.\n① Cannot be Tributed for a Tribute Summon, or used as material for a Fusion, Synchro, Xyz, or Link Summon.\n② During your Main Phase, if this card is in your hand or GY: You can Special Summon this card.\n③ During the Main Phase (Quick Effect): You can Tribute this card, and immediately after this effect resolves, Normal Summon 1 Level 5 or higher Female monster from your hand without Tributing, then equip this card from your GY to that Normal Summoned monster as an Equip Card that gives it 500 ATK/300 DEF. A monster equipped with this card by this effect is treated as a \"Parasite\" card, and if it would be destroyed by battle or card effect, destroy this card instead.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

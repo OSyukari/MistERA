@@ -1,0 +1,951 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39952_equip",
+        "_comment": "JP 39952_触手宮の堕影霊衣.ERB L213-219. Equipped monster's clothes turn into slimy tentacles (EROTIC_MOVE 苗床捕縛 -1 80 -> 1 segment, repeat 3). Retains approved stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with solo forced com_sex_eraduel_living_part fallback in Option 1. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39952_触手宮の堕影霊衣.ERB L213-219",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39952"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "apSegmentLines": [""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_tentacle_seedbed",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "fallback com_sex_eraduel_living_part",
+                "apSegmentLines": [""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_39952_equip_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39953_equip",
+        "_comment": "JP 39953_クライシスターの堕影霊衣.ERB L222-228. Equipped monster's clothes turn into a corrupted sister habit (EROTIC_MOVE 晒しもの -1 300 -> 4 segments, repeat 12). Solo forced com_sex_eraduel_expose. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39953_クライシスターの堕影霊衣.ERB L222-228",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39953"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_39953_equip_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39953_prayer",
+        "_comment": "JP 39953_クライシスターの堕影霊衣.ERB L249-256. Equipped monster prays and evil spirits disrupt opponent then fondle her body as payment (EROTIC_MOVE 全身愛撫 -1 300 -> 4 segments, repeat 12). Solo forced com_sex_eraduel_full_caress. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39953_クライシスターの堕影霊衣.ERB L249-256",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39953"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "prayer"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_39953_prayer_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39954_equip",
+        "_comment": "JP 39954_絶頂魔導の堕影霊衣.ERB L226-232. Clothes turn into a belly-baring outfit with a pink lust mark throbbing over her womb (EROTIC_MOVE 淫紋の疼き -1 300 -> 4 segments, repeat 12). Solo forced com_sex_eraduel_lust_mark_pulse. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39954_絶頂魔導の堕影霊衣.ERB L226-232",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39954"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_lust_mark_pulse",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_39954_equip_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39954_copy",
+        "_comment": "JP 39954_絶頂魔導の堕影霊衣.ERB L255-261. Lust mark glows in resonance with lewd magic and unleashes amplified mana with pleasure (EROTIC_MOVE 淫紋の疼き -1 500 -> 5 segments, repeat 15). Solo forced com_sex_eraduel_lust_mark_pulse. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39954_絶頂魔導の堕影霊衣.ERB L255-261",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39954"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "copy"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": ["", "", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_lust_mark_pulse",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_39954_copy_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39955_equip",
+        "_comment": "JP 39955_戒悍戦姫の堕影霊衣.ERB L227-238. Target is clad in a Kaikan Maiden battle suit, branching on ABL:欲望 (<=3 low / <=5 mid / >5 high via fallenNekrozDesireBand from EraDuelEvents.cs GetEraABL(EraABL.Desire)), then EROTIC_MOVE 晒しもの -1 300 (4 segments, repeat 12). Solo forced com_sex_eraduel_expose. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39955_戒悍戦姫の堕影霊衣.ERB L227-238",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39955"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "branch_desire",
+                "apFailureLabel": "branch_desire",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "branch_desire"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "branch_desire",
+            "options": [
+              {
+                "option": "high",
+                "Conditions": [
+                  { "parameters": ["appendStringEquals", "fallenNekrozDesireBand", "high"] }
+                ],
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc_high"] }
+                ]
+              },
+              {
+                "option": "mid",
+                "Conditions": [
+                  { "parameters": ["appendStringEquals", "fallenNekrozDesireBand", "mid"] }
+                ],
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc_mid"] }
+                ]
+              },
+              {
+                "option": "low",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc_low"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc_low",
+            "line": "ed_fnek_39955_equip_low",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc_mid",
+            "line": "ed_fnek_39955_equip_mid",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc_high",
+            "line": "ed_fnek_39955_equip_high",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39956_equip",
+        "_comment": "JP 39956_ホルスタインの堕影霊衣.ERB L220-226. Equipped monster's clothes turn into a cow-print bikini (EROTIC_MOVE 晒しもの -1 300 -> 4 segments, repeat 12). Solo forced com_sex_eraduel_expose. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39956_ホルスタインの堕影霊衣.ERB L220-226",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39956"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_39956_equip_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39956_milk",
+        "_comment": "JP 39956_ホルスタインの堕影霊衣.ERB L234-281. Stage 1: autonomous milking machine loop (com_sex_eraduel_breast_toy, 4 segs, repeat 12). Stage 2: branches via fallenNekrozMilkBranch (set in EraDuelEvents.cs when Pair(duelOwner,duelTargets) && HasPenis(duelOwner) && Has(duelTargets,vagina) and roll hits): 'master' runs paired com_sex_finger_caress_B (5 segs, repeat 15) then paired com_sex_P_missionary (5 segs, repeat 15); 'machine' prints happy cow milking lines. Closes with owner drinking fresh milk. owner TargetValidator uses minTargetCount=0 so solo milking still runs without a valid owner.",
+        "_comment_eraocg": "39956_ホルスタインの堕影霊衣.ERB L234-281",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39956"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "milk"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 0,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve_milk"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_milk",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_breast_toy",
+                "apSegmentLines": ["", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_breast_toy",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "open",
+                "apFailureLabel": "open",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "open"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "open",
+            "line": "ed_fnek_39956_milk_open",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve_milk" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve_milk"] }
+            ],
+            "nextEntryLabel": "branch_milk"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "branch_milk",
+            "options": [
+              {
+                "option": "master",
+                "Conditions": [
+                  { "parameters": ["appendStringEquals", "fallenNekrozMilkBranch", "master"] }
+                ],
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "master_1"] }
+                ]
+              },
+              {
+                "option": "machine",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "machine_1"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "master_1",
+            "line": "ed_fnek_39956_milk_master_1",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve_breast"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_breast",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apSegmentLines": ["", "", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["rape"],
+                    "receiverTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "master_2",
+                "apFailureLabel": "master_2",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "master_2"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "master_2",
+            "line": "ed_fnek_39956_milk_master_2",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve_breast" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve_breast"] }
+            ],
+            "nextEntryLabel": "master_3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "master_3",
+            "line": "ed_fnek_39956_milk_master_3",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve_breed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_breed",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apSegmentLines": ["", "", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": ["forced"],
+                    "doerTags": ["rape"],
+                    "receiverTags": ["raped"]
+                  }
+                ],
+                "apSuccessLabel": "master_4",
+                "apFailureLabel": "master_4",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "master_4"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "master_4",
+            "line": "ed_fnek_39956_milk_master_4",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve_breed" },
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve_breed"] }
+            ],
+            "nextEntryLabel": "closing"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "machine_1",
+            "line": "ed_fnek_39956_milk_machine_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve_milk" },
+            "nextEntryLabel": "closing"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "closing",
+            "line": "ed_fnek_39956_milk_close",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve_milk"] },
+              { "Type": "FlushAPReport", "arguments": ["resolve_breast"] },
+              { "Type": "FlushAPReport", "arguments": ["resolve_breed"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79798_night",
+        "_comment": "JP 79798_堕影霊衣の夜伽儀.ERB L304-311. Clad in lewd garments, target ecstatically offers her body to MASTER (EROTIC_MOVE 前穴凌辱 target MASTER 500 -> paired com_sex_P_missionary, doer=owner, receiver=receiver, 5 segments, repeat 15). Consensual/ecstatic offering -> permissions skip. apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "79798_堕影霊衣の夜伽儀.ERB L304-311",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79798"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "night"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["owner"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOwner"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apSegmentLines": ["", "", "", "", ""],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "desc"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_fnek_79798_night_1",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "isLast": true,
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": ["resolve"] },
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

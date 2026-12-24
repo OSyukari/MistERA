@@ -1,0 +1,414 @@
+{
+  "Cards": {
+    "modules": {
+      "EraClimaxMagic": {
+        "order": 388,
+        "data": [
+          {
+            "id": 39860,
+            "eraocgId": 39860,
+            "eraSourceLinks": [
+              2042
+            ],
+            "name": "Climax Magic Genni",
+            "type": "Pendulum Effect Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "level": 3,
+            "scale": 2,
+            "atk": 900,
+            "def": 1500,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the ② Pendulum Effect of this card's name once per turn.\n① Each time either player resolves an \"E.R.A\" Spell/Trap activation from the hand (except Pendulum Cards), place 1 Spell Counter on this card.\n② During your Main Phase: You can pay 800 LP; add 1 \"Climax Magic\" card from your Deck to your hand with a different name from all cards you control, also you cannot Special Summon monsters for the rest of this turn, except Spellcaster monsters.\n【Monster Effect】You can only use the ① Monster Effect of this card's name once per turn.\n① (Quick Effect): You can shuffle 1 \"Climax Magic\" Normal/Quick-Play Spell or Normal Trap from your GY into the Deck; apply that card's activation effect, then place this card face-up in your Spell & Trap Zone as a Continuous Spell.",
+            "abilities": []
+          },
+          {
+            "id": 39861,
+            "eraocgId": 39861,
+            "eraSourceLinks": [
+              2047
+            ],
+            "name": "Climax Magic Edel",
+            "type": "Pendulum Effect Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 5,
+            "scale": 8,
+            "atk": 2000,
+            "def": 2300,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the ② Pendulum Effect of this card's name once per turn.\n① Each time either player resolves an \"E.R.A\" Spell/Trap activation from the hand (except Pendulum Cards), place 1 Spell Counter on this card.\n② During your Main Phase: You can pay 800 LP; add 1 \"Climax Magic\" card from your Deck to your hand with a different name from all cards you control, also you cannot Special Summon monsters for the rest of this turn, except Spellcaster monsters.\n【Monster Effect】You can only use the ① Monster Effect of this card's name once per turn.\n① (Quick Effect): You can add 1 \"E.R.A\" Spell/Trap from your GY to your hand, then place this card face-up in your Spell & Trap Zone as a Continuous Spell.",
+            "abilities": []
+          },
+          {
+            "id": 39862,
+            "eraocgId": 39862,
+            "eraSourceLinks": [
+              2041
+            ],
+            "name": "Climax Magic Haine",
+            "type": "Pendulum Effect Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 7,
+            "scale": 8,
+            "atk": 2400,
+            "def": 1000,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】You can only use the ② Pendulum Effect of this card's name once per turn.\n① Each time either player resolves an \"E.R.A\" Spell/Trap activation from the hand (except Pendulum Cards), place 1 Spell Counter on this card.\n② During your Main Phase: You can pay 800 LP; add 1 \"Climax Magic\" card from your Deck to your hand with a different name from all cards you control, also you cannot Special Summon monsters for the rest of this turn, except Spellcaster monsters.\n【Monster Effect】You can only use the ① Monster Effect of this card's name once per turn.\n① (Quick Effect): You can shuffle 1 \"E.R.A\" Spell/Trap from your GY into the Deck; destroy 1 card your opponent controls, then place this card face-up in your Spell & Trap Zone as a Continuous Spell.",
+            "abilities": []
+          },
+          {
+            "id": 39863,
+            "eraocgId": 39863,
+            "eraSourceLinks": [
+              2052
+            ],
+            "name": "Climax Magic Marka",
+            "type": "Pendulum Effect Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 6,
+            "scale": 2,
+            "atk": 2500,
+            "def": 0,
+            "eraGender": "Female",
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "desc": "【Pendulum Effect】\n① Each time either player resolves an \"E.R.A\" Spell/Trap activation from the hand (except Pendulum Cards), place 1 Spell Counter on this card.\n② Monsters your opponent controls lose 100 ATK for each Spell Counter on the field.\n【Monster Effect】You can only use the ① and ② Monster Effects of this card's name once per turn.\n① (Quick Effect): You can place this card from your hand or Monster Zone face-up in your Spell & Trap Zone as a Continuous Spell, and if you do, activate 1 \"Climax Magic Laboratory\" directly from your Deck. If you already control \"Climax Magic Laboratory\", instead, for the rest of this turn, \"Climax Magic\" cards you control cannot be targeted by your opponent's card effects.\n② When your opponent activates an \"E.R.A\" card or effect while this card is face-up in your Extra Deck (Quick Effect): You can negate the activation, destroy that card, and Special Summon this card from your Extra Deck.",
+            "abilities": []
+          },
+          {
+            "id": 59832,
+            "eraocgId": 59832,
+            "eraSourceLinks": [
+              2049
+            ],
+            "name": "Selene, Empress of Climax Magic",
+            "type": "Link Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "atk": 1850,
+            "eraGender": "Female",
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3
+            },
+            "desc": "2+ monsters, including a \"Climax Magic\" monster\nYou can only use the ① and ② effects of this card's name once per turn.\n① If this card is Link Summoned: You can place up to 3 \"Climax Magic\" Pendulum Monsters with different names from your GY and/or face-up Extra Deck face-up in your Spell & Trap Zone as Continuous Spells.\n② When your opponent activates a monster effect (Quick Effect): You can Special Summon 1 monster card with Spell Counter(s) from your Spell & Trap Zone, gain LP equal to the number of Spell Counters it had × 300, then return 1 card your opponent controls to the hand.",
+            "abilities": []
+          },
+          {
+            "id": 59833,
+            "eraocgId": 59833,
+            "eraSourceLinks": [
+              2040
+            ],
+            "name": "Verre, Master of Climax Magic",
+            "type": "Fusion Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 8,
+            "atk": 1000,
+            "def": 2800,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 \"Climax Magic\" Fusion Monster + 1 \"Climax Magic\" monster\nOnce per turn, during your Main Phase, you can also Special Summon this card from your Extra Deck (this is treated as a Fusion Summon) by discarding 1 \"E.R.A\" Spell/Trap and Tributing the above Fusion Materials from your Monster Zones and/or Spell & Trap Zones.\nYou can only use the ① and ② effects of this card's name once per turn.\n① If this card is Special Summoned: You can Special Summon 1 \"Climax Magic\" monster from your Deck or GY.\n② (Quick Effect): You can choose any number of cards on the field with Spell Counters; remove all Spell Counters from them and gain 300 LP for each removed. Then, you may pay 2000 LP; return this card to the Extra Deck, and if you do, Special Summon 1 \"Sandrion, Grandmaster of Climax Magic\" from your Extra Deck.",
+            "abilities": []
+          },
+          {
+            "id": 59834,
+            "eraocgId": 59834,
+            "eraSourceLinks": [
+              2044,
+              2045,
+              2046
+            ],
+            "name": "Climax Magic Tri-Servants",
+            "type": "Fusion Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 7,
+            "atk": 2000,
+            "def": 2600,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 \"Climax Magic\" monster + 1 Spellcaster monster\nOnce per turn, during your Main Phase, you can also Special Summon this card from your Extra Deck (this is treated as a Fusion Summon) by discarding 1 \"E.R.A\" Spell/Trap and Tributing the above Fusion Materials from your Monster Zones and/or Spell & Trap Zones.\n① If either player activates an \"E.R.A\" Spell/Trap from the hand: You can activate 1 of the following effects (you can only choose each option of this card's name once per turn).\n● Send 1 \"E.R.A\" Normal/Quick-Play Spell or Normal Trap from your Deck to the GY, and apply its activation effect.\n● Send 1 monster from your opponent's Extra Deck to the GY.\n● Gain 1500 LP.",
+            "abilities": []
+          },
+          {
+            "id": 59835,
+            "eraocgId": 59835,
+            "eraSourceLinks": [
+              2040
+            ],
+            "name": "Sandrion, Grandmaster of Climax Magic",
+            "type": "Fusion Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 8,
+            "atk": 3800,
+            "def": 2800,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "\"Verre, Master of Climax Magic\" + 2 \"Climax Magic\" monsters\nYou can only use the ② effect of this card's name once per turn.\n① Gains 100 ATK for each Spell Counter on the field. After this card attacks: You can pay 2000 LP; this card can make a second attack in a row.\n② When your opponent activates a card or effect (Quick Effect): You can change that activated effect to \"Special Summon 1 Female monster from your Deck with its effects negated\", then negate the effects of all monsters your opponent currently controls, and they cannot be used as material for a Fusion, Synchro, Xyz, or Link Summon.\n③ Once per turn, during the End Phase: Return this card to the Extra Deck, then Special Summon 1 \"Verre, Master of Climax Magic\" from your Extra Deck.",
+            "abilities": []
+          },
+          {
+            "id": 59836,
+            "eraocgId": 59836,
+            "eraSourceLinks": [
+              2043
+            ],
+            "name": "Climax Magic Love Doll Aruru",
+            "type": "Fusion Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 8,
+            "atk": 2800,
+            "def": 0,
+            "eraGender": "Female",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 \"Climax Magic\" monster + 1 Spellcaster monster\nOnce per turn, during your Main Phase, you can also Special Summon this card from your Extra Deck (this is treated as a Fusion Summon) by discarding 1 \"E.R.A\" Spell/Trap and Tributing the above Fusion Materials from your Monster Zones and/or Spell & Trap Zones.\nYou can only use the ① and ③ effects of this card's name once per turn.\n① If this card is Special Summoned: You can equip 1 monster from your opponent's Deck to this card as an Equip Spell (it is also treated as a \"Climax Magic\" card).\n② While this card is face-up on the field, negate the effects of your opponent's monsters whose original name matches the original name of any face-up monster card in your opponent's Spell & Trap Zone.\n③ During your End Phase, if this card is in your GY: You can discard 1 \"E.R.A\" card; Special Summon this card.",
+            "abilities": []
+          },
+          {
+            "id": 59837,
+            "eraocgId": 59837,
+            "generatedCards": [
+              159837
+            ],
+            "name": "Climax Magic King You",
+            "type": "Fusion Monster",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "Duelist",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 10,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Male",
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "\"Duelist\" + 1+ Female monsters with different names\nThis card's name is also treated as \"Duelist\".\n① This card's ATK/DEF become the number of Fusion Materials used for its Fusion Summon × 500.\n② Gains the following effects based on the number of Fusion Materials used (each effect can only be used once per turn).\n● 3+: When your opponent activates a card or effect (Quick Effect): You can shuffle 1 \"E.R.A\" Normal/Quick-Play Spell or Normal Trap from your GY into the Deck, and apply its activation effect.\n● 6+: During your Main Phase: You can Special Summon 1 Female monster from your Deck or Extra Deck.\n● 20+: When this card is Fusion Summoned (cards and effects cannot be activated in response): You win the Duel. If your opponent is a Female duelist and has an open Spell & Trap Zone, instead place 1 \"Climax Magic Female Slave\" carrying their identity face-up in their Spell & Trap Zone and continue the Duel.",
+            "abilities": []
+          },
+          {
+            "id": 159837,
+            "eraocgId": 159837,
+            "name": "Climax Magic Female Slave",
+            "type": "Token",
+            "race": "Continuous",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "typeline": [
+              "Spell"
+            ],
+            "desc": "① When its controller activates another card or effect: Negate that activation, destroy that card, and place 5 Spell Counters on this card.",
+            "abilities": []
+          },
+          {
+            "id": 79810,
+            "eraocgId": 79810,
+            "name": "Climax Magic Laboratory",
+            "type": "Spell Card",
+            "race": "Field",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "desc": "You can only use the ① and ④ effects of this card's name once per turn.\n① When this card is activated: You can banish 1 Female card from your hand, Deck, Extra Deck, or opponent's GY face-down to absorb it into this card as a Mana Storage Tank.\n② Each time either player resolves an \"E.R.A\" Spell/Trap activation from the hand (except Pendulum Cards), place 1 Spell Counter on this card.\n③ If a \"Climax Magic\" card(s) you control would be destroyed by a card effect, you can remove 1 Spell Counter from this card instead.\n④ During your Main Phase: You can Special Summon any number of monster cards with different names that have Spell Counters from your Spell & Trap Zone, and place the Spell Counters they had onto this card.",
+            "abilities": []
+          },
+          {
+            "id": 79811,
+            "eraocgId": 79811,
+            "name": "Royal Climax Magic Library",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "desc": "You can only use the ① effect of this card's name once per turn.\n① Add 1 \"E.R.A\" Spell/Trap from your Deck to your hand. Then, you can remove 3 Spell Counters from 1 card on the field, and if you do, add 1 random generic \"E.R.A\" Spell/Trap from outside the Duel to your hand. For the rest of this turn, you cannot Special Summon monsters, except Spellcaster monsters.",
+            "abilities": []
+          },
+          {
+            "id": 79812,
+            "eraocgId": 79812,
+            "name": "Climax Magic Boost",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "desc": "① Activate 1 of the following effects (you can only choose each option of this card's name once per turn).\n● Discard 1 \"E.R.A\" card; place 1 \"Climax Magic\" Pendulum Monster from your Deck or Extra Deck face-up in your Spell & Trap Zone as a Continuous Spell.\n● Place 3 Spell Counters on 1 face-up \"Climax Magic\" card in either Spell & Trap Zone.\n● Discard 1 \"E.R.A\" card; draw 2 cards.",
+            "abilities": []
+          },
+          {
+            "id": 79813,
+            "eraocgId": 79813,
+            "generatedCards": [
+              179813
+            ],
+            "name": "Climax Magic Dimension Magic",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "desc": "You can only use the ① effect of this card's name once per turn. While you control \"Climax Magic Laboratory\", you can activate this card from your hand during your opponent's turn.\n① Choose 1 gendered non-Token card on your opponent's field (except the Field Zone) or in their GY; place it face-up in your opponent's Spell & Trap Zone as a Touchable \"Climax Magic Power Source\".\n② During your Main Phase, if this card is in your GY: You can choose 1 \"Climax Magic\" card with Spell Counter(s) in either Spell & Trap Zone; remove all Spell Counters from it, and gain 300 LP for each removed.",
+            "abilities": []
+          },
+          {
+            "id": 79814,
+            "eraocgId": 79814,
+            "generatedCards": [
+              9990
+            ],
+            "name": "Climax Magic Fusion",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "PolymerizationFusion",
+              "E.R.A"
+            ],
+            "desc": "While you control \"Climax Magic Laboratory\", you can activate this card from your hand during your opponent's turn.\n① Fusion Summon 1 \"Climax Magic\" Fusion Monster from your Extra Deck, by shuffling Fusion Materials listed on it from your field (Monster Zones / Spell & Trap Zones), GY, face-up Extra Deck, and/or your opponent's Spell & Trap Zone into the Deck. Before Fusion Summoning, you may remove 3 Spell Counters from 1 card on the field to place 1 \"Duelist\" from outside the Duel face-up into your Extra Deck.",
+            "abilities": []
+          },
+          {
+            "id": 99630,
+            "eraocgId": 99630,
+            "name": "Climax Magic Cannon",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Climax Magic Cannon\" per turn. While you control \"Climax Magic Laboratory\", you can activate this card from your hand.\n① Activate 1 of the following effects.\n● Remove 3 Spell Counters from 1 card on the field; destroy 1 face-up card your opponent controls, or if it is a gendered monster, send it to the GY instead (unaffected by card effects, and cards sent to the GY this way cannot activate their effects).\n● Remove all Spell Counters from all \"Climax Magic\" cards on the field, and inflict 200 damage to your opponent for each removed.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

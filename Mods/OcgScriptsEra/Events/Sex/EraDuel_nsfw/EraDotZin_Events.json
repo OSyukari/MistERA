@@ -1,0 +1,329 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39820_zin_steal",
+        "_comment": "JP 39820_BlaMaG.ERB L146-151. Narration-only mind-warmth control steal (2 PRINTFORMW lines, no EROTIC_MOVE). Requires Defined(duelTargets).",
+        "_comment_eraocg": "39820_BlaMaG.ERB L146-151",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_steal"]}]},
+        "TargetValidators": [
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_dz_39820_steal_1","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_dz_39820_steal_2","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_expose",
+        "_comment": "JP 39820_BlaMaG.ERB L155-162. Two PRINTFORMW lines + solo com_sex_eraduel_expose (晒しもの, default intensity 100 -> 2 segments, repeat 6). Exhibitionist .zin summon (permissions skip, no forced/raped); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L155-162",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_expose"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L159","apFailureLabel":"L159","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L159"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L159","line":"ed_dz_39820_expose_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L160"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L160","line":"ed_dz_39820_expose_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39821_zin_steal",
+        "_comment": "JP 39821_LovelyLab.ERB L146-151. Narration-only mind-warmth control steal (2 PRINTFORMW lines, no EROTIC_MOVE). Requires Defined(duelTargets).",
+        "_comment_eraocg": "39821_LovelyLab.ERB L146-151",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39821"]},{"parameters":["appendStringEquals","duelTrigger","zin_steal"]}]},
+        "TargetValidators": [
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_dz_39821_steal_1","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"line2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_dz_39821_steal_2","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39821_zin_expose",
+        "_comment": "JP 39821_LovelyLab.ERB L155-162. Two PRINTFORMW lines + solo com_sex_eraduel_expose (晒しもの, default intensity 100 -> 2 segments, repeat 6). Exhibitionist .zin summon (permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39821_LovelyLab.ERB L155-162",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39821"]},{"parameters":["appendStringEquals","duelTrigger","zin_expose"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L159","apFailureLabel":"L159","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L159"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L159","line":"ed_dz_39821_expose_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L160"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L160","line":"ed_dz_39821_expose_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39822_zin_expose",
+        "_comment": "JP 39822_MasQurena.ERB L130-137. Two PRINTFORMW lines + solo com_sex_eraduel_expose (晒しもの, intensity 50 -> 1 segment, repeat 3). Exhibitionist .zin summon (permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39822_MasQurena.ERB L130-137",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39822"]},{"parameters":["appendStringEquals","duelTrigger","zin_expose"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L134","apFailureLabel":"L134","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L134"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L134","line":"ed_dz_39822_expose_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L135"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L135","line":"ed_dz_39822_expose_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39822_zin_ex_summon",
+        "_comment": "JP 39822_MasQurena.ERB L149-156. Three PRINTFORMW lines + solo com_sex_eraduel_full_caress (全身愛撫, intensity 50 -> 1 segment, repeat 3, no partner arg in JP). Consensual post-play summon (permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39822_MasQurena.ERB L149-156",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39822"]},{"parameters":["appendStringEquals","duelTrigger","zin_ex_summon"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L152","apFailureLabel":"L152","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L152"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L152","line":"ed_dz_39822_ex_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L153"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L153","line":"ed_dz_39822_ex_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L154"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L154","line":"ed_dz_39822_ex_3","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39824_zin_expose",
+        "_comment": "JP 39824_GA-Gir.ERB L124-129. One PRINTFORMW line (upstream L127 typo uses 調教対象 before assignment, obviously referring to 39824 / receiver) + solo com_sex_eraduel_expose (晒しもの, intensity 50 -> 1 segment, repeat 3). Exhibitionist .zin summon (permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39824_GA-Gir.ERB L124-129",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39824"]},{"parameters":["appendStringEquals","duelTrigger","zin_expose"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L127","apFailureLabel":"L127","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L127"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L127","line":"ed_dz_39824_expose_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39824_zin_soften",
+        "_comment": "JP 39824_GA-Gir.ERB L134-141. Two PRINTFORMW lines + solo com_sex_eraduel_full_caress (全身愛撫, intensity 100 -> 2 segments, repeat 6, no partner arg in JP so also safe if 39824 targets herself). Permissions skip; apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39824_GA-Gir.ERB L134-141",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39824"]},{"parameters":["appendStringEquals","duelTrigger","zin_soften"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L138","apFailureLabel":"L138","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L138"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L138","line":"ed_dz_39824_soften_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L139"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L139","line":"ed_dz_39824_soften_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_tentacle",
+        "_comment": "JP 39820_BlaMaG.ERB L207-211 (DOT_ZIN_ACT Tentacle branch). Shared across all .zin monsters via duel:39820:zin_act_tentacle. Two PRINTFORMW lines + solo com_sex_eraduel_double_assault (両穴凌辱, intensity 400 -> 5 segments, repeat 15, forced + raped); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L207-211",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_tentacle"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_double_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_double_assault","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L208","apFailureLabel":"L208","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L208"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L208","line":"ed_dz_act_tentacle_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L209"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L209","line":"ed_dz_act_tentacle_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_slime",
+        "_comment": "JP 39820_BlaMaG.ERB L212-216 (DOT_ZIN_ACT Slime branch). Shared across all .zin monsters via duel:39820:zin_act_slime. Two PRINTFORMW lines + Option 0 stub com_eraduel_tentacle_seedbed & Option 1 fallback com_sex_eraduel_living_part (苗床捕縛, intensity 300 -> 4 segments, repeat 12, forced + raped); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L212-216",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_slime"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L213","apFailureLabel":"L213","apSilent":true},
+            {"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L213","apFailureLabel":"L213","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L213"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L213","line":"ed_dz_act_slime_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L214"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L214","line":"ed_dz_act_slime_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_goblin",
+        "_comment": "JP 39820_BlaMaG.ERB L217-221 (DOT_ZIN_ACT Goblin swarm branch). Shared across all .zin monsters via duel:39820:zin_act_goblin. Two PRINTFORMW lines + solo com_sex_eraduel_full_assault (全身凌辱, intensity 100 -> 2 segments, repeat 6, no partner arg in JP for goblin swarm, forced + raped); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L217-221",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_goblin"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L218","apFailureLabel":"L218","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L218"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L218","line":"ed_dz_act_goblin_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L219"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L219","line":"ed_dz_act_goblin_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_female",
+        "_comment": "JP 39820_BlaMaG.ERB L222-230 (DOT_ZIN_ACT CASEELSE Female partner). Shared across all .zin monsters via duel:39820:zin_act_female. Two seduction lines + female caress line + paired com_sex_eraduel_paired_caress (全身愛撫, intensity 500 -> 5 segments, repeat 15, doer=duelSource, receiver=duelTargets, seduced/willing permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L222-230",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_female"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_dz_act_lure_1","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"lure2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"lure2","line":"ed_dz_act_lure_2","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_eraduel_paired_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L228","apFailureLabel":"L228","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L228"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L228","line":"ed_dz_act_female_3","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_male",
+        "_comment": "JP 39820_BlaMaG.ERB L222-234 (DOT_ZIN_ACT CASEELSE Male partner). Shared across all .zin monsters via duel:39820:zin_act_male. Two seduction lines + male penetration line + paired com_sex_P_missionary (前穴凌辱, intensity 500 -> 5 segments, repeat 15, autoUndress, doer=duelSource, receiver=duelTargets, seduced/willing permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L222-234",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_male"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_dz_act_lure_1","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"lure2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"lure2","line":"ed_dz_act_lure_2","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L231","apFailureLabel":"L231","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L231"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L231","line":"ed_dz_act_male_3","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_futanari",
+        "_comment": "JP 39820_BlaMaG.ERB L222-238 (DOT_ZIN_ACT CASEELSE Futanari partner). Shared across all .zin monsters via duel:39820:zin_act_futanari. Two seduction lines + futanari penetration line + paired com_sex_P_missionary (前穴凌辱, intensity 500 -> 5 segments, repeat 15, autoUndress, doer=duelSource, receiver=duelTargets, seduced/willing permissions skip); apSilent -> portraitFromAP -> FlushAPReport.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L222-238",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_futanari"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_dz_act_lure_1","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"lure2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"lure2","line":"ed_dz_act_lure_2","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L234","apFailureLabel":"L234","apSilent":true},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L234"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L234","line":"ed_dz_act_futanari_3","UISpec":{"portraitRefKey":"victim","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_39820_zin_act_other",
+        "_comment": "JP 39820_BlaMaG.ERB L222-226 (DOT_ZIN_ACT CASEELSE genderless E.R.A monster). Narration-only 2 seduction lines; no gender branch matches in JP so no EROTIC_MOVE.",
+        "_comment_eraocg": "39820_BlaMaG.ERB L222-226",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39820"]},{"parameters":["appendStringEquals","duelTrigger","zin_act_other"]}]},
+        "TargetValidators": [
+          {"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["victim"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_dz_act_lure_1","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"lure2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"lure2","line":"ed_dz_act_lure_2","UISpec":{"portraitRefKey":"victim"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

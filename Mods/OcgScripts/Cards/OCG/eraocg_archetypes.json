@@ -1,0 +1,6397 @@
+{
+  "Cards": {
+    "modules": {
+      "eraocg_archetypes": {
+        "order": 824,
+        "data": [
+          {
+            "id": 5050644,
+            "ocgId": 5050644,
+            "eraocgId": 61390,
+            "category": 8396800,
+            "name": "Aroma Garden",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "abilities": []
+          },
+          {
+            "id": 12804701,
+            "ocgId": 12804701,
+            "category": 8650752,
+            "name": "Aroma Healing",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "abilities": []
+          },
+          {
+            "id": 14169843,
+            "ocgId": 14169843,
+            "eraocgId": 1394,
+            "category": 8650752,
+            "name": "Aromage Laurel",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "WIND",
+            "atk": 800,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 16759958,
+            "ocgId": 16759958,
+            "eraocgId": 1395,
+            "category": 8650756,
+            "name": "Aromaseraphy Angelica",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 21200905,
+            "ocgId": 21200905,
+            "eraocgId": 41391,
+            "category": 17039872,
+            "eraSourceLinks": [
+              1391
+            ],
+            "name": "Aromaseraphy Jasmine",
+            "type": "Link Monster",
+            "race": "Plant",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 21452275,
+            "ocgId": 21452275,
+            "eraocgId": 31410,
+            "category": 25165824,
+            "name": "Aroma Jar",
+            "type": "Effect Monster",
+            "race": "Rock",
+            "attribute": "WIND",
+            "atk": 500,
+            "def": 400,
+            "level": 1,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "abilities": []
+          },
+          {
+            "id": 22174866,
+            "ocgId": 22174866,
+            "eraocgId": 1393,
+            "category": 8208,
+            "name": "Aromage Cananga",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 1400,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 24672129,
+            "ocgId": 24672129,
+            "category": 262145,
+            "name": "Aroma Strategy",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "abilities": []
+          },
+          {
+            "id": 24689197,
+            "ocgId": 24689197,
+            "eraocgId": 1397,
+            "category": 8650752,
+            "name": "Aromalilith Rosalina",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 25861589,
+            "ocgId": 25861589,
+            "eraocgId": 61391,
+            "category": 262144,
+            "name": "Aroma Blend",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "abilities": []
+          },
+          {
+            "id": 29189613,
+            "ocgId": 29189613,
+            "eraocgId": 61392,
+            "category": 8650752,
+            "name": "Aroma Gardening",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "abilities": []
+          },
+          {
+            "id": 30989084,
+            "ocgId": 30989084,
+            "eraocgId": 1396,
+            "category": 8651268,
+            "name": "Aromalilith Rosemary",
+            "type": "Link Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2200,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 38148100,
+            "ocgId": 38148100,
+            "eraocgId": 41390,
+            "category": 2147491840,
+            "eraSourceLinks": [
+              1390
+            ],
+            "name": "Aromaseraphy Rosemary",
+            "type": "Synchro Monster",
+            "race": "Plant",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 900,
+            "level": 5,
+            "tags": [
+              "Aroma",
+              "Rose"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 40663548,
+            "ocgId": 40663548,
+            "eraocgId": 1392,
+            "category": 545521668,
+            "name": "Aromage Marjoram",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 1600,
+            "level": 5,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 58569561,
+            "ocgId": 58569561,
+            "eraocgId": 1390,
+            "category": 2048,
+            "name": "Aromage Rosemary",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "WATER",
+            "atk": 1800,
+            "def": 700,
+            "level": 4,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 73167098,
+            "ocgId": 73167098,
+            "eraocgId": 1399,
+            "category": 16785412,
+            "name": "Aromalilith Magnolia",
+            "type": "Fusion Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2600,
+            "def": 1800,
+            "level": 8,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 79656239,
+            "ocgId": 79656239,
+            "eraocgId": 41392,
+            "category": 33554947,
+            "eraSourceLinks": [
+              1392
+            ],
+            "name": "Aromaseraphy Sweet Marjoram",
+            "type": "Synchro Monster",
+            "race": "Plant",
+            "attribute": "LIGHT",
+            "atk": 2200,
+            "def": 2000,
+            "level": 6,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 85967160,
+            "ocgId": 85967160,
+            "eraocgId": 32020,
+            "category": 24576,
+            "name": "Aromage Bergamot",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "FIRE",
+            "atk": 2400,
+            "def": 1800,
+            "level": 6,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 96789758,
+            "ocgId": 96789758,
+            "eraocgId": 1391,
+            "category": 256,
+            "name": "Aromage Jasmine",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "LIGHT",
+            "atk": 100,
+            "def": 1900,
+            "level": 2,
+            "tags": [
+              "Aroma"
+            ],
+            "archetype": "Aroma",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 4991081,
+            "ocgId": 4991081,
+            "category": 2424840,
+            "name": "Harpie's Pet Dragon - Fearsome Fire Blast",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "abilities": []
+          },
+          {
+            "id": 6924874,
+            "ocgId": 6924874,
+            "eraocgId": 21021,
+            "category": 8195,
+            "name": "Harpie's Pet Baby Dragon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 1200,
+            "def": 600,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 12206212,
+            "ocgId": 12206212,
+            "name": "Harpie Lady Sisters",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1950,
+            "def": 2100,
+            "level": 6,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 17101624,
+            "ocgId": 17101624,
+            "category": 262704,
+            "name": "Harpie Lady - Alluring Dance",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "HarpieLady"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 27533198,
+            "ocgId": 27533198,
+            "category": 33562625,
+            "name": "Harpie Lady Sisters - Triangle Ecstasy",
+            "type": "Fusion Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 3000,
+            "def": 2100,
+            "level": 8,
+            "tags": [
+              "HarpieLady"
+            ],
+            "archetype": "HarpieLady",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 27927359,
+            "ocgId": 27927359,
+            "category": 2147483648,
+            "name": "Harpie Lady 2",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 34100324,
+            "ocgId": 34100324,
+            "eraocgId": 1056,
+            "name": "Harpie Girl",
+            "type": "Normal Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 500,
+            "def": 500,
+            "level": 2,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 39275698,
+            "ocgId": 39275698,
+            "eraocgId": 61054,
+            "category": 1312,
+            "name": "Harpie's Feather Rest",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "abilities": []
+          },
+          {
+            "id": 39392286,
+            "ocgId": 39392286,
+            "eraocgId": 1051,
+            "category": 512,
+            "name": "Harpie Perfumer",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1400,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 52040216,
+            "ocgId": 52040216,
+            "eraocgId": 21020,
+            "category": 8192,
+            "name": "Harpie's Pet Dragon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 54415063,
+            "ocgId": 54415063,
+            "category": 65536,
+            "name": "Harpie Lady 3",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 56585883,
+            "ocgId": 56585883,
+            "eraocgId": 1054,
+            "category": 528,
+            "name": "Harpie Harpist",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1700,
+            "def": 600,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 57283005,
+            "ocgId": 57283005,
+            "category": 266242,
+            "name": "Harpie & Amazoness Rakshasa Formation",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Harpie",
+              "Amazoness"
+            ],
+            "archetype": "Harpie",
+            "abilities": []
+          },
+          {
+            "id": 63261835,
+            "ocgId": 63261835,
+            "eraocgId": 41050,
+            "category": 16,
+            "eraSourceLinks": [
+              1050
+            ],
+            "name": "Cyber Slash Harpie Lady",
+            "type": "Synchro Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 2600,
+            "def": 1400,
+            "level": 8,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 64972181,
+            "ocgId": 64972181,
+            "eraocgId": 26006,
+            "category": 262144,
+            "eraSourceLinks": [
+              1050
+            ],
+            "alternateArt": [
+              64972182
+            ],
+            "name": "Harpie Lady - Elegant Egotist",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 2100,
+            "def": 1800,
+            "level": 5,
+            "tags": [
+              "HarpieLady"
+            ],
+            "archetype": "HarpieLady",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 65664792,
+            "ocgId": 65664792,
+            "eraocgId": 81051,
+            "category": 262656,
+            "name": "Harpie Lady Elegance",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 66386380,
+            "ocgId": 66386380,
+            "eraocgId": 1052,
+            "category": 263168,
+            "name": "Harpie Oracle",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 68815132,
+            "ocgId": 68815132,
+            "eraocgId": 1053,
+            "category": 262160,
+            "name": "Harpie Dancer",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1200,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 75064463,
+            "ocgId": 75064463,
+            "eraocgId": 1055,
+            "category": 512,
+            "name": "Harpie Queen",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1900,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 75782277,
+            "ocgId": 75782277,
+            "eraocgId": 61050,
+            "category": 8193,
+            "name": "Harpies' Hunting Ground",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "abilities": []
+          },
+          {
+            "id": 76812113,
+            "ocgId": 76812113,
+            "eraocgId": 1050,
+            "alternateArt": [
+              76812114,
+              76812115
+            ],
+            "name": "Harpie Lady",
+            "type": "Normal Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 80316585,
+            "ocgId": 80316585,
+            "name": "Cyber Harpie Lady",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1800,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 85696777,
+            "ocgId": 85696777,
+            "eraocgId": 1059,
+            "category": 16777233,
+            "name": "Harpie Conductor",
+            "type": "Link Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1900,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 85909450,
+            "ocgId": 85909450,
+            "eraocgId": 50531,
+            "category": 196608,
+            "name": "Harpie's Pet Phantasmal Dragon",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 2500,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 86308219,
+            "ocgId": 86308219,
+            "category": 4194306,
+            "name": "Harpie Lady Phoenix Formation",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "abilities": []
+          },
+          {
+            "id": 87639778,
+            "ocgId": 87639778,
+            "eraocgId": 81053,
+            "category": 2147484160,
+            "name": "Harpie's Feather Storm",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "abilities": []
+          },
+          {
+            "id": 90238142,
+            "ocgId": 90238142,
+            "eraocgId": 1057,
+            "category": 262144,
+            "name": "Harpie Channeler",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1400,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "Harpie"
+            ],
+            "archetype": "Harpie",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 91932350,
+            "ocgId": 91932350,
+            "eraocgId": 11050,
+            "category": 2105344,
+            "eraSourceLinks": [
+              1050
+            ],
+            "name": "Harpie Lady 1",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "HarpieLady",
+              "Harpie"
+            ],
+            "archetype": "HarpieLady",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 6327734,
+            "ocgId": 6327734,
+            "eraocgId": 2122,
+            "category": 54526464,
+            "alternateArt": [
+              6327735
+            ],
+            "name": "Hu-Li the Jewel Mikanko",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 11161666,
+            "ocgId": 11161666,
+            "eraocgId": 2125,
+            "category": 263184,
+            "name": "Sanaki the Mikanko Devotee",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 16310544,
+            "ocgId": 16310544,
+            "eraocgId": 62123,
+            "category": 4456451,
+            "name": "Mikanko Kagura",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 16433136,
+            "ocgId": 16433136,
+            "eraocgId": 62125,
+            "category": 16777232,
+            "name": "Mikanko Purification Dance",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 17255673,
+            "ocgId": 17255673,
+            "category": 98304,
+            "name": "Heavenly Gate of the Mikanko",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 18377261,
+            "ocgId": 18377261,
+            "eraocgId": 2120,
+            "category": 20972032,
+            "name": "Ha-Re the Sword Mikanko",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "FIRE",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 42705243,
+            "ocgId": 42705243,
+            "eraocgId": 82121,
+            "category": 262144,
+            "alternateArt": [
+              42705244
+            ],
+            "name": "Mikanko Promise",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 43527730,
+            "ocgId": 43527730,
+            "eraocgId": 62121,
+            "category": 17039376,
+            "name": "Mikanko Water Arabesque",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 44649322,
+            "ocgId": 44649322,
+            "eraocgId": 62124,
+            "category": 262152,
+            "name": "The Great Mikanko Ceremony",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 53174748,
+            "ocgId": 53174748,
+            "eraocgId": 82122,
+            "category": 4456448,
+            "name": "Mikanko Spiritwalk",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 54862960,
+            "ocgId": 54862960,
+            "eraocgId": 2121,
+            "category": 20975616,
+            "name": "Ni-Ni the Mirror Mikanko",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 57566760,
+            "ocgId": 57566760,
+            "eraocgId": 12120,
+            "category": 16811520,
+            "eraSourceLinks": [
+              2120,
+              2121
+            ],
+            "name": "Uzuhime the Manifested Mikanko",
+            "type": "XYZ Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 57736667,
+            "ocgId": 57736667,
+            "eraocgId": 62122,
+            "category": 50593808,
+            "name": "Mikanko Dance - Mayowashidori",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 75771170,
+            "ocgId": 75771170,
+            "eraocgId": 2124,
+            "category": 16,
+            "name": "Arahime the Manifested Mikanko",
+            "type": "Ritual Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 9,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 78199891,
+            "ocgId": 78199891,
+            "eraocgId": 82120,
+            "category": 1024,
+            "name": "Mikanko Rivalry",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 79912449,
+            "ocgId": 79912449,
+            "eraocgId": 62126,
+            "category": 4096,
+            "name": "Mikanko Reflection Rondo",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 80044027,
+            "ocgId": 80044027,
+            "eraocgId": 62120,
+            "category": 17039360,
+            "name": "Mikanko Fire Dance",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 81260679,
+            "ocgId": 81260679,
+            "eraocgId": 2123,
+            "category": 20973120,
+            "alternateArt": [
+              81260680
+            ],
+            "name": "Ohime the Manifested Mikanko",
+            "type": "Ritual Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 6,
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 84550369,
+            "ocgId": 84550369,
+            "category": 262152,
+            "name": "Mikanko Shinbu - Noble Twins",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Mikanko"
+            ],
+            "archetype": "Mikanko",
+            "abilities": []
+          },
+          {
+            "id": 50755,
+            "ocgId": 50755,
+            "category": 262656,
+            "name": "Magician's Circle",
+            "type": "Trap Card",
+            "race": "Normal",
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 342673,
+            "ocgId": 342673,
+            "eraocgId": 20031,
+            "category": 262144,
+            "name": "Dark Magician the Magician of Black Magic",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "DarkMagician"
+            ],
+            "archetype": "DarkMagician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 1186447,
+            "ocgId": 1186447,
+            "eraocgId": 20220,
+            "category": 2147747331,
+            "alternateArt": [
+              1186448
+            ],
+            "name": "Horoscope Sorcerer, the Stargazer Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 2400,
+            "level": 5,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 2501624,
+            "ocgId": 2501624,
+            "eraocgId": 20032,
+            "category": 270848,
+            "eraSourceLinks": [
+              1000
+            ],
+            "name": "Dark Magician Girl the Magician's Apprentice",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 1700,
+            "level": 6,
+            "tags": [
+              "Magician",
+              "DarkMagicianGirl",
+              "DarkMagician",
+              "MagicianGirl"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 3859859,
+            "ocgId": 3859859,
+            "eraocgId": 1133,
+            "category": 262155,
+            "name": "Performapal Sky Magician Girl",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 1500,
+            "level": 5,
+            "tags": [
+              "Performapal",
+              "MagicianGirl"
+            ],
+            "archetype": "Performapal",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 5829717,
+            "ocgId": 5829717,
+            "category": 4472832,
+            "name": "Dark Magician the Knight of Dragon Magic",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2900,
+            "def": 2400,
+            "level": 8,
+            "tags": [
+              "Prophecy",
+              "DarkMagician"
+            ],
+            "archetype": "Prophecy",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 6337436,
+            "ocgId": 6337436,
+            "eraocgId": 20170,
+            "category": 4194304,
+            "name": "Rapid-Fire Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 6659193,
+            "ocgId": 6659193,
+            "eraocgId": 50191,
+            "category": 16809984,
+            "name": "Performage Trapeze High Magician",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 2200,
+            "level": 5,
+            "tags": [
+              "Performage"
+            ],
+            "archetype": "Performage",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 7084129,
+            "ocgId": 7084129,
+            "eraocgId": 20001,
+            "category": 528,
+            "name": "Magician's Rod",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 100,
+            "level": 3,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 7198399,
+            "ocgId": 7198399,
+            "eraocgId": 1005,
+            "category": 1319168,
+            "name": "Chocolate Magician Girl",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "MagicianGirl"
+            ],
+            "archetype": "MagicianGirl",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 7922915,
+            "ocgId": 7922915,
+            "category": 2147745796,
+            "name": "Magician Navigation",
+            "type": "Trap Card",
+            "race": "Normal",
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 8396952,
+            "ocgId": 8396952,
+            "eraocgId": 29261,
+            "category": 142614528,
+            "name": "Arcana Force I - The Magician",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1100,
+            "def": 1100,
+            "level": 4,
+            "tags": [
+              "ArcanaForce"
+            ],
+            "archetype": "ArcanaForce",
+            "abilities": []
+          },
+          {
+            "id": 9156135,
+            "ocgId": 9156135,
+            "category": 68420096,
+            "name": "Apprentice Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 800,
+            "level": 2,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 10000030,
+            "ocgId": 10000030,
+            "eraocgId": 1003,
+            "category": 266240,
+            "name": "Magi Magi ☆ Magician Gal",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 2000,
+            "level": 6,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 11067666,
+            "ocgId": 11067666,
+            "eraocgId": 1137,
+            "category": 2684354565,
+            "name": "White Wing Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 1600,
+            "def": 1400,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "Magician",
+              "SynchroDragon",
+              "Synchro"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 12450071,
+            "ocgId": 12450071,
+            "eraocgId": 57116,
+            "category": 268697600,
+            "name": "Proxy F Magician",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "FIRE",
+            "atk": 1400,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 12908094,
+            "ocgId": 12908094,
+            "category": 1074003968,
+            "alternateArt": [
+              12908095
+            ],
+            "name": "Gagaga Magician - Gagaga Magic",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Gagaga"
+            ],
+            "archetype": "Gagaga",
+            "abilities": []
+          },
+          {
+            "id": 13758665,
+            "ocgId": 13758665,
+            "eraocgId": 72065,
+            "category": 2147483649,
+            "name": "Magician's Left Hand",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 14513273,
+            "ocgId": 14513273,
+            "eraocgId": 21213,
+            "category": 33817096,
+            "name": "Supreme King Gate Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "SupremeKingGate",
+              "Magician"
+            ],
+            "archetype": "SupremeKingGate",
+            "abilities": []
+          },
+          {
+            "id": 14553285,
+            "ocgId": 14553285,
+            "eraocgId": 51664,
+            "category": 67380227,
+            "name": "Arcanite Magician/Assault Mode",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 900,
+            "def": 2300,
+            "level": 9,
+            "tags": [
+              "AssaultMode"
+            ],
+            "archetype": "AssaultMode",
+            "abilities": []
+          },
+          {
+            "id": 14824019,
+            "ocgId": 14824019,
+            "eraocgId": 20300,
+            "category": 512,
+            "name": "Spellbook Magician of Prophecy",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 500,
+            "def": 400,
+            "level": 2,
+            "tags": [
+              "Spellbook",
+              "Prophecy"
+            ],
+            "archetype": "Spellbook",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 14920218,
+            "ocgId": 14920218,
+            "category": 1040,
+            "name": "Oafdragon Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 2100,
+            "def": 1400,
+            "level": 6,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 15146890,
+            "ocgId": 15146890,
+            "category": 2,
+            "name": "Dragonpulse Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 900,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 15173384,
+            "ocgId": 15173384,
+            "eraocgId": 20043,
+            "category": 262144,
+            "name": "Illusionist Faceless Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 2200,
+            "level": 5,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 15845914,
+            "ocgId": 15845914,
+            "category": 8192,
+            "name": "Magicians of Bonds and Unity",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 17016362,
+            "ocgId": 17016362,
+            "eraocgId": 50190,
+            "category": 294914,
+            "name": "Performage Trapeze Magician",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Performage"
+            ],
+            "archetype": "Performage",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 17086528,
+            "ocgId": 17086528,
+            "eraocgId": 1129,
+            "category": 8192,
+            "name": "Xiangsheng Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 19619755,
+            "ocgId": 19619755,
+            "category": 8192,
+            "name": "Performapal Five-Rainbow Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 100,
+            "def": 100,
+            "level": 1,
+            "tags": [
+              "Performapal",
+              "Magician"
+            ],
+            "archetype": "Performapal",
+            "abilities": []
+          },
+          {
+            "id": 20403123,
+            "ocgId": 20403123,
+            "category": 262147,
+            "name": "Performapal Sleight Hand Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Performapal"
+            ],
+            "archetype": "Performapal",
+            "abilities": []
+          },
+          {
+            "id": 20409757,
+            "ocgId": 20409757,
+            "eraocgId": 20221,
+            "category": 16777216,
+            "name": "Timegazer Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 600,
+            "level": 3,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 20747792,
+            "ocgId": 20747792,
+            "eraocgId": 20020,
+            "category": 264704,
+            "name": "Berry Magician Girl",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 400,
+            "def": 400,
+            "level": 1,
+            "tags": [
+              "MagicianGirl"
+            ],
+            "archetype": "MagicianGirl",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 21051146,
+            "ocgId": 21051146,
+            "category": 67108866,
+            "name": "Blast Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 1400,
+            "def": 1700,
+            "level": 4,
+            "tags": [
+              "Void"
+            ],
+            "archetype": "Void",
+            "abilities": []
+          },
+          {
+            "id": 21113684,
+            "ocgId": 21113684,
+            "category": 68165891,
+            "name": "Supreme Arcanite Magician",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 2800,
+            "level": 10,
+            "tags": [
+              "Prophecy"
+            ],
+            "archetype": "Prophecy",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 24103628,
+            "ocgId": 24103628,
+            "category": 262144,
+            "name": "Phantom Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 700,
+            "level": 3,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 24731391,
+            "ocgId": 24731391,
+            "category": 8704,
+            "name": "Cyberse Magician",
+            "type": "Ritual Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Cyber"
+            ],
+            "archetype": "Cyber",
+            "abilities": []
+          },
+          {
+            "id": 26082117,
+            "ocgId": 26082117,
+            "eraocgId": 23550,
+            "name": "Gagaga Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Gagaga"
+            ],
+            "archetype": "Gagaga",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 28966434,
+            "ocgId": 28966434,
+            "eraocgId": 11081,
+            "category": 2,
+            "name": "Solitaire Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 1300,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 30208479,
+            "ocgId": 30208479,
+            "name": "Magician of Black Chaos",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 2600,
+            "level": 8,
+            "tags": [
+              "Chaos"
+            ],
+            "archetype": "Chaos",
+            "abilities": []
+          },
+          {
+            "id": 30603688,
+            "ocgId": 30603688,
+            "eraocgId": 1009,
+            "category": 270848,
+            "name": "Apprentice Illusion Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 1700,
+            "level": 6,
+            "tags": [
+              "Prophecy"
+            ],
+            "archetype": "Prophecy",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 31560081,
+            "ocgId": 31560081,
+            "category": 1024,
+            "name": "Magician of Faith",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 300,
+            "def": 400,
+            "level": 1,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 31924889,
+            "ocgId": 31924889,
+            "eraocgId": 50240,
+            "category": 67117059,
+            "name": "Arcanite Magician",
+            "type": "Synchro Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 1800,
+            "level": 7,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 31975743,
+            "ocgId": 31975743,
+            "category": 4096,
+            "name": "Ape Magician",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 1200,
+            "level": 3,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 33225925,
+            "ocgId": 33225925,
+            "eraocgId": 1603,
+            "name": "Milla the Temporal Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 33413279,
+            "ocgId": 33413279,
+            "category": 67108865,
+            "name": "Explosive Magician",
+            "type": "Synchro Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 1800,
+            "level": 6,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 33656832,
+            "ocgId": 33656832,
+            "category": 262144,
+            "name": "Acrobatic Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 2300,
+            "level": 5,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 34318086,
+            "ocgId": 34318086,
+            "eraocgId": 1006,
+            "category": 270848,
+            "name": "Lemon Magician Girl",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 600,
+            "level": 2,
+            "tags": [
+              "MagicianGirl"
+            ],
+            "archetype": "MagicianGirl",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 35191415,
+            "ocgId": 35191415,
+            "category": 262144,
+            "name": "Magician of Dark Illusion",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2100,
+            "def": 2500,
+            "level": 7,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 36045450,
+            "ocgId": 36045450,
+            "category": 1056768,
+            "name": "Magicians Unite",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 38033121,
+            "ocgId": 38033121,
+            "eraocgId": 1000,
+            "category": 8192,
+            "alternateArt": [
+              38033122,
+              38033123,
+              38033124,
+              38033125,
+              38033126,
+              38033127,
+              38033128,
+              38033129,
+              38033130,
+              38033131,
+              38033132,
+              38033133
+            ],
+            "name": "Dark Magician Girl",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 1700,
+            "level": 6,
+            "tags": [
+              "DarkMagicianGirl",
+              "DarkMagician",
+              "MagicianGirl"
+            ],
+            "archetype": "DarkMagicianGirl",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 40221691,
+            "ocgId": 40221691,
+            "eraocgId": 36000,
+            "category": 16781315,
+            "name": "Nightmare Magician",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "eraGender": "Male",
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 40252269,
+            "ocgId": 40252269,
+            "eraocgId": 72067,
+            "category": 262656,
+            "name": "Magician's Restage",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 41175645,
+            "ocgId": 41175645,
+            "eraocgId": 1010,
+            "category": 2147753984,
+            "name": "Silent Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "SilentMagician"
+            ],
+            "archetype": "SilentMagician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 41721210,
+            "ocgId": 41721210,
+            "eraocgId": 50101,
+            "category": 16777216,
+            "name": "Dark Magician the Dragon Knight",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "DarkMagician"
+            ],
+            "archetype": "DarkMagician",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 43892408,
+            "ocgId": 43892408,
+            "eraocgId": 41000,
+            "category": 3,
+            "eraSourceLinks": [
+              1000
+            ],
+            "alternateArt": [
+              43892409
+            ],
+            "name": "Dark Magician Girl the Dragon Knight",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2600,
+            "def": 1700,
+            "level": 7,
+            "tags": [
+              "DarkMagicianGirl",
+              "DarkMagician",
+              "MagicianGirl"
+            ],
+            "archetype": "DarkMagicianGirl",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 45141844,
+            "ocgId": 45141844,
+            "category": 2,
+            "name": "Old Vindictive Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 450,
+            "def": 600,
+            "level": 2,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 45667991,
+            "ocgId": 45667991,
+            "eraocgId": 1130,
+            "category": 1880104960,
+            "name": "Dragoncaller Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 1000,
+            "level": 7,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 46128076,
+            "ocgId": 46128076,
+            "eraocgId": 1602,
+            "category": 4194304,
+            "name": "Ebon Magician Curran",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 0,
+            "level": 2,
+            "tags": [
+              "Prophecy"
+            ],
+            "archetype": "Prophecy",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 46363422,
+            "ocgId": 46363422,
+            "category": 67371008,
+            "name": "Skilled White Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 1900,
+            "level": 4,
+            "tags": [
+              "Prophecy"
+            ],
+            "archetype": "Prophecy",
+            "abilities": []
+          },
+          {
+            "id": 47349116,
+            "ocgId": 47349116,
+            "eraocgId": 50140,
+            "category": 536,
+            "name": "Timestar Magician",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 47459126,
+            "ocgId": 47459126,
+            "category": 536870912,
+            "name": "Tuned Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 1800,
+            "def": 1600,
+            "level": 4,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 47963370,
+            "ocgId": 47963370,
+            "category": 262147,
+            "name": "Magician of Chaos",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "Chaos"
+            ],
+            "archetype": "Chaos",
+            "abilities": []
+          },
+          {
+            "id": 48171151,
+            "ocgId": 48171151,
+            "eraocgId": 20222,
+            "category": 268697632,
+            "alternateArt": [
+              48171152
+            ],
+            "name": "Astrograph Sorcerer, the Starfrost Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 48461764,
+            "ocgId": 48461764,
+            "eraocgId": 20212,
+            "category": 8192,
+            "name": "Purple Poison Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Magician",
+              "FusionDragon",
+              "PolymerizationFusion"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 49684352,
+            "ocgId": 49684352,
+            "eraocgId": 20210,
+            "category": 512,
+            "name": "Double Iris Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Magician",
+              "PendulumDragon",
+              "Pendulum"
+            ],
+            "archetype": "Magician",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 50237654,
+            "ocgId": 50237654,
+            "eraocgId": 50100,
+            "category": 262400,
+            "name": "The Dark Magicians",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 2300,
+            "level": 8,
+            "tags": [
+              "DarkMagician"
+            ],
+            "archetype": "DarkMagician",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 50725996,
+            "ocgId": 50725996,
+            "category": 3,
+            "name": "Dark Magician Knight",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "DarkMagician"
+            ],
+            "archetype": "DarkMagician",
+            "abilities": []
+          },
+          {
+            "id": 51531505,
+            "ocgId": 51531505,
+            "category": 1,
+            "name": "Dragonpit Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 900,
+            "def": 2700,
+            "level": 7,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 54399598,
+            "ocgId": 54399598,
+            "category": 1025,
+            "name": "Fleeting Flower of the Magician",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 54941203,
+            "ocgId": 54941203,
+            "category": 12845056,
+            "name": "Tuning Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 56132807,
+            "ocgId": 56132807,
+            "eraocgId": 1004,
+            "category": 1319936,
+            "name": "Apple Magician Girl",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 1200,
+            "def": 800,
+            "level": 3,
+            "tags": [
+              "MagicianGirl"
+            ],
+            "archetype": "MagicianGirl",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 58058134,
+            "ocgId": 58058134,
+            "eraocgId": 1431,
+            "category": 2197815299,
+            "name": "Slacker Magician",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 200,
+            "def": 2100,
+            "level": 1,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 58092907,
+            "ocgId": 58092907,
+            "category": 401920,
+            "name": "Performapal Celestial Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Performapal",
+              "Magician"
+            ],
+            "archetype": "Performapal",
+            "abilities": []
+          },
+          {
+            "id": 58132856,
+            "ocgId": 58132856,
+            "category": 262145,
+            "name": "Toy Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Toy"
+            ],
+            "archetype": "Toy",
+            "abilities": []
+          },
+          {
+            "id": 58369990,
+            "ocgId": 58369990,
+            "category": 257,
+            "name": "Doomstar Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 300,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 59023523,
+            "ocgId": 59023523,
+            "category": 8192,
+            "name": "Cybernetic Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "def": 1000,
+            "level": 6,
+            "tags": [
+              "Cybernetic"
+            ],
+            "archetype": "Cybernetic",
+            "abilities": []
+          },
+          {
+            "id": 59297550,
+            "ocgId": 59297550,
+            "eraocgId": 24120,
+            "category": 262144,
+            "name": "Wind-Up Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 600,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "WindUp"
+            ],
+            "archetype": "WindUp",
+            "abilities": []
+          },
+          {
+            "id": 60948488,
+            "ocgId": 60948488,
+            "category": 270336,
+            "name": "Chronicle Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2500,
+            "level": 7,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 62154416,
+            "ocgId": 62154416,
+            "category": 67117056,
+            "name": "Frequency Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 400,
+            "level": 2,
+            "tuner": true,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 63101919,
+            "ocgId": 63101919,
+            "eraocgId": 1618,
+            "category": 71303176,
+            "name": "Tempest Magician",
+            "type": "Synchro Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 1400,
+            "level": 6,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 64910482,
+            "ocgId": 64910482,
+            "category": 536871424,
+            "name": "T.G. Cyber Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "TG",
+              "Cyber"
+            ],
+            "archetype": "TG",
+            "abilities": []
+          },
+          {
+            "id": 65260293,
+            "ocgId": 65260293,
+            "eraocgId": 20610,
+            "category": 2129920,
+            "name": "Element Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1200,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 65301952,
+            "ocgId": 65301952,
+            "eraocgId": 1430,
+            "category": 8704,
+            "name": "Alchemic Magician",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 65338781,
+            "ocgId": 65338781,
+            "category": 67371008,
+            "name": "Skilled Red Magician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1600,
+            "level": 4,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 65726770,
+            "ocgId": 65726770,
+            "eraocgId": 20030,
+            "eraSourceLinks": [
+              1010
+            ],
+            "name": "Silent Magician Zero",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "SilentMagician"
+            ],
+            "archetype": "SilentMagician",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 67853262,
+            "ocgId": 67853262,
+            "category": 263168,
+            "name": "Magician of Faithfulness",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 600,
+            "def": 800,
+            "level": 5,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 67865534,
+            "ocgId": 67865534,
+            "category": 1074069504,
+            "name": "Magician of Hope",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 71692913,
+            "ocgId": 71692913,
+            "category": 3221225472,
+            "name": "Xiangke Magician",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 500,
+            "level": 7,
+            "tags": [
+              "Magician"
+            ],
+            "archetype": "Magician",
+            "abilities": []
+          },
+          {
+            "id": 71696014,
+            "ocgId": 71696014,
+            "category": 262144,
+            "name": "Magician's Robe",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 700,
+            "def": 2000,
+            "level": 2,
+            "abilities": [],
+            "tags": []
+          },
+          {
+            "id": 72443568,
+            "ocgId": 72443568,
+            "category": 33554432,
+            "alternateArt": [
+              72443569
+            ],
+            "name": "Silent Magician LV8",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 3500,
+            "def": 1000,
+            "level": 8,
+            "tags": [
+              "SilentMagician",
+              "LV"
+            ],
+            "archetype": "SilentMagician",
+            "abilities": []
+          },
+          {
+            "id": 3298689,
+            "ocgId": 3298689,
+            "eraocgId": 72340,
+            "category": 1074003968,
+            "name": "The Phantom Knights' Rank-Up-Magic Launch",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM",
+              "ThePhantomKnights",
+              "PhantomKnights"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 23581825,
+            "ocgId": 23581825,
+            "eraocgId": 72665,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Soul Shave Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 32044231,
+            "ocgId": 32044231,
+            "eraocgId": 72435,
+            "name": "Rank-Up-Magic Magical Force",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 33252803,
+            "ocgId": 33252803,
+            "eraocgId": 70558,
+            "category": 262144,
+            "name": "Rank-Up-Magic Quick Chaos",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM",
+              "Chaos"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 36224040,
+            "ocgId": 36224040,
+            "eraocgId": 70556,
+            "category": 1074004228,
+            "name": "Rank-Up-Magic Zexal Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM",
+              "ZEXAL"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 38044854,
+            "ocgId": 38044854,
+            "category": 1074003968,
+            "name": "Rise Rank-Up-Magic Raidraptor's Force",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM",
+              "Raidraptor"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 41201386,
+            "ocgId": 41201386,
+            "eraocgId": 72668,
+            "category": 1074004996,
+            "name": "Rank-Up-Magic Raid Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 43383478,
+            "ocgId": 43383478,
+            "eraocgId": 72667,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Raptor's Force",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 43476205,
+            "ocgId": 43476205,
+            "eraocgId": 72669,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Revolution Force",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 45950291,
+            "ocgId": 45950291,
+            "category": 1074003984,
+            "name": "Rank-Up-Magic Astral Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 47660516,
+            "ocgId": 47660516,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Barian's Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM",
+              "BarianS"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 47882565,
+            "ocgId": 47882565,
+            "category": 1073750016,
+            "name": "Rank-Up-Magic Cipher Ascension",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM",
+              "Cipher"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 48333324,
+            "ocgId": 48333324,
+            "category": 3221487616,
+            "name": "Rank-Up-Magic Numeron Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM",
+              "Numeron"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 57734012,
+            "ocgId": 57734012,
+            "eraocgId": 70077,
+            "category": 256,
+            "name": "Rank-Up-Magic - The Seventh One",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM",
+              "Seventh"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 58988903,
+            "ocgId": 58988903,
+            "eraocgId": 72664,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Skip Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 67517351,
+            "ocgId": 67517351,
+            "eraocgId": 70560,
+            "category": 1074003968,
+            "name": "Hyper Rank-Up-Magic Utopiforce",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 86196216,
+            "ocgId": 86196216,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Doom Double Force",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 87818869,
+            "ocgId": 87818869,
+            "category": 1074003970,
+            "name": "Hyper Rank-Up-Magic Ultimate Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 88504133,
+            "ocgId": 88504133,
+            "eraocgId": 72666,
+            "category": 1074003968,
+            "name": "Phantom Knights' Rank-Up-Magic Force",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RUM",
+              "PhantomKnights"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 92365601,
+            "ocgId": 92365601,
+            "category": 1074003968,
+            "name": "Rank-Up-Magic Limited Barian's Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM",
+              "BarianS"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 94220427,
+            "ocgId": 94220427,
+            "eraocgId": 70557,
+            "category": 262160,
+            "name": "Rank-Up-Magic Argent Chaos Force",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM",
+              "Chaos"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 96142517,
+            "ocgId": 96142517,
+            "category": 262144,
+            "name": "Rank-Up-Magic Admiration of the Thousands",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RUM"
+            ],
+            "archetype": "RUM",
+            "abilities": []
+          },
+          {
+            "id": 7617062,
+            "ocgId": 7617062,
+            "category": 67584,
+            "name": "Ghostrick Museum",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 16279989,
+            "ocgId": 16279989,
+            "category": 2560,
+            "name": "Ghostrick Stein",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 24101897,
+            "ocgId": 24101897,
+            "eraocgId": 1358,
+            "category": 2048,
+            "name": "Ghostrick Nekomusume",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 900,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 27170599,
+            "ocgId": 27170599,
+            "category": 2151745536,
+            "name": "Ghostrick or Treat",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 27491571,
+            "ocgId": 27491571,
+            "eraocgId": 1357,
+            "category": 2048,
+            "name": "Ghostrick Witch",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 200,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 27872075,
+            "ocgId": 27872075,
+            "eraocgId": 61358,
+            "category": 264192,
+            "name": "Ghostrick Art",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 28095622,
+            "ocgId": 28095622,
+            "eraocgId": 1364,
+            "category": 2560,
+            "name": "Ghostrick Yoko",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 900,
+            "def": 900,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 29400787,
+            "ocgId": 29400787,
+            "category": 66048,
+            "name": "Ghostrick Parade",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 32224143,
+            "ocgId": 32224143,
+            "eraocgId": 1360,
+            "category": 65538,
+            "name": "Ghostrick Socuteboss",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1400,
+            "def": 1200,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 35871958,
+            "ocgId": 35871958,
+            "category": 393216,
+            "alternateArt": [
+              35871959
+            ],
+            "name": "Ghostrick Festival",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 36239585,
+            "ocgId": 36239585,
+            "eraocgId": 1363,
+            "category": 3076,
+            "name": "Ghostrick Fairy",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 900,
+            "def": 1000,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 37055344,
+            "ocgId": 37055344,
+            "category": 2048,
+            "name": "Ghostrick-Go-Round",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 46895036,
+            "ocgId": 46895036,
+            "eraocgId": 51031,
+            "category": 9232,
+            "name": "Ghostrick Dullahan",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 46925518,
+            "ocgId": 46925518,
+            "eraocgId": 1362,
+            "category": 264192,
+            "name": "Ghostrick Doll",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 1200,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 50527144,
+            "ocgId": 50527144,
+            "category": 50331648,
+            "name": "Ghostrick Vanish",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 51196805,
+            "ocgId": 51196805,
+            "category": 2052,
+            "name": "Ghostrick Skeleton",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 1100,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 53334641,
+            "ocgId": 53334641,
+            "eraocgId": 1355,
+            "category": 512,
+            "alternateArt": [
+              53334642
+            ],
+            "name": "Ghostrick Angel of Mischief",
+            "type": "XYZ Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 2500,
+            "level": 4,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 54083371,
+            "ocgId": 54083371,
+            "eraocgId": 51032,
+            "category": 3221227523,
+            "name": "Ghostrick Master Alucard",
+            "type": "XYZ Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 2600,
+            "level": 6,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 54261783,
+            "ocgId": 54261783,
+            "eraocgId": 81357,
+            "category": 2080,
+            "name": "Ghostrick Freeze",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 54490275,
+            "ocgId": 54490275,
+            "eraocgId": 1356,
+            "category": 2048,
+            "name": "Ghostrick Yuki-onna",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 800,
+            "level": 2,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 54512827,
+            "ocgId": 54512827,
+            "category": 264192,
+            "name": "Ghostrick Lantern",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 61318483,
+            "ocgId": 61318483,
+            "category": 264192,
+            "name": "Ghostrick Jackfrost",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 100,
+            "level": 1,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 61818176,
+            "ocgId": 61818176,
+            "category": 1074003988,
+            "name": "Ghostrick Renovation",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 64804316,
+            "ocgId": 64804316,
+            "eraocgId": 1359,
+            "category": 2568,
+            "name": "Ghostrick Siren",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 65116919,
+            "ocgId": 65116919,
+            "eraocgId": 22508,
+            "category": 264192,
+            "name": "Ghostrick Spunkie",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 69809989,
+            "ocgId": 69809989,
+            "eraocgId": 61355,
+            "category": 1074006016,
+            "name": "Ghostrick Shot",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 72913666,
+            "ocgId": 72913666,
+            "category": 4196352,
+            "name": "Ghostrick Warwolf",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1400,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 75367227,
+            "ocgId": 75367227,
+            "eraocgId": 51030,
+            "category": 66579,
+            "name": "Ghostrick Alucard",
+            "type": "XYZ Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1600,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 80802524,
+            "ocgId": 80802524,
+            "category": 262144,
+            "name": "Ghostrick Break",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 80885284,
+            "ocgId": 80885284,
+            "eraocgId": 22505,
+            "category": 2560,
+            "name": "Ghostrick Jiangshi",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 1800,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 81907872,
+            "ocgId": 81907872,
+            "category": 264448,
+            "name": "Ghostrick Specter",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 84472026,
+            "ocgId": 84472026,
+            "category": 16779264,
+            "name": "Ghostrick Yeti",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 2000,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 85463083,
+            "ocgId": 85463083,
+            "category": 10240,
+            "name": "Ghostrick Ghoul",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1100,
+            "def": 1200,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 85827713,
+            "ocgId": 85827713,
+            "eraocgId": 81355,
+            "category": 65536,
+            "name": "Ghostrick Night",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 86516889,
+            "ocgId": 86516889,
+            "eraocgId": 81356,
+            "category": 2048,
+            "name": "Ghostrick Scare",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 91488070,
+            "ocgId": 91488070,
+            "eraocgId": 61357,
+            "category": 1074004480,
+            "name": "Ghostrick Garden",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 92600528,
+            "ocgId": 92600528,
+            "eraocgId": 22507,
+            "category": 2560,
+            "name": "Ghostrick Lich",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 600,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 97584500,
+            "ocgId": 97584500,
+            "eraocgId": 22506,
+            "category": 2048,
+            "name": "Ghostrick Mummy",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 98707192,
+            "ocgId": 98707192,
+            "eraocgId": 1361,
+            "category": 264192,
+            "name": "Ghostrick Mary",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 100,
+            "def": 1600,
+            "level": 1,
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 99795159,
+            "ocgId": 99795159,
+            "eraocgId": 61356,
+            "category": 65536,
+            "name": "Ghostrick Mansion",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Ghostrick"
+            ],
+            "archetype": "Ghostrick",
+            "abilities": []
+          },
+          {
+            "id": 13408726,
+            "ocgId": 13408726,
+            "eraocgId": 50681,
+            "category": 4,
+            "eraSourceLinks": [
+              1811
+            ],
+            "name": "Nekroz of Metaltron",
+            "type": "Pendulum Effect Monster",
+            "race": "Wyrm",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3000,
+            "level": 9,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 14735698,
+            "ocgId": 14735698,
+            "eraocgId": 61840,
+            "category": 262656,
+            "name": "Nekroz Mirror",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 20773176,
+            "ocgId": 20773176,
+            "eraocgId": 21081,
+            "category": 262144,
+            "name": "Zefraxa, Flame Beast of the Nekroz",
+            "type": "Pendulum Effect Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 2000,
+            "def": 1000,
+            "level": 5,
+            "tags": [
+              "Zefra",
+              "Nekroz"
+            ],
+            "archetype": "Zefra",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 21105106,
+            "ocgId": 21105106,
+            "category": 4,
+            "name": "Nekroz of Sophia",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 3600,
+            "def": 3400,
+            "level": 11,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 25857246,
+            "ocgId": 25857246,
+            "eraocgId": 50282,
+            "category": 256,
+            "eraSourceLinks": [
+              1813
+            ],
+            "name": "Nekroz of Valkyrus",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 2900,
+            "def": 1700,
+            "level": 8,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 26674724,
+            "ocgId": 26674724,
+            "eraocgId": 41835,
+            "category": 528,
+            "eraSourceLinks": [
+              1835
+            ],
+            "name": "Nekroz of Brionac",
+            "type": "Ritual Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 2300,
+            "def": 1400,
+            "level": 6,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 27796375,
+            "ocgId": 27796375,
+            "category": 520,
+            "name": "Great Sorcerer of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 39468724,
+            "ocgId": 39468724,
+            "eraocgId": 41836,
+            "category": 2147483660,
+            "eraSourceLinks": [
+              1835
+            ],
+            "name": "Nekroz of Areadbhair",
+            "type": "Ritual Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 3300,
+            "def": 3200,
+            "level": 10,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 50596425,
+            "ocgId": 50596425,
+            "eraocgId": 61842,
+            "category": 262656,
+            "name": "Nekroz Divinemirror",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 51124303,
+            "ocgId": 51124303,
+            "eraocgId": 61843,
+            "category": 262656,
+            "name": "Nekroz Kaleidoscope",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 51618973,
+            "ocgId": 51618973,
+            "eraocgId": 20182,
+            "category": 262160,
+            "eraSourceLinks": [
+              1813
+            ],
+            "name": "Avance, Swordsman of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 52068432,
+            "ocgId": 52068432,
+            "eraocgId": 51830,
+            "category": 2147483648,
+            "eraSourceLinks": [
+              1835
+            ],
+            "alternateArt": [
+              52068433
+            ],
+            "name": "Nekroz of Trishula",
+            "type": "Ritual Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 2700,
+            "def": 2000,
+            "level": 9,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 52738610,
+            "ocgId": 52738610,
+            "category": 33554448,
+            "name": "Dance Princess of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 52846880,
+            "ocgId": 52846880,
+            "eraocgId": 50680,
+            "category": 262146,
+            "name": "Nekroz of Catastor",
+            "type": "Ritual Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 2200,
+            "def": 1200,
+            "level": 5,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 53180020,
+            "ocgId": 53180020,
+            "eraocgId": 21080,
+            "category": 262656,
+            "name": "Exa, Enforcer of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 2000,
+            "def": 1000,
+            "level": 5,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 56827051,
+            "ocgId": 56827051,
+            "eraocgId": 20180,
+            "category": 512,
+            "eraSourceLinks": [
+              1810
+            ],
+            "name": "Ariel, Priestess of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 74122412,
+            "ocgId": 74122412,
+            "eraocgId": 50281,
+            "category": 16777219,
+            "eraSourceLinks": [
+              1811
+            ],
+            "name": "Nekroz of Gungnir",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 2500,
+            "def": 1700,
+            "level": 7,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 84388461,
+            "ocgId": 84388461,
+            "eraocgId": 20183,
+            "category": 262144,
+            "name": "Zefrasaber, Swordmaster of the Nekroz",
+            "type": "Pendulum Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Zefra",
+              "Nekroz",
+              "Saber"
+            ],
+            "archetype": "Zefra",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 87003671,
+            "ocgId": 87003671,
+            "eraocgId": 20181,
+            "category": 262672,
+            "eraSourceLinks": [
+              1811
+            ],
+            "name": "Emilia, Dance Priestess of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 88240999,
+            "ocgId": 88240999,
+            "category": 8199,
+            "name": "Nekroz of Decisive Armor",
+            "type": "Ritual Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 3300,
+            "def": 2300,
+            "level": 10,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 89463537,
+            "ocgId": 89463537,
+            "eraocgId": 50280,
+            "category": 2147484672,
+            "eraSourceLinks": [
+              1813
+            ],
+            "name": "Nekroz of Unicore",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 2300,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 90307777,
+            "ocgId": 90307777,
+            "eraocgId": 1835,
+            "category": 512,
+            "name": "Shurit, Strategist of the Nekroz",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 300,
+            "def": 1800,
+            "level": 3,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 97211663,
+            "ocgId": 97211663,
+            "eraocgId": 61841,
+            "category": 262656,
+            "name": "Nekroz Cycle",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "abilities": []
+          },
+          {
+            "id": 99185129,
+            "ocgId": 99185129,
+            "eraocgId": 11835,
+            "category": 2147492352,
+            "eraSourceLinks": [
+              1835
+            ],
+            "name": "Nekroz of Clausolas",
+            "type": "Ritual Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 1200,
+            "def": 2300,
+            "level": 3,
+            "tags": [
+              "Nekroz"
+            ],
+            "archetype": "Nekroz",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 8321183,
+            "ocgId": 8321183,
+            "category": 262148,
+            "name": "Ritual Beast Return",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeast",
+            "abilities": []
+          },
+          {
+            "id": 11556339,
+            "ocgId": 11556339,
+            "eraocgId": 81820,
+            "category": 2,
+            "name": "Ritual Beast Steeds",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeast",
+            "abilities": []
+          },
+          {
+            "id": 12678870,
+            "ocgId": 12678870,
+            "eraocgId": 41821,
+            "category": 17039360,
+            "eraSourceLinks": [
+              1821
+            ],
+            "name": "Ritual Beast Ulti-Pettlephin",
+            "type": "Fusion Monster",
+            "race": "Aqua",
+            "attribute": "WIND",
+            "atk": 200,
+            "def": 2800,
+            "level": 6,
+            "tags": [
+              "RitualBeastUlti",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 13890468,
+            "ocgId": 13890468,
+            "eraocgId": 33254,
+            "category": 16,
+            "name": "Spiritual Beast Pettlephin",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WIND",
+            "atk": 0,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "SpiritualBeast",
+              "RitualBeast"
+            ],
+            "archetype": "SpiritualBeast",
+            "abilities": []
+          },
+          {
+            "id": 14513016,
+            "ocgId": 14513016,
+            "eraocgId": 33250,
+            "name": "Ritual Beast Tamer Elder",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 200,
+            "def": 1000,
+            "level": 2,
+            "tags": [
+              "RitualBeastTamer",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastTamer",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 22501005,
+            "ocgId": 22501005,
+            "eraocgId": 61821,
+            "category": 10752,
+            "name": "Ritual Beast Inheritance",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeast",
+            "abilities": []
+          },
+          {
+            "id": 23166823,
+            "ocgId": 23166823,
+            "eraocgId": 33255,
+            "eraSourceLinks": [
+              1821
+            ],
+            "name": "Ritual Beast Tamer Zefrawendi",
+            "type": "Pendulum Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1500,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Zefra",
+              "RitualBeastTamer",
+              "RitualBeast"
+            ],
+            "archetype": "Zefra",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 23623653,
+            "ocgId": 23623653,
+            "eraocgId": 11820,
+            "category": 262144,
+            "eraSourceLinks": [
+              1820
+            ],
+            "name": "Spiritual Beast Tamer Lara",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "LIGHT",
+            "atk": 100,
+            "def": 2000,
+            "level": 1,
+            "tags": [
+              "RitualBeastTamer",
+              "SpiritualBeast",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastTamer",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 40907115,
+            "ocgId": 40907115,
+            "eraocgId": 1821,
+            "category": 262144,
+            "name": "Ritual Beast Tamer Wen",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1500,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "RitualBeastTamer",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastTamer",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 48063985,
+            "ocgId": 48063985,
+            "eraocgId": 56530,
+            "category": 262656,
+            "alternateArt": [
+              48063986
+            ],
+            "name": "Ritual Beast Ulti-Cannahawk",
+            "type": "Fusion Monster",
+            "race": "Thunder",
+            "attribute": "WIND",
+            "atk": 1400,
+            "def": 1600,
+            "level": 6,
+            "tags": [
+              "RitualBeastUlti",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 49885567,
+            "ocgId": 49885567,
+            "eraocgId": 33251,
+            "category": 516,
+            "name": "Spiritual Beast Cannahawk",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "WIND",
+            "atk": 1400,
+            "def": 600,
+            "level": 4,
+            "tags": [
+              "SpiritualBeast",
+              "RitualBeast"
+            ],
+            "archetype": "SpiritualBeast",
+            "abilities": []
+          },
+          {
+            "id": 56655675,
+            "ocgId": 56655675,
+            "eraocgId": 56533,
+            "category": 2147483651,
+            "name": "Ritual Beast Ulti-Gaiapelio",
+            "type": "Fusion Monster",
+            "race": "Psychic",
+            "attribute": "LIGHT",
+            "atk": 3200,
+            "def": 2100,
+            "level": 10,
+            "tags": [
+              "RitualBeastUlti",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 57777714,
+            "ocgId": 57777714,
+            "eraocgId": 11818,
+            "category": 262144,
+            "eraSourceLinks": [
+              1818
+            ],
+            "name": "Ritual Beast Tamer Zeframpilica",
+            "type": "Pendulum Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Zefra",
+              "RitualBeastTamer",
+              "RitualBeast"
+            ],
+            "archetype": "Zefra",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 57815601,
+            "ocgId": 57815601,
+            "category": 262144,
+            "name": "Ritual Beast Ambush",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeast",
+            "abilities": []
+          },
+          {
+            "id": 58811192,
+            "ocgId": 58811192,
+            "eraocgId": 56534,
+            "category": 270340,
+            "name": "Ritual Beast Ulti-Kimunfalcos",
+            "type": "Link Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1800,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "RitualBeastUlti",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 65193366,
+            "ocgId": 65193366,
+            "eraocgId": 11815,
+            "category": 262144,
+            "eraSourceLinks": [
+              1815
+            ],
+            "name": "Spiritual Beast Tamer Winda",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1600,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "SpiritualBeast",
+              "RitualBeastTamer",
+              "RitualBeast"
+            ],
+            "archetype": "SpiritualBeast",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 69718652,
+            "ocgId": 69718652,
+            "eraocgId": 56531,
+            "category": 33816576,
+            "name": "Ritual Beast Ulti-Nochiudrago",
+            "type": "Fusion Monster",
+            "race": "Wyrm",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "def": 1900,
+            "level": 7,
+            "tags": [
+              "RitualBeastUlti",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 75457624,
+            "ocgId": 75457624,
+            "eraocgId": 61820,
+            "category": 262144,
+            "name": "Ritual Beast's Bond",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeast",
+            "abilities": []
+          },
+          {
+            "id": 86274272,
+            "ocgId": 86274272,
+            "eraocgId": 41820,
+            "category": 33816576,
+            "eraSourceLinks": [
+              1820
+            ],
+            "name": "Ritual Beast Ulti-Apelio",
+            "type": "Fusion Monster",
+            "race": "Pyro",
+            "attribute": "WIND",
+            "atk": 2600,
+            "def": 400,
+            "level": 6,
+            "tags": [
+              "RitualBeastUlti",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 86396750,
+            "ocgId": 86396750,
+            "eraocgId": 33253,
+            "category": 8192,
+            "name": "Spiritual Beast Apelio",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "WIND",
+            "atk": 1800,
+            "def": 200,
+            "level": 4,
+            "tags": [
+              "SpiritualBeast",
+              "RitualBeast"
+            ],
+            "archetype": "SpiritualBeast",
+            "abilities": []
+          },
+          {
+            "id": 87118301,
+            "ocgId": 87118301,
+            "eraocgId": 1820,
+            "category": 262144,
+            "name": "Ritual Beast Tamer Lara",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 100,
+            "def": 2000,
+            "level": 1,
+            "tags": [
+              "RitualBeastTamer",
+              "RitualBeast"
+            ],
+            "archetype": "RitualBeastTamer",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 88123329,
+            "ocgId": 88123329,
+            "eraocgId": 33252,
+            "category": 12,
+            "name": "Spiritual Beast Rampengu",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "WIND",
+            "atk": 1600,
+            "def": 400,
+            "level": 4,
+            "tags": [
+              "SpiritualBeast",
+              "RitualBeast"
+            ],
+            "archetype": "SpiritualBeast",
+            "abilities": []
+          },
+          {
+            "id": 952523,
+            "ocgId": 952523,
+            "eraocgId": 1380,
+            "category": 262144,
+            "name": "Traptrix Cularia",
+            "type": "Link Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 1688285,
+            "ocgId": 1688285,
+            "eraocgId": 1385,
+            "category": 1107296768,
+            "name": "Traptrix Pinguicula",
+            "type": "XYZ Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 2500,
+            "def": 300,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 6511113,
+            "ocgId": 6511113,
+            "eraocgId": 1371,
+            "category": 50331656,
+            "name": "Traptrix Rafflesia",
+            "type": "XYZ Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 300,
+            "def": 2500,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 28201945,
+            "ocgId": 28201945,
+            "eraocgId": 1373,
+            "category": 33817089,
+            "name": "Traptrix Nepenthes",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 800,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 28868394,
+            "ocgId": 28868394,
+            "eraocgId": 1379,
+            "category": 262156,
+            "name": "Traptrix Vesiculo",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 1400,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 29616929,
+            "ocgId": 29616929,
+            "eraocgId": 91049,
+            "category": 2147483650,
+            "name": "Traptrix Trap Hole Nightmare",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "TrapHole"
+            ],
+            "archetype": "TrapHole",
+            "abilities": []
+          },
+          {
+            "id": 45803070,
+            "ocgId": 45803070,
+            "eraocgId": 1375,
+            "category": 33816576,
+            "name": "Traptrix Dionaea",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 1700,
+            "def": 1100,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 48183890,
+            "ocgId": 48183890,
+            "eraocgId": 1384,
+            "category": 2181046275,
+            "name": "Traptrix Atypus",
+            "type": "Link Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "linkRating": 3,
+            "linkMarkers": 42,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 49027020,
+            "ocgId": 49027020,
+            "eraocgId": 1381,
+            "category": 33817092,
+            "name": "Traptrix Pudica",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 900,
+            "def": 1900,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 55428242,
+            "ocgId": 55428242,
+            "eraocgId": 1374,
+            "category": 33554432,
+            "name": "Traptrix Atrax",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 59071624,
+            "ocgId": 59071624,
+            "eraocgId": 1377,
+            "category": 33816576,
+            "name": "Traptrix Allomerus",
+            "type": "XYZ Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 2200,
+            "def": 600,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 73639099,
+            "ocgId": 73639099,
+            "eraocgId": 1370,
+            "category": 262656,
+            "alternateArt": [
+              73639100
+            ],
+            "name": "Traptrix Sera",
+            "type": "Link Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 800,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 74577599,
+            "ocgId": 74577599,
+            "eraocgId": 1383,
+            "category": 262144,
+            "name": "Traptrix Holeutea",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Hole",
+              "Traptrix"
+            ],
+            "archetype": "Hole",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 75416738,
+            "ocgId": 75416738,
+            "eraocgId": 1382,
+            "category": 17039360,
+            "name": "Traptrix Arachnocampa",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1300,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 82738277,
+            "ocgId": 82738277,
+            "eraocgId": 1376,
+            "category": 528,
+            "name": "Traptrix Mantis",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1500,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 88078306,
+            "ocgId": 88078306,
+            "eraocgId": 1378,
+            "category": 516,
+            "name": "Traptrix Genlisea",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "EARTH",
+            "atk": 1200,
+            "def": 1600,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 91812341,
+            "ocgId": 91812341,
+            "eraocgId": 1372,
+            "category": 33554945,
+            "name": "Traptrix Myrmeleo",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1600,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Traptrix"
+            ],
+            "archetype": "Traptrix",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 1340142,
+            "ocgId": 1340142,
+            "eraocgId": 42140,
+            "category": 100696066,
+            "eraSourceLinks": [
+              2140
+            ],
+            "name": "Varar, Vaalmonican Concord",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 3000,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 2815176,
+            "ocgId": 2815176,
+            "eraocgId": 42142,
+            "category": 83886080,
+            "eraSourceLinks": [
+              2142
+            ],
+            "name": "Zebufera, Vaalmonican Hallow Heathen",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "linkRating": 1,
+            "linkMarkers": 4,
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 3048768,
+            "ocgId": 3048768,
+            "category": 75759616,
+            "name": "Angello Vaalmonica",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 4582942,
+            "ocgId": 4582942,
+            "eraocgId": 82141,
+            "category": 12582929,
+            "name": "Vaalmonica Followed Rhythm",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 5605529,
+            "ocgId": 5605529,
+            "eraocgId": 62140,
+            "category": 12583680,
+            "name": "Vaalmonica Scelta",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 14972952,
+            "ocgId": 14972952,
+            "eraocgId": 82143,
+            "category": 2214593795,
+            "name": "Vaalmonica Ereditare",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 23093373,
+            "ocgId": 23093373,
+            "category": 528,
+            "name": "Selettrice Vaalmonica",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1200,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 30432463,
+            "ocgId": 30432463,
+            "category": 4202496,
+            "name": "Dimonno Vaalmonica",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 31971040,
+            "ocgId": 31971040,
+            "eraocgId": 82142,
+            "category": 2193620992,
+            "name": "Vaalmonica Chosen Melody",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 38491852,
+            "ocgId": 38491852,
+            "eraocgId": 62145,
+            "category": 262672,
+            "name": "Vaalmonica Invitare",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 39210885,
+            "ocgId": 39210885,
+            "eraocgId": 62144,
+            "name": "Vaalmonica, the Agathokakological Voice",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 42193638,
+            "ocgId": 42193638,
+            "eraocgId": 62142,
+            "category": 12583688,
+            "name": "Vaalmonica Versare",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 65496951,
+            "ocgId": 65496951,
+            "eraocgId": 62143,
+            "category": 79691792,
+            "name": "Vaalmonica Disarmonia",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 76821171,
+            "ocgId": 76821171,
+            "eraocgId": 42141,
+            "category": 32770,
+            "eraSourceLinks": [
+              2141
+            ],
+            "name": "Duralume, Vaalmonican Heathen Hallow",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 2500,
+            "linkRating": 1,
+            "linkMarkers": 1,
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 78598237,
+            "ocgId": 78598237,
+            "category": 12846096,
+            "name": "Vaalmonica Intonare",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 98167225,
+            "ocgId": 98167225,
+            "eraocgId": 82140,
+            "category": 67379200,
+            "name": "Vaalmonica Creation",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Vaalmonica"
+            ],
+            "archetype": "Vaalmonica",
+            "abilities": []
+          },
+          {
+            "id": 2368215,
+            "ocgId": 2368215,
+            "eraocgId": 54190,
+            "category": 262656,
+            "name": "Abyss Actor - Hyper Director",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 800,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 4682617,
+            "ocgId": 4682617,
+            "category": 263168,
+            "name": "Abyss Actors' Curtain Call",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 6004133,
+            "ocgId": 6004133,
+            "eraocgId": 61190,
+            "category": 512,
+            "name": "Abyss Actors' Dress Rehearsal",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 7279373,
+            "ocgId": 7279373,
+            "eraocgId": 1191,
+            "category": 16809984,
+            "name": "Abyss Actor - Twinkle Little Star",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 15308295,
+            "ocgId": 15308295,
+            "eraocgId": 28195,
+            "category": 4097,
+            "name": "Abyss Actor - Comic Relief",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 2000,
+            "level": 3,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 24907044,
+            "ocgId": 24907044,
+            "eraocgId": 1190,
+            "category": 8192,
+            "name": "Abyss Actor - Leading Lady",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 25629622,
+            "ocgId": 25629622,
+            "eraocgId": 28190,
+            "category": 1536,
+            "name": "Abyss Actor - Superstar",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 1800,
+            "level": 7,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 39024589,
+            "ocgId": 39024589,
+            "category": 262144,
+            "name": "Abyss Actor - Trendy Understudy",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 700,
+            "def": 700,
+            "level": 2,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 44179224,
+            "ocgId": 44179224,
+            "eraocgId": 28194,
+            "category": 270360,
+            "name": "Abyss Actor - Curtain Raiser",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1100,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 47404795,
+            "ocgId": 47404795,
+            "eraocgId": 54191,
+            "category": 515,
+            "name": "Abyss Actor - Super Producer",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1600,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 51028231,
+            "ocgId": 51028231,
+            "category": 262146,
+            "name": "Abyss Actor - Sassy Rookie",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1700,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 51391183,
+            "ocgId": 51391183,
+            "eraocgId": 28192,
+            "category": 8704,
+            "name": "Abyss Actor - Wild Hope",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 52240819,
+            "ocgId": 52240819,
+            "eraocgId": 28191,
+            "category": 9216,
+            "name": "Abyss Actor - Evil Heel",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 59057953,
+            "ocgId": 59057953,
+            "category": 4,
+            "name": "Abyss Actors Back Stage",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 65477143,
+            "ocgId": 65477143,
+            "eraocgId": 1192,
+            "category": 263201,
+            "name": "Abyss Actor - Liberty Dramatist",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 78310590,
+            "ocgId": 78310590,
+            "eraocgId": 1193,
+            "category": 270352,
+            "name": "Abyss Actor - Mellow Madonna",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 88412339,
+            "ocgId": 88412339,
+            "eraocgId": 28193,
+            "name": "Abyss Actor - Extras",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 100,
+            "def": 100,
+            "level": 1,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 99634927,
+            "ocgId": 99634927,
+            "category": 73728,
+            "name": "Abyss Actor - Funky Comedian",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "AbyssActor"
+            ],
+            "archetype": "AbyssActor",
+            "abilities": []
+          },
+          {
+            "id": 13662809,
+            "ocgId": 13662809,
+            "eraocgId": 61194,
+            "category": 512,
+            "name": "Abyss Script - Rise of the Abyss King",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 23784496,
+            "ocgId": 23784496,
+            "eraocgId": 61192,
+            "category": 8388864,
+            "name": "Abyss Script - Opening Ceremony",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 33503878,
+            "ocgId": 33503878,
+            "eraocgId": 61193,
+            "category": 262162,
+            "name": "Abyss Script - Dramatic Story",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 41803903,
+            "ocgId": 41803903,
+            "category": 262672,
+            "name": "Abyss Script - Romantic Terror",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 50179591,
+            "ocgId": 50179591,
+            "category": 4,
+            "name": "Abyss Script - Fire Dragon's Lair",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 70564929,
+            "ocgId": 70564929,
+            "eraocgId": 61195,
+            "category": 262144,
+            "name": "Abyss Script - Abysstainment",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 87390798,
+            "ocgId": 87390798,
+            "category": 48,
+            "name": "Abyss Script - Fantasy Magic",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "AbyssScript"
+            ],
+            "archetype": "AbyssScript",
+            "abilities": []
+          },
+          {
+            "id": 11688916,
+            "ocgId": 11688916,
+            "eraocgId": 2094,
+            "category": 1552,
+            "name": "Solfachord Primoa",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 400,
+            "level": 1,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 27870337,
+            "ocgId": 27870337,
+            "eraocgId": 62087,
+            "category": 768,
+            "name": "Solfachord Elegance",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 27993919,
+            "ocgId": 27993919,
+            "eraocgId": 2091,
+            "category": 262144,
+            "name": "LaSolfachord Angelia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "FIRE",
+            "atk": 2300,
+            "def": 1400,
+            "level": 6,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 28115467,
+            "ocgId": 28115467,
+            "eraocgId": 2088,
+            "category": 16,
+            "name": "MiSolfachord Eliteia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "WATER",
+            "atk": 1100,
+            "def": 400,
+            "level": 3,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 29650040,
+            "ocgId": 29650040,
+            "eraocgId": 62085,
+            "category": 1043,
+            "name": "Solfachord Harmonia",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 37972500,
+            "ocgId": 37972500,
+            "eraocgId": 2093,
+            "category": 1552,
+            "name": "GranSolfachord Musecia",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1900,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "GranSolfachord",
+              "Solfachord"
+            ],
+            "archetype": "GranSolfachord",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 53265336,
+            "ocgId": 53265336,
+            "category": 262163,
+            "name": "Solfachord Scale",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 54100561,
+            "ocgId": 54100561,
+            "eraocgId": 2089,
+            "category": 2,
+            "name": "FaSolfachord Fancia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "FIRE",
+            "atk": 1600,
+            "def": 400,
+            "level": 4,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 54387923,
+            "ocgId": 54387923,
+            "eraocgId": 2092,
+            "category": 6,
+            "name": "TiSolfachord Beautia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 2500,
+            "def": 2400,
+            "level": 7,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 55226153,
+            "ocgId": 55226153,
+            "eraocgId": 2086,
+            "category": 8704,
+            "name": "DoSolfachord Cutia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 100,
+            "def": 400,
+            "level": 1,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 56058749,
+            "ocgId": 56058749,
+            "eraocgId": 82085,
+            "category": 262147,
+            "name": "Solfachord Musica",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 56510115,
+            "ocgId": 56510115,
+            "eraocgId": 62086,
+            "category": 270595,
+            "name": "Solfachord Symphony",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 80776622,
+            "ocgId": 80776622,
+            "eraocgId": 2085,
+            "category": 2147745794,
+            "name": "DoSolfachord Coolia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "WIND",
+            "atk": 2700,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 84521924,
+            "ocgId": 84521924,
+            "eraocgId": 42085,
+            "category": 2181308928,
+            "eraSourceLinks": [
+              2085
+            ],
+            "name": "GranSolfachord Coolia",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "tags": [
+              "GranSolfachord",
+              "Solfachord"
+            ],
+            "archetype": "GranSolfachord",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 84693918,
+            "ocgId": 84693918,
+            "eraocgId": 12085,
+            "category": 2147745793,
+            "name": "Solfachord Solfegia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 400,
+            "level": 2,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 91598270,
+            "ocgId": 91598270,
+            "eraocgId": 2090,
+            "category": 512,
+            "name": "SolSolfachord Gracia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "WATER",
+            "atk": 2100,
+            "def": 1400,
+            "level": 5,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 92043888,
+            "ocgId": 92043888,
+            "category": 50332704,
+            "name": "Solfachord Formal",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 92610868,
+            "ocgId": 92610868,
+            "eraocgId": 2087,
+            "category": 262146,
+            "name": "ReSolfachord Dreamia",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "WIND",
+            "atk": 600,
+            "def": 400,
+            "level": 2,
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 93481594,
+            "ocgId": 93481594,
+            "category": 262656,
+            "name": "Solfachord Happiness",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Solfachord"
+            ],
+            "archetype": "Solfachord",
+            "abilities": []
+          },
+          {
+            "id": 5010422,
+            "ocgId": 5010422,
+            "eraocgId": 29163,
+            "category": 4194306,
+            "name": "Prediction Princess Astromorrigan",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 1300,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 31118030,
+            "ocgId": 31118030,
+            "eraocgId": 29164,
+            "category": 512,
+            "name": "Prediction Princess Arrowsylph",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 32231618,
+            "ocgId": 32231618,
+            "eraocgId": 29160,
+            "category": 262144,
+            "name": "Prediction Princess Coinorma",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 800,
+            "def": 1400,
+            "level": 3,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 42932862,
+            "ocgId": 42932862,
+            "eraocgId": 54161,
+            "category": 264192,
+            "name": "Prediction Princess Tarotreith",
+            "type": "Ritual Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 2700,
+            "level": 9,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 66069967,
+            "ocgId": 66069967,
+            "eraocgId": 29161,
+            "category": 33817088,
+            "name": "Prediction Princess Bibliomuse",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 2500,
+            "def": 2500,
+            "level": 9,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 67503139,
+            "ocgId": 67503139,
+            "eraocgId": 29162,
+            "category": 512,
+            "name": "Prediction Princess Crystaldine",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "WATER",
+            "atk": 1400,
+            "def": 2200,
+            "level": 5,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 68625727,
+            "ocgId": 68625727,
+            "eraocgId": 29165,
+            "category": 2048,
+            "name": "Prediction Princess Petalelf",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 800,
+            "def": 700,
+            "level": 3,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 94997874,
+            "ocgId": 94997874,
+            "eraocgId": 54160,
+            "category": 264192,
+            "name": "Prediction Princess Tarotrei",
+            "type": "Ritual Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 1200,
+            "level": 9,
+            "tags": [
+              "PredictionPrincess"
+            ],
+            "archetype": "PredictionPrincess",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 2759860,
+            "ocgId": 2759860,
+            "eraocgId": 73120,
+            "category": 515,
+            "name": "Graydle Impact",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 20056760,
+            "ocgId": 20056760,
+            "eraocgId": 31050,
+            "category": 262147,
+            "name": "Graydle Slime",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 2000,
+            "level": 5,
+            "tuner": true,
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 29834183,
+            "ocgId": 29834183,
+            "eraocgId": 31052,
+            "category": 4098,
+            "name": "Graydle Eagle",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 500,
+            "level": 3,
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 49966595,
+            "ocgId": 49966595,
+            "eraocgId": 95550,
+            "category": 262144,
+            "name": "Graydle Parasite",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 66451379,
+            "ocgId": 66451379,
+            "eraocgId": 31053,
+            "category": 4098,
+            "name": "Graydle Alligator",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 500,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 75361204,
+            "ocgId": 75361204,
+            "eraocgId": 95551,
+            "category": 270336,
+            "name": "Graydle Split",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 80250319,
+            "ocgId": 80250319,
+            "eraocgId": 31051,
+            "category": 262144,
+            "name": "Graydle Slime Jr.",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 2000,
+            "level": 2,
+            "tuner": true,
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 84442536,
+            "ocgId": 84442536,
+            "eraocgId": 95552,
+            "category": 2147483650,
+            "name": "Graydle Combat",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 93445074,
+            "ocgId": 93445074,
+            "eraocgId": 31054,
+            "category": 4098,
+            "name": "Graydle Cobra",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSuccubusGirl": {
+        "order": 380,
+        "data": [
+          {
+            "id": 59850,
+            "eraocgId": 59850,
+            "name": "Dark Succubus Girl",
+            "type": "Fusion Monster",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "DarkMagicianGirl",
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2000,
+            "def": 1700,
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1000",
+            "eraSourceLinks": [
+              1000
+            ],
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              159850
+            ],
+            "desc": "\"Dark Magician Girl\" + 1 \"Duelist\" monster\nThis card is also treated as a Fiend monster. You can only use effect ② of this card's name once per turn.\n① Gains 300 ATK for each \"Succubus Girl\" Spell in your GY.\n② When your opponent activates a Spell Card or effect (Quick Effect): You can banish 2 \"Succubus Girl\" Spells from your GY; negate the activation, and if you do, destroy that card.\n③ Once per turn, during your End Phase, if this card is controlled by its original owner: You lose 500 LP as the contract's price and generate 1 \"Sage's Nectar\" in your GY, then, if your LP is greater than 0, you can add 1 \"Succubus Girl\" Spell/Trap from your Deck to your hand, and if you do, you can Set 1 \"Succubus Girl\" Spell/Trap from your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59851,
+            "eraocgId": 59851,
+            "name": "Apple Succubus Girl",
+            "type": "Fusion Monster",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "level": 3,
+            "atk": 1200,
+            "def": 800,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1004
+            ],
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              159850
+            ],
+            "desc": "\"Apple Magician Girl\" + 1 \"Duelist\" monster\nThis card is also treated as a Fiend monster. You can only use effect ② of this card's name once per turn.\n① Gains 200 ATK for each \"Succubus Girl\" Spell in your GY.\n② During your Main Phase: You can add 1 \"Succubus Girl\" Spell/Trap from your GY to your hand, except \"Sage's Nectar\".\n③ Once per turn, during your End Phase, if this card is controlled by its original owner: You lose 500 LP as the contract's price and generate 1 \"Sage's Nectar\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59852,
+            "eraocgId": 59852,
+            "name": "Chocolate Succubus Girl",
+            "type": "Fusion Monster",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1600,
+            "def": 1000,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1005
+            ],
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              159850
+            ],
+            "desc": "\"Chocolate Magician Girl\" + 1 \"Duelist\" monster\nThis card is also treated as a Fiend monster. You can only use effect ② of this card's name once per turn.\n① Gains 200 ATK for each \"Succubus Girl\" Spell in your GY.\n② During your Main Phase: You can banish 1 \"Succubus Girl\" Spell from your GY; add 1 \"Succubus Girl\" Spell from your Deck to your hand.\n③ Once per turn, during your End Phase, if this card is controlled by its original owner: You lose 500 LP as the contract's price and generate 1 \"Sage's Nectar\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59853,
+            "eraocgId": 59853,
+            "name": "Lemon Succubus Girl",
+            "type": "Fusion Monster",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "level": 2,
+            "atk": 800,
+            "def": 600,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1006
+            ],
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              159850
+            ],
+            "desc": "\"Lemon Magician Girl\" + 1 \"Duelist\" monster\nThis card is also treated as a Fiend monster. You can only use effect ② of this card's name once per turn.\n① Gains 200 ATK for each \"Succubus Girl\" Spell in your GY.\n② During your Main Phase: You can banish 1 \"Succubus Girl\" Spell from your GY; reveal 1 \"Succubus Girl\" Fusion Monster in your Extra Deck whose name you do not control, and Special Summon its 1st listed Fusion Material from your Deck or GY, but its ATK/DEF become 0 and its effects are negated.\n③ Once per turn, during your End Phase, if this card is controlled by its original owner: You lose 500 LP as the contract's price and generate 1 \"Sage's Nectar\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 59854,
+            "eraocgId": 59854,
+            "name": "Mistress of Succubus Magia",
+            "type": "Fusion Monster",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "DarkMagicianGirl",
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 12,
+            "atk": 2500,
+            "def": 2100,
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1000",
+            "eraSourceLinks": [
+              1000
+            ],
+            "typeline": [
+              "Fusion",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "generatedCards": [
+              159850
+            ],
+            "desc": "This card is also treated as a Fiend monster. Must be Special Summoned (from your Extra Deck) once per turn, while you control \"Magical Silk Bedroom - Arcane Arts of Lewd Magic\" and have 10 or more \"Sage's Nectar\" in your GY, by paying 4000 LP and sending 1 face-up \"Dark Succubus Girl\" you control to the GY. You can only use effect ③ of this card's name once per turn.\n① Gains 400 ATK for each \"Succubus Girl\" Spell in your GY.\n② When your opponent activates a card or effect (Quick Effect, once per turn each for Monster effects and Spell/Trap cards or effects): You can banish 2 \"Succubus Girl\" Spells from your GY; negate the activation, and if you do, destroy that card.\n③ During your Main Phase, if this card is controlled by its original owner: You can lose 500 LP as the contract's price and generate 1 \"Sage's Nectar\" in your GY, then, if your LP is greater than 0, you can add 1 of your banished \"Succubus Girl\" Spells/Traps to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79900,
+            "eraocgId": 79900,
+            "name": "Magical Silk Bedroom - Arcane Arts of Lewd Magic",
+            "type": "Spell Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Field",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "You can only activate 1 \"Magical Silk Bedroom - Arcane Arts of Lewd Magic\" per turn, and you cannot Special Summon monsters from the Extra Deck during the turn you activate effect ① or ②, except \"Succubus Girl\" monsters.\n① When this card is activated: You can add 1 \"Magician Girl\" monster, or 1 \"Succubus Girl\" Spell/Trap except \"Magical Silk Bedroom - Arcane Arts of Lewd Magic\", from your Deck to your hand.\n② During your Main Phase: You can reveal 1 \"Succubus Girl\" Fusion Monster in your Extra Deck whose name you do not control and have not Special Summoned by this effect this turn; send its 1st listed Fusion Material from your hand or field to the GY, Special Summon that revealed monster from your Extra Deck, then generate 1 \"Sage's Nectar\" in your GY.\n③ If this card would be destroyed by a card effect, you can banish 2 \"Succubus Girl\" Spells from your GY instead.",
+            "abilities": []
+          },
+          {
+            "id": 79901,
+            "eraocgId": 79901,
+            "name": "Pink Curtain of Lewd Magic - Seed Inheritance",
+            "type": "Spell Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "You can only activate 1 \"Pink Curtain of Lewd Magic - Seed Inheritance\" per turn, and you cannot Special Summon monsters from the Extra Deck during the turn you activate this card, except \"Succubus Girl\" monsters.\n① Pay 1000 LP; reveal 1 \"Succubus Girl\" Fusion Monster in your Extra Deck whose name you do not control, send its 1st listed Fusion Material from your Deck to the GY, Special Summon that revealed monster from your Extra Deck, then generate 1 \"Sage's Nectar\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 79902,
+            "eraocgId": 79902,
+            "name": "Succubus Magic Paizuri",
+            "type": "Spell Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① Target 1 to 3 \"Succubus Girl\" monsters you control; lose 300 LP for each target and generate 1 \"Sage's Nectar\" in your GY for each target, then, up to the number of \"Succubus Girl\" monsters you control, you can banish 1 \"Succubus Girl\" Spell from your GY to destroy 1 Spell/Trap your opponent controls.\n② During your Main Phase: You can banish this card from your GY; add 1 \"Magician Girl\" monster or 1 \"Magical Silk Bedroom - Arcane Arts of Lewd Magic\" from your Deck or GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79903,
+            "eraocgId": 79903,
+            "name": "Succubus Magic Fellatio",
+            "type": "Spell Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① Target any number of \"Succubus Girl\" monsters you control (min. 1); lose 200 LP for each target, generate 1 \"Sage's Nectar\" in your GY for each target, and each target cannot be destroyed by battle or card effects once this turn, then, up to the number of \"Succubus Girl\" monsters you control, you can banish 1 \"Succubus Girl\" Spell from your GY to make all monsters your opponent currently controls lose 600 ATK until the end of this turn.\n② During your Main Phase: You can banish this card from your GY; add 1 \"Magician Girl\" monster or 1 \"Magical Silk Bedroom - Arcane Arts of Lewd Magic\" from your Deck or GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79904,
+            "eraocgId": 79904,
+            "name": "Succubus Magic Kiss-Fuck",
+            "type": "Spell Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "You can only use each of the ① and ② effects of this card's name once per turn.\n① Target 1 \"Succubus Girl\" monster you control; gain 1000 LP, generate 1 \"Sage's Nectar\" in your GY, and that target gains 300 ATK until the end of this turn, then, up to the number of \"Succubus Girl\" monsters you control, you can banish 1 \"Succubus Girl\" Spell from your GY to permanently negate the effects of 1 face-up monster your opponent controls.\n② During your Main Phase: You can banish this card from your GY; add 1 \"Magician Girl\" monster or 1 \"Magical Silk Bedroom - Arcane Arts of Lewd Magic\" from your Deck or GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79905,
+            "eraocgId": 79905,
+            "name": "Succubus Magic Expand",
+            "type": "Spell Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "You can only use 1 of the ① and ② effects of this card's name per turn, and only once that turn.\n① Apply these effects in sequence, based on the number of \"Succubus Girl\" monsters you control (requires at least 1 \"Succubus Girl\" Spell in your GY):\n● 1+: Gain 100 LP for each \"Succubus Girl\" Spell in your GY.\n● 2+: Gain 300 LP for each \"Succubus Girl\" monster you control.\n● 3+: Until the end of this turn, you do not lose LP or have to pay LP by card effects.\n② If your \"Succubus Girl\" monster activates its effect while this card is in your GY: You can Set this card, but banish it when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 99625,
+            "eraocgId": 99625,
+            "name": "Succubus of Black Pheromone",
+            "type": "Trap Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "eraGender": "Female",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "If you control no monsters, you can activate this card from your hand. You can only use effect ① of this card's name once per turn.\n① Special Summon this card as an Effect Monster (Spellcaster/Fiend/DARK/Level 6/ATK 1700/DEF 2000/Female) (this card is also still a Trap). If activated in Chain to the activation of an opponent's gendered monster effect, you can pay 500 LP to negate that activation. Until the end of the next turn after this effect resolves, you cannot Special Summon monsters from the Extra Deck, except \"Succubus Girl\" monsters.\n② While this card is in the Monster Zone, your opponent cannot target other face-up \"Succubus Girl\" cards you control with card effects.\n③ Once per turn, during the End Phase, if this card is in the Monster Zone: You lose 500 LP, generate 1 \"Sage's Nectar\" in your GY, then send this card to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 99626,
+            "eraocgId": 99626,
+            "name": "Succubus Magic Coffin of Exhaustion",
+            "type": "Trap Card",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "MagicianGirl",
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              159850
+            ],
+            "desc": "You can only activate 1 \"Succubus Magic Coffin of Exhaustion\" per turn.\n① Except during the End Phase: Target 1 \"Succubus Girl\" monster you control; banish it until the End Phase, also monsters your opponent controls cannot attack directly for the rest of this turn. During the End Phase of the turn this card was activated, you lose 1000 LP and generate 3 \"Sage's Nectar\" in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 159850,
+            "eraocgId": 159850,
+            "name": "Sage's Nectar",
+            "type": "Token",
+            "archetype": "SuccubusGirl",
+            "tags": [
+              "SuccubusGirl",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "typeline": [
+              "Spell",
+              "Normal"
+            ],
+            "desc": "Generated by \"Succubus Girl\" card effects. You can only activate 1 \"Sage's Nectar\" per turn.\n① Target 1 \"Succubus Girl\" monster you control; it gains 700 ATK until the end of this turn.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

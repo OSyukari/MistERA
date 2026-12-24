@@ -1,0 +1,127 @@
+{
+  "Cards": {
+    "modules": {
+      "EraGrayLoveDoll": {
+        "order": 389,
+        "data": [
+          {
+            "id": 8006,
+            "eraocgId": 8006,
+            "name": "Gray Love Doll Liquia",
+            "type": "Effect Monster",
+            "archetype": "GrayLoveDoll",
+            "tags": [
+              "GrayLoveDoll",
+              "Graydle",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WATER",
+            "level": 5,
+            "atk": 1300,
+            "def": 1800,
+            "tuner": true,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "Can be treated as a non-Tuner for a Synchro Summon. You can only use the ① and ② effects of \"Gray Love Doll Liquia\" once per turn each.\n① During the Main Phase (Quick Effect): You can reveal this card in your hand; send this card and 1 other card from your hand to the GY, and destroy 1 \"Graydle\" monster from your hand, Deck, or field, except \"Gray Love Doll Liquia\" (if you are a Female Duelist and do not have \"Duelist\" in your hand, Deck, field, GY, or banishment, you can generate 1 \"Duelist\" in your hand), then you can Special Summon 1 non-\"Graydle\" Female monster from your hand, Deck, or GY to your opponent's field, and if you do, the effects of monsters with that same name are negated for the rest of this turn. If you activated this effect during your opponent's turn, you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except \"Graydle\" monsters.\n② If this card is Normal or Special Summoned: You can declare a Level from 1 to 12; this card's Level becomes that Level.\n③ Once per turn, during your opponent's Main Phase (Quick Effect): You can immediately after this effect resolves, Synchro Summon 1 Synchro Monster using monsters you control.",
+            "abilities": []
+          },
+          {
+            "id": 8007,
+            "eraocgId": 8007,
+            "name": "Gray Love Doll Lurebelle",
+            "type": "Effect Monster",
+            "archetype": "GrayLoveDoll",
+            "tags": [
+              "GrayLoveDoll",
+              "Graydle",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WATER",
+            "level": 3,
+            "atk": 700,
+            "def": 500,
+            "tuner": true,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "Can be treated as a non-Tuner for a Synchro Summon. You can only Special Summon \"Gray Love Doll Lurebelle\" once per turn via its ① procedure, and you can only use its ② and ③ effects once per turn each.\n① If a Female monster is on the field, you can Special Summon this card (from your hand).\n② If this card is Normal or Special Summoned: You can add 1 \"Graydle\" monster from your Deck or GY to your hand, except \"Gray Love Doll Lurebelle\".\n③ If this card is destroyed by battle or card effect and sent to the GY: You can equip this card from your GY to 1 face-up Female monster your opponent controls, take control of the equipped monster while this card is equipped to it, and then Special Summon 1 \"Graydle\" monster from your GY, except \"Gray Love Doll Lurebelle\". When this card leaves the field, destroy the equipped monster.",
+            "abilities": []
+          },
+          {
+            "id": 55551,
+            "eraocgId": 55551,
+            "eraLinks": [
+              8007
+            ],
+            "name": "Gray Love Doll Lurebellestar",
+            "type": "Synchro Monster",
+            "archetype": "GrayLoveDoll",
+            "tags": [
+              "GrayLoveDoll",
+              "Graydle",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WATER",
+            "level": 8,
+            "atk": 2500,
+            "def": 2000,
+            "eraGender": "Female",
+            "typeline": [
+              "Elemental",
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 WATER Tuner + 1+ non-Tuner monsters\nYou can only use the ①, ②, and ③ effects of \"Gray Love Doll Lurebellestar\" once per turn each.\n① (Quick Effect): You can destroy 1 \"Graydle\" card from your Deck or field.\n② If this card is destroyed by battle or card effect and sent to the GY: You can Special Summon 1 Female monster from either player's hand, Deck, or Extra Deck to your field (it is also treated as a \"Graydle\" monster, and the effects of monsters with that same name are negated for the rest of this turn), then equip this card from your GY to 1 face-up \"Graydle\" Female monster you control as an Equip Spell that gives it 1000 ATK.\n③ If this card is in your GY: You can return this card to the Extra Deck, draw 1 card, and then shuffle 3 \"Graydle\" cards from your hand, GY, and/or banishment into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 55552,
+            "eraocgId": 55552,
+            "eraLinks": [
+              8006,
+              8007
+            ],
+            "name": "Gray Love Doll Liquiabelle",
+            "type": "Synchro Monster",
+            "archetype": "GrayLoveDoll",
+            "tags": [
+              "GrayLoveDoll",
+              "Graydle",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WATER",
+            "level": 10,
+            "atk": 3200,
+            "def": 2500,
+            "eraGender": "Female",
+            "specialOnly": true,
+            "typeline": [
+              "Elemental",
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Graydle\" Tuner + 1+ Female non-Tuner monsters\nMust be Synchro Summoned. You can only use the ① and ③ effects of \"Gray Love Doll Liquiabelle\" once per turn each.\n① If this card is Synchro Summoned: You can add 1 \"Graydle\" card from your Deck, GY, or banishment to your hand.\n② Once per turn, when your opponent activates a card or effect (Quick Effect): You can destroy 1 \"Graydle\" card from your Deck or field, and if you do, negate that activation.\n③ If this card is in your GY: You can destroy 1 Female monster you control, and if you do, Special Summon this card from your GY, ignoring its Summoning conditions.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

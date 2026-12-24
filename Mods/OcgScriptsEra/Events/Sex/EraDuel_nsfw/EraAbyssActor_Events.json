@@ -1,0 +1,300 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_79806_audition",
+        "_comment": "JP 79806 L142-150. Forced audition debut shoot: 2 lines, EROTIC_MOVE 晒しもの (150 -> 2 seg) then 前穴凌辱 with MASTER (500 -> 5 seg, fallback solo vaginal_assault if owner lacks penis).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79806"]},{"parameters":["appendStringEquals","duelTrigger","audition"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_aa_79806_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_aa_79806_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"stage2","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79806_audition_destroy",
+        "_comment": "JP 79806 L176-184. Destroyed-by-opponent audition debut shoot: same 2 lines and 晒しもの(150) + 前穴凌辱(500) sequence as audition.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79806"]},{"parameters":["appendStringEquals","duelTrigger","audition_destroy"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_aa_79806_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_aa_79806_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"stage2","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79807_pinch",
+        "_comment": "JP 79807 L148-155. Battle-defeated heroine shoot: 1 line, 晒しもの(150 -> 2 seg) then 前穴凌辱 with MASTER (500 -> 5 seg).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79807"]},{"parameters":["appendStringEquals","duelTrigger","pinch"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_aa_79807_1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"stage2","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79807_pinch_destroy",
+        "_comment": "JP 79807 L174-181. Captured-from-hand heroine shoot: 1 line, 晒しもの(150 -> 2 seg) then 前穴凌辱 with MASTER (500 -> 5 seg).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79807"]},{"parameters":["appendStringEquals","duelTrigger","pinch_destroy"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"stage1"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage1","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_aa_79807_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"stage1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"stage2","Results":[{"Type":"FlushAPReport","arguments":["stage1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage2","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79808_harem",
+        "_comment": "JP 79808 L155-201. Per-actress harem shoot with sharedGroupOpening (skipOpening=1 switches to transition prefix) and 5-way aaHaremBranch (0: deep kiss ignoreRequireExisting, 1: paired_full_assault, 2: missionary, 3: paizuri, 4: fellatio; 500 -> 5 seg each). Consensual service performance.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79808"]},{"parameters":["appendStringEquals","duelTrigger","harem"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
+            {"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","dispatch"]}]},
+            {"option":"show opening","Results":[{"Type":"JumpToLabel","arguments":["","opening"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"opening","line":"ed_aa_79808_open","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"dispatch"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"dispatch","options":[
+            {"option":"branch 1","self_chara_conditions":[{"parameters":["appendStringEquals","aaHaremBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act1"]}]},
+            {"option":"branch 2","self_chara_conditions":[{"parameters":["appendStringEquals","aaHaremBranch","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act2"]}]},
+            {"option":"branch 3","self_chara_conditions":[{"parameters":["appendStringEquals","aaHaremBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act3"]}]},
+            {"option":"branch 4","self_chara_conditions":[{"parameters":["appendStringEquals","aaHaremBranch","4"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act4"]}]},
+            {"option":"branch 0","Results":[{"Type":"JumpToLabel","arguments":["","act0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act0","options":[
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true}],"apSilent":true,"apSuccessLabel":"line0_pick","apFailureLabel":"line0_pick"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0_pick"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"line0_pick","options":[
+            {"option":"next","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line0_next"]}]},
+            {"option":"first","Results":[{"Type":"JumpToLabel","arguments":["","line0_first"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0_first","line":"ed_aa_79808_b0_first","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act0"},"nextEntryLabel":"flush0"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0_next","line":"ed_aa_79808_b0_next","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act0"},"nextEntryLabel":"flush0"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush0","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act0"]}]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"doer"}],"apSilent":true,"apSuccessLabel":"line1_pick","apFailureLabel":"line1_pick"},
+            {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line1_pick","apFailureLabel":"line1_pick"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1_pick"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"line1_pick","options":[
+            {"option":"next","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line1_next"]}]},
+            {"option":"first","Results":[{"Type":"JumpToLabel","arguments":["","line1_first"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_first","line":"ed_aa_79808_b1_first","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1_next","line":"ed_aa_79808_b1_next","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2","options":[
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2_pick","apFailureLabel":"line2_pick"},
+            {"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line2_pick","apFailureLabel":"line2_pick"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2_pick"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"line2_pick","options":[
+            {"option":"next","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line2_next"]}]},
+            {"option":"first","Results":[{"Type":"JumpToLabel","arguments":["","line2_first"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_first","line":"ed_aa_79808_b2_first","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2_next","line":"ed_aa_79808_b2_next","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act2"},"nextEntryLabel":"flush2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act2"]}]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3","options":[
+            {"option":"execute com_sex_breast_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"owner","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3_pick","apFailureLabel":"line3_pick"},
+            {"option":"execute com_sex_eraduel_breast_self","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_self","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line3_pick","apFailureLabel":"line3_pick"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3_pick"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"line3_pick","options":[
+            {"option":"next","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line3_next"]}]},
+            {"option":"first","Results":[{"Type":"JumpToLabel","arguments":["","line3_first"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_first","line":"ed_aa_79808_b3_first","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3_next","line":"ed_aa_79808_b3_next","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act3"},"nextEntryLabel":"flush3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act3"]}]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act4","options":[
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line4_pick","apFailureLabel":"line4_pick"},
+            {"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line4_pick","apFailureLabel":"line4_pick"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line4_pick"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"line4_pick","options":[
+            {"option":"next","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","line4_next"]}]},
+            {"option":"first","Results":[{"Type":"JumpToLabel","arguments":["","line4_first"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_first","line":"ed_aa_79808_b4_first","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line4_next","line":"ed_aa_79808_b4_next","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act4"},"nextEntryLabel":"flush4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush4","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act4"]}]},
+
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79808_harem_destroy",
+        "_comment": "JP 79808 L222-255. 3P shoot with actress1 (duelSource), actress2 (duelTargets), and owner (duelOwner). 4-way aa3pBranch (0: double paizuri, 1: double fellatio, 2: cowgirl + deep kiss, 3: double missionary; 500 -> 5 seg each).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79808"]},{"parameters":["appendStringEquals","duelTrigger","harem_destroy"]}]},
+        "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["actress1"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
+          {"refKeys":["actress2"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_aa_79808_3p_open","UISpec":{"portraitRefKey":"actress1"},"nextEntryLabel":"dispatch"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"dispatch","options":[
+            {"option":"branch 1","self_chara_conditions":[{"parameters":["appendStringEquals","aa3pBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act1_1"]}]},
+            {"option":"branch 2","self_chara_conditions":[{"parameters":["appendStringEquals","aa3pBranch","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act2_1"]}]},
+            {"option":"branch 3","self_chara_conditions":[{"parameters":["appendStringEquals","aa3pBranch","3"]}],"Results":[{"Type":"JumpToLabel","arguments":["","act3_1"]}]},
+            {"option":"branch 0","Results":[{"Type":"JumpToLabel","arguments":["","act0_1"]}]}
+          ]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act0_1","options":[
+            {"option":"execute com_sex_breast_P a1","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"actress1","receiver":"owner","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line0","apFailureLabel":"line0"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line0"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line0","line":"ed_aa_79808_3p_0","UISpec":{"portraitRefKey":"actress1","portraitFromAP":"act0_1"},"nextEntryLabel":"flush0_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush0_1","line":"","nextEntryLabel":"act0_2","Results":[{"Type":"FlushAPReport","arguments":["act0_1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act0_2","options":[
+            {"option":"execute com_sex_breast_P a2","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"actress2","receiver":"owner","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1_1","options":[
+            {"option":"execute com_sex_oral_P a1","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"actress1","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_aa_79808_3p_1","UISpec":{"portraitRefKey":"actress1","portraitFromAP":"act1_1"},"nextEntryLabel":"flush1_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1_1","line":"","nextEntryLabel":"act1_2","Results":[{"Type":"FlushAPReport","arguments":["act1_1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1_2","options":[
+            {"option":"execute com_sex_oral_P a2","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"actress2","receiver":"owner","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2_1","options":[
+            {"option":"execute com_sex_P_cowgirl a1","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"actress1","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line2","apFailureLabel":"line2"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line2"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line2","line":"ed_aa_79808_3p_2","UISpec":{"portraitRefKey":"actress1","portraitFromAP":"act2_1"},"nextEntryLabel":"flush2_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush2_1","line":"","nextEntryLabel":"act2_2","Results":[{"Type":"FlushAPReport","arguments":["act2_1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act2_2","options":[
+            {"option":"execute com_sex_oral_kiss_tongue a2","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"actress2","receiver":"owner","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3_1","options":[
+            {"option":"execute com_sex_P_missionary a1","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"actress1","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true}],"apSilent":true,"apSuccessLabel":"line3","apFailureLabel":"line3"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line3"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line3","line":"ed_aa_79808_3p_3","UISpec":{"portraitRefKey":"actress1","portraitFromAP":"act3_1"},"nextEntryLabel":"flush3_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush3_1","line":"","nextEntryLabel":"act3_2","Results":[{"Type":"FlushAPReport","arguments":["act3_1"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act3_2","options":[
+            {"option":"execute com_sex_P_missionary a2","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"actress2","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      },
+      {
+        "ID": "EraDuel_79809_prep",
+        "_comment": "JP 79809 L148-194. Pre-shoot interview (3-way aaPrepBranch: 0 age, 1 bust, 2 masturbation) followed by solo 晒しもの (150 -> 2 seg). No extra closing line invented.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79809"]},{"parameters":["appendStringEquals","duelTrigger","prep"]}]},
+        "TargetValidators": [
+          {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
+        ],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_aa_79809_open","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"dispatch"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"dispatch","options":[
+            {"option":"bust","self_chara_conditions":[{"parameters":["appendStringEquals","aaPrepBranch","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","q_bust"]}]},
+            {"option":"masturbation","self_chara_conditions":[{"parameters":["appendStringEquals","aaPrepBranch","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","q_mast"]}]},
+            {"option":"age","Results":[{"Type":"JumpToLabel","arguments":["","q_age"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"q_age","line":"ed_aa_79809_age","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"expose"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"q_bust","line":"ed_aa_79809_bust","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"expose"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"q_mast","line":"ed_aa_79809_mast","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"expose"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"expose","options":[
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"completed","apFailureLabel":"completed"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}
+          ]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
+        ]
+      }
+    ]
+  }
+}

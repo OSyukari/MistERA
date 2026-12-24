@@ -1512,9 +1512,12 @@ Debug.ReloadFieldEnd()";
                 Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported extra card: " + id);
                 for (int i = 0; i < n; i++) e.Add(id);
             }
-            if ((string)obj["ruleset"] == "NoRules") EraCatalogChecks.CheckMainDeck(m.Count, "EraGoblin");
-            else Assert.AreEqual(40, m.Count, "GoblinBiker main");
-            Assert.LessOrEqual(e.Count, 15, "extra <= 15");
+            if ((string)obj["ruleset"] == "NoRules") EraCatalogChecks.CheckPresetSize(m.Count, e.Count, "EraGoblin");
+            else
+            {
+                Assert.AreEqual(40, m.Count, "GoblinBiker main");
+                Assert.LessOrEqual(e.Count, 15, "extra <= 15");
+            }
             main = m.ToArray(); extra = e.ToArray();
         }
         ReadDeck(gb, out var gbMain, out var gbExtra);

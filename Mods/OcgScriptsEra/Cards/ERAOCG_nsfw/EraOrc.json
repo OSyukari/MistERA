@@ -1,0 +1,139 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOrc": {
+        "order": 364,
+        "data": [
+          {
+            "id": 39920,
+            "eraocgId": 39920,
+            "name": "Robust Club Orc",
+            "type": "Effect Monster",
+            "archetype": "Orc",
+            "tags": [
+              "Orc",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 2000,
+            "def": 0,
+            "eraGender": "Male",
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ② and ③ of this card's name once per turn.\n① Cannot attack unless your opponent controls a face-up female monster or has a female monster in their GY.\n② During your Main Phase: You can destroy 1 monster on the field, and if you do, inflict 1000 damage to your opponent. If your opponent controls a face-up female monster or has a female monster in their GY, this is a Quick Effect usable during either Main Phase.\n③ If this card is destroyed and sent to the GY: You can Special Summon 1 \"Orc\" monster from your Deck, except \"Robust Club Orc\".",
+            "abilities": []
+          },
+          {
+            "id": 39921,
+            "eraocgId": 39921,
+            "name": "Rock Wand Orc",
+            "type": "Effect Monster",
+            "archetype": "Orc",
+            "tags": [
+              "Orc",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 2200,
+            "def": 0,
+            "eraGender": "Male",
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ② and ③ of this card's name once per turn.\n① Cannot attack unless your opponent controls a face-up female monster or has a female monster in their GY.\n② During your Main Phase, if another \"Orc\" monster with a different name activated its effect this turn, or your opponent controls a face-up female monster or has a female monster in their GY: You can add 1 \"Orc\" Spell from your Deck to your hand, then destroy this card.\n③ If this card is destroyed and sent to the GY: You can Special Summon 1 \"Orc\" monster from your Deck, except \"Rock Wand Orc\".",
+            "abilities": []
+          },
+          {
+            "id": 39922,
+            "eraocgId": 39922,
+            "name": "Berserk Chopper Orc",
+            "type": "Effect Monster",
+            "archetype": "Orc",
+            "tags": [
+              "Orc",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 2400,
+            "def": 0,
+            "eraGender": "Male",
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "You can only use each of effects ② and ③ of this card's name once per turn.\n① Cannot attack unless your opponent controls a face-up female monster or has a female monster in their GY.\n② If this card battles a female monster, during damage calculation: You can double this card's ATK during that damage calculation only.\n③ During either Main Phase (Quick Effect): You can conduct damage calculation between this card and 1 other monster on either field.\n④ If this card is destroyed and sent to the GY: You can Special Summon 1 \"Orc\" monster from your Deck, except \"Berserk Chopper Orc\".",
+            "abilities": []
+          },
+          {
+            "id": 39923,
+            "eraocgId": 39923,
+            "name": "Slave-Armored Orc Warboss",
+            "type": "Synchro Monster",
+            "archetype": "Orc",
+            "tags": [
+              "Orc",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 3200,
+            "def": 0,
+            "eraGender": "Male",
+            "tuner": true,
+            "typeline": [
+              "Synchro",
+              "Tuner",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "1 \"Orc\" Tuner + 1+ female non-Tuner monsters\nYou can only use each of effects ② and ③ of this card's name once per turn.\n① While a face-up female monster is in either Monster Zone, this card in the Monster Zone is aroused unless equipped with a female monster.\n② If you control an \"Orc\" Tuner: You can reveal this card in your Extra Deck and Special Summon 1 female monster from your opponent's GY to your field, naked and in contact.\n③ During either Main Phase (Quick Effect): You can destroy 1 monster your opponent controls, then, if this card was aroused at activation, equip 1 card with the destroyed monster's name from your opponent's GY to this card. If this card would be destroyed by battle or card effect, you can send 1 card equipped by this effect to the GY instead.\n④ \"Orc\" monsters you control gain 300 ATK for each face-up female card on either field.",
+            "abilities": []
+          },
+          {
+            "id": 79895,
+            "eraocgId": 79895,
+            "name": "Orc Carnival",
+            "type": "Spell Card",
+            "archetype": "Orc",
+            "tags": [
+              "Orc",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can only use each effect of \"Orc Carnival\" once per turn.\n① If there is a monster on the field: Add 1 \"Orc\" monster from your Deck to your hand, or up to 2 if a face-up female monster is on the field. Then you can destroy 1 face-up monster on either field with ATK less than or equal to the total ATK of the monsters added.\n② If your \"Orc\" monster is destroyed during your opponent's turn: You can banish this card from your GY to Normal Summon 1 \"Orc\" monster from your hand without Tributing.",
+            "abilities": []
+          },
+          {
+            "id": 79896,
+            "eraocgId": 79896,
+            "name": "Orc Forward Base",
+            "type": "Spell Card",
+            "archetype": "Orc",
+            "tags": [
+              "Orc",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "You can only activate each of effects ①, ② and ④ of \"Orc Forward Base\" once per turn.\n① To activate this card, you must have an \"Orc\" monster you can add from your Deck to your hand. When activated, you can add 1 \"Orc\" monster from your Deck to your hand.\n② During your Main Phase, if your opponent controls a face-up female monster: You can Normal Summon 1 \"Orc\" monster from your hand without Tributing, whose name differs from every card in your Monster Zones and GY.\n③ If a female monster your opponent controls is destroyed: You can place 1 card with the same name from their GY face-up in your Spell & Trap Zone as a Seedbag, naked and in contact.\n④ During the End Phase: You can have the Orcs assault each face-up female Seedbag in your Spell & Trap Zone.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}
