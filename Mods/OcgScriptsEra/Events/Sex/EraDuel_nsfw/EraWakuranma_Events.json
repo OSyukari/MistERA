@@ -2667,7 +2667,7 @@
             "label": "start",
             "options": [
               {
-                "option": "stub com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_vore_sacrifice",
                 "apSegmentLines": [
                   "",
                   ""
@@ -2676,7 +2676,7 @@
                   {
                     "doer": "target",
                     "receiver": "none",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
@@ -2828,7 +2828,7 @@
             "label": "start",
             "options": [
               {
-                "option": "stub com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_vore_sacrifice",
                 "apSegmentLines": [
                   "",
                   ""
@@ -2837,7 +2837,7 @@
                   {
                     "doer": "target",
                     "receiver": "none",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
@@ -9665,7 +9665,7 @@
             "label": "start",
             "options": [
               {
-                "option": "stub com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_vore_sacrifice",
                 "apSegmentLines": [
                   "",
                   ""
@@ -9674,7 +9674,7 @@
                   {
                     "doer": "target",
                     "receiver": "none",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,

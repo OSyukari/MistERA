@@ -99,7 +99,10 @@
               "requireConscious": false
             },
             "req_Receivers": {
-              "BodyTags": ["vagina", "anus"],
+              "BodyTags": [
+                "vagina",
+                "anus"
+              ],
               "requireAction": false,
               "requireConscious": false
             }
@@ -120,7 +123,10 @@
                   "requireConscious": false
                 },
                 "req_Receivers": {
-                  "BodyTags": ["vagina", "anus"],
+                  "BodyTags": [
+                    "vagina",
+                    "anus"
+                  ],
                   "requireAction": false,
                   "requireConscious": false
                 }
@@ -2472,6 +2478,232 @@
         "portraitTags": [
           "portrait_lower"
         ]
+      },
+      {
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_tentacle_seedbed",
+        "action": 27,
+        "channels": "CVABM",
+        "toy": "eraduel_toy_dual",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "VA",
+        "strength": 2.5,
+        "pain": 6,
+        "abnormalExpID": "eraduel_tentacle_seedbed",
+        "abnormalExpDesc": "Tentacle seedbed captivity",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_tentacle_seedbed_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_living_part",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_tentacle_seedbed_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v",
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
+      },
+      {
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_vore_sacrifice",
+        "action": 28,
+        "channels": "CVABM",
+        "toy": "",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 4,
+        "abnormalExpID": "eraduel_vore_sacrifice",
+        "abnormalExpDesc": "Swallowed whole",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_vore_sacrifice_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_restraint_expose",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_vore_sacrifice_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c",
+          "com_category_b"
+        ],
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
+      },
+      {
+        "$type": "COM_EraDuelPair, Assembly-CSharp",
+        "ID": "com_sex_eraduel_paired_vore_sacrifice",
+        "channels": "CVABM",
+        "strength": 2.5,
+        "pain": 4,
+        "abnormalExpID": "eraduel_vore_sacrifice",
+        "abnormalExpDesc": "Swallowed whole",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_paired_vore_sacrifice_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "PairDistinct",
+        "kojoSourceID": "com_sex_eraduel_paired_living_part",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 1,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_paired_vore_sacrifice_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 1,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c",
+          "com_category_b"
+        ],
+        "portraitTags_Receiver": [
+          "restrained",
+          "portrait_lower"
+        ]
       }
     ]
   },
@@ -2518,7 +2750,10 @@
         "com_sex_birth_delivery_name": "分娩",
         "ed_birth_obj_roze_clone": "萝杰克隆体",
         "ed_birth_obj_seedbag": "幼兽",
-        "ed_birth_obj_goblin": "哥布林幼崽"
+        "ed_birth_obj_goblin": "哥布林幼崽",
+        "com_sex_eraduel_tentacle_seedbed_name": "苗床捕缚",
+        "com_sex_eraduel_vore_sacrifice_name": "丸吞捕食",
+        "com_sex_eraduel_paired_vore_sacrifice_name": "丸吞捕食"
       },
       "en-us": {
         "eraduel_toy_probe": "Stimulator",
@@ -2561,7 +2796,10 @@
         "com_sex_birth_delivery_name": "Delivery",
         "ed_birth_obj_roze_clone": "Roze clone",
         "ed_birth_obj_seedbag": "Spawn",
-        "ed_birth_obj_goblin": "Goblin spawn"
+        "ed_birth_obj_goblin": "Goblin spawn",
+        "com_sex_eraduel_tentacle_seedbed_name": "Seedbed captivity",
+        "com_sex_eraduel_vore_sacrifice_name": "Swallowed whole",
+        "com_sex_eraduel_paired_vore_sacrifice_name": "Swallowed whole"
       }
     }
   }

@@ -1,0 +1,170 @@
+{
+    "Skills":
+    {
+        "list":
+        [
+            {
+                "ID":"skill_firearm",
+                "tags":[],
+                "levels":
+                [
+                    {
+                        "DisplayName":"-"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_firearm", "operand":"gte", "value":10 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"1"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_firearm", "operand":"gte", "value":30 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"2"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_firearm", "operand":"gte", "value":90 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"3"
+                    }
+                ]
+            },
+            {
+                "ID":"skill_projectile",
+                "tags":[],
+                "levels":
+                [
+                    {
+                        "DisplayName":"-"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_projectile", "operand":"gte", "value":10 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"1"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_projectile", "operand":"gte", "value":30 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"2"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_projectile", "operand":"gte", "value":90 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"3"
+                    }
+                ]
+            },
+            {
+                "ID":"skill_melee",
+                "tags":[],
+                "levels":
+                [
+                    {
+                        "DisplayName":"-"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_melee", "operand":"gte", "value":10 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"1"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_melee", "operand":"gte", "value":30 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"2"
+                    },
+                    {
+                        "requirements":{
+                            "$type":"CharaSkill+RequireAll, Assembly-CSharp",
+                            "entries":[
+                                {
+                                    "requireExperiences": [{ "experienceID":"experience_melee", "operand":"gte", "value":90 }]
+                                }
+                            ]
+                        },
+                        "stat_modifiers":[],
+                        "DisplayName":"3"
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary":
+    {
+        "Entries":
+        {
+            "zh-cn":
+            {
+                "skill_firearm": "枪械",
+                "skill_firearm_tooltip": "适用范围：手枪，步枪",
+                "skill_projectile": "投射",
+                "skill_projectile_tooltip": "适用范围：弓，弩，投石索",
+                "skill_melee": "近身格斗",
+                "skill_melee_tooltip": "适用范围：徒手攻击，擒抱，减轻近战伤害"
+            },
+            "en-us":
+            {
+                "skill_firearm": "Firearms",
+                "skill_firearm_tooltip": "Applies to: Handguns, Rifles",
+                "skill_projectile": "Projectiles",
+                "skill_projectile_tooltip": "Applies to: Bows, Crossbows, Slings",
+                "skill_melee": "Close Combat",
+                "skill_melee_tooltip": "Applies to: Unarmed Attacks, Grappling, Reducing Melee Damage"
+            }
+        }
+    }
+}

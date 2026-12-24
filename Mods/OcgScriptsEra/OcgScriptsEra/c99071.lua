@@ -48,10 +48,12 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		oc:RegisterEffect(e1)
 	end
 	Era.Wakuranma.AddFromCard(oc,wc)
-	if Era.Gender(oc)==ERA_GENDER_FEMALE then
-		Era.Trigger(e:GetHandler(),"lure_f",oc,0,wc,tp)
-	elseif Era.HasPenis(oc) then
-		Era.Trigger(e:GetHandler(),"lure_m",oc,0,wc,tp)
+	if oc:GetCode()~=wc:GetCode() then
+		if Era.Gender(oc)==ERA_GENDER_FEMALE then
+			Era.Trigger(e:GetHandler(),"lure_f",oc,0,wc,tp)
+		elseif Era.HasPenis(oc) then
+			Era.Trigger(e:GetHandler(),"lure_m",oc,0,wc,tp)
+		end
 	end
 end
 function s.gyop(e,tp,eg,ep,ev,re,r,rp)
@@ -68,10 +70,12 @@ function s.gyop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetValue(1)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 		wc:RegisterEffect(e1)
-		if Era.Gender(oc)==ERA_GENDER_FEMALE then
-			Era.Trigger(e:GetHandler(),"wall_f",oc,0,wc,tp)
-		elseif Era.HasPenis(oc) then
-			Era.Trigger(e:GetHandler(),"wall_m",oc,0,wc,tp)
+		if oc:GetCode()~=wc:GetCode() then
+			if Era.Gender(oc)==ERA_GENDER_FEMALE then
+				Era.Trigger(e:GetHandler(),"wall_f",oc,0,wc,tp)
+			elseif Era.HasPenis(oc) then
+				Era.Trigger(e:GetHandler(),"wall_m",oc,0,wc,tp)
+			end
 		end
 	end
 end

@@ -191,10 +191,13 @@ namespace MistEraAutomation
                     case "menu":
                         if (!Fixture.Ready) throw new InvalidOperationException("Load a settled fixture first");
                         string path = arg == "Shower" ? "Tools/Interactions/Check Shower Runtime" :
+                            arg == "BoardCombat" ? "Tools/Combat/Check New Combat" :
+                            arg == "BoardSimulation" ? "Tools/Combat/Open Combat Simulation" :
+                            arg == "BoardCanvas" ? "Tools/Combat/Check Combat Canvas" :
                             arg == "Recreation" ? "Tools/Recreation/Check Daily Main Type" : throw new ArgumentException("Unknown check");
                         bool complete = false;
                         void Observe(string message,string stack,LogType type) {
-                            if (type == LogType.Log && message.StartsWith(arg == "Shower" ? "Shower runtime checks passed:" : "Daily recreation main-type checks passed.")) complete=true;
+                            if (type == LogType.Log && message.StartsWith(arg == "Shower" ? "Shower runtime checks passed:" : arg == "BoardCombat" ? "New combat checks passed:" : arg == "BoardSimulation" ? "Combat simulation opened:" : arg == "BoardCanvas" ? "Combat canvas checks passed:" : "Daily recreation main-type checks passed.")) complete=true;
                         }
                         int baseline = errors;
                         Application.logMessageReceived += Observe;

@@ -1,0 +1,41 @@
+{
+    "_comment":"New combat: sequences enemies pick from, besides the CombatActionPresets. Picked only if a dry run reaches the goal. See Docs/Combat/Plan_EnemyAI.md",
+    "BoardCombat":{
+        "sets":[
+            { "ID":"set_lunge_evading", "steps":[ { "action":"base_evade" }, { "action":"simple_thrust_heavy_forward" } ] },
+            { "ID":"set_slash_and_back_off", "steps":[ { "action":"simple_swing_horizontal_light", "hold":{ "Max":true, "Chance":0.5 } }, { "action":"move_base_backward" } ] },
+            { "ID":"set_back_off_aim_shoot", "steps":[ { "action":"move_base_backward" }, { "action":"weapon_ranged_aiming" }, { "action":"weapon_ranged_projectile_attack" } ] },
+            { "ID":"set_back_off_evading", "goal":"away", "steps":[ { "action":"move_base_backward" }, { "action":"base_evade" } ] },
+            { "ID":"set_reposition_aim", "goal":"range", "steps":[ { "action":"move_keep_range" }, { "action":"weapon_ranged_aiming" } ] },
+            { "ID":"set_advance", "goal":"close", "steps":[ { "action":"move_base_forward" }, { "action":"move_base_forward" } ] },
+            { "ID":"set_advance_evading", "goal":"close", "steps":[ { "action":"move_base_forward" }, { "action":"base_evade" } ] },
+            { "ID":"set_dash_evading", "goal":"close", "steps":[ { "action":"move_run" }, { "action":"base_evade" } ] },
+            { "ID":"set_aim_shoot", "steps":[ { "action":"weapon_ranged_aiming", "hold":{ "By":2, "IfFree":true, "Chance":0.5 } }, { "action":"firearm_attack_standardbullet" } ] },
+            { "ID":"set_draw_advance", "goal":"arm", "steps":[ { "action":"move_base_forward" }, { "action":"base_evade", "weaponTag":"melee", "takeFirst":true } ] },
+            { "ID":"set_draw_slash", "steps":[ { "action":"weapon_take", "weaponTag":"melee" }, { "action":"simple_swing_horizontal_light" } ] },
+            { "ID":"set_draw_charge", "listed":true, "steps":[ { "action":"move_base_forward" }, { "action":"simple_swing_horizontal_light", "weaponTag":"melee", "takeFirst":true } ] },
+            { "ID":"set_dash_lunge", "listed":true, "steps":[ { "action":"move_run" }, { "action":"simple_thrust_heavy_forward" } ] },
+            { "ID":"set_stow_reload", "goal":"load", "steps":[ { "action":"weapon_stow", "weaponTag":"melee" }, { "action":"weapon_reload" } ] },
+            { "ID":"set_charge", "chargerOnly":true, "steps":[ { "action":"charge_prepare" }, { "action":"charge_attack" } ] },
+            { "ID":"set_grapple", "listed":true, "steps":[ { "action":"grapple" }, { "action":"grapple" } ] },
+            { "ID":"set_fists", "listed":true, "steps":[ { "action":"fist_strike" }, { "action":"fist_strike" } ] },
+            { "ID":"set_grab_hit", "listed":true, "steps":[ { "action":"grapple" }, { "action":"simple_swing_horizontal_light" } ] },
+            { "ID":"set_hold_hit", "listed":true, "steps":[ { "action":"simple_swing_horizontal_light" }, { "action":"simple_swing_horizontal_light" } ] },
+            { "ID":"set_advance_grapple", "listed":true, "steps":[ { "action":"move_base_forward" }, { "action":"grapple" } ] },
+            { "ID":"set_dash_grapple", "listed":true, "steps":[ { "action":"move_run" }, { "action":"grapple" } ] },
+            { "ID":"set_bite", "listed":true, "steps":[ { "action":"animal_bite" }, { "action":"animal_bite" } ] },
+            { "ID":"set_dash_bite", "listed":true, "steps":[ { "action":"move_run" }, { "action":"animal_bite" } ] },
+            { "ID":"set_gore", "listed":true, "steps":[ { "action":"animal_gore" }, { "action":"animal_gore" } ] },
+            { "ID":"set_advance_gore", "listed":true, "steps":[ { "action":"move_base_forward" }, { "action":"animal_gore" } ] },
+            { "ID":"set_dash_gore", "listed":true, "steps":[ { "action":"move_run" }, { "action":"animal_gore" } ] },
+            { "ID":"set_shoot_reload", "listed":true, "steps":[ { "action":"firearm_attack_standardbullet" }, { "action":"weapon_reload", "weaponTag":"firearm" } ] },
+            { "ID":"set_reload_aim", "goal":"load", "listed":true, "steps":[ { "action":"weapon_reload", "weaponTag":"firearm" }, { "action":"weapon_ranged_aiming" } ] },
+            { "ID":"set_draw_gun", "goal":"arm", "listed":true, "steps":[ { "action":"weapon_take", "weaponTag":"firearm" }, { "action":"weapon_ranged_aiming" } ] },
+            { "ID":"set_gun_position", "goal":"range", "listed":true, "steps":[ { "action":"move_keep_range" }, { "action":"weapon_ranged_aiming" } ] },
+            { "ID":"set_wait", "goal":"wait", "listed":true, "steps":[ { "action":"base_evade" }, { "action":"base_observe" } ] },
+
+            { "_comment":"animals with claws only, such as bears", "ID":"set_claw", "steps":[ { "action":"animal_clawstrike" }, { "action":"animal_clawstrike" } ] },
+            { "ID":"set_dash_claw", "steps":[ { "action":"move_run" }, { "action":"animal_clawstrike" } ] }
+        ]
+    }
+}

@@ -7,7 +7,7 @@
     "ID":"block_horizontal",
     "tags":["guard"], 
     "speedMod":2, "PostureMod":2,
-    "redirectKeyword":["horizontal"],
+    "redirectKeyword":["horizontal"], "board":{ "exclude":true },
     "itemRequirement":{ "requireTags":["melee"] }
 },                                             
 {
@@ -16,7 +16,7 @@
     "ID":"block_vertical",
     "tags":["guard"], 
     "speedMod":2, "PostureMod":2,
-    "redirectKeyword":["vertical_up"],
+    "redirectKeyword":["vertical_up"], "board":{ "exclude":true },
     "itemRequirement":{ "requireTags":["melee"] }
 },                                             
 {
@@ -25,7 +25,7 @@
     "ID":"block_thrust",
     "tags":["guard"], 
     "speedMod":2, "PostureMod":2,
-    "redirectKeyword":["thrust"],
+    "redirectKeyword":["thrust"], "board":{ "exclude":true },
     "itemRequirement":{ "requireTags":["melee"] }
 }
         ]

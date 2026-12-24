@@ -414,10 +414,12 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
         // Verify 39755 intensity branching (300 -> 4/12 vs 100 -> 2/6) and 39753 two-line preservation.
         var n39755 = events["EraDuel_39755_slime_seedbed"]["events"].ToDictionary(n => (string)n["label"]);
         Assert.IsEmpty((string)n39755["start"]["line"]);
-        Assert.AreEqual(4, n39755["resolve_300"]["options"][1]["apSegmentLines"].Count());
-        Assert.AreEqual(12, (int)n39755["resolve_300"]["options"][1]["apPreviews"][0]["repeat"]);
-        Assert.AreEqual(2, n39755["resolve_100"]["options"][1]["apSegmentLines"].Count());
-        Assert.AreEqual(6, (int)n39755["resolve_100"]["options"][1]["apPreviews"][0]["repeat"]);
+        Assert.AreEqual("com_sex_eraduel_tentacle_seedbed", (string)n39755["resolve_300"]["options"][0]["apPreviews"][0]["com"]);
+        Assert.AreEqual(4, n39755["resolve_300"]["options"][0]["apSegmentLines"].Count());
+        Assert.AreEqual(12, (int)n39755["resolve_300"]["options"][0]["apPreviews"][0]["repeat"]);
+        Assert.AreEqual("com_sex_eraduel_tentacle_seedbed", (string)n39755["resolve_100"]["options"][0]["apPreviews"][0]["com"]);
+        Assert.AreEqual(2, n39755["resolve_100"]["options"][0]["apSegmentLines"].Count());
+        Assert.AreEqual(6, (int)n39755["resolve_100"]["options"][0]["apPreviews"][0]["repeat"]);
         StringAssert.Contains("\n", zh["ed_39753_slime_seedbed_L207"]);
         StringAssert.Contains("\n", en["ed_39753_slime_seedbed_L207"]);
         CollectionAssert.AreEquivalent(referencedKeys, zh.Keys, "No unreferenced Slime loc keys");

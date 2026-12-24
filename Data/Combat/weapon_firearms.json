@@ -12,6 +12,7 @@
                     {
                         "Mass":5,
                         "Balance":-2,
+                        "magazine":4, "skill":"firearm", "skillLevel":1, "skillPenalty":-1,
                         "DamageTypes":
                         {
                             "Gunshot":   {"targetDamageTypes":["Pierce"],"convertRatio":0.7}
@@ -32,6 +33,7 @@
                     {
                         "Mass":8,
                         "Balance":-4,
+                        "hands":2, "magazine":1, "shotRange":3, "closest":1, "skill":"firearm", "skillLevel":2, "skillPenalty":-1,
                         "DamageTypes":
                         {
                             "Gunshot":   {"targetDamageTypes":["Pierce"],"convertRatio":1}
@@ -50,6 +52,7 @@
 {
     "$type":"CombatAction_Attack, Assembly-CSharp",
     "ID":"firearm_attack_standardbullet",
+    "board":{ "range":2 },
     "tracking":0, "range":1,
     "tags":["handgun"], "strength":10, "moveType":"Gunshot",
     "extraMods":{
@@ -64,6 +67,7 @@
 {
     "$type":"CombatAction_Attack, Assembly-CSharp",
     "ID":"firearm_execution_headshot",
+    "board":{ "range":2, "headshot":true },
     "tracking":-10, "range":1,
     "tags":["handgun"], "strength":20, "moveType":"Gunshot",
     "extraMods":{

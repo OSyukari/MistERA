@@ -19,6 +19,7 @@
         ]
     },
     "Template": {
+      "actorKeyword": ["maddened"],
       "Appearance": "Male",
       "BodyType": "Default",
       "stat_STR": 10,

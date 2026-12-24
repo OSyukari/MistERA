@@ -1,0 +1,69 @@
+{
+    "humanoid_Races":
+    {
+        "list": [
+            {
+                "ID": "creature_beastRace_boar",
+                "_comment":"Pig with tusks. RaceType mount: can carry a rider in combat (Docs/Combat/Plan_Charge.md)",
+                "bodyPartRoot":"head_beast_boar_base",
+                "addStatsKeyword":["hp","mp","energy","stamina","hunger","sleep","lust","physical"],
+                "needs":[
+                    {
+                        "ID":"food",
+                        "displayName":"food need",
+                        "tooltip":"tooltip",
+                        "statusDebuffID": "chara_status_malnourished",
+                        "consumeItemByTag": "food_meal",
+                        "requiresStatKeyword": "hunger",
+                        "overwritesNeedsIDs": []
+                    }
+                ],
+                "RaceType":["animal", "pig", "boar", "mount"],
+                "defaultTraits":["trait_Morality_instinct"]
+            }
+        ]
+    },
+    "BodyPartBases":
+    {
+        "BodyPart_Base":
+        [
+            {
+                "id": "head_beast_boar_base",
+                "displayName":"%%bodyPart_base_head%%",
+                "tooltip":"An {0}'s head.",
+                "AvailableSlots":["Hair", "Face", "Eyes"],
+                "childID":["body_beast_pig_base"],
+                "internalID":["mouth_beast_pig_base"],
+                "tags":["head","tusk"],
+                "traceSlots":["Face"],
+                "sortOrder":0,
+                "NaturalWeapon":{
+                    "Mass":10,
+                    "DamageTypes":
+                    {
+                        "Impact":   {"targetDamageTypes":["Pierce"],"convertRatio":1}
+                    }
+                },
+                "NaturalDefense":
+                {
+                    "integrity":4,
+                    "armorLayers": [ { "applyToDamageTypes":["Blunt","Slash"], "damageReductionValue":1 } ]
+                }
+            }
+        ]
+    },
+    "Dictionary":
+    {
+        "Entries":
+        {
+            "zh-cn":
+            {
+"creature_beastRace_boar":"野猪"
+            },
+            "en-us":
+            {
+"creature_beastRace_boar":"Boar"
+            }
+        }
+    }
+}

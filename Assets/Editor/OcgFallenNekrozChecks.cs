@@ -61,7 +61,7 @@ local function ex(id,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_EXTRA,0,P
     static Func<OcgPrompt, OcgReply> Activate(uint code) => p =>
     {
         int i = p.Activatable.FindIndex(a => a.Card.Code == code);
-        Assert.GreaterOrEqual(i, 0, "Activation " + code);
+        Assert.GreaterOrEqual(i, 0, $"Activation {code} (kind={p.Kind}, avail=[{string.Join(",", p.Activatable.Select(a => a.Card.Code))}])");
         return p.Activate(i);
     };
 
@@ -297,10 +297,10 @@ assert(em:IsHasEffect(EFFECT_INDESTRUCTABLE_EFFECT), '79797 ③ should grant eff
     [Test]
     public void NightServiceRiteGYBoostsEquippedFemaleAndTriggersNightEvent()
     {
-        // 79797 equips 39952 to 39950 -> Battle Phase -> 39950 declares attack -> 79798 in GY chains on attack declaration, banishes self, +500 ATK (1 Ritual in SZone) + duel:79798:night
+        // 79797 equips 39952 to 39950 (yes:false so discarded 39951 doesn't recover 79798 from GY) -> Battle Phase -> 79798 in GY activates, banishes self, +500 ATK + duel:79798:night -> 39950 attacks directly for 3100
         var b = Play("f(79797) m(39950,0) h(39951) d(39952) g(79798)",
-            new Func<OcgPrompt, OcgReply>[] { Activate(79797), BattlePhase, p => p.Attack(0) },
-            trigger: 79798,
+            new Func<OcgPrompt, OcgReply>[] { Activate(79797), BattlePhase, Activate(79798), p => p.Attack(0) },
+            yes: false,
             notices: new[] { "duel:79798:night" },
             verify: @"
 local em=Duel.GetMatchingGroup(Card.IsCode,0,LOCATION_MZONE,0,nil,39950):GetFirst()

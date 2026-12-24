@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The combat engine of the game in a web page, without Unity. See README.md -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Engine>../../Assets/Scripts/Combat/Board</Engine>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="Program.cs;GameData.cs;WebFight.cs;Checks.cs" />
+    <!-- the engine itself, not a copy. LangVersion 9 above is what Unity compiles it with -->
+    <Compile Include="$(Engine)/*.cs" Link="Engine/%(Filename)%(Extension)" />
+    <Watch Include="Web/**;party.json" />
+  </ItemGroup>
+</Project>

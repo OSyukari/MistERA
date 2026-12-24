@@ -3836,7 +3836,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_vore_sacrifice",
                 "apSegmentLines": [
                   ""
                 ],
@@ -3844,34 +3844,8 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 1,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "fallback com_sex_eraduel_restraint_expose",
-                "apSegmentLines": [
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
-                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,

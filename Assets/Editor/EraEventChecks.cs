@@ -5199,8 +5199,8 @@ public class EraEventChecks
             if (id == "EraDuel_59567_capture")
             {
                 Assert.AreEqual("duelMaster", MapEventRefScopes(ev)["master"]);
-                Assert.AreEqual("com_eraduel_vore_sacrifice", (string)pair["com"]);
-                Assert.AreEqual("com_sex_eraduel_restraint_expose", (string)options[1]["apPreviews"][0]["com"]);
+                Assert.AreEqual("com_sex_eraduel_paired_vore_sacrifice", (string)pair["com"]);
+                Assert.AreEqual("com_sex_eraduel_vore_sacrifice", (string)options[1]["apPreviews"][0]["com"]);
                 Assert.AreEqual("both", (string)options[1]["self_chara_conditions"][0]["parameters"][2]);
             }
             if (id != "EraDuel_59566_capture" && id != "EraDuel_59568_capture") continue;

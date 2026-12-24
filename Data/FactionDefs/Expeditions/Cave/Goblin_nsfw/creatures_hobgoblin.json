@@ -22,6 +22,7 @@
         ]
     },
     "Template":{
+        "actorKeyword": ["hobgoblin"],
         "Appearance": "Male",
         "BodyType": "Default",
         "stat_STR": 21,

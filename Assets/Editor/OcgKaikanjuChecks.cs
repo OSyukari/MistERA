@@ -188,7 +188,7 @@ public sealed class OcgKaikanjuChecks : OcgConvertedCardFixture
             foreach (var pf in portraitFromApLabels)
                 Assert.IsTrue(silentLabels.Contains(pf), $"{id} portraitFromAP {pf} not apSilent");
         }
-        CollectionAssert.AreEquivalent(new[] { "com_eraduel_vore_sacrifice", "com_eraduel_semen_shower" }, stubs);
+        CollectionAssert.AreEquivalent(new[] { "com_eraduel_semen_shower" }, stubs);
         Assert.AreEqual(139, forcedCount);
         Assert.AreEqual(18, hypnotisedCount);
         Assert.AreEqual(119, silentBranches);

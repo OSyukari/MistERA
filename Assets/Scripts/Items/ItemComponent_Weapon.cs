@@ -32,6 +32,21 @@ public class ItemComponentTemplate_Weapon
     }
 
     public string ExecutionMove = "";
+
+    // only read by the new combat, see BoardLibrary and BoardWeapon
+    /// <summary>Hands needed to use it</summary>
+    public int hands = 1;
+    /// <summary>Shots before reloading, 0 = never needs to</summary>
+    public int magazine = 0;
+    /// <summary>Range of its shots in columns, 0 = as the action says</summary>
+    public int shotRange = 0;
+    /// <summary>Nearest column it can shoot at</summary>
+    public int closest = 0;
+    /// <summary>Skill it is handled with: firearm, projectile (skill_firearm, skill_projectile)</summary>
+    public string skill = "";
+    public int skillLevel = 0;
+    /// <summary>Tracking per missing skill level, negative</summary>
+    public float skillPenalty = 0f;
 }
 
 

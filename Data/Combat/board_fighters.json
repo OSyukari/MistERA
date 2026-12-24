@@ -1,0 +1,62 @@
+{
+    "_comment":"New combat: how kinds of characters fight, matched by race and template tags and by carried weapons. Every matching entry applies",
+    "BoardCombat":{
+        "fighters":[
+            {
+                "requireTags":["goblin"], "excludeTags":["hobgoblin"],
+                "traits":["Coward","Clever","Grabber","NightEyes"],
+                "skills":{ "projectile":1 },
+                "naturalHits":[ { "ID":"animal_bite", "Damage":3, "Type":"Pierce" } ]
+            },
+            {
+                "requireTags":["goblin"], "requireWeaponTags":["melee"],
+                "traits":["Swarm"]
+            },
+            {
+                "requireTags":["hobgoblin"],
+                "traits":["Elite","Clever","Grabber","Wrestler","NightEyes","Charger"],
+                "naturalHits":[ { "ID":"animal_bite", "Damage":5, "Type":"Pierce" } ]
+            },
+            {
+                "requireTags":["animal"],
+                "traits":["Animal"], "speed":4
+            },
+            {
+                "requireTags":["dog"],
+                "traits":["NightEyes","Charger"],
+                "naturalHits":[ { "ID":"animal_clawstrike", "Damage":2.5, "Type":"Slash" } ],
+                "moveset":["set_bite","set_dash_bite","set_charge","set_advance","set_advance_evading","set_dash_evading"]
+            },
+            {
+                "_comment":"one of the goblins: same traits, but tusks instead of hands",
+                "requireTags":["boar"],
+                "traits":["Swarm","Coward","NightEyes","Charger"],
+                "moveset":["set_gore","set_advance_gore","set_dash_gore","set_charge","set_advance","set_advance_evading","set_dash_evading"]
+            },
+            {
+                "requireTags":["mount"],
+                "traits":["Mount"],
+                "mountedHits":[ { "ID":"animal_gore", "Damage":5, "Type":"Pierce" } ]
+            },
+            {
+                "requireTags":["maddened"],
+                "traits":["Gunner"],
+                "skills":{ "projectile":1 }
+            },
+            {
+                "requireTags":["maddened"], "requireWeaponTags":["cutlass"],
+                "moveset":["preset_simple_slash_forward","preset_simple_slash_forward_followup","preset_simple_thrust_2hit_forward","preset_simple_slash_2hit_followup_Combo","preset_simple_slash_4hitCombo","preset_simple_thrust_1hit","set_lunge_evading","set_advance_evading","set_dash_evading","set_aim_shoot","set_dash_lunge","set_draw_charge","set_draw_advance","set_draw_slash","set_stow_reload"],
+                "rhythm":["hit","hit","load"]
+            },
+            {
+                "requireTags":["maddened"], "requireWeaponTags":["cleaver"],
+                "moveset":["preset_simple_slash_forward","preset_simple_slash_forward_followup","preset_simple_slash_2hit_followup_Combo","preset_simple_slash_4hitCombo","set_advance","set_aim_shoot","set_dash_lunge","set_draw_charge","set_draw_advance","set_draw_slash"]
+            },
+            {
+                "requireTags":["maddened"], "requireWeaponTags":["scythe"],
+                "moveset":["preset_simple_slash_forward_light","preset_simple_slash_forward","preset_simple_slash_4hitCombo","set_slash_and_back_off","set_back_off_evading","set_advance","set_advance_evading","set_aim_shoot","set_dash_lunge","set_draw_charge","set_draw_advance","set_draw_slash"],
+                "rhythm":["hit","away"]
+            }
+        ]
+    }
+}

@@ -302,8 +302,7 @@ m(14558127,0,1)
             var extra = new List<uint>();
             foreach (var e in json["extra"])
                 for (int i = 0; i < (int)e["copies"]; i++) extra.Add((uint)e["id"]);
-            Assert.AreEqual(40, main.Count);
-            Assert.AreEqual(12, extra.Count);
+            EraCatalogChecks.CheckPresetSize(main.Count, extra.Count, "EraClimaxMagic");
             using var duel = OcgDuel.Create(59833);
             duel.SetPlayer(0, 8000, 5, 1);
             duel.SetPlayer(1, 8000, 5, 1);

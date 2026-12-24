@@ -8,6 +8,9 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
 {
     public List<string> combatSimTargets = new List<string>();
     public List<string> randomWeaponLists = new List<string>();
+    /// <summary>Which combat to use and the settings of the new one</summary>
+    public initScript_BoardSimulation options;
+    public scr_Canvas_BoardCombat prefab_boardCombat;
 
     TeamComposition teamA = null;
     TeamComposition teamB = null;
@@ -44,8 +47,9 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
 
         }
 
+        options.Initialize(this, RegisterBtn, () => scr_System_Serializer.current.MasterList.Encounters.GetByID(combatSimTargets[CurrentDummy]).field);
         SetCombatSimTargets(0);
-        
+
         Utility.DestroyAllChildrenFrom( playerTeamList);
 
         foreach(var actorRef in teamA.Actors)
@@ -62,7 +66,11 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
         if (teamA.support != team) teamA.support.Remove(charaRef);
 
         team.Add(charaRef);
+        teamA.NotifyAddActor(); // the list of everyone starts with the frontline
     }
+
+    /// <summary>After the number of enemies was changed</summary>
+    public void RefreshEnemies() { SetCombatSimTargets(CurrentDummy); }
 
     public scr_teamComp prefab_line;
 
@@ -141,6 +149,7 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
     public override void ValidateAll()
     {
         base.ValidateAll();
+        if (teamB != null) options.Refresh();
     }
 
 
@@ -246,8 +255,21 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
                 }
             }
             
-            scr_System_CampaignManager.current.StartCombat(parent.teamA, parent.teamB, "exp_event_Utnapishtim_combat_training_end", "exp_event_Utnapishtim_combat_training_end", "exp_event_Utnapishtim_combat_training_end");
-            scr_System_SceneManager.current.UnloadLastCanvasFromScene();
+            const string endEvent = "exp_event_Utnapishtim_combat_training_end";
+            if (!parent.options.UseNewCombat)
+            {
+                scr_System_CampaignManager.current.StartCombat(parent.teamA, parent.teamB, endEvent, endEvent, endEvent);
+                scr_System_SceneManager.current.UnloadLastCanvasFromScene();
+                return;
+            }
+            var combat = parent.combatManager;
+            combat.StartCombat(parent.teamA, parent.teamB, endEvent, endEvent, endEvent, forcePlayerInstance: true, newCombat: true,
+                fieldID: scr_System_Serializer.current.MasterList.Encounters.GetByID(parent.combatSimTargets[parent.CurrentDummy]).field, simulation: parent.options.Settings.Copy());
+            var fight = combat.PlayerBoardFight;
+            if (fight == null) return;
+            var canvas = scr_System_SceneManager.current.LoadCanvasIntoScene(parent.prefab_boardCombat.GetComponent<RectTransform>(), parent.transform.parent as RectTransform).GetComponent<scr_Canvas_BoardCombat>();
+            canvas.InitializeWithArgument(fight);
+            scr_System_SceneManager.current.UnloadLastCanvasFromScene(typeof(menu_combatSim));
         }
     }
 
@@ -271,7 +293,9 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
         teamB.Clear();
         var team = scr_System_Serializer.current.MasterList.Encounters.GetByID(nextTarget);
         var tooltips = new List<string>();  
-        foreach(var name in team.frontline)
+        var frontline = new List<string>(team.frontline);
+        for (int i = 0; i < options.ExtraEnemies && team.frontline.Count > 0; i++) frontline.Add(team.frontline[i % team.frontline.Count]);
+        foreach(var name in frontline)
         {
             var chara = scr_System_CampaignManager.current.Combat.GetCombatDummy(name, teamB.ActorRefs);
             if (chara == null) continue;

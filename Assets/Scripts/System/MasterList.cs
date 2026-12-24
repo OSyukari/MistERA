@@ -62,6 +62,7 @@ public class MasterList
                 // NPC sex act sequences (Docs/Sex/Plan_SexActSelection.md) - appended: merge pairs lists by position
                 list.Add(SexBehaviors);
                 list.Add(Cards);
+                list.Add(BoardCombat);
             }
             return list;
         }
@@ -93,6 +94,8 @@ public class MasterList
 
     public Index_CombatActions CombatActions = new Index_CombatActions();
     public Index_CombatActionPresets CombatActionPresets = new Index_CombatActionPresets();
+    /// <summary>The new combat (Docs/Combat/Plan_UnityPort.md)</summary>
+    public Index_BoardCombat BoardCombat = new Index_BoardCombat();
     //public Index_CharGenTemplates CharGenTemplates = new Index_CharGenTemplates();
     public Index_EncounterGen Encounters = new Index_EncounterGen();
     //public Index_ExperienceInitializer ExperienceInitializers = new Index_ExperienceInitializer();

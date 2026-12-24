@@ -12,6 +12,10 @@ public class TeamTemplate
     public List<string> frontline = new List<string>();
     public List<string> support = new List<string>();
     /// <summary>
+    /// Battlefield of the new combat, see Index_BoardCombat.fields. Empty = open ground
+    /// </summary>
+    public string field = "";
+    /// <summary>
     /// this will only be used when generating actual encounter in a team
     /// </summary>
     public List<ItemEntry> inventory = new List<ItemEntry>();
@@ -98,32 +102,55 @@ public class CombatManager
         return _playerInstance;
     } }
 
+    /// <summary>Fights of the new combat (Docs/Combat/Plan_UnityPort.md)</summary>
+    [JsonProperty]
+    protected List<BoardFight> boardFights = new List<BoardFight>();
+
+    /// <summary>The player's running fight in the new combat, null if there is none</summary>
+    [JsonIgnore]
+    public BoardFight PlayerBoardFight
+    {
+        get
+        {
+            foreach (var f in boardFights) if (f.isPlayerInstance && f.Ongoing) return f;
+            return null;
+        }
+    }
+
     public void NotifyCombatEnd(CombatInstance instance)
     {
         activeInstances.Remove(instance);
         if (_playerInstance == instance) _playerInstance = null;
+        AfterCombat(instance.Result, instance.CombatEndEventID, instance.isPlayerInstance, instance.teamA, instance.teamB, instance.sourceEV);
+    }
+    public void NotifyCombatEnd(BoardFight fight)
+    {
+        boardFights.Remove(fight);
+        AfterCombat(fight.Result, fight.CombatEndEventID, fight.isPlayerInstance, fight.teamA, fight.teamB, fight.sourceEV);
+    }
 
-        if (instance.sourceEV != null && instance.sourceEV.FunctionCalls.ContainsKey("AddEventMessagePostResolve"))
+    void AfterCombat(CombatResult result, string endEVID, bool isPlayerInstance, TeamComposition teamA, TeamComposition teamB, EventInstance sourceEV)
+    {
+        if (sourceEV != null && sourceEV.FunctionCalls.ContainsKey("AddEventMessagePostResolve"))
         {
-            var resultString = LocalizeDictionary.QueryThenParse($"exp_event_combat_{instance.Result}");
-            instance.sourceEV.AppendStrings.Add("AddEventMessagePostResolve", new List<string>() { resultString });
-            foreach(var func in instance.sourceEV.FunctionCalls["AddEventMessagePostResolve"])
+            var resultString = LocalizeDictionary.QueryThenParse($"exp_event_combat_{result}");
+            sourceEV.AppendStrings.Add("AddEventMessagePostResolve", new List<string>() { resultString });
+            foreach(var func in sourceEV.FunctionCalls["AddEventMessagePostResolve"])
             {
                 func.Invoke();
             }
         }
 
 
-        var endEVID = instance.CombatEndEventID;
         if (endEVID != "")
         {
             var CombatEndEv = new EventInstance(null, endEVID, "", 50, false);
-            List<Character_Trainable> Aparty = new List<Character_Trainable>(instance.teamA.Actors), Bparty = new List<Character_Trainable>(instance.teamB.Actors);
-            CombatEndEv.Self = instance.isPlayerInstance ? scr_System_CampaignManager.current.Player : null;
+            List<Character_Trainable> Aparty = new List<Character_Trainable>(teamA.Actors), Bparty = new List<Character_Trainable>(teamB.Actors);
+            CombatEndEv.Self = isPlayerInstance ? scr_System_CampaignManager.current.Player : null;
 
-            if (instance.sourceEV != null)
+            if (sourceEV != null)
             {
-                CombatEndEv.Targets = instance.sourceEV.Targets;
+                CombatEndEv.Targets = sourceEV.Targets;
             }
             else
             {
@@ -143,6 +170,7 @@ public class CombatManager
         {
             if (instance.hasActor(charaRef)) return true;
         }
+        foreach (var fight in boardFights) if (fight.hasActor(charaRef)) return true;
         return false;
     }
 
@@ -217,7 +245,11 @@ public class CombatManager
 
     }
 
-    public void StartCombat(TeamComposition teamA, TeamComposition teamB, string victoryEvID, string drawEvID, string defeatEvID, EventInstance source = null, bool forcePlayerInstance = false)
+    /// <summary>
+    /// newCombat: use the new combat on this field. The player's fight waits in PlayerBoardFight for whoever started it to open its canvas
+    /// (scr_Canvas_BoardCombat), any other plays itself to the end. simulation: only from the combat simulation
+    /// </summary>
+    public void StartCombat(TeamComposition teamA, TeamComposition teamB, string victoryEvID, string drawEvID, string defeatEvID, EventInstance source = null, bool forcePlayerInstance = false, bool newCombat = false, string fieldID = "", BoardSimulation simulation = null)
     {
         var nameA = new List<string>();
         var nameB = new List<string>();
@@ -242,14 +274,28 @@ public class CombatManager
 
         Debug.Log($"Starting combat with [{String.Join(" ", nameA)}] vs [{String.Join(" ", nameB)}]");
         
+        var faction = UtilityEX.GetActiveFactionFrom(teamA.Actors);
+        var imgpath = faction is Manageable_Party ? (faction as Manageable_Party).BackgroundImagePath : "";
+        if (imgpath == "") imgpath = scr_System_CampaignManager.current.CurrentRoom.Base.roomImagePath;
+
+        if (newCombat)
+        {
+            var fight = new BoardFight
+            {
+                teamA = teamA, teamB = teamB, fieldID = fieldID, sourceEV = source, backgroundImgPath = imgpath, forcePlayerInstance = forcePlayerInstance,
+                victoryEventID = victoryEvID, drawEventID = drawEvID, defeatEventID = defeatEvID, simulation = simulation
+            };
+            boardFights.Add(fight);
+            if (!fight.isPlayerInstance) fight.PlayToEnd();
+            return;
+        }
+
         var cinst = new CombatInstance(teamA, teamB, true, source);
         cinst.victoryEventID = victoryEvID;
         cinst.drawEventID = drawEvID;
         cinst.defeatEventID = defeatEvID;
         cinst.forcePlayerInstance = forcePlayerInstance;
-        var faction = UtilityEX.GetActiveFactionFrom(teamA.Actors);
-        var imgpath = faction is Manageable_Party ? (faction as Manageable_Party).BackgroundImagePath : "";
-        cinst.backgroundImgPath = imgpath != "" ? imgpath : scr_System_CampaignManager.current.CurrentRoom.Base.roomImagePath;
+        cinst.backgroundImgPath = imgpath;
 
         this.activeInstances.Add(cinst);
 

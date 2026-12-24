@@ -4474,9 +4474,9 @@ public class scr_System_CampaignManager : MonoBehaviour
     }
 
 
-    public void StartCombat(TeamComposition teamA, TeamComposition teamB, string victoryEvID, string drawEvID, string defeatEvID, EventInstance source = null, bool forcePlayerInstance = false)
+    public void StartCombat(TeamComposition teamA, TeamComposition teamB, string victoryEvID, string drawEvID, string defeatEvID, EventInstance source = null, bool forcePlayerInstance = false, bool newCombat = false, string fieldID = "")
     {
-        Combat.StartCombat(teamA, teamB, victoryEvID, drawEvID, defeatEvID, source, forcePlayerInstance);
+        Combat.StartCombat(teamA, teamB, victoryEvID, drawEvID, defeatEvID, source, forcePlayerInstance, newCombat, fieldID);
     }
 
     public menu_Trade prefab_FactionExchange;

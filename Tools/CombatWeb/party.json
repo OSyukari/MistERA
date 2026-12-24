@@ -1,0 +1,25 @@
+{
+    "_comment":"Only for the web page: fighters the game does not have yet. Everything else comes from Data/. Items are the game's",
+    "adventurers":[
+        { "name":{ "en-us":"Swordfighter", "zh-cn":"剑士" }, "race":"humanRace_human", "STR":14, "CON":14, "weight":95, "skills":{ "melee":1 },
+          "items":["weapon_simple_cutlass","clothing_outer_breastplate","clothing_outer_gauntlet","clothing_inner_shirt","clothing_inner_pants","clothing_inner_boots"] },
+        { "name":{ "en-us":"Archer", "zh-cn":"弓手" }, "race":"humanRace_human", "STR":11, "CON":11, "weight":65, "support":true, "skills":{ "projectile":3 },
+          "items":["weapon_simple_shortbow","weapon_simple_cutlass","clothing_outer_longcoat","clothing_inner_shirt","clothing_inner_pants","clothing_inner_boots"] },
+        { "name":{ "en-us":"Guard", "zh-cn":"卫士" }, "race":"humanRace_human", "STR":16, "CON":16, "weight":110, "skills":{ "melee":1 },
+          "items":["weapon_simple_club","clothing_outer_head_helmet","clothing_outer_breastplate","clothing_outer_gauntlet","clothing_outer_waistplate","clothing_outer_boots"] },
+        { "name":{ "en-us":"Hunter", "zh-cn":"猎人" }, "race":"humanRace_human", "STR":12, "CON":12, "weight":75, "support":true, "skills":{ "projectile":2 },
+          "items":["weapon_simple_lightcrossbow","weapon_simple_club","clothing_outer_hat","clothing_outer_longcoat","clothing_inner_shirt","clothing_inner_pants","clothing_inner_boots"] }
+    ],
+    "students":["Campaign1_Char_Rin","Campaign1_Char_Yuuka","Campaign1_Char_Ayumu","Campaign1_Char_Momoka","Campaign1_Char_Kayoko","Campaign1_Char_Hanako","Campaign1_Char_Ako","Campaign1_Char_Ayane","Campaign1_Char_Himari"],
+
+    "_comment_groups":"option Bigger groups: joins the front row. Either a generator of the game or an entry of extra",
+    "groups":{
+        "village_encounter_villager_patrol_1":["plague_dog"],
+        "village_encounter_villager_patrol_2":["plague_dog","plague_dog"],
+        "goblin_patrol_1":["creature_goblin_club","creature_goblin_club","creature_goblin_club"],
+        "goblin_patrol_2":["creature_goblin_club"]
+    },
+    "extra":{
+        "plague_dog":{ "name":{ "en-us":"Plague Dog", "zh-cn":"疫犬" }, "race":"creature_beastRace_dog_large", "STR":14, "CON":15, "weight":35 }
+    }
+}

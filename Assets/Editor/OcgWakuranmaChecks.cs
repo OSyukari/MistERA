@@ -262,7 +262,7 @@ assert(tc and tc:IsCode(40070) and tc:GetAttack()==0 and tc:GetDefense()==0)");
 
         // 99072 captures face-up opponent monster, stays face-up, then releases it with GY marks
         Play("s(99072,0,0,POS_FACEDOWN) g(40070) g(40071) m(38033121,0,1) d(40070) d(40071,1)",
-            new Func<OcgPrompt, OcgReply>[] { Activate(99072), End }, trigger: 99072, optionIndex: 1,
+            new Func<OcgPrompt, OcgReply>[] { Activate(99072), Activate(99072) }, optionIndex: 1,
             notices: new[] { "duel:99072:capture", "duel:99072:release_f" },
             verify: @"local opp=Duel.GetFieldCard(1,LOCATION_MZONE,0)
 assert(opp and opp:IsCode(38033121) and Era.Wakuranma.HasBit(opp,0) and Era.Wakuranma.HasBit(opp,1))");

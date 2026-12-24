@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combat</title>
+<!-- Only draws the BoardScreen it gets and sends back the Command of what was clicked. Every rule and text is in Assets/Scripts/Combat/Board and Data/. -->
+<style>
+:root{--text:#eceae4;--dim:#b3b6be;--line:#ffffff2e;--self:#2d36ff50;--foe:#ff003450;--gold:#f5c451;--Hit:#86dba0;--Miss:#ff9f80;--Success:#93cdf0;--Failure:#b3b6be}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#08090b;color:var(--text);overflow:hidden}
+body{font:16px/1.35 "Segoe UI","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;background:#ffffff14;border:1px solid var(--line);border-radius:3px;cursor:pointer;padding:3px 9px;text-align:left}
+select option{background:#22252c}
+button:hover:not(:disabled){background:#ffffff2b}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 12px;font-size:14px;background:#1b1e25;border-bottom:1px solid var(--line)}
+#bar label{display:flex;gap:6px;align-items:center;color:var(--dim)}#bar .r{margin-left:auto}
+#bar input[type=text]{width:46px;font:inherit;color:inherit;background:#ffffff14;border:1px solid var(--line);border-radius:3px;padding:2px 5px}
+#error{background:#5a1420;padding:4px 12px;font-size:14px}#error:empty{display:none}
+#wrap{position:relative;overflow:hidden}
+/* 1920x1017 like the canvas in the game */
+#stage{position:absolute;width:1920px;height:1017px;transform-origin:0 0;background:#15181d url("FactionDefs/BA_Utnapishtim/Media_UI_Scenario_Background/BG_LemonForest_Night.jpg") center/cover}
+.col{position:absolute;top:158px;height:859px;width:550px;background:#000a;display:flex;flex-direction:column}
+.col>h2{height:52px;flex:none;margin:0;display:flex;align-items:center;justify-content:center;gap:16px;font-size:21px;font-weight:600;background:#000a}.col>h2 small{font-size:16px;font-weight:400;color:var(--dim)}
+.scroll{flex:1;min-height:0;overflow:auto;position:relative;background:#ffffff0d;scrollbar-width:thin;scrollbar-color:#fff6 transparent;overscroll-behavior:contain}.scroll.drag{cursor:grabbing;user-select:none}
+.bottom{height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px}.bottom button{font-size:15px;padding:9px 11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom .main{width:100%;background:var(--gold);color:#1c1708;font-weight:700;font-size:20px}
+.stack{display:flex;flex-direction:column;gap:14px;padding:8px}
+.dim{color:var(--dim)}.sm{font-size:14px}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.warn{color:#ffb27a}.late{color:#9fd0ff}.charge{color:#ffc27a}.exec{color:#ff8a8a;font-weight:700}.cover{color:#a9d8a0}.grapple{color:#ffd9a0}
+.Hit{color:var(--Hit)}.Miss{color:var(--Miss)}.Success{color:var(--Success)}.Failure,.Blocked,.Unknown{color:var(--Failure)}
+/* character panels */
+.abox{position:relative;display:grid;grid-template-columns:150px 1fr;background:#000a}
+.abox.A{background:linear-gradient(#2d36ff2e,#2d36ff2e),#000a}.abox.B{background:linear-gradient(#ff00342a,#ff00342a),#000a}.abox.down{opacity:.4}
+.abox[data-c]{cursor:pointer}.abox[data-c]:hover{filter:brightness(1.25)}
+.icon{padding:8px;font-size:14px}.face{height:92px;background:#c6c9d0;color:#22252c;display:grid;place-items:center;font-size:34px;font-weight:700;overflow:hidden;margin-bottom:5px}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
+.gauge{height:6px;background:#000;margin:1px 0 3px}.gauge i{display:block;height:100%;background:#e0596b}.gauge.last i{background:#dcb65a}
+.tab{padding:7px 10px;display:flex;flex-direction:column;gap:5px;background:#0005;min-width:0}.tab .n{font-size:18px;font-weight:600}
+.mod{display:flex;gap:8px;align-items:center}.mod button{padding:0 11px}
+.uiol{position:absolute;inset:0;pointer-events:none;border:4px solid var(--gold);z-index:1}.uiol.foe{border-color:#ff4a63}.uiol.thin{border-width:2px}
+.sl{display:flex;gap:3px}.slot{position:relative;flex:1;min-width:0;min-height:28px;display:flex;align-items:center;gap:6px}.slot .l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slot .t{font-size:14px}
+.slot.ghost{color:var(--gold);font-style:italic}.dl{display:flex;gap:2px;flex:none}.dl button{padding:0 5px;font-size:12px;color:#9fd0ff}.dl .cost{color:#ffb27a}
+.hands{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:14px}.chip{border:2px solid #9fb0c8;border-radius:4px;padding:1px 7px;background:#ffffff1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.two{grid-column:span 2}.chip.held{border-style:dashed;border-color:#8a8f9a;color:var(--dim);background:none}.chip.empty{border:1px dashed #ffffff30;color:#8a8f9a;background:none}
+/* menu of the selected ally */
+.ally.open{box-shadow:0 0 0 2px var(--gold)}.ext{position:relative;background:#000b;padding:5px 10px 6px;display:flex;flex-direction:column;gap:4px}
+.exth{position:absolute;right:10px;top:4px}.exth button{font-size:14px;padding:2px 10px}
+.items h3{margin:0 0 3px;font-size:16px;font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}
+.pair{display:flex}.pair .a{flex:1;font-size:14.5px;padding:3px 6px;min-height:30px;line-height:1.15}.pair .f{border-left:0;color:var(--dim);font-size:14px;padding:3px 6px}
+kbd{font:12px Consolas,monospace;color:var(--dim);margin-left:5px}button.push{color:var(--gold);border-color:var(--gold)}
+.sp{position:relative;display:flex;flex:none;width:36px}.sp button{width:100%;padding:0;text-align:center;font-size:14px;border-left:0}.sp .v{color:#9fd0ff}.sp .cost{color:#ffb27a!important}.sp .islate{font-weight:700;text-decoration:underline}
+.sp .up,.sp .dn{position:absolute;left:0;height:24px;z-index:3;display:none;background:#26344a;border:1px solid #9fd0ff}.sp .up{bottom:100%}.sp .dn{top:100%}.sp:hover .up,.sp:hover .dn,.sp:focus-within .up,.sp:focus-within .dn{display:block}.sp .up:disabled,.sp .dn:disabled{color:#667;border-color:#556;opacity:1}
+.wc{border-left:3px solid #9fb0c8;padding-left:8px}.wc.held,.wc.stowed,.wc.dropped{border-left-style:dashed;border-color:#8a8f9a}
+.wh{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}.wh h3{margin:0}.wh .st{flex:1;color:var(--dim);font-size:14px}.wh button{font-size:14px;padding:2px 8px}
+button.on{background:var(--gold);color:#1c1708;font-weight:600}.steps{display:flex;gap:6px}.steps button{flex:1;text-align:center;font-size:14px;padding:4px 5px;white-space:nowrap}
+.parts{display:flex;flex-wrap:wrap;gap:4px}.parts button{font-size:14px;padding:3px 9px}
+/* action order */
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#000c;border-left:4px solid var(--gold);padding:5px 10px;margin-top:6px}.bh:first-child{margin-top:0}.bh b{font-size:17px}.bh span{color:var(--dim);font-size:14px}
+.row{background:var(--self);cursor:pointer;padding:5px 9px}.row.B{background:var(--foe)}.row.hot{box-shadow:inset 0 0 0 2px var(--gold)}.row.veil{opacity:.75;cursor:default}
+.rh{display:grid;grid-template-columns:34px 132px 1fr auto;gap:8px;align-items:baseline}.rh .o{font-weight:600}.rs{color:#9fd0ff;font-weight:700;text-align:right}.res{font-weight:600;white-space:nowrap}
+.msg{font-size:14px;color:var(--dim)}.note{margin:0;padding:8px 10px;background:#000a}
+.cmp{margin:7px -3px 2px;background:#000b;padding:9px 10px;cursor:auto}.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}.cmp td{padding:4px 3px;vertical-align:top;border-top:1px solid #ffffff1f}.cmp tr:first-child td{border-top:0}
+.cmp td:nth-child(2){text-align:center;width:104px;font-weight:600}.cmp td:nth-child(3){text-align:right}.cmp .off{opacity:.38}.cmp .good td:nth-child(2){color:var(--Hit)}.cmp .bad td:nth-child(2){color:var(--Miss)}.cmp p{margin:7px 0 0;font-size:14px}.cmp .exec td{color:#ff8a8a}
+/* battlefield */
+.field{position:absolute;inset:0 0 auto;height:150px;display:flex;flex-direction:column;background:#000b}.fh{display:flex;gap:16px;padding:3px 12px;font-size:15px;color:var(--dim)}.fh b{color:var(--text)}
+.zones{flex:1;display:flex;gap:4px;padding:0 6px 6px;min-height:0}.zone{flex:1 1 0;min-width:0;position:relative;background:#ffffff12;border:2px solid transparent;border-radius:4px;padding:2px 6px;display:flex;flex-direction:column;gap:4px}
+.zone.band{background-color:#f5c45130}.zone.night{background-color:#05060cd8}.zone.night.band{background-color:#2b2410d8}.zone.blind{background:repeating-linear-gradient(135deg,#0008 0 9px,#0004 9px 18px)}
+.zone.go{border:2px dashed var(--gold);cursor:pointer}.zone.go:hover{background-color:#f5c45155}
+.zn{display:flex;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden}.zn b{font-size:15px}.zn .d{margin-left:auto}
+.toks{display:flex;justify-content:space-between;gap:3px}.toks.B{margin-top:auto}.lane{display:flex;flex-wrap:wrap;gap:3px}.lane.r{margin-left:auto;justify-content:flex-end}.lane:empty{display:none}
+.tok{width:var(--s);height:var(--s);padding:0;border:2px solid #6f86ff;border-radius:50%;overflow:hidden;background:#c6c9d0;color:#22252c;font-weight:700;display:grid;place-items:center;position:relative;flex:none}.tok:hover:not(:disabled){background:#fff}
+.tok.B{border-color:#c43a4e;border-radius:6px}.tok img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}.tok.sel{box-shadow:0 0 0 3px var(--gold)}.tok.aim{box-shadow:0 0 0 3px #ff4a63;border-color:#ff4a63}
+.tok.down{opacity:.25}.tok.ghost{opacity:.5;border-style:dashed;pointer-events:none}.tok.lurk{background:#11131c;color:#b9b4e8;border-color:#5d5a86}
+.tok span{position:absolute;font-size:12px;line-height:14px;padding:0 3px}.tok .no{right:0;bottom:0;background:#000c;color:#fff}.tok .mv{left:0;right:0;top:0;background:#000c;color:var(--gold);text-align:center}.tok .gr{left:0;right:0;top:0;background:#7a3b12;color:#fff;text-align:center}
+.tok .sh{left:0;top:0;background:#1f4a26;color:#d4f5cc}.tok .ev{left:0;bottom:0;background:#0b3a52;color:#bfeaff}.tok .al{right:0;top:0;background:#ff8a3c;color:#201000}
+.ground{font-size:12px;color:#e6d3a8;border:1px dashed #a08c5a;border-radius:3px;padding:0 4px;align-self:flex-start}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="error"></div>
+<div id="wrap"><div id="stage">
+  <div class="field" id="field"></div>
+  <section class="col" style="left:0"><h2 id="tL"></h2><div class="scroll" id="L"></div><div class="bottom" id="bL"></div></section>
+  <section class="col" style="left:685px"><h2 id="tC"></h2><div class="scroll" id="C"></div><div class="bottom" id="bC"></div></section>
+  <section class="col" style="left:1370px"><h2 id="tR"></h2><div class="scroll" id="R"></div><div class="bottom" id="bR"></div></section>
+</div></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let id = "", V = null, O = null, faces = {}, hov = "", opened = null, centred = "", custom = {};
+const saved = JSON.parse(localStorage.getItem("combat") || "null");
+const S = Object.assign({language:"en-us", encounter:"goblin_patrol_2", field:"", party:"adventurers", size:3, firearm:0, melee:0, spare:"", armor:"", speedA:0, speedB:0, die:true, groups:false, lantern:true, freeStart:true}, saved);
+
+/* the toolbar only exists in this page, so its words are here and not in the game's dictionary */
+const W = {"en-us":{enc:"Encounter",field:"Field",cols:"Columns",need:"Distance",sight:"Sight",sA:"Ally start",sB:"Enemy start",dark:"Dark",lantern:"Lantern",party:"Party",adventurers:"Adventurers",students:"Students",firearm:"Firearms",melee:"Close combat",spare:"Extra weapon",none:"None",armor:"Armor",own:"Own",plate:"Plate",helm:"Plate + helmet",spA:"Ally speed",spB:"Enemy speed",die:"Speed die",groups:"Bigger groups",free:"First-turn weapon rule",restart:"Restart",lang:"中文"},
+ "zh-cn":{enc:"遭遇",field:"战场",cols:"列数",need:"战场距离",sight:"视野",sA:"我方起点",sB:"敌方起点",dark:"黑暗",lantern:"提灯",party:"队伍",adventurers:"冒险者",students:"学生",firearm:"枪械",melee:"近身格斗",spare:"额外武器",none:"无",armor:"护甲",own:"自带",plate:"板甲",helm:"板甲+头盔",spA:"我方速度",spB:"敌方速度",die:"速度骰",groups:"更大的队伍",free:"首轮武器规则",restart:"重新开始",lang:"English"}};
+
+async function ask(path, body) {
+  try {
+    const r = await fetch("/api/" + path, {method:"POST", body:JSON.stringify(Object.assign({id}, body))}), a = await r.json();
+    if (r.status === 410) return start();
+    $("error").textContent = a.error || (a.problems || []).join(" · ");
+    if (a.error) return;
+    if (a.id) id = a.id; if (a.options) O = a.options; if (a.faces) faces = a.faces;
+    V = a.screen; draw(!!a.options);
+  } catch (e) { $("error").textContent = "No connection to the tool. Is it still running? " + e.message; }
+}
+function start() { localStorage.setItem("combat", JSON.stringify(S)); opened = null; centred = ""; hov = ""; return ask("start", {settings:Object.assign({}, S, custom)}); }
+/* requests run one after the other, so a click never overtakes the hover before it */
+let queue = Promise.resolve(), waiting = 0;
+const send = (path, body) => { waiting++; return queue = queue.then(() => ask(path, body)).then(() => { waiting--; }); };
+
+/* ---------- pieces ---------- */
+const btn = (b, cls = "", inner = "") => !b ? "" : `<button class="${cls} ${b.On ? "on" : ""} ${b.Warn ? "warn cost" : ""}" data-c="${esc(b.Command)}" title="${esc(b.Tip)}" ${b.Enabled ? "" : "disabled"}>${esc(b.Text)}${inner}</button>`;
+const notes = l => l.map(n => ` <span class="${n.Kind}" title="${esc(n.Tip)}">· ${esc(n.Text)}</span>`).join("");
+const face = (i, letter) => faces[i] ? `<img src="${faces[i]}" alt="" draggable="false">` : esc(letter);
+function option(o) {
+  if (!o) return "<div></div>";
+  const b = o.Button, speed = o.Speed ? `<span class="sp">${btn(o.Earlier, "up")}<button class="v ${o.SpeedWarn ? "cost" : o.SpeedLate ? "islate" : ""}" data-c="${esc(b.Command)}" title="${esc(o.SpeedTip)}">${o.Speed}</button>${btn(o.Later, "dn")}</span>` : "";
+  return `<div class="pair">${btn(b, "a " + (o.Push ? "push" : ""), o.Key < 10 ? `<kbd>${o.Key}</kbd>` : "")}${speed}${btn(o.Fill, "f")}</div>`;
+}
+function menu(m) {
+  return `<div class="ext"><div class="exth">${btn(m.Close)}</div>
+  <div class="items"><h3>${esc(m.BasicTitle)}</h3><div class="grid"><div class="pair">${btn(m.Clear, "a")}</div>${m.Basic.map(option).join("")}</div></div>
+  ${m.Weapons.map(w => `<div class="items wc ${w.State}"><div class="wh"><h3>${esc(w.Name)}</h3><span class="st" title="${esc(w.StateTip)}">${esc(w.StateText)}</span>${w.Controls.map(b => btn(b)).join("")}</div><div class="grid">${w.Options.map(option).join("")}</div></div>`).join("")}
+  ${m.Parts.length ? `<div class="items"><h3 title="${esc(m.PartTip)}">${esc(m.PartTitle)}</h3><div class="parts">${m.Parts.map(b => btn(b)).join("")}</div></div>` : `<div class="items"><h3>${esc(m.MoveTitle)}</h3><div class="grid">${m.Moves.map(option).join("")}</div></div>
+  <div class="items"><h3>${esc(m.FreeMoveTitle)} <span class="sm dim">${esc(m.FreeMoveHint)}</span></h3><div class="steps">${m.FreeMoves.map(b => btn(b)).join("")}</div></div>`}</div>`;
+}
+function panel(a) {
+  const slot = s => `<div class="sl"><${s.Command ? "button" : "div"} class="slot ${s.Ghost ? "ghost" : ""}" ${s.Command ? `data-c="${s.Command}" data-slot="1"` : ""} title="${esc(s.Tip)}" ${s.Enabled || !s.Command ? "" : "disabled"}><span class="l">${esc(s.Label)}: ${esc(s.Text)}${notes(s.Notes)}</span><span class="t ${s.Result}">${esc(s.ResultText)}</span>${s.Selected ? '<div class="uiol thin"></div>' : ""}</${s.Command ? "button" : "div"}>${s.Earlier ? `<span class="dl">${btn(s.Earlier)}${btn(s.Later)}</span>` : ""}</div>`;
+  const box = `<div class="abox ${a.Ally ? "A" : "B"} ${a.Down ? "down" : ""}" ${a.Command ? `data-c="${a.Command}" role="button" tabindex="0"` : ""}>
+  <div class="icon"><div class="face">${a.Unknown ? "?" : face(a.Id, a.Name[0])}</div>${a.Bars.map((b, i) => `${esc(b.Label)} ${b.Value}/${b.Max}<div class="gauge ${i === a.Bars.length - 1 ? "last" : ""}"><i style="width:${100 * b.Value / Math.max(1, b.Max)}%"></i></div>`).join("")}</div>
+  <div class="tab"><div class="n">${esc(a.Name)}</div><div class="dim sm one" title="${esc(a.Marks.map(n => n.Text).join(" · "))}">${esc(a.Place)}${notes(a.Marks)}</div><div class="dim sm" title="${esc(a.StatsTip)}">${esc(a.Stats)}</div>
+  ${a.Hands.length ? `<div class="hands">${a.Hands.map(h => `<div class="chip ${h.State} ${h.Both ? "two" : ""}" title="${esc(h.Tip)}">${esc(h.Text)}</div>`).join("")}</div>` : ""}
+  ${a.More ? `<div class="mod">${btn(a.Less)}<span>${esc(a.Count)}</span>${btn(a.More)}</div>` : ""}${a.Slots.map(slot).join("")}</div>${a.Targeted ? '<div class="uiol foe"></div>' : ""}</div>`;
+  return a.Ally ? `<div class="ally ${a.Open ? "open" : ""}" data-ally="${a.Id}">${box}${a.Menu ? menu(a.Menu) : ""}</div>` : box;
+}
+function compare(c) {
+  const side = (t, n) => esc(t) + (n ? `<div class="sm dim">${esc(n)}</div>` : "");
+  return `<div class="cmp"><table>${c.Lines.map(l => `<tr class="${l.State}"><td>${side(l.Left, l.LeftNote)}</td><td>${esc(l.Verdict)}</td><td>${side(l.Right, l.RightNote)}</td></tr>`).join("")}</table>${c.Notes.map(n => `<p>${esc(n)}</p>`).join("")}</div>`;
+}
+const row = r => `<div class="row ${r.Ally ? "A" : "B"} ${r.Hot ? "hot" : ""} ${r.Unknown ? "veil" : ""}" ${r.Command ? `data-c="${esc(r.Command)}"` : ""}><div class="rh"><span class="rs ${r.Lost || r.Unknown ? "dim" : ""}" title="${esc(r.SpeedTip)}">${esc(r.Speed)}</span><span class="o">${esc(r.Owner)}</span><span>${esc(r.Text)}${notes(r.Notes)}</span><span class="res ${r.Result}">${esc(r.ResultText)}</span></div>${r.Messages.length ? `<div class="msg">${r.Messages.map(esc).join("<br>")}</div>` : ""}${r.Compare ? compare(r.Compare) : ""}</div>`;
+function column(c) {
+  const count = t => c.Tokens.filter(k => k.Ally === t).length, w = (1908 - 4 * V.Columns.length) / V.Columns.length - 16;
+  const size = [42, 36, 30, 25, 20].find(s => { const per = Math.max(1, Math.floor((w + 3) / (s + 3))); return (Math.ceil(count(true) / per) + Math.ceil(count(false) / per)) * (s + 3) <= 84; }) || 16;
+  const tok = t => `<button class="tok ${t.Ally ? "A" : "B"} ${t.Selected ? "sel" : ""} ${t.Targeted ? "aim" : ""} ${t.Down ? "down" : ""} ${t.Ghost ? "ghost" : ""} ${t.Unknown ? "lurk" : ""}" ${t.Command && !t.Ghost ? `data-c="${t.Command}"` : "tabindex=-1"} title="${esc(t.Name)}">${t.Unknown ? "?" : face(t.Id, t.Letter)}${/ \d+$/.test(t.Name) && !t.Unknown ? `<span class="no">${t.Name.match(/\d+$/)[0]}</span>` : ""}${t.Move ? `<span class="mv">${t.Lean < 0 ? "◂" : ""}${t.Move}${t.Lean > 0 ? "▸" : ""}</span>` : t.InGrapple ? `<span class="gr">${t.Pinned ? "▼" : "✊"}</span>` : ""}${t.Cover ? '<span class="sh">▣</span>' : ""}${t.Alone ? '<span class="al">!</span>' : ""}${t.Evasion ? `<span class="ev">${t.Evasion}</span>` : ""}</button>`;
+  const side = ally => `<div class="toks ${ally ? "A" : "B"}">${[[-1, "l"], [0, "m"], [1, "r"]].map(([d, n]) => `<div class="lane ${n}">${c.Tokens.filter(t => t.Ally === ally && (t.Ghost ? 0 : t.Lean) === d).map(tok).join("")}</div>`).join("")}</div>`;
+  return `<div class="zone ${c.Blind ? "blind" : ""} ${c.Dark ? "night" : ""} ${c.InRange ? "band" : ""} ${c.Command ? "go" : ""}" style="--s:${size}px" ${c.Command ? `data-c="${c.Command}" role="button" tabindex="0"` : ""}><div class="zn"><b>${c.Name}</b>${notes(c.Terrain).replace(/· /g, "")}<span class="d dim">${esc(c.Note)}</span></div>${side(true)}${c.Ground.map(g => `<span class="ground">${esc(g)}</span>`).join("")}${side(false)}</div>`;
+}
+
+/* ---------- drawing ---------- */
+/** Replace content only if it changed, so nothing under the pointer is swapped out for the same thing. */
+function put(el, html) { if (el.src0 !== html) { el.innerHTML = html; el.src0 = html; } }
+function draw(all) {
+  document.documentElement.lang = S.language;
+  if (all) bar();
+  put($("field"), `<div class="fh"><b>${esc(V.FieldTitle)}</b>${V.FieldNotes.map(n => `<span title="${esc(n.Tip)}">${esc(n.Text)}</span>`).join("")}<span>${esc(V.FieldInfo)}</span></div><div class="zones">${V.Columns.map(column).join("")}</div>`);
+  $("tL").textContent = V.TitleAllies; $("tR").textContent = V.TitleEnemies; $("tC").innerHTML = `${esc(V.TitleOrder)} <small>${esc(V.Round)}</small>`;
+  put($("L"), `<div class="stack">${V.Allies.map(panel).join("")}</div>`);
+  put($("R"), `<div class="stack">${V.Enemies.map(panel).join("")}</div>`);
+  put($("C"), `<div class="stack" style="gap:9px">${V.Notes.map(n => `<p class="note">${esc(n)}</p>`).join("")}${V.Blocks.map(b => `<div class="bh"><b>${esc(b.Title)}</b><span>${esc(b.Hint)}</span></div>${b.Rows.map(row).join("")}${b.Empty ? `<span class="dim">${esc(b.Empty)}</span>` : ""}`).join("")}${V.Ends.length ? `<div class="bh"><b>${esc(V.EndsTitle)}</b></div><p class="note">${V.Ends.map(esc).join("<br>")}</p>` : ""}${V.Hint ? `<span class="dim sm">${esc(V.Hint)}</span>` : ""}</div>`);
+  put($("bL"), btn(V.Auto) + btn(V.Copy) + btn(V.Repeat) + btn(V.Undo)); put($("bC"), btn(V.Go, "main")); put($("bR"), btn(V.Resolve));
+  // centre what was opened, but only when that changed, so own scrolling is left alone
+  const now = V.Allies.find(a => a.Open), who = now ? now.Id : null;
+  if (who !== opened) { opened = who; if (now) centre($("L"), $("L").querySelector(".ally.open")); }
+  const hot = $("C").querySelector(".row.hot"), key = hot ? hot.dataset.c + V.Round : "";
+  if (key !== centred) { centred = key; centre($("C"), hot); }
+  fit();
+}
+function centre(box, el) { if (el) box.scrollTo({top:el.offsetTop - Math.max(2, (box.clientHeight - el.offsetHeight) / 2), behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
+function fit() {
+  const h = innerHeight - $("bar").offsetHeight - $("error").offsetHeight, k = Math.min(innerWidth / 1920, h / 1017);
+  $("wrap").style.height = h + "px"; $("stage").style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,0) scale(${k})`;
+}
+addEventListener("resize", fit);
+function bar() {
+  const w = W[S.language], f = O.field, pick = (k, l, v) => `<select data-k="${k}">${l.map(x => `<option value="${esc(x.id)}" ${String(x.id) === String(v) ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>`, own = (k, v) => `<input type="text" data-f="${k}" value="${v == null ? "" : v}">`, tick = (k, v, at = "k") => `<input type="checkbox" data-${at}="${k}" ${v ? "checked" : ""}>`;
+  const levels = [0, 1, 2, 3].map(n => ({id:n, name:n}));
+  $("bar").innerHTML = `<label>${w.enc}${pick("encounter", O.encounters, S.encounter)}</label><label>${w.field}${pick("field", O.fields, f.ID)}</label><label>${w.cols}${own("columns", f.columns)}</label><label>${w.need}${own("distance", f.distance)}</label><label>${w.sight}${own("sight", f.sight < 0 ? "" : f.sight)}</label><label>${w.sA}${own("startA", f.startA)}</label><label>${w.sB}${own("startB", f.startB)}</label><label>${tick("dark", f.dark, "f")}${w.dark}</label><label>${tick("lantern", S.lantern)}${w.lantern}</label>
+  <label>${w.party}${pick("party", ["adventurers", "students"].map(x => ({id:x, name:w[x]})), S.party)}${pick("size", [1, 2, 3, 4, 6, 9].map(n => ({id:n, name:n})), S.size)}</label><label>${w.firearm}${pick("firearm", levels, S.firearm)}</label><label>${w.melee}${pick("melee", levels, S.melee)}</label><label>${w.spare}${pick("spare", [{id:"", name:w.none}].concat(O.spares), S.spare)}</label><label>${w.armor}${pick("armor", [{id:"", name:w.own}, {id:"plate", name:w.plate}, {id:"helm", name:w.helm}], S.armor)}</label>
+  <label>${w.spA}<input type="text" data-k="speedA" value="${S.speedA}"></label><label>${w.spB}<input type="text" data-k="speedB" value="${S.speedB}"></label><label>${tick("die", S.die)}${w.die}</label><label>${tick("groups", S.groups)}${w.groups}</label><label>${tick("freeStart", S.freeStart)}${w.free}</label><button data-restart>${w.restart}</button><button class="r" data-lang>${w.lang}</button>`;
+}
+
+/* ---------- input ---------- */
+let drag = null, dragged = false;
+document.addEventListener("click", e => {
+  if (dragged) return;
+  if (e.target.closest("[data-restart]")) return void start();
+  if (e.target.closest("[data-lang]")) { S.language = S.language === "en-us" ? "zh-cn" : "en-us"; localStorage.setItem("combat", JSON.stringify(S)); return void send("language", {language:S.language}).then(() => draw(true)); }
+  const el = e.target.closest("[data-c],button"); if (!el || !el.dataset.c || el.disabled || e.target.closest(".cmp")) return;
+  hov = ""; send("do", {command:el.dataset.c});
+});
+document.addEventListener("contextmenu", e => { // right-click: an action into every open slot, a slot empty, anywhere else close
+  if (!e.target.closest("#stage")) return; e.preventDefault();
+  const el = e.target.closest("[data-c]"), c = el && el.dataset.c;
+  if (c && c.startsWith("act:") && !el.disabled) send("do", {command:"fill" + c.slice(3)});
+  else if (c && el.dataset.slot) send("do", {command:"clear" + c.slice(4)});
+  else if (V.Allies.some(a => a.Open)) send("do", {command:"back"});
+});
+document.addEventListener("mouseover", e => {
+  const el = e.target.closest(".tok") ? null : e.target.closest("[data-c]"), c = el && !el.disabled && /^(act|fill|hand|zone|copy|repeat|delay)\b/.test(el.dataset.c) ? el.dataset.c : "";
+  if (c === hov || drag || !V || !V.Planning) return; hov = c;
+  setTimeout(() => { if (hov === c && waiting < 2) send("hover", {command:c}); }, 30); // not for everything the pointer only passes over
+});
+document.addEventListener("pointerdown", e => { dragged = false; const b = e.target.closest(".scroll"); if (b && e.button === 0 && e.pointerType === "mouse" && e.offsetX < b.clientWidth) drag = {b, y:e.clientY, top:b.scrollTop, k:b.getBoundingClientRect().height / b.offsetHeight}; });
+document.addEventListener("pointermove", e => { if (!drag) return; const dy = e.clientY - drag.y; if (!dragged && Math.abs(dy) < 6) return; dragged = true; drag.b.classList.add("drag"); drag.b.scrollTo({top:drag.top - dy / drag.k, behavior:"instant"}); });
+document.addEventListener("pointerup", () => { if (drag) drag.b.classList.remove("drag"); drag = null; if (dragged) setTimeout(() => dragged = false, 0); });
+let wheelAt = 0;
+document.addEventListener("wheel", e => { // over the delay arrows: down = later, up = earlier
+  const el = e.target.closest(".dl,.sp"); if (!el || !e.deltaY) return; e.preventDefault();
+  if (e.timeStamp - wheelAt < 90) return; wheelAt = e.timeStamp;
+  const b = el.querySelectorAll(".sp .up,.sp .dn,.dl button")[e.deltaY < 0 ? 0 : 1]; if (b && !b.disabled) send("do", {command:b.dataset.c});
+}, {passive:false});
+document.addEventListener("change", e => {
+  const t = e.target, k = t.dataset.k, f = t.dataset.f, v = t.type === "checkbox" ? t.checked : t.value, numbers = String(v).match(/-?\d+/g) || [];
+  if (f) custom[f] = typeof v === "boolean" ? v : /^start/.test(f) ? numbers.map(Number) : numbers.length ? +numbers[0] : f === "sight" ? -1 : null;
+  else if (k) { S[k] = typeof v === "boolean" ? v : /^(size|firearm|melee|speedA|speedB)$/.test(k) ? +(numbers[0] || 0) : v; if (k === "encounter") { S.field = ""; custom = {}; } if (k === "field") custom = {}; }
+  else return;
+  start();
+});
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName)) return;
+  if ((e.key === "Enter" || e.key === " ") && e.target.dataset.c && e.target.tagName !== "BUTTON") { e.preventDefault(); return void send("do", {command:e.target.dataset.c}); }
+  if (e.key === "Escape") return void send("do", {command:"back"});
+  const m = /^Digit([1-9])$/.exec(e.code);
+  if (m) send("key", {number:+m[1], all:e.shiftKey});
+  else if (e.key === "Backspace") { e.preventDefault(); send("do", {command:"undo"}); }
+});
+start();
+</script>
+</body>
+</html>

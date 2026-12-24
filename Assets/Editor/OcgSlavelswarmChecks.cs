@@ -412,8 +412,8 @@ blocker:RegisterEffect(stop)
                 if (card == "59567")
                 {
                     var opts = (JArray)entries["ap_capture"]["options"];
-                    Assert.AreEqual("com_eraduel_vore_sacrifice", (string)opts[0]["apPreviews"][0]["com"]);
-                    Assert.AreEqual("com_sex_eraduel_restraint_expose", (string)opts[1]["apPreviews"][0]["com"]);
+                    Assert.AreEqual("com_sex_eraduel_paired_vore_sacrifice", (string)opts[0]["apPreviews"][0]["com"]);
+                    Assert.AreEqual("com_sex_eraduel_vore_sacrifice", (string)opts[1]["apPreviews"][0]["com"]);
                 }
             }
         }

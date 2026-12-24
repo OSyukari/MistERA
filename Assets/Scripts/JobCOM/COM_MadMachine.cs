@@ -15,6 +15,8 @@ public sealed class COM_MadMachine : COM_Sex
     public float pain;
     public float hiddenLustGain;
     public bool grantBirthExperience = true;
+    public string abnormalExpID = "";
+    public string abnormalExpDesc = "";
     [JsonIgnore] public bool Masturbation => action == 13 || action == 14;
     [JsonIgnore] public bool Hypnotized => (comTags != null && comTags.Contains("hypnotised"))
         || (((action >= 13 && action <= 17) || action == 20) && (comTags == null || !comTags.Contains("eraduel")));
@@ -28,6 +30,15 @@ public sealed class COM_MadMachine : COM_Sex
         actor.Stats.ModStatusByExactID("chara_status_lust_hidden", hiddenLustGain);
         if (identity != null && identity != actor && identity.Stats != actor.Stats)
             identity.Stats.ModStatusByExactID("chara_status_lust_hidden", hiddenLustGain);
+    }
+
+    internal void ApplyAbnormalExperience(Character_Trainable actor)
+    {
+        if (string.IsNullOrEmpty(abnormalExpID) || actor == null) return;
+        actor.AddAbnormalExperience(abnormalExpID, abnormalExpDesc);
+        var identity = actor.SocialIdentity;
+        if (identity != null && identity != actor)
+            identity.AddAbnormalExperience(abnormalExpID, abnormalExpDesc);
     }
 
     internal static void ApplyAphrodisiac(StatsManager stats)
@@ -127,6 +138,17 @@ public sealed class COM_EraDuelPair : COM_Sex
     public string channels = "CVABM";
     public float strength = 2.5f;
     public float pain;
+    public string abnormalExpID = "";
+    public string abnormalExpDesc = "";
+
+    internal void ApplyAbnormalExperience(Character_Trainable actor)
+    {
+        if (string.IsNullOrEmpty(abnormalExpID) || actor == null) return;
+        actor.AddAbnormalExperience(abnormalExpID, abnormalExpDesc);
+        var identity = actor.SocialIdentity;
+        if (identity != null && identity != actor)
+            identity.AddAbnormalExperience(abnormalExpID, abnormalExpDesc);
+    }
 
     public static bool CanReceive(Character_Trainable actor, string channels = "CVABM")
     {
@@ -173,6 +195,7 @@ public partial class EvaluationPackage
         UtilityEX.CheckExperienceGainNoStimulate(Doer, 1, true, DoerSelfTag, ReceiverTargetTag, m.exp);
         if (DoerAttitude != Memory_Attitude.None) Doer.Memory.AddEntry(this);
         if (ReceiverAttitude != Memory_Attitude.None) Receiver.Memory.AddEntry(this);
+        pair.ApplyAbnormalExperience(Receiver);
     }
 
     void ExecuteMadMachine(MessageCollect m, COM_MadMachine machine)
@@ -229,6 +252,7 @@ public partial class EvaluationPackage
 
         ApplyMachineChannels(m, machine, tool, surface);
         machine.ApplyHiddenLust(Doer);
+        machine.ApplyAbnormalExperience(Doer);
         // Delayed first-experience recording uses this action's end time.
         Doer.Memory.AddEntry(this);
         if (machine.action == 15 || machine.action == 16)

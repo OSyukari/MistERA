@@ -1,0 +1,47 @@
+
+{
+    "baseID": "creature_animal_boar_template",
+    "Portrait":{
+        "portraitPriorityList":[
+            {
+                "$type":"PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+
+                "_comment":"the pig's picture, until the boar has its own",
+                "portrait_offset_x": 0.236,
+                "portrait_offset_y": 0.0,
+                "portrait_offset_size": 1.41,
+
+                "icon_offset_x":30.9,
+                "icon_offset_y":-4,
+                "icon_offset_size":0.4,
+
+                "portrait_path":"EraFL/pig01.png",
+                "icon_path":"EraFL/pig01.png"
+            }
+        ]
+    },
+    "Template":{
+        "Appearance": "Male",
+        "BodyType": "Default",
+        "stat_STR": 16,
+        "stat_CON": 18,
+        "stat_PSY": 3,
+        "stat_WIL": 9,
+        "Height":100,
+        "Weight":160,
+        "personalityID": "personality_base_animal",
+        "traits_body_sex": [
+            "trait_Sensitivity_B_default", "trait_Sensitivity_M_default", "trait_Sensitivity_C_default",
+            "trait_Sensitivity_V_default", "trait_Sensitivity_A_default",
+            "trait_Size_B_AAA", "trait_Size_P_average", "trait_Size_V_none", "trait_Size_A_1"
+        ],
+        "initialRelationship":[
+        ]
+    },
+    "firstName": "creature_animal_boar",
+    "middleName": "",
+    "lastName": "",
+    "nameDisplayFormat": "chara_fullname_firstToLast",
+    "race": "creature_beastRace_boar",
+    "raceTemplate": "humanRaceAddon_standard"
+}

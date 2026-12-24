@@ -4,7 +4,7 @@
         {
             "id":"weapon_simple_cutlass",
             "promptTags":["cutlass","sword","holding weapon","holding sword"],
-            "Tags":["blade","thrust","melee","simple"],
+            "Tags":["blade","thrust","melee","simple","cutlass"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Weapon", 
@@ -24,7 +24,7 @@
         {
             "id":"weapon_simple_cleaver",
             "promptTags":["cleaver","holding weapon"],
-            "Tags":["blade","melee","simple"],
+            "Tags":["blade","melee","simple","cleaver"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Weapon", 
@@ -44,7 +44,7 @@
         {
             "id":"weapon_simple_scythe",
             "promptTags":["scythe","holding weapon","holding scythe"],
-            "Tags":["blade","melee","simple"],
+            "Tags":["blade","melee","simple","scythe"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Weapon", 
@@ -108,7 +108,8 @@
     "tags":["thrust"], "strength":5, "moveType":"Thrust",
     "itemRequirement":{ "requireTags":["melee","simple"] },
     "_comment":"longer attack reach and move forward, thrust move decrease self posture",
-    "speedMod":2
+    "speedMod":2,
+    "board":{ "range":1, "lunge":true }
 },                 
 {
     "$type":"CombatAction_Attack, Assembly-CSharp",
@@ -117,6 +118,7 @@
     "tags":["thrust"], "strength":7, "moveType":"Thrust",
     "itemRequirement":{ "requireTags":["melee","simple"] },
     "_comment":"if previous action has movement, will get back the speed mod",
+    "board":{ "lunge":true },
     "extraMods":{
         "mods":
         {
@@ -167,7 +169,7 @@
     {
         "list":[
 {
-    "ID":"preset_simple_slash_4hitCombo",
+    "ID":"preset_simple_slash_4hitCombo", "favourite":true,
     "actions":["simple_swing_horizontal_light", "simple_swing_horizontal_light", "simple_thrust_forward","simple_swing_horizontal_heavy"]
 },
 {
@@ -187,7 +189,7 @@
     "actions":["move_base_forward", "simple_swing_horizontal_heavy_followup"]
 },
 {
-    "ID":"preset_simple_thrust_2hit_forward",
+    "ID":"preset_simple_thrust_2hit_forward", "favourite":true,
     "actions":["simple_thrust_forward", "simple_thrust_forward","base_observe"]
 },
 {

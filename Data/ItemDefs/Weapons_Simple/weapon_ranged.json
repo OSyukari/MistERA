@@ -12,6 +12,7 @@
                     {
                         "Mass":4,
                         "Balance":-1,
+                        "closest":1, "skill":"projectile", "skillLevel":1, "skillPenalty":-1,
                         "DamageTypes":
                         {
                             "Projectile":   {"targetDamageTypes":["Blunt"],"convertRatio":0.5}
@@ -32,6 +33,7 @@
                     {
                         "Mass":5,
                         "Balance":-1,
+                        "hands":2, "closest":1, "skill":"projectile", "skillLevel":1, "skillPenalty":-1,
                         "DamageTypes":
                         {
                             "Projectile":   {"targetDamageTypes":["Pierce"],"convertRatio":0.7}
@@ -52,6 +54,7 @@
                     {
                         "Mass":10,
                         "Balance":-2,
+                        "hands":2, "magazine":1, "closest":1, "skill":"projectile", "skillLevel":1, "skillPenalty":-1,
                         "DamageTypes":
                         {
                             "Projectile":   {"targetDamageTypes":["Pierce"],"convertRatio":0.7}
@@ -86,7 +89,8 @@
         }
     },
     "itemRequirement":{ "requireTags":["simple","ranged"] },
-    "speedMod": 0
+    "speedMod": 0,
+    "board":{ "range":2 }
 }
         ]
     },

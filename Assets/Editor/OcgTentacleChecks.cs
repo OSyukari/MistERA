@@ -227,9 +227,7 @@ aux.BeginPuzzle()";
 
         var approvedStubs = new HashSet<string>
         {
-            "com_eraduel_tentacle_seedbed",
-            "com_eraduel_tentacle_spray",
-            "com_eraduel_vore_sacrifice"
+            "com_eraduel_tentacle_spray"
         };
         var foundStubs = new HashSet<string>();
         var usedKeys = new HashSet<string>();
@@ -273,7 +271,7 @@ aux.BeginPuzzle()";
                 }
             }
         }
-        CollectionAssert.AreEquivalent(approvedStubs, foundStubs, "Expected exactly the 3 approved stubs");
+        CollectionAssert.AreEquivalent(approvedStubs, foundStubs, "Expected only the retained com_eraduel_tentacle_spray stub");
         CollectionAssert.AreEquivalent(usedKeys, zh.Properties().Select(p => p.Name), "Unused or missing loc keys");
         foreach (var p in zh.Properties())
             Assert.IsFalse(kana.IsMatch((string)p.Value), "Japanese kana in zh-cn key " + p.Name);

@@ -721,12 +721,12 @@
             "label": "s39892_0_0",
             "options": [
               {
-                "option": "execute com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_paired_vore_sacrifice",
                 "apPreviews": [
                   {
                     "doer": "actor",
                     "receiver": "host",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_paired_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -750,7 +750,7 @@
                 "apSilent": true
               },
               {
-                "option": "fallback com_sex_eraduel_restraint_expose",
+                "option": "fallback com_sex_eraduel_vore_sacrifice",
                 "self_chara_conditions": [
                   {
                     "parameters": [
@@ -764,7 +764,7 @@
                   {
                     "doer": "host",
                     "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -1081,12 +1081,12 @@
             "label": "s39892_2_0",
             "options": [
               {
-                "option": "execute com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_paired_vore_sacrifice",
                 "apPreviews": [
                   {
                     "doer": "actor",
                     "receiver": "host",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_paired_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -1110,7 +1110,7 @@
                 "apSilent": true
               },
               {
-                "option": "fallback com_sex_eraduel_restraint_expose",
+                "option": "fallback com_sex_eraduel_vore_sacrifice",
                 "self_chara_conditions": [
                   {
                     "parameters": [
@@ -1124,7 +1124,7 @@
                   {
                     "doer": "host",
                     "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -3407,12 +3407,12 @@
             "label": "s39892_0_0",
             "options": [
               {
-                "option": "execute com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_paired_vore_sacrifice",
                 "apPreviews": [
                   {
                     "doer": "actor",
                     "receiver": "host",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_paired_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -3436,7 +3436,7 @@
                 "apSilent": true
               },
               {
-                "option": "fallback com_sex_eraduel_restraint_expose",
+                "option": "fallback com_sex_eraduel_vore_sacrifice",
                 "self_chara_conditions": [
                   {
                     "parameters": [
@@ -3450,7 +3450,7 @@
                   {
                     "doer": "host",
                     "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -3767,12 +3767,12 @@
             "label": "s39892_2_0",
             "options": [
               {
-                "option": "execute com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_paired_vore_sacrifice",
                 "apPreviews": [
                   {
                     "doer": "actor",
                     "receiver": "host",
-                    "com": "com_eraduel_vore_sacrifice",
+                    "com": "com_sex_eraduel_paired_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -3796,7 +3796,7 @@
                 "apSilent": true
               },
               {
-                "option": "fallback com_sex_eraduel_restraint_expose",
+                "option": "fallback com_sex_eraduel_vore_sacrifice",
                 "self_chara_conditions": [
                   {
                     "parameters": [
@@ -3810,7 +3810,7 @@
                   {
                     "doer": "host",
                     "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",

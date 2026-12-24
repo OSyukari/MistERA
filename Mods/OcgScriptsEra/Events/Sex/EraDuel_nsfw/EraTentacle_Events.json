@@ -55,7 +55,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_vore_sacrifice",
+                "option": "execute com_sex_eraduel_vore_sacrifice",
                 "apSegmentLines": [
                   "",
                   "",
@@ -65,36 +65,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_vore_sacrifice",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L145",
-                "apFailureLabel": "L145",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_restraint_expose",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
+                    "com": "com_sex_eraduel_vore_sacrifice",
                     "repeat": 9,
                     "forceAccept": true,
                     "requester": "none",
@@ -271,7 +242,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -282,37 +253,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 12,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L189",
-                "apFailureLabel": "L189",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 12,
                     "forceAccept": true,
                     "requester": "none",
@@ -1691,7 +1632,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   ""
                 ],
@@ -1699,34 +1640,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "latch",
-                "apFailureLabel": "latch",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 3,
                     "forceAccept": true,
                     "requester": "none",
@@ -1923,7 +1837,7 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   ""
                 ],
@@ -1931,34 +1845,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L341_1",
-                "apFailureLabel": "L341_1",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 3,
                     "forceAccept": true,
                     "requester": "none",
@@ -2013,7 +1900,7 @@
             "label": "resolve_2",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   ""
@@ -2022,35 +1909,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 6,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L341_2",
-                "apFailureLabel": "L341_2",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -2105,7 +1964,7 @@
             "label": "resolve_3",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -2115,36 +1974,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L341_3",
-                "apFailureLabel": "L341_3",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 9,
                     "forceAccept": true,
                     "requester": "none",
@@ -3606,7 +3436,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   ""
@@ -3615,35 +3445,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 6,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L397",
-                "apFailureLabel": "L397",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 6,
                     "forceAccept": true,
                     "requester": "none",
@@ -4407,7 +4209,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   ""
                 ],
@@ -4415,34 +4217,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L281",
-                "apFailureLabel": "L281",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 3,
                     "forceAccept": true,
                     "requester": "none",
@@ -5378,7 +5153,7 @@
             "label": "resolve_t0",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -5390,38 +5165,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "n59930_t0_L295",
-                "apFailureLabel": "n59930_t0_L295",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",
@@ -5494,7 +5238,7 @@
             "label": "resolve_t1",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -5506,33 +5250,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "n59930_t1_L310",
-                "apFailureLabel": "n59930_t1_L310",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -5600,7 +5318,7 @@
             "label": "resolve_t2",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -5612,33 +5330,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "n59930_t2_L325",
-                "apFailureLabel": "n59930_t2_L325",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -6578,7 +6270,7 @@
             "label": "resolve_t0",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -6590,38 +6282,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "n59931_t0_L270",
-                "apFailureLabel": "n59931_t0_L270",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",
@@ -6694,7 +6355,7 @@
             "label": "resolve_t1",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -6706,33 +6367,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "n59931_t1_L285",
-                "apFailureLabel": "n59931_t1_L285",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -6800,7 +6435,7 @@
             "label": "resolve_t2",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -6812,33 +6447,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "n59931_t2_L301",
-                "apFailureLabel": "n59931_t2_L301",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -7778,7 +7387,7 @@
             "label": "resolve_t0",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -7790,38 +7399,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "n59932_t0_L267",
-                "apFailureLabel": "n59932_t0_L267",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",
@@ -7894,7 +7472,7 @@
             "label": "resolve_t1",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -7906,33 +7484,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "n59932_t1_L283",
-                "apFailureLabel": "n59932_t1_L283",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -8000,7 +7552,7 @@
             "label": "resolve_t2",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -8012,33 +7564,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "n59932_t2_L299",
-                "apFailureLabel": "n59932_t2_L299",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -8516,7 +8042,7 @@
             "label": "resolve_act_t0",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -8528,38 +8054,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "act_t0_L113",
-                "apFailureLabel": "act_t0_L113",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",
@@ -8632,7 +8127,7 @@
             "label": "resolve_act_t1",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -8644,33 +8139,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "act_t1_L130",
-                "apFailureLabel": "act_t1_L130",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -8738,7 +8207,7 @@
             "label": "resolve_act_t2",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -8750,33 +8219,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "act_t2_L146",
-                "apFailureLabel": "act_t2_L146",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -9009,7 +8452,7 @@
             "label": "resolve_rec_t0",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -9021,38 +8464,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "rec_t0_L226",
-                "apFailureLabel": "rec_t0_L226",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",
@@ -9125,7 +8537,7 @@
             "label": "resolve_rec_t1",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -9137,33 +8549,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "rec_t1_L242",
-                "apFailureLabel": "rec_t1_L242",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -9231,7 +8617,7 @@
             "label": "resolve_rec_t2",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -9243,33 +8629,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false
-                  }
-                ],
-                "apSuccessLabel": "rec_t2_L257",
-                "apFailureLabel": "rec_t2_L257",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "permissions": "skip",
@@ -10524,7 +9884,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -10536,38 +9896,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L256",
-                "apFailureLabel": "L256",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",
@@ -10702,7 +10031,7 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
                 "apSegmentLines": [
                   "",
                   "",
@@ -10714,38 +10043,7 @@
                   {
                     "doer": "receiver",
                     "receiver": "none",
-                    "com": "com_eraduel_tentacle_seedbed",
-                    "repeat": 15,
-                    "forceAccept": true,
-                    "requester": "none",
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "comTags": [
-                      "forced"
-                    ],
-                    "doerTags": [
-                      "raped"
-                    ]
-                  }
-                ],
-                "apSuccessLabel": "L399",
-                "apFailureLabel": "L399",
-                "apSilent": true
-              },
-              {
-                "option": "fallback com_sex_eraduel_living_part",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_living_part",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
                     "repeat": 15,
                     "forceAccept": true,
                     "requester": "none",

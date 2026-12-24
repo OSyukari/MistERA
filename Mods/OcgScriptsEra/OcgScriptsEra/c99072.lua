@@ -19,12 +19,24 @@ function s.initial_effect(c)
 	e1:SetCountLimit(1,id)
 	e1:SetHintTiming(0,TIMINGS_CHECK_MONSTER+TIMING_END_PHASE)
 	e1:SetCondition(s.capcon)
-	e1:SetCost(s.capcost)
 	e1:SetTarget(s.captg)
 	e1:SetOperation(s.capop)
 	e1:SetLabelObject(es)
 	c:RegisterEffect(e1)
-	--② Release effect is registered dynamically in s.capop after EFFECT_CHANGE_TYPE(TYPE_TRAP+TYPE_CONTINUOUS)
+	--② Quick Effect while face-up with a captured monster: Release & stamp GY Wakuranma marks
+	local e2=Effect.CreateEffect(c)
+	e2:SetDescription(aux.Stringid(id,1))
+	e2:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_TOGRAVE)
+	e2:SetType(EFFECT_TYPE_QUICK_O)
+	e2:SetCode(EVENT_FREE_CHAIN)
+	e2:SetRange(LOCATION_SZONE)
+	e2:SetCountLimit(1,id+100)
+	e2:SetHintTiming(TIMING_MAIN_END+TIMING_END_PHASE,TIMINGS_CHECK_MONSTER+TIMING_MAIN_END+TIMING_END_PHASE)
+	e2:SetCondition(s.relcon)
+	e2:SetTarget(s.reltg)
+	e2:SetOperation(s.relop)
+	e2:SetLabelObject(es)
+	c:RegisterEffect(e2)
 	--③ Self-destruct if no Wakuranma in GY or no captured monster while face-up
 	local e3=Effect.CreateEffect(c)
 	e3:SetType(EFFECT_TYPE_SINGLE)
@@ -51,27 +63,6 @@ end
 function s.capcon(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.IsExistingMatchingCard(s.gywak,tp,LOCATION_GRAVE,0,1,nil)
 end
-function s.capcost(e,tp,eg,ep,ev,re,r,rp,chk)
-	if chk==0 then return true end
-	local c=e:GetHandler()
-	local cid=Duel.GetChainInfo(0,CHAININFO_CHAIN_ID)
-	local e1=Effect.CreateEffect(c)
-	e1:SetType(EFFECT_TYPE_SINGLE)
-	e1:SetCode(EFFECT_REMAIN_FIELD)
-	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
-	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
-	c:RegisterEffect(e1)
-	local e2=Effect.CreateEffect(c)
-	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
-	e2:SetCode(EVENT_CHAIN_DISABLED)
-	e2:SetOperation(function(_,_,_,_,ev_ev)
-		if Duel.GetChainInfo(ev_ev,CHAININFO_CHAIN_ID)==cid then
-			c:CancelToGrave(false)
-		end
-	end)
-	e2:SetReset(RESET_CHAIN)
-	Duel.RegisterEffect(e2,tp)
-end
 function s.captg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(1-tp) and chkc:IsFaceup() and chkc:IsAbleToRemove() end
 	if chk==0 then return Duel.IsExistingTarget(function(tc) return tc:IsFaceup() and tc:IsAbleToRemove() end,tp,0,LOCATION_MZONE,1,nil) end
@@ -82,47 +73,16 @@ end
 function s.capop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local tc=Duel.GetFirstTarget()
-	if not c:IsRelateToEffect(e) or not tc or not tc:IsRelateToEffect(e) then
-		c:CancelToGrave(false)
-		return
-	end
+	if not c:IsRelateToEffect(e) or not tc or not tc:IsRelateToEffect(e) then return end
 	if Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_REMOVED) then
-		c:CancelToGrave(true)
-		local et=Effect.CreateEffect(c)
-		et:SetType(EFFECT_TYPE_SINGLE)
-		et:SetCode(EFFECT_CHANGE_TYPE)
-		et:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
-		et:SetValue(TYPE_TRAP+TYPE_CONTINUOUS)
-		et:SetReset(RESET_EVENT+RESETS_STANDARD)
-		c:RegisterEffect(et)
 		local es=e:GetLabelObject()
 		es:SetLabelObject(tc)
 		c:RegisterFlagEffect(ERA_FLAG_WAKURANMA_PRISONER,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CANNOT_DISABLE,1)
-		local er=Effect.CreateEffect(c)
-		er:SetDescription(aux.Stringid(id,1))
-		er:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_TOGRAVE)
-		er:SetType(EFFECT_TYPE_QUICK_O)
-		er:SetCode(EVENT_FREE_CHAIN)
-		er:SetRange(LOCATION_SZONE)
-		er:SetCountLimit(1,id+100)
-		er:SetHintTiming(TIMING_MAIN_END+TIMING_END_PHASE,TIMINGS_CHECK_MONSTER+TIMING_MAIN_END+TIMING_END_PHASE)
-		er:SetCondition(s.relcon)
-		er:SetTarget(s.reltg)
-		er:SetOperation(s.relop)
-		er:SetLabelObject(es)
-		er:SetReset(RESET_EVENT+RESETS_STANDARD)
-		c:RegisterEffect(er)
-		local er2=er:Clone()
-		er2:SetType(EFFECT_TYPE_IGNITION)
-		er2:SetLabelObject(es)
-		c:RegisterEffect(er2)
 		local g=Era.Gender(tc)
 		if Era.IsGendered(tc) then
 			local gcode=(g==ERA_GENDER_FEMALE) and 1 or (g==ERA_GENDER_FUTANARI) and 3 or 2
 			Era.Trigger(c,"capture",tc,gcode,c,tp)
 		end
-	else
-		c:CancelToGrave(false)
 	end
 end
 function s.getPrisoner(c,es)

@@ -1,0 +1,28 @@
+{
+    "_comment":"New combat: actions today's combat does not have. Existing actions carry their additions in their own \"board\" entry",
+    "BoardCombat":{
+        "actions":[
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"move_keep_range", "Evasion":1, "Movement":1, "itemRequirement":{ "requireTags":["ranged"] }, "board":{ "moveRef":"Range" } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"move_to_zone", "Evasion":1, "Movement":1, "HideInSelect":true, "board":{ "moveRef":"Zone" } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"move_run", "Evasion":1, "Movement":1, "board":{ "run":true } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"run_to_zone", "Evasion":1, "Movement":1, "HideInSelect":true, "board":{ "moveRef":"Zone", "run":true } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"flee_run", "Movement":1, "HideInSelect":true, "board":{ "moveRef":"Edge", "run":true } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"flee_move", "Movement":1, "HideInSelect":true, "board":{ "moveRef":"Edge" } },
+
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"weapon_reload", "itemRequirement":{ "requireTags":["ranged"] }, "board":{ "reload":true } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"weapon_take", "HideInSelect":true, "board":{ "hand":"Take" } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"weapon_stow", "HideInSelect":true, "board":{ "hand":"Stow" } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"weapon_putdown", "HideInSelect":true, "board":{ "hand":"PutDown" } },
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"weapon_pickup", "HideInSelect":true, "board":{ "hand":"PickUp" } },
+
+            { "$type":"CombatAction_Attack, Assembly-CSharp", "ID":"grapple", "tags":["grapple"], "tracking":2, "board":{ "grab":true } },
+            { "$type":"CombatAction_Attack, Assembly-CSharp", "ID":"fist_strike", "tags":["fist"], "tracking":2, "board":{ "natural":true } },
+
+            { "$type":"CombatAction_Defense, Assembly-CSharp", "ID":"charge_prepare", "tags":["windup"], "board":{ "windup":true } },
+            { "$type":"CombatAction_Attack, Assembly-CSharp", "ID":"charge_attack", "tags":["charge"], "tracking":2, "speedMod":2, "board":{ "charge":true } },
+
+            { "$type":"CombatAction_Attack, Assembly-CSharp", "ID":"simple_execution_cut", "tags":["execution"], "strength":20, "moveType":"Swing", "HideInSelect":true, "itemRequirement":{ "requireTags":["melee","simple","blade"] } },
+            { "$type":"CombatAction_Attack, Assembly-CSharp", "ID":"simple_execution_crush", "tags":["execution"], "strength":20, "moveType":"Swing", "HideInSelect":true, "itemRequirement":{ "requireTags":["melee","simple","blunt"] } }
+        ]
+    }
+}

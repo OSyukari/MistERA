@@ -69,12 +69,12 @@
     "Encounters":{
         "list":[
             {
-                "ID":"village_encounter_villager_patrol_1",
+                "ID":"village_encounter_villager_patrol_1", "field":"open",
                 "frontline":["village_huntsman_scythe","village_huntsman_cutlass","village_huntsman_cleaver"],
                 "support":[]
             },
             {
-                "ID":"village_encounter_villager_patrol_2",
+                "ID":"village_encounter_villager_patrol_2", "field":"ambush",
                 "frontline":["village_huntsman_scythe"],
                 "support":["village_huntsman_scythe"]
             }

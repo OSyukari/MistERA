@@ -7,7 +7,24 @@
     "ID":"animal_clawstrike",
     "tags":[], "strength":5,"tracking":2,  "moveType":"Impact",
     "itemRequirement":{ "requireTags":["claw"] }
-    
+
+},
+{
+    "$type":"CombatAction_Attack, Assembly-CSharp",
+
+    "ID":"animal_bite",
+    "tags":["bite"], "strength":5,"tracking":2,  "moveType":"Impact",
+    "itemRequirement":{ "requireTags":["jaw"] },
+    "board":{ "grab":true }
+
+},
+{
+    "$type":"CombatAction_Attack, Assembly-CSharp",
+
+    "ID":"animal_gore",
+    "tags":["gore"], "strength":5,"tracking":2,  "moveType":"Impact",
+    "itemRequirement":{ "requireTags":["tusk"] }
+
 }
         ]
     },
@@ -17,11 +34,15 @@
         {
             "zh-cn":
             {
-"animal_clawstrike":"爪击"
+"animal_clawstrike":"爪击",
+"animal_bite":"撕咬",
+"animal_gore":"獠牙顶撞"
             },
             "en-us":
             {
-"animal_clawstrike":"Claw Strike"
+"animal_clawstrike":"Claw Strike",
+"animal_bite":"Bite",
+"animal_gore":"Tusk Gore"
             }
         }
     }

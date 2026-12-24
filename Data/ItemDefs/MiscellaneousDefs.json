@@ -31,6 +31,14 @@
         "Tags":["allow_remote_communication"],
         "value":15000,
         "itemComps_Template":[]
+    },
+
+    {
+        "id":"item_lantern",
+        "Tags":["combat_light"],
+        "promptTags":["lantern","holding lantern"],
+        "value":3000,
+        "itemComps_Template":[]
     }
 
 ]
@@ -48,7 +56,9 @@
 "item_arcade_token":"游戏代币",
 "item_arcade_token_tooltip":"用于街机、抓娃娃机与大头贴机的代币。",
 "item_cellphone":"手机",
-"item_cellphone_tooltip":"可用于与其他持有通讯设备的角色进行远程联系。"
+"item_cellphone_tooltip":"可用于与其他持有通讯设备的角色进行远程联系。",
+"item_lantern":"提灯",
+"item_lantern_tooltip":"在黑暗的战场上照亮周围，需占用一只手。"
             },
             "en-us":
             {
@@ -59,7 +69,9 @@
                 "item_arcade_token": "Arcade Token",
                 "item_arcade_token_tooltip": "Token used for arcade machines, crane machines, and photo booths.",
                 "item_cellphone": "Cellphone",
-                "item_cellphone_tooltip": "Allows remote communication with other characters who also carry a communication device."
+                "item_cellphone_tooltip": "Allows remote communication with other characters who also carry a communication device.",
+                "item_lantern": "Lantern",
+                "item_lantern_tooltip": "Lights up the surroundings on a dark battlefield. Takes one hand to hold."
             }
         }
     }

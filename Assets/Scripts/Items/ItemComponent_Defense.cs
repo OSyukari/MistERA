@@ -31,6 +31,12 @@ public class ItemComponentTemplate_Defense
     }
 
     public List<Defense> armorLayers = new List<Defense>();
+
+    // only read by the new combat, see BoardLibrary
+    /// <summary>Plate: has gaps that can be reached in a grapple</summary>
+    public bool rigid = false;
+    /// <summary>What it protects if that differs from the slots it takes up, null = its slots</summary>
+    public List<BodyPartEquipSlot> protects = null;
 }
 
 

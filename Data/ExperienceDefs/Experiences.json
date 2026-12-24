@@ -7,7 +7,10 @@
 {  "ExperienceID":"experience_social", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["social", "interaction"] , "ExcludeOwnerTags":[] },
 {  "ExperienceID":"experience_operating", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["operating"] , "ExcludeOwnerTags":[] },
 {  "ExperienceID":"experience_reading", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["reading"] , "ExcludeOwnerTags":[] },
-{  "ExperienceID":"experience_exercise", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["exercise"] , "ExcludeOwnerTags":[] }
+{  "ExperienceID":"experience_exercise", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["exercise"] , "ExcludeOwnerTags":[] },
+{  "ExperienceID":"experience_firearm", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["combat_firearm"] , "ExcludeOwnerTags":[] },
+{  "ExperienceID":"experience_projectile", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["combat_projectile"] , "ExcludeOwnerTags":[] },
+{  "ExperienceID":"experience_melee", "tags":[], "RequiredOwnerTags":[], "RequiredCOMTags":["combat_melee"] , "ExcludeOwnerTags":[] }
         ]
     },
 "Dictionary":
@@ -29,6 +32,12 @@
     "experience_reading_tooltip":"通过阅读书籍与学习积累，用于提升阅读技能。",
     "experience_exercise":"锻炼经验",
     "experience_exercise_tooltip":"通过体能训练与日常锻炼积累，用于提升锻炼技能。",
+    "experience_firearm":"枪械经验",
+    "experience_firearm_tooltip":"通过使用枪械射击积累，用于提升枪械技能。",
+    "experience_projectile":"投射经验",
+    "experience_projectile_tooltip":"通过使用弓、弩与投石索积累，用于提升投射技能。",
+    "experience_melee":"近身格斗经验",
+    "experience_melee_tooltip":"通过近身战斗积累，用于提升近身格斗技能。",
 
     "experience_perception":"察觉经验",
     "experience_perception_tooltip":"str，搜索，寻找，追踪",
@@ -84,6 +93,12 @@
     "experience_reading_tooltip": "Gained through reading books and studying. Advances the Reading skill.",
     "experience_exercise": "Exercise Exp",
     "experience_exercise_tooltip": "Gained through physical training and workouts. Advances the Exercise skill.",
+    "experience_firearm": "Firearm Exp",
+    "experience_firearm_tooltip": "Gained by shooting firearms. Advances the Firearms skill.",
+    "experience_projectile": "Projectile Exp",
+    "experience_projectile_tooltip": "Gained by using bows, crossbows and slings. Advances the Projectiles skill.",
+    "experience_melee": "Close Combat Exp",
+    "experience_melee_tooltip": "Gained by fighting at close range. Advances the Close Combat skill.",
 
     "experience_perception": "Perception Exp",
     "experience_perception_tooltip": "str, Searching, Finding, Tracking",

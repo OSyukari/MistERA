@@ -125,8 +125,7 @@ function s.atkfilter(c)
 	return c:IsFaceup() and Era.IsFemale(c) and c:GetEquipCount()>0
 end
 function s.atkcon(e,tp,eg,ep,ev,re,r,rp)
-	local ph=Duel.GetCurrentPhase()
-	return ph>=PHASE_BATTLE_START and ph<=PHASE_BATTLE
+	return Duel.IsBattlePhase()
 end
 function s.atktg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then

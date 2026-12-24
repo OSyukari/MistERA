@@ -1,0 +1,45 @@
+{
+    "_comment":"New combat: see Docs/Combat/Plan_UnityPort.md and Assets/Scripts/Combat/BoardDefs.cs. Numbers not listed under rules use the values in BoardRules",
+    "BoardCombat":{
+        "rules":{
+            "TurnLimit":10, "SpeedDie":4,
+            "_comment_parts":"what a random hit can land on, listed twice = twice as likely",
+            "Parts":["Head","Torso","Shoulder","Shoulder","Arm","Arm","Hand","Hand","Lower","Thigh","Thigh","Leg","Leg","Feet","Feet"],
+            "Gaps":[
+                { "Name":"Neck", "Part":"Torso" },
+                { "Name":"Armpit", "Part":"Shoulder" },
+                { "Name":"Groin", "Part":"Lower" },
+                { "Name":"Eyes", "Part":"Head" }
+            ],
+            "GapTypes":["Pierce"]
+        },
+        "executions":[
+            { "damageType":"Slash", "action":"simple_execution_cut", "parts":["Neck","Head"] },
+            { "damageType":"Blunt", "action":"simple_execution_crush", "parts":["Head"], "groundOnly":true }
+        ],
+        "terrain":[
+            { "ID":"table", "Integrity":6, "Reduce":3 },
+            { "ID":"crates", "Integrity":9, "Reduce":5 },
+            { "ID":"wall", "Integrity":16, "Reduce":10 },
+            { "ID":"trees", "Integrity":12, "Reduce":8 },
+            { "ID":"undergrowth", "Integrity":3, "Reduce":2, "Slow":true },
+            { "ID":"stairs", "Slow":true },
+            { "ID":"rubble", "Slow":true },
+            { "ID":"mud", "Slow":true },
+            { "ID":"doorway", "Blocks":true },
+            { "ID":"lamp", "Light":true }
+        ],
+        "fields":[
+            { "ID":"open", "distance":2, "startA":[2], "startB":[4] },
+            { "ID":"wide", "distance":3, "startA":[2], "startB":[4] },
+            { "ID":"tunnel", "distance":1, "sight":1, "startA":[1], "startB":[3] },
+            { "ID":"ambush", "distance":2, "startA":[3], "startB":[5,1] },
+            { "ID":"tavern", "distance":2, "startA":[2], "startB":[4], "roll":{ "table":0.5, "crates":0.35, "stairs":0.2, "doorway":0.15 } },
+            { "ID":"forest", "distance":2, "sight":2, "startA":[2], "startB":[4], "roll":{ "trees":0.5, "undergrowth":0.35, "mud":0.2 } },
+            { "ID":"ruins", "distance":2, "startA":[2], "startB":[4], "roll":{ "wall":0.4, "crates":0.3, "rubble":0.35, "doorway":0.15 } },
+            { "ID":"fog", "distance":2, "sight":1, "startA":[2], "startB":[4] },
+            { "ID":"cave", "distance":2, "dark":true, "startA":[2], "startB":[4], "roll":{ "rubble":0.25 } },
+            { "ID":"night", "distance":2, "dark":true, "startA":[2], "startB":[4], "roll":{ "lamp":0.35, "crates":0.3 } }
+        ]
+    }
+}

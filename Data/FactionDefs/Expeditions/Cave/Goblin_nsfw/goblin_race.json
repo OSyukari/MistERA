@@ -25,6 +25,15 @@
     ]
 },
 {
+    "ID":"creature_animal_boar",
+    "title":"creature_animal_boar",
+    "targetBaseIDs":["creature_animal_boar_template"],
+    "str_var":3,"con_var":3, "psy_var":1,"wil_var":2,
+    "heightVariation": 8,
+    "weightVariation": 20,
+    "Appearance":"Male"
+},
+{
     "ID":"creature_hobgoblin_club",
     "title":"creature_humanoid_hobgoblin",
     "targetBaseIDs":["creature_humanoid_hobgoblin_template"],
@@ -69,14 +78,20 @@
         "list":[
 
             {
-                "ID":"goblin_patrol_1",
+                "ID":"goblin_patrol_1", "field":"tunnel",
                 "frontline":["creature_goblin_club","creature_goblin_club"],
                 "support":["creature_goblin_slinger"]
             },
             {
-                "ID":"goblin_patrol_2",
+                "ID":"goblin_patrol_2", "field":"wide",
                 "frontline":["creature_hobgoblin_club","creature_goblin_club","creature_goblin_club"],
                 "support":["creature_goblin_slinger","creature_goblin_slinger"]
+            },
+            {
+                "ID":"goblin_raid_1", "field":"wide",
+                "_comment":"The first goblin rides the boar listed after it (new combat only, see Docs/Combat/Plan_UnityPort.md)",
+                "frontline":["creature_goblin_club","creature_animal_boar","creature_goblin_club","creature_goblin_club"],
+                "support":["creature_goblin_slinger"]
             }
             
         ]
@@ -89,12 +104,16 @@
             {
                 "creature_humanoid_goblin":"哥布林",
                 "creature_humanoid_hobgoblin":"大哥布林",
+                "creature_animal_boar":"大野猪",
+                "goblin_raid_1":"哥布林突袭队1",
                 "goblin_patrol_1":"哥布林巡逻队1"
             },
             "en-us":
             {
                 "creature_humanoid_goblin":"Goblin",
                 "creature_humanoid_hobgoblin":"Hoboblin",
+                "creature_animal_boar":"Large Boar",
+                "goblin_raid_1":"Goblin Raid 1",
                 "goblin_patrol_1":"Goblin Patrol 1"
             }
         }

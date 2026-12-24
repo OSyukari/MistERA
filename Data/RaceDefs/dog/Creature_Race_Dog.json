@@ -53,9 +53,16 @@
                 "AvailableSlots":["Hair", "Face", "Eyes"],
                 "childID":["body_beast_dog_base"],
                 "internalID":["mouth_beast_base"],
-                "tags":["head"],
+                "tags":["head","jaw"],
                 "traceSlots":["Face"],
                 "sortOrder":0,
+                "NaturalWeapon":{
+                    "Mass":10,
+                    "DamageTypes":
+                    {
+                        "Impact":   {"targetDamageTypes":["Pierce"],"convertRatio":1}
+                    }
+                },
                 "NaturalDefense":
                 {
                     "integrity":4,

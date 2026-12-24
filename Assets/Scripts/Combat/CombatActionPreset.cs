@@ -39,6 +39,9 @@ public class CombatActionPreset
 {
     public string ID = "";
     public bool forbidUseInRandom = false;
+    /// <summary>New combat: enemies pick it three times as often</summary>
+    public bool favourite = false;
+    [JsonIgnore] public List<string> ActionIDs { get { return actions; } }
     [JsonProperty] protected List<string> actions = new List<string>();
     [JsonProperty] protected string eot_action = "";
 

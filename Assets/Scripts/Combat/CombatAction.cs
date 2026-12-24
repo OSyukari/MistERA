@@ -181,6 +181,9 @@ public abstract class CombatAction
     public int Evasion = 0;
     public int PostureMod = 0;
 
+    /// <summary>Only read by the new combat, see BoardLibrary</summary>
+    public CombatBoard.BoardActionInfo board = null;
+
 
     [System.Serializable]
     public class ConditionalMod
