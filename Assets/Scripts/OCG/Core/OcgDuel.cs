@@ -154,6 +154,47 @@ namespace MistEra.Duels.Ocg
             Length = 0;     // Waiting / Ended refresh on the next Process()
         }
 
+        // Like a snapshot, for searches that save and load often: states share their unchanged memory pages inside
+        // the core, so both only cost what differs. Valid for this duel only, until freed or the duel is disposed.
+        public sealed class State
+        {
+            internal IntPtr Handle;
+            internal byte[] Bytes;          // full snapshot instead, with an ocgcore.dll older than state_save
+            internal int Turn, TurnPlayer, Phase, EraCount;
+        }
+
+        static bool statesMissing;
+
+        public State SaveState()
+        {
+            var s = new State { Turn = Turn, TurnPlayer = TurnPlayer, Phase = Phase, EraCount = EraLog.Count };
+            if (!statesMissing)
+            {
+                try { s.Handle = OcgNative.state_save(Handle); return s; }
+                catch (EntryPointNotFoundException) { statesMissing = true; }
+            }
+            s.Bytes = SaveSnapshot();
+            return s;
+        }
+
+        public void LoadState(State s)
+        {
+            if (s.Bytes != null) { LoadSnapshot(s.Bytes); return; }
+            OcgNative.state_load(Handle, s.Handle);
+            Turn = s.Turn;
+            TurnPlayer = s.TurnPlayer;
+            Phase = s.Phase;
+            if (EraLog.Count > s.EraCount) EraLog.RemoveRange(s.EraCount, EraLog.Count - s.EraCount);
+            Length = 0;     // Waiting / Ended refresh on the next Process()
+        }
+
+        public void FreeState(State s)
+        {
+            if (s.Handle != IntPtr.Zero && Handle != IntPtr.Zero) OcgNative.state_free(Handle, s.Handle);
+            s.Handle = IntPtr.Zero;
+            s.Bytes = null;
+        }
+
         static void WriteInt(byte[] b, int o, int v)
         {
             b[o] = (byte)v; b[o + 1] = (byte)(v >> 8); b[o + 2] = (byte)(v >> 16); b[o + 3] = (byte)(v >> 24);

@@ -11,6 +11,7 @@ namespace MistEra.Duels.Ocg
         public double LpDiff;
         public double OwnField;
         public double OppField;
+        public double Battle;           // damage the board can still deal this turn
         public double OwnHand;
         public double OppHand;
         public double OwnGrave;
@@ -32,6 +33,7 @@ namespace MistEra.Duels.Ocg
         public int MaxDepth = 40;
         public int NodeBudget = 2500;
         public int MaxPromptsPerStep = 300;
+        public int MaxVariants = 4;            // card sets (materials, costs) tried per action
         public long TimeLimitMs = 4000;
         public bool MaskHidden = true;
         public bool UseDisruptionProbe = true;
@@ -158,239 +160,98 @@ namespace MistEra.Duels.Ocg
         public readonly List<OcgRootCandidate> RootCandidates = new List<OcgRootCandidate>();
     }
 
-    // Multi-route combo calculator and bot diagnostic evaluator on ocgcore snapshots.
-    // Pure C#, shared between Unity and Tools/OcgWebLab.
+    // Multi-route combo calculator and bot diagnostic evaluator: the bot's own search (OcgBeamSearch), reporting the
+    // best routes instead of playing one. Pure C#, shared between Unity and Tools/OcgWebLab.
     public sealed class OcgComboCalculator
     {
-        sealed class Node
-        {
-            public byte[] Snapshot;
-            public byte[] Prompt;
-            public Node Parent;
-            public int RootOptionIndex;
-            public double HintAccum;
-            public List<(byte[] prompt, OcgReply reply, int turn, int phase)> Steps;
-            public double Score;
-            public OcgScoreBreakdown Breakdown;
-            public OcgGoalEvaluation Goal;
-            public OcgDisruptionReport Disruption;
-            public OcgBoardSummary EndBoard;
-            public byte[] EndSnapshot;
-            public ulong BoardFp;
-            public bool Terminal;
-        }
-
-        struct Outcome
-        {
-            public double Score;
-            public OcgScoreBreakdown Breakdown;
-            public OcgGoalEvaluation Goal;
-            public OcgBoardSummary EndBoard;
-            public ulong BoardFp;
-            public bool Terminal, Dead;
-            public ulong Key;
-            public byte[] Prompt;
-        }
-
-        readonly OcgBoard board = new OcgBoard();
-        readonly OcgPrompt prompt = new OcgPrompt();
-        readonly OcgPrompt preview = new OcgPrompt();
-
         public OcgComboResult CalculateFromSave(OcgDuelSave state, IList<uint> announceCodes, OcgComboOptions options = null)
         {
             options = options ?? new OcgComboOptions();
             var result = new OcgComboResult();
             var clock = Stopwatch.StartNew();
-            using (var host = OcgDuelHost.Restore(state))
+            using (var search = OcgBeamSearch.Open(state, announceCodes, options.MaskHidden))
             {
-                if (host.RestoreFailed || !host.HasPrompt)
+                if (search == null)
                 {
-                    result.Error = host.RestoreFailed ? "Failed to restore duel state." : "No active prompt at checkpoint.";
+                    result.Error = "Failed to restore duel state, or no active prompt at checkpoint.";
                     return result;
                 }
-                var duel = host.Duel;
-                int me = host.Prompt.Player;
-                int turn = duel.Turn;
-                result.Turn = duel.Turn;
-                result.Phase = duel.Phase;
-                if (options.MaskHidden)
-                    duel.MaskHidden(me, state.seed ^ (uint)(state.replies.Count * 2654435761u));
-
-                var rootSnap = duel.SaveSnapshot();
-                var rootPrompt = (byte[])host.PromptBytes.Clone();
-                result.BaselineBreakdown = OcgPlanner.EvaluateBoard(duel, me, board, options.Goals, 0.0, out _);
-
-                var root = new Node
-                {
-                    Snapshot = rootSnap,
-                    Prompt = rootPrompt,
-                    RootOptionIndex = -1,
-                    Steps = new List<(byte[], OcgReply, int, int)>(),
-                    Score = result.BaselineBreakdown.Total,
-                    Breakdown = result.BaselineBreakdown,
-                    BoardFp = board.Fingerprint()
-                };
-
-                var seen = new HashSet<ulong> { root.BoardFp ^ Hash(rootPrompt) };
-                var frontier = new List<Node> { root };
-                var bestByBoard = new Dictionary<ulong, Node>();
-                var rootCandidates = new List<OcgRootCandidate>();
-                int nodes = 0;
-                bool truncated = false;
-                var optList = new List<OcgReply>();
-
-                for (int depth = 0; depth < options.MaxDepth && frontier.Count > 0; depth++)
-                {
-                    var children = new List<(Node parent, OcgReply reply, int rootIdx, double hintAcc, double rankScore, Outcome outcome)>();
-                    bool outOfBudget = false;
-                    for (int fi = 0; fi < frontier.Count; fi++)
-                    {
-                        var node = frontier[fi];
-                        duel.LoadSnapshot(node.Snapshot);
-                        prompt.Parse(node.Prompt, 0);
-                        optList.Clear();
-                        optList.AddRange(OcgPlanner.Options(prompt, 0));
-                        if (optList.Count == 0) optList.Add(OcgSimpleBot.Choose(prompt, 0, 0, announceCodes));
-
-                        for (int i = 0; i < optList.Count; i++)
-                        {
-                            if (nodes >= options.NodeBudget || clock.ElapsedMilliseconds > options.TimeLimitMs)
-                            {
-                                outOfBudget = true;
-                                truncated = true;
-                                break;
-                            }
-                            nodes++;
-                            double hintAdd = OcgGoalEvaluator.ActionHintBonus(prompt, optList[i], options.Goals);
-                            double hintAcc = hintAdd < 0 ? node.HintAccum + hintAdd : Math.Min(220.0, node.HintAccum + hintAdd);
-                            double expandBias = (depth < 3 ? OcgPlanner.SearchExpansionBias(prompt, optList[i]) : 0.0) + (hintAdd < 0 ? hintAdd : hintAdd * 0.4);
-                            int rootIdx = depth == 0 ? i : node.RootOptionIndex;
-
-                            duel.LoadSnapshot(node.Snapshot);
-                            var r = Advance(duel, optList[i], me, turn, announceCodes, options, hintAcc, null);
-                            if (depth == 0)
-                            {
-                                var step = DescribeStep(prompt, optList[i], duel.Turn, duel.Phase);
-                                rootCandidates.Add(new OcgRootCandidate
-                                {
-                                    OptionIndex = i,
-                                    Step = step,
-                                    ImmediateScore = r.Dead ? double.MinValue : r.Score,
-                                    BestLineScore = r.Dead ? double.MinValue : r.Score,
-                                    BestBreakdown = r.Breakdown
-                                });
-                            }
-                            if (r.Dead || !seen.Add(r.Key)) continue;
-
-                            children.Add((node, optList[i], rootIdx, hintAcc, r.Score + expandBias, r));
-                        }
-                        if (outOfBudget) break;
-                    }
-                    if (children.Count == 0) break;
-
-                    children.Sort((a, b) => b.rankScore.CompareTo(a.rankScore));
-                    var next = new List<Node>();
-                    for (int i = 0; i < children.Count; i++)
-                    {
-                        var (parent, reply, rootIdx, hintAcc, _, outcome) = children[i];
-                        if (parent.Snapshot == null) continue;
-
-                        bool keepFrontier = !outcome.Terminal && next.Count < options.Width;
-                        bool keepEndboard = !bestByBoard.TryGetValue(outcome.BoardFp, out var existing) || outcome.Score > existing.Score;
-                        if (!keepFrontier && !keepEndboard) continue;
-
-                        duel.LoadSnapshot(parent.Snapshot);
-                        var steps = new List<(byte[], OcgReply, int, int)> { (parent.Prompt, reply, duel.Turn, duel.Phase) };
-                        var replayed = Advance(duel, reply, me, turn, announceCodes, options, hintAcc, steps);
-                        if (replayed.Dead) continue;
-
-                        var childNode = new Node
-                        {
-                            Snapshot = keepFrontier ? duel.SaveSnapshot() : null,
-                            EndSnapshot = (keepEndboard && options.UseDisruptionProbe) ? duel.SaveSnapshot() : null,
-                            Prompt = replayed.Prompt,
-                            Parent = parent,
-                            RootOptionIndex = rootIdx,
-                            HintAccum = hintAcc,
-                            Steps = steps,
-                            Score = replayed.Score,
-                            Breakdown = replayed.Breakdown,
-                            Goal = replayed.Goal,
-                            EndBoard = replayed.EndBoard,
-                            BoardFp = replayed.BoardFp,
-                            Terminal = replayed.Terminal
-                        };
-                        if (keepFrontier) next.Add(childNode);
-                        if (keepEndboard) bestByBoard[replayed.BoardFp] = childNode;
-
-                        if (rootIdx >= 0 && rootIdx < rootCandidates.Count && replayed.Score > rootCandidates[rootIdx].BestLineScore)
-                        {
-                            rootCandidates[rootIdx].BestLineScore = replayed.Score;
-                            rootCandidates[rootIdx].BestBreakdown = replayed.Breakdown;
-                        }
-                    }
-
-                    foreach (var n in frontier) n.Snapshot = null;
-                    frontier = next;
-                    if (outOfBudget) break;
-                }
+                search.Width = options.Width;
+                search.MaxDepth = options.MaxDepth;
+                search.NodeBudget = options.NodeBudget;
+                search.MaxPromptsPerStep = options.MaxPromptsPerStep;
+                search.MaxVariants = options.MaxVariants;
+                search.Goals = options.Goals;
+                result.Turn = search.Duel.Turn;
+                result.Phase = search.Duel.Phase;
+                search.Run(clock, options.TimeLimitMs);
+                result.BaselineBreakdown = search.Root.Breakdown;
 
                 // Rank distinct endboards (shortlist top candidates for opponent-turn disruption probe!)
-                var ranked = new List<Node>(bestByBoard.Values);
+                var ranked = search.Boards;
                 ranked.Sort((a, b) => b.Score.CompareTo(a.Score));
-
+                var reports = new Dictionary<OcgBeamSearch.Line, OcgDisruptionReport>();
                 if (options.UseDisruptionProbe && options.ProbeShortlist > 0)
                 {
-                    int probeCount = Math.Min(ranked.Count, options.ProbeShortlist);
-                    for (int i = 0; i < probeCount; i++)
+                    for (int i = 0; i < ranked.Count && i < options.ProbeShortlist; i++)
                     {
-                        var leaf = ranked[i];
-                        if (leaf.EndSnapshot == null || Math.Abs(leaf.Score) >= 1e6) continue;
-                        duel.LoadSnapshot(leaf.EndSnapshot);
-                        var probe = OcgDisruptionProbe.Evaluate(duel, me, leaf.Prompt, announceCodes);
-                        leaf.Disruption = probe;
-                        leaf.Score += probe.ScoreBonus;
-                        if (leaf.Breakdown != null)
-                        {
-                            leaf.Breakdown.DisruptionBonus = probe.ScoreBonus;
-                            leaf.Breakdown.EffectiveDisruption = probe.EffectiveDisruption;
-                            leaf.Breakdown.DisruptionSources = probe.DistinctSources;
-                            leaf.Breakdown.Total = leaf.Score;
-                        }
-                        if (leaf.RootOptionIndex >= 0 && leaf.RootOptionIndex < rootCandidates.Count && leaf.Score > rootCandidates[leaf.RootOptionIndex].BestLineScore)
-                        {
-                            rootCandidates[leaf.RootOptionIndex].BestLineScore = leaf.Score;
-                            rootCandidates[leaf.RootOptionIndex].BestBreakdown = leaf.Breakdown;
-                        }
+                        var report = search.Probe(ranked[i], 180);
+                        if (report == null) continue;
+                        reports[ranked[i]] = report;
+                        search.Improve(ranked[i]);
                     }
                     ranked.Sort((a, b) => b.Score.CompareTo(a.Score));
                 }
 
+                var board = new OcgBoard();
+                var prompt = new OcgPrompt();
                 int maxRoutes = Math.Max(1, options.MaxRoutes);
                 for (int i = 0; i < ranked.Count && i < maxRoutes; i++)
                 {
-                    var leaf = ranked[i];
-                    var route = BuildRoute(duel, rootSnap, leaf, me, i + 1);
-                    if (route != null) result.Routes.Add(route);
+                    var line = ranked[i];
+                    reports.TryGetValue(line, out var report);
+                    var route = new OcgComboRoute
+                    {
+                        Rank = i + 1,
+                        Score = line.Score,
+                        Breakdown = line.Breakdown,
+                        Terminal = line.Terminal,
+                        Fingerprint = line.BoardFp,
+                        Goal = line.Goal,
+                        Disruption = report
+                    };
+                    if (line.Breakdown.WinLoss == 0.0 && search.Reach(line))
+                    {
+                        board.Read(search.Duel);
+                        route.EndBoard = OcgBoardSummary.Capture(board, search.Me);
+                    }
+                    foreach (var step in OcgBeamSearch.Path(line))
+                    {
+                        prompt.Parse(step.Prompt, 0);
+                        route.Steps.Add(DescribeStep(prompt, step.Reply, step.Turn, step.Phase));
+                    }
+                    result.Routes.Add(route);
                 }
 
-                // Mark root candidate that leads to Rank 1
-                if (result.Routes.Count > 0 && ranked.Count > 0)
+                prompt.Parse(search.Root.Prompt, 0);
+                for (int i = 0; i < search.RootOptions.Count; i++)
                 {
-                    int bestRoot = ranked[0].RootOptionIndex;
-                    for (int i = 0; i < rootCandidates.Count; i++)
+                    var option = search.RootOptions[i];
+                    bool chosen = ranked.Count > 0 && ranked[0].RootOption == i;
+                    result.RootCandidates.Add(new OcgRootCandidate
                     {
-                        if (rootCandidates[i].OptionIndex == bestRoot)
-                        {
-                            rootCandidates[i].ChosenByBot = true;
-                            rootCandidates[i].BestRouteRank = 1;
-                        }
-                    }
+                        OptionIndex = i,
+                        Step = DescribeStep(prompt, option.Reply, result.Turn, result.Phase),
+                        ImmediateScore = option.ImmediateScore,
+                        BestLineScore = option.BestScore,
+                        BestBreakdown = option.BestBreakdown,
+                        ChosenByBot = chosen,
+                        BestRouteRank = chosen ? 1 : 0
+                    });
                 }
-                rootCandidates.Sort((a, b) => b.BestLineScore.CompareTo(a.BestLineScore));
-                result.RootCandidates.AddRange(rootCandidates);
-                result.Nodes = nodes;
-                result.Truncated = truncated;
+                result.RootCandidates.Sort((a, b) => b.BestLineScore.CompareTo(a.BestLineScore));
+                result.Nodes = search.Nodes;
+                result.Truncated = search.Truncated;
                 result.Milliseconds = clock.ElapsedMilliseconds;
                 return result;
             }
@@ -426,140 +287,6 @@ namespace MistEra.Duels.Ocg
                 var save = host.CreateSave();
                 return CalculateFromSave(save, null, options);
             }
-        }
-
-        OcgComboRoute BuildRoute(OcgDuel duel, byte[] rootSnap, Node leaf, int me, int rank)
-        {
-            var legs = new List<Node>();
-            for (var n = leaf; n != null && n.Parent != null; n = n.Parent) legs.Add(n);
-            legs.Reverse();
-
-            var route = new OcgComboRoute
-            {
-                Rank = rank,
-                Score = leaf.Score,
-                Breakdown = leaf.Breakdown,
-                Terminal = leaf.Terminal,
-                Fingerprint = leaf.BoardFp,
-                Goal = leaf.Goal,
-                Disruption = leaf.Disruption,
-                EndBoard = leaf.EndBoard
-            };
-
-            var stepPrompt = new OcgPrompt();
-            for (int l = 0; l < legs.Count; l++)
-            {
-                var steps = legs[l].Steps;
-                for (int s = 0; s < steps.Count; s++)
-                {
-                    var (pBytes, reply, turn, phase) = steps[s];
-                    stepPrompt.Parse(pBytes, 0);
-                    route.Steps.Add(DescribeStep(stepPrompt, reply, turn, phase));
-                }
-            }
-            return route;
-        }
-
-        void AdvanceSilent(OcgDuel duel, int me)
-        {
-            for (int count = 0; count < 60; count++)
-            {
-                duel.Process();
-                byte[] b = duel.Buffer;
-                byte[] last = null;
-                int o = 0;
-                while (o < duel.Length)
-                {
-                    int len = OcgMsg.Length(b, o);
-                    if (len <= 0) return;
-                    if (b[o] == OcgMsg.Win) return;
-                    if (OcgMsg.IsPrompt(b[o]))
-                    {
-                        last = new byte[len];
-                        Array.Copy(b, o, last, 0, len);
-                    }
-                    o += len;
-                }
-                if (duel.Ended || last == null) return;
-                preview.Parse(last, 0);
-                if (preview.Player == me) return;
-                if (preview.Kind == OcgPromptKind.StageAsk) duel.Respond(preview.Choose(preview.BotDefault));
-                else if (preview.Kind == OcgPromptKind.SelectChain && !AnyForced(preview)) duel.Respond(preview.Pass());
-                else duel.Respond(OcgSimpleBot.Choose(preview, 0, 0, null));
-            }
-        }
-
-        Outcome Advance(OcgDuel duel, OcgReply reply, int me, int turn, IList<uint> announceCodes,
-            OcgComboOptions options, double hintAcc, List<(byte[], OcgReply, int, int)> steps)
-        {
-            duel.Respond(reply);
-            byte[] last = null;
-            int retries = 0;
-            for (int count = 0; count < options.MaxPromptsPerStep; count++)
-            {
-                duel.Process();
-                byte[] b = duel.Buffer;
-                bool hasPrompt = false;
-                int o = 0;
-                while (o < duel.Length)
-                {
-                    int len = OcgMsg.Length(b, o);
-                    if (len <= 0) return new Outcome { Dead = true };
-                    byte id = b[o];
-                    if (id == OcgMsg.Win)
-                    {
-                        int winner = b[o + 1];
-                        double ws = winner == me ? 1e7 : winner > 1 ? 0 : -1e7;
-                        var bd = new OcgScoreBreakdown { Total = ws, WinLoss = ws };
-                        return new Outcome { Terminal = true, Score = ws, Breakdown = bd, BoardFp = winner == me ? 1UL : 2UL, Key = winner == me ? 1UL : 2UL };
-                    }
-                    if (id == OcgMsg.Retry) { hasPrompt = true; retries++; }
-                    else if (OcgMsg.IsPrompt(id))
-                    {
-                        last = new byte[len];
-                        Array.Copy(b, o, last, 0, len);
-                        hasPrompt = true;
-                        retries = 0;
-                    }
-                    o += len;
-                }
-                if (duel.Ended) return Stop(duel, me, null, true, options.Goals, hintAcc);
-                if (!hasPrompt || last == null) continue;
-                if (retries > 50) return new Outcome { Dead = true };
-                if (duel.Turn != turn) return Stop(duel, me, null, true, options.Goals, hintAcc);
-                preview.Parse(last, 0);
-                OcgReply r;
-                if (preview.Player == me)
-                {
-                    var opts = OcgPlanner.Options(preview, 0);
-                    if (opts.Count >= 2 && retries == 0) return Stop(duel, me, last, false, options.Goals, hintAcc);
-                    r = opts.Count == 1 && retries == 0 ? opts[0] : OcgPlanner.ChooseSmartFallback(preview, retries, 0, announceCodes, options.Goals);
-                    steps?.Add((last, r, duel.Turn, duel.Phase));
-                }
-                else if (preview.Kind == OcgPromptKind.StageAsk) r = preview.Choose(preview.BotDefault);
-                else if (preview.Kind == OcgPromptKind.SelectChain && !AnyForced(preview)) r = preview.Pass();
-                else r = OcgSimpleBot.Choose(preview, retries, 0, announceCodes);
-                duel.Respond(r);
-            }
-            return new Outcome { Dead = true };
-        }
-
-        Outcome Stop(OcgDuel duel, int me, byte[] stopPrompt, bool terminal, IReadOnlyList<OcgGoal> goals, double hintAcc)
-        {
-            var bd = OcgPlanner.EvaluateBoard(duel, me, board, goals, hintAcc, out var goalEval);
-            ulong fp = board.Fingerprint();
-            ulong key = fp ^ (stopPrompt != null ? Hash(stopPrompt) : 0x9e3779b97f4a7c15UL);
-            return new Outcome
-            {
-                Score = bd.Total,
-                Breakdown = bd,
-                Goal = goalEval,
-                EndBoard = OcgBoardSummary.Capture(board, me),
-                BoardFp = fp,
-                Terminal = terminal,
-                Key = key,
-                Prompt = stopPrompt
-            };
         }
 
         public static OcgComboStep DescribeStep(OcgPrompt p, OcgReply r, int turn, int phase)
@@ -650,22 +377,15 @@ namespace MistEra.Duels.Ocg
                 default:
                     step.ActionKind = p.Kind.ToString();
                     step.Label = p.Kind.ToString();
+                    // Materials are picked one by one: name the card.
+                    if (p.Kind == OcgPromptKind.SelectUnselect && r.IsBytes && r.Bytes.Length >= 2 && r.Bytes[1] < p.Cards.Count)
+                    {
+                        step.CardCode = p.Cards[r.Bytes[1]].Card.Code;
+                        step.Label = $"Select {step.CardCode}";
+                    }
                     break;
             }
             return step;
-        }
-
-        static bool AnyForced(OcgPrompt p)
-        {
-            foreach (var a in p.Activatable) if (a.Forced) return true;
-            return false;
-        }
-
-        static ulong Hash(byte[] data)
-        {
-            ulong h = 14695981039346656037UL;
-            for (int i = 0; i < data.Length; i++) h = (h ^ data[i]) * 1099511628211UL;
-            return h;
         }
     }
 }

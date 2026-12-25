@@ -64,18 +64,36 @@ namespace MistEra.Duels.Ocg
             return true;
         }
 
-        static int Read(OcgDuelHost host, int mode, int player, int location, int index, int viewer)
+        // For bot searches on a bare duel: `player` and `viewer` are core player numbers here.
+        internal static bool Card(OcgDuel duel, int player, int location, int sequence, List<OcgEffectInfo> output, int viewer)
+            => Copy(Read(duel, 0, player, location, sequence, viewer), output);
+
+        // Continuous effects of a card on the field that reach its owner's opponent. Empty with older plugins.
+        internal static bool Locks(OcgDuel duel, int player, int location, int sequence, List<OcgEffectInfo> output, int viewer)
+            => Copy(Read(duel, 3, player, location, sequence, viewer), output);
+
+        static bool Copy(int count, List<OcgEffectInfo> output)
         {
-            if (missing || host?.Duel == null || host.Duel.Handle == IntPtr.Zero ||
+            output.Clear();
+            for (int i = 0; i < count; i++) output.Add(buffer[i]);
+            return count >= 0;
+        }
+
+        static int Read(OcgDuelHost host, int mode, int player, int location, int index, int viewer)
+            => host == null || viewer > 1 ? -1
+                : Read(host.Duel, mode, player, location, index, viewer >= 0 ? host.SeatToCore(viewer) : viewer);
+
+        static int Read(OcgDuel duel, int mode, int player, int location, int index, int viewer)
+        {
+            if (missing || duel == null || duel.Handle == IntPtr.Zero ||
                 index < 0 || viewer < -1 || viewer > 1) return -1;
-            if (viewer >= 0) viewer = host.SeatToCore(viewer);
             buffer ??= new OcgEffectInfo[32];
             try
             {
-                int count = inspect_effects_v1(host.Duel.Handle, mode, player, location, index, viewer, buffer, buffer.Length);
+                int count = inspect_effects_v1(duel.Handle, mode, player, location, index, viewer, buffer, buffer.Length);
                 if (count <= buffer.Length) return count;
                 buffer = new OcgEffectInfo[count];
-                count = inspect_effects_v1(host.Duel.Handle, mode, player, location, index, viewer, buffer, buffer.Length);
+                count = inspect_effects_v1(duel.Handle, mode, player, location, index, viewer, buffer, buffer.Length);
                 return count <= buffer.Length ? count : -1;
             }
             catch (EntryPointNotFoundException)

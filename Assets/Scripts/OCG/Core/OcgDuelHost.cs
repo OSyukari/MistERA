@@ -556,12 +556,13 @@ namespace MistEra.Duels.Ocg
         public void BeginPlanning()
         {
             if (!BotTurn || Level[PromptSeat] != OcgBotLevel.Medium) return;
-            if (planTask != null || PlanMatches()) return;
+            if (planTask != null || PlanMatches() || PlanRemaps(out _)) return;
+            if (OcgPlanner.Options(Prompt, actionsThisTurn).Count <= 1) return;     // answered without a plan
             var save = CreateSave();
             var codes = new List<uint>(announceCodes);
             long limit = PlanTimeMs;
             var goals = SeatGoals[PromptSeat].Count > 0 ? new List<OcgGoal>(SeatGoals[PromptSeat]) : null;
-            var search = new OcgTurnSearch { Width = TurnSearch.Width, NodeBudget = TurnSearch.NodeBudget, MaxDepth = TurnSearch.MaxDepth, Goals = goals };
+            var search = new OcgTurnSearch { Width = TurnSearch.Width, NodeBudget = TurnSearch.NodeBudget, MaxDepth = TurnSearch.MaxDepth, MaxVariants = TurnSearch.MaxVariants, Goals = goals };
             planTask = System.Threading.Tasks.Task.Run(() => search.Search(save, codes, limit));
         }
 
@@ -583,13 +584,20 @@ namespace MistEra.Duels.Ocg
             }
             // Plans come from a masked copy: card selections there list the same cards in a different order (own deck
             // shuffled). Follow the planned pick by card code; anything else that differs means the plan is stale.
-            if (plan != null && planPos < plan.Replies.Count && TryRemapPick(plan.Prompts[planPos], plan.Replies[planPos], out reply))
+            if (PlanRemaps(out reply))
             {
                 planPos++;
                 return true;
             }
-            // Do not pay for a full TurnSearch replan on trivial / non-branching prompts (SelectPlace, SelectUnselect, etc.).
-            if (OcgPlanner.Options(Prompt, actionsThisTurn).Count <= 1) return false;
+            // Do not pay for a full TurnSearch replan on trivial / non-branching prompts (SelectPlace, SelectUnselect, etc.):
+            // answer them the way the search does.
+            var options = OcgPlanner.Options(Prompt, actionsThisTurn);
+            if (options.Count <= 1)
+            {
+                reply = options.Count == 1 ? options[0]
+                    : OcgPlanner.ChooseSmartFallback(Prompt, 0, actionsThisTurn, announceCodes, SeatGoals[PromptSeat]);
+                return true;
+            }
             TurnSearch.Goals = SeatGoals[PromptSeat].Count > 0 ? SeatGoals[PromptSeat] : null;
             plan = TurnSearch.Search(CreateSave(), announceCodes, ReplanTimeMs);
             planPos = 0;
@@ -601,26 +609,51 @@ namespace MistEra.Duels.Ocg
 
         readonly OcgPrompt plannedPrompt = new OcgPrompt();
 
+        // The plan's next pick, found by card code in the prompt the duel really shows.
+        bool PlanRemaps(out OcgReply reply)
+        {
+            reply = default;
+            return plan != null && planPos < plan.Replies.Count && TryRemapPick(plan.Prompts[planPos], plan.Replies[planPos], out reply);
+        }
+
         bool TryRemapPick(byte[] plannedBytes, OcgReply planned, out OcgReply reply)
         {
             reply = default;
-            if (!planned.IsBytes || planned.Bytes.Length < 1 || !plannedPrompt.Parse(plannedBytes, 0)) return false;
+            if (!plannedPrompt.Parse(plannedBytes, 0)) return false;
             var k = Prompt.Kind;
-            if (plannedPrompt.Kind != k || (k != OcgPromptKind.SelectCard && k != OcgPromptKind.SelectTribute)) return false;
-            int count = planned.Bytes[0];
+            if (plannedPrompt.Kind != k || (k != OcgPromptKind.SelectCard && k != OcgPromptKind.SelectTribute &&
+                k != OcgPromptKind.SelectUnselect && k != OcgPromptKind.SelectSum)) return false;
+            bool oneByOne = k == OcgPromptKind.SelectUnselect;
+            if (oneByOne && (plannedPrompt.Selected.Count != Prompt.Selected.Count || plannedPrompt.Finishable != Prompt.Finishable)) return false;
+            if (!planned.IsBytes)
+            {
+                if (!oneByOne || !Prompt.Finishable) return false;
+                reply = Prompt.Finish();
+                return true;
+            }
+            if (planned.Bytes.Length < 1) return false;
+            int must = k == OcgPromptKind.SelectSum ? plannedPrompt.Selected.Count : 0;     // placeholders in the reply
+            int count = planned.Bytes[0] - must;
+            if (count < 0) return false;
             var picks = new List<int>(count);
             for (int i = 0; i < count; i++)
             {
-                int index = planned.Bytes[1 + i];
+                int index = planned.Bytes[1 + must + i];
                 if (index >= plannedPrompt.Cards.Count) return false;
-                uint code = plannedPrompt.Cards[index].Card.Code;
+                var wanted = plannedPrompt.Cards[index].Card;
                 int found = -1;
-                for (int j = 0; j < Prompt.Cards.Count && found < 0; j++)
-                    if (Prompt.Cards[j].Card.Code == code && !picks.Contains(j)) found = j;
+                bool samePlace = false;
+                for (int j = 0; j < Prompt.Cards.Count && !samePlace; j++)
+                {
+                    var c = Prompt.Cards[j].Card;
+                    if (c.Code != wanted.Code || picks.Contains(j)) continue;
+                    samePlace = c.Controller == wanted.Controller && c.Location == wanted.Location;
+                    if (found < 0 || samePlace) found = j;
+                }
                 if (found < 0) return false;
                 picks.Add(found);
             }
-            reply = Prompt.Select(picks);
+            reply = oneByOne ? Prompt.Pick(picks[0]) : Prompt.Select(picks);
             return true;
         }
 

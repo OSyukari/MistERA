@@ -171,7 +171,8 @@ struct writer {
 }
 
 // mode 0: card at (player, location, index); 1: current activation option;
-// 2: chain link. Returns required element count, or -1 for unavailable.
+// 2: chain link; 3: continuous effects of the card at (player, location, index) that reach the opponent's side.
+// Returns required element count, or -1 for unavailable.
 extern "C" OCGCORE_API int32_t inspect_effects_v1(intptr_t handle, int mode, int player, int location,
 		int index, int viewer, inspection* out, int capacity) {
 	if(!handle || !out || capacity < 1 || index < 0 || viewer < -1 || viewer > 1)
@@ -202,6 +203,21 @@ extern "C" OCGCORE_API int32_t inspect_effects_v1(intptr_t handle, int mode, int
 					w.add(entry.second, c, player);
 		for(auto& entry : field->effects.aura_effect)
 			w.add(entry.second, c, player);
+		return w.size;
+	}
+	if(mode == 3) {
+		if(player < 0 || player > 1 || index > 255 || !(location & LOCATION_ONFIELD))
+			return -1;
+		card* c = field->get_field_card(player, location, index);
+		if(!visible(c, viewer))
+			return -1;
+		if(!c->is_position(POS_FACEUP) || c->is_status(STATUS_DISABLED | STATUS_FORBIDDEN))
+			return 0;
+		for(auto& entry : c->field_effect) {
+			effect* e = entry.second;
+			if(!(e->type & EFFECT_TYPE_ACTIONS) && !(e->type & EFFECT_TYPE_CONTINUOUS) && e->o_range && e->in_range(c))
+				w.add(e, c, player, true);
+		}
 		return w.size;
 	}
 	if(mode == 1) {

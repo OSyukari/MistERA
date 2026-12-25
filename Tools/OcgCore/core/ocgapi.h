@@ -74,6 +74,10 @@ OCGCORE_API void mask_hidden(intptr_t pduel, uint8_t viewer, uint32_t seed);
 OCGCORE_API int32_t snapshot_size(intptr_t pduel);
 OCGCORE_API void snapshot_save(intptr_t pduel, uint8_t* buf);
 OCGCORE_API void snapshot_load(intptr_t pduel, const uint8_t* buf);
+// Fast in-core snapshots for searches (arena.h). A state belongs to its duel; end_duel releases the remaining ones.
+OCGCORE_API intptr_t state_save(intptr_t pduel);
+OCGCORE_API void state_load(intptr_t pduel, intptr_t state);
+OCGCORE_API void state_free(intptr_t pduel, intptr_t state);
 
 // Mist Era: live board debug manipulation (sandbox / testing).
 OCGCORE_API int32_t debug_move_card(intptr_t pduel, uint8_t src_player, uint8_t src_loc, uint8_t src_seq,

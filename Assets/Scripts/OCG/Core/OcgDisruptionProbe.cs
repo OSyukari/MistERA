@@ -42,7 +42,7 @@ namespace MistEra.Duels.Ocg
             var report = new OcgDisruptionReport();
             if (duel == null || duel.Ended) return report;
 
-            var saved = duel.SaveSnapshot();
+            var saved = duel.SaveState();
             try
             {
                 int opp = 1 - me;
@@ -185,7 +185,8 @@ namespace MistEra.Duels.Ocg
             }
             finally
             {
-                duel.LoadSnapshot(saved);
+                duel.LoadState(saved);
+                duel.FreeState(saved);
             }
         }
 

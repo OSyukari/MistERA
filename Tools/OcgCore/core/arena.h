@@ -19,6 +19,13 @@ size_t arena_snapshot_size(const arena_host* a);
 void arena_snapshot_save(const arena_host* a, uint8_t* out);
 void arena_snapshot_load(arena_host* a, const uint8_t* in);
 
+// Same as a snapshot, but states of one arena share their unchanged memory pages and are kept by the arena:
+// saving and loading only copy the pages that differ. Freed one by one or with the arena.
+struct arena_page_state;
+arena_page_state* arena_state_save(arena_host* a);
+void arena_state_load(arena_host* a, const arena_page_state* s);
+void arena_state_free(arena_host* a, arena_page_state* s);
+
 // Allocations made by operator new on this thread go to the current arena while it is set.
 arena_host* arena_current();
 void arena_set_current(arena_host* a);

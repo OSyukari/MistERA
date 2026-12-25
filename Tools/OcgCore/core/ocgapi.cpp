@@ -229,6 +229,15 @@ void snapshot_save(intptr_t pduel, uint8_t* buf) {
 void snapshot_load(intptr_t pduel, const uint8_t* buf) {
 	arena_snapshot_load(((duel*)pduel)->arena, buf);
 }
+intptr_t state_save(intptr_t pduel) {
+	return (intptr_t)arena_state_save(((duel*)pduel)->arena);
+}
+void state_load(intptr_t pduel, intptr_t state) {
+	arena_state_load(((duel*)pduel)->arena, (const arena_page_state*)state);
+}
+void state_free(intptr_t pduel, intptr_t state) {
+	arena_state_free(((duel*)pduel)->arena, (arena_page_state*)state);
+}
 void start_duel(intptr_t pduel, uint32_t options) {
 	ARENA_SCOPE(pduel);
 	duel* pd = (duel*)pduel;

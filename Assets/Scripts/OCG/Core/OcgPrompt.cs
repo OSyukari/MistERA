@@ -370,6 +370,33 @@ namespace MistEra.Duels.Ocg
             return false;
         }
 
+        // Up to `max` satisfying picks that differ in card codes, in Cards order (the first one is TryFindSum's).
+        public void FindSums(List<int[]> into, int max)
+        {
+            into.Clear();
+            sumBudget = 5000;
+            FindSums(0, new List<int>(), into, new HashSet<ulong>(), max);
+        }
+
+        void FindSums(int start, List<int> chosen, List<int[]> into, HashSet<ulong> seen, int max)
+        {
+            if (into.Count >= max || --sumBudget < 0) return;
+            if (chosen.Count > 0 && SumSatisfied(chosen))
+            {
+                ulong key = 0;
+                foreach (int c in chosen) key += (Cards[c].Card.Code + ((ulong)Cards[c].Card.Location << 32)) * 0x9e3779b97f4a7c15UL;
+                if (seen.Add(key)) into.Add(chosen.ToArray());
+                return;
+            }
+            if (chosen.Count >= (SumExact ? Max : Cards.Count)) return;
+            for (int i = start; i < Cards.Count; i++)
+            {
+                chosen.Add(i);
+                FindSums(i + 1, chosen, into, seen, max);
+                chosen.RemoveAt(chosen.Count - 1);
+            }
+        }
+
         static bool SumCheck(List<int> ps, int idx, int acc, int opmin)
         {
             if (acc == 0 || idx == ps.Count) return false;

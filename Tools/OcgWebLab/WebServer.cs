@@ -562,6 +562,7 @@ namespace OcgWebLab
             ["lpDiff"] = Math.Round(b.LpDiff, 2),
             ["ownField"] = Math.Round(b.OwnField, 2),
             ["oppField"] = Math.Round(b.OppField, 2),
+            ["battle"] = Math.Round(b.Battle, 2),
             ["ownHand"] = Math.Round(b.OwnHand, 2),
             ["oppHand"] = Math.Round(b.OppHand, 2),
             ["ownGrave"] = Math.Round(b.OwnGrave, 2),

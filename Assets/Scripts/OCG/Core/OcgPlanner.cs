@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace MistEra.Duels.Ocg
@@ -14,7 +15,6 @@ namespace MistEra.Duels.Ocg
 
         public int Previews { get; private set; }   // total previews run (diagnostics)
 
-        byte[] snapshot, masked;
         readonly OcgPrompt preview = new OcgPrompt();
         readonly OcgBoard board = new OcgBoard();
 
@@ -27,18 +27,20 @@ namespace MistEra.Duels.Ocg
 
             int me = prompt.Player;
             // Previews run on a masked copy of the moment (fog of war); the real state is restored at the end.
-            snapshot = duel.SaveSnapshot(snapshot);
-            duel.MaskHidden(me, (uint)(duel.Turn * 7919 + options.Count + snapshot.Length));
-            masked = duel.SaveSnapshot(masked);
+            var real = duel.SaveState();
+            duel.MaskHidden(me, (uint)(duel.Turn * 7919 + options.Count + duel.SnapshotSize));
+            var masked = duel.SaveState();
             int best = 0;
             double bestScore = double.MinValue;
             for (int i = 0; i < options.Count && i < MaxOptions; i++)
             {
-                duel.LoadSnapshot(masked);
+                duel.LoadState(masked);
                 double score = Simulate(duel, options[i], me, announceCodes);
                 if (score > bestScore) { bestScore = score; best = i; }
             }
-            duel.LoadSnapshot(snapshot);
+            duel.LoadState(real);
+            duel.FreeState(masked);
+            duel.FreeState(real);
             return options[best];
         }
 
@@ -205,6 +207,9 @@ namespace MistEra.Duels.Ocg
                 OcgReply r;
                 if (preview.Kind == OcgPromptKind.StageAsk) r = preview.Choose(retries == 0 ? preview.BotDefault : retries % System.Math.Max(1, preview.Count));
                 else if (preview.Player != me && preview.Kind == OcgPromptKind.SelectChain && !AnyForced(preview)) r = preview.Pass();
+                // The opponent ends their turn with what they have. Playing it out at random would throw their cards
+                // away and make every response look unnecessary.
+                else if (preview.Player != me && main) r = OcgSimpleBot.Passive(preview, retries, announceCodes);
                 else r = OcgSimpleBot.Choose(preview, retries, 0, announceCodes);
                 duel.Respond(r);
             }
@@ -234,9 +239,21 @@ namespace MistEra.Duels.Ocg
             if (a.LP <= 0 && b.LP > 0) { bd.WinLoss = -1e7; bd.Total = -1e7; return bd; }
             if (b.LP <= 0 && a.LP > 0) { bd.WinLoss = 1e7; bd.Total = 1e7; return bd; }
             bd.LpDiff = (a.LP - b.LP) * 0.05;
-            bd.OwnField = Field(a);
-            bd.OppField = -Field(b) * 1.45;
+            var ownThreat = Threats(duel, a, me, me);
+            var oppThreat = Threats(duel, b, 1 - me, me);
+            // Attackers on the board count for the damage they can still deal this turn. The first turn has no battle.
+            bool winning = false;
+            if (duel.TurnPlayer == me && duel.Turn > 1 && duel.Phase <= 0x4)
+            {
+                int damage = OcgThreat.BattleDamage(a, b, ownThreat, oppThreat);
+                winning = damage >= b.LP;
+                bd.Battle = Math.Min(damage, b.LP) * 0.045 + (winning ? 300 : 0);
+            }
+            bd.OwnField = Field(a, ownThreat);
+            bd.OppField = OcgThreat.Available ? -OpposingField(b, oppThreat, winning) : -Field(b, oppThreat) * 1.45;
             bd.OwnHand = a.HandCount * 12;
+            for (int i = 0; i < a.Hand.Count; i++)
+                if (OcgThreat.Of(duel, me, a.Hand[i], i, me).Now >= 30) bd.OwnHand += 8;      // hand traps
             bd.OppHand = -b.HandCount * 4;
             bd.OwnGrave = a.GraveCount * 1.0;
             if (goals != null && goals.Count > 0)
@@ -251,7 +268,7 @@ namespace MistEra.Duels.Ocg
                     bd.GoalTotal = goalEval.TotalCount;
                 }
             }
-            bd.Total = bd.LpDiff + bd.OwnField + bd.OppField + bd.OwnHand + bd.OppHand + bd.OwnGrave + bd.GoalBonus + bd.HintBonus;
+            bd.Total = bd.LpDiff + bd.OwnField + bd.OppField + bd.Battle + bd.OwnHand + bd.OppHand + bd.OwnGrave + bd.GoalBonus + bd.HintBonus;
             return bd;
         }
 
@@ -358,6 +375,81 @@ namespace MistEra.Duels.Ocg
             return OcgSimpleBot.Choose(p, retries, actionsThisTurn, announceCodes);
         }
 
+        // Card sets worth trying where Options has none: materials, tributes, costs, multi-card picks. The first entry
+        // is the one ChooseSmartFallback takes, the rest follow from cheapest to most valuable. Copies of the same card
+        // in the same place count once. Fewer than two entries: nothing to choose.
+        internal static void CardSetOptions(OcgPrompt p, IReadOnlyList<OcgGoal> goals, IList<uint> announceCodes, List<OcgReply> into, int max)
+        {
+            into.Clear();
+            bool tribute = p.Kind == OcgPromptKind.SelectTribute;
+            if (p.Kind != OcgPromptKind.SelectUnselect && p.Kind != OcgPromptKind.SelectCard && p.Kind != OcgPromptKind.SelectSum && !tribute) return;
+            if (p.Cards.Count == 0) return;
+            var first = ChooseSmartFallback(p, 0, 0, announceCodes, goals);
+            into.Add(first);
+
+            if (p.Kind == OcgPromptKind.SelectSum)
+            {
+                var sets = new List<int[]>();
+                p.FindSums(sets, max);
+                for (int i = 0; i < sets.Count && into.Count < max; i++)
+                {
+                    var reply = p.Select(sets[i]);
+                    if (!SameBytes(reply.Bytes, first.Bytes)) into.Add(reply);
+                }
+                return;
+            }
+
+            // Distinct cards, cheapest first.
+            var cards = new List<(int index, double keep)>();
+            var seen = new HashSet<ulong>();
+            for (int i = 0; i < p.Cards.Count; i++)
+            {
+                var c = p.Cards[i].Card;
+                if (seen.Add(((ulong)c.Controller << 40) | ((ulong)c.Location << 32) | c.Code)) cards.Add((i, MaterialKeepCost(c.Code, goals)));
+            }
+            cards.Sort((a, b) => a.keep != b.keep ? a.keep.CompareTo(b.keep) : a.index.CompareTo(b.index));
+
+            if (p.Kind == OcgPromptKind.SelectUnselect)
+            {
+                int taken = first.IsBytes ? first.Bytes[1] : -1;        // -1: finishing with the cards picked so far
+                for (int i = 0; i < cards.Count && into.Count < max; i++)
+                    if (cards[i].index != taken) into.Add(p.Pick(cards[i].index));
+                return;
+            }
+
+            // Swap each other card into the first set; also try the largest set allowed.
+            var set = new List<int>();
+            for (int i = 0; i < first.Bytes[0]; i++) set.Add(first.Bytes[1 + i]);
+            if (!tribute && p.Max > set.Count && p.Cards.Count > set.Count)
+            {
+                var most = new List<int>(set);
+                for (int i = 0; i < cards.Count && most.Count < p.Max; i++) if (!most.Contains(cards[i].index)) most.Add(cards[i].index);
+                into.Add(p.Select(most));
+            }
+            if (set.Count == 0) return;
+            int swap = 0;                                              // the most valuable card of the set
+            for (int i = 1; i < set.Count; i++)
+                if (MaterialKeepCost(p.Cards[set[i]].Card.Code, goals) > MaterialKeepCost(p.Cards[set[swap]].Card.Code, goals)) swap = i;
+            var swapped = p.Cards[set[swap]];
+            for (int i = 0; i < cards.Count && into.Count < max; i++)
+            {
+                int index = cards[i].index;
+                var c = p.Cards[index];
+                if (set.Contains(index) || (tribute && c.Param < swapped.Param)) continue;
+                if (c.Card.Code == swapped.Card.Code && c.Card.Location == swapped.Card.Location && c.Card.Controller == swapped.Card.Controller) continue;
+                var other = new List<int>(set);
+                other[swap] = index;
+                into.Add(p.Select(other));
+            }
+        }
+
+        static bool SameBytes(byte[] a, byte[] b)
+        {
+            if (a == null || b == null || a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+            return true;
+        }
+
         static double MaterialKeepCost(uint code, IReadOnlyList<OcgGoal> goals)
         {
             double cost = StaticDisruptionValue(code);
@@ -384,8 +476,44 @@ namespace MistEra.Duels.Ocg
             return cost;
         }
 
-        static double Field(OcgPlayerBoard p)
+        // Indexed like the zones: monsters 0-6, then spells and traps from 7.
+        static OcgThreat.Value[] Threats(OcgDuel duel, OcgPlayerBoard p, int player, int viewer)
         {
+            var values = new OcgThreat.Value[p.MZone.Length + p.SZone.Length];
+            for (int i = 0; i < p.MZone.Length; i++)
+                if (p.MZone[i] != null) values[i] = OcgThreat.Of(duel, player, p.MZone[i], i, viewer);
+            for (int i = 0; i < p.SZone.Length; i++)
+                if (p.SZone[i] != null) values[p.MZone.Length + i] = OcgThreat.Of(duel, player, p.SZone[i], i, viewer);
+            return values;
+        }
+
+        // What the opponent's cards can do to us. Effects for their own turn, and attackers, only matter if we do not
+        // win this turn. Unknown set cards count as possible traps.
+        static double OpposingField(OcgPlayerBoard p, OcgThreat.Value[] threats, bool winning)
+        {
+            double s = 0;
+            for (int i = 0; i < p.MZone.Length; i++)
+            {
+                var c = p.MZone[i];
+                if (c == null) continue;
+                s += threats[i].Now * 1.5;
+                if (!winning) s += threats[i].Later * 1.5 + (c.FaceUp ? 20 + Math.Max(0, c.Attack) / 35.0 : 12);
+            }
+            for (int i = 0; i < p.SZone.Length; i++)
+            {
+                var c = p.SZone[i];
+                if (c == null) continue;
+                if (!c.FaceUp) { s += 26; continue; }
+                var threat = threats[p.MZone.Length + i];
+                s += 2 + threat.Now * 1.5;
+                if (!winning) s += threat.Later * 1.5;
+            }
+            return s;
+        }
+
+        static double Field(OcgPlayerBoard p, OcgThreat.Value[] threats)
+        {
+            bool live = OcgThreat.Available;
             const uint ExtraTypes = 0x40 | 0x2000 | 0x800000 | 0x4000000 | OcgEraCards.TypeHyperdimension;
             double s = 0;
             for (int i = 0; i < p.MZone.Length; i++)
@@ -404,16 +532,18 @@ namespace MistEra.Duels.Ocg
                 // below hand value (+12) so they stay in hand unless converted into Extra Deck bosses,
                 // while high-level combo/disruption monsters (e.g. Lv8 1000 ATK Ars Magnas) keep full value (+38).
                 bool lowMainBody = !isExtra && c.Level <= 4 && c.BaseAttack <= 500 && c.Attack <= 500;
-                s += lowMainBody ? 10 : 38;
-                s += System.Math.Max(0, c.Attack) / 50.0;
+                // What the card can do on the opponent's turn counts most, the body itself is material and attack.
+                s += lowMainBody ? 10 : live ? 26 : 38;
+                s += System.Math.Max(0, c.Attack) / (live ? 80.0 : 50.0);
+                if (live) s += threats[i].Now * 1.4 + threats[i].Later * 0.5;
                 if (isExtra)
                 {
-                    s += 26;
-                    s += StaticDisruptionValue(c.Code);
+                    s += live ? 16 : 26;
+                    if (!live) s += StaticDisruptionValue(c.Code);
                     if ((c.Type & OcgEraCards.TypeLink) != 0 && c.Link >= 2)
                         s += CountLinkedOwnMonsters(p, i, c.LinkMarker) * 10.0;
                 }
-                else if (!lowMainBody)
+                else if (!lowMainBody && !live)
                 {
                     s += StaticDisruptionValue(c.Code) * 0.5;
                 }
@@ -429,6 +559,13 @@ namespace MistEra.Duels.Ocg
                 // only face-up S/T, Traps, and Quick-Play Spells earn backrow credit.
                 // Deduplicate face-up S/T by code so redundant 2nd copies of the same Continuous Spell earn no extra score.
                 bool usableSet = (c.Type & (OcgEraCards.TypeTrap | OcgEraCards.TypeQuickPlay)) != 0;
+                if (live && (c.FaceUp || usableSet))
+                {
+                    var threat = threats[p.MZone.Length + i];
+                    if (c.FaceUp && !seenST.Add(c.Code)) s += 1;
+                    else s += 6 + threat.Now * 1.2 + threat.Later * 0.5;
+                    continue;
+                }
                 if (c.FaceUp)
                 {
                     if (seenST.Add(c.Code)) s += 18;

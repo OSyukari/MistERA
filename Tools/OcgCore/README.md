@@ -26,7 +26,8 @@ commit `032545d` (2026-11-29). Keep core and scripts updated together.
   region. Module-local `operator new/delete` route to a thread-local current arena.
 - `interpreter.cpp` — Lua state created with `lua_newstate(arena_lua_alloc, arena)`.
 - `ocgapi.cpp` — every API entry point runs inside its duel's arena; `duel_set` behind a mutex; `end_duel` releases
-  the region; new exports `snapshot_size`, `snapshot_save`, `snapshot_load`.
+  the region; new exports `snapshot_size`, `snapshot_save`, `snapshot_load`, and `state_save`, `state_load`,
+  `state_free`: in-core snapshots that share unchanged memory pages (Windows write watch), used by the bot search.
 - `duel.h` — `arena_host* arena` field.
 
 ## Win interception (dark duel / boss revival)

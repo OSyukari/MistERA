@@ -40,6 +40,9 @@ namespace MistEra.Duels.Ocg
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern int snapshot_size(IntPtr pduel);
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern void snapshot_save(IntPtr pduel, byte[] buf);
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern void snapshot_load(IntPtr pduel, byte[] buf);
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr state_save(IntPtr pduel);
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern void state_load(IntPtr pduel, IntPtr state);
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern void state_free(IntPtr pduel, IntPtr state);
 
         // Mist Era live board debug manipulation
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] public static extern int debug_move_card(
