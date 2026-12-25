@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 59570,
+            "eraCharacter": "era_duel_1360",
             "eraocgId": 59570,
             "eraLinks": [
               1360
@@ -34,6 +35,7 @@
           },
           {
             "id": 59571,
+            "eraCharacter": "era_duel_1357",
             "eraocgId": 59571,
             "eraLinks": [
               1357
@@ -62,6 +64,7 @@
           },
           {
             "id": 59572,
+            "eraCharacter": "era_duel_1355",
             "eraocgId": 59572,
             "eraLinks": [
               1355
@@ -123,6 +126,7 @@
           },
           {
             "id": 59574,
+            "eraCharacter": "era_duel_1356",
             "eraocgId": 59574,
             "eraLinks": [
               1356,

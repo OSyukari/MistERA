@@ -181,11 +181,7 @@
           {
             "id": 59834,
             "eraocgId": 59834,
-            "eraSourceLinks": [
-              2044,
-              2045,
-              2046
-            ],
+            "eraSourceLinks": [2046,2044,2045],
             "name": "Climax Magic Tri-Servants",
             "type": "Fusion Monster",
             "archetype": "ClimaxMagic",

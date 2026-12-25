@@ -25,13 +25,13 @@
                 "requireTags":["dog"],
                 "traits":["NightEyes","Charger"],
                 "naturalHits":[ { "ID":"animal_clawstrike", "Damage":2.5, "Type":"Slash" } ],
-                "moveset":["set_bite","set_dash_bite","set_charge","set_advance","set_advance_evading","set_dash_evading"]
+                "moveset":["set_bite","set_advance_bite","set_charge","set_advance","set_advance_evading"]
             },
             {
                 "_comment":"one of the goblins: same traits, but tusks instead of hands",
                 "requireTags":["boar"],
                 "traits":["Swarm","Coward","NightEyes","Charger"],
-                "moveset":["set_gore","set_advance_gore","set_dash_gore","set_charge","set_advance","set_advance_evading","set_dash_evading"]
+                "moveset":["set_gore","set_advance_gore","set_charge","set_advance","set_advance_evading"]
             },
             {
                 "requireTags":["mount"],
@@ -45,16 +45,16 @@
             },
             {
                 "requireTags":["maddened"], "requireWeaponTags":["cutlass"],
-                "moveset":["preset_simple_slash_forward","preset_simple_slash_forward_followup","preset_simple_thrust_2hit_forward","preset_simple_slash_2hit_followup_Combo","preset_simple_slash_4hitCombo","preset_simple_thrust_1hit","set_lunge_evading","set_advance_evading","set_dash_evading","set_aim_shoot","set_dash_lunge","set_draw_charge","set_draw_advance","set_draw_slash","set_stow_reload"],
+                "moveset":["preset_simple_slash_forward","preset_simple_slash_forward_followup","preset_simple_thrust_2hit_forward","preset_simple_slash_2hit_followup_Combo","preset_simple_slash_4hitCombo","preset_simple_thrust_1hit","set_lunge_evading","set_advance_evading","set_aim_shoot","set_advance_lunge","set_draw_charge","set_draw_advance","set_draw_slash","set_stow_reload"],
                 "rhythm":["hit","hit","load"]
             },
             {
                 "requireTags":["maddened"], "requireWeaponTags":["cleaver"],
-                "moveset":["preset_simple_slash_forward","preset_simple_slash_forward_followup","preset_simple_slash_2hit_followup_Combo","preset_simple_slash_4hitCombo","set_advance","set_aim_shoot","set_dash_lunge","set_draw_charge","set_draw_advance","set_draw_slash"]
+                "moveset":["preset_simple_slash_forward","preset_simple_slash_forward_followup","preset_simple_slash_2hit_followup_Combo","preset_simple_slash_4hitCombo","set_advance","set_aim_shoot","set_advance_lunge","set_draw_charge","set_draw_advance","set_draw_slash"]
             },
             {
                 "requireTags":["maddened"], "requireWeaponTags":["scythe"],
-                "moveset":["preset_simple_slash_forward_light","preset_simple_slash_forward","preset_simple_slash_4hitCombo","set_slash_and_back_off","set_back_off_evading","set_advance","set_advance_evading","set_aim_shoot","set_dash_lunge","set_draw_charge","set_draw_advance","set_draw_slash"],
+                "moveset":["preset_simple_slash_forward_light","preset_simple_slash_forward","preset_simple_slash_4hitCombo","set_slash_and_back_off","set_back_off_evading","set_advance","set_advance_evading","set_aim_shoot","set_advance_lunge","set_draw_charge","set_draw_advance","set_draw_slash"],
                 "rhythm":["hit","away"]
             }
         ]

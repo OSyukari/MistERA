@@ -16,19 +16,17 @@ namespace CombatBoard
         public int range = -1;
         public MoveRef moveRef = MoveRef.Target;
         public HandMove hand = HandMove.None;
-        public bool run = false, lunge = false, reload = false, grab = false, natural = false, windup = false, charge = false, headshot = false;
+        public bool lunge = false, reload = false, grab = false, natural = false, charge = false, headshot = false;
 
         public void Apply(BoardAction x)
         {
             if (range >= 0) x.Range = range;
             if (moveRef != MoveRef.Target) x.Ref = moveRef;
             x.Hand = hand;
-            x.Run = run;
             x.Lunge = lunge;
             x.Reload = reload;
             x.Grab = grab;
             x.Natural = natural;
-            x.Windup = windup;
             x.Charge = charge;
             x.Headshot = headshot;
         }

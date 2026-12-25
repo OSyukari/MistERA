@@ -158,7 +158,7 @@ namespace CombatBoard
             if (a.Subdued) { l.Add(Note(W.Ui("gSubdued"), "warn")); return; }
             if (a.Escaped) { l.Add(Note(W.Ui("mGone"), "dim")); return; }
             if (!a.CanAct) return;
-            string mood = a.Prone ? "mProne" : a.Broken ? "mOpen" : a.Windup >= 0 ? "mWind" : "";
+            string mood = a.Prone ? "mProne" : a.Broken ? "mOpen" : Engine.Waits(Battle, seen.A) ? "mHeld" : "";
             if (mood != "") l.Add(Note(W.Ui(mood), "warn", W.Ui(mood + "Tip")));
             mood = a.Flee != 0 ? "mFlee" : Battle.Wavering && a.Coward ? "mWaver" : "";
             if (mood != "") l.Add(Note(W.Ui(mood), "warn", W.Ui(mood + "Tip")));
@@ -274,7 +274,7 @@ namespace CombatBoard
 
         /* ---------- what the selected character can do ---------- */
 
-        static readonly string[] moveOrder = { "move_base_backward", "move_base_forward", "move_keep_range", "move_run" };
+        static readonly string[] moveOrder = { "move_base_backward", "move_base_forward", "move_keep_range" };
 
         UiMenu Menu(BoardActor a)
         {
@@ -357,10 +357,11 @@ namespace CombatBoard
                 }
                 return first;
             }
-            public bool TargetHere(bool always)
+            /// <summary>Is the target in this direction at any time during the slot?</summary>
+            public bool TargetAhead(int dir)
             {
-                foreach (var m in Moments) if ((m.Actors[Target].Pos == S.A.Pos) != always) return !always;
-                return always;
+                foreach (var m in Moments) if (BoardEngine.Ahead(S.A, m.Actors[Target], dir)) return true;
+                return false;
             }
         }
 
@@ -372,7 +373,6 @@ namespace CombatBoard
             var with = q.S.With;
             bool grapple = x.Grab && x.Strength <= 0;
             if (s.Pinned) return W.Query("grapple_isPinned");
-            if (x.Run && BoardEngine.SlowAt(Battle, s.Pos)) return W.Query("terrain_noRun");
             if (with.Count > 0 && !BoardEngine.GrappleAllows(x, w)) return W.Query("grapple_cannot");
             if (with.Count > 0 && x.IsAttack && !with.Contains(q.Target)) return W.Query("grapple_onlyThem");
             if (grapple && !Engine.CanWrestle(q.Me) && s.Hold != q.Target) return W.Query("grapple_untrained"); // someone already held may be pinned by then: subdue needs no training
@@ -387,14 +387,7 @@ namespace CombatBoard
             if (q.Target < 0) return "";
             if (q.Hidden && (x.IsShot || x.Aiming)) return W.Ui("hiddenT", "n", W.Name(q.Target));
             if (q.Unlit && x.Aiming) return W.Ui("aimDark");
-            if (x.Movement != 0)
-            {
-                int wall = q.Blocker(m => Engine.Heading(m, s, x, m.Actors[q.Target], 0));
-                if (wall >= 0) return W.Text("path_blocked", "name", W.Name(wall));
-            }
-            if (x.Charge && s.Windup != q.Target) return W.Text("charge_notReady");
-            if (x.Windup && q.TargetHere(true)) return W.Text("charge_noRoom", "name", W.Name(q.Target));
-            if (x.Charge && BoardEngine.SlowAt(Battle, s.Pos) && !q.TargetHere(false)) return W.Query("terrain_noRun");
+            if (x.Charge && !q.TargetAhead(Engine.MomentumOf(Battle, s))) return W.Text("charge_notReady");
             return "";
         }
 
@@ -419,6 +412,7 @@ namespace CombatBoard
                 u.Button.Text = W.Query("move_push");
                 u.Button.Tip = W.Ui("pushTip");
             }
+            else if (x.Movement != 0 && step.Move != null && step.Move.Blocker >= 0) u.Button.Tip = W.Ui("heldTip", "n", W.Name(step.Move.Blocker)) + "\n" + u.Button.Tip;
             var d = Planner.DelaysOf(Battle, r, q.Me.Index, q.Slot);
             if (d == null) return u;
             int losable = q.Slot + 1 < plan.Slots[q.Me.Index].Count ? q.Slot + 2 : 0;
@@ -441,7 +435,7 @@ namespace CombatBoard
             if (x.Aiming) l.Add(W.Ui("aimTip"));
             double skill = w != null ? Engine.ShotSkill(a, x, w) : 0;
             if (x.IsAttack) l.Add($"{W.Ui("track")} {BoardWords.Number(x.Tracking + skill)} · {W.Ui("range")} {BoardEngine.RangeOf(x, w)}");
-            if (x.Movement != 0) l.Add(W.Ui(x.Run ? "tRun" : x.Ref == MoveRef.Range ? "tKeep" : x.Movement < 0 ? "tBack" : "tForward", "m", Engine.MoveOf(x)));
+            if (x.Movement != 0) l.Add(W.Ui(x.Ref == MoveRef.Range ? "tKeep" : x.Movement < 0 ? "tBack" : "tForward", "m", Engine.MoveOf(x)));
             else if (x.Lunge) l.Add(W.Ui("adds", "m", R.Move));
             bool aimed = false;
             foreach (var m in x.Mods)
@@ -449,8 +443,7 @@ namespace CombatBoard
                 if (m.RequireTags.Contains("aiming")) { aimed |= m.Stat == BoardAction.StatTracking; continue; }
                 l.Add(W.Ui(m.Stat == BoardAction.StatTracking ? "tip" : "tipS", "v", Signed(m.Value), "t", string.Join("|", m.RequireTags)));
             }
-            if (x.Windup) l.Add(W.Ui("windTip"));
-            if (x.Charge) l.Add(W.Ui("chargeAct"));
+            if (x.Charge) l.Add(W.Ui("chargeAct", "m", R.Move));
             if (x.Grab && x.Strength <= 0) l.Add(W.Ui("gTip"));
             if (x.Natural) l.Add(W.Ui("fTip"));
             if (w != null)
@@ -495,22 +488,19 @@ namespace CombatBoard
         /// <summary>Left or right from where this character stands when the slot starts, wherever the target is</summary>
         void FreeMoves(List<UiButton> l, Choice q)
         {
-            for (int i = 0; i < 4; i++)
-            {
-                int dir = i < 2 ? -1 : 1;
-                l.Add(FreeMove(q, dir, i == 0 || i == 3));
-            }
+            l.Add(FreeMove(q, -1));
+            l.Add(FreeMove(q, 1));
         }
-        UiButton FreeMove(Choice q, int dir, bool run)
+        UiButton FreeMove(Choice q, int dir)
         {
             var W = Words;
             var s = q.S.A;
             int to = s.Pos + dir;
-            bool edge = to < 0 || to >= Battle.Field.Columns, push = !run && s.Move > 0 && s.Dir == dir;
+            bool edge = to < 0 || to >= Battle.Field.Columns, push = s.Move > 0 && s.Dir == dir;
             int wall = edge ? -1 : q.Blocker(m => dir);
-            string why = s.Pinned ? W.Query("grapple_isPinned") : q.S.With.Count > 0 ? W.Query("grapple_cannot") : edge ? W.Ui("noRoom") : wall >= 0 ? W.Text("path_blocked", "name", W.Name(wall)) : run && BoardEngine.SlowAt(Battle, s.Pos) ? W.Query("terrain_noRun") : "";
-            string text = edge ? W.Ui("noRoom") : (run ? W.Ui("runTo") + " " : "") + W.Column(to);
-            return new UiButton { Text = dir < 0 ? "← " + text : text + " →", Enabled = why == "", Tip = why != "" ? why : push ? $"{W.Query("move_push")}: {W.Ui("pushTip")}" : W.Ui("mvTip"), Command = $"zone:{(run ? "run_to_zone" : "move_to_zone")}:{to}" };
+            string why = s.Pinned ? W.Query("grapple_isPinned") : q.S.With.Count > 0 ? W.Query("grapple_cannot") : edge ? W.Ui("noRoom") : "";
+            string text = edge ? W.Ui("noRoom") : W.Column(to);
+            return new UiButton { Text = dir < 0 ? "← " + text : text + " →", Enabled = why == "", Tip = why != "" ? why : wall >= 0 ? W.Ui("heldTip", "n", W.Name(wall)) : push ? $"{W.Query("move_push")}: {W.Ui("pushTip")}" : W.Ui("mvTip"), Command = $"zone:move_to_zone:{to}" };
         }
 
         void Parts(List<UiButton> l, Choice q)
@@ -553,20 +543,38 @@ namespace CombatBoard
                 bool extra = i == slots;
                 var block = new UiBlock { Title = extra ? W.Ui("eot") : W.Ui("block", "n", W.Nth(i + 1)), Hint = extra ? "" : W.Ui(i > 0 ? "blockThen" : "blockFast") };
                 foreach (var w in shown.Steps) if (!w.Hidden && (extra ? w.IsExtra : !w.IsExtra && w.Slot == i)) block.Rows.Add(Row(w));
+                ColumnChanges(block, extra ? PartyPlan.ExtraSlot : i);
                 if (Planning && !extra) foreach (int column in DarkColumns()) block.Rows.Add(new UiRow { Unknown = true, Speed = "?", Owner = W.Column(column), Text = W.Ui("darkPlan") });
                 if (block.Rows.Count == 0) block.Empty = W.Ui("none");
                 s.Blocks.Add(block);
-            }
-            foreach (var e in shown.Ends)
-            {
-                if (W.Hidden.Contains(e.Actor)) continue;
-                s.EndsTitle = W.Ui("endRound");
-                s.Ends.Add($"{W.Name(e.Actor)}: {W.Column(e.From)} → {(e.To < 0 ? W.Ui("offField") : W.Column(e.To))}");
             }
             if (b.Result == BoardResult.Ongoing) return;
             var ran = new List<int>();
             foreach (var a in b.Actors) if (a.Escaped) ran.Add(a.Index);
             s.Notes.Insert(0, W.Query("combat_turnEnd_" + (b.Result == BoardResult.Draw ? "timeLimit" : b.Result.ToString().ToLowerInvariant())) + (ran.Count > 0 ? " · " + W.Ui("escapedN", "n", W.Names(ran)) : ""));
+        }
+
+        /// <summary>What the moves of a block come to once everybody is done: one row for all of a side who make the same change</summary>
+        void ColumnChanges(UiBlock block, int slot)
+        {
+            var W = Words;
+            var seen = new List<BoardColumnChange>();
+            foreach (var m in shown.Moves)
+                if (m.Slot == slot && !(Planning ? W.Hidden.Contains(m.Actor) : m.Secret && Battle.Result == BoardResult.Ongoing)) seen.Add(m);
+            while (seen.Count > 0)
+            {
+                var first = seen[0];
+                var side = Actor(first.Actor).Side;
+                var who = new List<int>();
+                for (int i = 0; i < seen.Count; i++)
+                {
+                    if (seen[i].From != first.From || seen[i].To != first.To || Actor(seen[i].Actor).Side != side) continue;
+                    who.Add(seen[i].Actor);
+                    seen.RemoveAt(i--);
+                }
+                string change = first.To < 0 ? $"{W.Column(first.From)} → {W.Ui("offField")}" : W.Ui("change", "a", first.From + 1, "b", first.To + 1);
+                block.Rows.Add(new UiRow { Ally = side == Side.A, Owner = change, Text = W.Names(who) });
+            }
         }
 
         UiRow Row(BoardStep w)
@@ -586,6 +594,7 @@ namespace CombatBoard
                 bool rush = w.Move != null && w.Move.Rush >= 0, push = w.Move != null && w.Move.Push;
                 if (rush) u.Notes.Add(Note(W.Ui("charges", "n", W.Name(w.Move.Rush)), "charge", W.Ui("chargeTip", "n", W.Name(w.Move.Rush))));
                 else if (!push && w.Target >= 0) u.Text += w.Action.NeedsTarget ? $" → {W.Name(w.Target)}" : w.Action.Ref == MoveRef.Away ? $" · {W.Ui("away", "n", W.Name(w.Target))}" : "";
+                if (w.Move != null && w.Move.Blocker >= 0) u.Notes.Add(Note(W.Ui("heldBy", "n", W.Name(w.Move.Blocker)), "warn", W.Ui("heldTip", "n", W.Name(w.Move.Blocker))));
                 if (w.Execution) u.Notes.Add(Note(W.Ui("exec"), "exec"));
                 if (w.Compare?.Spot != null) u.Text += $" ({W.Part(w.Compare.Spot.Value.Part)})";
                 if (w.LostTo > 0) u.Notes.Add(Note(W.Ui("lost"), "warn")); else if (w.Delay > 0) u.Notes.Add(Note(W.Ui("delayed"), "late"));
@@ -628,9 +637,9 @@ namespace CombatBoard
             if (m == null) return;
             if (m.Lunge) { u.Lines.Add(Line(W.Ui(w.Action.Charge ? "chargeGo" : "lunge"), "→", $"{W.Column(m.From)} → {W.Column(m.To)}", "good")); return; }
             string left = $"{W.Ui("mov")} +{m.Add}";
-            if (m.To != m.From) u.Lines.Add(Line(left, W.Ui("crosses"), $"{W.Column(m.From)} → {(m.To < 0 || m.To >= Battle.Field.Columns ? W.Ui("offField") : W.Column(m.To))}", "good"));
+            if (m.Blocker >= 0) u.Lines.Add(Line(left, W.Ui("heldBy", "n", W.Name(m.Blocker)), Meter(m.Move, m.Dir, m.From), "bad"));
             else if (m.Dir == 0) u.Lines.Add(Line(left, W.Ui(w.Action.Movement < 0 ? "noRoom" : "inPlace"), W.Column(m.To)));
-            else u.Lines.Add(Line(left, m.Move >= m.Need ? W.Ui("atNext") : W.Ui("more", "n", m.Need - m.Move), Meter(m.Move, m.Dir, m.From), m.Move >= m.Need ? "good" : ""));
+            else u.Lines.Add(Line(left, m.Move >= m.Need ? W.Ui("atEnd") : W.Ui("more", "n", m.Need - m.Move), Meter(m.Move, m.Dir, m.From), m.Move >= m.Need ? "good" : ""));
         }
 
         /// <summary>Why an action works or does not</summary>
@@ -640,7 +649,6 @@ namespace CombatBoard
             var u = new UiCompare();
             var c = w.Compare;
             if (c != null && W.Hidden.Contains(w.Target)) { u.Notes.Add(W.Ui(c.Blind ? "darkShot" : "darkOut")); return u; } // no numbers of someone nobody can see
-            if (w.SettledFrom >= 0 && w.SettledTo >= 0) u.Lines.Add(Line(W.Ui("first"), "→", $"{W.Column(w.SettledFrom)} → {W.Column(w.SettledTo)}", "good"));
             if (c != null) Attack(u, w, c);
             else if (w.Gain != null) Gain(u, w, w.Gain);
             else if (w.Why != null) u.Notes.Add(W.Message(w.Why));
@@ -736,7 +744,7 @@ namespace CombatBoard
 
         /* ---------- battlefield ---------- */
 
-        /// <summary>Everybody at the highlighted action's moment, so it answers "where is everyone when this happens"</summary>
+        /// <summary>Everybody at the highlighted action's moment, or when the selected slot starts, so it answers "where is everyone when this happens"</summary>
         void Field(BoardScreen s)
         {
             var W = Words;
@@ -744,9 +752,9 @@ namespace CombatBoard
             var w = hot;
             // who is out of view at this moment
             var fog = Planning ? W.Hidden : b.Result != BoardResult.Ongoing ? new List<int>() : w != null ? w.Dark ?? new List<int>() : W.Hidden;
-            var all = w != null ? w.After : b.Actors;
-            var now = At(all);
             bool choosing = Planning && focus >= 0 && plan.HasCursor;
+            var all = w != null ? w.After : choosing ? StartOf(PlanRound(), plan.CursorSlot) : b.Actors; // choosing an action: where everybody is when it starts
+            var now = At(all);
             var me = choosing ? StateAt(PlanRound(), plan.CursorOwner, plan.CursorSlot) : null;
 
             s.FieldTitle = W.Ui("battlefield");
@@ -758,7 +766,6 @@ namespace CombatBoard
             int from = -1, range = 0, closest = 0; // what can be reached from where
             if (w != null && w.Compare != null) { from = w.Before[w.Owner].Pos; range = w.Compare.Reach; closest = w.Compare.Closest; }
             else if (choosing) { from = me.A.Pos; range = Engine.BestRange(b, Actor(plan.CursorOwner)); }
-            var turns = choosing ? new Choice(this, Actor(plan.CursorOwner), PlanRound(), plan.CursorSlot) : null;
 
             for (int i = 0; i < b.Field.Columns; i++)
             {
@@ -772,7 +779,7 @@ namespace CombatBoard
                 }
                 if (c.Dark) c.Terrain.Add(Note(W.Ui("darkCol"), "dim", W.Ui("darkTip")));
                 foreach (var x in BoardEngine.TerrainAt(b, i)) c.Terrain.Add(Terrain(x));
-                if (choosing && me.With.Count == 0 && !me.A.Pinned && away == 1 && turns.Blocker(m => i - me.A.Pos) < 0) c.Command = "zone:move_to_zone:" + i;
+                if (choosing && me.With.Count == 0 && !me.A.Pinned && away == 1) c.Command = "zone:move_to_zone:" + i;
                 s.Columns.Add(c);
             }
 

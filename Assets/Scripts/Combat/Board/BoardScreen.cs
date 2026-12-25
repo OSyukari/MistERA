@@ -104,9 +104,9 @@ namespace CombatBoard
         public string BasicTitle = "", MoveTitle = "", FreeMoveTitle = "", FreeMoveHint = "", PartTitle = "", PartTip = "";
         public List<UiOption> Basic = new List<UiOption>();
         public List<UiWeapon> Weapons = new List<UiWeapon>();
-        /// <summary>Order: back, forward, keep range, run. Left column keeps distance, right closes in. null = does not have it</summary>
+        /// <summary>Order: back, forward, keep range. null = does not have it</summary>
         public List<UiOption> Moves = new List<UiOption>();
-        /// <summary>Run left, left, right, run right</summary>
+        /// <summary>Left, right</summary>
         public List<UiButton> FreeMoves = new List<UiButton>();
         /// <summary>In a grapple instead of moves: where to hit</summary>
         public List<UiButton> Parts = new List<UiButton>();
@@ -182,9 +182,6 @@ namespace CombatBoard
         /// <summary>Above the action order: what happened between rounds, warnings, the outcome</summary>
         public List<string> Notes = new List<string>();
         public List<UiBlock> Blocks = new List<UiBlock>();
-        /// <summary>Who changed column when the round ended</summary>
-        public string EndsTitle = "";
-        public List<string> Ends = new List<string>();
         public string Hint = "";
 
         public UiButton Go = null, Auto = null, Copy = null, Repeat = null, Undo = null, Resolve = null;

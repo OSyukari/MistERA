@@ -72,6 +72,7 @@
           },
           {
             "id": 39733,
+            "eraCharacter": "era_duel_1050",
             "eraocgId": 39733,
             "name": "Dragon's Pet Harpie",
             "type": "Effect Monster",
@@ -98,6 +99,7 @@
           },
           {
             "id": 39734,
+            "eraCharacter": "era_duel_1055",
             "eraocgId": 39734,
             "name": "Dragon's Pet Harpie Queen",
             "type": "Effect Monster",
@@ -123,6 +125,7 @@
           },
           {
             "id": 39735,
+            "eraCharacter": "era_duel_1056",
             "eraocgId": 39735,
             "name": "Dragon's Pet Harpie Girl",
             "type": "Effect Monster",

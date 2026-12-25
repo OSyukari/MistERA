@@ -75,6 +75,8 @@
           },
           {
             "id": 59660,
+            "eraSourceLinks": [1737],
+            "eraCharacter": "era_duel_1737",
             "eraocgId": 59660,
             "name": "Sucking Statue Witch",
             "type": "Fusion Monster",
@@ -102,6 +104,7 @@
           },
           {
             "id": 59661,
+            "eraSourceLinks": [1737],
             "eraocgId": 59661,
             "name": "Sucking Statue Archwitch",
             "type": "Fusion Monster",

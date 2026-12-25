@@ -6,6 +6,8 @@
         "data": [
           {
             "id": 39800,
+            "eraSourceLinks": [1390],
+            "eraCharacter": "era_duel_1390",
             "eraocgId": 39800,
             "name": "Trip Aromage Rosemary",
             "type": "Effect Monster",
@@ -29,6 +31,8 @@
           },
           {
             "id": 39801,
+            "eraSourceLinks": [1391],
+            "eraCharacter": "era_duel_1391",
             "eraocgId": 39801,
             "name": "Trip Aromage Jasmine",
             "type": "Effect Monster",
@@ -52,6 +56,8 @@
           },
           {
             "id": 39802,
+            "eraSourceLinks": [1392],
+            "eraCharacter": "era_duel_1392",
             "eraocgId": 39802,
             "name": "Trip Aromage Marjoram",
             "type": "Effect Monster",
@@ -75,6 +81,7 @@
           },
           {
             "id": 39803,
+            "eraSourceLinks": [1393],
             "eraocgId": 39803,
             "name": "Trip Aromage Cananga",
             "type": "Effect Monster",
@@ -98,6 +105,7 @@
           },
           {
             "id": 39804,
+            "eraSourceLinks": [1394],
             "eraocgId": 39804,
             "name": "Trip Aromage Laurel",
             "type": "Effect Monster",
@@ -121,6 +129,7 @@
           },
           {
             "id": 39807,
+            "eraSourceLinks": [1397],
             "eraocgId": 39807,
             "name": "Trip Aromalilith Rosalina",
             "type": "Effect Monster",
@@ -146,6 +155,7 @@
           },
           {
             "id": 59800,
+            "eraSourceLinks": [1399],
             "eraocgId": 59800,
             "name": "Trip Aromalilith Magnolia",
             "type": "Fusion Monster",
@@ -173,6 +183,7 @@
           },
           {
             "id": 59801,
+            "eraSourceLinks": [1396],
             "eraocgId": 59801,
             "name": "Trip Aromalilith Rosemary",
             "type": "Synchro Monster",
@@ -202,6 +213,7 @@
           },
           {
             "id": 59802,
+            "eraSourceLinks": [1392],
             "eraocgId": 59802,
             "name": "Trip Aromalilith Sweet Marjoram",
             "type": "Synchro Monster",
@@ -229,6 +241,7 @@
           },
           {
             "id": 59803,
+            "eraSourceLinks": [1391],
             "eraocgId": 59803,
             "name": "Trip Aromalilith Jasmine",
             "type": "Link Monster",

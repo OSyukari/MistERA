@@ -57,6 +57,8 @@ namespace CombatBoard
         {
             public int Hits, Start, End;
             public bool SawStart, SawEnd, Wasted, Loads, Arms;
+            /// <summary>Hit the target after breaking through someone in front of it</summary>
+            public bool Through;
         }
         /// <summary>Only this enemy acts, nobody reacts. Same resolver as everything else, so every rule is covered</summary>
         DryResult DryRun(BoardBattle b, BoardActor e, BoardSet set, BoardActor target)
@@ -70,6 +72,11 @@ namespace CombatBoard
             {
                 if (w.Owner == e.Index && w.Compare != null && w.Result == StepResult.Hit) r.Hits++;
                 if (w.Why != null && IsWaste(w.Why.Key)) r.Wasted = true;
+                if (w.Owner != e.Index || w.Move == null) continue;
+                // someone else in the way: only a charge gets anywhere from there
+                if (w.Move.Blocker >= 0 && !set.ChargerOnly && (w.Action.Movement < 0 || target.Pos != w.Move.From)) r.Wasted = true;
+                if (w.Breaks != null && w.Target == target.Index && w.Result == StepResult.Hit)
+                    foreach (int id in w.Breaks) if (Distance(e, b.Actors[id]) < r.Start) r.Through = true;
             }
             if (e.Hands != null) foreach (var w in me.Hands) if (ReadyIn(me.Hands, w) && !ReadyIn(e.Hands, w)) r.Arms = true;
             return r;
@@ -188,9 +195,9 @@ namespace CombatBoard
             if (b.Prey >= 0 && e.Swarm)
             {
                 var prey = b.Actors[b.Prey];
-                var set = (CanGrab(e) ? FirstThatReaches(b, e, prey, GrabSet(e), Rules.Set("set_advance_grapple"), Rules.Set("set_dash_grapple"))
-                    : FirstThatReaches(b, e, prey, Rules.Set("set_gore"), Rules.Set("set_advance_gore"), Rules.Set("set_dash_gore"))) // no hands: tusks
-                    ?? FirstThatReaches(b, e, prey, Rules.Set("set_dash_evading"), Rules.Set("set_advance"));
+                var set = (CanGrab(e) ? FirstThatReaches(b, e, prey, GrabSet(e), Rules.Set("set_advance_grapple"))
+                    : FirstThatReaches(b, e, prey, Rules.Set("set_gore"), Rules.Set("set_advance_gore"))) // no hands: tusks
+                    ?? FirstThatReaches(b, e, prey, Rules.Set("set_advance_evading"), Rules.Set("set_advance"));
                 if (set != null) return Plan(prey, set, "swarm");
             }
 
@@ -269,8 +276,8 @@ namespace CombatBoard
             foreach (var t in ByDistance(b, e, living))
             {
                 if (t.Pos == e.Pos) continue;
-                var run = ChargeRun(b, e, t);
-                if (run.Hit == t && run.Through.Count > 0 && Reaches(b, e, rush, t)) return Plan(t, rush, BoardSet.Hit);
+                var r = DryRun(b, e, rush, t);
+                if (r.Through && !r.Wasted) return Plan(t, rush, BoardSet.Hit);
             }
             return null;
         }
@@ -340,7 +347,7 @@ namespace CombatBoard
         {
             var charge = Rules.Set("set_charge");
             if (e.Charger && random() < Rules.ChargeChance && Reaches(b, e, charge, t)) return charge;
-            var grab = FirstThatReaches(b, e, t, GrabSet(e), Rules.Set("set_advance_grapple"), Rules.Set("set_dash_grapple"));
+            var grab = FirstThatReaches(b, e, t, GrabSet(e), Rules.Set("set_advance_grapple"));
             if (grab != null) return grab;
             var hits = new List<BoardSet>();
             foreach (var s in SetsOf(e)) if (s.Goal == BoardSet.Hit && s != charge && PushAllows(e, s)) hits.Add(s);
@@ -414,7 +421,7 @@ namespace CombatBoard
                 else
                 {
                     t = victim;
-                    set = how[i] ?? FirstThatReaches(b, e, t, Rules.Set("set_dash_evading"), Rules.Set("set_advance_evading"));
+                    set = how[i] ?? FirstThatReaches(b, e, t, Rules.Set("set_advance_evading"), Rules.Set("set_advance"));
                     if (set == null) continue;
                 }
                 plans[e.Index] = Plan(t, set, "pack");
@@ -432,7 +439,7 @@ namespace CombatBoard
             foreach (var e in pack)
             {
                 var set = lurk || (!together && Distance(e, t) == first) ? Rules.Set("set_wait")
-                    : FirstThatReaches(b, e, t, Rules.Set(together ? "set_advance_evading" : "set_dash_evading"), Rules.Set("set_advance"), Rules.Set("set_advance_evading"));
+                    : FirstThatReaches(b, e, t, Rules.Set("set_advance_evading"), Rules.Set("set_advance"));
                 if (set != null) plans[e.Index] = Plan(t, set, lurk ? "lurk" : "gather");
             }
         }
@@ -473,7 +480,7 @@ namespace CombatBoard
             if (e.Flee != 0 && !InGrapple(b.Actors, e))
             {
                 b.Goals[e.Index] = "flee";
-                for (int slot = 0; slot < 2; slot++) b.EnemyPlan.Add(new BoardOrder { Owner = e.Index, Action = Rules.Action("flee_run"), Slot = slot });
+                for (int slot = 0; slot < 2; slot++) b.EnemyPlan.Add(new BoardOrder { Owner = e.Index, Action = Rules.Action("flee_move"), Slot = slot });
                 return;
             }
             var plan = ChoosePlan(b, e, living);

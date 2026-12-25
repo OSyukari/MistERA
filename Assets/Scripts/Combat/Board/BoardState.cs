@@ -79,17 +79,17 @@ namespace CombatBoard
         /// <summary>Count up only, so an aim can tell what was gained after it</summary>
         public int GotMove, GotEvasion;
         public double Evasion;
-        /// <summary>An unfinished move no longer dodges</summary>
+        /// <summary>The slot this move was made in is over: if it could not leave it stays built up, but no longer dodges</summary>
         public bool Still;
-        /// <summary>The last action was a move, so the next one may include drawing a weapon</summary>
+        /// <summary>The last action was a move, so the next one may include drawing a weapon, or be a charge in the same direction</summary>
         public bool Moved;
+        /// <summary>Direction of the last move action</summary>
+        public int MovedDir;
         public bool Cover, Pinned, Prone, Subdued, Escaped;
         /// <summary>Direction of flight, 0 = not fleeing</summary>
         public int Flee;
         /// <summary>Index of who this one holds, -1 = nobody</summary>
         public int Hold = -1;
-        /// <summary>Prepared a charge at this one, -1 = no</summary>
-        public int Windup = -1;
         public BoardWeapon Weapon = null;
         public int Ammo;
         public Dictionary<BoardWeapon, int> Mags = new Dictionary<BoardWeapon, int>();
@@ -166,8 +166,12 @@ namespace CombatBoard
 
     public class StepMove
     {
-        public bool Lunge, Push, Run;
-        public int Rush = -1, Dir, Add, From, To, Move, Need;
+        public bool Lunge, Push;
+        /// <summary>Rush: who this move is an attack on. Blocker: who stands in the way, so it has to wait. -1 = nobody</summary>
+        public int Rush = -1, Blocker = -1;
+        public int Dir, Add, From, To, Move, Need;
+        /// <summary>Charge: movement still there when it hits, to push on with if it breaks through</summary>
+        public int Left;
     }
 
     /// <summary>What an aim remembers about its target</summary>
@@ -249,11 +253,10 @@ namespace CombatBoard
         public StepHand Hand;
         public StepGain Gain;
         public StepCompare Compare;
-        public int SettledFrom = -1, SettledTo = -1;
         public string CoverTaken;
         public bool LeavesCover, Execution, Grabbed, Stopped, Knockout;
         public int GripFrom = -1, GripTo = -1;
-        public int Pins = -1, Frees = -1, Subdues = -1, Fells = -1, Escapes = -1;
+        public int Pins = -1, Frees = -1, Subdues = -1, Fells = -1;
         /// <summary>Rider thrown off by this</summary>
         public int Throws = -1;
         public List<int> Breaks;
@@ -266,18 +269,22 @@ namespace CombatBoard
         public bool Secret;
     }
 
-    /// <summary>Someone who changed column when the round ended</summary>
-    public struct BoardRoundEnd
+    /// <summary>Someone whose move changed column once everybody was done with a slot</summary>
+    public struct BoardColumnChange
     {
-        public int Actor, From;
+        public int Actor, Slot, From;
         /// <summary>-1 = off the field</summary>
         public int To;
+        /// <summary>Real rounds: the party could not make it out</summary>
+        public bool Secret;
     }
 
     public class BoardRound
     {
         public List<BoardStep> Steps = new List<BoardStep>();
-        public List<BoardRoundEnd> Ends = new List<BoardRoundEnd>();
+        public List<BoardColumnChange> Moves = new List<BoardColumnChange>();
+        /// <summary>Everybody after each slot, once moves changed column. Only recorded for previews on screen and real rounds</summary>
+        public List<BoardActor[]> SlotEnds = new List<BoardActor[]>();
         public BoardActor[] Start, Final;
         public int MaxActions = 2;
         /// <summary>By actor: may use the end-of-turn action</summary>

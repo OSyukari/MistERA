@@ -1,0 +1,71 @@
+{
+    "baseID": "era_duel_1190",
+    "firstName": "era_duel_1190_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_standard",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_era_generic_2",
+        "initialInventory": [
+            {
+                "ID": "clothing_skin_bra"
+            },
+            {
+                "ID": "clothing_skin_panty"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_skirt"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "Weight": 55,
+        "traits": [
+            "trait_SelfEsteem_high"
+        ],
+        "traits_body": [
+            "trait_SkinColor_brown"
+        ],
+        "traits_body_sex": [
+            "trait_Size_B_B"
+        ],
+        "Height": 167
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "Cards/24907044.jpg"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1190/eraocg_1190_icon.webp",
+                "portrait_path": "Cards/24907044.jpg"
+            }
+        ],
+        "useGlobalHandler": [
+            {
+                "path": "eraocg_1190/eraocg_1190_sex"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1190/eraocg_1190_icon.webp"
+    }
+}

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39873,
+            "eraSourceLinks": [1192],
             "eraocgId": 39873,
             "name": "Lewd Abyss Actor - Libido Dramatist",
             "type": "Pendulum Effect Monster",
@@ -31,6 +32,7 @@
           },
           {
             "id": 39874,
+            "eraSourceLinks": [1193],
             "eraocgId": 39874,
             "name": "Lewd Abyss Actor - Wallow Madonna",
             "type": "Pendulum Effect Monster",
@@ -56,6 +58,7 @@
           },
           {
             "id": 59830,
+            "eraSourceLinks": [1191],
             "eraocgId": 59830,
             "name": "Lewd Abyss Actor - Tingle Little Star",
             "type": "Link Monster",
@@ -85,6 +88,8 @@
           },
           {
             "id": 59831,
+            "eraSourceLinks": [1190],
+            "eraCharacter": "era_duel_1190",
             "eraocgId": 59831,
             "name": "Lewd Abyss Actor - Sexy Heroine",
             "type": "Link Monster",

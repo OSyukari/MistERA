@@ -217,7 +217,7 @@ namespace CombatBoard
         /// <summary>What someone in a grapple can still do</summary>
         public static bool GrappleAllows(BoardAction act, BoardWeapon w)
         {
-            return act.Movement == 0 && act.Evasion == 0 && !act.Reload && act.Hand == HandMove.None && !act.Windup && !act.Charge && !act.Aiming && !(w != null && w.Hands == 2);
+            return act.Movement == 0 && act.Evasion == 0 && !act.Reload && act.Hand == HandMove.None && !act.Charge && !act.Aiming && !(w != null && w.Hands == 2);
         }
         /// <summary>Can keep wrestling, not just grab: by skill or by nature</summary>
         public bool CanWrestle(BoardActor a) { return a.CloseCombat >= Rules.WrestleLevel || a.Wrestler; }
@@ -241,7 +241,7 @@ namespace CombatBoard
             return lv >= Rules.HeadshotSnap || (aimed && lv >= Rules.HeadshotAim);
         }
         internal static int ClosestOf(BoardAction act, BoardWeapon w) { return act.IsShot ? w.Closest : 0; }
-        internal int MoveOf(BoardAction act) { return act.Movement == 0 ? 0 : act.Run ? Rules.Run : Rules.Move; }
+        internal int MoveOf(BoardAction act) { return act.Movement == 0 ? 0 : Rules.Move; }
         /// <summary>Evasion an action adds. Moving counts as movement instead</summary>
         static int EvasionOf(BoardAction act) { return act.Movement == 0 ? act.Evasion : 0; }
         /// <summary>The ranged weapon carried, else the one in use</summary>
@@ -269,7 +269,7 @@ namespace CombatBoard
             var t = b.Field.Terrain;
             return t == null || pos < 0 || pos >= t.Count || t[pos] == null ? bare : t[pos];
         }
-        /// <summary>Difficult terrain: no running, and one move is never enough to leave</summary>
+        /// <summary>Difficult terrain: one move is never enough to leave</summary>
         public static bool SlowAt(BoardBattle b, int pos)
         {
             foreach (var t in TerrainAt(b, pos)) if (t.Slow) return true;
@@ -355,6 +355,11 @@ namespace CombatBoard
                 case MoveRef.Away: return AwayFrom(b, me, t);
             }
             if (t == null) return 0;
+            if (what == MoveRef.Target && t.Pos == me.Pos) // face to face: lean into whoever blocks the way
+            {
+                int past = Math.Sign(t.Lane - me.Lane);
+                return InWay(b, me, t, past) && me.Pos + past >= 0 && me.Pos + past < b.Field.Columns ? past : 0;
+            }
             if (what == MoveRef.Target || !CanSee(b, me, t.Pos)) return Math.Sign(t.Pos - me.Pos); // keeping range: first get to see them
             int gap = Distance(me, t) - BestRange(b, me);
             return gap > 0 ? Math.Sign(t.Pos - me.Pos) : gap < 0 ? AwayFrom(b, me, t) : 0;
@@ -392,12 +397,12 @@ namespace CombatBoard
             if (any) me.Lane = dir > 0 ? edge - 1 : edge + 1;
         }
         static void Stop(BoardActor me) { me.Move = 0; me.Dir = 0; me.RushTarget = -1; }
-        /// <summary>A move that reaches the field's distance becomes a column change</summary>
+        /// <summary>A move that reaches the field's distance becomes a column change. With an opponent in the way it stays built up and waits</summary>
         public bool Settle(BoardBattle b, BoardActor me)
         {
             if (me.Dir == 0 || me.Move < NeedOf(b, me.Pos)) return false;
             if (me.Flee != 0 && (me.Pos + me.Dir < 0 || me.Pos + me.Dir >= b.Field.Columns)) { Stop(me); me.Escaped = true; return true; } // ran off the field
-            if (WallOf(b, me, me.Dir) != null) { Stop(me); return false; } // someone stepped in the way in the meantime
+            if (WallOf(b, me, me.Dir) != null) return false;
             int dir = me.Dir;
             me.Pos = Math.Min(b.Field.Columns - 1, Math.Max(0, me.Pos + dir));
             Arrive(b, me, dir);
@@ -417,43 +422,56 @@ namespace CombatBoard
             me.GotMove += MoveOf(act);
             me.Dir = dir;
             if (again) me.Move = Math.Max(me.Move, NeedOf(b, me.Pos)); // two moves the same way always get out, whatever the ground is like
+            if (WallOf(b, me, dir) != null) me.Move = Math.Min(me.Move, Math.Max(NeedOf(b, me.Pos), Rules.Move)); // waiting: full is full
             me.RushTarget = -1; // set again if it turns out to be part of an attack
-            if (act.Run) Settle(b, me);
             return dir;
         }
+        /// <summary>A full move that could not leave: someone is in the way</summary>
+        public bool Waits(BoardBattle b, BoardActor me) { return me.Dir != 0 && me.Move >= NeedOf(b, me.Pos); }
+        /// <summary>Direction this one can charge in: of the move right before, or of one that still waits. 0 = cannot</summary>
+        public int MomentumOf(BoardBattle b, BoardActor me) { return Waits(b, me) ? me.Dir : me.Moved ? me.MovedDir : 0; }
+        /// <summary>Is this one ahead in that direction, in the same column or further away?</summary>
+        public static bool Ahead(BoardActor me, BoardActor t, int dir) { return dir != 0 && Math.Sign(t.Pos != me.Pos ? t.Pos - me.Pos : t.Lane - me.Lane) == dir; }
         int ReachOf(BoardBattle b, BoardActor me, BoardAction act, BoardActor t)
         {
             if (!act.Lunge) return RangeOf(act, me.Weapon);
             return (me.Move > 0 && Math.Sign(t.Pos - me.Pos) == me.Dir) || Rules.Move >= NeedOf(b, me.Pos) ? 1 : 0;
         }
 
-        /// <summary>Where a charge ends</summary>
-        public struct ChargePath
+        /// <summary>Where a charge hits</summary>
+        struct ChargePath
         {
-            public int To, Dir;
+            public int To, Dir, Left;
             /// <summary>Who takes it, null if out of reach</summary>
             public BoardActor Hit;
             public List<int> Through;
             public bool Stopped;
         }
-        public ChargePath ChargeRun(BoardBattle b, BoardActor me, BoardActor t)
+        /// <summary>Do the defenders of this column together weigh enough to stop this one?</summary>
+        static bool Holds(BoardBattle b, BoardActor me, int dir)
         {
-            var run = new ChargePath { Dir = Math.Sign(t.Pos - me.Pos), Through = new List<int>() };
+            double mass = 0;
+            foreach (var o in b.Actors) if (InWay(b, me, o, dir)) mass += o.Weight;
+            return mass > 0 && mass >= me.Weight;
+        }
+        /// <summary>The way to the target. A charge adds a move of its own to what is already built up, and as the second one in that direction it always gets out of the column</summary>
+        ChargePath ChargeRun(BoardBattle b, BoardActor me, BoardActor t, int dir)
+        {
+            var run = new ChargePath { Dir = dir, Through = new List<int>(), To = me.Pos };
             var x = me.Clone();
-            int left = Rules.ChargeMove;
+            int need = NeedOf(b, me.Pos);
+            run.Left = Rules.Move + Math.Min(me.Move, need); // more than needed is lost, as in any move
+            if (me.Move > 0) run.Left = Math.Max(run.Left, need);
             while (x.Pos != t.Pos)
             {
-                double mass = 0;
-                foreach (var o in b.Actors) if (InWay(b, x, o, run.Dir)) mass += o.Weight;
-                run.To = x.Pos;
-                if (mass > 0 && mass >= me.Weight) { run.Hit = WallOf(b, x, run.Dir); run.Stopped = true; return run; }
-                if (left < NeedOf(b, x.Pos) || (x.Pos != me.Pos && SlowAt(b, x.Pos))) return run;
-                foreach (var o in b.Actors) if (InWay(b, x, o, run.Dir)) run.Through.Add(o.Index);
-                left -= NeedOf(b, x.Pos);
-                x.Pos += run.Dir;
-                Arrive(b, x, run.Dir);
+                if (Holds(b, x, dir)) { run.Hit = WallOf(b, x, dir); run.Stopped = true; return run; }
+                need = NeedOf(b, x.Pos);
+                if (run.Left < need) return run;
+                foreach (var o in b.Actors) if (InWay(b, x, o, dir)) run.Through.Add(o.Index);
+                run.Left -= need;
+                run.To = x.Pos += dir;
+                Arrive(b, x, dir);
             }
-            run.To = x.Pos;
             run.Hit = t;
             return run;
         }

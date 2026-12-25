@@ -423,7 +423,7 @@ namespace CombatBoard
             void Add(Idea x, Idea y) { if (x != null && y != null) l.Add(new[] { x, y }); }
             Idea Plain(string id) { var act = R.Action(id); return act != null && BoardEngine.CanUse(a, act) ? new Idea { Action = act } : null; }
 
-            Idea evade = Plain("base_evade"), forward = Plain("move_base_forward"), back = Plain("move_base_backward"), run = Plain("move_run");
+            Idea evade = Plain("base_evade"), forward = Plain("move_base_forward"), back = Plain("move_base_backward");
             var reloadAction = R.Action("weapon_reload");
             foreach (var w in a.Weapons)
             {
@@ -441,23 +441,23 @@ namespace CombatBoard
                 {
                     if (!x.IsShot || !E.CanHeadshot(a, x, true, w)) continue;
                     var s = new Idea { Action = x, Weapon = w };
-                    Add(s, s); Add(aim, s); Add(reload, s); Add(forward, s); Add(run, s); Add(back, s); Add(evade, s);
+                    Add(s, s); Add(aim, s); Add(reload, s); Add(forward, s); Add(back, s); Add(evade, s);
                     Add(s, back); Add(s, evade); Add(s, reload); Add(s, forward); Add(reload, evade); Add(reload, back);
                 }
                 foreach (var x in acts)
                 {
                     if (!x.IsAttack || x.IsShot || x.Grab) continue;
                     var s = new Idea { Action = x, Weapon = w };
-                    if (ready) { Add(s, s); Add(forward, s); Add(run, s); Add(s, back); }
+                    if (ready) { Add(s, s); Add(forward, s); Add(s, back); }
                     else Add(forward, new Idea { Action = x, Weapon = w, Take = w });
                 }
             }
             Idea charge = Plain("charge_attack"), fist = Plain("fist_strike"), grab = Plain("grapple");
-            Add(Plain("charge_prepare"), charge);
-            if (a.Windup >= 0) { Add(charge, evade); Add(charge, charge); }
+            Add(forward, charge);
+            if (a.Moved || a.Dir != 0) Add(charge, evade); // moved at the end of last round, or still waiting to
             Add(fist, fist);
             if (E.CanGrab(a) || a.Hold >= 0) { Add(grab, grab); Add(grab, fist); Add(forward, grab); }
-            Add(evade, evade); Add(evade, back); Add(back, back); Add(back, evade); Add(forward, forward); Add(run, run); Add(forward, evade);
+            Add(evade, evade); Add(evade, back); Add(back, back); Add(back, evade); Add(forward, forward); Add(forward, evade);
             return l;
         }
 

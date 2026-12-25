@@ -26,7 +26,7 @@ public class initScript_BoardOrder : MonoBehaviour
             if (found != null) hot = found;
         }
         BoardCanvasUtility.Trim(blocks, s.Blocks.Count);
-        ends.Show(s.Ends.Count == 0 ? "" : $"<b>{s.EndsTitle}</b>\n{string.Join("\n", s.Ends)}");
+        ends.Show(""); // moves are rows of their block now
         hint.Show(BoardCanvasUtility.Paint(s.Hint, "dim"));
 
         string key = hot != null ? hot.Command + s.Round : "";

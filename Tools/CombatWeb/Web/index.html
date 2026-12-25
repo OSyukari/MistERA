@@ -59,7 +59,7 @@ button.on{background:var(--gold);color:#1c1708;font-weight:600}.steps{display:fl
 .parts{display:flex;flex-wrap:wrap;gap:4px}.parts button{font-size:14px;padding:3px 9px}
 /* action order */
 .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#000c;border-left:4px solid var(--gold);padding:5px 10px;margin-top:6px}.bh:first-child{margin-top:0}.bh b{font-size:17px}.bh span{color:var(--dim);font-size:14px}
-.row{background:var(--self);cursor:pointer;padding:5px 9px}.row.B{background:var(--foe)}.row.hot{box-shadow:inset 0 0 0 2px var(--gold)}.row.veil{opacity:.75;cursor:default}
+.row{background:var(--self);cursor:pointer;padding:5px 9px}.row.B{background:var(--foe)}.row.hot{box-shadow:inset 0 0 0 2px var(--gold)}.row.veil{opacity:.75;cursor:default}.row:not([data-c]){cursor:default}
 .rh{display:grid;grid-template-columns:34px 132px 1fr auto;gap:8px;align-items:baseline}.rh .o{font-weight:600}.rs{color:#9fd0ff;font-weight:700;text-align:right}.res{font-weight:600;white-space:nowrap}
 .msg{font-size:14px;color:var(--dim)}.note{margin:0;padding:8px 10px;background:#000a}
 .cmp{margin:7px -3px 2px;background:#000b;padding:9px 10px;cursor:auto}.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}.cmp td{padding:4px 3px;vertical-align:top;border-top:1px solid #ffffff1f}.cmp tr:first-child td{border-top:0}
@@ -161,7 +161,7 @@ function draw(all) {
   $("tL").textContent = V.TitleAllies; $("tR").textContent = V.TitleEnemies; $("tC").innerHTML = `${esc(V.TitleOrder)} <small>${esc(V.Round)}</small>`;
   put($("L"), `<div class="stack">${V.Allies.map(panel).join("")}</div>`);
   put($("R"), `<div class="stack">${V.Enemies.map(panel).join("")}</div>`);
-  put($("C"), `<div class="stack" style="gap:9px">${V.Notes.map(n => `<p class="note">${esc(n)}</p>`).join("")}${V.Blocks.map(b => `<div class="bh"><b>${esc(b.Title)}</b><span>${esc(b.Hint)}</span></div>${b.Rows.map(row).join("")}${b.Empty ? `<span class="dim">${esc(b.Empty)}</span>` : ""}`).join("")}${V.Ends.length ? `<div class="bh"><b>${esc(V.EndsTitle)}</b></div><p class="note">${V.Ends.map(esc).join("<br>")}</p>` : ""}${V.Hint ? `<span class="dim sm">${esc(V.Hint)}</span>` : ""}</div>`);
+  put($("C"), `<div class="stack" style="gap:9px">${V.Notes.map(n => `<p class="note">${esc(n)}</p>`).join("")}${V.Blocks.map(b => `<div class="bh"><b>${esc(b.Title)}</b><span>${esc(b.Hint)}</span></div>${b.Rows.map(row).join("")}${b.Empty ? `<span class="dim">${esc(b.Empty)}</span>` : ""}`).join("")}${V.Hint ? `<span class="dim sm">${esc(V.Hint)}</span>` : ""}</div>`);
   put($("bL"), btn(V.Auto) + btn(V.Copy) + btn(V.Repeat) + btn(V.Undo)); put($("bC"), btn(V.Go, "main")); put($("bR"), btn(V.Resolve));
   // centre what was opened, but only when that changed, so own scrolling is left alone
   const now = V.Allies.find(a => a.Open), who = now ? now.Id : null;

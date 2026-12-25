@@ -247,6 +247,7 @@
           },
           {
             "id": 40663548,
+            "eraCharacter": "era_duel_1392",
             "ocgId": 40663548,
             "eraocgId": 1392,
             "category": 545521668,
@@ -266,6 +267,7 @@
           },
           {
             "id": 58569561,
+            "eraCharacter": "era_duel_1390",
             "ocgId": 58569561,
             "eraocgId": 1390,
             "category": 2048,
@@ -351,6 +353,7 @@
           },
           {
             "id": 96789758,
+            "eraCharacter": "era_duel_1391",
             "ocgId": 96789758,
             "eraocgId": 1391,
             "category": 256,
@@ -478,6 +481,7 @@
           },
           {
             "id": 34100324,
+            "eraCharacter": "era_duel_1056",
             "ocgId": 34100324,
             "eraocgId": 1056,
             "name": "Harpie Girl",
@@ -510,6 +514,7 @@
           },
           {
             "id": 39392286,
+            "eraCharacter": "era_duel_1051",
             "ocgId": 39392286,
             "eraocgId": 1051,
             "category": 512,
@@ -566,6 +571,7 @@
           },
           {
             "id": 56585883,
+            "eraCharacter": "era_duel_1054",
             "ocgId": 56585883,
             "eraocgId": 1054,
             "category": 528,
@@ -665,6 +671,7 @@
           },
           {
             "id": 66386380,
+            "eraCharacter": "era_duel_1052",
             "ocgId": 66386380,
             "eraocgId": 1052,
             "category": 263168,
@@ -684,6 +691,7 @@
           },
           {
             "id": 68815132,
+            "eraCharacter": "era_duel_1053",
             "ocgId": 68815132,
             "eraocgId": 1053,
             "category": 262160,
@@ -703,6 +711,7 @@
           },
           {
             "id": 75064463,
+            "eraCharacter": "era_duel_1055",
             "ocgId": 75064463,
             "eraocgId": 1055,
             "category": 512,
@@ -736,6 +745,7 @@
           },
           {
             "id": 76812113,
+            "eraCharacter": "era_duel_1050",
             "ocgId": 76812113,
             "eraocgId": 1050,
             "alternateArt": [
@@ -776,6 +786,7 @@
           },
           {
             "id": 85696777,
+            "eraCharacter": "era_duel_1059",
             "ocgId": 85696777,
             "eraocgId": 1059,
             "category": 16777233,
@@ -849,6 +860,7 @@
           },
           {
             "id": 90238142,
+            "eraCharacter": "era_duel_1057",
             "ocgId": 90238142,
             "eraocgId": 1057,
             "category": 262144,
@@ -891,6 +903,7 @@
           },
           {
             "id": 6327734,
+            "eraCharacter": "era_duel_2122",
             "ocgId": 6327734,
             "eraocgId": 2122,
             "category": 54526464,
@@ -913,6 +926,7 @@
           },
           {
             "id": 11161666,
+            "eraCharacter": "era_duel_2125",
             "ocgId": 11161666,
             "eraocgId": 2125,
             "category": 263184,
@@ -973,6 +987,7 @@
           },
           {
             "id": 18377261,
+            "eraCharacter": "era_duel_2120",
             "ocgId": 18377261,
             "eraocgId": 2120,
             "category": 20972032,
@@ -1051,6 +1066,7 @@
           },
           {
             "id": 54862960,
+            "eraCharacter": "era_duel_2121",
             "ocgId": 54862960,
             "eraocgId": 2121,
             "category": 20975616,
@@ -1110,6 +1126,7 @@
           },
           {
             "id": 75771170,
+            "eraCharacter": "era_duel_2124",
             "ocgId": 75771170,
             "eraocgId": 2124,
             "category": 16,
@@ -1171,6 +1188,7 @@
           },
           {
             "id": 81260679,
+            "eraCharacter": "era_duel_2123",
             "ocgId": 81260679,
             "eraocgId": 2123,
             "category": 20973120,
@@ -1379,6 +1397,7 @@
           },
           {
             "id": 7198399,
+            "eraCharacter": "era_duel_1005",
             "ocgId": 7198399,
             "eraocgId": 1005,
             "category": 1319168,
@@ -1443,6 +1462,7 @@
           },
           {
             "id": 10000030,
+            "eraCharacter": "era_duel_1003",
             "ocgId": 10000030,
             "eraocgId": 1003,
             "category": 266240,
@@ -1890,6 +1910,7 @@
           },
           {
             "id": 30603688,
+            "eraCharacter": "era_duel_1009",
             "ocgId": 30603688,
             "eraocgId": 1009,
             "category": 270848,
@@ -1955,6 +1976,7 @@
           },
           {
             "id": 33225925,
+            "eraCharacter": "era_duel_1603",
             "ocgId": 33225925,
             "eraocgId": 1603,
             "name": "Milla the Temporal Magician",
@@ -2007,6 +2029,7 @@
           },
           {
             "id": 34318086,
+            "eraCharacter": "era_duel_1006",
             "ocgId": 34318086,
             "eraocgId": 1006,
             "category": 270848,
@@ -2050,6 +2073,7 @@
           },
           {
             "id": 38033121,
+            "eraCharacter": "era_duel_1000",
             "ocgId": 38033121,
             "eraocgId": 1000,
             "category": 8192,
@@ -2115,6 +2139,7 @@
           },
           {
             "id": 41175645,
+            "eraCharacter": "era_duel_1010",
             "ocgId": 41175645,
             "eraocgId": 1010,
             "category": 2147753984,
@@ -2222,6 +2247,7 @@
           },
           {
             "id": 46128076,
+            "eraCharacter": "era_duel_1602",
             "ocgId": 46128076,
             "eraocgId": 1602,
             "category": 4194304,
@@ -2460,6 +2486,7 @@
           },
           {
             "id": 56132807,
+            "eraCharacter": "era_duel_1004",
             "ocgId": 56132807,
             "eraocgId": 1004,
             "category": 1319936,
@@ -2479,6 +2506,7 @@
           },
           {
             "id": 58058134,
+            "eraCharacter": "era_duel_1431",
             "ocgId": 58058134,
             "eraocgId": 1431,
             "category": 2197815299,
@@ -2668,6 +2696,7 @@
           },
           {
             "id": 65301952,
+            "eraCharacter": "era_duel_1430",
             "ocgId": 65301952,
             "eraocgId": 1430,
             "category": 8704,
@@ -3148,6 +3177,7 @@
           },
           {
             "id": 24101897,
+            "eraCharacter": "era_duel_1358",
             "ocgId": 24101897,
             "eraocgId": 1358,
             "category": 2048,
@@ -3180,6 +3210,7 @@
           },
           {
             "id": 27491571,
+            "eraCharacter": "era_duel_1357",
             "ocgId": 27491571,
             "eraocgId": 1357,
             "category": 2048,
@@ -3248,6 +3279,7 @@
           },
           {
             "id": 32224143,
+            "eraCharacter": "era_duel_1360",
             "ocgId": 32224143,
             "eraocgId": 1360,
             "category": 65538,
@@ -3398,6 +3430,7 @@
           },
           {
             "id": 53334641,
+            "eraCharacter": "era_duel_1355",
             "ocgId": 53334641,
             "eraocgId": 1355,
             "category": 512,
@@ -3459,6 +3492,7 @@
           },
           {
             "id": 54490275,
+            "eraCharacter": "era_duel_1356",
             "ocgId": 54490275,
             "eraocgId": 1356,
             "category": 2048,
@@ -3885,6 +3919,7 @@
           },
           {
             "id": 25857246,
+            "eraCharacter": "era_duel_1813",
             "ocgId": 25857246,
             "eraocgId": 50282,
             "category": 256,
@@ -3907,6 +3942,7 @@
           },
           {
             "id": 26674724,
+            "eraCharacter": "era_duel_1835",
             "ocgId": 26674724,
             "eraocgId": 41835,
             "category": 528,
@@ -4224,6 +4260,7 @@
           },
           {
             "id": 90307777,
+            "eraCharacter": "era_duel_1835",
             "ocgId": 90307777,
             "eraocgId": 1835,
             "category": 512,
@@ -4430,6 +4467,7 @@
           },
           {
             "id": 40907115,
+            "eraCharacter": "era_duel_1821",
             "ocgId": 40907115,
             "eraocgId": 1821,
             "category": 262144,
@@ -4681,6 +4719,7 @@
           },
           {
             "id": 87118301,
+            "eraCharacter": "era_duel_1820",
             "ocgId": 87118301,
             "eraocgId": 1820,
             "category": 262144,
@@ -4720,6 +4759,7 @@
           },
           {
             "id": 952523,
+            "eraCharacter": "era_duel_1380",
             "ocgId": 952523,
             "eraocgId": 1380,
             "category": 262144,
@@ -4744,6 +4784,7 @@
           },
           {
             "id": 1688285,
+            "eraCharacter": "era_duel_1385",
             "ocgId": 1688285,
             "eraocgId": 1385,
             "category": 1107296768,
@@ -4766,6 +4807,7 @@
           },
           {
             "id": 6511113,
+            "eraCharacter": "era_duel_1371",
             "ocgId": 6511113,
             "eraocgId": 1371,
             "category": 50331656,
@@ -4788,6 +4830,7 @@
           },
           {
             "id": 28201945,
+            "eraCharacter": "era_duel_1373",
             "ocgId": 28201945,
             "eraocgId": 1373,
             "category": 33817089,
@@ -4807,6 +4850,7 @@
           },
           {
             "id": 28868394,
+            "eraCharacter": "era_duel_1379",
             "ocgId": 28868394,
             "eraocgId": 1379,
             "category": 262156,
@@ -4840,6 +4884,7 @@
           },
           {
             "id": 45803070,
+            "eraCharacter": "era_duel_1375",
             "ocgId": 45803070,
             "eraocgId": 1375,
             "category": 33816576,
@@ -4859,6 +4904,7 @@
           },
           {
             "id": 48183890,
+            "eraCharacter": "era_duel_1384",
             "ocgId": 48183890,
             "eraocgId": 1384,
             "category": 2181046275,
@@ -4883,6 +4929,7 @@
           },
           {
             "id": 49027020,
+            "eraCharacter": "era_duel_1381",
             "ocgId": 49027020,
             "eraocgId": 1381,
             "category": 33817092,
@@ -4902,6 +4949,7 @@
           },
           {
             "id": 55428242,
+            "eraCharacter": "era_duel_1374",
             "ocgId": 55428242,
             "eraocgId": 1374,
             "category": 33554432,
@@ -4921,6 +4969,7 @@
           },
           {
             "id": 59071624,
+            "eraCharacter": "era_duel_1377",
             "ocgId": 59071624,
             "eraocgId": 1377,
             "category": 33816576,
@@ -4943,6 +4992,7 @@
           },
           {
             "id": 73639099,
+            "eraCharacter": "era_duel_1370",
             "ocgId": 73639099,
             "eraocgId": 1370,
             "category": 262656,
@@ -4986,6 +5036,7 @@
           },
           {
             "id": 75416738,
+            "eraCharacter": "era_duel_1382",
             "ocgId": 75416738,
             "eraocgId": 1382,
             "category": 17039360,
@@ -5005,6 +5056,7 @@
           },
           {
             "id": 82738277,
+            "eraCharacter": "era_duel_1376",
             "ocgId": 82738277,
             "eraocgId": 1376,
             "category": 528,
@@ -5024,6 +5076,7 @@
           },
           {
             "id": 88078306,
+            "eraCharacter": "era_duel_1378",
             "ocgId": 88078306,
             "eraocgId": 1378,
             "category": 516,
@@ -5043,6 +5096,7 @@
           },
           {
             "id": 91812341,
+            "eraCharacter": "era_duel_1372",
             "ocgId": 91812341,
             "eraocgId": 1372,
             "category": 33554945,
@@ -5089,6 +5143,7 @@
           },
           {
             "id": 2815176,
+            "eraCharacter": "era_duel_2142",
             "ocgId": 2815176,
             "eraocgId": 42142,
             "category": 83886080,
@@ -5278,6 +5333,7 @@
           },
           {
             "id": 76821171,
+            "eraCharacter": "era_duel_2141",
             "ocgId": 76821171,
             "eraocgId": 42141,
             "category": 32770,
@@ -5421,6 +5477,7 @@
           },
           {
             "id": 24907044,
+            "eraCharacter": "era_duel_1190",
             "ocgId": 24907044,
             "eraocgId": 1190,
             "category": 8192,
@@ -5754,6 +5811,7 @@
           },
           {
             "id": 11688916,
+            "eraCharacter": "era_duel_2094",
             "ocgId": 11688916,
             "eraocgId": 2094,
             "category": 1552,
@@ -5787,6 +5845,7 @@
           },
           {
             "id": 27993919,
+            "eraCharacter": "era_duel_2091",
             "ocgId": 27993919,
             "eraocgId": 2091,
             "category": 262144,
@@ -5806,6 +5865,7 @@
           },
           {
             "id": 28115467,
+            "eraCharacter": "era_duel_2088",
             "ocgId": 28115467,
             "eraocgId": 2088,
             "category": 16,
@@ -5839,6 +5899,7 @@
           },
           {
             "id": 37972500,
+            "eraCharacter": "era_duel_2093",
             "ocgId": 37972500,
             "eraocgId": 2093,
             "category": 1552,
@@ -5877,6 +5938,7 @@
           },
           {
             "id": 54100561,
+            "eraCharacter": "era_duel_2089",
             "ocgId": 54100561,
             "eraocgId": 2089,
             "category": 2,
@@ -5896,6 +5958,7 @@
           },
           {
             "id": 54387923,
+            "eraCharacter": "era_duel_2092",
             "ocgId": 54387923,
             "eraocgId": 2092,
             "category": 6,
@@ -5915,6 +5978,7 @@
           },
           {
             "id": 55226153,
+            "eraCharacter": "era_duel_2086",
             "ocgId": 55226153,
             "eraocgId": 2086,
             "category": 8704,
@@ -5962,6 +6026,7 @@
           },
           {
             "id": 80776622,
+            "eraCharacter": "era_duel_2085",
             "ocgId": 80776622,
             "eraocgId": 2085,
             "category": 2147745794,
@@ -6028,6 +6093,7 @@
           },
           {
             "id": 91598270,
+            "eraCharacter": "era_duel_2090",
             "ocgId": 91598270,
             "eraocgId": 2090,
             "category": 512,
@@ -6060,6 +6126,7 @@
           },
           {
             "id": 92610868,
+            "eraCharacter": "era_duel_2087",
             "ocgId": 92610868,
             "eraocgId": 2087,
             "category": 262146,

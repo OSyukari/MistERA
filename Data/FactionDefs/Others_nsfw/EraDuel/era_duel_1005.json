@@ -1,0 +1,62 @@
+{
+    "baseID": "era_duel_1005",
+    "firstName": "era_duel_1005_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_Magician",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_era_generic_3",
+        "initialInventory": [
+            {
+                "ID": "clothing_skin_bra"
+            },
+            {
+                "ID": "clothing_skin_panty"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_skirt"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "Weight": 54,
+        "traits": [
+            "trait_PainSensitivity_sensitive"
+        ],
+        "traits_body_sex": [
+            "trait_Size_B_G"
+        ]
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "EraCards/1005.webp"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1005/eraocg_1005_icon.webp",
+                "portrait_path": "EraCards/1005.webp"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1005/eraocg_1005_icon.webp"
+    }
+}

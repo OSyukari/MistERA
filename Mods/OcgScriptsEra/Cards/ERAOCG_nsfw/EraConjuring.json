@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 1669,
+            "eraCharacter": "era_duel_1669",
             "eraocgId": 1669,
             "name": "Conjuring Show Assistant: Pandora Magician Girl",
             "type": "Effect Monster",
@@ -51,6 +52,7 @@
           },
           {
             "id": 59591,
+            "eraSourceLinks": [1669],
             "eraocgId": 59591,
             "name": "Conjuring Show Idol: Pandora Magician Girl",
             "type": "XYZ Monster",
@@ -78,6 +80,7 @@
           },
           {
             "id": 59592,
+            "eraSourceLinks": [1669],
             "eraocgId": 59592,
             "name": "Conjuring Show Heroine: Pandora Magician Girl",
             "type": "XYZ Monster",
@@ -105,6 +108,7 @@
           },
           {
             "id": 59593,
+            "eraSourceLinks": [1669],
             "eraocgId": 59593,
             "name": "Conjuring Show ★Star★: Pandora Magician Girl",
             "type": "XYZ Monster",

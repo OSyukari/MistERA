@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 8006,
+            "eraCharacter": "era_duel_8006",
             "eraocgId": 8006,
             "name": "Gray Love Doll Liquia",
             "type": "Effect Monster",
@@ -32,6 +33,7 @@
           },
           {
             "id": 8007,
+            "eraCharacter": "era_duel_8007",
             "eraocgId": 8007,
             "name": "Gray Love Doll Lurebelle",
             "type": "Effect Monster",

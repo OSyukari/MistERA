@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 40070,
+            "eraCharacter": "era_duel_1372",
             "eraocgId": 40070,
             "name": "Wakuranma Myrmeleo",
             "type": "Effect Monster",
@@ -56,6 +57,7 @@
           },
           {
             "id": 40072,
+            "eraCharacter": "era_duel_1376",
             "eraocgId": 40072,
             "name": "Wakuranma Mantis",
             "type": "Effect Monster",
@@ -81,6 +83,7 @@
           },
           {
             "id": 40073,
+            "eraCharacter": "era_duel_1382",
             "eraocgId": 40073,
             "name": "Wakuranma Arachnocampa",
             "type": "Effect Monster",
@@ -220,6 +223,7 @@
           },
           {
             "id": 40078,
+            "eraCharacter": "era_duel_1384",
             "eraocgId": 40078,
             "name": "Wakuranma Atypus",
             "type": "Link Monster",
@@ -251,6 +255,7 @@
           },
           {
             "id": 40079,
+            "eraCharacter": "era_duel_1377",
             "eraocgId": 40079,
             "name": "Wakuranma Allomerus",
             "type": "XYZ Monster",

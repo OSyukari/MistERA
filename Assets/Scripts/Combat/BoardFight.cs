@@ -148,6 +148,7 @@ public class BoardFight
             var played = Play(AutoPlan());
             log.Add($"-- round {number}");
             foreach (var w in played.Steps) if (!w.Hidden) log.Add(words.Line(w));
+            foreach (var m in played.Moves) log.Add($"{names[m.Actor]}: column {m.From + 1} -> {(m.To < 0 ? "off the field" : (m.To + 1).ToString())}, after action {m.Slot + 1}");
         }
         log.Add($"{battle.Result} after {battle.Round} rounds: {TeamToString(Side.A)} vs {TeamToString(Side.B)}");
         Debug.Log(string.Join("\n", log));

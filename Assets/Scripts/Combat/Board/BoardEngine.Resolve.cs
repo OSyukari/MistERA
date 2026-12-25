@@ -51,12 +51,19 @@ namespace CombatBoard
                 for (int i = 0; i < A.Length; i++) if (A[i].Hands == null) StartingHands(A[i]);
                 if (record) round.Start = BoardBattle.Snapshot(A);
 
+                int slot = 0;
                 while (list.Count > 0 || triggers.Count > 0)
                 {
                     BoardStep f = null;
                     foreach (var i in list) if (i.Reacted) f = i;
                     f = Pick(triggers, f);
                     if (f == null) f = Pick(list, null);
+                    if (f.Slot > slot) // everybody is done with their 1st action (2nd...)
+                    {
+                        FinishMoves(slot++);
+                        if (b.Result != BoardResult.Ongoing) break;
+                        continue;
+                    }
                     if (!f.Reacted && f.LostTo == 0 && A[f.Owner].CanAct)
                     {
                         bool added = false;
@@ -76,6 +83,8 @@ namespace CombatBoard
                     if (b.Result != BoardResult.Ongoing) break;
                 }
 
+                if (b.Result == BoardResult.Ongoing) FinishMoves(slot);
+
                 foreach (int n in count) round.MaxActions = Math.Max(round.MaxActions, n);
                 if (b.Result == BoardResult.Ongoing && extraPlan != null)
                 {
@@ -88,20 +97,9 @@ namespace CombatBoard
                         Append(f);
                         if (b.Result != BoardResult.Ongoing) break;
                     }
+                    if (b.Result == BoardResult.Ongoing) FinishMoves(PartyPlan.ExtraSlot);
                 }
-                if (b.Result == BoardResult.Ongoing)
-                {
-                    foreach (var a in A) // finish moves, evasion fades
-                    {
-                        int from = a.Pos;
-                        a.Evasion = 0;
-                        a.Still = true;
-                        if (!a.CanAct || !E.Settle(b, a)) continue;
-                        round.Ends.Add(new BoardRoundEnd { Actor = a.Index, From = from, To = a.Escaped ? -1 : a.Pos });
-                        if (a.Escaped) DropOut(a);
-                    }
-                    Finish();
-                }
+                if (b.Result == BoardResult.Ongoing) foreach (var a in A) a.Evasion = 0;
                 round.Final = A;
                 round.ExtraAllowed = new bool[A.Length];
                 for (int i = 0; i < A.Length; i++) round.ExtraAllowed[i] = ExtraAllowed(i);
@@ -115,6 +113,40 @@ namespace CombatBoard
                 b.Round++;
                 b.Started = false;
                 return round;
+            }
+
+            /// <summary>Everybody is done with this slot: all moves that are far enough change column now.<br/>
+            /// Whoever waited longest or moved first goes first, so of two running into each other the faster one arrives and blocks the other.
+            /// Repeated until nobody gets anywhere, so a blocker who leaves as well holds nobody up</summary>
+            void FinishMoves(int slot)
+            {
+                var movers = new List<BoardActor>();
+                foreach (var a in A) if (a.Dir != 0 && a.Still) movers.Add(a);
+                foreach (var w in round.Steps) if (w.Slot == slot && w.Move != null && A[w.Owner].Dir != 0 && !movers.Contains(A[w.Owner])) movers.Add(A[w.Owner]);
+                var veiled = preview ? null : E.InDark(b);
+                for (bool again = true; again;)
+                {
+                    again = false;
+                    foreach (var a in movers)
+                    {
+                        int from = a.Pos;
+                        if (!a.CanAct || !E.Settle(b, a)) continue;
+                        again = true;
+                        a.Dropped = ResetPickUp(a.Dropped); // walked away from a half-done pick up
+                        round.Moves.Add(new BoardColumnChange { Actor = a.Index, Slot = slot, From = from, To = a.Escaped ? -1 : a.Pos, Secret = veiled != null && veiled.Contains(a.Index) && (a.Escaped || E.InDark(b).Contains(a.Index)) });
+                        if (!a.Escaped) continue;
+                        var by = last[a.Index];
+                        if (by != null && by.Round == b.Round) Say(by, "flee_escapes", a.Index);
+                        DropOut(a);
+                    }
+                }
+                foreach (var a in A)
+                {
+                    a.Still = true;
+                    a.RushTarget = -1;
+                }
+                Finish();
+                if (record && slot != PartyPlan.ExtraSlot) round.SlotEnds.Add(BoardBattle.Snapshot(A));
             }
 
             bool ExtraAllowed(int id) { return round.MaxActions >= 3 && A[id].CanPush && A[id].CanAct && count[id] <= 2; }
@@ -303,16 +335,6 @@ namespace CombatBoard
                 }
                 b.Wavering = Wavers(b);
             }
-            bool Gone(BoardStep w, BoardActor me)
-            {
-                if (!me.Escaped) return false;
-                w.Escapes = me.Index;
-                w.Result = StepResult.Success;
-                Say(w, "flee_escapes", me.Index);
-                DropOut(me);
-                Finish();
-                return true;
-            }
             /// <summary>Rider and mount become two fighters: the shared posture broke or one of them is down. The rider lands on the ground, the mount stands and acts next round</summary>
             void Dismount(BoardStep w, BoardActor t)
             {
@@ -329,7 +351,6 @@ namespace CombatBoard
                 t.PostureState = PostureState.Broken;
                 t.BrokeAt = b.Round;
                 t.Prone = true;
-                t.Windup = -1;
                 t.Evasion = 0;
                 Stop(t);
                 w.Throws = t.Index;
@@ -408,7 +429,6 @@ namespace CombatBoard
                 if (a.Posture > 0 || !attack || v > 0 || a.Broken) return false;
                 a.PostureState = PostureState.Broken;
                 a.BrokeAt = b.Round;
-                a.Windup = -1;
                 a.Evasion = 0;
                 Stop(a);
                 return true;
@@ -479,6 +499,7 @@ namespace CombatBoard
                 var me = A[w.Owner];
                 if (!me.CanAct) { Fail(w, "ActionResult_tooltip_cannotAct_lowHP", w.Owner); w.Hidden = true; return; }
                 bool moved = me.Moved, covered = me.Cover;
+                int momentum = E.MomentumOf(b, me);
                 if (!w.IsCounter) me.Moved = false;
                 if (me.Pinned) { Fail(w, "grapple_isPinned", me.Index); return; }
                 if (me.PostureState == PostureState.Broken) { me.PostureState = PostureState.Recovery; Fail(w, "ActionResult_tooltip_cannotAct_postureBreak", me.Index); return; }
@@ -492,13 +513,11 @@ namespace CombatBoard
                 bool grappling = InGrapple(A, me);
                 if (me.Flee != 0 && !grappling) // whatever was planned: runs
                 {
-                    w.Action = R.Action(SlowAt(b, me.Pos) ? "flee_move" : "flee_run");
+                    w.Action = R.Action("flee_move");
                     w.Weapon = w.Take = null;
                     w.Target = -1;
                 }
                 var act = w.Action;
-                int windup = me.Windup;
-                me.Windup = -1; // anything but the charge itself wastes a prepared one
                 if (FinishReload(me)) Say(w, new BoardMessage { Key = "reloaded", Self = me.Index, Have = me.Ammo });
 
                 var target = w.Target >= 0 ? A[w.Target] : null;
@@ -513,15 +532,6 @@ namespace CombatBoard
                 if (((grapple && !linked) || act.Natural) && !FreeHand(me)) { Fail(w, "grapple_noHand", me.Index); return; }
 
                 int column = me.Pos;
-                me.Still = true; // an unfinished move (difficult terrain) stays built up, but only dodges until the next action. DoMove clears this
-                if (E.Settle(b, me))
-                {
-                    if (Gone(w, me)) return;
-                    me.Dropped = ResetPickUp(me.Dropped); // walked away from a half-done pick up
-                    w.SettledFrom = column;
-                    w.SettledTo = me.Pos;
-                    Say(w, new BoardMessage { Key = "ActionResult_tooltip_moveTo", Self = me.Index, Column = me.Pos });
-                }
                 bool hidden = me.Cover; // cover lasts until the next action, except for things done while crouching behind it. Moving takes it again below
                 if (hidden && !act.Reload && act.Hand == HandMove.None && !act.Grab && !grappling) me.Cover = false;
                 if (w.Take != null && act.Hand == HandMove.None && !me.Hands.Contains(w.Take)) // drawn on the way here
@@ -536,19 +546,11 @@ namespace CombatBoard
                 }
                 if (act.Hand != HandMove.None && !ChangeHands(w, me, act.Hand, w.Weapon)) { Fail(w, StepResult.Failure, new BoardMessage { Key = w.Hand.Fail, Self = me.Index, Weapon = w.Weapon }); return; }
                 if (act.Aiming && target != null && !E.CanSee(b, me, target.Pos)) { Fail(w, Sees(b, me.Pos, target.Pos) ? "sight_dark" : "sight_none", -1, w.Target); return; }
-                if (act.Run && SlowAt(b, me.Pos)) { Fail(w, "terrain_noRun", me.Index); return; }
-                if (act.Windup)
-                {
-                    if (target.Pos == me.Pos) { Fail(w, "charge_noRoom", -1, w.Target); return; }
-                    me.Windup = w.Target;
-                }
                 if (act.Movement != 0)
                 {
-                    var wall = WallOf(b, me, E.Heading(b, me, act, target, w.Order.Zone));
-                    if (wall != null) { Fail(w, "path_blocked", -1, wall.Index); return; }
                     Move(w, me, target);
-                    if (Gone(w, me)) return;
-                    me.Moved = !act.IsAttack && !act.Run && w.Move.Dir != 0;
+                    me.Moved = !act.IsAttack && w.Move.Dir != 0;
+                    me.MovedDir = w.Move.Dir;
                     if (!preview) ModPosture(me, Math.Abs(act.Movement), false);
                 }
                 if (act.PostureMod != 0 && !preview)
@@ -556,7 +558,11 @@ namespace CombatBoard
                     ModPosture(me, act.PostureMod, false);
                     Say(w, new BoardMessage { Key = "ActionResult_tooltip_postureMod", Self = me.Index, Amount = act.PostureMod });
                 }
-                if (act.IsAttack) Attack(w, me, target, linked, hidden, windup);
+                if (act.IsAttack)
+                {
+                    Attack(w, me, target, linked, hidden, momentum);
+                    if (act.Charge && (w.Result == StepResult.Hit || w.Result == StepResult.Blocked)) PushOn(w, me);
+                }
                 else Defend(w, me, target, hidden, covered, column);
             }
 
@@ -568,11 +574,29 @@ namespace CombatBoard
                 {
                     BoardStep next = null;
                     foreach (var x in all) if (x.Owner == me.Index && x.Slot == w.Slot + 1 && x.LostTo == 0) { next = x; break; }
-                    if (next != null && next.Action.IsAttack && !next.Action.IsShot && Math.Sign(A[next.Target].Pos - me.Pos) == dir) me.RushTarget = next.Target;
+                    if (next != null && next.Action.IsAttack && !next.Action.IsShot && Ahead(me, A[next.Target], dir)) me.RushTarget = next.Target;
                 }
-                w.Move = new StepMove { Push = dir != 0 && going == dir && !act.Run, Rush = me.RushTarget, Dir = dir, Run = act.Run, Add = dir != 0 ? E.MoveOf(act) : 0, From = from, To = me.Pos, Move = me.Move, Need = E.NeedOf(b, from) };
+                var wall = WallOf(b, me, dir);
+                w.Move = new StepMove { Push = dir != 0 && going == dir && wall == null, Rush = me.RushTarget, Blocker = wall == null ? -1 : wall.Index, Dir = dir, Add = dir != 0 ? E.MoveOf(act) : 0, From = from, To = me.Pos, Move = me.Move, Need = E.NeedOf(b, from) };
                 if (dir == 0) { if (act.Movement < 0) Say(w, "ActionResult_tooltip_moveBackFail", me.Index); }
-                else if (me.Pos != from) Say(w, new BoardMessage { Key = act.Movement < 0 ? "ActionResult_tooltip_moveBack" : "ActionResult_tooltip_moveTo", Self = me.Index, Column = me.Pos });
+                else if (wall != null) Say(w, new BoardMessage { Key = "path_blocked", Name = wall.Index });
+            }
+            /// <summary>A charge that hit goes on with the movement it has left, as long as nobody holds it</summary>
+            void PushOn(BoardStep w, BoardActor me)
+            {
+                var m = w.Move;
+                int from = me.Pos;
+                while (m.Left >= E.NeedOf(b, me.Pos) && me.Pos + m.Dir >= 0 && me.Pos + m.Dir < b.Field.Columns && !Holds(b, me, m.Dir))
+                {
+                    foreach (var x in A) if (InWay(b, me, x, m.Dir)) { w.Breaks.Add(x.Index); Say(w, "charge_breaks", me.Index, x.Index); }
+                    m.Left -= E.NeedOf(b, me.Pos);
+                    me.Pos += m.Dir;
+                    Arrive(b, me, m.Dir);
+                }
+                if (me.Pos == from) return;
+                w.Stopped = false;
+                m.To = me.Pos;
+                Say(w, new BoardMessage { Key = "ActionResult_tooltip_moveTo", Self = me.Index, Column = me.Pos });
             }
 
             void Defend(BoardStep w, BoardActor me, BoardActor target, bool hidden, bool covered, int column)
@@ -583,7 +607,7 @@ namespace CombatBoard
                 me.GotEvasion += EvasionOf(act);
                 if (act.Movement != 0 && w.Move.Dir != 0) me.Cover = CoverAt(b, me.Pos) != null;
                 if (hidden && !me.Cover) { w.LeavesCover = true; Say(w, "cover_leaves", me.Index); }
-                if (me.Cover && (!covered || w.SettledTo >= 0 || (w.Move != null && w.Move.To != w.Move.From)))
+                if (me.Cover && !covered)
                 {
                     w.CoverTaken = CoverAt(b, me.Pos).ID;
                     Say(w, new BoardMessage { Key = "cover_takes", Self = me.Index, Terrain = w.CoverTaken });
@@ -604,7 +628,7 @@ namespace CombatBoard
                 w.Result = StepResult.Success;
             }
 
-            void Attack(BoardStep w, BoardActor me, BoardActor t, bool linked, bool hidden, int windup)
+            void Attack(BoardStep w, BoardActor me, BoardActor t, bool linked, bool hidden, int momentum)
             {
                 var act = w.Action;
                 int reach = E.ReachOf(b, me, act, t);
@@ -620,13 +644,12 @@ namespace CombatBoard
                 if (t.Escaped) { Fail(w, StepResult.Miss, new BoardMessage { Key = "flee_gone", Name = t.Index }); return; }
                 if (act.Charge)
                 {
-                    if (windup != t.Index) { Fail(w, "charge_notReady", me.Index); return; }
-                    if (t.Pos != me.Pos && SlowAt(b, me.Pos)) { Fail(w, "terrain_noRun", me.Index); return; }
-                    var run = E.ChargeRun(b, me, t);
+                    if (!Ahead(me, t, momentum)) { Fail(w, "charge_notReady", me.Index); return; }
+                    var run = E.ChargeRun(b, me, t, momentum);
                     int from = me.Pos, far = Distance(me, t);
                     while (me.Pos != run.To) { me.Pos += run.Dir; Arrive(b, me, run.Dir); }
                     Stop(me);
-                    w.Move = new StepMove { Lunge = true, From = from, To = me.Pos };
+                    w.Move = new StepMove { Lunge = true, Dir = run.Dir, From = from, To = me.Pos, Left = run.Left };
                     w.Breaks = run.Through;
                     foreach (int id in run.Through) Say(w, "charge_breaks", me.Index, id);
                     if (run.Hit == null) { me.Cover = false; Fail(w, StepResult.Miss, new BoardMessage { Key = "ActionResult_tooltip_insufficientReach", Have = Math.Abs(me.Pos - from), Need = far }); return; }
@@ -719,7 +742,6 @@ namespace CombatBoard
                     if (how == "block") { w.Result = StepResult.Blocked; return; }
                 }
                 w.Result = StepResult.Hit;
-                if (t.Dir != 0 && !shot) { Stop(t); c.MoveStopped = true; Say(w, "move_lost", t.Index); } // hit in melee: did not get away
                 var held = last[t.Index];
                 if (held != null && held.Aim != null && !t.AimLost) { t.AimLost = true; c.BrokeAim = true; Say(w, "aim_lost", t.Index); }
                 if (t.Reloading) { t.Reloading = false; c.BrokeReload = true; Say(w, "reload_lost", t.Index); }
@@ -773,13 +795,14 @@ namespace CombatBoard
                 double steady = E.Steady(t);
                 int full = (int)Math.Floor(-damage * 3 / 4), posture = Math.Max(-t.Posture, (int)Round(full * steady));
                 double taken = Math.Min(-full, t.Posture / steady); // how much of the hit posture stopped
-                bool broke = ModPosture(t, posture, true);
+                bool leaving = t.Dir != 0, broke = ModPosture(t, posture, true);
                 int before = hurt.Hp;
                 // what a heavy body shrugs off is gone, it does not turn into HP damage
                 int loss = Math.Min(0, (int)Math.Ceiling(-damage + taken));
                 hurt.Hp = Math.Min(Math.Max(hurt.Hp + loss, 0), hurt.MaxHp);
                 t.Posture = Math.Min(t.Posture, PostureCap(t));
                 if (broke) Say(w, "ActionResult_tooltip_postureBreak", t.Index);
+                if (broke && leaving) { w.Compare.MoveStopped = true; Say(w, "move_lost", t.Index); }
                 Say(w, new BoardMessage { Key = "ActionResult_tooltip_receiveDamage", Self = hurt.Index, Amount = posture, HpDamage = hurt.Hp - before });
                 bool falls = riding && (broke || hurt.Hp < 1);
                 if (falls) Dismount(w, t);

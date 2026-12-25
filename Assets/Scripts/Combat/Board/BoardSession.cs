@@ -299,20 +299,16 @@ namespace CombatBoard
             b.Actors = actors;
             return b;
         }
-        /// <summary>Last action of the slots before this one, null if there is none</summary>
-        static BoardStep LastBefore(BoardRound r, int slot)
+        /// <summary>Everybody when this slot starts: every lower slot has been played and its moves are finished</summary>
+        BoardActor[] StartOf(BoardRound r, int slot)
         {
-            BoardStep last = null;
-            foreach (var w in r.Steps) if (!w.IsExtra && w.Slot < slot) last = w;
-            return last;
+            int done = Math.Min(slot, r.SlotEnds.Count);
+            return done > 0 ? r.SlotEnds[done - 1] : Battle.Actors;
         }
-        /// <summary>A character when the selected slot starts: every lower slot has been played by then</summary>
+        /// <summary>A character when this slot starts</summary>
         Moment StateAt(BoardRound r, int id, int slot)
         {
-            var w = LastBefore(r, slot);
-            var all = w != null ? w.After : Battle.Actors;
-            var m = MomentOf(all, id);
-            Engine.Settle(At(all), m.A);
+            var m = MomentOf(StartOf(r, slot), id);
             if (m.A.Reloading) { m.A.Ammo = m.A.Weapon.Magazine; m.A.Reloading = false; } // done by the time this slot starts, unless interrupted
             if (Actor(id).Hands != null) return m;
 
@@ -339,9 +335,7 @@ namespace CombatBoard
         /// <summary>Every situation an action in this slot could find when its turn comes, depending on how much it is delayed</summary>
         List<BoardBattle> Moments(BoardRound r, int id, int slot)
         {
-            var l = new List<BoardBattle>();
-            var w = LastBefore(r, slot);
-            l.Add(w != null ? At(w.After) : Battle);
+            var l = new List<BoardBattle> { At(StartOf(r, slot)) };
             foreach (var x in r.Steps) if (!x.IsExtra && x.Slot == slot && x.Owner != id) l.Add(At(x.After));
             return l;
         }

@@ -40,11 +40,9 @@ namespace CombatBoard
 
         public MoveRef Ref = MoveRef.Target;
         public HandMove Hand = HandMove.None;
-        /// <summary>Changes column at once</summary>
-        public bool Run = false;
         /// <summary>An attack that carries the attacker into the next column</summary>
         public bool Lunge = false;
-        public bool Reload = false, Grab = false, Natural = false, Windup = false, Charge = false;
+        public bool Reload = false, Grab = false, Natural = false, Charge = false;
         /// <summary>Shot that needs firearm skill, see BoardRules.HeadshotAim</summary>
         public bool Headshot = false;
 
@@ -59,7 +57,7 @@ namespace CombatBoard
             Aiming = Tags.Contains("aiming");
             IsShot = IsAttack && (RequireTags.Contains("ranged") || RequireTags.Contains("firearm") || MoveType == "Gunshot" || MoveType == "Projectile");
             UsesWeapon = RequireTags.Count > 0 && Movement == 0;
-            NeedsTarget = IsAttack || (Movement > 0 && Ref != MoveRef.Zone && Ref != MoveRef.Edge) || Aiming || Windup;
+            NeedsTarget = IsAttack || (Movement > 0 && Ref != MoveRef.Zone && Ref != MoveRef.Edge) || Aiming;
         }
     }
 
@@ -207,7 +205,8 @@ namespace CombatBoard
         /// <summary>Sides of the speed die everyone rolls each round, 0 = none</summary>
         public int SpeedDie = 4;
 
-        public int Move = 2, Run = 3;
+        /// <summary>Movement of a move action, and of a charge</summary>
+        public int Move = 2;
         public double Grip = 6;
         public int AimedSpeed = 5;
         /// <summary>Tracking per skill level above what the weapon needs</summary>
@@ -220,7 +219,6 @@ namespace CombatBoard
         /// <summary>Chance that a hit on a rider lands on the mount</summary>
         public double MountHitChance = 0.7;
 
-        public int ChargeMove = 6;
         public double ChargePower = 1.5, ChargeMax = 20, ChargeChance = 0.5;
 
         public int LightRadius = 1;

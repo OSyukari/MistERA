@@ -41,6 +41,7 @@
           },
           {
             "id": 59851,
+            "eraCharacter": "era_duel_1004",
             "eraocgId": 59851,
             "name": "Apple Succubus Girl",
             "type": "Fusion Monster",
@@ -74,6 +75,7 @@
           },
           {
             "id": 59852,
+            "eraCharacter": "era_duel_1005",
             "eraocgId": 59852,
             "name": "Chocolate Succubus Girl",
             "type": "Fusion Monster",
@@ -107,6 +109,7 @@
           },
           {
             "id": 59853,
+            "eraCharacter": "era_duel_1006",
             "eraocgId": 59853,
             "name": "Lemon Succubus Girl",
             "type": "Fusion Monster",
