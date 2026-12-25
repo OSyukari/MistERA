@@ -34,8 +34,12 @@ namespace MistEra.Duels.Ocg
         public string EffectId = "";
         public int TargetId;
         // Optional OCG Core extensions (backward-compatible with Unity DuelDecks.ActionHint)
-        public string ActionKind;   // "SpSummon", "Summon", "Activate", "Set", "Attack", "Select"
+        // "SpSummon", "Summon", "Activate", "Set", "Attack", "Select" (TargetId picked for an effect),
+        // "Material" (CardId used to Summon TargetId from the Extra Deck)
+        public string ActionKind;
+        public bool IsMaterial => string.Equals(ActionKind, "Material", StringComparison.OrdinalIgnoreCase);
         public uint Description;
+        public int After;           // Only once a hint with this CardId has been met (e.g. hold a revival until the boss is out)
         public bool Avoid;          // Penalize this action while chasing this endboard (e.g. avoid Zombie Vampire T1)
 
         public OcgActionHint Copy() => (OcgActionHint)MemberwiseClone();
@@ -151,6 +155,7 @@ namespace MistEra.Duels.Ocg
                     string actionKind = (string)row["actionKind"];
                     uint desc = row["desc"]?.Type == JTokenType.Integer ? (uint)(long)row["desc"] : 0u;
                     bool avoid = row["avoid"]?.Type == JTokenType.Boolean && (bool)row["avoid"];
+                    int after = row["after"]?.Type == JTokenType.Integer ? (int)row["after"] : 0;
                     if (cardId <= 0) continue;
                     if (string.IsNullOrWhiteSpace(effectId))
                         effectId = !string.IsNullOrWhiteSpace(actionKind) ? actionKind.ToLowerInvariant()
@@ -162,6 +167,7 @@ namespace MistEra.Duels.Ocg
                         TargetId = targetId,
                         ActionKind = actionKind,
                         Description = desc,
+                        After = after,
                         Avoid = avoid
                     });
                 }
@@ -207,6 +213,7 @@ namespace MistEra.Duels.Ocg
                     if (h.TargetId != 0) row["targetId"] = h.TargetId;
                     if (!string.IsNullOrWhiteSpace(h.ActionKind)) row["actionKind"] = h.ActionKind;
                     if (h.Description != 0) row["desc"] = h.Description;
+                    if (h.After != 0) row["after"] = h.After;
                     if (h.Avoid) row["avoid"] = true;
                     hints.Add(row);
                 }
@@ -252,9 +259,8 @@ namespace MistEra.Duels.Ocg
         public const double RequirementWeight = 95.0;
         public const double CompleteBonusBase = 140.0;
         public const double CompleteBonusPerReq = 70.0;
-        public const double PlacementBonus = 18.0;
+        public const double PlacementBonus = 40.0;      // optional pieces: worth playing on for once the board stands
         public const double IntermediateShaping = 24.0;
-        public const double ActionHintWeight = 55.0;
         public const double AvoidHintPenalty = -220.0;
 
         public static OcgGoalEvaluation Evaluate(OcgBoard board, int corePlayer, IReadOnlyList<OcgGoal> goals)
@@ -432,92 +438,204 @@ namespace MistEra.Duels.Ocg
             }
         }
 
-        // Returns a search bonus when a candidate reply matches an active goal's ActionHint.
-        public static double ActionHintBonus(OcgPrompt prompt, OcgReply reply, IReadOnlyList<OcgGoal> goals)
+        // Hints guide the search and nothing else: every hint counts once per line, so a long combo that keeps meeting
+        // them stays ahead of the beam while its board is still in pieces. `done` holds one bit per hint met so far
+        // for each goal (null: none); the result is a new array when something was added. Goals without hints use
+        // their required cards instead. `penalty` is the cost of hints to avoid, which does count for the result.
+        // `early`: the reply is hinted, but only for later in the combo.
+        public static ulong[] MeetHints(OcgPrompt prompt, OcgReply reply, IReadOnlyList<OcgGoal> goals, ulong[] done, out double penalty, out bool early)
         {
-            if (goals == null || goals.Count == 0 || prompt == null) return 0.0;
-            uint cardCode = 0;
-            uint desc = 0;
-            string kind = null;
-            uint targetCode = 0;
+            penalty = 0.0;
+            early = false;
+            if (goals == null || goals.Count == 0 || !Describe(prompt, reply, out string kind, out uint card, out uint target, out uint desc)) return done;
+            ulong[] next = done;
+            for (int g = 0; g < goals.Count; g++)
+            {
+                var goal = goals[g];
+                if (goal == null || !goal.Active) continue;
+                ulong had = done != null ? done[g] : 0, now = had;
+                if (goal.Hints.Count == 0)
+                {
+                    for (int i = 0; i < goal.Requirements.Count && i < 64; i++)
+                    {
+                        var req = goal.Requirements[i];
+                        if (!req.Opponent && req.CardId > 0 && (uint)req.CardId == (kind == "Select" ? target : card)) now |= 1UL << i;
+                    }
+                }
+                for (int i = 0; i < goal.Hints.Count && i < 64; i++)
+                {
+                    var h = goal.Hints[i];
+                    if (kind == "Select")
+                    {
+                        if (h.TargetId <= 0 || (uint)h.TargetId != target || h.IsMaterial) continue;
+                    }
+                    else
+                    {
+                        if ((uint)h.CardId != card || string.Equals(h.ActionKind, "Select", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (h.Description != 0 && desc != h.Description) continue;
+                        if (!string.IsNullOrEmpty(h.ActionKind) && !string.Equals(h.ActionKind, kind, StringComparison.OrdinalIgnoreCase)) continue;
+                    }
+                    if (h.Avoid) { penalty = AvoidHintPenalty; continue; }
+                    if (h.After > 0 && !Met(goal, had, h.After)) { early = true; continue; }
+                    now |= 1UL << i;
+                }
+                if (now == had) continue;
+                if (ReferenceEquals(next, done)) next = done != null ? (ulong[])done.Clone() : new ulong[goals.Count];
+                next[g] = now;
+            }
+            if (!ReferenceEquals(next, done)) early = false;
+            return next;
+        }
 
+        public const double WastedPiecePenalty = -90.0;
+
+        // Judges the materials of an Extra Deck Summon, `steps` being the Summon and the picks that follow it.
+        // Cards that belong on an endboard are end pieces: using one up costs points (returned), unless a Material hint
+        // asks for it. `wrong`: an end piece was used, or a goal names materials for this Summon and none was taken.
+        public static double MeetMaterials(List<OcgBeamSearch.Step> steps, IReadOnlyList<OcgGoal> goals, OcgPrompt prompt, ref ulong[] done, out bool wrong)
+        {
+            wrong = false;
+            if (goals == null || goals.Count == 0 || steps.Count < 2 || steps[0].Reply.IsBytes || (steps[0].Reply.Value & 0xffff) != 1) return 0.0;
+            prompt.Parse(steps[0].Prompt, 0);
+            int index = steps[0].Reply.Value >> 16;
+            if (prompt.Kind != OcgPromptKind.IdleCommand || (uint)index >= prompt.SpSummonable.Count || prompt.SpSummonable[index].Location != OcgLocation.Extra) return 0.0;
+            int summoned = (int)prompt.SpSummonable[index].Code;
+            var used = new List<int>();
+            for (int s = 1; s < steps.Count; s++)
+            {
+                prompt.Parse(steps[s].Prompt, 0);
+                if (prompt.Kind != OcgPromptKind.SelectUnselect && prompt.Kind != OcgPromptKind.SelectCard && prompt.Kind != OcgPromptKind.SelectSum) break;
+                var reply = steps[s].Reply;
+                if (!reply.IsBytes) continue;
+                for (int i = 1 + (prompt.Kind == OcgPromptKind.SelectSum ? prompt.Selected.Count : 0); i < reply.Bytes.Length; i++)
+                    if (reply.Bytes[i] < prompt.Cards.Count) used.Add((int)prompt.Cards[reply.Bytes[i]].Card.Code);
+            }
+            if (used.Count == 0) return 0.0;
+
+            double penalty = 0.0;
+            ulong[] next = done;
+            for (int u = 0; u < used.Count; u++)
+            {
+                bool piece = false, wanted = false;
+                for (int g = 0; g < goals.Count; g++)
+                {
+                    var goal = goals[g];
+                    if (goal == null || !goal.Active) continue;
+                    piece |= IsPiece(goal.Requirements, used[u]) || IsPiece(goal.Placements, used[u]);
+                    for (int i = 0; i < goal.Hints.Count && i < 64; i++)
+                    {
+                        var h = goal.Hints[i];
+                        if (!h.IsMaterial || h.TargetId != summoned || h.CardId != used[u]) continue;
+                        wanted = true;
+                        if (next != null && (next[g] & (1UL << i)) != 0) continue;
+                        if (ReferenceEquals(next, done)) next = done != null ? (ulong[])done.Clone() : new ulong[goals.Count];
+                        next[g] |= 1UL << i;
+                    }
+                }
+                if (piece && !wanted) { penalty += WastedPiecePenalty; wrong = true; }
+            }
+            if (ReferenceEquals(next, done))
+                for (int g = 0; g < goals.Count && !wrong; g++)
+                    if (goals[g] != null && goals[g].Active)
+                        foreach (var h in goals[g].Hints) wrong |= h.IsMaterial && h.TargetId == summoned && !used.Contains(h.CardId);
+            done = next;
+            return penalty;
+        }
+
+        static bool IsPiece(List<OcgGoalRequirement> items, int card)
+        {
+            foreach (var item in items) if (!item.Opponent && item.Zone == OcgGoalZone.Monster && item.CardId == card) return true;
+            return false;
+        }
+
+        // Hints already behind us when a search starts in the middle of a combo: their card has left the hand and deck.
+        public static ulong[] HintsOnBoard(OcgBoard board, int player, IReadOnlyList<OcgGoal> goals)
+        {
+            if (goals == null || goals.Count == 0) return null;
+            var used = new HashSet<int>();
+            var p = board.Players[player];
+            foreach (var c in p.MZone) if (c != null) { used.Add((int)c.Code); foreach (uint m in c.Overlay) used.Add((int)m); }
+            foreach (var c in p.SZone) if (c != null) used.Add((int)c.Code);
+            foreach (var c in p.Grave) used.Add((int)c.Code);
+            foreach (var c in p.Removed) used.Add((int)c.Code);
+            if (used.Count == 0) return null;
+            var done = new ulong[goals.Count];
+            for (int g = 0; g < goals.Count; g++)
+            {
+                var goal = goals[g];
+                if (goal == null || !goal.Active) continue;
+                for (int i = 0; i < goal.Hints.Count && i < 64; i++)
+                {
+                    var h = goal.Hints[i];
+                    if (!h.Avoid && used.Contains(h.TargetId > 0 ? h.TargetId : h.CardId)) done[g] |= 1UL << i;
+                }
+            }
+            return done;
+        }
+
+        static bool Met(OcgGoal goal, ulong had, int cardId)
+        {
+            for (int i = 0; i < goal.Hints.Count && i < 64; i++)
+                if (goal.Hints[i].CardId == cardId && (had & (1UL << i)) != 0) return true;
+            return false;
+        }
+
+        // Search priority of a line: the hints met for the goal it is furthest along with.
+        public static int HintProgress(ulong[] done)
+        {
+            int best = 0;
+            if (done != null)
+                for (int g = 0; g < done.Length; g++)
+                {
+                    int count = 0;
+                    for (ulong bits = done[g]; bits != 0; bits &= bits - 1) count++;
+                    if (count > best) best = count;
+                }
+            return best;
+        }
+
+        // What a reply does, in the terms hints are written in: an action with a card, or a card picked for an effect.
+        static bool Describe(OcgPrompt prompt, OcgReply reply, out string kind, out uint card, out uint target, out uint desc)
+        {
+            kind = null;
+            card = target = desc = 0;
+            if (prompt == null) return false;
             if (prompt.Kind == OcgPromptKind.IdleCommand && !reply.IsBytes)
             {
-                int cmd = reply.Value & 0xffff;
-                int idx = reply.Value >> 16;
-                switch (cmd)
+                int index = reply.Value >> 16;
+                switch (reply.Value & 0xffff)
                 {
-                    case 0: if ((uint)idx < prompt.Summonable.Count) { cardCode = prompt.Summonable[idx].Code; kind = "Summon"; } break;
-                    case 1: if ((uint)idx < prompt.SpSummonable.Count) { cardCode = prompt.SpSummonable[idx].Code; kind = "SpSummon"; } break;
-                    case 3: if ((uint)idx < prompt.MSettable.Count) { cardCode = prompt.MSettable[idx].Code; kind = "Set"; } break;
-                    case 4: if ((uint)idx < prompt.SSettable.Count) { cardCode = prompt.SSettable[idx].Code; kind = "Set"; } break;
+                    case 0: if ((uint)index < prompt.Summonable.Count) { card = prompt.Summonable[index].Code; kind = "Summon"; } break;
+                    case 1: if ((uint)index < prompt.SpSummonable.Count) { card = prompt.SpSummonable[index].Code; kind = "SpSummon"; } break;
+                    case 3: if ((uint)index < prompt.MSettable.Count) { card = prompt.MSettable[index].Code; kind = "Set"; } break;
+                    case 4: if ((uint)index < prompt.SSettable.Count) { card = prompt.SSettable[index].Code; kind = "Set"; } break;
                     case 5:
-                        if ((uint)idx < prompt.Activatable.Count)
-                        {
-                            cardCode = prompt.Activatable[idx].Card.Code;
-                            desc = prompt.Activatable[idx].Description;
-                            kind = "Activate";
-                        }
+                        if ((uint)index >= prompt.Activatable.Count) break;
+                        card = prompt.Activatable[index].Card.Code;
+                        desc = prompt.Activatable[index].Description;
+                        kind = "Activate";
                         break;
                 }
             }
             else if (prompt.Kind == OcgPromptKind.SelectChain && !reply.IsBytes && reply.Value >= 0 && reply.Value < prompt.Activatable.Count)
             {
-                cardCode = prompt.Activatable[reply.Value].Card.Code;
+                card = prompt.Activatable[reply.Value].Card.Code;
                 desc = prompt.Activatable[reply.Value].Description;
                 kind = "Activate";
             }
-            else if (prompt.Kind == OcgPromptKind.SelectCard && reply.IsBytes && reply.Bytes != null && reply.Bytes.Length >= 2)
+            else if (prompt.Kind == OcgPromptKind.EffectYesNo && !reply.IsBytes && reply.Value != 0)
             {
-                int idx = reply.Bytes[1];
-                if ((uint)idx < prompt.Cards.Count)
-                {
-                    targetCode = prompt.Cards[idx].Card.Code;
-                    kind = "Select";
-                }
+                card = prompt.Card.Code;
+                desc = prompt.Description;
+                kind = "Activate";
             }
-
-            if (cardCode == 0 && targetCode == 0) return 0.0;
-            double best = 0.0;
-            bool matchedAny = false;
-            for (int g = 0; g < goals.Count; g++)
+            else if (prompt.Kind == OcgPromptKind.SelectCard && reply.IsBytes && reply.Bytes.Length >= 2 && reply.Bytes[1] < prompt.Cards.Count)
             {
-                var goal = goals[g];
-                if (goal == null || !goal.Active) continue;
-                // Automatic direct-goal bonus: summoning/activating/setting/searching any card in Requirements
-                // gets strong search priority even with zero explicit actionHints!
-                for (int r = 0; r < goal.Requirements.Count; r++)
-                {
-                    var req = goal.Requirements[r];
-                    if (req.Opponent) continue;
-                    if (cardCode != 0 && cardCode == (uint)req.CardId && (kind == "SpSummon" || kind == "Summon" || kind == "Activate" || kind == "Set"))
-                    {
-                        double direct = ActionHintWeight * 1.4;
-                        if (!matchedAny || direct > best) { best = direct; matchedAny = true; }
-                    }
-                    else if (kind == "Select" && targetCode != 0 && targetCode == (uint)req.CardId)
-                    {
-                        double direct = ActionHintWeight * 0.8;
-                        if (!matchedAny || direct > best) { best = direct; matchedAny = true; }
-                    }
-                }
-                for (int i = 0; i < goal.Hints.Count; i++)
-                {
-                    var h = goal.Hints[i];
-                    if (kind == "Select" && h.TargetId > 0 && targetCode == (uint)h.TargetId)
-                    {
-                        double w = h.Avoid ? AvoidHintPenalty : ActionHintWeight * 0.75;
-                        if (!matchedAny || (h.Avoid ? w < best : w > best)) { best = w; matchedAny = true; }
-                        continue;
-                    }
-                    if (cardCode == 0 || cardCode != (uint)h.CardId) continue;
-                    if (h.Description != 0 && desc != h.Description) continue;
-                    if (!string.IsNullOrEmpty(h.ActionKind) && !string.Equals(h.ActionKind, kind, StringComparison.OrdinalIgnoreCase)) continue;
-                    double hw = h.Avoid ? AvoidHintPenalty : ActionHintWeight;
-                    if (!matchedAny || (h.Avoid ? hw < best : hw > best)) { best = hw; matchedAny = true; }
-                }
+                target = prompt.Cards[reply.Bytes[1]].Card.Code;
+                kind = "Select";
             }
-            return matchedAny ? best : 0.0;
+            return card != 0 || target != 0;
         }
+
     }
 }

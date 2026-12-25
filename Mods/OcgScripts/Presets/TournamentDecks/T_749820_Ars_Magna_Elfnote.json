@@ -12,7 +12,7 @@
   "goals": [
     {
       "name": "Medicurius + Photon Lord + Citrinitas + Rhapsodia",
-      "active": true,
+      "active": false,
       "mirror": true,
       "requirements": [
         {
@@ -92,7 +92,7 @@
     },
     {
       "name": "Medicurius + Infinity + Citrinitas (Ars Magna Line)",
-      "active": true,
+      "active": false,
       "mirror": true,
       "requirements": [
         {

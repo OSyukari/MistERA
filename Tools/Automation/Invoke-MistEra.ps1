@@ -122,7 +122,7 @@ if ($Era05Rewrites) {
         'OcgDotAlcChecks','OcgClimaxMagicChecks',
         'OcgGrayLoveDollChecks','OcgParasiteChecks','OcgYouChecks',
         'OcgWombPrisonChecks','OcgHornytrickChecks','OcgFallenNekrozChecks',
-        'OcgGroomRitualBeastChecks',
+        'OcgGroomRitualBeastChecks','OcgNonEraChecks',
         'OcgAnusphereChecks','OcgAnusphereTailChecks','OcgNegustarChecks','OcgRogueChecks'
     $rewriteFilter = '^(' + ($rewriteSuites -join '|') + ')\..+$'
 }

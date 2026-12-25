@@ -542,9 +542,38 @@ namespace MistEra.Duels.Ocg
 
         public bool PlanPending => planTask != null && !planTask.IsCompleted;
 
+        int planLog, pendingPlanLog;            // Log.Count when the plan was made
+
+        // A combo is longer than one search can see. At every main decision the bot takes a short second look from
+        // where it is now and changes its mind only for something clearly better.
+        public long RethinkTimeMs = 1000;
+        const double ClearlyBetter = 30;
+        int rethoughtAt = -1;                   // Replies.Count at the last look
+        bool RethinkDue => plan != null && plan.Score < 1e6 && planPos > 0 && rethoughtAt != Replies.Count &&
+            (Prompt.Kind == OcgPromptKind.IdleCommand || Prompt.Kind == OcgPromptKind.BattleCommand);
+
+        void Adopt(OcgTurnPlan made, int log)
+        {
+            if (made != null) PlansMade++;
+            if (PlanMatches() || PlanRemaps(out _, out _))
+                if (made == null || made.Score < plan.Score + ClearlyBetter) return;
+            plan = made;
+            planPos = 0;
+            planLog = log;
+        }
+
+        // A plan expects the opponent to let everything through. Once they have activated something it is out of date.
+        bool PlanStale()
+        {
+            if (plan == null) return true;
+            for (int i = planLog; i < Log.Count; i++)
+                if (Log[i].Kind == OcgMsg.Chaining && Log[i].Seat >= 0 && Log[i].Seat != PromptSeat) return true;
+            return false;
+        }
+
         bool PlanMatches()
         {
-            if (plan == null || planPos >= plan.Replies.Count) return false;
+            if (PlanStale() || planPos >= plan.Replies.Count) return false;
             var expected = plan.Prompts[planPos];
             if (expected.Length != promptBytes.Length) return false;
             for (int i = 0; i < expected.Length; i++) if (expected[i] != promptBytes[i]) return false;
@@ -556,13 +585,16 @@ namespace MistEra.Duels.Ocg
         public void BeginPlanning()
         {
             if (!BotTurn || Level[PromptSeat] != OcgBotLevel.Medium) return;
-            if (planTask != null || PlanMatches() || PlanRemaps(out _)) return;
-            if (OcgPlanner.Options(Prompt, actionsThisTurn).Count <= 1) return;     // answered without a plan
+            if (planTask != null) return;
+            bool planned = PlanMatches() || PlanRemaps(out _, out _);
+            if (planned ? !RethinkDue : OcgPlanner.Options(Prompt, actionsThisTurn).Count <= 1) return;     // answered without a search
+            rethoughtAt = Replies.Count;
             var save = CreateSave();
             var codes = new List<uint>(announceCodes);
-            long limit = PlanTimeMs;
+            long limit = planned ? RethinkTimeMs : PlanTimeMs;
             var goals = SeatGoals[PromptSeat].Count > 0 ? new List<OcgGoal>(SeatGoals[PromptSeat]) : null;
             var search = new OcgTurnSearch { Width = TurnSearch.Width, NodeBudget = TurnSearch.NodeBudget, MaxDepth = TurnSearch.MaxDepth, MaxVariants = TurnSearch.MaxVariants, Goals = goals };
+            pendingPlanLog = Log.Count;
             planTask = System.Threading.Tasks.Task.Run(() => search.Search(save, codes, limit));
         }
 
@@ -573,20 +605,26 @@ namespace MistEra.Duels.Ocg
             {
                 var task = planTask;
                 planTask = null;
-                try { plan = task.Result; } catch { plan = null; }
-                planPos = 0;
-                if (plan != null) PlansMade++;
+                OcgTurnPlan made = null;
+                try { made = task.Result; } catch { }
+                Adopt(made, pendingPlanLog);
+            }
+            else if (RethinkDue && (PlanMatches() || PlanRemaps(out _, out _)))
+            {
+                rethoughtAt = Replies.Count;
+                TurnSearch.Goals = SeatGoals[PromptSeat].Count > 0 ? SeatGoals[PromptSeat] : null;
+                Adopt(TurnSearch.Search(CreateSave(), announceCodes, RethinkTimeMs), Log.Count);
             }
             if (PlanMatches())
             {
                 reply = plan.Replies[planPos++];
                 return true;
             }
-            // Plans come from a masked copy: card selections there list the same cards in a different order (own deck
-            // shuffled). Follow the planned pick by card code; anything else that differs means the plan is stale.
-            if (PlanRemaps(out reply))
+            // Plans come from a masked copy: hand and card lists there have another order (own deck shuffled). Follow the
+            // planned move by what it is; when it is no longer there, the plan is out of date.
+            if (PlanRemaps(out reply, out int next))
             {
-                planPos++;
+                planPos = next;
                 return true;
             }
             // Do not pay for a full TurnSearch replan on trivial / non-branching prompts (SelectPlace, SelectUnselect, etc.):
@@ -601,6 +639,7 @@ namespace MistEra.Duels.Ocg
             TurnSearch.Goals = SeatGoals[PromptSeat].Count > 0 ? SeatGoals[PromptSeat] : null;
             plan = TurnSearch.Search(CreateSave(), announceCodes, ReplanTimeMs);
             planPos = 0;
+            planLog = Log.Count;
             if (plan != null) PlansMade++;
             if (!PlanMatches()) return false;
             reply = plan.Replies[planPos++];
@@ -609,11 +648,135 @@ namespace MistEra.Duels.Ocg
 
         readonly OcgPrompt plannedPrompt = new OcgPrompt();
 
-        // The plan's next pick, found by card code in the prompt the duel really shows.
-        bool PlanRemaps(out OcgReply reply)
+        // The plan's next move, found in the prompt the duel really shows; `next` is the plan position after it.
+        // Response windows come and go with the cards in hand: windows the plan does not know are passed, windows it
+        // passed that do not open are skipped.
+        bool PlanRemaps(out OcgReply reply, out int next)
         {
             reply = default;
-            return plan != null && planPos < plan.Replies.Count && TryRemapPick(plan.Prompts[planPos], plan.Replies[planPos], out reply);
+            next = planPos;
+            if (PlanStale()) return false;
+            for (; next < plan.Replies.Count; next++)
+            {
+                if (TryRemap(plan.Prompts[next], plan.Replies[next], out reply)) { next++; return true; }
+                if (plannedPrompt.Kind == Prompt.Kind) return false;
+                bool passed = plannedPrompt.Kind == OcgPromptKind.SelectChain && !plan.Replies[next].IsBytes && plan.Replies[next].Value < 0;
+                if (!passed) break;
+            }
+            if (next >= plan.Replies.Count || Prompt.Kind != OcgPromptKind.SelectChain) return false;
+            foreach (var a in Prompt.Activatable) if (a.Forced) return false;
+            next = planPos;
+            reply = Prompt.Pass();
+            return true;
+        }
+
+        bool TryRemap(byte[] plannedBytes, OcgReply planned, out OcgReply reply)
+        {
+            reply = default;
+            if (!plannedPrompt.Parse(plannedBytes, 0) || plannedPrompt.Kind != Prompt.Kind || plannedPrompt.Player != Prompt.Player) return false;
+            int index;
+            switch (Prompt.Kind)
+            {
+                case OcgPromptKind.IdleCommand:
+                {
+                    index = planned.Value >> 16;
+                    int found;
+                    switch (planned.Value & 0xffff)
+                    {
+                        case 0: found = Find(plannedPrompt.Summonable, index, Prompt.Summonable); if (found >= 0) reply = Prompt.Summon(found); return found >= 0;
+                        case 1: found = Find(plannedPrompt.SpSummonable, index, Prompt.SpSummonable); if (found >= 0) reply = Prompt.SpSummon(found); return found >= 0;
+                        case 2: found = Find(plannedPrompt.Repositionable, index, Prompt.Repositionable); if (found >= 0) reply = Prompt.Reposition(found); return found >= 0;
+                        case 3: found = Find(plannedPrompt.MSettable, index, Prompt.MSettable); if (found >= 0) reply = Prompt.SetMonster(found); return found >= 0;
+                        case 4: found = Find(plannedPrompt.SSettable, index, Prompt.SSettable); if (found >= 0) reply = Prompt.SetSpellTrap(found); return found >= 0;
+                        case 5: found = Find(plannedPrompt.Activatable, index, Prompt.Activatable); if (found >= 0) reply = Prompt.Activate(found); return found >= 0;
+                        case 6: reply = planned; return Prompt.CanBattlePhase;
+                        case 7: reply = planned; return Prompt.CanEndPhase;
+                    }
+                    return false;
+                }
+                case OcgPromptKind.BattleCommand:
+                {
+                    index = planned.Value >> 16;
+                    int found;
+                    switch (planned.Value & 0xffff)
+                    {
+                        case 0: found = Find(plannedPrompt.Activatable, index, Prompt.Activatable); if (found >= 0) reply = Prompt.Activate(found); return found >= 0;
+                        case 1: found = Find(plannedPrompt.Attackers, index, Prompt.Attackers); if (found >= 0) reply = Prompt.Attack(found); return found >= 0;
+                        case 2: reply = planned; return Prompt.CanMain2;
+                        case 3: reply = planned; return Prompt.CanEndPhase;
+                    }
+                    return false;
+                }
+                case OcgPromptKind.SelectChain:
+                    if (planned.Value < 0)
+                    {
+                        foreach (var a in Prompt.Activatable) if (a.Forced) return false;
+                        reply = Prompt.Pass();
+                        return true;
+                    }
+                    index = Find(plannedPrompt.Activatable, planned.Value, Prompt.Activatable);
+                    if (index >= 0) reply = Prompt.Chain(index);
+                    return index >= 0;
+                case OcgPromptKind.EffectYesNo:
+                case OcgPromptKind.YesNo:
+                    reply = planned;
+                    return plannedPrompt.Description == Prompt.Description && plannedPrompt.Card.Code == Prompt.Card.Code;
+                case OcgPromptKind.Option:
+                    if (plannedPrompt.Values.Count != Prompt.Values.Count) return false;
+                    for (int i = 0; i < Prompt.Values.Count; i++) if (plannedPrompt.Values[i] != Prompt.Values[i]) return false;
+                    reply = planned;
+                    return true;
+                case OcgPromptKind.SelectPosition:
+                    reply = planned;
+                    return plannedPrompt.Card.Code == Prompt.Card.Code && (Prompt.Mask & (uint)planned.Value) != 0;
+                case OcgPromptKind.SelectPlace:
+                case OcgPromptKind.SelectDisfield:
+                    reply = planned;
+                    return plannedPrompt.Count == Prompt.Count && PlacesFree(planned);
+            }
+            return TryRemapPick(plannedBytes, planned, out reply);
+        }
+
+        bool PlacesFree(OcgReply planned)
+        {
+            if (!planned.IsBytes) return false;
+            var free = new List<OcgPlace>();
+            Prompt.AvailablePlaces(free);
+            for (int i = 0; i + 2 < planned.Bytes.Length; i += 3)
+            {
+                bool found = false;
+                foreach (var p in free) found |= p.Player == planned.Bytes[i] && p.Location == planned.Bytes[i + 1] && p.Sequence == planned.Bytes[i + 2];
+                if (!found) return false;
+            }
+            return true;
+        }
+
+        static int Find(List<OcgCardRef> planned, int index, List<OcgCardRef> real)
+        {
+            if ((uint)index >= planned.Count) return -1;
+            var wanted = planned[index];
+            int found = -1;
+            for (int i = 0; i < real.Count; i++)
+            {
+                if (real[i].Code != wanted.Code || real[i].Location != wanted.Location) continue;
+                if (real[i].Sequence == wanted.Sequence) return i;
+                if (found < 0) found = i;
+            }
+            return found;
+        }
+
+        static int Find(List<OcgActivation> planned, int index, List<OcgActivation> real)
+        {
+            if ((uint)index >= planned.Count) return -1;
+            var wanted = planned[index];
+            int found = -1;
+            for (int i = 0; i < real.Count; i++)
+            {
+                if (real[i].Card.Code != wanted.Card.Code || real[i].Card.Location != wanted.Card.Location || real[i].Description != wanted.Description) continue;
+                if (real[i].Card.Sequence == wanted.Card.Sequence) return i;
+                if (found < 0) found = i;
+            }
+            return found;
         }
 
         bool TryRemapPick(byte[] plannedBytes, OcgReply planned, out OcgReply reply)

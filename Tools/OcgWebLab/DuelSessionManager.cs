@@ -1072,7 +1072,7 @@ namespace OcgWebLab
                 new[] { d0.Key, d1.Key },
                 new[] { d0.Name, d1.Name },
                 new[] { mode0, mode1 },
-                new[] { d0.Goals, d1.Goals },
+                new[] { d0.BotGoals(), d1.BotGoals() },
                 catalog,
                 startPaused);
 
@@ -1119,7 +1119,7 @@ namespace OcgWebLab
             var newHost = new OcgDuelHost(seed, mains, extras, firstSeat, false, false, lp: lp, startHand: 5, drawCount: 1, dark: dark, startHands: startHands, topCards: topCards);
             newHost.Step();
 
-            session.Rematch(newHost, new[] { d0.Key, d1.Key }, new[] { d0.Name, d1.Name }, new[] { d0.Goals, d1.Goals }, pausedOverride);
+            session.Rematch(newHost, new[] { d0.Key, d1.Key }, new[] { d0.Name, d1.Name }, new[] { d0.BotGoals(), d1.BotGoals() }, pausedOverride);
             return session;
         }
     }

@@ -267,7 +267,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     // Starts a core duel against a raw tournament deck (seat 1) operated by the BOT, displaying its player name.
     private System.Func<OcgDuelHost> PrepareTournamentHost(DuelDecks.Entry first, uint[] oppMain, uint[] oppExtra,
-        string opponentName, bool practice, bool dark, Character_Trainable opponent)
+        string opponentGoals, string opponentName, bool practice, bool dark, Character_Trainable opponent)
     {
         if (first == null || oppMain == null || oppMain.Length == 0 || !EnsureOcgLibrary()) return null;
         var main0 = new List<uint>();
@@ -297,7 +297,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var extras = new[] { extra0.ToArray(), (uint[])oppExtra.Clone() };
         int firstSeat = firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
         return CaptureOcgHost(mains, extras, allCodes, art, firstSeat, practice, dark, opponent,
-            null, opponentName, null, 0, first.json, null);
+            null, opponentName, null, 0, first.json, opponentGoals);
     }
 
     // Snapshot campaign data and Unity RNG on the main thread. Only the private
@@ -315,6 +315,10 @@ public abstract partial class scr_Menu_DuelCanvas
         int opponentId = opponent?.RefID ?? -1;
         string firstModule = deckChoice[0];
         var level = openingHand != null ? OcgBotLevel.Passive : practice ? PracticeBotLevel : OcgBotLevel.Medium;
+        // Endboards the bot's deck shares with others that run the same cards.
+        var sharedGoals = new List<OcgGoal>();
+        OcgEndboards.AddFor(OcgEndboards.Load(TournamentDecks.ResolveDirectories("Endboards"),
+            (file, ex) => Debug.LogWarning($"Cannot read endboards {file}: {ex.Message}")), mains[1], extras[1], sharedGoals);
         return () =>
         {
             var host = new OcgDuelHost(seed, mains, extras, firstSeat, false, true,
@@ -330,6 +334,7 @@ public abstract partial class scr_Menu_DuelCanvas
             host.Level[1] = level;
             LoadSeatGoals(host.SeatGoals[0], firstDeckJson);
             LoadSeatGoals(host.SeatGoals[1], secondDeckJson);
+            host.SeatGoals[1].AddRange(sharedGoals);
             return host;
         };
     }

@@ -26,6 +26,7 @@ namespace MistEra.Duels.Ocg
             if (options.Count <= 1) return options.Count == 1 ? options[0] : simple;
 
             int me = prompt.Player;
+            ownTurn = duel.TurnPlayer == me;
             // Previews run on a masked copy of the moment (fog of war); the real state is restored at the end.
             var real = duel.SaveState();
             duel.MaskHidden(me, (uint)(duel.Turn * 7919 + options.Count + duel.SnapshotSize));
@@ -136,6 +137,8 @@ namespace MistEra.Duels.Ocg
                             ulong key = ((ulong)c.Location << 32) | c.Code;
                             if (seen.Add(key)) o.Add(p.Select(new[] { i }));
                         }
+                        // Effects that ask for a card on the field first only offer the Graveyard once that is declined.
+                        if (p.Cancelable && o.Count > 0) o.Add(p.Cancel());
                     }
                     break;
                 case OcgPromptKind.StageAsk:
@@ -222,15 +225,16 @@ namespace MistEra.Duels.Ocg
             return false;
         }
 
-        double Score(OcgDuel duel, int me) => Score(duel, me, board);
-
         // Board score from `me`'s side: LP difference, field presence (ATK-weighted), backrow, hand, Extra Deck plays.
-        internal static double Score(OcgDuel duel, int me, OcgBoard board) =>
-            EvaluateBoard(duel, me, board, null, 0.0, out _).Total;
+        double Score(OcgDuel duel, int me) => EvaluateBoard(duel, me, board, null, 0.0, out _, ownTurn).Total;
+        bool ownTurn;
 
         public static OcgScoreBreakdown EvaluateBoard(OcgDuel duel, int me, OcgBoard board,
-            IReadOnlyList<OcgGoal> goals, double hintBonus, out OcgGoalEvaluation goalEval)
+            IReadOnlyList<OcgGoal> goals, double hintBonus, out OcgGoalEvaluation goalEval, bool ownTurn = false, int attackers = -1)
         {
+            // `attackers`: during our Battle Phase, the monster zones (bits) that can still attack.
+            // `ownTurn`: the board is the result of our own turn, so hand traps still in hand are part of it. On the
+            // opponent's turn they are there to be used.
             goalEval = null;
             board.Read(duel);
             var a = board.Players[me];
@@ -243,17 +247,28 @@ namespace MistEra.Duels.Ocg
             var oppThreat = Threats(duel, b, 1 - me, me);
             // Attackers on the board count for the damage they can still deal this turn. The first turn has no battle.
             bool winning = false;
-            if (duel.TurnPlayer == me && duel.Turn > 1 && duel.Phase <= 0x4)
+            if (duel.TurnPlayer == me && duel.Turn > 1 && (duel.Phase <= 0x4 || attackers >= 0))
             {
+                if (attackers >= 0)
+                    for (int i = 0; i < a.MZone.Length; i++) ownThreat[i].CannotAttack |= (attackers & (1 << i)) == 0;
                 int damage = OcgThreat.BattleDamage(a, b, ownThreat, oppThreat);
+                bd.Damage = damage;
                 winning = damage >= b.LP;
-                bd.Battle = Math.Min(damage, b.LP) * 0.045 + (winning ? 300 : 0);
+                bd.Battle = Math.Min(damage, b.LP) * DamageValue + (winning ? 300 : 0);
             }
-            bd.OwnField = Field(a, ownThreat);
-            bd.OppField = OcgThreat.Available ? -OpposingField(b, oppThreat, winning) : -Field(b, oppThreat) * 1.45;
+            bd.OwnField = Field(a, ownThreat) + Away(a);
+            bd.OppField = (OcgThreat.Available ? -OpposingField(b, oppThreat, winning) : -Field(b, oppThreat) * 1.45) - (winning ? 0 : Away(b));
             bd.OwnHand = a.HandCount * 12;
             for (int i = 0; i < a.Hand.Count; i++)
-                if (OcgThreat.Of(duel, me, a.Hand[i], i, me).Now >= 30) bd.OwnHand += 8;      // hand traps
+            {
+                double now = OcgThreat.Of(duel, me, a.Hand[i], i, me).Now;
+                if (now < 25) continue;
+                bool copy = false;      // usually once per turn: a second copy adds little
+                for (int j = 0; j < i && !copy; j++) copy = a.Hand[j].Code == a.Hand[i].Code;
+                double worth = !ownTurn ? 8 : copy ? now * 0.2 : now * 0.9;
+                bd.OwnHand += worth;
+                bd.HandTraps += worth;
+            }
             bd.OppHand = -b.HandCount * 4;
             bd.OwnGrave = a.GraveCount * 1.0;
             if (goals != null && goals.Count > 0)
@@ -450,7 +465,7 @@ namespace MistEra.Duels.Ocg
             return true;
         }
 
-        static double MaterialKeepCost(uint code, IReadOnlyList<OcgGoal> goals)
+        internal static double MaterialKeepCost(uint code, IReadOnlyList<OcgGoal> goals)
         {
             double cost = StaticDisruptionValue(code);
             if (OcgLibrary.TryGetCard(code, out var row))
@@ -471,6 +486,12 @@ namespace MistEra.Duels.Ocg
                         if (!req.Opponent && req.Zone == OcgGoalZone.Monster && req.CardId == (int)code)
                             cost += 60.0;
                     }
+                    for (int r = 0; r < goal.Placements.Count; r++)
+                        if (!goal.Placements[r].Opponent && goal.Placements[r].Zone == OcgGoalZone.Monster && goal.Placements[r].CardId == (int)code)
+                            cost += 60.0;
+                    // Stepping stones are there to be used up.
+                    for (int h = 0; h < goal.Hints.Count; h++)
+                        if (goal.Hints[h].IsMaterial && goal.Hints[h].CardId == (int)code) { cost -= 60.0; break; }
                 }
             }
             return cost;
@@ -489,6 +510,20 @@ namespace MistEra.Duels.Ocg
 
         // What the opponent's cards can do to us. Effects for their own turn, and attackers, only matter if we do not
         // win this turn. Unknown set cards count as possible traps.
+        internal const double DamageValue = 0.045;       // per point of battle damage
+
+        // Cards banished only for a while (A Bao A Qu, S:P Little Knight) are back at the End Phase: they are not lost,
+        // and an effect that sends its own monster away like that costs next to nothing.
+        static double Away(OcgPlayerBoard p)
+        {
+            const uint Temporary = 0x4, ExtraTypes = 0x40 | 0x2000 | 0x800000 | 0x4000000;
+            double s = 0;
+            foreach (var c in p.Removed)
+                if ((c.Reason & Temporary) != 0 && (c.Type & 1) != 0)
+                    s += 26 + Math.Max(0, c.BaseAttack) / 80.0 + ((c.Type & ExtraTypes) != 0 ? 16 : 0) + StaticDisruptionValue(c.Code);
+            return s;
+        }
+
         static double OpposingField(OcgPlayerBoard p, OcgThreat.Value[] threats, bool winning)
         {
             double s = 0;

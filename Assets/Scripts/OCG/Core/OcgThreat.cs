@@ -16,7 +16,9 @@ namespace MistEra.Duels.Ocg
         const ulong Removes = 0x1 | 0x4 | 0x8 | 0x10 | 0x20 | 0x2000;       // destroy, banish, hand, deck, grave, control
         const ulong Position = 0x1000;
 
-        const double NegateValue = 40, RemoveValue = 30, LockValue = 35, PositionValue = 12, QuickValue = 6, LaterValue = 8;
+        const double NegateValue = 40, RemoveValue = 30, LockValue = 35, PositionValue = 12, QuickValue = 6, LaterValue = 8, HandTrapValue = 28;
+        const double ChoiceValue = 20;      // one of several things (A Bao A Qu: destroy, or revive a monster)
+        const double QuickSummonValue = 18;// brings something out on the opponent's turn (Purification Power Patron into S:P)
         const double SecondUse = 0.35;      // further effects of a card that already counts
 
         public struct Value
@@ -70,8 +72,16 @@ namespace MistEra.Duels.Ocg
                     if ((e.Type & TypeOwnTurn) != 0) later += LaterValue;
                     continue;
                 }
-                double worth = (e.Category & Negates) != 0 ? NegateValue : (e.Category & Removes) != 0 ? RemoveValue
-                    : (e.Category & Position) != 0 ? PositionValue : QuickValue;
+                // Adding a card from the Deck is a search, not a return to the hand.
+                ulong removes = (e.Category & 0x20000) != 0 ? Removes & ~0x8UL : Removes;
+                double worth = (e.Category & Negates) != 0 ? NegateValue : (e.Category & removes) != 0 ? RemoveValue
+                    : (e.Category & Position) != 0 ? PositionValue
+                    : onField && (e.Category & 0x200) != 0 ? QuickSummonValue
+                    // No category: the effect offers a choice and only shows what it does once activated.
+                    : onField && !set && e.Category == 0 ? ChoiceValue : QuickValue;
+                // Hand traps that tax or lock the opponent (draws for their Summons, no more searches) have no category
+                // of their own: a quick effect of a monster in the hand that summons nothing is one.
+                if (card.Location == OcgLocation.Hand && (e.Category & 0x200) == 0) worth = Math.Max(worth, HandTrapValue);
                 if (spent && (!renews || e.NoTurnReset || e.PerDuel))
                 {
                     if (!e.NoTurnReset && !e.PerDuel) later += LaterValue;      // back next turn
@@ -93,6 +103,27 @@ namespace MistEra.Duels.Ocg
             value.Now = best + Math.Min(rest * SecondUse, 25);
             value.Later = Math.Min(later, 2 * LaterValue);
             return value;
+        }
+
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> strikes =
+            new System.Collections.Concurrent.ConcurrentDictionary<uint, bool>();
+
+        // True for monsters that remove or negate something once, when they are Summoned (S:P Little Knight). With nothing
+        // to hit that effect is wasted, so such a card is worth more in the Extra Deck until there is.
+        public static bool StrikesOnArrival(OcgDuel duel, int player, OcgCardInfo card, int sequence)
+        {
+            if (strikes.TryGetValue(card.Code, out bool known)) return known;
+            var list = effects ??= new List<OcgEffectInfo>();
+            if (!OcgInspection.Card(duel, player, card.Location, sequence, list, player)) return false;
+            bool found = false;
+            for (int i = 0; i < list.Count && !found; i++)
+            {
+                var e = list[i];
+                found = e.Action && (e.Type & 0x1) != 0 && (e.Type & (0x80 | 0x200)) != 0 && (e.Code == 1100 || e.Code == 1102) &&
+                    (e.Category & (0x1 | 0x4 | 0x2000 | 0x4000)) != 0 && (e.Category & 0x20000) == 0;
+            }
+            strikes[card.Code] = found;
+            return found;
         }
 
         // Effects that stop the other player from doing something this turn.

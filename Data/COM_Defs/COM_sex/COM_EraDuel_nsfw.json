@@ -2704,6 +2704,69 @@
           "restrained",
           "portrait_lower"
         ]
+      },
+      {
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_squat",
+        "action": 29,
+        "channels": "",
+        "toy": "",
+        "insertions": "",
+        "strength": 1.0,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_squat_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "eraduel",
+          "norepeat",
+          "no_masturbation"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_squat_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "portrait_stand"
+        ]
       }
     ]
   },
@@ -2753,7 +2816,8 @@
         "ed_birth_obj_goblin": "哥布林幼崽",
         "com_sex_eraduel_tentacle_seedbed_name": "苗床捕缚",
         "com_sex_eraduel_vore_sacrifice_name": "丸吞捕食",
-        "com_sex_eraduel_paired_vore_sacrifice_name": "丸吞捕食"
+        "com_sex_eraduel_paired_vore_sacrifice_name": "丸吞捕食",
+        "com_sex_eraduel_squat_name": "深蹲特训"
       },
       "en-us": {
         "eraduel_toy_probe": "Stimulator",
@@ -2799,7 +2863,8 @@
         "ed_birth_obj_goblin": "Goblin spawn",
         "com_sex_eraduel_tentacle_seedbed_name": "Seedbed captivity",
         "com_sex_eraduel_vore_sacrifice_name": "Swallowed whole",
-        "com_sex_eraduel_paired_vore_sacrifice_name": "Swallowed whole"
+        "com_sex_eraduel_paired_vore_sacrifice_name": "Swallowed whole",
+        "com_sex_eraduel_squat_name": "Squat training"
       }
     }
   }

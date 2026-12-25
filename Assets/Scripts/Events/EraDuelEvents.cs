@@ -644,6 +644,20 @@ public static class EraDuelEvents
         }
         if (card == 79736)
             return trigger == "feast_female" ? Defined("duelTargets") : Defined("duelOwner");
+        if (card is 24070 or 24071 or 24072 or 52004 or 52005 or 52113 or 52114
+            or 27100 or 27106 or 32407 or 33005 or 35252 or 36102 or 120021 or 120023)
+            return Defined("duelTargets");
+        if (card is 28060 or 28061)
+            return trigger == "torture_opponent" ? Defined("duelOpponent") : Defined("duelTargets");
+        if (card is 28062 or 28063)
+            return Defined("duelOpponent");
+        if (card is 51651 or 51652)
+            return trigger switch
+            {
+                "squat_owner" => Defined("duelOwner"),
+                "squat_opponent" => Defined("duelOpponent"),
+                _ => Defined("duelTargets")
+            };
         if (card == 179813) return Defined("duelTargets");
         bool NonMale(string key) => MistEra.Duels.EraDuelRoster.ExactGender(Single(key)) is "Female" or "Futanari";
         if (card == 79884) return Defined("duelOpponent") && (trigger != "room" || Has("duelOpponent", "anus"));

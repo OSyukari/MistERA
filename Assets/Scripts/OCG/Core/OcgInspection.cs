@@ -72,6 +72,14 @@ namespace MistEra.Duels.Ocg
         internal static bool Locks(OcgDuel duel, int player, int location, int sequence, List<OcgEffectInfo> output, int viewer)
             => Copy(Read(duel, 3, player, location, sequence, viewer), output);
 
+        // The effect behind an option of the prompt the duel is waiting at.
+        internal static bool Option(OcgDuel duel, int index, int viewer, out OcgEffectInfo info)
+        {
+            bool found = Read(duel, 1, 0, 0, index, viewer) == 1;
+            info = found ? buffer[0] : default;
+            return found;
+        }
+
         static bool Copy(int count, List<OcgEffectInfo> output)
         {
             output.Clear();

@@ -24,7 +24,7 @@ namespace MistEra.Duels.Ocg
         public int MaxPromptsPerStep = 300;
         public int MaxVariants = 4;            // card sets (materials, costs) tried per action
         public bool UseDisruptionProbe = true;
-        public int ProbeShortlist = 6;
+        public int ProbeShortlist = 16;
         public IReadOnlyList<OcgGoal> Goals;
 
         public OcgTurnPlan Search(OcgDuelSave state, IList<uint> announceCodes, long timeLimitMs)
@@ -56,6 +56,7 @@ namespace MistEra.Duels.Ocg
                         if (search.Probe(ranked[i], 120) != null && (probed == null || ranked[i].Score > probed.Score)) probed = ranked[i];
                     if (probed != null) best = probed;
                 }
+                best = search.StrongerBattle(best) ?? best;
 
                 var plan = new OcgTurnPlan { Score = best.Score, Nodes = search.Nodes };
                 foreach (var step in OcgBeamSearch.Path(best)) { plan.Prompts.Add(step.Prompt); plan.Replies.Add(step.Reply); }

@@ -28,6 +28,7 @@ namespace MistEra.Duels
             public uint[] main = Array.Empty<uint>();
             public uint[] extra = Array.Empty<uint>();
             public uint[] side = Array.Empty<uint>();
+            public string goalsJson;        // { "goals": [...] } when the file has endboards of its own
 
             public string DisplayName =>
                 !string.IsNullOrWhiteSpace(playerName) ? playerName.Trim()
@@ -59,7 +60,7 @@ namespace MistEra.Duels
             if (cached != null) return cached;
             var list = new List<Entry>();
             var seen = new HashSet<int>();
-            foreach (var dir in ResolveDirectories())
+            foreach (var dir in ResolveDirectories("TournamentDecks"))
                 LoadDirectoryInto(dir, list, seen);
             cached = list;
             return cached;
@@ -107,7 +108,8 @@ namespace MistEra.Duels
             return eligible[rng.Next(eligible.Count)];
         }
 
-        private static List<string> ResolveDirectories()
+        // Presets/<folder> of every enabled mod.
+        internal static List<string> ResolveDirectories(string folder)
         {
             var dirs = new List<string>();
 #if !DUEL_BRIDGE && !DUEL_DIAGNOSTICS
@@ -118,14 +120,14 @@ namespace MistEra.Duels
                 {
                     var mod = mods[i];
                     if (mod == null || !mod.enabled || string.IsNullOrEmpty(mod.presetsPath)) continue;
-                    string td = Path.Combine(mod.presetsPath, "TournamentDecks");
+                    string td = Path.Combine(mod.presetsPath, folder);
                     if (Directory.Exists(td)) dirs.Add(td);
                 }
                 if (dirs.Count > 0) return dirs;
             }
 #endif
             // Fallback for Editor / tests when serializer mod list is not initialized.
-            string fallback = Path.GetFullPath(Path.Combine("Mods", "OcgScripts", "Presets", "TournamentDecks"));
+            string fallback = Path.GetFullPath(Path.Combine("Mods", "OcgScripts", "Presets", folder));
             if (Directory.Exists(fallback)) dirs.Add(fallback);
             return dirs;
         }
@@ -184,7 +186,8 @@ namespace MistEra.Duels
                 sourceUrl = obj.Value<string>("sourceUrl") ?? "",
                 main = main,
                 extra = ParseUintArray(obj["extra"]),
-                side = ParseUintArray(obj["side"])
+                side = ParseUintArray(obj["side"]),
+                goalsJson = obj["goals"] is JArray goals ? new JObject { ["goals"] = goals.DeepClone() }.ToString(Formatting.None) : null
             };
         }
 

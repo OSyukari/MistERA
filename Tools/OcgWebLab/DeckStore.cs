@@ -28,6 +28,15 @@ namespace OcgWebLab
         public List<DeckCardCount> Extra = new List<DeckCardCount>();
         public List<DeckCardCount> Side = new List<DeckCardCount>();
         public List<OcgGoal> Goals = new List<OcgGoal>();
+        public List<OcgGoal> SharedGoals = new List<OcgGoal>();     // from Presets/Endboards, never saved with the deck
+
+        // What the bot plays with.
+        public List<OcgGoal> BotGoals()
+        {
+            var all = new List<OcgGoal>(Goals);
+            all.AddRange(SharedGoals);
+            return all;
+        }
 
         public int MainTotal => Main.Sum(c => c.Copies);
         public int ExtraTotal => Extra.Sum(c => c.Copies);
@@ -71,6 +80,11 @@ namespace OcgWebLab
             ScanRoot(Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "Presets", "Decks"), "ERAOCG", false);
             ScanRoot(Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Presets", "TournamentDecks"), "Tournament", false);
             ScanRoot(CustomDir, "Custom", true);
+            // Shared endboards, like the game's bot gets them.
+            var shared = OcgEndboards.Load(new[] { Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Presets", "Endboards"),
+                Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "Presets", "Endboards") },
+                (file, ex) => Console.Error.WriteLine($"[Endboards] Skipped {file}: {ex.Message}"));
+            foreach (var deck in decks.Values) OcgEndboards.AddFor(shared, deck.ExpandMain(), deck.ExpandExtra(), deck.SharedGoals);
             Console.WriteLine($"[Decks] Loaded {decks.Count} decks.");
         }
 

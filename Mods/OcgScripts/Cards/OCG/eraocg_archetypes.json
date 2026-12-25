@@ -436,6 +436,7 @@
             "def": 1400,
             "level": 4,
             "tags": [
+              "Harpie",
               "HarpieLady"
             ],
             "archetype": "HarpieLady",
@@ -453,6 +454,7 @@
             "def": 2100,
             "level": 8,
             "tags": [
+              "Harpie",
               "HarpieLady"
             ],
             "archetype": "HarpieLady",
@@ -648,6 +650,7 @@
             "def": 1800,
             "level": 5,
             "tags": [
+              "Harpie",
               "HarpieLady"
             ],
             "archetype": "HarpieLady",
@@ -6455,6 +6458,2638 @@
               "Graydle"
             ],
             "archetype": "Graydle",
+            "abilities": []
+          },
+          {
+            "id": 1157683,
+            "ocgId": 1157683,
+            "category": 3,
+            "name": "Cyberdark Invasion",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 3019642,
+            "ocgId": 3019642,
+            "eraocgId": 24072,
+            "category": 22028288,
+            "name": "Cyberdark Keel",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 5370235,
+            "ocgId": 5370235,
+            "eraocgId": 24073,
+            "category": 268435980,
+            "name": "Cyberdark Chimera",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 18967507,
+            "ocgId": 18967507,
+            "eraocgId": 52005,
+            "category": 2148540419,
+            "name": "Cyberdarkness Dragon",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 2000,
+            "level": 10,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 37542782,
+            "ocgId": 37542782,
+            "category": 33849344,
+            "name": "Cyberdark End Dragon",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 5000,
+            "def": 3800,
+            "level": 12,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 40418351,
+            "ocgId": 40418351,
+            "eraocgId": 52004,
+            "category": 17833984,
+            "name": "Cyberdark Dragon",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 1000,
+            "level": 8,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 41230939,
+            "ocgId": 41230939,
+            "eraocgId": 24070,
+            "category": 17850368,
+            "name": "Cyberdark Horn",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 44352516,
+            "ocgId": 44352516,
+            "category": 16777728,
+            "name": "Cyberdark Inferno",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 45078193,
+            "ocgId": 45078193,
+            "eraocgId": 21074,
+            "category": 776,
+            "name": "Cyberdark Cannon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 800,
+            "level": 3,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 56100345,
+            "ocgId": 56100345,
+            "eraocgId": 24074,
+            "category": 263168,
+            "name": "Cyberdark Wurm",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 2100,
+            "level": 5,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 64753988,
+            "ocgId": 64753988,
+            "eraocgId": 75861,
+            "category": 512,
+            "name": "Cyberdark Realm",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 77625948,
+            "ocgId": 77625948,
+            "eraocgId": 24071,
+            "category": 17965056,
+            "name": "Cyberdark Edge",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 80033124,
+            "ocgId": 80033124,
+            "eraocgId": 75860,
+            "category": 268697600,
+            "name": "Cyberdark Impact!",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 82562802,
+            "ocgId": 82562802,
+            "eraocgId": 21075,
+            "category": 536,
+            "name": "Cyberdark Claw",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 800,
+            "level": 3,
+            "tags": [
+              "Cyber",
+              "Cyberdark"
+            ],
+            "archetype": "Cyberdark",
+            "abilities": []
+          },
+          {
+            "id": 168917,
+            "ocgId": 168917,
+            "category": 262144,
+            "name": "Vylon Hept",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 1281505,
+            "ocgId": 1281505,
+            "category": 16778240,
+            "name": "Vylon Tetra",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 900,
+            "def": 900,
+            "level": 2,
+            "tuner": true,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 1644289,
+            "ocgId": 1644289,
+            "category": 33554944,
+            "name": "Vylon Segment",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 5237827,
+            "ocgId": 5237827,
+            "category": 1028,
+            "name": "Vylon Ohm",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 200,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 10712320,
+            "ocgId": 10712320,
+            "name": "Vylon Stigma",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 13220032,
+            "ocgId": 13220032,
+            "category": 2105344,
+            "name": "Vylon Charger",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 38679204,
+            "ocgId": 38679204,
+            "category": 2,
+            "name": "Vylon Stella",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 200,
+            "level": 3,
+            "tuner": true,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 39987164,
+            "ocgId": 39987164,
+            "eraocgId": 52114,
+            "category": 1075843074,
+            "name": "Vylon Disigma",
+            "type": "XYZ Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 40619741,
+            "ocgId": 40619741,
+            "category": 2048,
+            "name": "Vylon Soldier",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 41431329,
+            "ocgId": 41431329,
+            "eraocgId": 24270,
+            "category": 2097664,
+            "name": "Vylon Cube",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 800,
+            "level": 3,
+            "tuner": true,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 41858121,
+            "ocgId": 41858121,
+            "category": 1315,
+            "name": "Vylon Matter",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 45215453,
+            "ocgId": 45215453,
+            "eraocgId": 52111,
+            "category": 512,
+            "name": "Vylon Delta",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 2800,
+            "level": 7,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 47228077,
+            "ocgId": 47228077,
+            "eraocgId": 24271,
+            "category": 262147,
+            "name": "Vylon Pentachloro",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 400,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 48370501,
+            "ocgId": 48370501,
+            "eraocgId": 52110,
+            "category": 66048,
+            "name": "Vylon Sigma",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "def": 1000,
+            "level": 7,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 55046718,
+            "ocgId": 55046718,
+            "eraocgId": 72384,
+            "category": 16896,
+            "name": "Vylon Component",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 56768355,
+            "ocgId": 56768355,
+            "category": 16778240,
+            "name": "Vylon Alpha",
+            "type": "Synchro Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 2200,
+            "def": 1100,
+            "level": 9,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 65659181,
+            "ocgId": 65659181,
+            "category": 262144,
+            "name": "Vylon Polytope",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 74064212,
+            "ocgId": 74064212,
+            "category": 8192,
+            "name": "Vylon Prism",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 74657662,
+            "ocgId": 74657662,
+            "eraocgId": 72382,
+            "category": 8704,
+            "name": "Vylon Material",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 75779210,
+            "ocgId": 75779210,
+            "category": 33554442,
+            "name": "Vylon Epsilon",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 1200,
+            "level": 8,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 75886890,
+            "ocgId": 75886890,
+            "eraocgId": 24273,
+            "category": 1032,
+            "name": "Vylon Sphere",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 400,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 84313685,
+            "ocgId": 84313685,
+            "eraocgId": 24272,
+            "category": 17039360,
+            "name": "Vylon Tesseract",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 600,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 87836938,
+            "ocgId": 87836938,
+            "category": 256,
+            "name": "Vylon Vanguard",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 90592429,
+            "ocgId": 90592429,
+            "category": 512,
+            "name": "Vylon Filament",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 92035412,
+            "ocgId": 92035412,
+            "eraocgId": 72381,
+            "category": 262144,
+            "name": "Vylon Element",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "abilities": []
+          },
+          {
+            "id": 93157004,
+            "ocgId": 93157004,
+            "eraocgId": 52113,
+            "category": -2147483646,
+            "name": "Vylon Omega",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 3200,
+            "def": 1900,
+            "level": 10,
+            "tags": [
+              "Vylon"
+            ],
+            "archetype": "Vylon",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 652362,
+            "ocgId": 652362,
+            "eraocgId": 27105,
+            "category": 263168,
+            "name": "Alien Ammonite",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 200,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 15475415,
+            "ocgId": 15475415,
+            "category": 67371008,
+            "name": "Alien Dog",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 17490535,
+            "ocgId": 17490535,
+            "category": 1052672,
+            "name": "Alien Brain",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 24104865,
+            "ocgId": 24104865,
+            "category": 67371008,
+            "name": "Alien Mother",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 2300,
+            "def": 1500,
+            "level": 6,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 25920413,
+            "ocgId": 25920413,
+            "eraocgId": 27107,
+            "category": 67379200,
+            "name": "Alien Skull",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "WIND",
+            "atk": 1600,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 38468214,
+            "ocgId": 38468214,
+            "eraocgId": 27109,
+            "category": 67112962,
+            "name": "Alien Hypno",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 700,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 58012107,
+            "ocgId": 58012107,
+            "category": 67176448,
+            "name": "Alien Psychic",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 200,
+            "def": 100,
+            "level": 1,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 58066722,
+            "ocgId": 58066722,
+            "eraocgId": 27103,
+            "category": 67108866,
+            "name": "Alien Stealthbuster",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 62315111,
+            "ocgId": 62315111,
+            "eraocgId": 27102,
+            "category": 67141632,
+            "name": "Alien Hunter",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 62437709,
+            "ocgId": 62437709,
+            "category": 67117312,
+            "name": "Alien Grey",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 300,
+            "def": 800,
+            "level": 2,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 63253763,
+            "ocgId": 63253763,
+            "eraocgId": 27104,
+            "category": 67379200,
+            "name": "Alien Overlord",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 1600,
+            "level": 6,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 64160836,
+            "ocgId": 64160836,
+            "category": 67117056,
+            "name": "Alien Kid",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 700,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 71768839,
+            "ocgId": 71768839,
+            "category": 17047554,
+            "name": "I.A.S. -Invasive Alien Species-",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 74974229,
+            "ocgId": 74974229,
+            "eraocgId": 53512,
+            "category": 67371008,
+            "name": "Alien Shocktrooper M-Frame",
+            "type": "Link Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1900,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 76573247,
+            "ocgId": 76573247,
+            "category": 131072,
+            "name": "Alien Infiltrator",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "EARTH",
+            "atk": 800,
+            "def": 500,
+            "level": 2,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 91070115,
+            "ocgId": 91070115,
+            "eraocgId": 27108,
+            "category": 67117057,
+            "name": "Alien Telepath",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "FIRE",
+            "atk": 1600,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 97127906,
+            "ocgId": 97127906,
+            "eraocgId": 27100,
+            "name": "Alien Shocktrooper",
+            "type": "Normal Monster",
+            "race": "Reptile",
+            "attribute": "EARTH",
+            "atk": 1900,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 98719226,
+            "ocgId": 98719226,
+            "eraocgId": 27101,
+            "category": 67117056,
+            "name": "Alien Warrior",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Alien",
+              "Warrior"
+            ],
+            "archetype": "Alien",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 99532708,
+            "ocgId": 99532708,
+            "category": -2080374784,
+            "name": "Alien Mars",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "FIRE",
+            "atk": 1000,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Alien"
+            ],
+            "archetype": "Alien",
+            "abilities": []
+          },
+          {
+            "id": 5259518,
+            "ocgId": 5259518,
+            "category": 67371008,
+            "name": "Predaplant Heliamphorhynchus",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 2400,
+            "level": 8,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 7161742,
+            "ocgId": 7161742,
+            "category": 262148,
+            "name": "Predaplant Cordyceps",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 17825378,
+            "ocgId": 17825378,
+            "eraocgId": 32402,
+            "category": 335544320,
+            "name": "Predaplant Triantis",
+            "type": "Pendulum Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 1000,
+            "level": 8,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 18595008,
+            "ocgId": 18595008,
+            "eraocgId": 32409,
+            "category": 2360064,
+            "name": "Predaplant Lilizard",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 1200,
+            "level": 3,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 22011689,
+            "ocgId": 22011689,
+            "eraocgId": 32407,
+            "category": 75505664,
+            "name": "Predaplant Moray Nepenthes",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 22138839,
+            "ocgId": 22138839,
+            "category": 67371008,
+            "name": "Predaplant Banksiogre",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 100,
+            "level": 6,
+            "tuner": true,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 25586143,
+            "ocgId": 25586143,
+            "eraocgId": 56052,
+            "category": 8708,
+            "name": "Predaplant Chimerafflesia",
+            "type": "Fusion Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 26308721,
+            "ocgId": 26308721,
+            "category": 67112960,
+            "name": "Predaplant Pterapenthes",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 2100,
+            "level": 3,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 30537973,
+            "ocgId": 30537973,
+            "category": 513,
+            "name": "Predaplant Spider Orchid",
+            "type": "Pendulum Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 35272499,
+            "ocgId": 35272499,
+            "eraocgId": 32400,
+            "category": 262152,
+            "name": "Predaplant Ophrys Scorpio",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 800,
+            "level": 3,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 44932065,
+            "ocgId": 44932065,
+            "eraocgId": 32404,
+            "category": 262656,
+            "name": "Predaplant Byblisp",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 1900,
+            "level": 1,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 44994712,
+            "ocgId": 44994712,
+            "eraocgId": 32410,
+            "category": 67110400,
+            "name": "Predaplant Longinephila",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 100,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 52792430,
+            "ocgId": 52792430,
+            "category": 67371008,
+            "name": "Predaplant Spinodionaea",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 53819028,
+            "ocgId": 53819028,
+            "eraocgId": 32405,
+            "category": 262658,
+            "name": "Predaplant Sarraceniant",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 100,
+            "def": 600,
+            "level": 1,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 61677004,
+            "ocgId": 61677004,
+            "eraocgId": 32401,
+            "category": 512,
+            "name": "Predaplant Darlingtonia Cobra",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 66309175,
+            "ocgId": 66309175,
+            "eraocgId": 56053,
+            "category": 263680,
+            "name": "Predaplant Ambulomelides",
+            "type": "Fusion Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 2500,
+            "level": 5,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 66787942,
+            "ocgId": 66787942,
+            "eraocgId": 56055,
+            "category": 268697600,
+            "name": "Predaplant Bal Teah",
+            "type": "Synchro Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1900,
+            "def": 1000,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 69105797,
+            "ocgId": 69105797,
+            "category": 67141632,
+            "name": "Predaplant Squid Drosera",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 400,
+            "level": 2,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 70427670,
+            "ocgId": 70427670,
+            "eraocgId": 32403,
+            "category": 268698624,
+            "name": "Predaplant Bufolicula",
+            "type": "Pendulum Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 79864860,
+            "ocgId": 79864860,
+            "eraocgId": 56054,
+            "category": 67379202,
+            "name": "Predaplant Triphyoverutum",
+            "type": "Fusion Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 9,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 82370493,
+            "ocgId": 82370493,
+            "category": 1,
+            "name": "Predaplant Daredevil",
+            "type": "Fusion Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 1500,
+            "level": 6,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 89181134,
+            "ocgId": 89181134,
+            "eraocgId": 32406,
+            "category": 335544320,
+            "name": "Predaplant Chlamydosundew",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 200,
+            "level": 2,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 96622984,
+            "ocgId": 96622984,
+            "category": 67108866,
+            "name": "Predaplant Flytrap",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 800,
+            "level": 2,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 99913726,
+            "ocgId": 99913726,
+            "eraocgId": 32408,
+            "category": 67379200,
+            "name": "Predaplant Drosophyllum Hydra",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 2300,
+            "level": 5,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "abilities": []
+          },
+          {
+            "id": 1154611,
+            "ocgId": 1154611,
+            "eraocgId": 35255,
+            "category": 263172,
+            "name": "Paleozoic Leanchoilia",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 2376209,
+            "ocgId": 2376209,
+            "eraocgId": 35257,
+            "category": 270340,
+            "name": "Paleozoic Eldonia",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 24903843,
+            "ocgId": 24903843,
+            "eraocgId": 35251,
+            "category": 262404,
+            "name": "Paleozoic Pikaia",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 35035481,
+            "ocgId": 35035481,
+            "eraocgId": 35253,
+            "category": 262149,
+            "name": "Paleozoic Olenoides",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 36346532,
+            "ocgId": 36346532,
+            "eraocgId": 57322,
+            "category": 50332168,
+            "name": "Paleozoic Cambroraster",
+            "type": "Link Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1200,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 37649320,
+            "ocgId": 37649320,
+            "eraocgId": 57320,
+            "category": 33554944,
+            "name": "Paleozoic Opabinia",
+            "type": "XYZ Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 2400,
+            "level": 2,
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 38761908,
+            "ocgId": 38761908,
+            "eraocgId": 35252,
+            "category": 262148,
+            "name": "Paleozoic Dinomischus",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 61307542,
+            "ocgId": 61307542,
+            "eraocgId": 57321,
+            "category": 259,
+            "name": "Paleozoic Anomalocaris",
+            "type": "XYZ Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2400,
+            "def": 0,
+            "level": 2,
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 61420130,
+            "ocgId": 61420130,
+            "eraocgId": 35256,
+            "category": 270340,
+            "name": "Paleozoic Hallucigenia",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 64765016,
+            "ocgId": 64765016,
+            "eraocgId": 35250,
+            "category": 262156,
+            "name": "Paleozoic Marrella",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 98414735,
+            "ocgId": 98414735,
+            "eraocgId": 35254,
+            "category": 264196,
+            "name": "Paleozoic Canadia",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Paleozoic"
+            ],
+            "archetype": "Paleozoic",
+            "abilities": []
+          },
+          {
+            "id": 2088870,
+            "ocgId": 2088870,
+            "eraocgId": 57813,
+            "category": 1056770,
+            "name": "Worm Victory",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 2694423,
+            "ocgId": 2694423,
+            "category": 2050,
+            "name": "Medusa Worm",
+            "type": "Effect Monster",
+            "race": "Rock",
+            "attribute": "EARTH",
+            "atk": 500,
+            "def": 600,
+            "level": 2,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 3204467,
+            "ocgId": 3204467,
+            "eraocgId": 36103,
+            "category": 8193,
+            "name": "Worm Solid",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 1600,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 5600127,
+            "ocgId": 5600127,
+            "name": "Humanoid Worm Drake",
+            "type": "Fusion Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2200,
+            "def": 2000,
+            "level": 7,
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 6285791,
+            "ocgId": 6285791,
+            "category": 16,
+            "name": "The Wicked Worm Beast",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 1400,
+            "def": 700,
+            "level": 3,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 7700132,
+            "ocgId": 7700132,
+            "category": 4194304,
+            "name": "Worm Noble",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 2400,
+            "level": 6,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 7914843,
+            "ocgId": 7914843,
+            "category": 12288,
+            "name": "Electromagnetic Bagworm",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "LIGHT",
+            "atk": 200,
+            "def": 1400,
+            "level": 3,
+            "abilities": []
+          },
+          {
+            "id": 10026986,
+            "ocgId": 10026986,
+            "eraocgId": 57811,
+            "category": 1048579,
+            "name": "Worm King",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 1100,
+            "level": 8,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 11159464,
+            "ocgId": 11159464,
+            "eraocgId": 36101,
+            "category": 320,
+            "name": "Worm Hope",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 1500,
+            "level": 1,
+            "tags": [
+              "Worm",
+              "Utopic"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 11722335,
+            "ocgId": 11722335,
+            "eraocgId": 36105,
+            "category": 17825800,
+            "name": "Worm Xex",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 14936691,
+            "ocgId": 14936691,
+            "category": 2048,
+            "name": "Worm Erokin",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "def": 1200,
+            "level": 6,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 15658249,
+            "ocgId": 15658249,
+            "category": 2048,
+            "name": "Worm Barses",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 15939448,
+            "ocgId": 15939448,
+            "category": 2176,
+            "name": "Shield Worm",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 800,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 16751086,
+            "ocgId": 16751086,
+            "category": 128,
+            "name": "Warm Worm",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "FIRE",
+            "atk": 600,
+            "def": 1400,
+            "level": 3,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 17649753,
+            "ocgId": 17649753,
+            "category": 67584,
+            "name": "Worm Rakuyeh",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2100,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 28465301,
+            "ocgId": 28465301,
+            "category": 1056768,
+            "name": "Worm Opera",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 800,
+            "level": 2,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 28506708,
+            "ocgId": 28506708,
+            "category": 262144,
+            "name": "Worm Call",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 30299166,
+            "ocgId": 30299166,
+            "category": 32772,
+            "name": "Worm Tentacles",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 700,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 32761286,
+            "ocgId": 32761286,
+            "category": 131584,
+            "name": "Scrap Worm",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 500,
+            "def": 100,
+            "level": 2,
+            "tuner": true,
+            "tags": [
+              "Scrap",
+              "Worm"
+            ],
+            "archetype": "Scrap",
+            "abilities": []
+          },
+          {
+            "id": 35638627,
+            "ocgId": 35638627,
+            "category": 2147516416,
+            "name": "Worm Warlord",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2350,
+            "def": 1800,
+            "level": 6,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 43140791,
+            "ocgId": 43140791,
+            "eraocgId": 71560,
+            "category": 786432,
+            "name": "Worm Bait",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "generatedCards": [
+              43140792
+            ],
+            "abilities": []
+          },
+          {
+            "id": 43140792,
+            "ocgId": 43140792,
+            "name": "Worm Token",
+            "type": "Token",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 44811425,
+            "ocgId": 44811425,
+            "category": 256,
+            "name": "Worm Linx",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 300,
+            "def": 1000,
+            "level": 2,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 47111934,
+            "ocgId": 47111934,
+            "eraocgId": 36106,
+            "category": 262164,
+            "name": "Worm Yagan",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 51043243,
+            "ocgId": 51043243,
+            "eraocgId": 36100,
+            "category": 1049088,
+            "name": "Worm Cartaros",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "def": 500,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 51228280,
+            "ocgId": 51228280,
+            "name": "Dungeon Worm",
+            "type": "Normal Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 1500,
+            "level": 5,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 54507222,
+            "ocgId": 54507222,
+            "eraocgId": 23195,
+            "category": 262144,
+            "name": "Galaxy Worm",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Galaxy",
+              "Worm"
+            ],
+            "archetype": "Galaxy",
+            "abilities": []
+          },
+          {
+            "id": 54860010,
+            "ocgId": 54860010,
+            "eraocgId": 36104,
+            "category": 1049088,
+            "name": "Worm Prince",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2200,
+            "def": 400,
+            "level": 6,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 57543573,
+            "ocgId": 57543573,
+            "category": 67108866,
+            "name": "Worm Illidan",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 1800,
+            "level": 5,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 58760121,
+            "ocgId": 58760121,
+            "category": 1050624,
+            "name": "Worm Falco",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 800,
+            "level": 2,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 71315423,
+            "ocgId": 71315423,
+            "eraocgId": 36102,
+            "category": 4198400,
+            "name": "Worm Millidith",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 1600,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 73216412,
+            "ocgId": 73216412,
+            "name": "Worm Drake",
+            "type": "Normal Monster",
+            "race": "Reptile",
+            "attribute": "EARTH",
+            "atk": 1400,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 74506079,
+            "ocgId": 74506079,
+            "eraocgId": 57810,
+            "category": 1319180,
+            "name": "Worm Zero",
+            "type": "Fusion Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": -2,
+            "def": 0,
+            "level": 10,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 75081613,
+            "ocgId": 75081613,
+            "category": 262272,
+            "name": "Aztekipede, the Worm Warrior",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 1900,
+            "def": 400,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 76683171,
+            "ocgId": 76683171,
+            "category": 1310720,
+            "name": "Worm Ugly",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 100,
+            "def": 100,
+            "level": 1,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 81254059,
+            "ocgId": 81254059,
+            "eraocgId": 57812,
+            "category": 1310728,
+            "name": "Worm Queen",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 1100,
+            "level": 8,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 81843628,
+            "ocgId": 81843628,
+            "category": 136,
+            "name": "Needle Worm",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 750,
+            "def": 600,
+            "level": 2,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 84932271,
+            "ocgId": 84932271,
+            "category": 262144,
+            "name": "Worm Jetelikpse",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 85754829,
+            "ocgId": 85754829,
+            "category": 67117056,
+            "name": "Worm Gulse",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 300,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 88438982,
+            "ocgId": 88438982,
+            "category": 8192,
+            "name": "Worm Dimikles",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 88650530,
+            "ocgId": 88650530,
+            "category": 1,
+            "name": "Worm Apocalypse",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 97466712,
+            "ocgId": 97466712,
+            "category": 262144,
+            "name": "Hack Worm",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Worm"
+            ],
+            "archetype": "Worm",
+            "abilities": []
+          },
+          {
+            "id": 46593546,
+            "ocgId": 46593546,
+            "eraocgId": 54113,
+            "category": 1074003968,
+            "name": "D/D/D Deviser King Deus Machinex",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 10,
+            "tags": [
+              "DDD"
+            ],
+            "archetype": "DDD",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 56043446,
+            "ocgId": 56043446,
+            "eraocgId": 28060,
+            "category": 16777218,
+            "alternateArt": [
+              56043447
+            ],
+            "name": "Viser Des",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 500,
+            "def": 1200,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 81839663,
+            "ocgId": 81839663,
+            "category": 21233712,
+            "name": "Viser Des Shock, Tormentor of the Sun God",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "SunGod"
+            ],
+            "archetype": "SunGod",
+            "abilities": []
+          },
+          {
+            "id": 43730887,
+            "ocgId": 43730887,
+            "eraocgId": 28062,
+            "category": 2164326400,
+            "name": "Holding Arms",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 500,
+            "def": 1200,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 70124586,
+            "ocgId": 70124586,
+            "eraocgId": 28063,
+            "category": 20,
+            "name": "Holding Legs",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 600,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 94535485,
+            "ocgId": 94535485,
+            "category": 73728,
+            "name": "Hand-Holding Genie",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 1600,
+            "level": 4,
+            "tags": [
+              "Djinn"
+            ],
+            "archetype": "Djinn",
+            "abilities": []
+          },
+          {
+            "id": 3534077,
+            "ocgId": 3534077,
+            "category": 262144,
+            "name": "Coach Soldier Wolfbark",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 1600,
+            "def": 1200,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 30741334,
+            "ocgId": 30741334,
+            "eraocgId": 51652,
+            "category": 4194560,
+            "name": "Coach King Giantrainer",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "FIRE",
+            "atk": 2800,
+            "def": 2000,
+            "level": 8,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 42541548,
+            "ocgId": 42541548,
+            "category": 256,
+            "name": "Coach Goblin",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "EARTH",
+            "atk": 1200,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "ゴブリン"
+            ],
+            "archetype": "ゴブリン",
+            "abilities": []
+          },
+          {
+            "id": 67136033,
+            "ocgId": 67136033,
+            "category": 1073741824,
+            "name": "Coach Captain Bearman",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 2600,
+            "def": 2700,
+            "level": 8,
+            "abilities": []
+          },
+          {
+            "id": 88754763,
+            "ocgId": 88754763,
+            "eraocgId": 51651,
+            "category": 37748992,
+            "name": "CXyz Coach Lord Ultimatrainer",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "FIRE",
+            "atk": 3800,
+            "def": 2300,
+            "level": 9,
+            "tags": [
+              "Xyz",
+              "CXyz"
+            ],
+            "archetype": "CXyz",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 44265115,
+            "ocgId": 44265115,
+            "eraocgId": 33005,
+            "category": 262656,
+            "name": "Brain Controller",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "DARK",
+            "atk": 100,
+            "def": 200,
+            "level": 1,
+            "tuner": true,
+            "abilities": []
+          },
+          {
+            "id": 87910978,
+            "ocgId": 87910978,
+            "eraocgId": 70028,
+            "category": 4096,
+            "name": "Brain Control",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 17597059,
+            "ocgId": 17597059,
+            "eraocgId": 28061,
+            "category": 16,
+            "name": "Byser Shock",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 600,
+            "level": 5,
+            "abilities": []
+          },
+          {
+            "id": 51192573,
+            "ocgId": 51192573,
+            "eraocgId": 27106,
+            "category": 67117056,
+            "name": "Cosmic Horror Gangi'el",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "LIGHT",
+            "atk": 2600,
+            "def": 2000,
+            "level": 7,
+            "eraGender": "Male",
             "abilities": []
           }
         ]

@@ -1,0 +1,91 @@
+{
+  "goals": [
+    {
+      "name": "Medicurius + Photon Lord (Elfnote start)",
+      "active": true,
+      "mirror": true,
+      "requirements": [
+        { "cardId": 4063756, "count": 1, "zone": "Monster", "column": 5, "position": "FaceUp" },
+        { "cardId": 8165596, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" }
+      ],
+      "placements": [
+        { "cardId": 90875418, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" },
+        { "cardId": 27184601, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" },
+        { "cardId": 31822037, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" },
+        { "cardId": 37279096, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp" },
+        { "cardId": 24092792, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp" }
+      ],
+      "actionHints": [
+        { "cardId": 13597785, "actionKind": "Activate" },
+        { "cardId": 13597785, "actionKind": "Select", "targetId": 12375297 },
+        { "cardId": 12375297, "actionKind": "Summon" },
+        { "cardId": 42302563, "actionKind": "SpSummon" },
+        { "cardId": 12375297, "actionKind": "Select", "targetId": 85976588 },
+        { "cardId": 85976588, "actionKind": "Activate" },
+        { "cardId": 85976588, "actionKind": "Select", "targetId": 24092792 },
+        { "cardId": 31822037, "actionKind": "SpSummon" },
+        { "cardId": 31822037, "actionKind": "Select", "targetId": 90875418 },
+        { "cardId": 90875418, "actionKind": "Activate" },
+        { "cardId": 90875418, "actionKind": "Select", "targetId": 36709484 },
+        { "cardId": 36709484, "actionKind": "Activate" },
+        { "cardId": 36709484, "actionKind": "Select", "targetId": 97556336 },
+        { "cardId": 97556336, "actionKind": "Select", "targetId": 70488851 },
+        { "cardId": 90875418, "actionKind": "Select", "targetId": 36270527 },
+        { "cardId": 36270527, "actionKind": "Activate" },
+        { "cardId": 36270527, "actionKind": "Select", "targetId": 62368221 },
+        { "cardId": 62368221, "actionKind": "Activate" },
+        { "cardId": 62368221, "actionKind": "Select", "targetId": 37279096 },
+        { "cardId": 37279096, "actionKind": "Activate" },
+        { "cardId": 37279096, "actionKind": "Select", "targetId": 99753860 },
+        { "cardId": 99753860, "actionKind": "Activate" },
+        { "cardId": 4063756, "actionKind": "SpSummon", "after": 99753860 },
+        { "cardId": 4063756, "actionKind": "Activate" },
+        { "cardId": 8165596, "actionKind": "SpSummon", "after": 4063756 },
+        { "cardId": 31822037, "actionKind": "Material", "targetId": 4063756 },
+        { "cardId": 70488851, "actionKind": "Activate", "after": 8165596 },
+        { "cardId": 24092792, "actionKind": "Activate", "after": 8165596 },
+        { "cardId": 5559570, "actionKind": "SpSummon", "after": 24092792 },
+        { "cardId": 5559570, "actionKind": "Activate" },
+        { "cardId": 56651978, "actionKind": "Activate", "after": 5559570 },
+        { "cardId": 73082255, "actionKind": "SpSummon", "avoid": true }
+      ]
+    },
+    {
+      "name": "Medicurius + Photon Lord (Ars Magna start)",
+      "active": true,
+      "mirror": true,
+      "requirements": [
+        { "cardId": 4063756, "count": 1, "zone": "Monster", "column": 5, "position": "FaceUp" },
+        { "cardId": 8165596, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" }
+      ],
+      "placements": [
+        { "cardId": 90875418, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" },
+        { "cardId": 27184601, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" },
+        { "cardId": 31822037, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp" },
+        { "cardId": 37279096, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp" },
+        { "cardId": 24092792, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp" }
+      ],
+      "actionHints": [
+        { "cardId": 36270527, "actionKind": "Activate" },
+        { "cardId": 36270527, "actionKind": "Select", "targetId": 62368221 },
+        { "cardId": 62368221, "actionKind": "Activate" },
+        { "cardId": 62368221, "actionKind": "Select", "targetId": 37279096 },
+        { "cardId": 37279096, "actionKind": "Activate" },
+        { "cardId": 37279096, "actionKind": "Select", "targetId": 99753860 },
+        { "cardId": 99753860, "actionKind": "Activate" },
+        { "cardId": 99753860, "actionKind": "Select", "targetId": 36270527 },
+        { "cardId": 31822037, "actionKind": "SpSummon", "after": 99753860 },
+        { "cardId": 31822037, "actionKind": "Select", "targetId": 90875418 },
+        { "cardId": 90875418, "actionKind": "Activate" },
+        { "cardId": 90875418, "actionKind": "Select", "targetId": 36709484 },
+        { "cardId": 36709484, "actionKind": "Activate" },
+        { "cardId": 36709484, "actionKind": "Select", "targetId": 97556336 },
+        { "cardId": 31822037, "actionKind": "Material", "targetId": 4063756 },
+        { "cardId": 4063756, "actionKind": "SpSummon", "after": 99753860 },
+        { "cardId": 4063756, "actionKind": "Activate" },
+        { "cardId": 8165596, "actionKind": "SpSummon", "after": 4063756 },
+        { "cardId": 73082255, "actionKind": "SpSummon", "avoid": true }
+      ]
+    }
+  ]
+}

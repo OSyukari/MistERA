@@ -116,7 +116,10 @@ namespace MistEra.Duels
                 return size == DeckIssue.None && overCopyLimit ? DeckIssue.Copies : size;
             }
 
-            public bool MatchesBanlist(string selected) =>
+            // Tournament decks were built for their own event's list, like the random online opponent's.
+            readonly bool anyBanlist;
+
+            public bool MatchesBanlist(string selected) => anyBanlist ||
                 string.Equals(banlist, NormalizeBanlist(selected), StringComparison.OrdinalIgnoreCase);
 
             public bool Playable(Ruleset rule, string selected) =>
@@ -146,8 +149,9 @@ namespace MistEra.Duels
             }
 
             internal Entry(string stem, bool isCustom, string text, Draft deck, string relative = null,
-                string file = null)
+                string file = null, bool tournament = false)
             {
+                anyBanlist = tournament;
 #if UNITY_EDITOR
                 // Library keys can omit the directory and extension, even for YDK files.
                 if (!isCustom && file != null && file.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
@@ -155,7 +159,8 @@ namespace MistEra.Duels
 #endif
                 custom = isCustom;
                 fileName = stem;
-                key = relative == null ? (custom ? "Custom/" : "Default/") + stem : "Preset/" + relative;
+                key = tournament ? "Tournament/" + stem
+                    : relative == null ? (custom ? "Custom/" : "Default/") + stem : "Preset/" + relative;
                 customName = deck.Name ?? "";
 #if DUEL_BRIDGE || DUEL_DIAGNOSTICS
                 name = !string.IsNullOrWhiteSpace(customName) ? customName : stem;
@@ -325,6 +330,13 @@ namespace MistEra.Duels
             public int CardId;
             public string EffectId;
             public int TargetId;
+            // Used by the duel bot's search (OcgActionHint); kept so that saving a deck does not lose them.
+            public string ActionKind;
+            public long Description;
+            public int After;
+            public bool Avoid;
+
+            internal ActionHint Copy() => (ActionHint)MemberwiseClone();
 
             internal void Validate()
             {
@@ -366,7 +378,7 @@ namespace MistEra.Duels
                 foreach (var requirement in Requirements) result.Requirements.Add(requirement.Copy(mirror));
                 foreach (var placement in Placements) result.Placements.Add(placement.Copy(mirror));
                 foreach (var hint in Hints)
-                    result.Hints.Add(new ActionHint { CardId = hint.CardId, EffectId = hint.EffectId, TargetId = hint.TargetId });
+                    result.Hints.Add(hint.Copy());
                 return result;
             }
 
@@ -503,6 +515,10 @@ namespace MistEra.Duels
                     hint.Validate();
                     var row = new JObject { ["cardId"] = hint.CardId, ["effectId"] = hint.EffectId };
                     if (hint.TargetId != 0) row["targetId"] = hint.TargetId;
+                    if (!string.IsNullOrEmpty(hint.ActionKind)) row["actionKind"] = hint.ActionKind;
+                    if (hint.Description != 0) row["desc"] = hint.Description;
+                    if (hint.After != 0) row["after"] = hint.After;
+                    if (hint.Avoid) row["avoid"] = true;
                     hints.Add(row);
                 }
                 entry["actionHints"] = hints;
@@ -597,7 +613,10 @@ namespace MistEra.Duels
                             throw new JsonSerializationException("Expected action hint with an effect ID.");
                         var hint = new ActionHint {
                             CardId = Number(row, "cardId", 0), EffectId = (string)row["effectId"],
-                            TargetId = Number(row, "targetId", 0)
+                            TargetId = Number(row, "targetId", 0), ActionKind = (string)row["actionKind"],
+                            Description = row["desc"]?.Type == JTokenType.Integer ? (long)row["desc"] : 0,
+                            After = Number(row, "after", 0),
+                            Avoid = row["avoid"]?.Type == JTokenType.Boolean && (bool)row["avoid"]
                         };
                         hint.Validate();
                         goal.Hints.Add(hint);
@@ -1247,8 +1266,12 @@ namespace MistEra.Duels
 #endif
             var files = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot, true,
                 (dir, ex) => Debug.LogWarning($"Cannot read duel folder {dir}: {ex.Message}"));
-            return ReadEntries(index, files, ReadSource, first, second, includeErrors,
+            var result = ReadEntries(index, files, ReadSource, first, second, includeErrors,
                 (file, ex) => Debug.LogWarning($"Cannot read duel deck {file}: {ex.Message}"));
+#if UNITY_EDITOR
+            AddTournamentDecks(index, result, first, second, includeErrors);
+#endif
+            return result;
 
             static string ReadSource(string file)
             {
@@ -1268,6 +1291,41 @@ namespace MistEra.Duels
                 return source;
             }
         }
+
+#if UNITY_EDITOR
+        const string TournamentPrefix = "Tournament/";
+
+        // Editor only: the deck picker also offers every tournament deck, so the bot can be tested with a chosen one.
+        // `all` lists them for the picker; otherwise only the requested keys are read. The deck builder never sees them.
+        static void AddTournamentDecks(DeckCatalog catalog, List<Entry> result, string first, string second, bool all)
+        {
+            bool Wanted(string key) => all || key == first || key == second;
+            if (!all && first?.StartsWith(TournamentPrefix, StringComparison.Ordinal) != true &&
+                second?.StartsWith(TournamentPrefix, StringComparison.Ordinal) != true) return;
+            foreach (var source in TournamentDecks.All())
+            {
+                string stem = Path.GetFileNameWithoutExtension(source.file);
+                if (!Wanted(TournamentPrefix + stem)) continue;
+                try
+                {
+                    var text = new System.Text.StringBuilder("#main\n");
+                    foreach (uint id in source.main) text.Append(id).Append('\n');
+                    text.Append("#extra\n");
+                    foreach (uint id in source.extra) text.Append(id).Append('\n');
+                    text.Append("!side\n");
+                    foreach (uint id in source.side) text.Append(id).Append('\n');
+                    var deck = catalog.PreviewYdk(text.ToString());
+                    deck.Name = $"[{source.format} {source.placement}] {source.name} · {source.DisplayName}";
+                    if (source.goalsJson != null) deck.Goals.AddRange(ReadGoals(source.goalsJson));
+                    result.Add(new Entry(stem, false, text.ToString(), deck, tournament: true));
+                }
+                catch (Exception ex) when (ex is JsonException || ex is KeyNotFoundException)
+                {
+                    Debug.LogWarning($"Cannot list tournament deck {source.file}: {ex.Message}");
+                }
+            }
+        }
+#endif
 
         static List<Entry> ReadEntries(DeckCatalog catalog, IEnumerable<string> files, Func<string, string> readSource,
             string first, string second, bool includeErrors, Action<string, Exception> failed)

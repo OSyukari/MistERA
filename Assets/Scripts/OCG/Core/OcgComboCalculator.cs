@@ -11,8 +11,11 @@ namespace MistEra.Duels.Ocg
         public double LpDiff;
         public double OwnField;
         public double OppField;
-        public double Battle;           // damage the board can still deal this turn
+        public double Battle;           // score for the damage the board can still deal this turn
+        public int Damage;              // that damage
         public double OwnHand;
+        public double HandTraps;        // the part of OwnHand for hand traps kept
+        public double Reserve;          // Extra Deck monsters saved until their arrival has something to hit
         public double OppHand;
         public double OwnGrave;
         public double GoalBonus;

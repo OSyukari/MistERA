@@ -336,6 +336,16 @@
     "WombPrison": "0xE7E",
     "Hornytrick": "0xE7F",
     "FallenNekroz": "0xE80",
-    "GroomRitualBeast": "0xE81"
+    "GroomRitualBeast": "0xE81",
+    "Alien": "0xC",
+    "Scrap": "0x24",
+    "Vylon": "0x30",
+    "Worm": "0x3E",
+    "Djinn": "0x6D",
+    "Utopic": "0x7F",
+    "Paleozoic": "0xD4",
+    "SunGod": "0x1EF",
+    "CXyz": "0x1073",
+    "Cyberdark": "0x4093"
   }
 }

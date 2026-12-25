@@ -1,0 +1,4601 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_24070_equip",
+        "_comment": "JP 24070_サイバー・ダーク・ホーン.ERB L123-135. End Phase reaction on equipped female monster -> 拘束晒し 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "24070_サイバー・ダーク・ホーン.ERB L123-135",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "24070"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_24070_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_24071_equip",
+        "_comment": "JP 24071_サイバー・ダーク・エッジ.ERB L116-128. End Phase reaction on equipped female monster -> 拘束晒し (100) -> 2 segs, repeat 6. Forced solo.",
+        "_comment_eraocg": "24071_サイバー・ダーク・エッジ.ERB L116-128",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "24071"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_24071_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_24072_equip",
+        "_comment": "JP 24072_サイバー・ダーク・キール.ERB L127-144. End Phase reaction on equipped female monster -> 拘束晒し (100) -> 2 segs, repeat 6. Forced solo.",
+        "_comment_eraocg": "24072_サイバー・ダーク・キール.ERB L127-144",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "24072"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_24072_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_52004_equip",
+        "_comment": "JP 52004_ 鎧黒竜－サイバー・ダーク・ドラゴン.ERB L157-176. End Phase reaction on equipped female monster -> 拘束晒し (150) -> 2 segs, repeat 6. Forced solo.",
+        "_comment_eraocg": "52004_ 鎧黒竜－サイバー・ダーク・ドラゴン.ERB L157-176",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "52004"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_52004_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_52005_equip",
+        "_comment": "JP 52005_鎧獄竜－サイバー・ダークネス・ドラゴン.ERB L220-237. End Phase reaction on equipped female monster -> 拘束晒し (150) -> 2 segs, repeat 6. Forced solo.",
+        "_comment_eraocg": "52005_鎧獄竜－サイバー・ダークネス・ドラゴン.ERB L220-237",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "52005"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_52005_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_52113_equip",
+        "_comment": "JP 52113_ヴァイロン・オメガ.ERB L259-276. End Phase reaction on equipped female monster -> 拘束晒し (150) -> 2 segs, repeat 6. Forced solo.",
+        "_comment_eraocg": "52113_ヴァイロン・オメガ.ERB L259-276",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "52113"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_52113_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_52114_equip",
+        "_comment": "JP 52114_ヴァイロン・ディシグマ.ERB L199-217. End Phase reaction on equipped female monster -> 拘束晒し (150) -> 2 segs, repeat 6. Forced solo.",
+        "_comment_eraocg": "52114_ヴァイロン・ディシグマ.ERB L199-217",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "52114"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_52114_equip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_51652_squat_monster",
+        "_comment": "JP 51652_熱血指導王ジャイアントレーナー.ERB L124-160. Non-sexual squat training (EROTIC_MOVE スクワット) on field monster via com_sex_eraduel_squat.",
+        "_comment_eraocg": "51652_熱血指導王ジャイアントレーナー.ERB L124-160",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "51652"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squat_monster"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_squat",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_squat",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_51652_squat_monster_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_51652_squat_owner",
+        "_comment": "JP 51652_熱血指導王ジャイアントレーナー.ERB L124-160. Non-sexual squat training (EROTIC_MOVE スクワット) on activating duelist via com_sex_eraduel_squat.",
+        "_comment_eraocg": "51652_熱血指導王ジャイアントレーナー.ERB L124-160",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "51652"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squat_owner"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_squat",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_squat",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_51652_squat_owner_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_51652_squat_opponent",
+        "_comment": "JP 51652_熱血指導王ジャイアントレーナー.ERB L124-160. Non-sexual squat training (EROTIC_MOVE スクワット) on opposing duelist via com_sex_eraduel_squat.",
+        "_comment_eraocg": "51652_熱血指導王ジャイアントレーナー.ERB L124-160",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "51652"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squat_opponent"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_squat",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_squat",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_51652_squat_opponent_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_51651_squat_monster",
+        "_comment": "JP 51651_ＣＸ 熱血指導神アルティメットレーナー.ERB L140-175. Non-sexual squat training (EROTIC_MOVE スクワット) on field monster via com_sex_eraduel_squat.",
+        "_comment_eraocg": "51651_ＣＸ 熱血指導神アルティメットレーナー.ERB L140-175",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "51651"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squat_monster"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_squat",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_squat",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_51651_squat_monster_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_51651_squat_owner",
+        "_comment": "JP 51651_ＣＸ 熱血指導神アルティメットレーナー.ERB L140-175. Non-sexual squat training (EROTIC_MOVE スクワット) on activating duelist via com_sex_eraduel_squat.",
+        "_comment_eraocg": "51651_ＣＸ 熱血指導神アルティメットレーナー.ERB L140-175",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "51651"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squat_owner"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_squat",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_squat",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_51651_squat_owner_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_51651_squat_opponent",
+        "_comment": "JP 51651_ＣＸ 熱血指導神アルティメットレーナー.ERB L140-175. Non-sexual squat training (EROTIC_MOVE スクワット) on opposing duelist via com_sex_eraduel_squat.",
+        "_comment_eraocg": "51651_ＣＸ 熱血指導神アルティメットレーナー.ERB L140-175",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "51651"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squat_opponent"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_squat",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_squat",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_51651_squat_opponent_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27100_capture",
+        "_comment": "JP 27100_エーリアン・ソルジャー.ERB L115-124. Hidden battle capture to S/T Zone -> 拘束晒し 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "27100_エーリアン・ソルジャー.ERB L115-124",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27100"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "capture"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27100_capture_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27100_overflow",
+        "_comment": "JP 27100_エーリアン・ソルジャー.ERB L126-138. Hidden overflow banish -> 苗床捕縛 200 -> 全身凌辱 2000 -> 疑似出産 1000. Unified sequential forced solo.",
+        "_comment_eraocg": "27100_エーリアン・ソルジャー.ERB L126-138",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27100"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "overflow"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_tentacle_seedbed",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_tentacle_seedbed",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27100_overflow_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ],
+            "nextEntryLabel": "stage_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage_1",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "stage_2",
+                "apFailureLabel": "stage_2"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "stage_2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage_2",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_contraction",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_contraction",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "stage_3",
+                "apFailureLabel": "stage_3"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "stage_3"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage_3",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_birth",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_birth",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "end",
+                "apFailureLabel": "end"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "end"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "end",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            }
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27100_ep_assault",
+        "_comment": "JP 27100_エーリアン・ソルジャー.ERB L151-153. End Phase reaction case 0 -> 全身凌辱 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "27100_エーリアン・ソルジャー.ERB L151-153",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27100"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "ep_assault"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27100_ep_assault_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27100_ep_ray",
+        "_comment": "JP 27100_エーリアン・ソルジャー.ERB L154-156. End Phase reaction case 1 -> 絶頂光線 1000 (5 segs, repeat 15). Forced solo.",
+        "_comment_eraocg": "27100_エーリアン・ソルジャー.ERB L154-156",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27100"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "ep_ray"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_climax_ray",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_climax_ray",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27100_ep_ray_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27100_ep_birth",
+        "_comment": "JP 27100_エーリアン・ソルジャー.ERB L157-159. End Phase reaction case 2 -> 疑似出産 100 (contraction -> pseudo_birth). Forced solo.",
+        "_comment_eraocg": "27100_エーリアン・ソルジャー.ERB L157-159",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27100"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "ep_birth"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_contraction",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_contraction",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27100_ep_birth_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ],
+            "nextEntryLabel": "stage_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage_1",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_pseudo_birth",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_pseudo_birth",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "end",
+                "apFailureLabel": "end"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "end"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "end",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            }
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27100_ep_drink",
+        "_comment": "JP 27100_エーリアン・ソルジャー.ERB L160-162. End Phase reaction case 3 -> 精飲 500 (5 segs, repeat 15). Forced solo.",
+        "_comment_eraocg": "27100_エーリアン・ソルジャー.ERB L160-162",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27100"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "ep_drink"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_ingest",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_ingest",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27100_ep_drink_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27106_tribute",
+        "_comment": "JP 27106_宇宙獣ガンギル.ERB L119-127. Tribute over opponent monster -> 両穴凌辱 500 (5 segs, repeat 15). Forced solo.",
+        "_comment_eraocg": "27106_宇宙獣ガンギル.ERB L119-127",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27106"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "tribute"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_double_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_double_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27106_tribute_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_ne_27106_tribute_1",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_2",
+            "line": "ed_ne_27106_tribute_2",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_27106_counter",
+        "_comment": "JP 27106_宇宙獣ガンギル.ERB L142-147. A-Counter placement -> ぶっかけ 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "27106_宇宙獣ガンギル.ERB L142-147",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "27106"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "counter"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_27106_counter_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28060_torture_monster",
+        "_comment": "JP 28060_万力魔神バイサー・デス.ERB L132-148. Electro-torture on monster -> 拷問処理 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "28060_万力魔神バイサー・デス.ERB L132-148",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28060"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "torture_monster"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28060_torture_monster_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28060_torture_opponent",
+        "_comment": "JP 28060_万力魔神バイサー・デス.ERB L132-148. Electro-torture on opponent duelist -> 拷問処理 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "28060_万力魔神バイサー・デス.ERB L132-148",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28060"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "torture_opponent"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28060_torture_opponent_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28061_torture_monster",
+        "_comment": "JP 28061_万力魔神バイサー・ショック.ERB L149-165. Electro-torture on monster -> 拷問処理 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "28061_万力魔神バイサー・ショック.ERB L149-165",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28061"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "torture_monster"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28061_torture_monster_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28061_torture_opponent",
+        "_comment": "JP 28061_万力魔神バイサー・ショック.ERB L149-165. Electro-torture on opponent duelist -> 拷問処理 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "28061_万力魔神バイサー・ショック.ERB L149-165",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28061"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "torture_opponent"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28061_torture_opponent_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28062_bind",
+        "_comment": "JP 28062_ホールディング・アームズ.ERB L107-116. Summon arm-restraint on opponent duelist -> 拘束晒し (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "28062_ホールディング・アームズ.ERB L107-116",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28062"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "bind"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28062_bind_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28062_endPhase",
+        "_comment": "JP 28062_ホールディング・アームズ.ERB L121-131. End Phase reaction on opponent duelist -> 拘束晒し 20 (1 seg, repeat 3). Forced solo.",
+        "_comment_eraocg": "28062_ホールディング・アームズ.ERB L121-131",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28062"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28062_endPhase_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28063_bind",
+        "_comment": "JP 28063_ホールディング・レッグス.ERB L108-117. Summon lower-body restraint on opponent duelist -> 拘束晒し (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "28063_ホールディング・レッグス.ERB L108-117",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28063"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "bind"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28063_bind_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_28063_endPhase",
+        "_comment": "JP 28063_ホールディング・レッグス.ERB L123-134. End Phase reaction on opponent duelist -> 拘束晒し 20 (1 seg, repeat 3). Forced solo.",
+        "_comment_eraocg": "28063_ホールディング・レッグス.ERB L123-134",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "28063"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOpponent"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_28063_endPhase_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_32407_swallow",
+        "_comment": "JP 32407_捕食植物モーレイ・ネペンテス.ERB L133-139. Battle equip -> 丸飲み 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "32407_捕食植物モーレイ・ネペンテス.ERB L133-139",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "32407"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "swallow"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vore_sacrifice",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vore_sacrifice",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_32407_swallow_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_ne_32407_swallow_1",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_32407_digest",
+        "_comment": "JP 32407_捕食植物モーレイ・ネペンテス.ERB L157-171. Destroy equipped monster for LP -> 丸飲み 500 (5 segs, repeat 15). Forced solo.",
+        "_comment_eraocg": "32407_捕食植物モーレイ・ネペンテス.ERB L157-171",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "32407"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "digest"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vore_sacrifice",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vore_sacrifice",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_32407_digest_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_ne_32407_digest_1",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_33005_control",
+        "_comment": "JP 33005_ブレインコントローラー.ERB L141-156. ② LP-pay level-change -> 拷問処理 200 (3 segs, repeat 9) + 接可. Authors victim speech -> MilestonesOnly. Forced solo.",
+        "_comment_eraocg": "33005_ブレインコントローラー.ERB L141-156",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "33005"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "control"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_33005_control_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_ne_33005_control_1",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_35252_banish",
+        "_comment": "JP 35252_バージェストマ・ディノミスクス.ERB L163-169. Banish target -> 全身愛撫 300 (4 segs, repeat 12). Forced solo.",
+        "_comment_eraocg": "35252_バージェストマ・ディノミスクス.ERB L163-169",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "35252"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "banish"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_35252_banish_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_ne_35252_banish_1",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_36102_burn",
+        "_comment": "JP 36102_ワーム・ミリディス.ERB L167-175. Standby burn on equipped monster -> 拷問処理 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "36102_ワーム・ミリディス.ERB L167-175",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "36102"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "burn"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_36102_burn_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_120021_endPhase_expose",
+        "_comment": "JP 20021_ブラック・マジシャン・ガール・MAXバースト.ERB L280-289. End Phase reaction without Robe -> 晒しもの 100 (2 segs, repeat 6). Authors DMG speech -> MilestonesOnly. Forced solo.",
+        "_comment_eraocg": "20021_ブラック・マジシャン・ガール・MAXバースト.ERB L280-289",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "120021"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase_expose"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_120021_endPhase_expose_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_120023_robe_rip",
+        "_comment": "JP 20021_ブラック・マジシャン・ガール・MAXバースト.ERB L528-534. Robe destruction at 0 DEF -> 晒しもの 100 (2 segs, repeat 6). Forced solo.",
+        "_comment_eraocg": "20021_ブラック・マジシャン・ガール・MAXバースト.ERB L528-534",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "120023"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "robe_rip"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "target"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "target",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "line_0",
+                "apFailureLabel": "line_0",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_0",
+            "line": "ed_ne_120023_robe_rip_0",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_ne_120023_robe_rip_1",
+            "UISpec": {
+              "portraitRefKey": "target",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "target"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

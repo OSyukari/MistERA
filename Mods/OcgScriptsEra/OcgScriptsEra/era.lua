@@ -102,6 +102,16 @@ SET_DIACTORUS=0x1e7          --獄徒 (official OCG Diactorus setcode)
 SET_MEDIUS=0x1e8             --メディウス (official OCG Medius setcode)
 SET_SEX_PATRON=0xe1a         --性獄神 (ERA Sex-Patron archetype)
 SET_SEX_PATRON_DUELIST=0xe1b --性獄神の決闘者 (ERA Sex-Patron Duelist archetype: 666, 42504)
+SET_ALIEN=0xc --外星 (official OCG setcode)
+SET_SCRAP=0x24 --废铁 (official OCG setcode)
+SET_VYLON=0x30 --大日 (official OCG setcode)
+SET_WORM=0x3e --异虫 (official OCG setcode)
+SET_DJINN=0x6d --魔人 (official OCG setcode)
+SET_UTOPIC=0x7f --霍普 (official OCG setcode)
+SET_PALEOZOIC=0xd4 --伯吉斯异兽 (official OCG setcode)
+SET_SUNGOD=0x1ef --太阳神 (official OCG setcode)
+SET_CXYZ=0x1073 --混沌超量 (official OCG setcode)
+SET_CYBERDARK=0x4093 --电子暗黑 (official OCG setcode)
 SET_AMAZONESS=0x4 --亚马逊 (official OCG setcode)
 SET_ARCANAFORCE=0x5 --秘仪之力 (official OCG setcode)
 SET_TG=0x27 --科技属 (official OCG setcode)
@@ -3347,6 +3357,46 @@ function Era.Trigger(c,trigger,targets,counters,doer,tp,frame)
 	Stage.Notify("duel:"..c:GetOriginalCode()..":"..trigger,tp,table.unpack(params))
 end
 
+---Like Era.Trigger, but emits under an explicit cardId (e.g. eraocgId for non-ERA official OCG cards).
+function Era.TriggerAs(cardId,c,trigger,targets,counters,doer,tp,frame)
+	tp=tp or c:GetControler()
+	local src=doer or c
+	local list={}
+	if targets then
+		if aux.GetValueType(targets)=="Card" then list={targets}
+		else for tc in aux.Next(targets) do list[#list+1]=tc end end
+	end
+	local params={Era.OriginCode(src),counters or 0,#list}
+	for i=1,math.min(#list,12) do
+		params[#params+1]=Era.OriginOwner(list[i])
+		params[#params+1]=Era.OriginCode(list[i])
+	end
+	if frame and frame~=0 then params[#params+1]=frame end
+	Era.NotifyCards(tp,src,list)
+	Stage.Notify("duel:"..cardId..":"..trigger,tp,table.unpack(params))
+end
+
+-- Non-ERA OCG cards with End Phase equip reactions (オプション_ERA外調教: Cyberdark & Vylon).
+-- Called from initial_effect(c) in OcgScriptsEra/c<ocgId>.lua so Duel.RegisterEffect never runs at create_duel load time.
+function Era.RegisterNonEraEquipReaction(c,eraId)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e:SetCode(EVENT_PHASE+PHASE_END)
+	e:SetRange(LOCATION_MZONE)
+	e:SetCountLimit(1)
+	e:SetCondition(function(ev) return ev:GetHandler():IsFaceup() end)
+	e:SetOperation(function(ev,tp)
+		local h=ev:GetHandler()
+		local eqs=h:GetEquipGroup()
+		for eq in aux.Next(eqs) do
+			if eq:IsFaceup() and Era.IsFemale(eq) then
+				Era.TriggerAs(eraId,h,"equip",eq,0,h,tp)
+			end
+		end
+	end)
+	c:RegisterEffect(e)
+end
+
 -- JP 79892 L200/291, 39913 L266, 99666 L243 and 39912 L477. Select one
 -- represented female opponent deck copy, independently of the ally, group or host.
 -- Only notify: no extra deck movement, reveal prompt or changes to effect eligibility.
@@ -3912,6 +3962,57 @@ end
 function Era.InstallMaterialEvents()
 	if Era._matEventsInstalled then return end
 	Era._matEventsInstalled=true
+	-- Alien Shocktrooper (97127906 / eraocgId 27100) is a TYPE_NORMAL monster, so ocgcore does not invoke its initial_effect;
+	-- attach its eraOCG2 hidden battle-capture and End Phase training hooks here once per duel.
+	local ALIEN_EP_TRIGGERS={"ep_assault","ep_ray","ep_birth","ep_drink"}
+	local ae1=Effect.GlobalEffect()
+	ae1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	ae1:SetCode(EVENT_BATTLE_DESTROYED)
+	ae1:SetOperation(function(ev,tp,eg)
+		for bc in aux.Next(eg) do
+			local killer=bc:GetReasonCard()
+			if killer and killer:IsFaceup() and killer:IsLocation(LOCATION_MZONE) and killer:GetOriginalCode()==97127906 then
+				local kp=killer:GetControler()
+				if Duel.GetLocationCount(kp,LOCATION_SZONE)>0 and bc:IsLocation(LOCATION_GRAVE+LOCATION_EXTRA) then
+					if Duel.MoveToField(bc,kp,kp,LOCATION_SZONE,POS_FACEUP,true) then
+						local ce=Effect.CreateEffect(killer)
+						ce:SetCode(EFFECT_CHANGE_TYPE)
+						ce:SetType(EFFECT_TYPE_SINGLE)
+						ce:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+						ce:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET)
+						ce:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
+						bc:RegisterEffect(ce)
+						Era.TriggerAs(27100,killer,"capture",bc,0,killer,kp)
+					end
+				elseif bc:IsAbleToRemove() then
+					if Duel.Remove(bc,POS_FACEUP,REASON_EFFECT)>0 then
+						Era.TriggerAs(27100,killer,"overflow",bc,0,killer,kp)
+					end
+				end
+			end
+		end
+	end)
+	Duel.RegisterEffect(ae1,0)
+	local ae2=Effect.GlobalEffect()
+	ae2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	ae2:SetCode(EVENT_PHASE+PHASE_END)
+	ae2:SetCountLimit(1)
+	ae2:SetCondition(function()
+		return Duel.IsExistingMatchingCard(function(tc) return tc:IsFaceup() and tc:GetOriginalCode()==97127906 end,0,LOCATION_MZONE,LOCATION_MZONE,1,nil)
+	end)
+	ae2:SetOperation(function()
+		for p=0,1 do
+			local alien=Duel.GetFirstMatchingCard(function(tc) return tc:IsFaceup() and tc:GetOriginalCode()==97127906 end,p,LOCATION_MZONE,0,nil)
+			if alien then
+				local st=Duel.GetMatchingGroup(function(tc) return tc:IsFaceup() and tc:IsOriginalType(TYPE_MONSTER) end,p,LOCATION_SZONE,0,nil)
+				for tc in aux.Next(st) do
+					local trig=ALIEN_EP_TRIGGERS[Duel.GetRandomNumber(1,4)]
+					Era.TriggerAs(27100,alien,trig,tc,0,alien,p)
+				end
+			end
+		end
+	end)
+	Duel.RegisterEffect(ae2,0)
 	local e=Effect.GlobalEffect()
 	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e:SetCode(EVENT_SPSUMMON_SUCCESS)

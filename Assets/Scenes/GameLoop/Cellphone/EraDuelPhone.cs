@@ -654,7 +654,7 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             scr_System_LoadingScreen.DuelStage("engine");
             var create = randomDeck
-                ? PrepareTournamentHost(first, tournament.main, tournament.extra,
+                ? PrepareTournamentHost(first, tournament.main, tournament.extra, tournament.goalsJson,
                     !practice && Session.onlineRandomOpponent ? tournament.DisplayName : null, practice, dark, opponent)
                 : PrepareOcgHost(first, second, practice, dark, opponent);
             if (create != null)

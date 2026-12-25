@@ -889,7 +889,17 @@
         "phone_duel_EraVaalmonica": "淫异响鸣",
         "phone_duel_EraWakuranma": "惑乱魔",
         "phone_duel_EraWombPrison": "胎狱",
-        "phone_duel_EraYou": "调教师"
+        "phone_duel_EraYou": "调教师",
+        "deck_value_Alien": "外星",
+        "deck_value_Scrap": "废铁",
+        "deck_value_Vylon": "大日",
+        "deck_value_Worm": "异虫",
+        "deck_value_Djinn": "魔人",
+        "deck_value_Utopic": "霍普",
+        "deck_value_Paleozoic": "伯吉斯异兽",
+        "deck_value_SunGod": "太阳神",
+        "deck_value_CXyz": "混沌超量",
+        "deck_value_Cyberdark": "电子暗黑"
       },
       "en-us": {
         "deck_value_Machina": "Machina",
@@ -1779,7 +1789,17 @@
         "phone_duel_EraVaalmonica": "Lewd Vaalmonica",
         "phone_duel_EraWakuranma": "Wakuranma",
         "phone_duel_EraWombPrison": "Womb Prison",
-        "phone_duel_EraYou": "Trainer"
+        "phone_duel_EraYou": "Trainer",
+        "deck_value_Alien": "Alien",
+        "deck_value_Scrap": "Scrap",
+        "deck_value_Vylon": "Vylon",
+        "deck_value_Worm": "Worm",
+        "deck_value_Djinn": "Djinn",
+        "deck_value_Utopic": "Utopic",
+        "deck_value_Paleozoic": "Paleozoic",
+        "deck_value_SunGod": "Sun God",
+        "deck_value_CXyz": "CXyz",
+        "deck_value_Cyberdark": "Cyberdark"
       }
     }
   }

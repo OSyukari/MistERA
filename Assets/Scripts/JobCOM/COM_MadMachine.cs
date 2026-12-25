@@ -92,7 +92,7 @@ public sealed class COM_MadMachine : COM_Sex
         if (actor?.Body == null || actor.Stats == null) return false;
         // The mark itself can hurt even without a receptive V or W. Each
         // stimulation still requires a biological organ at execution time.
-        if (action is 11 or 12) return true;
+        if (action is 11 or 12 or 29) return true;
         if (toy.Length != 0)
         {
             var definition = scr_System_Serializer.current.GetByNameOrID_BodyInternal_Base(toy);
@@ -204,6 +204,15 @@ public partial class EvaluationPackage
         if (machine.action == 12)
         {
             COM_MadMachine.ApplyAphrodisiac(Doer.Stats);
+            return;
+        }
+        if (machine.action == 29)
+        {
+            // EROTIC_MOVE("スクワット"): non-sexual squat exercise (drains stamina/energy without organ stimulation).
+            float cost = Math.Max(1f, machine.strength) * 5f;
+            Doer.Stats.Stamina?.ModValue(-cost);
+            Doer.Stats.Energy?.ModValue(-cost);
+            Doer.Memory.AddEntry(this);
             return;
         }
 
