@@ -9,24 +9,131 @@ using UnityEngine.Networking;
 namespace MistEra.Duels
 {
     // Card art thumbnails for card faces drawn small (tiles): each image downscaled to fit ThumbSize, with its mip chain,
-    // stored as raw RGBA32 in <persistentDataPath>/TexCache/Cards/<path hash>.texcache. Reading one skips the source
+    // stored as raw RGBA32 in <game folder>/TexCache/Cards/<path hash>.texcache. Reading one skips the source
     // decode. Every image format goes through the same cache; only the decoder differs (libwebp on a worker for WebP,
     // UnityWebRequestTexture for everything else). The boot pass builds a thumbnail for every OCG and ERA card image, and a
     // draw that misses (such as a character still shown as card art) builds the same file. A thumbnail is rebuilt when its source's size or write time
-    // changes. The cache sits outside the game and mod folders, which may not be writable (an MDPro3 install).
+    // changes. Nothing is ever written next to the sources (a linked MDPro3 install stays untouched). When the game folder
+    // is not writable, nothing is cached and thumbnails are built in memory as they are drawn.
     internal static class CardArtCache
     {
         public const int ThumbSize = 256;
         const int Magic = 0x31424854; // "THB1"
-        static string root;
+        static bool initialized;
+        static string gameRoot, legacyRoot;
+        static string root; // null when the game folder is not writable
+        static readonly object cleanupGate = new object();
 
-        // Main thread (persistentDataPath), before the first thumbnail is read or written.
+        // Main thread (Application paths), before the first thumbnail is read or written.
         public static void Initialize()
         {
-            if (root != null) return;
-            root = Path.Combine(Application.persistentDataPath, "TexCache", "Cards");
-            try { Directory.CreateDirectory(root); }
-            catch (Exception ex) { Debug.LogWarning($"Card art cache folder {root}: {ex.Message}"); }
+            if (initialized) return;
+            initialized = true;
+            gameRoot = Directory.GetParent(Application.dataPath).FullName;
+            legacyRoot = Path.Combine(Application.persistentDataPath, "TexCache", "Cards");
+            string folder = Path.Combine(gameRoot, "TexCache", "Cards");
+            try
+            {
+                Directory.CreateDirectory(folder);
+                string probe = Path.Combine(folder, "write-test.tmp");
+                File.WriteAllBytes(probe, Array.Empty<byte>());
+                File.Delete(probe);
+                root = folder;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Card art is not cached, {folder} is not writable: {ex.Message}");
+            }
+        }
+
+        // Main thread: Cleanup on a worker, after the linked art folder changed.
+        public static void CleanupInBackground()
+        {
+            Initialize();
+            string linkedRoot = DuelArtwork.ConfiguredRoot();
+            Task.Run(() => Cleanup(linkedRoot));
+        }
+
+        // Any thread, after Initialize: deletes every thumbnail whose source is gone, or is outside both this game folder
+        // and the linked art folder (unlinked, or cached by another copy of the game). Also removes unfinished writes and
+        // the cache earlier versions kept in persistentDataPath.
+        static void Cleanup(string linkedRoot)
+        {
+            lock (cleanupGate)
+            {
+                DeleteLegacy();
+                if (root == null) return;
+                try
+                {
+                    string game = FolderPrefix(gameRoot);
+                    string linked = string.IsNullOrEmpty(linkedRoot) ? null : FolderPrefix(linkedRoot);
+                    int removed = 0;
+                    foreach (var file in Directory.GetFiles(root))
+                    {
+                        bool temp = file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase);
+                        if (!temp && !file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (!temp && IsWanted(file, game, linked)) continue;
+                        if (TryDelete(file)) removed++;
+                    }
+                    if (removed > 0) Debug.Log($"Card art cache: {removed} unused thumbnails removed");
+                }
+                catch (Exception ex) { Debug.LogWarning($"Card art cache cleanup: {ex.Message}"); }
+            }
+        }
+
+        static string FolderPrefix(string folder) =>
+            Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+
+        static bool IsWanted(string file, string game, string linked)
+        {
+            try
+            {
+                string source;
+                using (var reader = new BinaryReader(File.OpenRead(file)))
+                {
+                    if (reader.ReadInt32() != Magic) return false;
+                    reader.ReadInt64();
+                    reader.ReadInt64();
+                    source = reader.ReadString();
+                }
+                string full = Path.GetFullPath(source);
+                if (!full.StartsWith(game, StringComparison.OrdinalIgnoreCase) &&
+                    (linked == null || !full.StartsWith(linked, StringComparison.OrdinalIgnoreCase))) return false;
+                return File.Exists(full);
+            }
+            // A truncated or corrupt header.
+            catch (Exception ex) when (ex is EndOfStreamException || ex is FormatException || ex is ArgumentException ||
+                ex is PathTooLongException || ex is NotSupportedException) { return false; }
+            // In use or unreadable now: left for the next cleanup.
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return true; }
+        }
+
+        static bool TryDelete(string file)
+        {
+            try
+            {
+                File.Delete(file);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return false; }
+        }
+
+        static void DeleteLegacy()
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(legacyRoot) || !Directory.Exists(legacyRoot)) return;
+                if (root != null && string.Equals(Path.GetFullPath(legacyRoot), Path.GetFullPath(root), StringComparison.OrdinalIgnoreCase)) return;
+                foreach (var file in Directory.GetFiles(legacyRoot))
+                    if (file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase) ||
+                        file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)) TryDelete(file);
+                // Only empty folders are removed.
+                if (Directory.GetFileSystemEntries(legacyRoot).Length > 0) return;
+                Directory.Delete(legacyRoot);
+                string parent = Path.GetDirectoryName(legacyRoot);
+                if (Directory.GetFileSystemEntries(parent).Length == 0) Directory.Delete(parent);
+            }
+            catch (Exception ex) { Debug.LogWarning($"Card art legacy cache cleanup: {ex.Message}"); }
         }
 
         public static bool IsWebP(string source) => source.EndsWith(".webp", StringComparison.OrdinalIgnoreCase);
@@ -51,6 +158,7 @@ namespace MistEra.Duels
         // Any thread: whether the thumbnail exists and matches its source.
         public static bool IsCurrent(string source)
         {
+            if (root == null) return false;
             try
             {
                 string path = CachePath(source);
@@ -241,15 +349,19 @@ namespace MistEra.Duels
         // Boot: makes sure every source has a current thumbnail. Current ones are only header-checked, on a worker.
         // WebP builds entirely on workers; other formats decode on Unity's worker, and only their pixel copy runs here.
         // onCheck(done, total) counts the header checks, onProgress(done, total) the thumbnails that needed building.
+        // Unused thumbnails are removed first (Cleanup).
         public static IEnumerator BuildCoroutine(ICollection<string> sources, Action<int, int> onCheck, Action<int, int> onProgress)
         {
             Initialize();
+            string linkedRoot = DuelArtwork.ConfiguredRoot();
             var all = new List<string>(sources);
             var watch = System.Diagnostics.Stopwatch.StartNew();
             int checkedCount = 0;
             var check = Task.Run(() =>
             {
+                Cleanup(linkedRoot);
                 var stale = new List<string>();
+                if (root == null) return stale;
                 foreach (var source in all)
                 {
                     if (File.Exists(source) && !IsCurrent(source)) stale.Add(source);

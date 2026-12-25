@@ -63,7 +63,7 @@ namespace MistEra.Duels
         static string Preference(int id) => "Duel.ArtChoice." + id;
         static string LegacyPreference(int id) => "Duel.Art." + id;
 
-        static string ConfiguredRoot()
+        internal static string ConfiguredRoot()
         {
             string root = DuelArtImporter.LinkedArtRoot;
 #if UNITY_EDITOR

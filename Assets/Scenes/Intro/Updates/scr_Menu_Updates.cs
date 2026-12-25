@@ -615,19 +615,23 @@ public class scr_Menu_Updates : scr_Menu
     void ChooseArtFolder(ModRowEntry entry, bool unlink)
     {
         if (IsImportRunning || !entry.copy.enabled) return;
+        bool changed;
         if (unlink)
         {
             DuelArtImporter.UnlinkArtFolder();
             importStatus = Text("art_unlinked");
+            changed = true;
         }
         else
         {
             string picked = NativeFolderPicker.PickFolder(Text("art_link_title"));
             if (string.IsNullOrWhiteSpace(picked)) return;
-            importStatus = DuelArtImporter.TryLinkArtFolder(picked)
+            changed = DuelArtImporter.TryLinkArtFolder(picked);
+            importStatus = changed
                 ? Text("art_linked").Replace("$path$", Plain(picked))
                 : Text("art_link_invalid");
         }
+        if (changed) CardArtCache.CleanupInBackground();
         dirty = true;
     }
 
