@@ -36,6 +36,9 @@ try {
     Put "$build/Data/cache.texcache" 'cache'
     Put "$build/.updates/installation.json" 'local'
     Put "$build/backup/old.txt" 'backup'
+    Put "$build/ComboKnowledge/Phased/do-not-ship.json" 'knowledge'
+    Put "$build/DuelLogs/do-not-ship.txt" 'log'
+    Put "$build/DefTextCache.bin" 'cache'
     $package = Join-Path $PSScriptRoot 'package_updates.ps1'
     Reject { & $package -BuildDir $build -ReleaseTag 'different-tag' -OutputDir $output } 'missing helper'
     Put "$build/UpdateTools/MistEra.Updater.runtimeconfig.json" '{"runtimeOptions":{"includedFrameworks":[{"name":"Microsoft.NETCore.App","version":"10.0.0"}]}}'
@@ -59,13 +62,14 @@ try {
     $release = Get-Content -LiteralPath "$output/game-update.json" -Raw | ConvertFrom-Json
     Assert ($release.releaseTag -eq 'different-tag' -and $release.version -eq 'display-version-not-tag' -and $release.buildId -eq $info.buildId) 'preserved embedded identity, independent release tag'
     Assert ($release.asset -eq 'MistEra-different-tag.7z' -and $release.archiveFormat -eq '7z' -and $release.payloadRoot -eq 'Game') 'release 7z rooted at the build folder'
-    $extract = Join-Path $temp 'Extracted'
+    # The packaging harness already extracts its mod packages to $temp/Extracted.
+    $extract = Join-Path $temp 'ExtractedBuild'
     & "$build/UpdateTools/7z.exe" x -y -bd '-pfixture-password' "-o$extract" (Join-Path $output $release.asset) | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Release archive extraction failed' }
     Assert (@(Get-ChildItem -LiteralPath $extract -Force).Count -eq 1) 'single build-folder root'
     $payload = Join-Path $extract 'Game'
     $extracted = @(Get-ChildItem -LiteralPath $payload -Recurse -File -Force | ForEach-Object { [IO.Path]::GetRelativePath($payload, $_.FullName).Replace('\', '/') })
-    Assert (@($extracted | Where-Object { $_ -match 'do-not-ship|symbols|texcache|\.updates|backup/' }).Count -eq 0) 'user data and caches excluded'
+    Assert (@($extracted | Where-Object { $_ -match 'do-not-ship|symbols|texcache|DefTextCache|\.updates|backup/' }).Count -eq 0) 'user data and caches excluded'
     Assert ($extracted -contains 'Mods/Assetpacks/Image_Generation_Config.json') 'shipped editable default included'
     $inventory = Get-Content -LiteralPath (Join-Path $payload 'game-files.json') -Raw | ConvertFrom-Json
     Assert ($inventory.schema -eq 1 -and @($inventory.files | Where-Object path -eq 'game-files.json').Count -eq 0) 'inventory excludes itself'
@@ -78,7 +82,7 @@ try {
     & "$PSScriptRoot/zip_demo.ps1" -BuildDir $build -Archive (Join-Path $output 'manual.7z')
     $listing = & $SevenZip l -slt (Join-Path $output 'manual.7z')
     if ($LASTEXITCODE -ne 0) { throw 'Manual archive listing failed' }
-    Assert (@($listing | Where-Object { $_ -match '^Path = .*?(do-not-ship|symbols|texcache|\.updates|backup)' }).Count -eq 0) 'manual archive excludes user data/caches'
+    Assert (@($listing | Where-Object { $_ -match '^Path = .*?(do-not-ship|symbols|texcache|DefTextCache|\.updates|backup)' }).Count -eq 0) 'manual archive excludes user data/caches'
 
     $catalogPath = Join-Path $mods 'catalog-v2.json'
     $catalogText = Get-Content -LiteralPath $catalogPath -Raw

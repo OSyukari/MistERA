@@ -3,6 +3,7 @@
 #
 # Left out of the archive:
 # - <build>/Save/   (local saves from test runs)
+# - <build>/ComboKnowledge/, DuelLogs/, TexCache/, DefTextCache.bin   (written by the game when the build is played)
 # - <build>/Mods/   (mod archives, extracted mods and asset packs). Only Mods/Assetpacks/Image_Generation_Config.json
 #                   is shipped, if it exists.
 #
@@ -35,6 +36,7 @@ Push-Location $parent
 try {
     # exclusions are paths relative to the archive root, so only the top-level Save/Mods are dropped
     Invoke-7z (@('a', '-t7z', $archivePath, $name, "-x!$name\Save", "-x!$name\Mods", "-x!$name\.updates",
+        "-x!$name\ComboKnowledge", "-x!$name\DuelLogs", "-x!$name\TexCache", "-x!$name\DefTextCache.bin",
         '-xr!.git', '-xr!Library', '-xr!Temp', '-xr!Logs', '-xr!obj', '-xr!bin', '-xr!backup', '-xr!backups',
         '-xr!*_BackUpThisFolder_ButDontShipItWithYourGame', '-xr!*_BurstDebugInformation_DoNotShip',
         '-xr!*.meta', '-xr!*.pdb', '-xr!*.texcache', '-xr!*.tmp', '-xr!*.bak', '-xr!*.old', '-xr!*.log') + $pw)

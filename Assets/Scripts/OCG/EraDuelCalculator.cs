@@ -178,7 +178,7 @@ namespace MistEra.Duels
 #if UNITY_EDITOR
             if (!UnityEngine.Application.isPlaying) return TestKnowledgeDirectory;
 #endif
-            return Path.Combine(UnityEngine.Application.persistentDataPath, "ComboKnowledge");
+            return Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName, "ComboKnowledge");
         }
 
         internal Task<List<ComboHint>> CalculatePhasedGoalAsync(CancellationToken token, DuelDecks.Goal goal,

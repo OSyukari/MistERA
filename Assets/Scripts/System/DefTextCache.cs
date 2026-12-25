@@ -31,7 +31,8 @@ public static class DefTextCache
     static string readStatus;
     static int newPaths, sizeOnly, timestampOnly, bothChanged;
 
-    // editor: per project, next to the import cache; player: per user, the install folder may be read-only
+    // editor: per project, next to the import cache; player: in the game folder, one per game copy (entries are keyed by
+    // full path, so copies sharing one file would drop each other's). A read-only game folder only means no cache.
     static string CachePath
     {
         get
@@ -39,7 +40,7 @@ public static class DefTextCache
 #if UNITY_EDITOR
             return Directory.GetParent(Application.dataPath).FullName + "/Library/DefTextCache.bin";
 #else
-            return Application.persistentDataPath + "/DefTextCache.bin";
+            return Directory.GetParent(Application.dataPath).FullName + "/DefTextCache.bin";
 #endif
         }
     }

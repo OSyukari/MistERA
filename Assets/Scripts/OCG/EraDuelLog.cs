@@ -78,6 +78,7 @@ namespace MistEra.Duels
         StringBuilder journal;
         bool committing;
 
+        // root: the game folder (logs go to <game folder>/DuelLogs), not persistentDataPath.
         internal void OpenDiagnostics(string root)
         {
             if (journal != null) return;

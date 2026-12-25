@@ -519,6 +519,7 @@ public class scr_System_Serializer : MonoBehaviour
         yield return null;
         yield return CacheImageSpriteSources();
 
+        GameFolderMigration.Run();
         Observer_LoadProgress?.Invoke(0.92f, "Caching card art...");
         yield return null;
         yield return CacheCardArt();
