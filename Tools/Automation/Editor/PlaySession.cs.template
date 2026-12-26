@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
@@ -20,6 +21,72 @@ namespace MistEraAutomation
         static int errors;
         static readonly JArray queued = new JArray();
         static scr_System_CampaignManager observed;
+        static int pendingResizeW, pendingResizeH, pendingResizeTicks;
+        static string pendingResizeKey;
+
+        static JObject ApplyGameViewResolution(int width, int height)
+        {
+            var editorAsm = typeof(Editor).Assembly;
+            var sizesType = editorAsm.GetType("UnityEditor.GameViewSizes");
+            var gameViewType = editorAsm.GetType("UnityEditor.GameView");
+            var sizeType = editorAsm.GetType("UnityEditor.GameViewSize");
+            var sizeEnumType = editorAsm.GetType("UnityEditor.GameViewSizeType");
+            if (sizesType == null || gameViewType == null || sizeType == null || sizeEnumType == null)
+                throw new InvalidOperationException("UnityEditor GameView reflection types unavailable.");
+
+            var singletonType = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
+            var sizesInstance = singletonType.GetProperty("instance", BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
+            var currentGroup = sizesType.GetProperty("currentGroup", BindingFlags.Public | BindingFlags.Instance)?.GetValue(sizesInstance);
+            if (currentGroup == null) throw new InvalidOperationException("GameViewSizes.currentGroup is null.");
+
+            var groupType = currentGroup.GetType();
+            int totalCount = (int)groupType.GetMethod("GetTotalCount").Invoke(currentGroup, null);
+            var getSize = groupType.GetMethod("GetGameViewSize");
+            var wProp = sizeType.GetProperty("width");
+            var hProp = sizeType.GetProperty("height");
+            var typeProp = sizeType.GetProperty("sizeType");
+            var fixedEnum = Enum.Parse(sizeEnumType, "FixedResolution");
+
+            int index = -1;
+            for (int i = 0; i < totalCount; i++)
+            {
+                var s = getSize.Invoke(currentGroup, new object[] { i });
+                if (Equals(typeProp.GetValue(s), fixedEnum) &&
+                    (int)wProp.GetValue(s) == width &&
+                    (int)hProp.GetValue(s) == height)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            if (index < 0)
+            {
+                var customSize = Activator.CreateInstance(sizeType, new object[] { fixedEnum, width, height, $"Auto_{width}x{height}" });
+                groupType.GetMethod("AddCustomSize").Invoke(currentGroup, new object[] { customSize });
+                index = totalCount;
+            }
+
+            var gv = EditorWindow.GetWindow(gameViewType, false, null, false);
+            var sizeCallback = gameViewType.GetMethod("SizeSelectionCallback", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (sizeCallback != null)
+            {
+                sizeCallback.Invoke(gv, new object[] { index, null });
+            }
+            else
+            {
+                var selectedProp = gameViewType.GetProperty("selectedSizeIndex", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                selectedProp?.SetValue(gv, index);
+            }
+            gv.Repaint();
+            Canvas.ForceUpdateCanvases();
+            return new JObject {
+                ["requestedWidth"] = width,
+                ["requestedHeight"] = height,
+                ["sizeIndex"] = index,
+                ["screenWidth"] = Screen.width,
+                ["screenHeight"] = Screen.height
+            };
+        }
 
         static void OnQueue(MessageLog message, bool automatic)
         {
@@ -119,6 +186,32 @@ namespace MistEraAutomation
                 Write("ready.json",new JObject { ["pid"] = System.Diagnostics.Process.GetCurrentProcess().Id,
                     ["worker"] = Application.productName });
             }
+            if (pendingResizeKey != null)
+            {
+                pendingResizeTicks++;
+                Canvas.ForceUpdateCanvases();
+                if ((Screen.width == pendingResizeW && Screen.height == pendingResizeH) || pendingResizeTicks >= 12)
+                {
+                    var resOut = new JObject {
+                        ["ok"] = true,
+                        ["resize"] = new JObject {
+                            ["requestedWidth"] = pendingResizeW,
+                            ["requestedHeight"] = pendingResizeH,
+                            ["screenWidth"] = Screen.width,
+                            ["screenHeight"] = Screen.height,
+                            ["ticks"] = pendingResizeTicks
+                        },
+                        ["state"] = State()
+                    };
+                    Write(pendingResizeKey + ".result.json", resOut);
+                    pendingResizeKey = null;
+                    pendingResizeW = 0;
+                    pendingResizeH = 0;
+                    pendingResizeTicks = 0;
+                    next++;
+                }
+                return;
+            }
             string key = next.ToString("D5");
             string file = Path.Combine(Run,key+".request.json");
             if (!File.Exists(file)) return;
@@ -175,6 +268,25 @@ namespace MistEraAutomation
                     case "validation": output["validation"] = Fixture.Export(arg); break;
                     case "load": Fixture.Load(arg); break;
                     case "browsercopy": output["copy"] = Fixture.Stage(arg); break;
+                    case "resize":
+                        {
+                            if (string.IsNullOrEmpty(arg)) throw new ArgumentException("Expected WIDTHxHEIGHT");
+                            var rsize = arg.Split('x');
+                            if (rsize.Length != 2 || !int.TryParse(rsize[0], out int rw) || !int.TryParse(rsize[1], out int rh) ||
+                                rw < 320 || rh < 200 || rw > 3840 || rh > 2160)
+                                throw new ArgumentException("Expected WIDTHxHEIGHT within 320x200 to 3840x2160");
+                            var rinfo = ApplyGameViewResolution(rw, rh);
+                            if (Screen.width != rw || Screen.height != rh)
+                            {
+                                pendingResizeKey = key;
+                                pendingResizeW = rw;
+                                pendingResizeH = rh;
+                                pendingResizeTicks = 0;
+                                return;
+                            }
+                            output["resize"] = rinfo;
+                        }
+                        break;
                     case "screenshot":
                         int w = 0, h = 0;
                         if (!string.IsNullOrEmpty(arg))
@@ -192,12 +304,15 @@ namespace MistEraAutomation
                         if (!Fixture.Ready) throw new InvalidOperationException("Load a settled fixture first");
                         string path = arg == "Shower" ? "Tools/Interactions/Check Shower Runtime" :
                             arg == "BoardCombat" ? "Tools/Combat/Check New Combat" :
+                            arg == "CardCombat" ? "Tools/Combat/Check Card Combat" :
+                            arg == "CardCanvas" ? "Tools/Combat/Check Card Canvas" :
                             arg == "BoardSimulation" ? "Tools/Combat/Open Combat Simulation" :
                             arg == "BoardCanvas" ? "Tools/Combat/Check Combat Canvas" :
+                            arg == "DummyMenu" ? "Tools/UI/Open Dummy Menu Test" :
                             arg == "Recreation" ? "Tools/Recreation/Check Daily Main Type" : throw new ArgumentException("Unknown check");
                         bool complete = false;
                         void Observe(string message,string stack,LogType type) {
-                            if (type == LogType.Log && message.StartsWith(arg == "Shower" ? "Shower runtime checks passed:" : arg == "BoardCombat" ? "New combat checks passed:" : arg == "BoardSimulation" ? "Combat simulation opened:" : arg == "BoardCanvas" ? "Combat canvas checks passed:" : "Daily recreation main-type checks passed.")) complete=true;
+                            if (type == LogType.Log && message.StartsWith(arg == "Shower" ? "Shower runtime checks passed:" : arg == "BoardCombat" ? "New combat checks passed:" : arg == "CardCombat" ? "Card combat checks passed:" : arg == "CardCanvas" ? "Card canvas checks passed:" : arg == "BoardSimulation" ? "Combat simulation opened:" : arg == "BoardCanvas" ? "Combat canvas checks passed:" : arg == "DummyMenu" ? "Dummy menu opened:" : "Daily recreation main-type checks passed.")) complete=true;
                         }
                         int baseline = errors;
                         Application.logMessageReceived += Observe;

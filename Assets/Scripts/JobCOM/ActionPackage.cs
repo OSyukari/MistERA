@@ -914,6 +914,8 @@ public abstract partial class ActionPackage
     /// <summary>A package bound to an activity's execution (BindActivityExecution) - not Job_Activity's own wait package. The player starts / joins one with the companions it can take (Job_Activity.CompanionsFor); everyone answers for themselves (Request - SettleActivityJoiners).</summary>
     [JsonIgnore] public bool IsBoundActivityPackage { get { return activityExecutionRef >= 0; } }
 
+    [JsonIgnore] public bool TreatReceiverAsDoer { get { return targetCOM != null && targetCOM.requirements.requirement.TreatReceiverAsDoer; } }
+
     /// <summary>Command-button text: DisplayName, marked as the room activity's command when bound to one (BindActivityExecution - not Job_Activity's own wait package).</summary>
     [JsonIgnore] public string ButtonDisplayName
     {
@@ -2682,6 +2684,10 @@ public abstract partial class ActionPackage
             var itemBase = Masterlist_Items.Instance?.Index?.GetByID(targetCOM.generatorItemID);
             if (itemBase != null) runtimeCtx["$item$"] = itemBase.DisplayName;
         }
+        else if (this is ActionPackage_ItemUse itemUseAP && itemUseAP.ItemInstance != null && !string.IsNullOrEmpty(itemUseAP.ItemInstance.DisplayName))
+        {
+            runtimeCtx["$item$"] = itemUseAP.ItemInstance.DisplayName;
+        }
         if (job != null && job.ParentRoom != null)
         {
             runtimeCtx["$location$"] = job.ParentRoom.DisplayName;
@@ -3225,21 +3231,37 @@ public abstract partial class ActionPackage
             // an animal that completed anything (e.g. its 15-minute break) tries the females who refused it again
             HeatApproachUtility.NotifyActionSucceeded(actors);
 
+            var player = scr_System_CampaignManager.current?.Player;
+            bool playerInAP = player != null && actorRefs.Contains(0);
             foreach (var ep in packages)
             {
                 if (ep.Receiver != null && ep.Receiver != ep.Doer)
                 {
                     // Paired 1:1 EP (including alternating / multi-pair commands): DC/attitude relationship changes only apply between the active pair.
-                    CheckRelationshipChange(ep, ep.Receiver, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission);
-                    CheckRelationshipChange(ep, ep.Doer, ep.Receiver, ep.ReceiverAttitude, ep.Response, ep.ReceiverTargetTag, m, ep.hasPermission);
+                    CheckRelationshipChange(ep, ep.Receiver, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission, initialAttitude: ep.InitialDoerAttitude);
+                    CheckRelationshipChange(ep, ep.Doer, ep.Receiver, ep.ReceiverAttitude, ep.Response, ep.ReceiverTargetTag, m, ep.hasPermission, initialAttitude: ep.InitialReceiverAttitude);
+
+                    if (player != null)
+                    {
+                        if (ep.Doer == player && !ComTags.Contains("ignored") && !ep.ReceiverTargetTag.Contains("NonInteraction")
+                            && !ep.Receiver.Stats.isConsciousnessUnconscious && !ep.Receiver.isTimeStopped)
+                            ep.Receiver.Relationships.MarkDailyGreeted(player);
+                        else if (ep.Receiver == player && !ep.DoerTargetTag.Contains("NonInteraction")
+                            && !ep.Doer.Stats.isConsciousnessUnconscious && !ep.Doer.isTimeStopped)
+                            ep.Doer.Relationships.MarkDailyGreeted(player);
+                    }
                 }
                 else
                 {
                     // Collective / receiver-less EP (e.g. TreatReceiverAsDoer group recreation/work): apply across all participating actors.
                     foreach (var participant in actors)
                     {
-                        CheckRelationshipChange(ep, participant, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission);
+                        CheckRelationshipChange(ep, participant, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission, initialAttitude: ep.InitialDoerAttitude);
                     }
+
+                    if (playerInAP && ep.Doer != null && ep.Doer != player && !ep.DoerTargetTag.Contains("NonInteraction")
+                        && !ep.Doer.Stats.isConsciousnessUnconscious && !ep.Doer.isTimeStopped)
+                        ep.Doer.Relationships.MarkDailyGreeted(player);
                 }
                 if (hasDuelMaster) CheckDuelActivatorReaction(ep, m);
                 if (isForced)
@@ -3361,6 +3383,26 @@ public abstract partial class ActionPackage
                     else if (jobfac.isPlayerFaction && !jobfac.mealHours.Contains(nexthour))
                     {
                         jobfac.mealHours.Add(nexthour);
+                    }
+
+                    if (this.actorRefs.Count >= 2)
+                    {
+                        jobfac.MealManager.RecordCoCooks(nexthour, this.actorRefs);
+                        var exp = (m ?? this.job?.m)?.exp;
+                        var cm = scr_System_CampaignManager.current;
+                        for (int i = 0; i < this.actorRefs.Count; i++)
+                        {
+                            var actorA = cm.FindInstanceByID(this.actorRefs[i]);
+                            if (actorA == null || actorA.Relationships == null) continue;
+                            for (int j = 0; j < this.actorRefs.Count; j++)
+                            {
+                                if (i == j) continue;
+                                int otherRef = this.actorRefs[j];
+                                if (otherRef == actorA.RefID) continue;
+                                actorA.Relationships.IncreaseRelationshipWith(otherRef, RelationshipScoreType.Goodwill, 4f, exp);
+                                actorA.Relationships.IncreaseRelationshipWith(otherRef, RelationshipScoreType.Trust, 2f, exp);
+                            }
+                        }
                     }
                 }
             }
@@ -3763,10 +3805,11 @@ public abstract partial class ActionPackage
         bool solo = ep.Receiver == null;
         CheckRelationshipChange(ep, activator, solo ? ep.Doer : ep.Receiver,
             solo ? ep.DoerAttitude : ep.ReceiverAttitude, ep.Response,
-            solo ? ep.DoerTargetTag : ep.ReceiverTargetTag, m, ep.hasPermission, towardActivator: true);
+            solo ? ep.DoerTargetTag : ep.ReceiverTargetTag, m, ep.hasPermission, towardActivator: true,
+            initialAttitude: solo ? ep.InitialDoerAttitude : ep.InitialReceiverAttitude);
     }
 
-    protected void CheckRelationshipChange(EvaluationPackage ep, Character_Trainable A, Character_Trainable B, Memory_Attitude b_attitude, Memory_Response response, List<string> tags, MessageCollect m, bool hasPermission, bool towardActivator = false)
+    protected void CheckRelationshipChange(EvaluationPackage ep, Character_Trainable A, Character_Trainable B, Memory_Attitude b_attitude, Memory_Response response, List<string> tags, MessageCollect m, bool hasPermission, bool towardActivator = false, Memory_Attitude initialAttitude = Memory_Attitude.None)
     {
         using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Relationship);
         if (B != null && A != B && !B.Stats.isConsciousnessUnconscious && b_attitude != Memory_Attitude.None)
@@ -3784,6 +3827,22 @@ public abstract partial class ActionPackage
             {
                 goodwill = b_attitude > Memory_Attitude.Neutral ? (int)(b_attitude - Memory_Attitude.Neutral) : 0;
                 badwill = b_attitude < Memory_Attitude.Neutral ? (int)(Memory_Attitude.Neutral - b_attitude) : 0;
+                if (tags.Contains("coercion")) goodwill = 0;
+
+                bool isBenignSocialRecRest = (tags.Contains("social") || tags.Contains("recreation") || tags.Contains("rest"))
+                    && hasPermission && !isForced && !towardActivator && !(this is ActionPackage_Sex)
+                    && !tags.Contains("rape") && !tags.Contains("raped") && !tags.Contains("forced")
+                    && !tags.Contains("highrisk_social");
+                if (isBenignSocialRecRest && badwill > 0)
+                {
+                    Memory_Attitude startAttitude = initialAttitude != Memory_Attitude.None
+                        ? initialAttitude
+                        : (B == ep.Doer ? ep.InitialDoerAttitude : (B == ep.Receiver ? ep.InitialReceiverAttitude : b_attitude));
+                    if (startAttitude == Memory_Attitude.None) startAttitude = b_attitude;
+                    // Only award Badwill when starting attitude was already < Neutral and the outcome did not raise it.
+                    if (startAttitude >= Memory_Attitude.Neutral || response >= Memory_Response.Success)
+                        badwill = 0;
+                }
             }
             if (tags.Contains("recreation") && actorRefs.Count > 2)
             {
@@ -3794,10 +3853,12 @@ public abstract partial class ActionPackage
                 trust = response >= Memory_Response.Success ? 1 : response < Memory_Response.Failure ? -1 : 0;
             }
             if (tags.Contains("interaction") && !tags.Contains("NonInteraction") && !tags.Contains("job")
+                && !tags.Contains("coercion") && !tags.Contains("forced") && !tags.Contains("rape") && !tags.Contains("raped")
+                && hasPermission && !isForced
                 && (b_attitude == Memory_Attitude.Like || b_attitude == Memory_Attitude.Love)
-                && response == Memory_Response.CriticalSuccess)
+                && response >= Memory_Response.Success)
             {
-                trust += 0.1f;
+                trust += 0.5f;
             }
             if (tags.Contains("touch"))
             {
@@ -4281,7 +4342,7 @@ public abstract partial class ActionPackage
         this.LoggedBegin = true;
     }
 
-    void CollectAfterKojo(MessageCollect messages, KojoCollector line)
+    internal void CollectAfterKojo(MessageCollect messages, KojoCollector line)
     {
         // Only the first attempt runs the request phase. SourceEvent covers every repeat.
         if (SourceEvent?.apReport is EventAPReport report) report.PendingAfter.Add(line);
@@ -4307,6 +4368,8 @@ public abstract partial class ActionPackage
                 if (RecordingRoom != null && RecordingRoom.HasRecording) RecordingRoom.NotifyKojoCollect(kol, MessageCollect_Type.kojo_after);
             }
         }
+        if (isPlayerRelatedPackage && job?.ParentRoom != null)
+            BystanderReactionUtility.TryCollectAfterKojo(this, m);
     }
 
     public virtual void LogMessage_After(MessageCollect m = null)

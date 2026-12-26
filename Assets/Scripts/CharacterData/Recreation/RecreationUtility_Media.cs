@@ -54,18 +54,45 @@ public static partial class RecreationUtility
     }
 
     /// <summary>
-    /// A media item for activity at venue, chosen at random among the matching items in its inventory: with a time
-    /// given (end > start), only one whose runtime fits it. "" = none.
+    /// A media item for activity at venue, chosen among the matching items in its inventory (weighted by picker's
+    /// template preferences when provided): with a time given (end > start), only one whose runtime fits it. "" = none.
     /// </summary>
     public static string PickMedia(Manageable venue, RecreationActivity activity, int start = 0, int end = 0,
-        RecreationGroup exceptSession = null, RecreationBooking exceptBooking = null)
+        RecreationGroup exceptSession = null, RecreationBooking exceptBooking = null, Character_Trainable picker = null)
     {
         if (activity?.requireMedia == null) return "";
         var ids = MediaInInventory(venue, activity.requireMedia);
         if (end > start)
             for (int i = ids.Count - 1; i >= 0; i--)
                 if (MediaHours(ids[i]) > end - start) ids.RemoveAt(i);
-        return ids.Count == 0 ? "" : ids[UnityEngine.Random.Range(0, ids.Count)];
+        if (ids.Count == 0) return "";
+        if (ids.Count == 1) return ids[0];
+
+        var tpl = picker?.Template;
+        if (tpl != null && ((tpl.likedTags != null && tpl.likedTags.Count > 0)
+            || (tpl.dislikedTags != null && tpl.dislikedTags.Count > 0)
+            || (tpl.likedItemIDs != null && tpl.likedItemIDs.Count > 0)))
+        {
+            var items = scr_System_Serializer.current?.MasterList?.Items;
+            var weights = new List<float>(ids.Count);
+            for (int i = 0; i < ids.Count; i++)
+            {
+                var item = items?.GetByID(ids[i]);
+                if (item != null)
+                {
+                    int pref = tpl.EvaluateItemPreference(item);
+                    weights.Add(pref >= 2 ? 2.2f : pref == 1 ? 1.6f : pref < 0 ? 0.45f : 1.0f);
+                }
+                else
+                {
+                    var media = ItemComponentTemplate_Media.Of(ids[i]);
+                    weights.Add(tpl.GetTagPreferenceWeight(media?.mediaTags, ids[i]));
+                }
+            }
+            return ids[WeightedIndex(weights)];
+        }
+
+        return ids[UnityEngine.Random.Range(0, ids.Count)];
     }
 
     /// <summary>
@@ -74,16 +101,16 @@ public static partial class RecreationUtility
     public static void EnsureMedia(Character_Factions f, RecreationBooking b)
     {
         if (b == null) return;
-        SelectBookingMedia(b, b.GetActivity(f));
+        SelectBookingMedia(b, b.GetActivity(f), f?.Owner);
     }
 
-    static void SelectBookingMedia(RecreationBooking b, RecreationActivity activity)
+    static void SelectBookingMedia(RecreationBooking b, RecreationActivity activity, Character_Trainable picker = null)
     {
         if (activity?.requireMedia == null) return;
         // Empty means not selected yet; null records a failed initial detection on the existing saved reference.
         string selected = b.Session != null ? b.Session.mediaItemID : b.mediaItemID;
         if (selected == null || selected.Length > 0) return;
-        string id = PickMedia(b.Faction, activity, b.AbsStart, b.AbsEnd, b.Session, b);
+        string id = PickMedia(b.Faction, activity, b.AbsStart, b.AbsEnd, b.Session, b, picker);
         if (b.Session != null) b.Session.mediaItemID = id == "" ? null : id;
         else b.mediaItemID = id == "" ? null : id;
     }

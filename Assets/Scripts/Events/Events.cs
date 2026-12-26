@@ -537,6 +537,21 @@ public class Event_CharaCondition
     public RelationshipRequirement selfRelationshipRequirement = null;
 
     /// <summary>
+    /// Optional trait allow-list: passes if null/empty OR actor Stats.HasTrait(t) for ANY t in requireTraits.
+    /// </summary>
+    public List<string> requireTraits = null;
+
+    /// <summary>
+    /// Optional trait deny-list: fails if actor Stats.HasTrait(t) for ANY t in excludeTraits.
+    /// </summary>
+    public List<string> excludeTraits = null;
+
+    /// <summary>
+    /// If true, requires actor Stats != null and Stats.HasSymptomaticPMS().
+    /// </summary>
+    public bool requireSymptomaticPMS = false;
+
+    /// <summary>
     /// Optional localization key shown by EventUtility.Diagnose when this condition fails (e.g. on a disabled
     /// OnDialogue_Permissions button). Supports $name$ (the checked character). Empty = generic description.
     /// </summary>
@@ -630,6 +645,14 @@ public class Event : I_SerializationCallbackReceiver
     public class RoomCondition
     {
         public List<string> parameters = new List<string>();
+        /// <summary>Passes if room.isRoomPrivate and player (RefID 0) owns the room.</summary>
+        public bool isPlayerPrivateRoom = false;
+        /// <summary>Passes if self owns the room.</summary>
+        public bool isSelfRoomOwner = false;
+        /// <summary>Passes if self does not own the room.</summary>
+        public bool notSelfRoomOwner = false;
+        /// <summary>Passes if room is private or has at most 2 awake noticing occupants.</summary>
+        public bool isQuietOneOnOne = false;
     }
 
 
@@ -2076,7 +2099,58 @@ public class Event : I_SerializationCallbackReceiver
             RecoverStaminaAndEnergy,
 
             /// <summary>[entry label] Publish a silent AP's output once, keeping its portrait context.</summary>
-            FlushAPReport
+            FlushAPReport,
+
+            /// <summary>
+            /// [optional string targetKey = "self"] - removes self (or resolved targets) from the player party
+            /// via scr_System_CampaignManager.current.party.RemoveFromParty.
+            /// </summary>
+            RemoveFromPlayerParty,
+
+            /// <summary>
+            /// [optional string targetKey = "self", optional int minutes = 45] - sets a party-follow leave snooze
+            /// cooldown ("party_leave_snooze") on self (or resolved targets) so they don't immediately ask to leave again.
+            /// </summary>
+            SetPartyLeaveSnooze,
+
+            /// <summary>
+            /// [string targetKey = "target", optional string otherKey = "self", optional int minutes = 60] - marks target
+            /// as sharing a warm deep-talk atmosphere with other (RelationshipManager.SetDeepTalkAtmosphere).
+            /// </summary>
+            SetDeepTalkAtmosphere,
+
+            /// <summary>
+            /// [string targetKey = "target", optional string otherKey = "self", optional int minutes = 45] - marks target
+            /// as under active intimidated pressure from other (RelationshipManager.SetIntimidatedPressure).
+            /// </summary>
+            SetIntimidatedPressure,
+
+            /// <summary>
+            /// [optional string targetKey = "target"] - forces immediate attitude re-evaluation
+            /// (RelationshipManager.SelectAttitude(false)) so any attitude-shift beat fires right away.
+            /// </summary>
+            ForceRefreshAttitude,
+
+            /// <summary>
+            /// [string targetKey, string otherKey, float moodDelta, float stressDelta, string descLocKey] - records a
+            /// mood/stress memory entry on target referencing other.
+            /// </summary>
+            AddMoodletMemory,
+
+            /// <summary>
+            /// [string storeKey, optional string selectedItemKey = "giftItemID", optional int maxCount = 6] - populates
+            /// up to maxCount giftable non-currency, non-quest items from player's active party / home inventory into
+            /// EventInstance.StoredOptions[storeKey]. Always returns true; branch on ExistStoredOptions.
+            /// </summary>
+            PopulateGiftOptions,
+
+            /// <summary>
+            /// [optional string giverKey = "self", optional string targetKey = "target", optional string selectedItemKey = "giftItemID"] -
+            /// consumes 1 of the chosen item from player inventory, evaluates target.Template.EvaluateItemPreference(item),
+            /// sets AppendStrings["giftReactionKey"] to Gift_Loved/Gift_Liked/Gift_Neutral/Gift_Disliked, applies scaled
+            /// Goodwill/Trust/Badwill/Moodlet, and sets daily gift_given_today = 1.
+            /// </summary>
+            GiveGiftItem
 
         }
     }

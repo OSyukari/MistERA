@@ -1,0 +1,286 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_compliment_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被动接受（屈服）",
+                                    "responses": [
+                                        "pb_com_interaction_compliment_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "shy",
+                                        "blush",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "受方欣然倾听（好感）",
+                                    "responses": [
+                                        "pb_com_interaction_compliment_Begin_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "neutral",
+                                "focused"
+                            ],
+                            "_comment": "受方略微意外（普通/惊讶）",
+                            "responses": [
+                                "pb_com_interaction_compliment_Begin_1"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed",
+                                "calm"
+                            ],
+                            "_comment": "行动开始兜底",
+                            "responses": [
+                                "pb_com_interaction_compliment_Begin_4"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_compliment",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "happy",
+                                                "blush",
+                                                "shy",
+                                                "excited"
+                                            ],
+                                            "_comment": "成功（好感：害羞欣喜）",
+                                            "responses": [
+                                                "pb_com_interaction_compliment_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed",
+                                                "happy",
+                                                "calm"
+                                            ],
+                                            "_comment": "成功（中立：礼貌致谢点头）",
+                                            "responses": [
+                                                "pb_com_interaction_compliment_4"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：半信半疑勉强收下）",
+                                    "extraSelfPortraitTags": [
+                                        "doubt",
+                                        "pouting",
+                                        "awkward",
+                                        "calm"
+                                    ],
+                                    "responses": [
+                                        "pb_com_interaction_compliment_2"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（觉得像客套奉承，礼貌敷衍过去）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "doubt",
+                                "uninterested",
+                                "bored"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_compliment_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "blush",
+                                        "shy",
+                                        "excited"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "pb_com_interaction_compliment_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "happy",
+                                        "calm"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "pb_com_interaction_compliment_4"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "doubt",
+                                "pouting",
+                                "awkward",
+                                "calm"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_compliment_2"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "shy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "失败但态度轻松",
+                                    "responses": [
+                                        "pb_com_interaction_compliment_6"
+                                    ]
+                                }
+                            ],
+                            "_comment": "失败且尴尬",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "disappointed",
+                                "tired",
+                                "doubt"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_compliment_5"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_compliment_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "友好拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy",
+                                        "gentle"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_interaction_compliment_Refuse_2"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "cold",
+                                "annoyed",
+                                "uninterested",
+                                "distant"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "冷淡拒绝",
+                            "responses": [
+                                "pb_com_interaction_compliment_Refuse_1"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_interaction_compliment_Begin_1": "(unimplemented)",
+                "pb_com_interaction_compliment_Begin_2": "(unimplemented)",
+                "pb_com_interaction_compliment_Begin_3": "(unimplemented)",
+                "pb_com_interaction_compliment_Begin_4": "(unimplemented)",
+                "pb_com_interaction_compliment_1": "(unimplemented)",
+                "pb_com_interaction_compliment_2": "(unimplemented)",
+                "pb_com_interaction_compliment_3": "(unimplemented)",
+                "pb_com_interaction_compliment_4": "(unimplemented)",
+                "pb_com_interaction_compliment_5": "(unimplemented)",
+                "pb_com_interaction_compliment_6": "(unimplemented)",
+                "pb_com_interaction_compliment_Refuse_1": "(unimplemented)",
+                "pb_com_interaction_compliment_Refuse_2": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

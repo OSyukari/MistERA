@@ -1,0 +1,83 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_topic_proud",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "分享方（话题拥有者）｜收获对方称赞（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_proud_Owner_Success_1",
+                                "com_interaction_talk_topic_proud_Owner_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "分享方（话题拥有者）｜对方反应敷衍（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_proud_Owner_Fail_1",
+                                "com_interaction_talk_topic_proud_Owner_Fail_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾听方｜真诚夸赞肯定（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_proud_Listener_Success_1",
+                                "com_interaction_talk_topic_proud_Listener_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾听方｜敷衍应付（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_proud_Listener_Fail_1",
+                                "com_interaction_talk_topic_proud_Listener_Fail_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_talk_topic_proud_Owner_Success_1": "「嘿嘿，毕竟我也下了不少功夫嘛！」",
+                "com_interaction_talk_topic_proud_Owner_Success_2": "「能得到你的认可，感觉之前的努力都值了。」",
+                "com_interaction_talk_topic_proud_Owner_Fail_1": "「唔，夸我一句又不会少块肉……」",
+                "com_interaction_talk_topic_proud_Owner_Fail_2": "「好吧，看来我还得继续精进才行。」",
+                "com_interaction_talk_topic_proud_Listener_Success_1": "「真厉害啊，我就知道你肯定能做到的！」",
+                "com_interaction_talk_topic_proud_Listener_Success_2": "「太出色了，这下真该好好犒劳一下自己！」",
+                "com_interaction_talk_topic_proud_Listener_Fail_1": "「嗯，挺好的，继续保持吧。」",
+                "com_interaction_talk_topic_proud_Listener_Fail_2": "「哦，不错嘛……不过也别太得意啦。」"
+            },
+            "en-us": {
+                "com_interaction_talk_topic_proud_Owner_Success_1": "\"Heh, well, I did put a lot of effort into it!\"",
+                "com_interaction_talk_topic_proud_Owner_Success_2": "\"Hearing you say that makes all the hard work worth it.\"",
+                "com_interaction_talk_topic_proud_Owner_Fail_1": "\"Aw, come on, a little praise wouldn't hurt...\"",
+                "com_interaction_talk_topic_proud_Owner_Fail_2": "\"Alright, alright, guess I'll just have to top it next time.\"",
+                "com_interaction_talk_topic_proud_Listener_Success_1": "\"That's seriously impressive—I knew you had it in you!\"",
+                "com_interaction_talk_topic_proud_Listener_Success_2": "\"Well done! You definitely earned a pat on the back for that.\"",
+                "com_interaction_talk_topic_proud_Listener_Fail_1": "\"Yeah, neat. Keep it up, I guess.\"",
+                "com_interaction_talk_topic_proud_Listener_Fail_2": "\"Not bad... just don't let it go to your head.\""
+            }
+        }
+    }
+}

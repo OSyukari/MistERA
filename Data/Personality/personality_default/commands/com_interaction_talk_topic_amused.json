@@ -1,0 +1,83 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_topic_amused",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "分享方（话题拥有者）｜对方会心一笑（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_amused_Owner_Success_1",
+                                "com_interaction_talk_topic_amused_Owner_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "分享方（话题拥有者）｜对方没get到笑点（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_amused_Owner_Fail_1",
+                                "com_interaction_talk_topic_amused_Owner_Fail_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾听方｜觉得有趣并接话（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_amused_Listener_Success_1",
+                                "com_interaction_talk_topic_amused_Listener_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾听方｜没太明白哪里好笑（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_amused_Listener_Fail_1",
+                                "com_interaction_talk_topic_amused_Listener_Fail_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_talk_topic_amused_Owner_Success_1": "「哈哈，我就知道跟你说你会觉得有趣！」",
+                "com_interaction_talk_topic_amused_Owner_Success_2": "「现在想起来还是觉得挺有意思的呢。」",
+                "com_interaction_talk_topic_amused_Owner_Fail_1": "「呃……可能得亲身经历才能明白哪里好笑吧。」",
+                "com_interaction_talk_topic_amused_Owner_Fail_2": "「好吧，被我这么一讲好像没那么有趣了……」",
+                "com_interaction_talk_topic_amused_Listener_Success_1": "「噗，居然还有这种事，真有意思。」",
+                "com_interaction_talk_topic_amused_Listener_Success_2": "「哈哈，光听你形容就已经很有画面感了。」",
+                "com_interaction_talk_topic_amused_Listener_Fail_1": "「嗯……然后呢？笑点是在刚才那里吗？」",
+                "com_interaction_talk_topic_amused_Listener_Fail_2": "「唔，我好像没太get到其中的妙处……」"
+            },
+            "en-us": {
+                "com_interaction_talk_topic_amused_Owner_Success_1": "\"Haha, I knew you'd find that funny!\"",
+                "com_interaction_talk_topic_amused_Owner_Success_2": "\"Thinking back on it still puts a smile on my face.\"",
+                "com_interaction_talk_topic_amused_Owner_Fail_1": "\"Er... I guess you really had to be there.\"",
+                "com_interaction_talk_topic_amused_Owner_Fail_2": "\"Well, it sounded a lot funnier in my head...\"",
+                "com_interaction_talk_topic_amused_Listener_Success_1": "\"Hah, no way—that's actually hilarious.\"",
+                "com_interaction_talk_topic_amused_Listener_Success_2": "\"I can practically picture the whole scene already!\"",
+                "com_interaction_talk_topic_amused_Listener_Fail_1": "\"Wait... was that the punchline?\"",
+                "com_interaction_talk_topic_amused_Listener_Fail_2": "\"Hmm, I think that one went over my head.\""
+            }
+        }
+    }
+}

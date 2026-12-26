@@ -455,7 +455,6 @@
                 }
             ],
             "SortType":"SortedList",
-            "tags":["do_not_use"],
             "neutralID": "trait_SocialEncounter_default",
             "group_tooltip": "How one respond to social encounter."
         },
@@ -528,9 +527,7 @@
                     "trait_score":0,
                     "trait_tooltip": "more likely to express feeling, whether positive or negative, independent of one's capability at accurately expressing them."
                 }
-            ],
-            "tags":["do_not_use"],
-            "SortType":"SortedList",
+            ],            "SortType":"SortedList",
             "neutralID": "trait_Expressiveness_default",
             "group_tooltip": "Likelihood to express one's emotion openly."
         },
@@ -617,7 +614,25 @@
 "trait_PainSensitivity_insensitive":"迟钝",
 "trait_PainSensitivity_insensitive_tooltip":"%%trait_PainSensitivity_tooltip%%\n对疼痛的反应极为迟钝。",
 "trait_PainSensitivity_nopain":"无痛",
-"trait_PainSensitivity_nopain_tooltip":"%%trait_PainSensitivity_tooltip%%\n感受不到任何疼痛。"
+"trait_PainSensitivity_nopain_tooltip":"%%trait_PainSensitivity_tooltip%%\n感受不到任何疼痛。",
+"trait_SocialEncounter":"社交倾向",
+"trait_SocialEncounter_tooltip":"面对社交接触时的偏好与反应。",
+"trait_SocialEncounter_shutin":"社恐",
+"trait_SocialEncounter_shutin_tooltip":"%%trait_SocialEncounter_tooltip%%\n任何社交接触都会带来压力，独处时更安心。",
+"trait_SocialEncounter_individual":"喜静",
+"trait_SocialEncounter_individual_tooltip":"%%trait_SocialEncounter_tooltip%%\n面对陌生人容易紧张，更偏爱独处或熟悉的环境。",
+"trait_SocialEncounter_default":"普通",
+"trait_SocialEncounter_default_tooltip":"%%trait_SocialEncounter_tooltip%%\n默认社交倾向。",
+"trait_SocialEncounter_group":"喜群",
+"trait_SocialEncounter_group_tooltip":"%%trait_SocialEncounter_tooltip%%\n面对陌生环境容易紧张，与熟悉的人待在一起会更安心。",
+"trait_Expressiveness":"表达倾向",
+"trait_Expressiveness_tooltip":"坦率流露内心情绪的倾向程度。",
+"trait_Expressiveness_introvert":"内敛",
+"trait_Expressiveness_introvert_tooltip":"%%trait_Expressiveness_tooltip%%\n不常流露情感，更容易积攒压力。",
+"trait_Expressiveness_default":"普通",
+"trait_Expressiveness_default_tooltip":"%%trait_Expressiveness_tooltip%%\n默认表达倾向。",
+"trait_Expressiveness_extrovert":"外向",
+"trait_Expressiveness_extrovert_tooltip":"%%trait_Expressiveness_tooltip%%\n无论喜怒都更容易直接流露情绪。"
             },
             "en-us":
             {
@@ -655,7 +670,25 @@
 "trait_PainSensitivity_insensitive":"Pain Tolerant",
 "trait_PainSensitivity_insensitive_tooltip":"%%trait_PainSensitivity_tooltip%%\nresponds much less to pain.",
 "trait_PainSensitivity_nopain":"No Pain",
-"trait_PainSensitivity_nopain_tooltip":"%%trait_PainSensitivity_tooltip%%\ndoes not feel pain."
+"trait_PainSensitivity_nopain_tooltip":"%%trait_PainSensitivity_tooltip%%\ndoes not feel pain.",
+"trait_SocialEncounter":"Social Encounter",
+"trait_SocialEncounter_tooltip":"How one responds to social encounters.",
+"trait_SocialEncounter_shutin":"Shut-In",
+"trait_SocialEncounter_shutin_tooltip":"%%trait_SocialEncounter_tooltip%%\nStressed by any social encounter; happiest when left alone.",
+"trait_SocialEncounter_individual":"Prefer Alone",
+"trait_SocialEncounter_individual_tooltip":"%%trait_SocialEncounter_tooltip%%\nStressed by new encounters; feels comfortable in familiar environments.",
+"trait_SocialEncounter_default":"Default",
+"trait_SocialEncounter_default_tooltip":"%%trait_SocialEncounter_tooltip%%\nDefault social encounter preference.",
+"trait_SocialEncounter_group":"Prefer People",
+"trait_SocialEncounter_group_tooltip":"%%trait_SocialEncounter_tooltip%%\nStressed by new environments; feels comfortable around familiar people.",
+"trait_Expressiveness":"Expressiveness",
+"trait_Expressiveness_tooltip":"Likelihood to express one's emotions openly.",
+"trait_Expressiveness_introvert":"Introvert",
+"trait_Expressiveness_introvert_tooltip":"%%trait_Expressiveness_tooltip%%\nMuch less likely to express feelings; accumulates stress faster.",
+"trait_Expressiveness_default":"Default",
+"trait_Expressiveness_default_tooltip":"%%trait_Expressiveness_tooltip%%\nDefault expressiveness.",
+"trait_Expressiveness_extrovert":"Extrovert",
+"trait_Expressiveness_extrovert_tooltip":"%%trait_Expressiveness_tooltip%%\nMore likely to express feelings openly, whether positive or negative."
             }
         }
     }

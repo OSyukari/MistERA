@@ -477,6 +477,11 @@ public class SkillManager
 
     protected Dictionary<string, Knowledge_Instance> KnowledgeInstances = new Dictionary<string, Knowledge_Instance>();
 
+    public bool HasAnyKnowledge()
+    {
+        return knowledges != null && knowledges.Count > 0;
+    }
+
     public double GetKnowledgeScore(string id)
     {
         if (KnowledgeInstances.TryGetValue(id, out var entry)) return entry.Score;

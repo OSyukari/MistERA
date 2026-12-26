@@ -94,6 +94,8 @@
     "stat_PSY": 14,
     "stat_WIL": 16,
     "personalityID": "personality_default",
+    "likedTags": [ "reading", "paperbook", "fashion", "swimwear", "erotic", "tea" ],
+    "dislikedTags": [ "exercise", "training" ],
     "traits_body_sex": [
         "trait_Sensitivity_B_supersensitive", "trait_Sensitivity_M_default", "trait_Sensitivity_C_sensitive",
         "trait_Sensitivity_V_supersensitive", "trait_Sensitivity_A_default",
@@ -110,7 +112,8 @@
       "trait_MemoryCapacity_veryhigh",
       "trait_MemoryRetention_high",
       "trait_EnergyCapacity_high",
-      "trait_MentalFortitude_high"
+      "trait_MentalFortitude_high",
+      "trait_SocialEncounter_group"
     ],
 
     "initialInventory":[

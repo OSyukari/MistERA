@@ -2,7 +2,7 @@
     "Items":{
         "list":[
         {
-            "id":"clothing_outer_head_helmet",
+            "id":"clothing_outer_head_helmet", "weight":2.5,
             "promptTags":["armor","helmet","covered face"],
             "itemComps_Template":[
                 {
@@ -28,7 +28,7 @@
                 }
             ]
         },{
-            "id":"clothing_outer_breastplate",
+            "id":"clothing_outer_breastplate", "weight":8,
             "promptTags":["armor","breastplate","chest armor"],
             "itemComps_Template":[
                 {
@@ -54,7 +54,7 @@
                 }
             ]
         },{
-            "id":"clothing_outer_waistplate",
+            "id":"clothing_outer_waistplate", "weight":4,
             "promptTags":["armor","waistplate","waist armor"],
             "itemComps_Template":[
                 {
@@ -79,7 +79,7 @@
                 }
             ]
         },{
-            "id":"clothing_outer_gauntlet",
+            "id":"clothing_outer_gauntlet", "weight":1.5,
             "promptTags":["armor","gauntlets","covered hands","covered arms"],
             "itemComps_Template":[
                 {
@@ -105,7 +105,7 @@
                 }
             ]
         },{
-            "id":"clothing_outer_boots",
+            "id":"clothing_outer_boots", "weight":3,
             "promptTags":["armor","greaves","armored boots","covered legs"],
             "itemComps_Template":[
                 {
@@ -132,7 +132,7 @@
             ]
         },
 {
-    "id":"clothing_outer_suit",
+    "id":"clothing_outer_suit", "weight":1,
     "promptTags":["suit","formal wear"],
     "itemComps_Template":[
         {
@@ -147,7 +147,7 @@
     ]
 },
 {
-    "id":"clothing_outer_longcoat",
+    "id":"clothing_outer_longcoat", "weight":2,
     "Tags":["clothing_winter_outerwear"],
     "promptTags":["long coat","coat","outerwear"],
     "itemComps_Template":[

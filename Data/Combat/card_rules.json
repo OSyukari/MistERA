@@ -1,0 +1,98 @@
+
+{
+    "_comment":"Combat with cards (Docs/Combat/Plan_Cards.md): numbers, cards and decks. Every number not listed keeps its default, see CardRules in Assets/Scripts/Combat/Cards/CardData.cs",
+    "CardCombat":{
+        "rules":{
+            "Columns":5, "Die":4,
+            "Start":3, "Draw":2, "DrawTo":3, "Hand":5,
+            "GuardPosture":1, "GuardedPosture":2, "ClashPosture":2,
+            "PostureShare":0.6, "PostureBack":2, "BrokenRounds":2,
+            "Heavy":2, "Grab":6, "HeavyFrom":90, "BonesPierce":0.5,
+            "Web":4, "WebHolds":100, "Ambush":5, "Stone":3, "Fists":3,
+            "PerTarget":3, "Patience":2,
+            "PartyPosture":0.8, "PartySpeed":1, "HeavyArmorSpeed":1, "HeavyArmor":2, "LightArmor":1,
+            "TrainedFrom":2, "ExpertFrom":99
+        },
+        "_comment_cards":"Type: what a guard has to match. Guard: what the card can guard against. Track: tracking against evasion. Big: always counts as heavy",
+        "cards":[
+            { "Kind":"H", "Type":"H", "Guard":"H" },
+            { "Kind":"V", "Type":"V", "Guard":"V" },
+            { "Kind":"T", "Type":"T", "Speed":2 },
+            { "_comment":"finisher, ends a combo", "Kind":"L", "Type":"V" },
+            { "_comment":"execution", "Kind":"F", "Type":"V", "Track":-1, "Big":true },
+            { "_comment":"move", "Kind":"M" },
+            { "_comment":"charge", "Kind":"C", "Type":"C", "Reach":1, "Big":true },
+            { "_comment":"grapple", "Kind":"G", "Type":"G" },
+            { "_comment":"pounce", "Kind":"P", "Type":"P", "Reach":1, "Big":true },
+            { "_comment":"stone", "Kind":"R", "Type":"R", "Reach":2, "Track":0, "Speed":-2 },
+            { "_comment":"arrow of an enemy", "Kind":"A", "Type":"A", "Reach":3, "Near":1, "Track":0, "Speed":-1 },
+            { "_comment":"web", "Kind":"W", "Type":"W", "Reach":2, "Near":1, "Track":0, "Speed":-1 },
+            { "_comment":"shot, reach, tracking and speed come from the weapon", "Kind":"S", "Type":"S", "Track":0 }
+        ],
+        "_comment_speed":"Speed: how soon it lands after deciding on it. High for bullets, low for arrows and stones",
+        "_comment_weapons":"The first one that has all RequireTags of a carried weapon is used. Pool: the 9 cards that are drawn. Extra: 3 that never are. Next: combo of somebody trained",
+        "weapons":[
+            {
+                "ID":"rifle", "RequireTags":["firearm","rifle"], "Skill":"skill_firearm",
+                "Gun":true, "Damage":12, "Mag":1, "Reach":3, "Near":1, "Track":-1, "Speed":4,
+                "Pool":[ {"Kind":"S","Count":5}, {"Kind":"M","Count":4} ],
+                "Extra":[ {"Kind":"S","Count":2}, {"Kind":"G","Count":1} ]
+            },
+            {
+                "ID":"handgun", "RequireTags":["firearm"], "Skill":"skill_firearm",
+                "Gun":true, "Damage":7, "Mag":4, "Reach":2, "Near":0, "Track":0, "Speed":4,
+                "Pool":[ {"Kind":"S","Count":6}, {"Kind":"M","Count":3} ],
+                "Extra":[ {"Kind":"S","Count":2}, {"Kind":"G","Count":1} ]
+            },
+            {
+                "ID":"bow", "RequireTags":["bow"], "Skill":"skill_projectile",
+                "Gun":true, "Damage":6, "Mag":4, "Reach":3, "Near":1, "Track":-1, "Speed":-1,
+                "Pool":[ {"Kind":"S","Count":6}, {"Kind":"M","Count":3} ],
+                "Extra":[ {"Kind":"S","Count":2}, {"Kind":"G","Count":1} ]
+            },
+            {
+                "ID":"crossbow", "RequireTags":["crossbow"], "Skill":"skill_projectile",
+                "Gun":true, "Damage":9, "Mag":1, "Reach":3, "Near":1, "Track":-1, "Speed":0,
+                "Pool":[ {"Kind":"S","Count":5}, {"Kind":"M","Count":4} ],
+                "Extra":[ {"Kind":"S","Count":2}, {"Kind":"G","Count":1} ]
+            },
+            {
+                "_comment":"stones do not pierce",
+                "ID":"sling", "RequireTags":["sling"], "Skill":"skill_projectile",
+                "Gun":true, "Damage":4, "Mag":4, "Reach":2, "Near":1, "Track":-1, "Speed":-2, "Blunt":true,
+                "Pool":[ {"Kind":"S","Count":6}, {"Kind":"M","Count":3} ],
+                "Extra":[ {"Kind":"S","Count":2}, {"Kind":"G","Count":1} ]
+            },
+            {
+                "_comment":"no weapon has this tag yet",
+                "ID":"daggers", "RequireTags":["short_blade"],
+                "Damage":3,
+                "Pool":[ {"Kind":"H","Count":2}, {"Kind":"V","Count":1}, {"Kind":"T","Count":2}, {"Kind":"M","Count":4} ],
+                "Extra":[ {"Kind":"F","Count":2}, {"Kind":"C","Count":1} ],
+                "Next":[ {"From":"T","To":"H"}, {"From":"H","To":"V"}, {"From":"V","To":"L"} ]
+            },
+            {
+                "ID":"cutlass", "RequireTags":["blade"],
+                "Damage":4,
+                "Pool":[ {"Kind":"H","Count":3}, {"Kind":"V","Count":2}, {"Kind":"T","Count":2}, {"Kind":"M","Count":2} ],
+                "Extra":[ {"Kind":"F","Count":2}, {"Kind":"C","Count":1} ],
+                "Next":[ {"From":"H","To":"T"}, {"From":"T","To":"L"}, {"From":"V","To":"H"} ]
+            },
+            {
+                "ID":"club", "RequireTags":["blunt","melee"],
+                "Damage":4,
+                "Pool":[ {"Kind":"H","Count":2}, {"Kind":"V","Count":4}, {"Kind":"T","Count":1}, {"Kind":"M","Count":2} ],
+                "Extra":[ {"Kind":"F","Count":2}, {"Kind":"G","Count":1} ],
+                "Next":[ {"From":"V","To":"H"}, {"From":"H","To":"L"} ]
+            },
+            {
+                "_comment":"nothing else fits",
+                "ID":"bare_hands",
+                "Damage":3,
+                "Pool":[ {"Kind":"H","Count":3}, {"Kind":"V","Count":2}, {"Kind":"G","Count":1}, {"Kind":"M","Count":3} ],
+                "Extra":[ {"Kind":"G","Count":2}, {"Kind":"C","Count":1} ],
+                "Next":[ {"From":"H","To":"V"}, {"From":"V","To":"L"} ]
+            }
+        ]
+    }
+}

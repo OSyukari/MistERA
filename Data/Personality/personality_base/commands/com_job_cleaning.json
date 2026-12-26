@@ -351,6 +351,18 @@
                                     "responses": [
                                         "pb_com_job_cleaning_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_job_cleaning_10"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -490,6 +502,7 @@
                 "pb_com_job_cleaning_7": "(unimplemented)",
                 "pb_com_job_cleaning_8": "(unimplemented)",
                 "pb_com_job_cleaning_9": "(unimplemented)",
+                "pb_com_job_cleaning_10": "(unimplemented)",
                 "pb_com_job_cleaning_Refuse_1": "$self$摇头拒绝了。\n\"我现在不想去打扫，你自己忙吧。\"",
                 "pb_com_job_cleaning_Refuse_2": "$self$摆摆手。\n\"清扫的事先不了，我有别的安排。\"",
                 "pb_com_job_cleaning_Refuse_3": "(unimplemented)"

@@ -405,7 +405,7 @@
                 ]
             },
             "AcceptanceCheck":{ "baseAcceptanceValue":5 },
-            "DifficultyCheck":{ "baseD20Check":10 },
+            "DifficultyCheck":{ "baseD20Check":7 },
             "description_begin": {
                 "Entries": [
                     {
@@ -438,6 +438,7 @@
             "ActionPackageClass":"ActionPackage_Talk",
             "displayName":"com_interaction_talk_displayName_1",
             "timeScale":5,
+            "HideWhenInvalid":true,
             "comTags":["interaction","canbeignored","social"],
             "requirements":
             { 
@@ -469,7 +470,7 @@
                 ]
             },
             "AcceptanceCheck":{ "baseAcceptanceValue":5 },
-            "DifficultyCheck":{ "baseD20Check":10 },
+            "DifficultyCheck":{ "baseD20Check":7 },
             "description_begin": {
                 "Entries": [
                     {
@@ -494,6 +495,221 @@
             "description_ongoing":{ "Entries":[{"texts":["com_interaction_talk_topic_ongoing_1", "com_interaction_talk_topic_ongoing_2", "com_interaction_talk_topic_ongoing_3"]}], "keepLooking":false },
             "description_remove":{ "Entries":[{"texts":["com_interaction_talk_topic_description_remove_1", "com_interaction_talk_topic_description_remove_2", "com_interaction_talk_topic_description_remove_3"]}], "keepLooking":false },
             "description_onComplete":{ "Entries":[{"texts":["com_interaction_talk_topic_description_onComplete_1", "com_interaction_talk_topic_description_onComplete_2", "com_interaction_talk_topic_description_onComplete_3"]}], "keepLooking":false }
+        },
+        {
+            "ID":"com_interaction_apologize",
+            "kojoParticipants":"PairMutual",
+            "ActionPackageClass":"ActionPackage_Social",
+            "displayName":"com_interaction_apologize_displayName",
+            "timeScale":5,
+            "HideWhenInvalid":true,
+            "comTags":["interaction","social","apologize"],
+            "requirements":
+            {
+                "requirement":{
+                    "forbidTeammateJoin":true,
+                    "doerCount":1,
+                    "receiverCount":1,
+                    "req_Doers":{ "allowNPC":false }
+                }
+            },
+            "variants":[
+                {
+                    "requirements":{
+                        "requirement":{ "receiverCount":1 }
+                    },
+                    "displayName":"com_interaction_apologize_displayName"
+                }
+            ],
+            "AcceptanceCheck":{ "baseAcceptanceValue":3 },
+            "DifficultyCheck":{ "baseD20Check":7 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":false,
+                        "texts":[
+                            "com_interaction_apologize_begin_1",
+                            "com_interaction_apologize_begin_2",
+                            "com_interaction_apologize_begin_3"
+                        ]
+                    }
+                ]
+            },
+            "description_ongoing":{ "Entries":[{"texts":["com_interaction_apologize_ongoing_1"]}], "keepLooking":false },
+            "description_remove":{ "Entries":[{"texts":["com_interaction_apologize_remove_1"]}], "keepLooking":false },
+            "description_onComplete":{ "Entries":[{"texts":["com_interaction_apologize_onComplete_1"]}], "keepLooking":false }
+        },
+        {
+            "ID":"com_interaction_talk_hobby",
+            "kojoParticipants":"PairMutual",
+            "ActionPackageClass":"ActionPackage_Social",
+            "displayName":"com_interaction_talk_hobby_displayName",
+            "timeScale":5,
+            "HideWhenInvalid":true,
+            "comTags":["interaction","canbeignored","social","hobby"],
+            "requirements":
+            {
+                "requirement":{
+                    "forbidTeammateJoin":true,
+                    "doerCount":1,
+                    "receiverCount":1,
+                    "req_Doers":{ "allowNPC":false }
+                }
+            },
+            "variants":[
+                {
+                    "requirements":{
+                        "requirement":{ "receiverCount":1 }
+                    },
+                    "displayName":"com_interaction_talk_hobby_displayName"
+                }
+            ],
+            "AcceptanceCheck":{ "baseAcceptanceValue":5 },
+            "DifficultyCheck":{ "baseD20Check":6 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":false,
+                        "texts":[
+                            "com_interaction_talk_hobby_begin_1",
+                            "com_interaction_talk_hobby_begin_2",
+                            "com_interaction_talk_hobby_begin_3"
+                        ]
+                    }
+                ]
+            },
+            "description_ongoing":{ "Entries":[{"texts":["com_interaction_talk_hobby_ongoing_1"]}], "keepLooking":false },
+            "description_remove":{ "Entries":[{"texts":["com_interaction_talk_hobby_remove_1"]}], "keepLooking":false },
+            "description_onComplete":{ "Entries":[{"texts":["com_interaction_talk_hobby_onComplete_1"]}], "keepLooking":false }
+        },
+        {
+            "ID":"com_interaction_compliment",
+            "kojoParticipants":"PairMutual",
+            "ActionPackageClass":"ActionPackage_Social",
+            "displayName":"com_interaction_compliment_displayName",
+            "timeScale":5,
+            "HideWhenInvalid":true,
+            "comTags":["interaction","canbeignored","social","compliment"],
+            "requirements":
+            {
+                "requirement":{
+                    "forbidTeammateJoin":true,
+                    "doerCount":1,
+                    "receiverCount":1,
+                    "req_Doers":{ "allowNPC":false }
+                }
+            },
+            "variants":[
+                {
+                    "requirements":{
+                        "requirement":{ "receiverCount":1 }
+                    },
+                    "displayName":"com_interaction_compliment_displayName"
+                }
+            ],
+            "AcceptanceCheck":{ "baseAcceptanceValue":5 },
+            "DifficultyCheck":{ "baseD20Check":6 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":false,
+                        "texts":[
+                            "com_interaction_compliment_begin_1",
+                            "com_interaction_compliment_begin_2",
+                            "com_interaction_compliment_begin_3"
+                        ]
+                    }
+                ]
+            },
+            "description_ongoing":{ "Entries":[{"texts":["com_interaction_compliment_ongoing_1"]}], "keepLooking":false },
+            "description_remove":{ "Entries":[{"texts":["com_interaction_compliment_remove_1"]}], "keepLooking":false },
+            "description_onComplete":{ "Entries":[{"texts":["com_interaction_compliment_onComplete_1"]}], "keepLooking":false }
+        },
+        {
+            "ID":"com_interaction_tease",
+            "kojoParticipants":"PairMutual",
+            "ActionPackageClass":"ActionPackage_Social",
+            "displayName":"com_interaction_tease_displayName",
+            "timeScale":5,
+            "HideWhenInvalid":true,
+            "comTags":["interaction","canbeignored","social","highrisk_social","tease"],
+            "requirements":
+            {
+                "requirement":{
+                    "forbidTeammateJoin":true,
+                    "doerCount":1,
+                    "receiverCount":1,
+                    "req_Doers":{ "allowNPC":false }
+                }
+            },
+            "variants":[
+                {
+                    "requirements":{
+                        "requirement":{ "receiverCount":1 }
+                    },
+                    "displayName":"com_interaction_tease_displayName"
+                }
+            ],
+            "AcceptanceCheck":{ "baseAcceptanceValue":5 },
+            "DifficultyCheck":{ "baseD20Check":10 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":false,
+                        "texts":[
+                            "com_interaction_tease_begin_1",
+                            "com_interaction_tease_begin_2",
+                            "com_interaction_tease_begin_3"
+                        ]
+                    }
+                ]
+            },
+            "description_ongoing":{ "Entries":[{"texts":["com_interaction_tease_ongoing_1"]}], "keepLooking":false },
+            "description_remove":{ "Entries":[{"texts":["com_interaction_tease_remove_1"]}], "keepLooking":false },
+            "description_onComplete":{ "Entries":[{"texts":["com_interaction_tease_onComplete_1"]}], "keepLooking":false }
+        },
+        {
+            "ID":"com_interaction_demand_obey",
+            "kojoParticipants":"PairMutual",
+            "ActionPackageClass":"ActionPackage_Social",
+            "displayName":"com_interaction_demand_obey_displayName",
+            "timeScale":5,
+            "HideWhenInvalid":true,
+            "comTags":["interaction","social","highrisk_social","coercion"],
+            "requirements":
+            {
+                "requirement":{
+                    "forbidTeammateJoin":true,
+                    "doerCount":1,
+                    "receiverCount":1,
+                    "req_Doers":{ "allowNPC":false }
+                }
+            },
+            "variants":[
+                {
+                    "requirements":{
+                        "requirement":{ "receiverCount":1 }
+                    },
+                    "displayName":"com_interaction_demand_obey_displayName"
+                }
+            ],
+            "AcceptanceCheck":{ "baseAcceptanceValue":5 },
+            "DifficultyCheck":{ "baseD20Check":6 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":false,
+                        "texts":[
+                            "com_interaction_demand_obey_begin_1",
+                            "com_interaction_demand_obey_begin_2",
+                            "com_interaction_demand_obey_begin_3"
+                        ]
+                    }
+                ]
+            },
+            "description_ongoing":{ "Entries":[{"texts":["com_interaction_demand_obey_ongoing_1"]}], "keepLooking":false },
+            "description_remove":{ "Entries":[{"texts":["com_interaction_demand_obey_remove_1"]}], "keepLooking":false },
+            "description_onComplete":{ "Entries":[{"texts":["com_interaction_demand_obey_onComplete_1"]}], "keepLooking":false }
         },
         {
             "ID": "com_furniture_combat_sim",
@@ -545,6 +761,11 @@
             "ActionPackageClass": "ActionPackage_Interaction",
             "displayName": "com_furniture_mealPrep_displayName",
             "timeScale": 15,
+            "expEventConfig": {
+                "expEventIDs": ["exp_event_cooking"],
+                "triggerChance": 0.35,
+                "allowOnFailure": false
+            },
             "comTags": [
                 "furniture", 
                 "job",
@@ -819,7 +1040,54 @@
                 "com_player_putDownHere_begin_2": "$doer.firstname$把$receiver.firstname$从怀里放了下来",
                 "com_player_putDownHere_begin_3": "$doer.firstname$松开手臂把$receiver.firstname$放了下来",
                 "comManager_com_follow_stop_begin_2": "$receiver.firstname$不再跟着$doer.firstname$了",
-                "comManager_com_follow_stop_begin_3": "$receiver.firstname$没再跟上$doer.firstname$的步子"
+                "comManager_com_follow_stop_begin_3": "$receiver.firstname$没再跟上$doer.firstname$的步子",
+
+                "com_interaction_apologize": "向心怀不满或敌意的对方诚恳道歉，缓解负面记忆并降低恶感。",
+                "com_interaction_apologize_displayName": "道歉",
+                "com_interaction_apologize_begin_1": "$doer.firstname$放低姿态，认真地向$receiver.firstname$道了歉",
+                "com_interaction_apologize_begin_2": "$doer.firstname$开口向$receiver.firstname$赔起了不是",
+                "com_interaction_apologize_begin_3": "$doer.firstname$诚恳地向$receiver.firstname$表达了歉意",
+                "com_interaction_apologize_ongoing_1": "$doer.firstname$正在向$receiver.firstname$道歉",
+                "com_interaction_apologize_remove_1": "$doer.firstname$没能把道歉的话说完",
+                "com_interaction_apologize_onComplete_1": "$doer.firstname$向$receiver.firstname$道完了歉",
+
+                "com_interaction_talk_hobby": "在非工作时段与对方聊起兴趣与休闲话题，拉近距离并提高对方接受休闲邀请的意愿。",
+                "com_interaction_talk_hobby_displayName": "聊兴趣",
+                "com_interaction_talk_hobby_begin_1": "$doer.firstname$和$receiver.firstname$聊起了彼此感兴趣的话题",
+                "com_interaction_talk_hobby_begin_2": "$doer.firstname$兴致勃勃地同$receiver.firstname$谈起平时的消遣与爱好",
+                "com_interaction_talk_hobby_begin_3": "$doer.firstname$顺着眼下的兴致，与$receiver.firstname$聊起了喜欢的事",
+                "com_interaction_talk_hobby_ongoing_1": "$doer.firstname$正和$receiver.firstname$聊着兴趣爱好",
+                "com_interaction_talk_hobby_remove_1": "$doer.firstname$和$receiver.firstname$关于兴趣的话头中断了",
+                "com_interaction_talk_hobby_onComplete_1": "$doer.firstname$和$receiver.firstname$尽兴地聊完了爱好",
+
+                "com_interaction_compliment": "称赞对方近期的表现或焕然一新的仪容，增进好感或信任。",
+                "com_interaction_compliment_displayName": "夸奖",
+                "com_interaction_compliment_begin_1": "$doer.firstname$由衷地夸奖了$receiver.firstname$",
+                "com_interaction_compliment_begin_2": "$doer.firstname$笑着称赞了$receiver.firstname$一番",
+                "com_interaction_compliment_begin_3": "$doer.firstname$开口赞美起了$receiver.firstname$",
+                "com_interaction_compliment_ongoing_1": "$doer.firstname$正在夸奖$receiver.firstname$",
+                "com_interaction_compliment_remove_1": "$doer.firstname$的夸奖被打断了",
+                "com_interaction_compliment_onComplete_1": "$doer.firstname$夸完了$receiver.firstname$",
+
+                "com_interaction_tease": "带点暧昧地打趣、调情。成功可明显提升情欲并带来后续势头，但失败容易引起反感。",
+                "com_interaction_tease_displayName": "打趣 / 调情",
+                "com_interaction_tease_begin_1": "$doer.firstname$含笑凑近，轻声打趣起$receiver.firstname$",
+                "com_interaction_tease_begin_2": "$doer.firstname$用带着几分暧昧的语气逗弄着$receiver.firstname$",
+                "com_interaction_tease_begin_3": "$doer.firstname$眨了眨眼，向$receiver.firstname$抛去一句调情般的玩笑",
+                "com_interaction_tease_ongoing_1": "$doer.firstname$正在打趣$receiver.firstname$",
+                "com_interaction_tease_remove_1": "$doer.firstname$收住了调侃的话头",
+                "com_interaction_tease_onComplete_1": "$doer.firstname$和$receiver.firstname$之间的打趣告一段落",
+
+                "com_interaction_demand_obey": "趁对方心存畏惧或正处于威慑之下继续施压，延长威慑窗口并加深恐惧，提高后续指令的顺从度。",
+                "com_interaction_demand_obey_displayName": "强硬施压",
+                "com_interaction_demand_obey_begin_1": "$doer.firstname$冷冷地逼近一步，强硬地向$receiver.firstname$施压",
+                "com_interaction_demand_obey_begin_2": "$doer.firstname$压低声音，不容置疑地命令$receiver.firstname$老实配合",
+                "com_interaction_demand_obey_begin_3": "$doer.firstname$盯着$receiver.firstname$，用强硬的语气再次敲打对方",
+                "com_interaction_demand_obey_ongoing_1": "$doer.firstname$正在向$receiver.firstname$强硬施压",
+                "com_interaction_demand_obey_remove_1": "$doer.firstname$暂时收回了压迫的姿态",
+                "com_interaction_demand_obey_onComplete_1": "$doer.firstname$对$receiver.firstname$的强硬施压起了效",
+                "ui_intimidated_pressure": "威慑",
+                "ui_deep_talk_atmosphere": "气氛正好"
                 
             },
             "en-us":
@@ -851,7 +1119,54 @@
 "com_furniture_mealPrep_displayName": "Prepare Meals",
 "com_furniture_mealPrep_displayName_1": "Prepare Meals (Special)",
 "com_furniture_mealPrep_displayName_2": "Prepare Meals",
-"com_furniture_mealPrep_displayName_3": "Prepare Meals Together"
+"com_furniture_mealPrep_displayName_3": "Prepare Meals Together",
+
+                "com_interaction_apologize": "Sincerely apologize to an upset or hostile partner, softening recent negative memories and lowering badwill.",
+                "com_interaction_apologize_displayName": "Apologize",
+                "com_interaction_apologize_begin_1": "$doer.firstname$ sincerely apologized to $receiver.firstname$",
+                "com_interaction_apologize_begin_2": "$doer.firstname$ lowered their tone and asked $receiver.firstname$ for forgiveness",
+                "com_interaction_apologize_begin_3": "$doer.firstname$ earnestly expressed regret to $receiver.firstname$",
+                "com_interaction_apologize_ongoing_1": "$doer.firstname$ is apologizing to $receiver.firstname$",
+                "com_interaction_apologize_remove_1": "$doer.firstname$'s apology was cut short",
+                "com_interaction_apologize_onComplete_1": "$doer.firstname$ finished apologizing to $receiver.firstname$",
+
+                "com_interaction_talk_hobby": "Chat about hobbies and leisure off-shift, building goodwill and warming them up to recreation invites.",
+                "com_interaction_talk_hobby_displayName": "Talk Hobbies",
+                "com_interaction_talk_hobby_begin_1": "$doer.firstname$ chatted with $receiver.firstname$ about shared hobbies",
+                "com_interaction_talk_hobby_begin_2": "$doer.firstname$ happily talked with $receiver.firstname$ about favorite pastimes",
+                "com_interaction_talk_hobby_begin_3": "$doer.firstname$ struck up a relaxed conversation with $receiver.firstname$ about personal interests",
+                "com_interaction_talk_hobby_ongoing_1": "$doer.firstname$ is talking hobbies with $receiver.firstname$",
+                "com_interaction_talk_hobby_remove_1": "$doer.firstname$ and $receiver.firstname$'s hobby chat trailed off",
+                "com_interaction_talk_hobby_onComplete_1": "$doer.firstname$ and $receiver.firstname$ finished talking about their hobbies",
+
+                "com_interaction_compliment": "Praise their recent activity or fresh appearance, boosting goodwill, trust, or desire.",
+                "com_interaction_compliment_displayName": "Compliment",
+                "com_interaction_compliment_begin_1": "$doer.firstname$ gave $receiver.firstname$ a warm compliment",
+                "com_interaction_compliment_begin_2": "$doer.firstname$ smiled and praised $receiver.firstname$",
+                "com_interaction_compliment_begin_3": "$doer.firstname$ spoke warmly in praise of $receiver.firstname$",
+                "com_interaction_compliment_ongoing_1": "$doer.firstname$ is complimenting $receiver.firstname$",
+                "com_interaction_compliment_remove_1": "$doer.firstname$'s compliment was interrupted",
+                "com_interaction_compliment_onComplete_1": "$doer.firstname$ finished complimenting $receiver.firstname$",
+
+                "com_interaction_tease": "Playfully tease or flirt. Builds desire and momentum on success, but risks badwill on failure.",
+                "com_interaction_tease_displayName": "Tease / Flirt",
+                "com_interaction_tease_begin_1": "$doer.firstname$ leaned in with a smile and playfully teased $receiver.firstname$",
+                "com_interaction_tease_begin_2": "$doer.firstname$ flirted lightly with $receiver.firstname$",
+                "com_interaction_tease_begin_3": "$doer.firstname$ tossed a playful, teasing remark toward $receiver.firstname$",
+                "com_interaction_tease_ongoing_1": "$doer.firstname$ is playfully teasing $receiver.firstname$",
+                "com_interaction_tease_remove_1": "$doer.firstname$ stopped teasing $receiver.firstname$",
+                "com_interaction_tease_onComplete_1": "$doer.firstname$'s playful teasing with $receiver.firstname$ wrapped up",
+
+                "com_interaction_demand_obey": "Press the advantage while they are frightened or under intimidation, extending the intimidation window and raising fear to compel compliance.",
+                "com_interaction_demand_obey_displayName": "Demand Compliance",
+                "com_interaction_demand_obey_begin_1": "$doer.firstname$ stepped in coldly and pressed $receiver.firstname$ to comply",
+                "com_interaction_demand_obey_begin_2": "$doer.firstname$ lowered their voice and firmly ordered $receiver.firstname$ to obey",
+                "com_interaction_demand_obey_begin_3": "$doer.firstname$ stared down $receiver.firstname$ and forcefully reiterated their threat",
+                "com_interaction_demand_obey_ongoing_1": "$doer.firstname$ is pressing $receiver.firstname$ to comply",
+                "com_interaction_demand_obey_remove_1": "$doer.firstname$ eased off the pressure for now",
+                "com_interaction_demand_obey_onComplete_1": "$doer.firstname$'s intimidation kept $receiver.firstname$ in line",
+                "ui_intimidated_pressure": "Intimidated",
+                "ui_deep_talk_atmosphere": "Warm Atmosphere"
 
             }
         }

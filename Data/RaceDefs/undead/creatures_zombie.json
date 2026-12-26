@@ -1,0 +1,36 @@
+{
+    "baseID": "creature_undead_zombie_template",
+    "Portrait":{
+        "portraitPriorityList":[]
+    },
+    "Template":{
+        "Appearance": "Male",
+        "BodyType": "Default",
+        "stat_STR": 14,
+        "stat_CON": 20,
+        "stat_PSY": 1,
+        "stat_WIL": 10,
+        "Height":172,
+        "Weight":75,
+        "personalityID": "personality_base",
+        "traits_body_sex": [
+            "trait_Sensitivity_B_default", "trait_Sensitivity_M_default", "trait_Sensitivity_C_default",
+            "trait_Sensitivity_V_default", "trait_Sensitivity_A_default",
+            "trait_Size_B_AAA", "trait_Size_P_average", "trait_Size_V_none", "trait_Size_A_1"
+        ],
+        "initialInventory":[
+            { "ID":"clothing_skin_briefs" },
+            { "ID":"clothing_inner_boots" },
+            { "ID":"clothing_inner_shirt" },
+            { "ID":"clothing_inner_pants" }
+        ],
+        "initialRelationship":[
+        ]
+    },
+    "firstName": "creature_undead_zombie",
+    "middleName": "",
+    "lastName": "",
+    "nameDisplayFormat": "chara_fullname_firstToLast",
+    "race": "creature_undead_zombie",
+    "raceTemplate": "humanRaceAddon_standard"
+}

@@ -422,6 +422,20 @@
                                                 "kojo_default_com_interaction_talk_accept_success_2",
                                                 "com_interaction_talk_5"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                            "responses": [
+                                                "com_interaction_talk_Neutral_Success_1",
+                                                "com_interaction_talk_Neutral_Success_2",
+                                                "com_interaction_talk_Neutral_Success_3"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -442,6 +456,13 @@
                                         "com_interaction_talk_14"
                                     ]
                                 }
+                            ],
+                            "_comment": "受方 D20 失败兜底",
+                            "extraSelfPortraitTags": [
+                                "doubt",
+                                "bored",
+                                "awkward",
+                                "tired"
                             ],
                             "responses": [
                                 "com_interaction_talk_Receiver_1",
@@ -470,6 +491,20 @@
                                         "kojo_default_com_interaction_talk_accept_success_1",
                                         "kojo_default_com_interaction_talk_accept_success_2",
                                         "com_interaction_talk_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_interaction_talk_Neutral_Success_1",
+                                        "com_interaction_talk_Neutral_Success_2",
+                                        "com_interaction_talk_Neutral_Success_3"
                                     ]
                                 }
                             ],
@@ -675,8 +710,8 @@
                 "com_interaction_talk_Restrained_Fail_1": "“手腕勒得难受，我实在接不上你的话……”",
                 "com_interaction_talk_Restrained_Fail_2": "$self$烦躁地扭过头去：“别光顾着瞎聊了，先松开我行不行？”",
                 "com_interaction_talk_Restrained_Fail_3": "“……没听进去，这种状态下谁有心思跟你聊。”",
-                "com_interaction_talk_Receiver_1": "$self$听完后点了点头：“嗯，你说得挺有道理的。”",
-                "com_interaction_talk_Receiver_2": "“原来是这么回事啊，难怪刚才一直没想通。”",
+                "com_interaction_talk_Receiver_1": "$self$听得有些走神，勉强应了一声：“嗯……话题好像有点接不上了，稍微有点累。”",
+                "com_interaction_talk_Receiver_2": "$self$干笑了两声，气氛渐渐冷了下来：“那个……感觉越聊越没劲了，先到这儿吧。”",
                 "com_interaction_talk_Begin_Restrained_1": "“手脚都绑着呢，你还有心情跟我闲聊啊……”",
                 "com_interaction_talk_Begin_Restrained_2": "$self$动了动发紧的手腕，抬眼看过去：“你想说什么？”",
                 "com_interaction_talk_Begin_Restrained_3": "“……行吧，总比干待着强，你说。”",
@@ -684,7 +719,10 @@
                 "com_interaction_talk_Begin_13": "“手脚还被捆着呢，倒是还有工夫在这儿闲聊……”",
                 "com_interaction_talk_Begin_14": "$self$偏了偏头，顶着身上的束缚接过话头：“你想聊点什么？”",
                 "com_interaction_talk_Begin_15": "“……总算有个人能说说话，不至于干熬着了。”",
-                "com_interaction_talk_Receiver_3": "$self$顺着刚才的话茬接了下去：“回头有空再接着细聊吧。”"
+                "com_interaction_talk_Receiver_3": "$self$揉了揉眉心，显得有些疲惫：“抱歉，我刚才没太跟上你的思路……”",
+                "com_interaction_talk_Neutral_Success_1": "$self$听完后点了点头：“嗯，聊得差不多了，回头见。”",
+                "com_interaction_talk_Neutral_Success_2": "“原来是这么回事啊，那我就先去忙别的了。”$self$平静地结束了话题。",
+                "com_interaction_talk_Neutral_Success_3": "$self$礼貌地应了一声：“行，我知道了，有空再聊。”"
             },
             "en-us": {
                 "com_interaction_talk_Begin_1": "$self$ immediately shuts her book, eyes full of anticipation: \"Sure! I was bored to death anyway!\"",
@@ -746,7 +784,13 @@
                 "com_interaction_talk_9": "Even without a conclusion, $self$ smiles happily: \"Chatting with you is really fun!\"",
                 "com_interaction_talk_10": "$self$ licks her lips, wanting more: \"Time flies, let's continue next time.\"",
                 "com_interaction_talk_11": "$self$ sighs, looking exhausted: \"I have absolutely no idea what you're talking about...\"",
-                "com_interaction_talk_12": "$self$ rubs her temples in annoyance: \"Forget it, it's like talking to a wall.\""
+                "com_interaction_talk_12": "$self$ rubs her temples in annoyance: \"Forget it, it's like talking to a wall.\"",
+                "com_interaction_talk_Receiver_1": "$self$ zones out a bit and gives a weak reply: \"Mm... feels like the conversation fizzled out. I'm getting a bit tired.\"",
+                "com_interaction_talk_Receiver_2": "$self$ lets out an awkward chuckle as the mood cools: \"Um... this isn't really going anywhere. Let's leave it here.\"",
+                "com_interaction_talk_Receiver_3": "$self$ rubs her temples, looking tired: \"Sorry, I couldn't really follow what you were getting at...\"",
+                "com_interaction_talk_Neutral_Success_1": "$self$ nods after listening: \"Alright, that about covers it. See you around.\"",
+                "com_interaction_talk_Neutral_Success_2": "\"I see, so that's how it is. I'll get back to my own things then.\" $self$ wraps up the conversation calmly.",
+                "com_interaction_talk_Neutral_Success_3": "$self$ gives a polite nod: \"Got it. Let's chat again sometime.\""
             }
         }
     }

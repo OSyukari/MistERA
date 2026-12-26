@@ -208,6 +208,9 @@ public class Item_Base
 
     //public bool noDisplay = false;
     public float value = 0;
+    /// <summary>In kg. 0 = light enough not to matter. Worn and wielded items add it to the character's weight in the card combat (CardBridge).
+    /// Not the same as Mass of a weapon, which is a combat value</summary>
+    public float weight = 0;
     /*
     [NonSerialized] private List<ItemComponent_Base> itemComps = new List<ItemComponent_Base>();
     public List<ItemComponent_Base> ItemComps { get { return itemComps; } }

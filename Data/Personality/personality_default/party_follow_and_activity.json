@@ -1,0 +1,315 @@
+{
+    "_doc": "Kojo entries for scheduled activity wrap-up, party-follow bedroom visits, and party-follow polite leave (personality_default, zh-cn + en-us).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "Activity_End_WrapUp",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_act_wrapup_solo_1", "kojo_act_wrapup_solo_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple" ] },
+                            "responses": [ "kojo_act_wrapup_lover_1", "kojo_act_wrapup_lover_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_fwb", "relationship_bff", "relationship_friend" ] },
+                            "responses": [ "kojo_act_wrapup_friend_1", "kojo_act_wrapup_friend_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_act_wrapup_other_1", "kojo_act_wrapup_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_EnterPlayerBedroom",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [ "fear", "trembling", "nervous" ],
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireSelfAttitudeKey": "Fear" },
+                            "responses": [ "kojo_pf_bedroom_afraid_1", "kojo_pf_bedroom_afraid_2", "kojo_pf_bedroom_afraid_3" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple" ] },
+                            "responses": [ "kojo_pf_bedroom_lover_1", "kojo_pf_bedroom_lover_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_fwb" ] },
+                            "responses": [ "kojo_pf_bedroom_fwb_1", "kojo_pf_bedroom_fwb_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_bff", "relationship_friend" ] },
+                            "responses": [ "kojo_pf_bedroom_friend_1", "kojo_pf_bedroom_friend_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_bedroom_other_1", "kojo_pf_bedroom_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_sleep",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple" ] },
+                            "responses": [ "kojo_pf_leave_sleep_lover_1", "kojo_pf_leave_sleep_lover_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_leave_sleep_other_1", "kojo_pf_leave_sleep_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_meal",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple", "relationship_bff", "relationship_friend" ] },
+                            "responses": [ "kojo_pf_leave_meal_close_1", "kojo_pf_leave_meal_close_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_leave_meal_other_1", "kojo_pf_leave_meal_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_job",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple" ] },
+                            "responses": [ "kojo_pf_leave_job_lover_1", "kojo_pf_leave_job_lover_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_leave_job_other_1", "kojo_pf_leave_job_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_activity",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple", "relationship_bff", "relationship_friend" ] },
+                            "responses": [ "kojo_pf_leave_act_close_1", "kojo_pf_leave_act_close_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_leave_act_other_1", "kojo_pf_leave_act_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Stay_Accept",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple" ] },
+                            "responses": [ "kojo_pf_stay_accept_lover_1", "kojo_pf_stay_accept_lover_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_stay_accept_other_1", "kojo_pf_stay_accept_other_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Stay_Refuse",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": [ "relationship_marriage", "relationship_couple", "relationship_bff", "relationship_friend" ] },
+                            "responses": [ "kojo_pf_stay_refuse_close_1", "kojo_pf_stay_refuse_close_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "kojo_pf_stay_refuse_other_1", "kojo_pf_stay_refuse_other_2" ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_act_wrapup_solo_1": "$self$轻轻舒了口气：\"呼……今天就先到这里吧，感觉挺充实的。\"",
+                "kojo_act_wrapup_solo_2": "$self$收拾好心情，满意地点了点头：\"嗯，结束了，接下来去做点别的吧。\"",
+                "kojo_act_wrapup_lover_1": "$self$笑着挽住$target$的手臂：\"今天和你一起真开心，下次我们再来吧？\"",
+                "kojo_act_wrapup_lover_2": "$self$意犹未尽地望向$target$：\"时间过得好快呀……只要你在身边，做什么都很开心。\"",
+                "kojo_act_wrapup_friend_1": "$self$轻松地笑道：\"哈哈，今天玩得真尽兴，$target$！改天再约呀。\"",
+                "kojo_act_wrapup_friend_2": "$self$伸了个懒腰，朝$target$眨眨眼：\"圆满结束！和你一起参加还挺有意思的。\"",
+                "kojo_act_wrapup_other_1": "$self$礼貌地向$target$点点头：\"辛苦了，今天就到这里吧。\"",
+                "kojo_act_wrapup_other_2": "$self$整理了一下衣角，说道：\"时间差不多了，谢谢你今天一起参加。\"",
+
+                "kojo_pf_bedroom_afraid_1": "$self$脚步僵硬地跨进门内，下意识地紧贴着门边停住，声音发颤：\"……这里是$target$的卧室吧……你、你把我带到这里来，想做什么……\"",
+                "kojo_pf_bedroom_afraid_2": "踏进$target$的私人房间后，$self$脸色越发苍白，指尖死死攥着衣角，戒备地垂着视线不敢乱看：\"……门、门关上了……请不要对我太过分……\"",
+                "kojo_pf_bedroom_afraid_3": "$self$浑身紧绷地跟进房内，肩头微微发抖，声音低得几乎听不见：\"……我都乖乖跟你进来了……$target$，你到底要我做什么……\"",
+                "kojo_pf_bedroom_lover_1": "$self$走进房间，脸颊微微泛红，轻声笑道：\"每次来$target$的房间，都觉得特别安心呢……\"",
+                "kojo_pf_bedroom_lover_2": "$self$打量着熟悉的卧室，眼里带着温柔的笑意：\"回你房间啦？……要不要稍微歇一会儿？\"",
+                "kojo_pf_bedroom_fwb_1": "$self$踏进卧室，唇角勾起一丝玩味的笑：\"哦呀，带我进你的卧室……$target$，你是有什么打算吗？\"",
+                "kojo_pf_bedroom_fwb_2": "$self$随手带上门，眼神意味深长地看向$target$：\"只有我们两个人的房间呢……你想做什么呀？\"",
+                "kojo_pf_bedroom_friend_1": "$self$好奇地环顾四周，笑道：\"原来$target$的房间长这样呀，收拾得还挺不错的嘛。\"",
+                "kojo_pf_bedroom_friend_2": "$self$轻松地在门边站定，打趣道：\"打扰啦——难得进你房间一次，不会藏着什么秘密吧？\"",
+                "kojo_pf_bedroom_other_1": "$self$停在门内一步，略显拘谨地四下看了看：\"这里是……$target$的私人房间吧？我进来的话没关系吗？\"",
+                "kojo_pf_bedroom_other_2": "$self$轻轻站稳，神色带着几分好奇与谨慎：\"打扰了，$target$。有什么事要在房间里说吗？\"",
+
+                "kojo_pf_leave_sleep_lover_1": "$self$揉了揉眼睛，依依不舍地靠向$target$：\"唔……已经这么晚了，我好困呀。我先回去睡了好不好？\"",
+                "kojo_pf_leave_sleep_lover_2": "$self$轻轻打了个哈欠，柔声道：\"$target$，我快撑不住了……差不多该回房休息了呢。\"",
+                "kojo_pf_leave_sleep_other_1": "$self$忍不住打了个哈欠，歉意地说道：\"抱歉，$target$，时间很晚了我有点困了，先回去休息可以吗？\"",
+                "kojo_pf_leave_sleep_other_2": "$self$看了看时间，有些疲惫地说：\"差不多到我睡觉的时间了，$target$，我先失陪了行吗？\"",
+
+                "kojo_pf_leave_meal_close_1": "$self$摸了摸肚子，笑着看向$target$：\"到饭点啦，我肚子有点饿了，先去吃点东西好不好？\"",
+                "kojo_pf_leave_meal_close_2": "$self$眨了眨眼：\"$target$，差不多该吃饭了呢，我先去觅食一下哦？\"",
+                "kojo_pf_leave_meal_other_1": "$self$礼貌地开口：\"不好意思，$target$，已经到用餐时间了，我想先去吃顿饭。\"",
+                "kojo_pf_leave_meal_other_2": "$self$微微欠身：\"$target$，我有点饿了，现在正好是饭点，能先离开一下吗？\"",
+
+                "kojo_pf_leave_job_lover_1": "$self$看了看表，略显不舍地叹了口气：\"哎呀，我快到上班时间了……$target$，我得先去忙工作啦。\"",
+                "kojo_pf_leave_job_lover_2": "$self$轻握了下$target$的手：\"真想一直待在你身边，不过我的班次要到了，先去工作可以吗？\"",
+                "kojo_pf_leave_job_other_1": "$self$确认了一下时间，说道：\"抱歉，$target$，我接下来有工作安排，得先赶过去了。\"",
+                "kojo_pf_leave_job_other_2": "$self$朝$target$致意：\"差不多到我当班的时间了，不能耽误工作，我先告辞了。\"",
+
+                "kojo_pf_leave_act_close_1": "$self$忽然想起什么似的拍了拍手：\"啊！我预约的活动快开始了，$target$，我得先过去一趟啦。\"",
+                "kojo_pf_leave_act_close_2": "$self$不好意思地笑了笑：\"$target$，我之前约好的活动快到点了，先走一步好不好？\"",
+                "kojo_pf_leave_act_other_1": "$self$看了看日程，礼貌地说：\"抱歉，$target$，我预约了接下来的活动，得先过去集合了。\"",
+                "kojo_pf_leave_act_other_2": "$self$微微点头：\"我接下来有一场预定的活动，时间快到了，先失陪一下。\"",
+
+                "kojo_pf_stay_accept_lover_1": "$self$眼里泛起柔软的笑意，轻轻点头：\"拿你没办法呢……那就再多陪$target$一会儿吧。\"",
+                "kojo_pf_stay_accept_lover_2": "$self$笑着靠过来：\"既然$target$都这么说了，晚一点再去也没关系。\"",
+                "kojo_pf_stay_accept_other_1": "$self$犹豫了一下，随即温和地笑道：\"好吧，那我就再陪你一小会儿。\"",
+                "kojo_pf_stay_accept_other_2": "$self$点点头：\"嗯，稍微再待一会儿倒是没问题。\"",
+
+                "kojo_pf_stay_refuse_close_1": "$self$歉意地摇摇头：\"真的不好意思，$target$，这次实在耽误不得……我忙完再来找你！\"",
+                "kojo_pf_stay_refuse_close_2": "$self$无奈地笑了笑：\"我也很想留下，但这次真的走不开呀，回头再聊吧。\"",
+                "kojo_pf_stay_refuse_other_1": "$self$摇了摇头，礼貌却坚定地说：\"抱歉，$target$，这件事确实不能拖了，我必须先走了。\"",
+                "kojo_pf_stay_refuse_other_2": "$self$微微颔首：\"不好意思，我真的得先去处理自己的安排了，失陪。\""
+            },
+            "en-us": {
+                "kojo_act_wrapup_solo_1": "$self$ lets out a light sigh. \"Phew... that wraps things up nicely for today.\"",
+                "kojo_act_wrapup_solo_2": "$self$ nods with satisfaction. \"All done. Time to see what's next.\"",
+                "kojo_act_wrapup_lover_1": "$self$ smiles and links arms with $target$. \"I had such a wonderful time with you today. Let's do this again soon, okay?\"",
+                "kojo_act_wrapup_lover_2": "$self$ gazes warmly at $target$. \"That flew by so fast... anything feels fun as long as you're with me.\"",
+                "kojo_act_wrapup_friend_1": "$self$ laughs easily. \"That was a blast, $target$! We should definitely hang out like this again.\"",
+                "kojo_act_wrapup_friend_2": "$self$ stretches and winks at $target$. \"All wrapped up! Doing that with you was actually really fun.\"",
+                "kojo_act_wrapup_other_1": "$self$ gives $target$ a polite nod. \"Good work today. I think that's everything for now.\"",
+                "kojo_act_wrapup_other_2": "$self$ straightens up and says, \"Looks like we're done. Thank you for joining today.\"",
+
+                "kojo_pf_bedroom_afraid_1": "$self$ steps stiffly across the threshold and halts right beside the door, her voice trembling. \"...This is your bedroom, $target$... Wh-what are you planning to do, bringing me in here...?\"",
+                "kojo_pf_bedroom_afraid_2": "Once inside $target$'s private room, $self$ turns even paler, clutching the hem of her clothes with guarded, downcast eyes. \"...The door's closed... Please don't go too far with me...\"",
+                "kojo_pf_bedroom_afraid_3": "$self$ follows into the bedroom with rigid, trembling shoulders, her voice barely above a whisper. \"...I came in here like you wanted... $target$, what are you going to make me do...?\"",
+                "kojo_pf_bedroom_lover_1": "$self$ steps into the room with a soft blush and smiles. \"Every time I come into your room, $target$, I feel so at ease...\"",
+                "kojo_pf_bedroom_lover_2": "$self$ looks around the familiar bedroom with a gentle smile. \"Back in your room? ...Want to rest together for a bit?\"",
+                "kojo_pf_bedroom_fwb_1": "$self$ steps inside with a playful smirk. \"Oh? Bringing me into your bedroom... got something in mind, $target$?\"",
+                "kojo_pf_bedroom_fwb_2": "$self$ glances around and gives $target$ a knowing look. \"Just the two of us in your room, huh... what are you planning?\"",
+                "kojo_pf_bedroom_friend_1": "$self$ looks around curiously and chuckles. \"So this is your room, $target$! You keep it pretty tidy.\"",
+                "kojo_pf_bedroom_friend_2": "$self$ pauses near the doorway and teases, \"Pardon the intrusion—not hiding any secrets in here, are you?\"",
+                "kojo_pf_bedroom_other_1": "$self$ stops just inside the door, glancing around a little stiffly. \"This is your private room, $target$... is it really alright for me to be in here?\"",
+                "kojo_pf_bedroom_other_2": "$self$ stands politely by the entrance, curious yet guarded. \"Excuse me, $target$. Was there something you needed to discuss in here?\"",
+
+                "kojo_pf_leave_sleep_lover_1": "$self$ rubs their eyes and leans close to $target$. \"Mm... it's gotten so late and I'm really sleepy. Mind if I head to bed?\"",
+                "kojo_pf_leave_sleep_lover_2": "$self$ lets out a soft yawn. \"$target$, I can barely keep my eyes open... I should probably go get some sleep.\"",
+                "kojo_pf_leave_sleep_other_1": "$self$ suppresses a yawn and says apologetically, \"Sorry, $target$, it's getting late and I'm tired. May I head back to sleep?\"",
+                "kojo_pf_leave_sleep_other_2": "$self$ checks the time with a weary look. \"It's about my bedtime, $target$. Would you mind if I excused myself?\"",
+
+                "kojo_pf_leave_meal_close_1": "$self$ pats their stomach and smiles at $target$. \"It's mealtime and I'm getting hungry—mind if I go grab a bite?\"",
+                "kojo_pf_leave_meal_close_2": "$self$ blinks and says, \"$target$, it's time to eat. I'm going to head off and get some food, okay?\"",
+                "kojo_pf_leave_meal_other_1": "$self$ speaks up politely. \"Excuse me, $target$, it's mealtime now. I'd like to go get something to eat.\"",
+                "kojo_pf_leave_meal_other_2": "$self$ gives a small bow. \"$target$, I'm a bit hungry and it's meal hour. May I step away for a bit?\"",
+
+                "kojo_pf_leave_job_lover_1": "$self$ glances at the clock with a reluctant sigh. \"Oh no, my shift is coming up... I'd better head to work, $target$.\"",
+                "kojo_pf_leave_job_lover_2": "$self$ squeezes $target$'s hand briefly. \"I wish I could stay with you, but I'm due at work soon. Is it okay if I go?\"",
+                "kojo_pf_leave_job_other_1": "$self$ checks the schedule and says, \"Sorry, $target$, I have work scheduled and need to head over.\"",
+                "kojo_pf_leave_job_other_2": "$self$ nods to $target$. \"It's almost time for my shift. I shouldn't be late for work, so I'll take my leave.\"",
+
+                "kojo_pf_leave_act_close_1": "$self$ claps their hands lightly. \"Oh! My booked activity is starting soon, $target$. I'd better head over!\"",
+                "kojo_pf_leave_act_close_2": "$self$ smiles sheepishly. \"$target$, the activity I signed up for is about to start—mind if I run off?\"",
+                "kojo_pf_leave_act_other_1": "$self$ checks their plans politely. \"Excuse me, $target$, I have a scheduled activity coming up and need to go gather.\"",
+                "kojo_pf_leave_act_other_2": "$self$ gives a brief nod. \"I have a booked activity starting soon, so I should excuse myself.\"",
+
+                "kojo_pf_stay_accept_lover_1": "$self$ smiles softly and nods. \"I can't say no to you... alright, I'll stay with you a little longer, $target$.\"",
+                "kojo_pf_stay_accept_lover_2": "$self$ leans in with a smile. \"If you ask like that, $target$, everything else can wait a little bit.\"",
+                "kojo_pf_stay_accept_other_1": "$self$ hesitates for a moment, then smiles warmly. \"Alright, I can stay with you a little while longer.\"",
+                "kojo_pf_stay_accept_other_2": "$self$ nods. \"Sure, I suppose a little bit longer won't hurt.\"",
+
+                "kojo_pf_stay_refuse_close_1": "$self$ shakes their head apologetically. \"I'm really sorry, $target$, I can't put this off... I'll catch up with you once I'm done!\"",
+                "kojo_pf_stay_refuse_close_2": "$self$ offers a wry smile. \"I'd love to stay, really, but I truly have to go this time. Let's talk later.\"",
+                "kojo_pf_stay_refuse_other_1": "$self$ shakes their head politely but firmly. \"Sorry, $target$, this really can't wait. I have to go now.\"",
+                "kojo_pf_stay_refuse_other_2": "$self$ nods briefly. \"Apologies, but I really must attend to my schedule. Excuse me.\""
+            }
+        }
+    }
+}

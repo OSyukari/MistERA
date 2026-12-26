@@ -1,0 +1,75 @@
+{
+    "_doc": "Fallback stubs for P3-8 Gift-Giving ('赠礼') and Money-Coercion ('砸钱利诱') kojo entries (personality_base).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Gift_Loved",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_gift_loved" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Gift_Liked",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_gift_liked" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Gift_Neutral",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_gift_neutral" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Gift_Disliked",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_gift_disliked" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Threaten_Bribe_Success",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_threaten_bribe_success" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Threaten_Bribe_Refuse",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_threaten_bribe_refuse" ] } ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_base_gift_loved": "$self$惊喜地收下了礼物，看起来非常喜欢。",
+                "kojo_base_gift_liked": "$self$愉快地收下了礼物，向$target$道了谢。",
+                "kojo_base_gift_neutral": "$self$礼貌地收下了$target$送来的礼物。",
+                "kojo_base_gift_disliked": "$self$有些勉强地收下了礼物，似乎不太合心意。",
+                "kojo_base_threaten_bribe_success": "$self$在金钱与压迫下收下了这笔钱，神色显得颇为忌惮。",
+                "kojo_base_threaten_bribe_refuse": "手头的资金不足 ¥10,000，$self$冷冷地拒绝了这场交易。"
+            },
+            "en-us": {
+                "kojo_base_gift_loved": "$self$ accepts the gift with delight—it's clearly a favorite.",
+                "kojo_base_gift_liked": "$self$ accepts the gift happily and thanks $target$.",
+                "kojo_base_gift_neutral": "$self$ politely accepts the gift from $target$.",
+                "kojo_base_gift_disliked": "$self$ reluctantly accepts the gift, though it doesn't seem to suit her taste.",
+                "kojo_base_threaten_bribe_success": "$self$ takes the money under pressure, looking wary and indebted.",
+                "kojo_base_threaten_bribe_refuse": "Without ¥10,000 on hand, $self$ coldly brushes off the offer."
+            }
+        }
+    }
+}

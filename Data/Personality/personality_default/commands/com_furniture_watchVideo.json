@@ -453,6 +453,20 @@
                                         "com_furniture_watchVideo_8",
                                         "com_furniture_watchVideo_9"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_furniture_watchVideo_Neutral_Success_1",
+                                        "com_furniture_watchVideo_Neutral_Success_2",
+                                        "com_furniture_watchVideo_Neutral_Success_3"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -718,7 +732,10 @@
                 "com_furniture_watchVideo_Self_Success_3": "脑子跟着放松下来，$self$靠着椅背缓了会儿神，心情挺舒坦。",
                 "com_furniture_watchVideo_Self_Fail_1": "$self$打了个哈欠把屏幕关掉，刚才看了半天都没怎么进脑子，白费工夫。",
                 "com_furniture_watchVideo_Self_Fail_2": "\"节奏太磨蹭了，看到一半直犯困。\" $self$揉了揉发涩的眼角。",
-                "com_furniture_watchVideo_Self_Fail_3": "越看越觉得无聊，$self$叹了口气起身去干别的事了。"
+                "com_furniture_watchVideo_Self_Fail_3": "越看越觉得无聊，$self$叹了口气起身去干别的事了。",
+                "com_furniture_watchVideo_Neutral_Success_1": "$self$放下遥控器，神色平静：\"嗯，这节目还行，打发时间挺合适的。\"",
+                "com_furniture_watchVideo_Neutral_Success_2": "\"看完了，那就先到这儿吧。\" $self$起身把茶几上的东西顺手理了理。",
+                "com_furniture_watchVideo_Neutral_Success_3": "$self$关掉电视，朝$target$点了点头：\"行，看了一会儿也该去忙别的了。\""
             },
             "en-us": {
                 "com_furniture_watchVideo_Begin_1": "$self$ immediately hands over the remote: \"Sure! Watching alone was getting a bit boring anyway.\"",
@@ -843,7 +860,10 @@
                 "com_furniture_watchVideo_15": "Although the program was boring, $self$ smiles very happily. \"The plot sucked, but roasting it with you was actually pretty fun.\"",
                 "com_furniture_watchVideo_16": "$self$ stretches: \"Didn't understand what it was about at all, but relaxing for a bit wasn't bad.\"",
                 "com_furniture_watchVideo_17": "$self$ turns off the TV, expression subtle. \"That was simply a waste of 30 minutes of life...\"",
-                "com_furniture_watchVideo_18": "$self$ sighs, rubbing sore neck. \"If I'd known, I wouldn't have watched this; absolutely boring.\""
+                "com_furniture_watchVideo_18": "$self$ sighs, rubbing sore neck. \"If I'd known, I wouldn't have watched this; absolutely boring.\"",
+                "com_furniture_watchVideo_Neutral_Success_1": "$self$ sets down the remote calmly: \"Not bad, it was a decent way to pass the time.\"",
+                "com_furniture_watchVideo_Neutral_Success_2": "\"That's the end of it. Let's call it here.\" $self$ stands up and tidies the coffee table.",
+                "com_furniture_watchVideo_Neutral_Success_3": "$self$ turns off the TV and nods to $target$: \"Alright, time to get back to other things.\""
             }
         }
     }

@@ -71,6 +71,9 @@ param(
     [switch]$DuelStatus,
     [switch]$DuelLiveCardDisplay,
     [switch]$MatEvents,
+    [switch]$SocialReactionP1,
+    [switch]$SocialReactionP2,
+    [switch]$SocialReactionP3,
     [ValidateRange(0,86400)][int]$QueueTimeoutSeconds = 1800
 )
 $ErrorActionPreference = 'Stop'
@@ -89,6 +92,18 @@ if ($NamedSaves) { $testName = 'NamedSaveTests.PromptAndDeckNamesProtectExisting
 if ($BodyRegeneration) { $testName = 'BodyRegenerationTests.RegenerationIgnoresFinishedActsAndProtectsLiveWork' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
+if ($SocialReactionP1) {
+    $testName = 'SocialReactionP1Tests.P1_1_TalkReceiverFallbackIsNotPositiveAgreement'
+    $socialP1Filter = '^SocialReactionP1Tests\..+$'
+}
+if ($SocialReactionP2) {
+    $testName = 'SocialReactionP2Tests.P2_1_TalkTopicsEventsAndMoodKojoValid'
+    $socialP2Filter = '^SocialReactionP[12]Tests\..+$'
+}
+if ($SocialReactionP3) {
+    $testName = 'SocialReactionP3Tests.P3_1_AllCharacterAttitudesHaveLocalizedNarrativeBeats'
+    $socialP3Filter = '^SocialReactionP[123]Tests\..+$'
+}
 if ($QuestionCommands) {
     $testName = 'QuestionCommandExecutionChecks.SelectionBindsParticipantsAndContinuesWithoutRunningAP'
     $commandSuites = 'QuestionCommandExecutionChecks','QuestionCommandResolverChecks','QuestionCommandsUIChecks','QuestionCommandDataChecks'
@@ -333,6 +348,9 @@ function Invoke-EditorStep([string]$Step) {
         if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
         if ($QuestionCommands) { $exact = $commandFilter }
+        if ($SocialReactionP1) { $exact = $socialP1Filter }
+        if ($SocialReactionP2) { $exact = $socialP2Filter }
+        if ($SocialReactionP3) { $exact = $socialP3Filter }
         if ($DuelLoading) { $exact = '^(?:' + (($loadingTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($DuelStatus) { $exact = $statusFilter }
         if ($DuelBodies) { $exact = $bodyFilter }
@@ -401,6 +419,30 @@ function Invoke-EditorStep([string]$Step) {
                 foreach ($suite in $commandSuites) {
                     if (!($expected -clike "$suite.*")) { throw "Missing $suite tests" }
                 }
+            }
+            if ($SocialReactionP1) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $socialP1Filter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 7) { throw 'Incomplete SocialReactionP1Tests discovery' }
+            }
+            if ($SocialReactionP2) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $socialP2Filter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 12) { throw 'Incomplete SocialReactionP1/P2 discovery' }
+            }
+            if ($SocialReactionP3) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $socialP3Filter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 16) { throw 'Incomplete SocialReactionP1/P2/P3 discovery' }
             }
             if ($DuelLoading) { $expected = $loadingTests }
             if ($IndecenturionNarration) {
@@ -522,7 +564,7 @@ function Invoke-EditorStep([string]$Step) {
                 throw "Unexpected test result. See $xml"
             }
             $result.test = $testName
-            if ($QuestionCommands) { $result.test = $expected }
+            if ($QuestionCommands -or $SocialReactionP1 -or $SocialReactionP2 -or $SocialReactionP3) { $result.test = $expected }
             if ($DuelLoading) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
             if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration -or $MatEvents) { $result.test = $expected }

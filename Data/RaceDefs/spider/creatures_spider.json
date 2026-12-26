@@ -1,0 +1,25 @@
+{
+    "baseID": "creature_animal_spider_template",
+    "Portrait":{
+        "portraitPriorityList":[]
+    },
+    "Template":{
+        "Appearance": "Male",
+        "BodyType": "Default",
+        "stat_STR": 13,
+        "stat_CON": 10,
+        "stat_PSY": 2,
+        "stat_WIL": 8,
+        "Height":70,
+        "Weight":60,
+        "personalityID": "personality_base_animal",
+        "initialRelationship":[
+        ]
+    },
+    "firstName": "creature_animal_spider",
+    "middleName": "",
+    "lastName": "",
+    "nameDisplayFormat": "chara_fullname_firstToLast",
+    "race": "creature_beastRace_spider",
+    "raceTemplate": "humanRaceAddon_standard"
+}

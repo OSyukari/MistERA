@@ -1,0 +1,83 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_topic_tired",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾诉方（话题拥有者）｜得到对方体贴宽慰（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_tired_Owner_Success_1",
+                                "com_interaction_talk_topic_tired_Owner_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾诉方（话题拥有者）｜对方回应草率（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_tired_Owner_Fail_1",
+                                "com_interaction_talk_topic_tired_Owner_Fail_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾听方｜关切并劝对方休息（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_tired_Listener_Success_1",
+                                "com_interaction_talk_topic_tired_Listener_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾听方｜语气敷衍不够上心（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_tired_Listener_Fail_1",
+                                "com_interaction_talk_topic_tired_Listener_Fail_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_talk_topic_tired_Owner_Success_1": "「呼……谢谢关心，跟你聊完感觉缓过来一点了。」",
+                "com_interaction_talk_topic_tired_Owner_Success_2": "「嗯，待会儿就好好歇一歇，真是累坏了。」",
+                "com_interaction_talk_topic_tired_Owner_Fail_1": "「算了，反正说起来也只是徒增疲惫……」",
+                "com_interaction_talk_topic_tired_Owner_Fail_2": "「连抱怨的力气都快没了，还是歇会儿吧。」",
+                "com_interaction_talk_topic_tired_Listener_Success_1": "「真是辛苦你了，快坐下来好好喘口气吧。」",
+                "com_interaction_talk_topic_tired_Listener_Success_2": "「别太勉强自己啦，累了就先休息一会儿。」",
+                "com_interaction_talk_topic_tired_Listener_Fail_1": "「哦，累了就早点睡呗。」",
+                "com_interaction_talk_topic_tired_Listener_Fail_2": "「大家都挺忙的嘛，忍忍就过去了。」"
+            },
+            "en-us": {
+                "com_interaction_talk_topic_tired_Owner_Success_1": "\"Phew... thanks for listening. I already feel a bit better.\"",
+                "com_interaction_talk_topic_tired_Owner_Success_2": "\"Yeah, I'm definitely taking a proper break after this.\"",
+                "com_interaction_talk_topic_tired_Owner_Fail_1": "\"Never mind... talking about it just makes me feel more drained.\"",
+                "com_interaction_talk_topic_tired_Owner_Fail_2": "\"I don't even have the energy to explain anymore...\"",
+                "com_interaction_talk_topic_tired_Listener_Success_1": "\"You've been working hard—sit down and take a breather.\"",
+                "com_interaction_talk_topic_tired_Listener_Success_2": "\"Don't push yourself too far, alright? Get some rest.\"",
+                "com_interaction_talk_topic_tired_Listener_Fail_1": "\"Well, just go to bed early then.\"",
+                "com_interaction_talk_topic_tired_Listener_Fail_2": "\"Everyone's tired these days, you'll get used to it.\""
+            }
+        }
+    }
+}

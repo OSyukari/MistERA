@@ -1466,6 +1466,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         DailyReport.Clear();
         dailyNeedFailures.Clear();
         if (isPlayerFaction) mealHours.Clear();
+        meal?.ClearCookedByHour();
         foreach (var i in this.SubFactions) i.OnDayUpdate_0();
     }
 

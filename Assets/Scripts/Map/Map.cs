@@ -717,6 +717,8 @@ public class Map_Instance
         }
     }
 
+    [JsonIgnore] readonly HashSet<string> _roomGreetingUsedResponses = new HashSet<string>();
+
     internal void ReplayWakeGreeting(Character_Trainable self, Character_Trainable target)
     {
         var campaign = scr_System_CampaignManager.current;
@@ -727,8 +729,11 @@ public class Map_Instance
         // Re-evaluate live packages: the wake may have removed/replaced the original sleeping APs.
         UtilityEX.GetEPsFrom(self, out List<EvaluationPackage> selfEPs);
         UtilityEX.GetEPsFrom(target, out List<EvaluationPackage> targetEPs);
-        if (!MapUtility.CheckReverseInterrupt(selfEPs, self, target))
-            self.Relationships.NotifyMeeting(target, selfEPs, targetEPs, "DailyGreeting");
+        if (MapUtility.CheckReverseInterrupt(selfEPs, self, target)
+            || self.Relationships.NotifyMeeting(target, selfEPs, targetEPs, "DailyGreeting"))
+        {
+            self.Relationships.SetRoomGreetingCooldown(target);
+        }
     }
 
     private void UpdateRoom(Room_Instance ri, bool forceGreeting = false)
@@ -748,6 +753,10 @@ public class Map_Instance
             UtilityEX.GetEPsFrom(i, out List<EvaluationPackage> eps);
             tempDicts.Add(i, eps);
         }
+
+        _roomGreetingUsedResponses.Clear();
+        try
+        {
 
         for (int x = 0; x < charaInRoom.Count; x++)
         {
@@ -848,6 +857,11 @@ public class Map_Instance
                 Prioritise self or target.
                     */
                 bool greeting = (forceGreeting || isDirty || dirtyCharaRef.Contains(yy.RefID)) && scr_System_CampaignManager.current.isPlayerPartyMember(xx.RefID) != scr_System_CampaignManager.current.isPlayerPartyMember(yy.RefID);
+                if (greeting && !forceGreeting && yy.Relationships.HasDailyGreeted(xx) && yy.Relationships.IsRoomGreetingInCooldown(xx))
+                {
+                    if (log) Debug.Log($"Room greeting cooldown from {yy.CallName} to {xx.CallName}");
+                    continue;
+                }
                 if (false)// && greeting && yy.Relationships.NotifyMeeting(xx,  yyEPs, xxEPs, "Greeting"))
                 {   // "greeting" event is not being used, use "dailygreeting" instead
                     // allow party member to trigger each other greeting (and log relationship)
@@ -861,12 +875,14 @@ public class Map_Instance
                 {
                     if (log) Debug.Log($"forbidGreeting from {yy.CallName} to {xx.CallName}");
                 }
-                else if (greeting && MapUtility.CheckReverseInterrupt(yyEPs, yy, xx))
+                else if (greeting && MapUtility.CheckReverseInterrupt(yyEPs, yy, xx, _roomGreetingUsedResponses))
                 {
+                    yy.Relationships.SetRoomGreetingCooldown(xx);
                     if (log) Debug.Log($"CheckReverseInterrupt 2 from {yy.CallName} to {xx.CallName}");
                 }
-                else if (greeting && yy.Relationships.NotifyMeeting(xx, yyEPs, xxEPs, "DailyGreeting"))
+                else if (greeting && yy.Relationships.NotifyMeeting(xx, yyEPs, xxEPs, "DailyGreeting", _roomGreetingUsedResponses))
                 {
+                    yy.Relationships.SetRoomGreetingCooldown(xx);
                     // Debug.LogError($"Greeting {xx.CallName} -> {yy.CallName}");
                     if (log) Debug.Log($"DailyGreeting from {yy.FirstName} to {xx.FirstName}");
                     //yy.Relationships.NotifyMeeting(xx, yyEPs, xxEPs, "Greeting");
@@ -882,6 +898,11 @@ public class Map_Instance
             {
                 scr_UpdateHandler.current.EventHandler.Trigger(xx, EventTrigger.OnEnterRoom);
             }
+        }
+        }
+        finally
+        {
+            _roomGreetingUsedResponses.Clear();
         }
     }
 

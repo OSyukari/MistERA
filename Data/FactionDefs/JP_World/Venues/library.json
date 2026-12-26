@@ -57,6 +57,7 @@
     },
     {
       "ID": "jp_library_desk", "ActionPackageClass": "ActionPackage_Interaction", "displayName": "jp_library_desk", "timeScale": 30, "comTags": ["job", "furniture", "workModules"],
+      "expEventConfig": { "expEventIDs": ["exp_event_work_clerk", "exp_event_work_shift_busy", "exp_event_work_nice_customer"], "triggerChance": 0.4, "allowOnFailure": true },
       "requirements": { "requirement": { "treatReceiverAsDoer": true, "req_Doers": { "requireJobFaction": "CurrentActive", "requireMemberTypeScope": "JobFaction", "requireMemberType": ["membertype_jp_librarian"], "cost_ST": 2, "cost_EN": 4 } } },
       "variants": [{ "displayName": "jp_library_desk", "requirements": { "requirement": { "doerCount": 1 } } }], "AcceptanceCheck": { "baseAcceptanceValue": 0 }, "DifficultyCheck": { "baseD20Check": 0 },
       "description_begin": { "Entries": [{ "texts": ["jp_library_work_begin"] }] }, "description_ongoing": { "Entries": [{ "texts": ["jp_library_work_ongoing"] }] }, "description_after": { "Entries": [{ "texts": ["jp_library_work_after"] }] }

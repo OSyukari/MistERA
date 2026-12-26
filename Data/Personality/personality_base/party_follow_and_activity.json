@@ -1,0 +1,160 @@
+{
+    "_doc": "Fallback personality_base stubs for scheduled activity wrap-up, party-follow bedroom visits, and party-follow polite leave.",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "Activity_End_WrapUp",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_Activity_End_WrapUp_solo" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_Activity_End_WrapUp_pair" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_EnterPlayerBedroom",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_EnterPlayerBedroom" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_sleep",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_Leave_sleep" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_meal",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_Leave_meal" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_job",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_Leave_job" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Leave_activity",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_Leave_activity" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Stay_Accept",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_Stay_Accept" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "ID": "PartyFollow_Stay_Refuse",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false },
+                            "responses": [ "pb_PartyFollow_Stay_Refuse" ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_Activity_End_WrapUp_solo": "$self$点点头：\"活动结束了。\"",
+                "pb_Activity_End_WrapUp_pair": "$self$对$target$说道：\"辛苦了，今天就到这里吧。\"",
+                "pb_PartyFollow_EnterPlayerBedroom": "$self$走进了$target$的房间：\"打扰了。\"",
+                "pb_PartyFollow_Leave_sleep": "$self$说道：\"时间不早了，我先去休息了。\"",
+                "pb_PartyFollow_Leave_meal": "$self$说道：\"到饭点了，我先去吃点东西。\"",
+                "pb_PartyFollow_Leave_job": "$self$说道：\"我有工作安排，得先过去了。\"",
+                "pb_PartyFollow_Leave_activity": "$self$说道：\"我有预定的活动，得先过去了。\"",
+                "pb_PartyFollow_Stay_Accept": "$self$点点头：\"好吧，我再陪你一会儿。\"",
+                "pb_PartyFollow_Stay_Refuse": "$self$摇摇头：\"抱歉，我必须先走了。\""
+            },
+            "en-us": {
+                "pb_Activity_End_WrapUp_solo": "$self$ nods. \"That's the end of the activity.\"",
+                "pb_Activity_End_WrapUp_pair": "$self$ says to $target$, \"Good work. Let's wrap up here.\"",
+                "pb_PartyFollow_EnterPlayerBedroom": "$self$ steps into $target$'s room. \"Excuse me.\"",
+                "pb_PartyFollow_Leave_sleep": "$self$ says, \"It's late. I should go get some sleep.\"",
+                "pb_PartyFollow_Leave_meal": "$self$ says, \"It's mealtime. I should go eat.\"",
+                "pb_PartyFollow_Leave_job": "$self$ says, \"I have work scheduled and need to go.\"",
+                "pb_PartyFollow_Leave_activity": "$self$ says, \"I have a booked activity and need to go.\"",
+                "pb_PartyFollow_Stay_Accept": "$self$ nods. \"Alright, I'll stay a little longer.\"",
+                "pb_PartyFollow_Stay_Refuse": "$self$ shakes their head. \"Sorry, I really have to go.\""
+            }
+        }
+    }
+}

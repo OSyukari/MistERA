@@ -117,6 +117,21 @@ public class CombatManager
         }
     }
 
+    /// <summary>Fights of the card combat (Docs/Combat/Plan_CardsUnityPort.md)</summary>
+    [JsonProperty]
+    protected List<CardFight> cardFights = new List<CardFight>();
+
+    /// <summary>The player's running fight in the card combat, null if there is none</summary>
+    [JsonIgnore]
+    public CardFight PlayerCardFight
+    {
+        get
+        {
+            foreach (var f in cardFights) if (f.isPlayerInstance && f.Ongoing) return f;
+            return null;
+        }
+    }
+
     public void NotifyCombatEnd(CombatInstance instance)
     {
         activeInstances.Remove(instance);
@@ -126,6 +141,11 @@ public class CombatManager
     public void NotifyCombatEnd(BoardFight fight)
     {
         boardFights.Remove(fight);
+        AfterCombat(fight.Result, fight.CombatEndEventID, fight.isPlayerInstance, fight.teamA, fight.teamB, fight.sourceEV);
+    }
+    public void NotifyCombatEnd(CardFight fight)
+    {
+        cardFights.Remove(fight);
         AfterCombat(fight.Result, fight.CombatEndEventID, fight.isPlayerInstance, fight.teamA, fight.teamB, fight.sourceEV);
     }
 
@@ -171,6 +191,7 @@ public class CombatManager
             if (instance.hasActor(charaRef)) return true;
         }
         foreach (var fight in boardFights) if (fight.hasActor(charaRef)) return true;
+        foreach (var fight in cardFights) if (fight.hasActor(charaRef)) return true;
         return false;
     }
 
@@ -247,9 +268,10 @@ public class CombatManager
 
     /// <summary>
     /// newCombat: use the new combat on this field. The player's fight waits in PlayerBoardFight for whoever started it to open its canvas
-    /// (scr_Canvas_BoardCombat), any other plays itself to the end. simulation: only from the combat simulation
+    /// (scr_Canvas_BoardCombat), any other plays itself to the end. simulation: only from the combat simulation.<br/>
+    /// cardCombat: use the card combat instead, the same way with PlayerCardFight and scr_Canvas_CardCombat
     /// </summary>
-    public void StartCombat(TeamComposition teamA, TeamComposition teamB, string victoryEvID, string drawEvID, string defeatEvID, EventInstance source = null, bool forcePlayerInstance = false, bool newCombat = false, string fieldID = "", BoardSimulation simulation = null)
+    public void StartCombat(TeamComposition teamA, TeamComposition teamB, string victoryEvID, string drawEvID, string defeatEvID, EventInstance source = null, bool forcePlayerInstance = false, bool newCombat = false, string fieldID = "", BoardSimulation simulation = null, bool cardCombat = false)
     {
         var nameA = new List<string>();
         var nameB = new List<string>();
@@ -277,6 +299,18 @@ public class CombatManager
         var faction = UtilityEX.GetActiveFactionFrom(teamA.Actors);
         var imgpath = faction is Manageable_Party ? (faction as Manageable_Party).BackgroundImagePath : "";
         if (imgpath == "") imgpath = scr_System_CampaignManager.current.CurrentRoom.Base.roomImagePath;
+
+        if (cardCombat)
+        {
+            var fight = new CardFight
+            {
+                teamA = teamA, teamB = teamB, sourceEV = source, backgroundImgPath = imgpath, forcePlayerInstance = forcePlayerInstance,
+                victoryEventID = victoryEvID, drawEventID = drawEvID, defeatEventID = defeatEvID, simulation = simulation
+            };
+            cardFights.Add(fight);
+            if (!fight.isPlayerInstance) fight.PlayToEnd();
+            return;
+        }
 
         if (newCombat)
         {

@@ -962,5 +962,115 @@ public class TryFindScheduledJobNode : FindJobNode
     }
 }
 
+/// <summary>
+/// Casual NPC-to-NPC friend hangouts during free time: scans conscious, unrestrained friends (relationship_friend /
+/// relationship_bff) in accessible non-private, non-prison rooms of currentLocaleFaction and either joins their
+/// mutual unbound Job_Furniture recreation package or starts a casual topic chat via Job_CharaCOM.
+/// Skips whenever c has an effective booking for the current hour so it never conflicts with formal Job_Activity visits.
+/// </summary>
+public class TryFindFriendHangoutNode : FindJobNode
+{
+    static readonly string[] FriendRelTypes = { "relationship_friend", "relationship_bff" };
+    const string TalkTopicCOMID = "com_interaction_talk_topic";
+
+    public int cooldownHours = 1;
+    public int cooldownMinutes = 0;
+
+    public override bool TryGetJob(Character_Trainable c, I_IsJobGiver currentJobFaction, I_IsJobGiver currentLocaleFaction, bool resetJob, int currentHour, List<string> s)
+    {
+        if (c == null || c.RefID == 0 || currentLocaleFaction == null) return false;
+        if (c.FactionManager?.GetEffectiveBooking(currentHour) != null) return false;
+
+        if (!resetJob && c.CurrentJob is Job_CharaCOM activeTalk
+            && (activeTalk.hasActivePackge(c.RefID, TalkTopicCOMID) || activeTalk.hasActivePathing(c.RefID)))
+            return true;
+
+        var campaign = scr_System_CampaignManager.current;
+        var relMgr = c.Relationships;
+        var floors = currentLocaleFaction.ManagedFloors;
+        if (campaign == null || relMgr == null || floors == null || floors.Count == 0) return false;
+
+        var charaRoom = c.CurrentRoom;
+        if (charaRoom != null && charaRoom.FactionOwner != null && currentLocaleFaction.FactionOwnerRoot != null
+            && !campaign.Map.isConnectedFaction(charaRoom.FactionOwner.FactionOwnerRoot, currentLocaleFaction.FactionOwnerRoot))
+            return false;
+
+        int floorCount = floors.Count;
+        int floorStart = floorCount > 1 ? UnityEngine.Random.Range(0, floorCount) : 0;
+        for (int fi = 0; fi < floorCount; fi++)
+        {
+            var rooms = floors[(floorStart + fi) % floorCount]?.rooms;
+            if (rooms == null || rooms.Count == 0) continue;
+
+            int roomCount = rooms.Count;
+            int roomStart = roomCount > 1 ? UnityEngine.Random.Range(0, roomCount) : 0;
+            for (int ri = 0; ri < roomCount; ri++)
+            {
+                var room = rooms[(roomStart + ri) % roomCount];
+                if (room == null || room.isRoomPrivate || room.isRoomPrison) continue;
+                if (!room.CanBeAccessedBy(c)) continue;
+                if (room.GenderPreference != RoomGenderPreference.DontCare && room.IsOppositeSex(c)) continue;
+
+                var charaRefs = room.RoomCharaRefs;
+                if (charaRefs == null || charaRefs.Count == 0) continue;
+
+                int charaCount = charaRefs.Count;
+                int charaStart = charaCount > 1 ? UnityEngine.Random.Range(0, charaCount) : 0;
+                for (int ci = 0; ci < charaCount; ci++)
+                {
+                    int friendRef = charaRefs[(charaStart + ci) % charaCount];
+                    if (friendRef == 0 || friendRef == c.RefID) continue;
+
+                    var friend = campaign.FindInstanceByID(friendRef);
+                    if (friend == null || friend.Stats == null || friend.IsDormant) continue;
+                    if (friend.Stats.isConsciousnessUnconscious || friend.Stats.isSleeping || friend.isRestrained || friend.IsInBlockingDivider) continue;
+                    if (friend.CurrentJob is Job_Activity || friend.CurrentJob is Job_Sex_Group) continue;
+
+                    var rel = relMgr.PeekRelationshipWith(friend);
+                    if (rel == null || !rel.HasRelationshipType(FriendRelTypes)) continue;
+
+                    // Option 1: join friend's ongoing mutual unbound recreation on Job_Furniture
+                    if (friend.CurrentJob is Job_Furniture jf)
+                    {
+                        var joinable = jf.MakePackagesJoinable(c, mutualOnly: true);
+                        if (joinable != null)
+                        {
+                            for (int pi = 0; pi < joinable.Count; pi++)
+                            {
+                                var ap = joinable[pi];
+                                if (ap == null || ap.targetCOM == null || ap.ActivityExecutionRef >= 0) continue;
+                                if (ap.actorRefs == null || !ap.actorRefs.Contains(friend.RefID)) continue;
+
+                                c.ChangeCurrentJob(jf, ap.targetCOM.ID);
+                                ApplyCooldown(c);
+                                if (s != null) s.Add($"TryFindFriendHangoutNode: joining friend {friend.CallName} on [{ap.targetCOM.ID}] in room [{room.DisplayName}]");
+                                return true;
+                            }
+                        }
+                    }
+
+                    // Option 2: initiate a casual topic chat with friend
+                    if (friend.InteractionJob != null && !friend.InteractionJob.isActive
+                        && (friend.CurrentJob == null || friend.CurrentJob.CanBeInterrupted))
+                    {
+                        c.ChangeCurrentJob(friend.InteractionJob, TalkTopicCOMID);
+                        ApplyCooldown(c);
+                        if (s != null) s.Add($"TryFindFriendHangoutNode: chatting with friend {friend.CallName} in room [{room.DisplayName}]");
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    void ApplyCooldown(Character_Trainable c)
+    {
+        if (!string.IsNullOrEmpty(cooldownID) && (cooldownHours > 0 || cooldownMinutes > 0))
+            c.Relationships?.BehaviorCooldown(cooldownID, cooldownHours, cooldownMinutes);
+    }
+}
+
 
 

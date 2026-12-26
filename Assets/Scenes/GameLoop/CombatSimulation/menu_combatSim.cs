@@ -11,6 +11,7 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
     /// <summary>Which combat to use and the settings of the new one</summary>
     public initScript_BoardSimulation options;
     public scr_Canvas_BoardCombat prefab_boardCombat;
+    public scr_Canvas_CardCombat prefab_cardCombat;
 
     TeamComposition teamA = null;
     TeamComposition teamB = null;
@@ -256,6 +257,15 @@ public class menu_combatSim : scr_Menu, IPointerClickHandler
             }
             
             const string endEvent = "exp_event_Utnapishtim_combat_training_end";
+            if (parent.options.UseCards)
+            {
+                parent.combatManager.StartCombat(parent.teamA, parent.teamB, endEvent, endEvent, endEvent, forcePlayerInstance: true, simulation: parent.options.Settings.Copy(), cardCombat: true);
+                var cards = parent.combatManager.PlayerCardFight;
+                if (cards == null) return;
+                scr_System_SceneManager.current.LoadCanvasIntoScene(parent.prefab_cardCombat.GetComponent<RectTransform>(), parent.transform.parent as RectTransform).GetComponent<scr_Canvas_CardCombat>().InitializeWithArgument(cards);
+                scr_System_SceneManager.current.UnloadLastCanvasFromScene(typeof(menu_combatSim));
+                return;
+            }
             if (!parent.options.UseNewCombat)
             {
                 scr_System_CampaignManager.current.StartCombat(parent.teamA, parent.teamB, endEvent, endEvent, endEvent);

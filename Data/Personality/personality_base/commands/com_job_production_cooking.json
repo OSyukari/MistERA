@@ -351,6 +351,18 @@
                                     "responses": [
                                         "pb_com_job_production_cooking_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_job_production_cooking_10"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -490,6 +502,7 @@
                 "pb_com_job_production_cooking_7": "(unimplemented)",
                 "pb_com_job_production_cooking_8": "(unimplemented)",
                 "pb_com_job_production_cooking_9": "(unimplemented)",
+                "pb_com_job_production_cooking_10": "(unimplemented)",
                 "pb_com_job_production_cooking_Refuse_1": "$self$摇摇头。\n\"我现在不想下厨，你自己做吧。\"",
                 "pb_com_job_production_cooking_Refuse_2": "$self$摆手推辞道。\n\"做饭的事先不了，没什么心情。\"",
                 "pb_com_job_production_cooking_Refuse_3": "(unimplemented)"

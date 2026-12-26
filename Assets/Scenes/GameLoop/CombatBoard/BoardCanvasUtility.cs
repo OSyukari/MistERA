@@ -33,7 +33,10 @@ public static class BoardCanvasUtility
         { "warn", "#ffb27a" }, { "late", "#9fd0ff" }, { "charge", "#ffc27a" }, { "dim", "#b3b6be" }, { "exec", "#ff8a8a" }, { "cover", "#a9d8a0" }, { "grapple", "#ffd9a0" },
         { "Hit", "#86dba0" }, { "Miss", "#ff9f80" }, { "Success", "#93cdf0" }, { "Failure", "#b3b6be" }, { "Blocked", "#b3b6be" }, { "Unknown", "#b3b6be" },
         { "good", "#86dba0" }, { "bad", "#ff9f80" }, { "off", "#b3b6be60" }, { "gold", "#f5c451" },
-        { "held", "#8a8f9a" }, { "stowed", "#8a8f9a" }, { "dropped", "#ffb27a" }, { "empty", "#8a8f9a" }
+        { "held", "#8a8f9a" }, { "stowed", "#8a8f9a" }, { "dropped", "#ffb27a" }, { "empty", "#8a8f9a" },
+        // card combat: results and kinds of cards
+        { "Clash", "#f5c451" }, { "kind_H", "#6fb7e8" }, { "kind_V", "#e8a05f" }, { "kind_T", "#c9a5f0" }, { "kind_M", "#8fd19a" }, { "kind_C", "#e8d06f" }, { "kind_G", "#e8d06f" }, { "kind_P", "#e8d06f" },
+        { "kind_R", "#b3b6be" }, { "kind_A", "#b3b6be" }, { "kind_W", "#b3b6be" }
     };
     public static string Paint(string text, string kind)
     {

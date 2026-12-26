@@ -2,7 +2,7 @@
     "Items":{
         "list":[
         {
-            "id":"weapon_simple_cutlass",
+            "id":"weapon_simple_cutlass", "weight":1.2,
             "promptTags":["cutlass","sword","holding weapon","holding sword"],
             "Tags":["blade","thrust","melee","simple","cutlass"],
             "itemComps_Template":[
@@ -22,7 +22,7 @@
             ]
         },
         {
-            "id":"weapon_simple_cleaver",
+            "id":"weapon_simple_cleaver", "weight":1,
             "promptTags":["cleaver","holding weapon"],
             "Tags":["blade","melee","simple","cleaver"],
             "itemComps_Template":[
@@ -42,7 +42,7 @@
             ]
         },
         {
-            "id":"weapon_simple_scythe",
+            "id":"weapon_simple_scythe", "weight":2.5,
             "promptTags":["scythe","holding weapon","holding scythe"],
             "Tags":["blade","melee","simple","scythe"],
             "itemComps_Template":[
@@ -62,7 +62,7 @@
             ]
         },
         {
-            "id":"weapon_simple_club",
+            "id":"weapon_simple_club", "weight":1.5,
             "promptTags":["club","holding weapon"],
             "Tags":["blunt","melee","simple"],
             "itemComps_Template":[

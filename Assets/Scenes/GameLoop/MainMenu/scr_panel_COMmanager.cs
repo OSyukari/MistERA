@@ -2107,7 +2107,9 @@ public class scr_panel_COMmanager : scr_Menu
                     tooltip += $"\n{LocalizeDictionary.QueryThenParse("ui_com_disabled_autofailure_tooltip")}";
                     return false;
                 }
-                else if (scr_System_CampaignManager.current.DeterministicRolls && package.SuccessRate < scr_System_CampaignManager.current.DeterministicThreshold)
+                else if (scr_System_CampaignManager.current.DeterministicRolls
+                    && package.SuccessRate < scr_System_CampaignManager.current.DeterministicThreshold
+                    && !(package.IsBoundActivityPackage && package.TreatReceiverAsDoer))
                 {
                     tooltip += $"\n{LocalizeDictionary.QueryThenParse("ui_com_disabled_autofailure_deterministicRolls_tooltip")}";
                     return false;
@@ -2626,7 +2628,9 @@ public class scr_panel_COMmanager : scr_Menu
                     tooltip += $"\n{LocalizeDictionary.QueryThenParse("ui_com_disabled_autofailure_tooltip")}";
                     return false;
                 }
-                else if (scr_System_CampaignManager.current.DeterministicRolls && package.SuccessRate < scr_System_CampaignManager.current.DeterministicThreshold)
+                else if (scr_System_CampaignManager.current.DeterministicRolls
+                    && package.SuccessRate < scr_System_CampaignManager.current.DeterministicThreshold
+                    && !(package.IsBoundActivityPackage && package.TreatReceiverAsDoer))
                 {
                     tooltip += $"\n{LocalizeDictionary.QueryThenParse("ui_com_disabled_autofailure_deterministicRolls_tooltip")}";
                     return false;

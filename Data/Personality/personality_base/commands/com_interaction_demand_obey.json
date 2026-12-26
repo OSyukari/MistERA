@@ -1,0 +1,402 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_demand_obey_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被迫顺从（强制）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方处于恐惧/害怕状态",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_Begin_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "nervous",
+                                        "sad"
+                                    ],
+                                    "_comment": "受方原有好感但被强硬施压（愕然/不安）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_Begin_4"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "doubt",
+                                "focused"
+                            ],
+                            "_comment": "受方戒备（普通/惊讶）",
+                            "responses": [
+                                "pb_com_interaction_demand_obey_Begin_1"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "smug",
+                                "focused",
+                                "cold"
+                            ],
+                            "_comment": "行动开始兜底（施压方）",
+                            "responses": [
+                                "pb_com_interaction_demand_obey_Begin_5"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_demand_obey",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "tearful"
+                                            ],
+                                            "_comment": "成功（强制：无力抗拒、发抖服从）",
+                                            "responses": [
+                                                "pb_com_interaction_demand_obey_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeKey": "Fear"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "nervous"
+                                            ],
+                                            "_comment": "成功（恐惧/害怕：畏缩退让、不敢违抗）",
+                                            "responses": [
+                                                "pb_com_interaction_demand_obey_4"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Love"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sad",
+                                                "nervous",
+                                                "blush"
+                                            ],
+                                            "_comment": "成功（爱慕：错愕委屈却仍顺从）",
+                                            "responses": [
+                                                "pb_com_interaction_demand_obey_5"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "nervous",
+                                                "surprised",
+                                                "sad"
+                                            ],
+                                            "_comment": "成功（好感：不安退让、勉强听从）",
+                                            "responses": [
+                                                "pb_com_interaction_demand_obey_6"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "nervous",
+                                                "cold"
+                                            ],
+                                            "_comment": "成功（中立：受慑低头、紧绷服从）",
+                                            "responses": [
+                                                "pb_com_interaction_demand_obey_7"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：咬牙屈服、压抑怒火）",
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "fear",
+                                        "cold",
+                                        "glare"
+                                    ],
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_2"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（抗拒施压、畏缩反抗或怒目顶回）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "annoyed",
+                                "disgust"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_demand_obey_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "_comment": "成功（强制）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "成功（恐惧/害怕）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_4"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Love"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sad",
+                                        "nervous",
+                                        "blush"
+                                    ],
+                                    "_comment": "成功（爱慕）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "nervous",
+                                        "surprised",
+                                        "sad"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "nervous",
+                                        "cold"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_7"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "fear",
+                                "cold",
+                                "glare"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_demand_obey_2"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "cold",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "施压失败但关系尚缓和",
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_9"
+                                    ]
+                                }
+                            ],
+                            "_comment": "施压失败且彻底激怒对方",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "annoyed",
+                                "glare",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_demand_obey_8"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_demand_obey_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "恐惧但鼓起勇气拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_Refuse_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "因好感受伤而拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "sad",
+                                        "annoyed",
+                                        "cold"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_interaction_demand_obey_Refuse_2"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "cold",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "强硬拒绝",
+                            "responses": [
+                                "pb_com_interaction_demand_obey_Refuse_1"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_interaction_demand_obey_Begin_1": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Begin_2": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Begin_3": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Begin_4": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Begin_5": "(unimplemented)",
+                "pb_com_interaction_demand_obey_1": "(unimplemented)",
+                "pb_com_interaction_demand_obey_2": "(unimplemented)",
+                "pb_com_interaction_demand_obey_3": "(unimplemented)",
+                "pb_com_interaction_demand_obey_4": "(unimplemented)",
+                "pb_com_interaction_demand_obey_5": "(unimplemented)",
+                "pb_com_interaction_demand_obey_6": "(unimplemented)",
+                "pb_com_interaction_demand_obey_7": "(unimplemented)",
+                "pb_com_interaction_demand_obey_8": "(unimplemented)",
+                "pb_com_interaction_demand_obey_9": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Refuse_1": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Refuse_2": "(unimplemented)",
+                "pb_com_interaction_demand_obey_Refuse_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

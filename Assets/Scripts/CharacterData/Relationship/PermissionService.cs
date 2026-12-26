@@ -296,6 +296,60 @@ public static class PermissionService
             && query.Definition.MeetsRequestRequirements(granter.Relationships.ReadPermissionRelationship(holder));
     }
 
+    static float GetCoercedFearThreshold(string permissionID)
+    {
+        switch (permissionID)
+        {
+            case "permission_follow":
+            case "permission_animal_body_contact":
+            case "permission_intimacy_low":
+                return 25f;
+            case "permission_share_bed":
+            case "permission_intimacy_medium":
+                return 40f;
+            default:
+                return 60f;
+        }
+    }
+
+    /// <summary>
+    /// True when granter can be requested, is under active intimidated pressure from holder, holds an afraid/terrified
+    /// attitude, and Fear toward holder meets the permission's coerced threshold.
+    /// </summary>
+    public static bool AcceptsCoercedRequest(Character_Trainable granter, Character_Trainable holder, PermissionQueryResult query)
+    {
+        if (!CanRequest(granter, holder, query)) return false;
+        if (granter.Relationships == null || !granter.Relationships.HasIntimidatedPressure(holder)) return false;
+        string attID = granter.Relationships.GetCurrentAttitude()?.ID;
+        if (attID != "character_attitude_afraid" && attID != "character_attitude_terrified") return false;
+        var rel = granter.Relationships.ReadPermissionRelationship(holder);
+        if (rel == null) return false;
+        return rel.Fear >= GetCoercedFearThreshold(query.Definition.ID);
+    }
+
+    /// <summary>
+    /// Grants a today-only Temporary permission when AcceptsCoercedRequest passes (never permanent), invalidating EP caches.
+    /// </summary>
+    public static bool TryGrantCoerced(Character_Trainable granter, Character_Trainable holder, string permissionID, out bool changed)
+    {
+        changed = false;
+        if (scr_System_Time.current == null) return false;
+        var query = Query(granter, holder, permissionID);
+        if (query.Error.Length != 0) return false;
+        if (!AcceptsCoercedRequest(granter, holder, query)) return false;
+        var now = scr_System_Time.current.getCurrentTime();
+        if (now == default(DateTime)) return false;
+        if (!scr_System_CampaignManager.current.PermissionGrants.TryStore(query.Definition,
+            granter.RefID, holder.RefID, PermissionGrantType.Temporary, PermissionGrantSource.Request, now,
+            () => IsLivePair(granter, holder), out changed)) return false;
+        if (changed)
+        {
+            InvalidatePair(granter, holder);
+            if (string.Equals(permissionID, ShareBedID, StringComparison.Ordinal)) ReassignSharedRoomsForPair(granter, holder);
+        }
+        return true;
+    }
+
     /// <summary>Shared read-only explanation for dialogue and action previews, even when every requirement passes.</summary>
     public static string RequestTooltip(Character_Trainable granter, Character_Trainable holder, PermissionQueryResult query)
     {

@@ -64,6 +64,7 @@
     },
     {
       "ID": "jp_petcafe_serve", "ActionPackageClass": "ActionPackage_Interaction", "displayName": "jp_petcafe_serve", "timeScale": 30, "comTags": ["job", "furniture", "workModules", "social"],
+      "expEventConfig": { "expEventIDs": ["exp_event_work_clerk", "exp_event_work_shift_busy", "exp_event_work_nice_customer"], "triggerChance": 0.4, "allowOnFailure": true },
       "requirements": { "requirement": { "treatReceiverAsDoer": true, "req_Doers": { "requireJobFaction": "CurrentActive", "requireMemberTypeScope": "JobFaction", "requireMemberType": ["membertype_jp_petcafe_staff"], "cost_ST": 3, "cost_EN": 4 } } },
       "variants": [{ "displayName": "jp_petcafe_serve", "requirements": { "requirement": { "doerCount": 1 } } }], "AcceptanceCheck": { "baseAcceptanceValue": 0 }, "DifficultyCheck": { "baseD20Check": 0 },
       "description_begin": { "Entries": [{ "texts": ["jp_petserve_begin"] }] }, "description_ongoing": { "Entries": [{ "texts": ["jp_petserve_ongoing"] }] }, "description_after": { "Entries": [{ "texts": ["jp_petserve_after"] }] }

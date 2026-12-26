@@ -87,6 +87,8 @@
       "stat_PSY": 11,
       "stat_WIL": 12,
       "personalityID": "personality_default",
+      "likedTags": [ "electronics", "reading", "paperbook", "coffee", "dining", "stroll" ],
+      "dislikedTags": [ "arcade", "erotic" ],
       "traits_body_sex": [
           "trait_Sensitivity_B_default", "trait_Sensitivity_M_default", "trait_Sensitivity_C_sensitive",
           "trait_Sensitivity_V_sensitive", "trait_Sensitivity_A_default",
@@ -104,7 +106,8 @@
         "trait_MemoryCapacity_high",
         "trait_MemoryRetention_high",
         "trait_CleanlinessTolerance_low",
-        "trait_EnergyCapacity_low"
+        "trait_EnergyCapacity_low",
+        "trait_SocialEncounter_default"
       ],
       "initialRelationship":[
 

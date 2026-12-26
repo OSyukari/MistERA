@@ -1,0 +1,265 @@
+{
+    "_doc": "P3-3 Deep Talk ('交心') & P3-4 Threaten ('威胁') + warm atmosphere / coerced permission framing kojo entries (female, personality_default).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DeepTalk_Stress",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_deeptalk_stress_1", "kojo_deeptalk_stress_2", "kojo_deeptalk_stress_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DeepTalk_Closeness",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_deeptalk_closeness_1", "kojo_deeptalk_closeness_2", "kojo_deeptalk_closeness_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DeepTalk_Craft",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_deeptalk_craft_1", "kojo_deeptalk_craft_2", "kojo_deeptalk_craft_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_success_1", "kojo_threaten_success_2", "kojo_threaten_success_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Failure",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_failure_1", "kojo_threaten_failure_2", "kojo_threaten_failure_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Permission_WarmAtmosphere_Grant",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_perm_warm_atmosphere_1", "kojo_perm_warm_atmosphere_2", "kojo_perm_warm_atmosphere_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Permission_Coerced_Grant",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_perm_coerced_grant_1", "kojo_perm_coerced_grant_2", "kojo_perm_coerced_grant_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Recording_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_recording_success_1", "kojo_threaten_recording_success_2", "kojo_threaten_recording_success_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Physical_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_physical_success_1", "kojo_threaten_physical_success_2", "kojo_threaten_physical_success_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Physical_Fail",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_physical_fail_1", "kojo_threaten_physical_fail_2", "kojo_threaten_physical_fail_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Authority_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_authority_success_1", "kojo_threaten_authority_success_2", "kojo_threaten_authority_success_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Leverage_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_leverage_success_1", "kojo_threaten_leverage_success_2", "kojo_threaten_leverage_success_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Bluff_Fail",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_bluff_fail_1", "kojo_threaten_bluff_fail_2", "kojo_threaten_bluff_fail_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Verbal_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_verbal_success_1", "kojo_threaten_verbal_success_2", "kojo_threaten_verbal_success_3" ] }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_deeptalk_stress_1": "$self$轻轻吐出一口压在心底的浊气，神色一点点柔和下来：\"……其实最近心里一直绷得很紧。能像这样安静地跟你倾诉出来，感觉肩膀轻了好多。\"",
+                "kojo_deeptalk_stress_2": "$self$垂眸摩挲着指尖，语气比刚才安稳了不少：\"平时总觉得这些烦恼说出来也只是添麻烦……可听你认真听我讲完，心里莫名踏实多了，谢谢你，$target$。\"",
+                "kojo_deeptalk_stress_3": "$self$放松地靠向一旁，轻轻笑了一声：\"原以为自己还能硬撑一阵子呢，结果被你这么一问，反倒松懈下来了……跟你待在一起，真让人安心。\"",
+
+                "kojo_deeptalk_closeness_1": "$self$偏过头看向$target$，眼底映着柔和的光意，声音也轻了几分：\"……不知道从什么时候开始，只要你在身边，我就会下意识地放松下来。这种感觉，并不讨厌呢。\"",
+                "kojo_deeptalk_closeness_2": "$self$微微弯起唇角，拉近了些许距离：\"平时人多的时候总有些话不好意思开口……趁着现在只有我们两个人，能这样慢慢聊聊天，真好。\"",
+                "kojo_deeptalk_closeness_3": "$self$安静地注视着$target$，耳尖染上一抹淡淡的绯色：\"有些心里话，我大概只愿意对你说吧……$target$，你会一直这样听我说话吗？\"",
+
+                "kojo_deeptalk_craft_1": "$self$顺着话题娓娓道来，聊起近来手头琢磨的事与日常的点滴，神情愈发舒展：\"像这样不赶时间地细细聊着，连原本卡壳的念头都跟着清晰起来了呢。\"",
+                "kojo_deeptalk_craft_2": "$self$轻声笑着分享起自己平日里的习惯和小心思：\"真难得能找个安静的地方这样闲聊……跟你说话的时候，时间总是过得特别舒服。\"",
+                "kojo_deeptalk_craft_3": "$self$微微颔首，眼神明亮了几分：\"没想到你也对这些琐碎的事这么上心。能被你这样认真倾听，我真的很开心，$target$。\"",
+
+                "kojo_threaten_success_1": "$self$浑身微微一僵，下意识地退后半步，声音发紧：\"……别、别这样……我明白你的意思了，我听你的就是了……\"",
+                "kojo_threaten_success_2": "$self$脸色发白，避开$target$逼近的目光，指尖不自觉地攥紧衣角：\"……好、好了，别再说了……你要我怎么做，我不会违抗的……\"",
+                "kojo_threaten_success_3": "$self$咽了口唾沫，呼吸明显乱了节奏，低着头不敢直视$target$：\"……我知道了……求你别动怒，我会乖乖配合的……\"",
+
+                "kojo_threaten_failure_1": "$self$脸色骤冷，毫不退让地迎上$target$的视线：\"……你以为用这种语气就能吓住我吗？别太得意忘形了，$target$！\"",
+                "kojo_threaten_failure_2": "$self$冷哼一声，眉眼间满是厌恶与戒备：\"拿这种话来压我？真让人看不起。趁我还没彻底翻脸，少来这套！\"",
+                "kojo_threaten_failure_3": "$self$紧紧蹙起眉头，语气硬邦邦地顶了回去：\"威胁我可没什么用——你这么做，只会让我更反感你。\"",
+
+                "kojo_perm_warm_atmosphere_1": "趁着方才交心留下的温热气氛，$self$没有躲闪，轻轻点了点头。",
+                "kojo_perm_warm_atmosphere_2": "方才静谧而亲近的余韵还未散去，$self$眼波柔和，顺势向$target$敞开了心扉。",
+                "kojo_perm_warm_atmosphere_3": "趁着此刻恰到好处的温柔气氛，$self$微微垂眸，默许了$target$的靠近。",
+
+                "kojo_perm_coerced_grant_1": "在$target$方才的威慑下，$self$咬紧下唇，终究不敢违抗，勉强顺从了下来$permission_grant_type$。",
+                "kojo_perm_coerced_grant_2": "余悸未消的$self$微微发颤，低垂着视线不敢作声，只得在威压下勉强应允$permission_grant_type$。",
+                "kojo_perm_coerced_grant_3": "$self$想起方才的威胁，肩头一紧，最终还是屈服于恐惧，勉强顺从了$target$$permission_grant_type$。",
+
+                "kojo_threaten_recording_success_1": "$self$看清$target$亮出的影像，脸色“刷”地一下惨白如纸，声音都在发颤：\"……你怎么会有那个？！别、别给任何人看……求你了，我听你的就是了！\"",
+                "kojo_threaten_recording_success_2": "熟悉的声音从记录里传出的瞬间，$self$浑身僵住，指节攥得发白，几乎是从牙缝里挤出话来：\"……把它收起来！别传出去……你想让我做什么，我照办就是了……\"",
+                "kojo_threaten_recording_success_3": "$self$死死盯着$target$手中的把柄，胸口剧烈起伏着，终究无力地垂下肩膀：\"……卑鄙……好，算你狠。只要你不公开它，我不会违抗你的……\"",
+
+                "kojo_threaten_physical_success_1": "环顾四周空无一人，$self$被$target$逼得退无可退，背脊抵上冰冷的墙面，惊慌地缩起肩头：\"……别、别过来！我打不过你……别动手，我乖乖听话就是了……\"",
+                "kojo_threaten_physical_success_2": "$self$感受到$target$压迫过来的身形与力道，呼吸骤然急促，双腿微微发软：\"……住手……这里没人能帮我……你要怎样我都配合，求你别伤害我……\"",
+                "kojo_threaten_physical_success_3": "$self$仓促往后退了两步，意识到自己根本无力反抗，只得脸色发白地低下头：\"……我明白了……别动粗，我会顺从你的……\"",
+
+                "kojo_threaten_physical_fail_1": "$self$冷冷瞥了一眼四周，丝毫没有退缩，反倒怒目迎上$target$的视线：\"在这里对我摆这副架势？你真以为我会被你吓住吗？少做梦了，$target$！\"",
+                "kojo_threaten_physical_fail_2": "$self$稳住身形，眼底满是寒意与不屑：\"拿武力吓唬人？真难看——你敢动手试试看，看谁先吃不了兜着走！\"",
+                "kojo_threaten_physical_fail_3": "$self$不退反进半步，冷笑着打断了$target$的威吓：\"省省吧，你那套蛮横把戏吓不到我。趁早把你的爪子收回去！\"",
+
+                "kojo_threaten_authority_success_1": "$self$听到$target$话里毫不掩饰的权势施压，紧紧咬住下唇，指尖攥得发抖，终究低声道：\"……是，我明白自己的处境。我不敢违逆你……\"",
+                "kojo_threaten_authority_success_2": "$self$脸色一阵青一阵白，明知双方地位悬殊、自己根本无力抗衡，只得压下屈辱垂下眼帘：\"……好，既然你搬出身份压我……我照做便是。\"",
+                "kojo_threaten_authority_success_3": "$self$喉咙发紧，望着居高临下的$target$，最终无奈地松开攥紧的拳头：\"……我惹不起你。你说什么，就是什么吧……\"",
+
+                "kojo_threaten_leverage_success_1": "$self$神色骤变，像是被人一把攥住了命门，声音发干地低声道：\"……连这件事你都知道？……好，别把事情闹大，我配合你就是了……\"",
+                "kojo_threaten_leverage_success_2": "$self$僵在原地，眼神慌乱地闪躲着，半晌才艰难地咽下喉头的苦涩：\"……算你抓住了我的软肋。我按你说的办，但你别把这件事捅出去……\"",
+                "kojo_threaten_leverage_success_3": "$self$呼吸一滞，紧绷的肩膀一点点垮了下来，语气满是不甘与惶恐：\"……你早就查清楚了吧。好吧……为了不惹出更大的麻烦，我听你的……\"",
+
+                "kojo_threaten_bluff_fail_1": "$self$先是一愣，随即冷笑出声，眼神锋利得像冰：\"你凭什么威胁我？手里什么都没有，就敢在这儿空口白牙地吓唬人？滚远点，$target$！\"",
+                "kojo_threaten_bluff_fail_2": "$self$上下打量了$target$一眼，嘴角勾起一抹讥讽：\"虚张声势也要有个限度。你拿什么压我？没凭没据的，少在我面前装腔作势！\"",
+                "kojo_threaten_bluff_fail_3": "$self$彻底沉下脸，毫不留情地戳穿了$target$的虚张声势：\"你凭什么威胁我？既没把柄又没底气，这种蠢话只会让我彻底看扁你！\"",
+
+                "kojo_threaten_verbal_success_1": "早已被吓破胆的$self$听到$target$压低声音的警告，浑身猛地一抖，连忙点头：\"……我、我记得！我不敢忘的……我马上听你的，别生气……\"",
+                "kojo_threaten_verbal_success_2": "$self$像受惊的小兽般瑟缩了一下，根本不敢抬头看$target$，声音细若蚊呐：\"……别、别再说了……我知道后果，我会乖乖照做的……\"",
+                "kojo_threaten_verbal_success_3": "仅仅一句冷声叮嘱就让$self$脸色发白，连连退后半步低声应承：\"……明白，我绝不会违抗你的，$target$……求你别发火……\""
+            },
+            "en-us": {
+                "kojo_deeptalk_stress_1": "$self$ lets out a long, quiet breath she seemed to have been holding for hours, her expression easing bit by bit. \"...Honestly, I've been wound up tight lately. Getting to talk it out quietly with you takes such a weight off my shoulders.\"",
+                "kojo_deeptalk_stress_2": "$self$ gazes down, fidgeting gently with her fingers, her voice far steadier now. \"I usually feel like talking about this stuff is just dumping trouble on others... but having you really listen makes me feel much calmer. Thank you, $target$.\"",
+                "kojo_deeptalk_stress_3": "$self$ leans back with a soft laugh. \"I thought I could just keep toughing it out, yet one quiet question from you undid all that tension... Being around you really puts me at ease.\"",
+
+                "kojo_deeptalk_closeness_1": "$self$ turns her eyes to $target$, a gentle warmth softening her gaze. \"...I'm not sure when it started, but whenever you're beside me, I find myself letting my guard down without even thinking. I don't mind that feeling at all.\"",
+                "kojo_deeptalk_closeness_2": "$self$ smiles faintly, shifting just a little closer. \"There are things I'd never feel comfortable saying in a crowd... Having a quiet moment like this, just the two of us, feels really nice.\"",
+                "kojo_deeptalk_closeness_3": "$self$ looks steadily at $target$, a soft blush touching the tips of her ears. \"Some thoughts are only meant for you, I think... $target$, will you keep listening to me like this?\"",
+
+                "kojo_deeptalk_craft_1": "$self$ settles into an unhurried rhythm, talking through the little projects and routines she has been mulling over lately. \"Talking things through without rushing like this actually helps the knotty parts fall right into place.\"",
+                "kojo_deeptalk_craft_2": "$self$ shares her everyday habits and small musings with an easy smile. \"It's rare to find a quiet corner just to talk like this... Time always feels comfortable when I'm talking with you.\"",
+                "kojo_deeptalk_craft_3": "$self$ nods warmly, her eyes brightening. \"I didn't expect you to care so much about all these little details. Being listened to so earnestly really makes me happy, $target$.\"",
+
+                "kojo_threaten_success_1": "$self$ stiffens and takes an involuntary half-step back, her voice tight. \"...D-don't... I get what you're saying. I'll do what you want, alright...?\"",
+                "kojo_threaten_success_2": "$self$ pales, averting her eyes from $target$'s stare as her fingers clutch the hem of her clothes. \"...A-alright, stop... Whatever you ask, I won't defy you...\"",
+                "kojo_threaten_success_3": "$self$ swallows hard, her breathing unsteady as she keeps her head down. \"...I understand... Please don't get angry—I'll cooperate...\"",
+
+                "kojo_threaten_failure_1": "$self$'s expression turns ice-cold as she meets $target$'s gaze without flinching. \"...You think talking like that is going to scare me? Don't get ahead of yourself, $target$!\"",
+                "kojo_threaten_failure_2": "$self$ scoffs, open disgust and wariness flashing in her eyes. \"Trying to bully me with empty threats? How pathetic. Drop it before I lose my patience completely.\"",
+                "kojo_threaten_failure_3": "$self$'s brows knit sharply as she pushes back in a hard voice. \"Threatening me won't get you anywhere—all you're doing is making me despise you.\"",
+
+                "kojo_perm_warm_atmosphere_1": "Carried by the warm closeness left over from your heartfelt talk, $self$ doesn't pull away and gives a gentle nod.",
+                "kojo_perm_warm_atmosphere_2": "With the quiet warmth of your conversation still lingering between you, $self$'s gaze softens as she opens up to $target$.",
+                "kojo_perm_warm_atmosphere_3": "In the tender stillness following your talk, $self$ lowers her lashes and quietly welcomes $target$ closer.",
+
+                "kojo_perm_coerced_grant_1": "Under the lingering weight of $target$'s threat, $self$ bites her lip and reluctantly yields $permission_grant_type$.",
+                "kojo_perm_coerced_grant_2": "Still shaken, $self$ trembles slightly and keeps her eyes down, begrudgingly giving in under pressure $permission_grant_type$.",
+                "kojo_perm_coerced_grant_3": "Remembering $target$'s intimidation, $self$'s shoulders tense before fear wins out and she reluctantly complies $permission_grant_type$.",
+
+                "kojo_threaten_recording_success_1": "The moment $self$ sees the compromising recording $target$ holds up, all the color drains from her face. \"...How do you have that?! D-don't show anyone... please, I'll do whatever you say!\"",
+                "kojo_threaten_recording_success_2": "Hearing that unmistakable recording play back, $self$ freezes, knuckles turning white as she forces the words out through clenched teeth. \"...Put that away! Don't leak it... Tell me what you want, I'll comply...\"",
+                "kojo_threaten_recording_success_3": "$self$ stares helplessly at the evidence in $target$'s hands, her breathing ragged before her shoulders sag in defeat. \"...You bastard... Fine, you win. Just don't spread it—I won't defy you...\"",
+
+                "kojo_threaten_physical_success_1": "Seeing no one else around, $self$ backs up until the wall stops her, shrinking away in panic. \"...S-stay back! I can't fight you... Don't hurt me—I'll do what you say...\"",
+                "kojo_threaten_physical_success_2": "Overwhelmed by $target$'s looming presence, $self$'s breath catches and her knees go weak. \"...Stop... nobody's here to help me... I'll cooperate, just please don't lay a hand on me...\"",
+                "kojo_threaten_physical_success_3": "$self$ stumbles back two steps, realizing she is completely outmatched, and lowers her pale face. \"...I get it... No violence—I'll obey you...\"",
+
+                "kojo_threaten_physical_fail_1": "$self$ glances around coolly and refuses to budge an inch, glaring straight back at $target$. \"Trying to loom over me here? You really think you can scare me like that? Dream on, $target$!\"",
+                "kojo_threaten_physical_fail_2": "$self$ plants her feet, her eyes blazing with cold contempt. \"Resorting to brute intimidation? Pathetic—go ahead and try laying a finger on me, and see how fast that backfires!\"",
+                "kojo_threaten_physical_fail_3": "$self$ steps forward instead of back, cutting off $target$'s threat with a sharp scoff. \"Save it. Your bullying doesn't scare me one bit—back off before you regret it!\"",
+
+                "kojo_threaten_authority_success_1": "Feeling the full weight of $target$'s status bearing down on her, $self$ bites her lip hard, fingers trembling before she yields. \"...Yes, I know my place. I won't cross you...\"",
+                "kojo_threaten_authority_success_2": "$self$ pales and flushes in turn, painfully aware she has no power to fight back, and lowers her eyes in bitter submission. \"...Fine. If you're going to pull rank on me... I'll do as you say.\"",
+                "kojo_threaten_authority_success_3": "$self$'s throat tightens under $target$'s commanding gaze until she slowly unclenches her fists. \"...I can't afford to make an enemy of you. Whatever you say...\"",
+
+                "kojo_threaten_leverage_success_1": "$self$ stiffens as if caught by the throat, her voice turning dry and tight. \"...You even know about that? ...Fine, just keep it quiet—I'll cooperate with you...\"",
+                "kojo_threaten_leverage_success_2": "$self$ freezes, her eyes darting nervously before she swallows hard. \"...You've got me cornered, alright. I'll do what you ask—just don't expose it...\"",
+                "kojo_threaten_leverage_success_3": "$self$'s breath hitches and her tense shoulders slump in anxious resignation. \"...You've been holding that over my head all along, haven't you? Alright... I'll comply, just don't make things worse...\"",
+
+                "kojo_threaten_bluff_fail_1": "$self$ blinks once, then lets out an icy, furious laugh. \"What right do you have to threaten me? You've got nothing on me—trying to bluff me with empty air? Get lost, $target$!\"",
+                "kojo_threaten_bluff_fail_2": "$self$ looks $target$ up and down with a cutting sneer. \"There's a limit to empty posturing. What leverage do you even think you have? Stop embarrassing yourself!\"",
+                "kojo_threaten_bluff_fail_3": "$self$'s face darkens as she calls $target$'s bluff without mercy. \"Threaten me with what, exactly? No leverage, no backing—pulling a hollow stunt like that just makes me despise you!\"",
+
+                "kojo_threaten_verbal_success_1": "Already shaken to her core, $self$ flinches violently at $target$'s low warning and nods frantically. \"...I—I remember! I wouldn't dare forget... I'll obey right away, please don't get angry...\"",
+                "kojo_threaten_verbal_success_2": "$self$ shrinks back like a cornered animal, unable to meet $target$'s eyes as she whispers, \"...P-please stop... I know what happens if I refuse—I'll do as I'm told...\"",
+                "kojo_threaten_verbal_success_3": "A single cold reminder is enough to make $self$ turn pale and stammer out her compliance. \"...Understood, I won't defy you, $target$... Please don't lose your temper...\""
+            }
+        }
+    }
+}

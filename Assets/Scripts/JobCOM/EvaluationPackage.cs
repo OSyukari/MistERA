@@ -218,6 +218,9 @@ public partial class EvaluationPackage : I_ResultStorage
         get
         {
             if (p?.MachineControlledDoer == true) return 100;
+            // a player doer is never refused on their behalf, so AP aggregation / UI gates (e.g. joining an NPC's
+            // treatReceiverAsDoer activity) must not evaluate the player's own AI willingness
+            if (Doer != null && Doer.RefID == 0) return 100;
             if (forcedResponse_doer >= Memory_Response.Accept) return 100;
             if (forcedResponse_doer != Memory_Response.None) return 0;
             return requestRate;
@@ -798,6 +801,39 @@ public partial class EvaluationPackage : I_ResultStorage
         ApplyActAcceptanceModifiers(copy, isDoer, self, target, isThreat);
         ApplyArousalAcceptance(copy, isDoer, self);
 
+        if (!isThreat && self != null && target != null && target.RefID == 0 && self.Relationships != null)
+        {
+            bool isRecOrActivity = extraCOMTags.Contains("recreation") || targetCOM.comTags.Contains("recreation")
+                || extraCOMTags.Contains("activity") || targetCOM.comTags.Contains("activity")
+                || targetCOM.comTags.Contains("followRequest");
+            if (isRecOrActivity && self.Relationships.BehaviorInCooldown("hobby_warmed_0"))
+            {
+                if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_interaction_talk_hobby_displayName", "聊兴趣")}]", 2);
+                copy.bonus += 2;
+            }
+            if (!targetCOM.comTags.Contains("NonInteraction") && self.Relationships.BehaviorInCooldown("tease_momentum_0"))
+            {
+                if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_interaction_tease_displayName", "打趣")}]", 1);
+                copy.bonus += 1;
+            }
+            bool isWarmAtmosphereEligible = targetCOM.comTags.Contains("touch") || extraCOMTags.Contains("touch")
+                || targetCOM.comTags.Contains("safe") || extraCOMTags.Contains("safe")
+                || targetCOM.comTags.Contains("followRequest") || extraCOMTags.Contains("followRequest")
+                || targetCOM.comTags.Contains("intimacy") || extraCOMTags.Contains("intimacy");
+            if (isWarmAtmosphereEligible && self.Relationships.BehaviorInCooldown("deep_talk_atmosphere_0"))
+            {
+                if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("ui_deep_talk_atmosphere", "气氛正好")}]", 5);
+                copy.bonus += 5;
+            }
+            if ((!targetCOM.comTags.Contains("NonInteraction") || targetCOM.comTags.Contains("followRequest")) && self.Relationships.BehaviorInCooldown("intimidated_pressure_0"))
+            {
+                bool isTerrifiedOrHighFear = self.GetCurrentAttitude()?.ID == "character_attitude_terrified" || rel.Fear >= 80f;
+                int pressureBonus = isTerrifiedOrHighFear ? 7 : 5;
+                if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("ui_intimidated_pressure", "威慑")}]", pressureBonus);
+                copy.bonus += pressureBonus;
+            }
+        }
+
         if (scr_System_CampaignManager.current.DebugMode && self.isImprisoned)
         {
             copy.AddModifier(self.RefID, $"[Debug_{LocalizeDictionary.QueryThenParse("comLogs_causes_restrained")}]", 0);
@@ -977,7 +1013,7 @@ public partial class EvaluationPackage : I_ResultStorage
     public void ExecuteImmediate(MessageCollect m, bool deferResultEvent = false)
     {
         if (Doer != null) targetCOM.ApplyResultsImmediate(job, p, this, attitude_doer, Doer, m == null ? null : m.exp, !deferResultEvent);
-        if (Receiver != null && Receiver != Doer && !Package.ComTags.Contains("ignored")) targetCOM.ApplyResultsImmediate(job, p, this, attitude_receiver, Receiver, m == null ? null : m.exp, !deferResultEvent);
+        if (Receiver != null && Receiver != Doer && Package?.ComTags?.Contains("ignored") != true) targetCOM.ApplyResultsImmediate(job, p, this, attitude_receiver, Receiver, m == null ? null : m.exp, !deferResultEvent);
 
     }
 
@@ -1062,6 +1098,7 @@ public partial class EvaluationPackage : I_ResultStorage
         {
 
             RollResult();
+            ApplyFailedSocialEnergyCost(m);
             AddCoercionExperienceTags();
 
             if (jobSex != null && (Package is ActionPackage_Sex || targetCOM.comTags.Contains("touch")))
@@ -1150,10 +1187,42 @@ public partial class EvaluationPackage : I_ResultStorage
     }
 
     /// <summary>
+    /// Failed social interactions cost extra Energy (-2 on Failure, -3 on CriticalFailure) on top of the base
+    /// interaction Energy cost, logged through the same stat-modification path as ApplyCost.
+    /// </summary>
+    void ApplyFailedSocialEnergyCost(MessageCollect m)
+    {
+        if (Package?.IgnoreStatCost == true) return;
+        float extraCost = response == Memory_Response.CriticalFailure ? 3f
+            : (response == Memory_Response.Failure ? 2f : 0f);
+        if (extraCost <= 0f) return;
+
+        var costMsg = (this.Package?.job != null && this.Package.job.isPlayerRelatedJob) || (m != null && m.displayOverride) ? m : null;
+        bool optionalStatCost = Package?.OptionalStatCost == true;
+
+        void Deduct(Character_Trainable actor, List<string> tags)
+        {
+            if (actor == null || actor.Stats == null || actor.Stats.isConsciousnessUnconscious || actor.isTimeStopped) return;
+            if (tags == null || !tags.Contains("social") || tags.Contains("NonInteraction")) return;
+            float cost = optionalStatCost ? Math.Min(actor.Stats.Energy.Value, extraCost) : extraCost;
+            if (cost <= 0f) return;
+            float delta = actor.Stats.Energy.ApplyAndGetDelta(-cost);
+            if (delta != 0) costMsg?.exp.AddStats(actor.RefID, "stats_derived_extended_energy", delta);
+        }
+
+        Deduct(Doer, DoerTargetTag);
+        if (Receiver != null && Receiver != Doer && Package?.ComTags?.Contains("ignored") != true)
+            Deduct(Receiver, ReceiverTargetTag);
+    }
+
+    /// <summary>
     /// Result check success or failure will change initial attitude
     /// </summary>
     protected void RollResult(MessageCollect m = null)
     {
+        initialAttitude_doer = attitude_doer;
+        initialAttitude_receiver = attitude_receiver;
+
         int responseStep = (int)Memory_Response.None;
         if (response >= Memory_Response.Success) responseStep = response - Memory_Response.Failure;
         else if (response >= Memory_Response.CriticalFailure) responseStep = response - Memory_Response.Success;
@@ -1286,6 +1355,7 @@ public partial class EvaluationPackage : I_ResultStorage
             epjson.hardGateOverride = true;
 
         RollAttitude(ref attitudeRate_pos_doer, ref attitudeRate_neg_doer, ref attitude_doer, true);
+        initialAttitude_doer = attitude_doer;
 
         if (returnVal) response = Memory_Response.Accept;
         else response = Memory_Response.Refuse;
@@ -1325,6 +1395,7 @@ public partial class EvaluationPackage : I_ResultStorage
             checkResults_receiver = "";
             checkResults_receiver_short = "";
             attitude_receiver = Memory_Attitude.None;
+            initialAttitude_receiver = Memory_Attitude.None;
         }
         else if (Receiver.RefID == 0)
         {
@@ -1333,6 +1404,7 @@ public partial class EvaluationPackage : I_ResultStorage
             // The check text is debug-only: the UI shows the doer's check when the player is the receiver (ShowsReceiverCheck).
             returnVal = true;
             RollAttitude(ref attitudeRate_pos_receiver, ref attitudeRate_neg_receiver, ref attitude_receiver, false);
+            initialAttitude_receiver = attitude_receiver;
             checkResults_receiver = $"{Receiver.FirstName}: {diceroll_autosuccess} ({attitude_receiver})";
             checkResults_receiver_short = $"({Doer.FirstName} -> {Receiver.FirstName}) {targetCOM.DisplayName(VariantID)}: {diceroll_autosuccess}, {attitude_receiver}";
         }
@@ -1367,6 +1439,7 @@ public partial class EvaluationPackage : I_ResultStorage
             else response = Memory_Response.Refuse;
 
             RollAttitude(ref attitudeRate_pos_receiver, ref attitudeRate_neg_receiver, ref attitude_receiver, false);
+            initialAttitude_receiver = attitude_receiver;
             List<string> mods = modifiers.GetModifiersByRefID(Receiver.RefID);
             if (rate != responseRate) mods.Add(LocalizeDictionary.QueryThenParse("ui_diceroll_roleplayMod") + epjson.ac_modifier.ToString("+0;-#"));
 
@@ -1470,6 +1543,9 @@ public partial class EvaluationPackage : I_ResultStorage
     }
 
     [JsonProperty] protected Memory_Attitude attitude_doer = Memory_Attitude.None, attitude_receiver = Memory_Attitude.None;
+    [JsonProperty] protected Memory_Attitude initialAttitude_doer = Memory_Attitude.None, initialAttitude_receiver = Memory_Attitude.None;
+    [JsonIgnore] public Memory_Attitude InitialDoerAttitude { get { return initialAttitude_doer; } }
+    [JsonIgnore] public Memory_Attitude InitialReceiverAttitude { get { return initialAttitude_receiver; } }
     [JsonProperty] Memory_Response response = Memory_Response.None;
 
     [JsonIgnore] public Memory_Response Response { get { return response; } }
@@ -1542,6 +1618,8 @@ public partial class EvaluationPackage : I_ResultStorage
             injectedRefusal = false;
         }
         if (forceSuccess != Memory_Response.None && !(injectedRefusal && forceSuccess >= Memory_Response.Accept)) response = forceSuccess;
+
+        CommitPendingPermissionGrants(forceSuccess);
 
         if (targetCOM != null && response >= Memory_Response.Accept)
         {
@@ -1700,29 +1778,65 @@ public partial class EvaluationPackage : I_ResultStorage
         var campaign = scr_System_CampaignManager.current;
         if (p == null || campaign == null) return;
 
-        int BonusFor(Character_Trainable requester, Character_Trainable decider)
+        Job_Activity FindCompanionActivity(Character_Trainable requester, Character_Trainable decider)
         {
-            if (requester == null || decider == null || requester == decider) return 0;
+            if (requester == null || decider == null || requester == decider) return null;
             if (p.ActivityExecutionRef >= 0)
             {
                 var bound = campaign.FindJobInstanceByID(p.ActivityExecutionRef, false) as Job_Activity;
-                return bound != null && bound.SharesLaunchedGroup(requester, decider)
-                    ? bound.VisitAcceptanceBonus : 0;
+                return bound != null && bound.SharesActivityCompanionGroup(requester, decider) ? bound : null;
             }
-            if (campaign.TemporaryJobRefs != null)
-                foreach (var id in campaign.TemporaryJobRefs)
-                    if (campaign.FindJobInstanceByID(id, false) is Job_Activity activity
-                        && activity.SharesLaunchedGroup(requester, decider))
-                        return activity.VisitAcceptanceBonus;
-            return 0;
+            var tempRefs = campaign.TemporaryJobRefs;
+            if (tempRefs != null)
+            {
+                for (int i = 0; i < tempRefs.Count; i++)
+                {
+                    if (campaign.FindJobInstanceByID(tempRefs[i], false) is Job_Activity activity
+                        && activity.SharesActivityCompanionGroup(requester, decider))
+                        return activity;
+                }
+            }
+            return null;
+        }
+
+        void ApplyFor(bool isDoer, Character_Trainable requester, Character_Trainable decider)
+        {
+            var activity = FindCompanionActivity(requester, decider);
+            if (activity == null) return;
+
+            int bonus = activity.VisitAcceptanceBonus;
+            if (bonus != 0) AddAcceptanceModifier(isDoer, "Activity companion", bonus);
+
+            // Confirmed booked groupmates at the venue (Gathering or Launched) should not lock out the booked
+            // activity's own commands or basic chat unless the NPC is actively hostile or hard-gated.
+            if (decider.RefID == 0 || !activity.SharesConfirmedVenueGroup(requester, decider)) return;
+            if (p.ActivityExecutionRef != activity.RefID && !activity.IsBookedActivityOrChatCommand(targetCOM)) return;
+
+            var forcedAtt = isDoer ? forcedAttitude_doer : forcedAttitude_receiver;
+            var forcedResp = isDoer ? forcedResponse_doer : forcedResponse_receiver;
+            if (forcedAtt == Memory_Attitude.Hate) return;
+            if (forcedResp != Memory_Response.None && forcedResp < Memory_Response.Accept) return;
+
+            var rel = decider.Relationships?.FindRelationshipWith(requester);
+            if (rel != null && rel.Badwill >= 100f && rel.Badwill > rel.Goodwill) return;
+
+            int floor = campaign.DeterministicThreshold;
+            if (isDoer)
+            {
+                if (requestRate > 0 && requestRate < floor) requestRate = floor;
+                if (requestRateFloor < floor) requestRateFloor = floor;
+            }
+            else
+            {
+                if (responseRate > 0 && responseRate < floor) responseRate = floor;
+                if (responseRateFloor < floor) responseRateFloor = floor;
+            }
         }
 
         // Master asks the doer, including commands with a receiver; the doer asks the receiver.
         // Resolve each side independently, but never accumulate bonuses from multiple participants or executions.
-        int doerBonus = BonusFor(p.WillingnessMaster, Doer);
-        if (doerBonus != 0) AddAcceptanceModifier(true, "Activity companion", doerBonus);
-        int receiverBonus = BonusFor(Doer, Receiver);
-        if (receiverBonus != 0) AddAcceptanceModifier(false, "Activity companion", receiverBonus);
+        ApplyFor(true, p.WillingnessMaster, Doer);
+        ApplyFor(false, Doer, Receiver);
     }
 
     private void RollAttitude(ref int attitudeRate_pos, ref int attitudeRate_neg, ref Memory_Attitude attitude_begin, bool isDoerRole)

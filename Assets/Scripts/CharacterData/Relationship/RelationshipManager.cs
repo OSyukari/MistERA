@@ -34,17 +34,128 @@ public class RelationshipManager
 
     [JsonProperty] Dictionary<string, int> behaviorCooldown = new Dictionary<string, int>();
 
+    public const string DailyGreetingVarID = "dailyGreeting";
+    public const string RoomGreetingCooldownID = "room_greeting";
+    public const int RoomGreetingCooldownMinutes = 30;
+    public const string HallwayMeetCooldownID = "hallway_meet";
+    public const int HallwayMeetCooldownMinutes = 30;
+    public const string AttitudeShiftBeatCooldownID = "attitude_shift_beat";
+    public const int AttitudeShiftBeatCooldownMinutes = 15;
+    public const string DeepTalkAtmosphereCooldownID = "deep_talk_atmosphere";
+    public const int DeepTalkAtmosphereDefaultMinutes = 60;
+    public const string IntimidatedPressureCooldownID = "intimidated_pressure";
+    public const int IntimidatedPressureDefaultMinutes = 45;
+
     public void BehaviorCooldown(string cooldownID, int cooldownHours, int cooldownMinutes)
     {
-        if (cooldownHours <= 0) return;
-        if (cooldownID == "") return;
-        behaviorCooldown[cooldownID] = cooldownHours * 60 + cooldownMinutes;
+        int totalMinutes = cooldownHours * 60 + cooldownMinutes;
+        if (totalMinutes <= 0) return;
+        if (string.IsNullOrEmpty(cooldownID)) return;
+        behaviorCooldown[cooldownID] = totalMinutes;
         //Debug.Log($"{Owner.FirstName} BehaviorCooldown {cooldownID} {behaviorCooldown[cooldownID]}");
     }
     public bool BehaviorInCooldown(string cooldownID)
     {
+        if (string.IsNullOrEmpty(cooldownID)) return false;
         if (behaviorCooldown.TryGetValue(cooldownID, out int value) && value > 0) return true;
         return false;
+    }
+
+    public static string RoomGreetingCooldownKey(Character_Trainable target)
+    {
+        return target == null ? "" : $"{RoomGreetingCooldownID}_{target.RefID}";
+    }
+
+    public bool IsRoomGreetingInCooldown(Character_Trainable other)
+    {
+        if (other == null) return false;
+        return BehaviorInCooldown(RoomGreetingCooldownKey(other));
+    }
+
+    public void SetRoomGreetingCooldown(Character_Trainable other)
+    {
+        if (other == null) return;
+        BehaviorCooldown(RoomGreetingCooldownKey(other), 0, RoomGreetingCooldownMinutes);
+    }
+
+    public static string DeepTalkAtmosphereCooldownKey(Character_Trainable target)
+    {
+        return target == null ? "" : $"{DeepTalkAtmosphereCooldownID}_{target.RefID}";
+    }
+
+    public bool HasDeepTalkAtmosphere(Character_Trainable other)
+    {
+        if (other == null) return false;
+        return BehaviorInCooldown(DeepTalkAtmosphereCooldownKey(other));
+    }
+
+    public void SetDeepTalkAtmosphere(Character_Trainable other, int minutes = DeepTalkAtmosphereDefaultMinutes)
+    {
+        if (other == null || minutes <= 0) return;
+        BehaviorCooldown(DeepTalkAtmosphereCooldownKey(other), minutes / 60, minutes % 60);
+    }
+
+    public static string IntimidatedPressureCooldownKey(Character_Trainable target)
+    {
+        return target == null ? "" : $"{IntimidatedPressureCooldownID}_{target.RefID}";
+    }
+
+    public bool HasIntimidatedPressure(Character_Trainable other)
+    {
+        if (other == null) return false;
+        return BehaviorInCooldown(IntimidatedPressureCooldownKey(other));
+    }
+
+    public void SetIntimidatedPressure(Character_Trainable other, int minutes = IntimidatedPressureDefaultMinutes)
+    {
+        if (other == null || minutes <= 0) return;
+        BehaviorCooldown(IntimidatedPressureCooldownKey(other), minutes / 60, minutes % 60);
+    }
+
+    public bool IsNegativeAttitude()
+    {
+        string id = GetCurrentAttitude()?.ID;
+        return id == "character_attitude_angry"
+            || id == "character_attitude_resentful"
+            || id == "character_attitude_afraid"
+            || id == "character_attitude_terrified"
+            || id == "character_attitude_stressed";
+    }
+
+    public bool IsHostileAttitude()
+    {
+        string id = GetCurrentAttitude()?.ID;
+        return id == "character_attitude_angry"
+            || id == "character_attitude_resentful"
+            || id == "character_attitude_afraid"
+            || id == "character_attitude_terrified";
+    }
+
+    /// <summary>
+    /// Marks Owner as having already greeted <paramref name="other"/> today so the first-greeting-of-the-day
+    /// branch (<c>dailyGreeting</c> daily kojo variable) will not fire again until the midnight reset.
+    /// </summary>
+    public void MarkDailyGreeted(Character_Trainable other)
+    {
+        if (Owner == null || other == null || ReferenceEquals(Owner, other)) return;
+        var rel = FindRelationshipWith(other);
+        if (rel == null) return;
+        var mgr = rel.Manager ?? this;
+        if (mgr.GetKojoVariable(true, rel, DailyGreetingVarID) < 1)
+            mgr.SetKojoVariable(true, rel, DailyGreetingVarID, 1);
+    }
+
+    /// <summary>
+    /// True if Owner has already greeted <paramref name="other"/> today (<c>dailyGreeting &gt;= 1</c>).
+    /// Uses <see cref="PeekRelationshipWith"/> so checking never lazily creates a relationship.
+    /// </summary>
+    public bool HasDailyGreeted(Character_Trainable other)
+    {
+        if (Owner == null || other == null || ReferenceEquals(Owner, other)) return false;
+        var rel = PeekRelationshipWith(other);
+        if (rel == null) return false;
+        var mgr = rel.Manager ?? this;
+        return mgr.GetKojoVariable(true, rel, DailyGreetingVarID) >= 1;
     }
 
     [JsonProperty] double pride = 100;
@@ -512,7 +623,7 @@ public class RelationshipManager
     /// any score moved - see ActionPackage's EP loop) so a quiet/neutral interaction with someone doesn't
     /// blank out an otherwise clearly-dominant standing relationship just because nothing changed this round.
     /// </summary>
-    protected void SelectAttitude(bool silent)
+    public void SelectAttitude(bool silent)
     {
         Character_Relationship dominantRel = _roundDominantTargetRel;
         if (dominantRel == null && lastInteractedRelationships.Count > 0) dominantRel = lastInteractedRelationships[UnityEngine.Random.Range(0, lastInteractedRelationships.Count)];
@@ -542,19 +653,27 @@ public class RelationshipManager
 
         if (scr_System_CentralControl.current.LogPrefs.DLog_Attitude) Debug.Log($"{Owner.CallName} attitude {(_currentAttitude == null ? "none" : _currentAttitude.ID)} -> {value.ID} (roundKey={_roundDominantKey}, intensity reset to {value.startingIntensity})");
 
-        if (!silent && Owner.RefID != 0 && _currentAttitude != null)
+        bool isTrivialChurn = _currentAttitude != null &&
+            ((_currentAttitude.ID == "character_attitude_neutral" && value.ID == "character_attitude_relaxed") ||
+             (_currentAttitude.ID == "character_attitude_relaxed" && value.ID == "character_attitude_neutral"));
+
+        if (!silent && Owner.RefID != 0 && _currentAttitude != null && !isTrivialChurn && !BehaviorInCooldown(AttitudeShiftBeatCooldownID))
         {
             bool visible = scr_System_CampaignManager.current.isCharaVisibleToPlayer(Owner.RefID);
             bool recording = Owner.CurrentRoom != null && Owner.CurrentRoom.HasRecording;
             if (visible || recording)
             {
-                var s = LocalizeDictionary.QueryThenParse("event_AttitudeChange_character_string")
+                string beatKey = $"{value.ID}_beat";
+                string locKey = LocalizeDictionary.HasKey(beatKey) ? beatKey : "event_AttitudeChange_character_string";
+                var s = LocalizeDictionary.QueryThenParse(locKey)
                     .Replace("$self.name$", Owner.CallName)
                     .Replace("$originalAttitude$", _currentAttitude.DisplayName)
                     .Replace("$newAttitude$", value.DisplayName);
 
                 var desc = new DescriptionCollector(s, new List<int>() { Owner.RefID });
-                scr_UpdateHandler.current.AppendMessageAfter(desc, Owner.CurrentRoom);
+                desc.message_excludeRelated = s;
+                scr_UpdateHandler.current.AppendMessageAfter(desc, Owner.CurrentRoom, true);
+                BehaviorCooldown(AttitudeShiftBeatCooldownID, 0, AttitudeShiftBeatCooldownMinutes);
             }
         }
 
@@ -614,16 +733,20 @@ public class RelationshipManager
     /// <param name="targetEPs"></param>
     /// <param name="triggerEventID"></param>
     /// <returns></returns>
-    public bool NotifyMeeting(Character_Trainable c, List<EvaluationPackage> selfEPs, List<EvaluationPackage> targetEPs, string triggerEventID = "")
+    public bool NotifyMeeting(Character_Trainable c, List<EvaluationPackage> selfEPs, List<EvaluationPackage> targetEPs, string triggerEventID = "", HashSet<string> excludeResponseKeys = null)
     {
         bool debug = scr_System_CentralControl.current.LogPrefs.DLog_Interrupt && Owner != null && c != null && (Owner.RefID == 0 || c.RefID == 0);
         if (triggerEventID == "") return false;
-        if (c == null) return false;
+        if (Owner == null || c == null) return false;
         if (Owner.RefID == 0)
         {
             //Debug.LogError("Player NotifyMeeting break!");
             return false;
         }
+        // No greeting across a visibility-blocking room divider (e.g. bathroom stall).
+        if (Owner.CurrentRoom != null && ReferenceEquals(Owner.CurrentRoom, c.CurrentRoom) && !MapUtility.CanSee(Owner, c))
+            return false;
+
         string s = "selfEPs: ";
         foreach (var i in selfEPs) s += i.targetCOM.ID + "_";
         s += "\nTargetEPs";
@@ -637,7 +760,16 @@ public class RelationshipManager
 
         var kol = new KojoCollector(Owner, triggerEventID);
         kol.LoadRel(rel);
-        kol = GetKojoMessage_anyEP(kol, c, selfEPs, targetEPs);
+        var prevExclude = ResponseEntry.Variant.ActiveExcludeResponseKeys;
+        if (excludeResponseKeys != null) ResponseEntry.Variant.ActiveExcludeResponseKeys = excludeResponseKeys;
+        try
+        {
+            kol = GetKojoMessage_anyEP(kol, c, selfEPs, targetEPs);
+        }
+        finally
+        {
+            ResponseEntry.Variant.ActiveExcludeResponseKeys = prevExclude;
+        }
         //var msg = this.Personality.GetKOJOMessage(triggerEventID, selfEPs, targetEPs, rel);
         if (kol != null && kol.collect != null)
         {
@@ -645,6 +777,7 @@ public class RelationshipManager
             kol.ReplaceString("$self$", Owner.FirstName);
             kol.ReplaceString("$target$", c.FirstName);//.message = msg.message.Replace().Replace();
             scr_UpdateHandler.current.AppendKojoMessage(kol, Owner.CurrentRoom);
+            if (triggerEventID == "DailyGreeting") MarkDailyGreeted(c);
 
             return true;
         }
@@ -1082,11 +1215,21 @@ public class RelationshipManager
         return null;
     }
 
-    public KojoCollector GetKOJOMessage_Suffix(KojoCollector kol, MessageCollect m = null)
+    public KojoCollector GetKOJOMessage_Suffix(KojoCollector kol, MessageCollect m = null, HashSet<string> excludeResponseKeys = null)
     {
         if (!CanQueryKojo(Owner)) return null;
 
-        MessageCollect_KojoEntry message = Personality.GetKOJOMessage(kol);
+        MessageCollect_KojoEntry message;
+        var prevExclude = ResponseEntry.Variant.ActiveExcludeResponseKeys;
+        if (excludeResponseKeys != null) ResponseEntry.Variant.ActiveExcludeResponseKeys = excludeResponseKeys;
+        try
+        {
+            message = Personality.GetKOJOMessage(kol);
+        }
+        finally
+        {
+            ResponseEntry.Variant.ActiveExcludeResponseKeys = prevExclude;
+        }
         /*
         string cleanedID = ep.targetCOM.tooltipID;
         if (cleanedID.Contains("_noSex")) cleanedID = cleanedID.Substring(0, cleanedID.Length - 6);

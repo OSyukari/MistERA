@@ -1,0 +1,286 @@
+{
+    "_doc": "PMS talk hint and unlocked '照料' care menu kojo entries (female, personality_default). PMS_Talk_Hint is fetched from ActionPackage_Talk.Execution when an NPC has symptomatic PMS; PMS_Care_* entries are fetched by Data/Events/OnDialogue_Options/Opt_PMSCare.json.",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Talk_Hint",
+                    "template": "none",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "selfReq": {
+                                    "requireConscious": false,
+                                    "requireAction": false,
+                                    "requireStatusValue": [
+                                        { "statusID": "chara_status_pms_menstrual", "checkExistOnly": true }
+                                    ]
+                                }
+                            },
+                            "responses": [ "kojo_pms_talk_hint_menstrual_1", "kojo_pms_talk_hint_menstrual_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "selfReq": {
+                                    "requireConscious": false,
+                                    "requireAction": false,
+                                    "requireStatusValue": [
+                                        { "statusID": "chara_status_pms_menstrual_elf", "checkExistOnly": true }
+                                    ]
+                                }
+                            },
+                            "responses": [ "kojo_pms_talk_hint_menstrual_1", "kojo_pms_talk_hint_menstrual_2" ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [ "kojo_pms_talk_hint_luteal_1", "kojo_pms_talk_hint_luteal_2" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Open",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_open_1", "kojo_pms_care_open_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Reassure_Solitary",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_reassure_solitary_1", "kojo_pms_care_reassure_solitary_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Reassure_Social",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_reassure_social_1", "kojo_pms_care_reassure_social_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_Analgesic_Solitary",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_offer_analgesic_solitary_1", "kojo_pms_care_offer_analgesic_solitary_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_Analgesic_Social",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_offer_analgesic_social_1", "kojo_pms_care_offer_analgesic_social_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_WarmDrink_Solitary",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_offer_warmdrink_solitary_1", "kojo_pms_care_offer_warmdrink_solitary_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_WarmDrink_Social",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_offer_warmdrink_social_1", "kojo_pms_care_offer_warmdrink_social_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Attentive_Solitary",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_attentive_solitary_1", "kojo_pms_care_attentive_solitary_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Attentive_Social",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_attentive_social_1", "kojo_pms_care_attentive_social_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Solitary_Intimate",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_stay_solitary_intimate_1", "kojo_pms_care_stay_solitary_intimate_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Solitary_First",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_stay_solitary_first_1", "kojo_pms_care_stay_solitary_first_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Solitary_Overstay",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_stay_solitary_overstay_1", "kojo_pms_care_stay_solitary_overstay_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Social_Welcome",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_stay_social_welcome_1", "kojo_pms_care_stay_social_welcome_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Enough",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_stay_enough_1", "kojo_pms_care_stay_enough_2" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "PMS_Care_Leave",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_pms_care_leave_1", "kojo_pms_care_leave_2" ] }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_pms_talk_hint_menstrual_1": "交谈间，$self$不自觉地轻按了下小腹，眉梢微微蹙起，脸色比平时略显苍白。",
+                "kojo_pms_talk_hint_menstrual_2": "$self$说话时气息比平时略沉，似乎正强撑着身子的不适，指尖不时悄悄抵着腰腹。",
+                "kojo_pms_talk_hint_luteal_1": "聊着聊着，$self$轻轻揉了揉太阳穴，神情里透出几分难以掩饰的倦意与低落。",
+                "kojo_pms_talk_hint_luteal_2": "$self$虽然仍在回应，但语调比平时少了几分精神，似乎这几天正被莫名的烦闷和疲惫困扰着。",
+                "kojo_pms_care_open_1": "$self$抬眼看向$target$，神色间仍带着几分疲惫：\"……怎么了？我看起来有那么明显吗？\"",
+                "kojo_pms_care_open_2": "$self$微微一顿，声音比平时轻了些：\"……嗯？突然这么认真地看着我，是察觉到什么了吗？\"",
+                "kojo_pms_care_reassure_solitary_1": "$self$安静地听完，轻轻点了点头：\"……嗯，谢谢你。我没事，稍微缓一下就好。\"",
+                "kojo_pms_care_reassure_solitary_2": "$self$垂下视线，紧绷的肩头稍稍松了些：\"……嗯，你的好意我收到了，不用太挂心。\"",
+                "kojo_pms_care_reassure_social_1": "$self$闻言轻轻舒了口气，唇角浮起一丝柔和的笑意：\"有你这么说，心里一下子轻松多了……谢谢你，$target$。\"",
+                "kojo_pms_care_reassure_social_2": "$self$微微弯起眼角，神色柔和下来：\"原本还有点闷闷不乐的，听你这么安慰，感觉好受多啦。\"",
+                "kojo_pms_care_offer_analgesic_solitary_1": "$self$看着递到眼前的止痛药，怔了一瞬，随即低声接过：\"……谢谢。这种时候，这比什么都管用……你很细心。\"",
+                "kojo_pms_care_offer_analgesic_solitary_2": "$self$接过止痛药，语气虽仍克制，眼底却透出真切的感激：\"……正好需要这个。多谢了，$target$，帮大忙了。\"",
+                "kojo_pms_care_offer_analgesic_social_1": "$self$眼睛微微一亮，连忙接过止痛药服下：\"连这个都帮我准备好了吗……？真是太贴心了，谢谢你，$target$！\"",
+                "kojo_pms_care_offer_analgesic_social_2": "$self$接过止痛药，露出如释重负的笑容：\"有药吃就安心多了……谢谢你这么记挂着我，$target$。\"",
+                "kojo_pms_care_offer_warmdrink_solitary_1": "$self$双手捧住温热的杯子，指尖渐渐回暖，轻声道：\"……温度刚好。谢谢你，不用特意陪着我也没关系的。\"",
+                "kojo_pms_care_offer_warmdrink_solitary_2": "$self$小口抿了抿热饮，紧锁的眉头慢慢舒展：\"……暖和多了。谢谢你想到这个，$target$。\"",
+                "kojo_pms_care_offer_warmdrink_social_1": "$self$捧着热饮轻啜了一口，满足地呼出气息：\"好暖和……喝下去小腹都舒服多了，谢谢你，$target$！\"",
+                "kojo_pms_care_offer_warmdrink_social_2": "$self$笑着接过温热的饮品，神情明快了不少：\"正想喝点热乎的呢，你真是太懂我啦，$target$。\"",
+                "kojo_pms_care_attentive_solitary_1": "$target$替她整理好手边的东西、调适好坐姿，$self$沉默片刻，轻声道：\"……谢谢。做得这么周到，让我轻松不少。\"",
+                "kojo_pms_care_attentive_solitary_2": "$self$看着$target$默不作声地把琐事都打理妥当，神色柔和了下来：\"……多谢。这样我确实能好好歇一会儿了。\"",
+                "kojo_pms_care_attentive_social_1": "$self$任由$target$细心照料着，脸上浮现出安心的神色：\"被你这么周到地照顾，感觉整个人都被治愈了呢……谢谢你，$target$。\"",
+                "kojo_pms_care_attentive_social_2": "$self$轻轻靠在椅背上，笑着看向$target$：\"有你在身边打理，真的省心多了，感觉舒服了不少呢。\"",
+                "kojo_pms_care_stay_solitary_intimate_1": "$self$没有推开，反而轻轻向$target$靠了靠，低声道：\"……平时我不太喜欢别人待太久，但如果是你的话……再多陪我一会儿吧。\"",
+                "kojo_pms_care_stay_solitary_intimate_2": "$self$静静感受着身旁的温度，声音轻柔下来：\"……有你在旁边安静待着，确实安心多了。\"",
+                "kojo_pms_care_stay_solitary_first_1": "$self$微微颔首，声音平和：\"……谢谢你陪我坐了一会儿。我现在好些了，接下来让我自己静一静就好。\"",
+                "kojo_pms_care_stay_solitary_first_2": "$self$轻声应了一句：\"……嗯，坐这么一会儿就够了。你也去忙自己的事吧，我想一个人歇歇。\"",
+                "kojo_pms_care_stay_solitary_overstay_1": "$self$眉头微蹙，语气里多了几分克制不住的烦躁：\"……我刚才说过了，我现在只想一个人静一静。可以别一直守在这里吗？\"",
+                "kojo_pms_care_stay_solitary_overstay_2": "$self$轻轻叹了口气，刻意偏开视线：\"……我知道你是好意，但一直待在旁边反而让我更累。请给我一点独处的空间吧。\"",
+                "kojo_pms_care_stay_social_welcome_1": "$self$露出安心的微笑，轻轻叹了口气：\"有你陪在身边聊聊天，时间过得快多了，也没那么难受啦。\"",
+                "kojo_pms_care_stay_social_welcome_2": "$self$朝$target$微微一笑，神色放松了许多：\"嗯，只要你在旁边陪着，心情就会安稳很多呢。\"",
+                "kojo_pms_care_stay_enough_1": "$self$柔和地笑了笑：\"今天已经陪我够久啦，$target$。我现在舒服多了，你也别一直耗在这里，去忙点别的吧。\"",
+                "kojo_pms_care_stay_enough_2": "$self$轻轻摆了摆手，神色轻松：\"真的已经好很多啦，谢谢你今天这么照顾我，$target$。\"",
+                "kojo_pms_care_leave_1": "$self$轻轻点了点头：\"嗯，我去稍微歇一会儿。谢谢你的关心。\"",
+                "kojo_pms_care_leave_2": "$self$微微一笑：\"好，那我先缓一缓，回头见。\""
+            },
+            "en-us": {
+                "kojo_pms_talk_hint_menstrual_1": "Mid-conversation, $self$ unconsciously presses a hand against her lower abdomen, her brows knitting faintly and her complexion paler than usual.",
+                "kojo_pms_talk_hint_menstrual_2": "$self$'s breathing sounds a little heavier than normal as she speaks, clearly pushing through physical discomfort as her fingers quietly rest at her waist.",
+                "kojo_pms_talk_hint_luteal_1": "As you talk, $self$ gently massages her temples, an unmistakable trace of weariness and low spirits showing in her expression.",
+                "kojo_pms_talk_hint_luteal_2": "Though $self$ keeps responding, her tone lacks its usual energy—she seems weighed down by a quiet irritability and fatigue today.",
+                "kojo_pms_care_open_1": "$self$ looks up at $target$, fatigue still lingering in her eyes. \"...What is it? Does it really show that much?\"",
+                "kojo_pms_care_open_2": "$self$ pauses slightly, her voice softer than usual. \"...Hm? You're looking at me awfully intently—did you notice something?\"",
+                "kojo_pms_care_reassure_solitary_1": "$self$ listens quietly and gives a small nod. \"...Thank you. I'm fine—I just need a moment to catch my breath.\"",
+                "kojo_pms_care_reassure_solitary_2": "$self$ lowers her gaze, her tense shoulders relaxing just a fraction. \"...I appreciate the thought. No need to worry too much.\"",
+                "kojo_pms_care_reassure_social_1": "$self$ lets out a soft breath, a gentle smile touching her lips. \"Hearing you say that already makes me feel lighter... Thank you, $target$.\"",
+                "kojo_pms_care_reassure_social_2": "$self$'s expression softens warmly. \"I was feeling a bit down, honestly, so your kindness really helps.\"",
+                "kojo_pms_care_offer_analgesic_solitary_1": "$self$ blinks at the painkiller held out to her, then takes it quietly. \"...Thank you. Right now, this helps more than anything... That was thoughtful of you.\"",
+                "kojo_pms_care_offer_analgesic_solitary_2": "$self$ accepts the medicine, her tone restrained yet genuinely grateful. \"...Just what I needed. Thanks, $target$—this really saves me.\"",
+                "kojo_pms_care_offer_analgesic_social_1": "$self$'s eyes brighten as she gladly takes the painkiller. \"You even had this ready for me...? That's so thoughtful—thank you, $target$!\"",
+                "kojo_pms_care_offer_analgesic_social_2": "$self$ takes the medicine with a relieved smile. \"Knowing this will kick in soon already makes me feel better... Thank you for looking out for me, $target$.\"",
+                "kojo_pms_care_offer_warmdrink_solitary_1": "$self$ wraps both hands around the warm cup, letting the heat seep into her fingers. \"...Just the right temperature. Thank you—you don't have to stay on my account.\"",
+                "kojo_pms_care_offer_warmdrink_solitary_2": "$self$ takes a quiet sip of the warm drink, the furrow between her brows easing. \"...That warms me right up. Thanks for thinking of this, $target$.\"",
+                "kojo_pms_care_offer_warmdrink_social_1": "$self$ sips the warm drink and lets out a contented sigh. \"So warm... That already eases the ache. Thank you, $target$!\"",
+                "kojo_pms_care_offer_warmdrink_social_2": "$self$ accepts the warm drink with a brightening smile. \"I was just craving something warm—you really know what helps, $target$.\"",
+                "kojo_pms_care_attentive_solitary_1": "As $target$ tidies things within reach and helps her get comfortable, $self$ pauses before saying quietly, \"...Thank you. Taking care of all that really takes a weight off.\"",
+                "kojo_pms_care_attentive_solitary_2": "Watching $target$ handle the little chores without fuss, $self$'s expression softens. \"...Thanks. Now I can actually get some rest.\"",
+                "kojo_pms_care_attentive_social_1": "$self$ relaxes under $target$'s attentive care, looking visibly reassured. \"Being looked after so thoughtfully feels wonderful... Thank you, $target$.\"",
+                "kojo_pms_care_attentive_social_2": "$self$ leans back and smiles at $target$. \"Having you handle things like this makes everything so much easier. I feel much better already.\"",
+                "kojo_pms_care_stay_solitary_intimate_1": "Instead of pulling back, $self$ leans gently closer to $target$. \"...Usually I don't like people hovering, but if it's you... stay a little longer.\"",
+                "kojo_pms_care_stay_solitary_intimate_2": "$self$ rests quietly beside $target$, her voice gentle. \"...Just having you sit here quietly with me really puts me at ease.\"",
+                "kojo_pms_care_stay_solitary_first_1": "$self$ gives a calm nod. \"...Thank you for sitting with me a bit. I'm feeling steadier now, so I'd like to rest alone for a while.\"",
+                "kojo_pms_care_stay_solitary_first_2": "$self$ answers softly, \"...Mm, that's plenty. Go tend to your own things—I'd like a little quiet time to myself.\"",
+                "kojo_pms_care_stay_solitary_overstay_1": "$self$'s brows knit with poorly hidden irritation. \"...I already said I just want to be left alone right now. Could you please stop hovering over me?\"",
+                "kojo_pms_care_stay_solitary_overstay_2": "$self$ lets out a weary sigh and looks away. \"...I know you mean well, but having someone stay right next to me just makes me more tired. Please give me some space.\"",
+                "kojo_pms_care_stay_social_welcome_1": "$self$ smiles warmly with a relieved sigh. \"Having you here to keep me company makes the time pass so much easier—it doesn't feel nearly as rough.\"",
+                "kojo_pms_care_stay_social_welcome_2": "$self$ smiles softly at $target$, visibly more relaxed. \"Just having you nearby makes me feel a lot calmer.\"",
+                "kojo_pms_care_stay_enough_1": "$self$ gives a gentle smile. \"You've already stayed with me plenty today, $target$. I'm feeling much better, so don't keep yourself tied up here on my account.\"",
+                "kojo_pms_care_stay_enough_2": "$self$ waves lightly, looking at ease. \"Really, I'm doing much better now. Thank you for taking such good care of me today, $target$.\"",
+                "kojo_pms_care_leave_1": "$self$ gives a small nod. \"Mm, I'll go rest for a bit. Thanks for checking in.\"",
+                "kojo_pms_care_leave_2": "$self$ offers a faint smile. \"Alright, I'll take it easy for a while. See you later.\""
+            }
+        }
+    }
+}

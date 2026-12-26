@@ -395,6 +395,20 @@
                                         "com_job_production_cooking_End_5",
                                         "com_job_production_cooking_End_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_job_production_cooking_Neutral_Success_1",
+                                        "com_job_production_cooking_Neutral_Success_2",
+                                        "com_job_production_cooking_Neutral_Success_3"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -598,7 +612,10 @@
                 "com_job_production_cooking_Self_Success_3": "把灶台顺手擦净，$self$长舒了一口气，总算大功告成。",
                 "com_job_production_cooking_Self_Fail_1": "$self$皱着眉尝了一小口，咸得直吐舌头，这顿算是彻底搞砸了。",
                 "com_job_production_cooking_Self_Fail_2": "\"火候没看住，底下全焦了……\" $self$叹了口气，拎起锅去水槽边泡水。",
-                "com_job_production_cooking_Self_Fail_3": "看着卖相惨淡的成品，$self$无奈地摇摇头，只能先收拾残局。"
+                "com_job_production_cooking_Self_Fail_3": "看着卖相惨淡的成品，$self$无奈地摇摇头，只能先收拾残局。",
+                "com_job_production_cooking_Neutral_Success_1": "$self$关掉炉火，把菜端上台面：“做好了，火候和味道都还行。”",
+                "com_job_production_cooking_Neutral_Success_2": "$self$解下围裙擦了擦手：“这顿弄妥了，趁热吃吧。”",
+                "com_job_production_cooking_Neutral_Success_3": "$self$朝$target$点了点头：“出锅了，搭把手辛苦。”"
             },
             "en-us": {
                 "com_job_production_cooking_Begin_1": "$self$'s eyes lit up as she stood up immediately: \"Alright! I was just thinking of showing off my skills!\"",
@@ -655,7 +672,10 @@
                 "com_job_production_cooking_End_12": "$self$ dumped the failed dish into the trash can, her eyes turning red. \"I want to be alone, don't talk to me.\"",
                 "kojo_default_com_job_production_cooking_accept_failure_1": "$self$: \"God no, I put too much salt! I should probably serve instant noodles instead...\"",
                 "kojo_default_com_job_production_cooking_accept_success_1": "$self$: \"Phew… finally made it step by step according to the recipe。\"",
-                "kojo_default_com_job_production_cooking_accept_success_2": "$self$: \"Finished! Hmm, at least it has the right looks… hope it also taste right.\" "
+                "kojo_default_com_job_production_cooking_accept_success_2": "$self$: \"Finished! Hmm, at least it has the right looks… hope it also taste right.\" ",
+                "com_job_production_cooking_Neutral_Success_1": "$self$ turns off the stove and sets the dish on the counter: \"It's done. Turned out decent enough.\"",
+                "com_job_production_cooking_Neutral_Success_2": "$self$ unties her apron and wipes her hands: \"Meal's ready. Eat it while it's hot.\"",
+                "com_job_production_cooking_Neutral_Success_3": "$self$ nods to $target$: \"All plated. Thanks for the help.\""
             }
         }
     }

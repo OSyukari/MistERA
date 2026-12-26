@@ -90,6 +90,11 @@
                 "ActionPackageClass": "ActionPackage_ProductionOrder",
                 "displayName": "com_job_production_cooking_displayName",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_cooking"],
+                    "triggerChance": 0.35,
+                    "allowOnFailure": false
+                },
                 "comTags": [
                     "job",
                     "furniture",

@@ -79,7 +79,8 @@
       "id": "attitude", "kind": "attitude", "label": "态度",
       "examples": [
         { "label": "爱", "requirement": { "requireSelfAttitudeGTE": "Love" } },
-        { "label": "喜欢", "requirement": { "requireSelfAttitudeGTE": "Like" } }
+        { "label": "喜欢", "requirement": { "requireSelfAttitudeGTE": "Like" } },
+        { "label": "中立", "requirement": { "requireSelfAttitudeGTE": "Neutral" } }
       ]
     }
   ],

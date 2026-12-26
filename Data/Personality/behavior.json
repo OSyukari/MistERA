@@ -152,6 +152,12 @@
                         "$type": "TryStayInJailNode, Assembly-CSharp"
                     },
                     {
+                        "$type": "TryFindFriendHangoutNode, Assembly-CSharp",
+                        "behaviorOverrideID": "behavior_friend_hangout",
+                        "randomChance": 0.45,
+                        "cooldownID": "friend_hangout_cd"
+                    },
+                    {
                         "$type": "TryFindNonJobByTagNode, Assembly-CSharp",
                         "behaviorOverrideID":"behavior_recreation",
                         "evaluationHeuristic": "random",

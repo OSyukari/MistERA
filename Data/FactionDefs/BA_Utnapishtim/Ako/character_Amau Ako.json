@@ -95,6 +95,8 @@
       "stat_PSY": 11,
       "stat_WIL": 13,
       "personalityID": "personality_default",
+      "likedTags": [ "coffee", "sweet", "fashion", "womenswear", "shooting", "reading" ],
+      "dislikedTags": [ "gaming", "videogame", "arcade" ],
       "traits_body_sex": [
           "trait_Sensitivity_B_default", "trait_Sensitivity_M_default", "trait_Sensitivity_C_sensitive",
           "trait_Sensitivity_V_sensitive", "trait_Sensitivity_A_default",
@@ -115,7 +117,8 @@
         "trait_MemoryRetention_high",
         "trait_CleanlinessTolerance_low",
         "trait_EnergyCapacity_low",
-        "trait_MentalFortitude_low"
+        "trait_MentalFortitude_low",
+        "trait_SocialEncounter_individual"
       ],
 
       "initialInventory":[

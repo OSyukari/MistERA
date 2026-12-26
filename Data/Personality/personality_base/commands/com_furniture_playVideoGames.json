@@ -103,6 +103,18 @@
                                     "responses": [
                                         "pb_com_furniture_playVideoGames_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_furniture_playVideoGames_10"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -445,6 +457,7 @@
                 "pb_com_furniture_playVideoGames_7": "(unimplemented)",
                 "pb_com_furniture_playVideoGames_8": "(unimplemented)",
                 "pb_com_furniture_playVideoGames_9": "(unimplemented)",
+                "pb_com_furniture_playVideoGames_10": "(unimplemented)",
                 "pb_com_furniture_playVideoGames_Refuse_1": "$self$摆了摆手。\n\"现在没心情打游戏，你自己玩吧。\"",
                 "pb_com_furniture_playVideoGames_Refuse_2": "$self$摇摇头，没接手柄。\n\"先不了，我还有别的事。\"",
                 "pb_com_furniture_playVideoGames_Refuse_3": "(unimplemented)",

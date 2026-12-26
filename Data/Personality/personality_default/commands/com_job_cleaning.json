@@ -392,6 +392,20 @@
                                         "com_job_cleaning_5",
                                         "com_job_cleaning_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_job_cleaning_Neutral_Success_1",
+                                        "com_job_cleaning_Neutral_Success_2",
+                                        "com_job_cleaning_Neutral_Success_3"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -593,7 +607,10 @@
                 "com_job_cleaning_Self_Success_3": "把抹布洗净晾好，$self$长出一口气，收工的满足感油然而生。",
                 "com_job_cleaning_Self_Fail_1": "$self$盯着地上越擦越花的水渍叹了口气，干了半天好像跟没干差不多。",
                 "com_job_cleaning_Self_Fail_2": "\"工具也不太顺手，灰尘全扬起来了……\" $self$揉了揉有点发痒的鼻子。",
-                "com_job_cleaning_Self_Fail_3": "越急越容易把东西弄乱，$self$干脆停下手，等会儿再重新收拾一遍。"
+                "com_job_cleaning_Self_Fail_3": "越急越容易把东西弄乱，$self$干脆停下手，等会儿再重新收拾一遍。",
+                "com_job_cleaning_Neutral_Success_1": "$self$把扫帚靠回墙边，环顾了一圈：\"差不多都收拾干净了，先这样吧。\"",
+                "com_job_cleaning_Neutral_Success_2": "\"活干完了，看着利索多了。\" $self$拍了拍手上的浮尘。",
+                "com_job_cleaning_Neutral_Success_3": "$self$把抹布洗净晾好，朝$target$点点头：\"这边弄妥了，辛苦。\""
             },
             "en-us": {
                 "kojo_default_com_job_cleaning_accept_failure_1": "$self$ accidentally sucked up some important documents with the vacuum cleaner!",
@@ -653,7 +670,10 @@
                 "com_job_cleaning_9": "$self$ looked at the still somewhat messy corner but couldn't help laughing: \"Didn't finish completely, but that flurry of activity was kinda fun.\"",
                 "com_job_cleaning_10": "$self$ casually dusted off her hands: \"I tried! Better than before anyway, let's leave the rest for later!\"",
                 "com_job_cleaning_11": "$self$ threw the rag on the ground in frustration: \"Argh! Why is it getting messier! I quit!\"",
-                "com_job_cleaning_12": "$self$ squatted on the ground hugging her knees, looking at the overturned bucket, her voice tearful: \"Messed up... I really wanted to do it well...\""
+                "com_job_cleaning_12": "$self$ squatted on the ground hugging her knees, looking at the overturned bucket, her voice tearful: \"Messed up... I really wanted to do it well...\"",
+                "com_job_cleaning_Neutral_Success_1": "$self$ leans the broom against the wall and looks around: \"That's about cleaned up. Good enough for now.\"",
+                "com_job_cleaning_Neutral_Success_2": "\"All done, looks much tidier now.\" $self$ dusts off her hands.",
+                "com_job_cleaning_Neutral_Success_3": "$self$ rinses the rag and nods to $target$: \"This area is all set. Good work.\""
             }
         }
     }

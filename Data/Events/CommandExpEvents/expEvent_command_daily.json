@@ -1,0 +1,470 @@
+{
+    "TalkTopics": {
+        "list": [
+            {
+                "id": "topic_work_busy_shift",
+                "displayName": "topic_work_busy_shift_text",
+                "subjectTags": ["work", "service"],
+                "moods": [
+                    { "mood": "tired", "weight": 50 },
+                    { "mood": "proud", "weight": 25 },
+                    { "mood": "complaining", "weight": 25 }
+                ]
+            },
+            {
+                "id": "topic_work_nice_customer",
+                "displayName": "topic_work_nice_customer_text",
+                "subjectTags": ["work", "service"],
+                "moods": [
+                    { "mood": "amused", "weight": 55 },
+                    { "mood": "proud", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_music_breakthrough",
+                "displayName": "topic_music_breakthrough_text",
+                "subjectTags": ["music", "performance"],
+                "moods": [
+                    { "mood": "excited", "weight": 55 },
+                    { "mood": "proud", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_music_tricky_bar",
+                "displayName": "topic_music_tricky_bar_text",
+                "subjectTags": ["music", "performance"],
+                "moods": [
+                    { "mood": "complaining", "weight": 55 },
+                    { "mood": "tired", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_training_personal_best",
+                "displayName": "topic_training_personal_best_text",
+                "subjectTags": ["training", "combat"],
+                "moods": [
+                    { "mood": "proud", "weight": 55 },
+                    { "mood": "excited", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_training_sore",
+                "displayName": "topic_training_sore_text",
+                "subjectTags": ["training", "combat"],
+                "moods": [
+                    { "mood": "tired", "weight": 55 },
+                    { "mood": "complaining", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_game_clutch_win",
+                "displayName": "topic_game_clutch_win_text",
+                "subjectTags": ["game", "recreation"],
+                "moods": [
+                    { "mood": "excited", "weight": 60 },
+                    { "mood": "amused", "weight": 40 }
+                ]
+            },
+            {
+                "id": "topic_game_tough_stage",
+                "displayName": "topic_game_tough_stage_text",
+                "subjectTags": ["game", "recreation"],
+                "moods": [
+                    { "mood": "complaining", "weight": 60 },
+                    { "mood": "amused", "weight": 40 }
+                ]
+            },
+            {
+                "id": "topic_video_interesting_scene",
+                "displayName": "topic_video_interesting_scene_text",
+                "subjectTags": ["video", "media", "recreation"],
+                "moods": [
+                    { "mood": "amused", "weight": 55 },
+                    { "mood": "excited", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_book_memorable_passage",
+                "displayName": "topic_book_memorable_passage_text",
+                "subjectTags": ["reading", "books", "recreation"],
+                "moods": [
+                    { "mood": "amused", "weight": 50 },
+                    { "mood": "proud", "weight": 50 }
+                ]
+            },
+            {
+                "id": "topic_cooking_new_recipe",
+                "displayName": "topic_cooking_new_recipe_text",
+                "subjectTags": ["cooking", "food"],
+                "moods": [
+                    { "mood": "proud", "weight": 55 },
+                    { "mood": "excited", "weight": 45 }
+                ]
+            },
+            {
+                "id": "topic_meal_tasty_dish",
+                "displayName": "topic_meal_tasty_dish_text",
+                "subjectTags": ["food", "meal"],
+                "moods": [
+                    { "mood": "amused", "weight": 50 },
+                    { "mood": "excited", "weight": 50 }
+                ]
+            }
+        ]
+    },
+    "ExplorationEvents": {
+        "list": [
+            {
+                "eventID": "exp_event_work_shift_busy",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_work_shift_busy_intro",
+                        "skillCheck": {
+                            "baseD20Check": 12,
+                            "skillTags": ["social"],
+                            "onSuccess": {
+                                "resultText": "exp_event_work_shift_busy_pass",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_EN",
+                                            "value": "2"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_work_busy_shift",
+                                    "moodOverride": "proud"
+                                }
+                            },
+                            "onFailure": {
+                                "resultText": "exp_event_work_shift_busy_fail",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_ST",
+                                            "value": "-4"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_work_busy_shift"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_work_nice_customer",
+                "baseWeight": 8,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_work_nice_customer_result",
+                        "results_characters": [
+                            {
+                                "entry_results": {
+                                    "type": "statMod_EN",
+                                    "value": "3"
+                                }
+                            }
+                        ],
+                        "talkTopic": {
+                            "topicID": "topic_work_nice_customer"
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_music_practice",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_music_practice_intro",
+                        "skillCheck": {
+                            "baseD20Check": 11,
+                            "onSuccess": {
+                                "resultText": "exp_event_music_practice_pass",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_EN",
+                                            "value": "3"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_music_breakthrough"
+                                }
+                            },
+                            "onFailure": {
+                                "resultText": "exp_event_music_practice_fail",
+                                "talkTopic": {
+                                    "topicID": "topic_music_tricky_bar"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_training_drill",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_training_drill_intro",
+                        "skillCheck": {
+                            "baseD20Check": 12,
+                            "onSuccess": {
+                                "resultText": "exp_event_training_drill_pass",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_EN",
+                                            "value": "2"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_training_personal_best"
+                                }
+                            },
+                            "onFailure": {
+                                "resultText": "exp_event_training_drill_fail",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_ST",
+                                            "value": "-4"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_training_sore"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_game_session",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_game_session_intro",
+                        "skillCheck": {
+                            "baseD20Check": 11,
+                            "onSuccess": {
+                                "resultText": "exp_event_game_session_pass",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_EN",
+                                            "value": "3"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_game_clutch_win"
+                                }
+                            },
+                            "onFailure": {
+                                "resultText": "exp_event_game_session_fail",
+                                "talkTopic": {
+                                    "topicID": "topic_game_tough_stage"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_watch_video",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_watch_video_result",
+                        "results_characters": [
+                            {
+                                "entry_results": {
+                                    "type": "statMod_EN",
+                                    "value": "2"
+                                }
+                            }
+                        ],
+                        "talkTopic": {
+                            "topicID": "topic_video_interesting_scene"
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_read_book",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_read_book_result",
+                        "results_characters": [
+                            {
+                                "entry_results": {
+                                    "type": "statMod_EN",
+                                    "value": "2"
+                                }
+                            }
+                        ],
+                        "talkTopic": {
+                            "topicID": "topic_book_memorable_passage"
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_cooking",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_cooking_result",
+                        "results_characters": [
+                            {
+                                "entry_results": {
+                                    "type": "statMod_EN",
+                                    "value": "2"
+                                }
+                            }
+                        ],
+                        "talkTopic": {
+                            "topicID": "topic_cooking_new_recipe"
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_meal_taste",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_meal_taste_result",
+                        "results_characters": [
+                            {
+                                "entry_results": {
+                                    "type": "statMod_EN",
+                                    "value": "2"
+                                }
+                            }
+                        ],
+                        "talkTopic": {
+                            "topicID": "topic_meal_tasty_dish"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "exp_event_work_shift_busy": "繁忙高峰班次",
+                "exp_event_work_nice_customer": "友善的客人",
+                "exp_event_music_practice": "乐曲练习插曲",
+                "exp_event_training_drill": "训练表现",
+                "exp_event_game_session": "游戏对局",
+                "exp_event_watch_video": "观影片段",
+                "exp_event_read_book": "阅读摘录",
+                "exp_event_cooking": "料理心得",
+                "exp_event_meal_taste": "美味餐点",
+
+                "topic_work_busy_shift_text": "刚刚那波忙得不可开交的客流高峰",
+                "topic_work_nice_customer_text": "工作时遇到的热心又客气的客人",
+                "topic_music_breakthrough_text": "刚才演奏中终于攻克的那段乐句",
+                "topic_music_tricky_bar_text": "怎么练都容易卡壳的那几个小节",
+                "topic_training_personal_best_text": "训练时刚刚刷新的个人最佳成绩",
+                "topic_training_sore_text": "练完之后酸痛不已的肌肉",
+                "topic_game_clutch_win_text": "在《$item$》里惊险翻盘的那一局",
+                "topic_game_tough_stage_text": "在《$item$》里反复卡关的难点",
+                "topic_video_interesting_scene_text": "看《$item$》时印象最深的一幕",
+                "topic_book_memorable_passage_text": "在《$item$》里读到的精彩段落",
+                "topic_cooking_new_recipe_text": "做菜时灵机一动试出的新做法",
+                "topic_meal_tasty_dish_text": "刚吃到的那份令人回味的$item$",
+
+                "exp_event_work_shift_busy_intro": "店里忽然涌进大批客人，$names$瞬间忙得脚不沾地。",
+                "exp_event_work_shift_busy_pass": "$names$有条不紊地逐一应对，顺利扛过了高峰期，成就感满满。",
+                "exp_event_work_shift_busy_fail": "一波接一波的请求把$names$折腾得精疲力竭，好不容易才喘口气。",
+                "exp_event_work_nice_customer_result": "一位态度和善的客人连声道谢并夸赞了$names$的服务，让心情明朗了不少。",
+
+                "exp_event_music_practice_intro": "$names$专注地挑战了一段节奏颇具难度的乐句。",
+                "exp_event_music_practice_pass": "手指与呼吸完美契合，$names$一口气漂亮地弹完了整段旋律！",
+                "exp_event_music_practice_fail": "有几个小节怎么都差一点火候，$names$反复重来，指尖都有些发酸。",
+
+                "exp_event_training_drill_intro": "$names$在训练中刻意加大了节奏与强度。",
+                "exp_event_training_drill_pass": "动作干净利落，$names$一举刷新了自己的训练纪录！",
+                "exp_event_training_drill_fail": "强度拉得有些过头，训练结束时$names$浑身酸胀，只想找地方歇一会。",
+
+                "exp_event_game_session_intro": "游玩《$item$》时，$names$迎来了决定胜负的关键关卡。",
+                "exp_event_game_session_pass": "$names$在千钧一发之际打出精彩操作，漂亮地逆转取胜！",
+                "exp_event_game_session_fail": "这一关的机制实在刁钻，$names$连续失利了好几次，忍不住想找人吐槽。",
+
+                "exp_event_watch_video_result": "观看《$item$》时，一段出人意料的桥段让$names$看得津津有味，久久回味。",
+                "exp_event_read_book_result": "翻阅《$item$》时，$names$读到一段发人深省的描写，忍不住在心里记了下来。",
+                "exp_event_cooking_result": "准备料理时，$names$顺手调整了火候与调味，成品的香气出乎意料地诱人。",
+                "exp_event_meal_taste_result": "这份$item$的风味格外合口，$names$吃得心满意足，连心情都轻快起来。"
+            },
+            "en-us": {
+                "exp_event_work_shift_busy": "Busy Rush Shift",
+                "exp_event_work_nice_customer": "Pleasant Customer",
+                "exp_event_music_practice": "Music Practice Moment",
+                "exp_event_training_drill": "Training Drill",
+                "exp_event_game_session": "Gaming Session",
+                "exp_event_watch_video": "Video Highlight",
+                "exp_event_read_book": "Memorable Passage",
+                "exp_event_cooking": "Cooking Inspiration",
+                "exp_event_meal_taste": "Tasty Meal",
+
+                "topic_work_busy_shift_text": "the hectic rush during their shift",
+                "topic_work_nice_customer_text": "the genuinely kind customer they helped at work",
+                "topic_music_breakthrough_text": "the tricky phrase they finally nailed during practice",
+                "topic_music_tricky_bar_text": "the stubborn bar they kept stumbling over in practice",
+                "topic_training_personal_best_text": "the personal best they just hit in training",
+                "topic_training_sore_text": "how sore they got from that intense drill",
+                "topic_game_clutch_win_text": "the clutch comeback they pulled off in $item$",
+                "topic_game_tough_stage_text": "the brutal stage they kept getting stuck on in $item$",
+                "topic_video_interesting_scene_text": "an unforgettable scene they just saw in $item$",
+                "topic_book_memorable_passage_text": "a striking passage they read in $item$",
+                "topic_cooking_new_recipe_text": "the new recipe tweak they tried while cooking",
+                "topic_meal_tasty_dish_text": "how delicious that $item$ turned out to be",
+
+                "exp_event_work_shift_busy_intro": "A sudden wave of customers flooded in, keeping $names$ scrambling nonstop.",
+                "exp_event_work_shift_busy_pass": "$names$ stayed composed and cleared the rush smoothly, feeling proud of the teamwork.",
+                "exp_event_work_shift_busy_fail": "Back-to-back requests wore $names$ down until they could barely catch a breath.",
+                "exp_event_work_nice_customer_result": "A warm, polite customer thanked $names$ sincerely for the help, brightening the whole shift.",
+
+                "exp_event_music_practice_intro": "$names$ focused on a demanding phrase with tricky timing.",
+                "exp_event_music_practice_pass": "Everything clicked into place and $names$ played the whole passage cleanly!",
+                "exp_event_music_practice_fail": "A couple of stubborn bars refused to cooperate, leaving $names$ frustrated and worn out.",
+
+                "exp_event_training_drill_intro": "$names$ pushed the pace and intensity during the training drill.",
+                "exp_event_training_drill_pass": "Every movement stayed sharp, and $names$ set a new personal best!",
+                "exp_event_training_drill_fail": "Pushing a bit too hard left $names$ aching all over and ready to collapse.",
+
+                "exp_event_game_session_intro": "While playing $item$, $names$ reached a make-or-break section.",
+                "exp_event_game_session_pass": "$names$ pulled off a clutch play at the last second and clinched the win!",
+                "exp_event_game_session_fail": "That stage's gimmicks kept tripping $names$ up over and over—definitely worth venting about.",
+
+                "exp_event_watch_video_result": "While watching $item$, an unexpected scene caught $names$'s attention and lingered in their mind.",
+                "exp_event_read_book_result": "While reading $item$, $names$ came across a memorable passage that really resonated with them.",
+                "exp_event_cooking_result": "While cooking, $names$ improvised a small seasoning tweak and the aroma turned out wonderfully.",
+                "exp_event_meal_taste_result": "That $item$ hit the spot far better than expected, leaving $names$ in high spirits."
+            }
+        }
+    }
+}

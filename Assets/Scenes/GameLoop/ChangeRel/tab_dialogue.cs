@@ -250,6 +250,12 @@ public class tab_dialogue : MonoBehaviour
             this.text = text;
             this.ev = ev;
             this.noValidate = true;
+            if (ev != null)
+            {
+                string tooltipKey = $"{ev.ID}_tooltip";
+                string description = LocalizeDictionary.QueryThenParse(tooltipKey);
+                this.tooltip = description == tooltipKey ? "" : description;
+            }
         }
 
         public override bool IsButtonValid()

@@ -39,6 +39,11 @@ public static class DialogueGreetingUtility
             {
                 string greeting = ResolveGreetingLine(ev);
                 opened = OpenFaceToFaceDialogueCanvas(parent, player, target, greeting);
+                if (opened && !target.isSleeping && !target.Stats.isConsciousnessUnconscious && !target.isTimeStopped)
+                {
+                    target.Relationships?.MarkDailyGreeted(player);
+                    player.Relationships?.MarkDailyGreeted(target);
+                }
             }
         };
 

@@ -1,0 +1,534 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_demand_obey_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被迫顺从（强制）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Begin_Forced_1",
+                                        "com_interaction_demand_obey_Begin_Forced_2",
+                                        "com_interaction_demand_obey_Begin_Forced_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方处于恐惧/害怕状态",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Begin_Afraid_1",
+                                        "com_interaction_demand_obey_Begin_Afraid_2",
+                                        "com_interaction_demand_obey_Begin_Afraid_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "nervous",
+                                        "sad"
+                                    ],
+                                    "_comment": "受方原有好感但被强硬施压（愕然/不安）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Begin_Like_1",
+                                        "com_interaction_demand_obey_Begin_Like_2",
+                                        "com_interaction_demand_obey_Begin_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "doubt",
+                                "focused"
+                            ],
+                            "_comment": "受方戒备（普通/惊讶）",
+                            "responses": [
+                                "com_interaction_demand_obey_Begin_Neutral_1",
+                                "com_interaction_demand_obey_Begin_Neutral_2",
+                                "com_interaction_demand_obey_Begin_Neutral_3"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "smug",
+                                "focused",
+                                "cold"
+                            ],
+                            "_comment": "行动开始兜底（施压方）",
+                            "responses": [
+                                "com_interaction_demand_obey_Begin_Doer_1",
+                                "com_interaction_demand_obey_Begin_Doer_2",
+                                "com_interaction_demand_obey_Begin_Doer_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_demand_obey",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "tearful"
+                                            ],
+                                            "_comment": "成功（强制：无力抗拒、发抖服从）",
+                                            "responses": [
+                                                "com_interaction_demand_obey_Success_Forced_1",
+                                                "com_interaction_demand_obey_Success_Forced_2",
+                                                "com_interaction_demand_obey_Success_Forced_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeKey": "Fear"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "nervous"
+                                            ],
+                                            "_comment": "成功（恐惧/害怕：畏缩退让、不敢违抗）",
+                                            "responses": [
+                                                "com_interaction_demand_obey_Success_Afraid_1",
+                                                "com_interaction_demand_obey_Success_Afraid_2",
+                                                "com_interaction_demand_obey_Success_Afraid_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Love"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sad",
+                                                "nervous",
+                                                "blush"
+                                            ],
+                                            "_comment": "成功（爱慕：错愕委屈却仍顺从）",
+                                            "responses": [
+                                                "com_interaction_demand_obey_Success_Love_1",
+                                                "com_interaction_demand_obey_Success_Love_2",
+                                                "com_interaction_demand_obey_Success_Love_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "nervous",
+                                                "surprised",
+                                                "sad"
+                                            ],
+                                            "_comment": "成功（好感：不安退让、勉强听从）",
+                                            "responses": [
+                                                "com_interaction_demand_obey_Success_Like_1",
+                                                "com_interaction_demand_obey_Success_Like_2",
+                                                "com_interaction_demand_obey_Success_Like_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "nervous",
+                                                "cold"
+                                            ],
+                                            "_comment": "成功（中立：受慑低头、紧绷服从）",
+                                            "responses": [
+                                                "com_interaction_demand_obey_Success_Neutral_1",
+                                                "com_interaction_demand_obey_Success_Neutral_2",
+                                                "com_interaction_demand_obey_Success_Neutral_3"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：咬牙屈服、压抑怒火）",
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "fear",
+                                        "cold",
+                                        "glare"
+                                    ],
+                                    "responses": [
+                                        "com_interaction_demand_obey_Success_Dislike_1",
+                                        "com_interaction_demand_obey_Success_Dislike_2",
+                                        "com_interaction_demand_obey_Success_Dislike_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（抗拒施压、畏缩反抗或怒目顶回）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "annoyed",
+                                "disgust"
+                            ],
+                            "responses": [
+                                "com_interaction_demand_obey_Receiver_Fail_1",
+                                "com_interaction_demand_obey_Receiver_Fail_2",
+                                "com_interaction_demand_obey_Receiver_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "_comment": "成功（强制）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Success_Forced_1",
+                                        "com_interaction_demand_obey_Success_Forced_2",
+                                        "com_interaction_demand_obey_Success_Forced_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "成功（恐惧/害怕）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Success_Afraid_1",
+                                        "com_interaction_demand_obey_Success_Afraid_2",
+                                        "com_interaction_demand_obey_Success_Afraid_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Love"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sad",
+                                        "nervous",
+                                        "blush"
+                                    ],
+                                    "_comment": "成功（爱慕）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Success_Love_1",
+                                        "com_interaction_demand_obey_Success_Love_2",
+                                        "com_interaction_demand_obey_Success_Love_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "nervous",
+                                        "surprised",
+                                        "sad"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Success_Like_1",
+                                        "com_interaction_demand_obey_Success_Like_2",
+                                        "com_interaction_demand_obey_Success_Like_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "nervous",
+                                        "cold"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Success_Neutral_1",
+                                        "com_interaction_demand_obey_Success_Neutral_2",
+                                        "com_interaction_demand_obey_Success_Neutral_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "fear",
+                                "cold",
+                                "glare"
+                            ],
+                            "responses": [
+                                "com_interaction_demand_obey_Success_Dislike_1",
+                                "com_interaction_demand_obey_Success_Dislike_2",
+                                "com_interaction_demand_obey_Success_Dislike_3"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "cold",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "施压失败但关系尚缓和",
+                                    "responses": [
+                                        "com_interaction_demand_obey_Fail_Like_1",
+                                        "com_interaction_demand_obey_Fail_Like_2",
+                                        "com_interaction_demand_obey_Fail_Like_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "施压失败且彻底激怒对方",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "annoyed",
+                                "glare",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "com_interaction_demand_obey_Fail_1",
+                                "com_interaction_demand_obey_Fail_2",
+                                "com_interaction_demand_obey_Fail_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_demand_obey_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "恐惧但鼓起勇气拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_interaction_demand_obey_Refuse_Afraid_1",
+                                        "com_interaction_demand_obey_Refuse_Afraid_2",
+                                        "com_interaction_demand_obey_Refuse_Afraid_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "因好感受伤而拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "sad",
+                                        "annoyed",
+                                        "cold"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_interaction_demand_obey_Refuse_Like_1",
+                                        "com_interaction_demand_obey_Refuse_Like_2",
+                                        "com_interaction_demand_obey_Refuse_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "cold",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "强硬拒绝",
+                            "responses": [
+                                "com_interaction_demand_obey_Refuse_1",
+                                "com_interaction_demand_obey_Refuse_2",
+                                "com_interaction_demand_obey_Refuse_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_demand_obey_Begin_Forced_1": "$self$听见$target$不容置疑的命令，浑身一僵，本能地低下头不敢吭声。",
+                "com_interaction_demand_obey_Begin_Forced_2": "$self$指尖发白地攥紧衣袖，声音带着压抑不住的颤意：“……别、别凶我，我在听……”",
+                "com_interaction_demand_obey_Begin_Forced_3": "$self$像被钉在原地般动弹不得，眼底满是惊惧与无助。",
+                "com_interaction_demand_obey_Begin_Afraid_1": "$self$被$target$冷硬的语气吓得一哆嗦，下意识地往后缩了半步：“……我、我没想违抗你……”",
+                "com_interaction_demand_obey_Begin_Afraid_2": "$self$脸色发白，慌乱地避开$target$逼人的视线，呼吸明显乱了节奏。",
+                "com_interaction_demand_obey_Begin_Afraid_3": "$self$紧绷着双肩，声音发紧地小声问：“……$target$，你又要我做什么……”",
+                "com_interaction_demand_obey_Begin_Like_1": "$self$被$target$突如其来的强硬语气弄得一怔，神色顿时有些发紧：“……怎么突然用这种口吻命令我？”",
+                "com_interaction_demand_obey_Begin_Like_2": "$self$微微蹙眉，眼里闪过一丝错愕与不安：“$target$，有话不能好好说吗……”",
+                "com_interaction_demand_obey_Begin_Like_3": "$self$停下动作，带着几分惊疑看向神情冷硬的$target$。",
+                "com_interaction_demand_obey_Begin_Neutral_1": "$self$脸色微沉，警觉地看向逼近的$target$：“你这是在命令我？”",
+                "com_interaction_demand_obey_Begin_Neutral_2": "$self$绷直了脊背，眼神戒备地审视着$target$的一举一动。",
+                "com_interaction_demand_obey_Begin_Neutral_3": "$self$眉头紧锁，语气发硬：“你想干什么，$target$？”",
+                "com_interaction_demand_obey_Begin_Doer_1": "$self$压低声音，用不容置喙的语气向$target$施压，要求对方立刻服从。",
+                "com_interaction_demand_obey_Begin_Doer_2": "$self$逼近半步，目光冰冷地盯着$target$，一字一顿地下达了命令。",
+                "com_interaction_demand_obey_Begin_Doer_3": "$self$神色冷峻，毫不留情地向$target$施以威压，迫使对方低头。",
+                "com_interaction_demand_obey_Success_Forced_1": "$self$眼眶微红，肩头止不住地轻颤，终究还是低声顺从下来：“……我知道了……别再逼我了，我都听你的……”",
+                "com_interaction_demand_obey_Success_Forced_2": "$self$无力地垂下双手，声音沙哑而颤抖：“……是，我不敢违抗你……你说什么就是什么……”",
+                "com_interaction_demand_obey_Success_Forced_3": "在压倒性的威慑面前，$self$彻底放弃了挣扎，苍白着脸默默点头照办。",
+                "com_interaction_demand_obey_Success_Afraid_1": "$self$浑身一颤，连忙垂下视线不敢与$target$对视：“……好、好的……我乖乖听话，求你别生气……”",
+                "com_interaction_demand_obey_Success_Afraid_2": "$self$咽了口唾沫，紧绷着身子勉强点点头：“……我明白了，$target$……我不会反抗的，都照你说的做……”",
+                "com_interaction_demand_obey_Success_Afraid_3": "$self$脸色发白，指尖死死绞在一起，声音发虚地应承下来：“……别、别再吓我了……我听你的就是了……”",
+                "com_interaction_demand_obey_Success_Love_1": "$self$眼底浮起一抹难掩的委屈与动摇，轻咬下唇后还是妥协了：“……就算你不这么凶，我也不会拒绝你的……好吧，我听你的。”",
+                "com_interaction_demand_obey_Success_Love_2": "$self$怔怔地看了$target$片刻，终究还是软下神色，低声道：“……好，我照做就是了……只是别用这种眼神看我，好不好？”",
+                "com_interaction_demand_obey_Success_Love_3": "$self$压下心头的不安，轻轻点了点头：“……既然你坚持的话，我顺着你就是了，$target$。”",
+                "com_interaction_demand_obey_Success_Like_1": "$self$神色不安地犹豫了一瞬，最终还是退让了半步：“……好吧，既然你把话说得这么重……这次我先听你的。”",
+                "com_interaction_demand_obey_Success_Like_2": "$self$微微垂眸，语气透着明显的拘谨与勉强：“……我知道了，$target$，我会配合的，别发火了。”",
+                "com_interaction_demand_obey_Success_Like_3": "$self$紧绷着神色点了点头：“……行，我照办就是了。”",
+                "com_interaction_demand_obey_Success_Neutral_1": "$self$在$target$的逼视下脸色一紧，权衡片刻后终究低下头：“……好，我照你说的做就是了。”",
+                "com_interaction_demand_obey_Success_Neutral_2": "$self$肩头微僵，避开$target$锋利的目光，声音干涩地妥协道：“……明白了，我不会给你添麻烦的。”",
+                "com_interaction_demand_obey_Success_Neutral_3": "$self$抿紧唇线，勉强压下心头的畏惧，僵硬地点了点头：“……好，我配合。”",
+                "com_interaction_demand_obey_Success_Dislike_1": "$self$咬紧牙关，眼底燃着压抑的怒意与屈辱，却还是被迫低下头：“……算你狠……这次我照做就是了。”",
+                "com_interaction_demand_obey_Success_Dislike_2": "$self$冷着脸攥紧拳头，从牙缝里挤出一句：“……少得意忘形，$target$。我配合你，但别指望我会心服口服。”",
+                "com_interaction_demand_obey_Success_Dislike_3": "$self$恨恨地别过头去，在威压下极其不情愿地僵硬应道：“……行，我听你的，满意了吗？”",
+                "com_interaction_demand_obey_Receiver_Fail_1": "$self$猛地一震，随即甩开退缩的念头，冷着脸怒声顶了回去：“别拿这种居高临下的口吻命令我！我不是你的傀儡！”",
+                "com_interaction_demand_obey_Receiver_Fail_2": "$self$虽然脸色发紧，却硬生生挺直了背脊，毫不退让地瞪着$target$：“休想让我任你摆布——收起你那套威吓！”",
+                "com_interaction_demand_obey_Receiver_Fail_3": "$self$猛地退开一步，呼吸急促却眼神凌厉：“别碰我！你越是这样逼我，我就越不可能顺从你！”",
+                "com_interaction_demand_obey_Fail_Like_1": "$self$意识到自己语气过火，看着对方明显僵住的神色，一时气氛凝重起来。",
+                "com_interaction_demand_obey_Fail_Like_2": "强硬施压非但没让对方顺从，反而拉远了彼此的距离，$self$不由得皱了皱眉。",
+                "com_interaction_demand_obey_Fail_Like_3": "$self$察觉对方根本不吃这一套，只得沉着脸暂时作罢。",
+                "com_interaction_demand_obey_Fail_1": "威压彻底落了空，对方丝毫不为所动，$self$面色一沉，气氛骤然降到冰点。",
+                "com_interaction_demand_obey_Fail_2": "$self$的强硬命令反倒激起了对方的逆反心理，局面一时剑拔弩张。",
+                "com_interaction_demand_obey_Fail_3": "施压完全没能奏效，$self$迎上对方毫不退缩的目光，只得暗自咬牙。",
+                "com_interaction_demand_obey_Refuse_Afraid_1": "$self$浑身发抖地退后一步，声音带哭腔却拼命摇着头：“……不、不行……哪怕我很怕你，这件事我也真的办不到……求你放过我吧……”",
+                "com_interaction_demand_obey_Refuse_Afraid_2": "$self$脸色苍白地抱紧双臂，声音颤得不成样子：“……别再逼我了……我已经快撑不住了，真的不能听你的……”",
+                "com_interaction_demand_obey_Refuse_Afraid_3": "$self$惊慌地缩向一旁，连声摇头：“……对不起、对不起……但我真的不敢答应你……”",
+                "com_interaction_demand_obey_Refuse_Like_1": "$self$眼里满是失望与寒意，退开半步摇了摇头：“$target$，我没想到你会用这种方式逼我……恕我不能答应。”",
+                "com_interaction_demand_obey_Refuse_Like_2": "$self$蹙眉避开$target$的目光，语气低落而坚决：“别这样命令我……现在的你让我觉得很陌生，我不想听你的。”",
+                "com_interaction_demand_obey_Refuse_Like_3": "$self$深吸一口气，冷声回绝道：“就算是我们之间的关系，你也没资格这样强迫我。”",
+                "com_interaction_demand_obey_Refuse_1": "$self$冷冷地迎上$target$的目光，寸步不让：“滚开！你以为自己是谁，敢这么命令我？”",
+                "com_interaction_demand_obey_Refuse_2": "$self$厌恶地甩开视线，语气斩钉截铁：“做梦！我绝不会顺从你的！”",
+                "com_interaction_demand_obey_Refuse_3": "$self$怒极反笑，毫不客气地回敬道：“少在我面前摆架子，$target$——我偏不听你的！”"
+            },
+            "en-us": {
+                "com_interaction_demand_obey_Begin_Forced_1": "At $target$'s uncompromising order, $self$ goes rigid and instinctively drops their head without a word.",
+                "com_interaction_demand_obey_Begin_Forced_2": "$self$ clutches their sleeve until their knuckles turn white, voice trembling: \"...D-don't yell at me, I'm listening...\"",
+                "com_interaction_demand_obey_Begin_Forced_3": "$self$ freezes on the spot, eyes wide with helplessness and dread.",
+                "com_interaction_demand_obey_Begin_Afraid_1": "$self$ flinches at $target$'s cold tone and instinctively shrinks half a step back: \"...I—I'm not trying to defy you...\"",
+                "com_interaction_demand_obey_Begin_Afraid_2": "$self$ turns pale, frantically avoiding $target$'s overbearing stare as their breathing turns shallow.",
+                "com_interaction_demand_obey_Begin_Afraid_3": "$self$'s shoulders lock up tight as they ask in a strained whisper: \"...$target$, what do you want me to do now...?\"",
+                "com_interaction_demand_obey_Begin_Like_1": "$self$ blinks in shock at $target$'s sudden harshness, their expression tightening: \"...Why are you ordering me around like that all of a sudden?\"",
+                "com_interaction_demand_obey_Begin_Like_2": "$self$ frowns, hurt and unease flickering across their face: \"$target$, couldn't you just talk to me normally...?\"",
+                "com_interaction_demand_obey_Begin_Like_3": "$self$ stops in their tracks, staring at the coldly looming $target$ in dismay.",
+                "com_interaction_demand_obey_Begin_Neutral_1": "$self$'s face darkens as they eye the approaching $target$ warily: \"Are you trying to order me around?\"",
+                "com_interaction_demand_obey_Begin_Neutral_2": "$self$ straightens defensively, watching $target$'s every move with sharp suspicion.",
+                "com_interaction_demand_obey_Begin_Neutral_3": "$self$ knits their brows, voice turning hard: \"What are you playing at, $target$?\"",
+                "com_interaction_demand_obey_Begin_Doer_1": "$self$ lowers their voice and bears down on $target$, demanding immediate obedience.",
+                "com_interaction_demand_obey_Begin_Doer_2": "$self$ steps in close, fixing $target$ with a cold glare and delivering a blunt command.",
+                "com_interaction_demand_obey_Begin_Doer_3": "$self$'s expression turns ruthless as they pressure $target$ into backing down.",
+                "com_interaction_demand_obey_Success_Forced_1": "$self$'s eyes glisten as their shoulders tremble uncontrollably before they finally give in: \"...I understand... Please stop pushing me—I'll do whatever you say...\"",
+                "com_interaction_demand_obey_Success_Forced_2": "$self$ lets their hands fall limp, voice hoarse and shaky: \"...Yes, I won't defy you... Whatever you say...\"",
+                "com_interaction_demand_obey_Success_Forced_3": "Crushed under the overwhelming pressure, $self$ gives up resisting and nods in pale, silent compliance.",
+                "com_interaction_demand_obey_Success_Afraid_1": "$self$ flinches and quickly averts their eyes from $target$: \"...A-alright... I'll behave, just please don't get angry...\"",
+                "com_interaction_demand_obey_Success_Afraid_2": "$self$ swallows hard, nodding stiffly with a tense frame: \"...I understand, $target$... I won't fight back—I'll do as you tell me...\"",
+                "com_interaction_demand_obey_Success_Afraid_3": "$self$ pales, twisting their fingers together as they whisper out their compliance: \"...P-please stop scaring me... I'll obey you...\"",
+                "com_interaction_demand_obey_Success_Love_1": "Hurt and wavering, $self$ bites their lip before reluctantly giving in: \"...You didn't have to be so harsh—I wouldn't have said no to you anyway... Alright, I'll listen.\"",
+                "com_interaction_demand_obey_Success_Love_2": "$self$ stares at $target$ for a beat before their expression softens with quiet pain: \"...Fine, I'll do it... just please don't look at me like that, okay?\"",
+                "com_interaction_demand_obey_Success_Love_3": "$self$ pushes down their unease and gives a quiet nod: \"...If you insist, I'll go along with you, $target$.\"",
+                "com_interaction_demand_obey_Success_Like_1": "$self$ hesitates uneasily before giving ground by half a step: \"...Alright, if you're going to be this forceful about it... I'll listen this time.\"",
+                "com_interaction_demand_obey_Success_Like_2": "$self$ lowers their gaze, stiff and clearly uncomfortable: \"...I get it, $target$. I'll cooperate—just calm down.\"",
+                "com_interaction_demand_obey_Success_Like_3": "$self$ nods with a tense expression: \"...Fine. I'll do as you say.\"",
+                "com_interaction_demand_obey_Success_Neutral_1": "Tensing under $target$'s hard stare, $self$ weighs the odds and reluctantly bows their head: \"...Fine. I'll do what you want.\"",
+                "com_interaction_demand_obey_Success_Neutral_2": "$self$'s shoulders stiffen as they look away from $target$'s sharp eyes, yielding dryly: \"...Understood. I won't make trouble for you.\"",
+                "com_interaction_demand_obey_Success_Neutral_3": "$self$ presses their lips into a thin line, swallowing their unease and giving a rigid nod: \"...Alright. I'll cooperate.\"",
+                "com_interaction_demand_obey_Success_Dislike_1": "$self$ clenches their jaw, suppressed fury and humiliation burning in their eyes as they are forced to bow their head: \"...You win this round... I'll do it.\"",
+                "com_interaction_demand_obey_Success_Dislike_2": "$self$ balls their fists coldly, forcing the words through gritted teeth: \"...Don't get cocky, $target$. I'll comply, but don't think for a second I'm submitting willingly.\"",
+                "com_interaction_demand_obey_Success_Dislike_3": "$self$ jerks their face away in bitter resentment, yielding stiffly under pressure: \"...Fine, I'll obey. Happy now?\"",
+                "com_interaction_demand_obey_Receiver_Fail_1": "$self$ jolts back, then shakes off their hesitation and snaps angrily: \"Don't you dare talk down to me like that! I'm not your puppet!\"",
+                "com_interaction_demand_obey_Receiver_Fail_2": "Though visibly tense, $self$ forces their spine straight and glares right back at $target$: \"Forget trying to push me around—drop the intimidation act!\"",
+                "com_interaction_demand_obey_Receiver_Fail_3": "$self$ pulls back sharply, breathing hard with a fierce glare: \"Hands off! The harder you try to force me, the less chance you have of me obeying!\"",
+                "com_interaction_demand_obey_Fail_Like_1": "Realizing they came on far too hard, $self$ watches the other's face stiffen as a heavy silence settles between them.",
+                "com_interaction_demand_obey_Fail_Like_2": "Instead of forcing compliance, the harsh demand only drove a wedge between them, making $self$ frown.",
+                "com_interaction_demand_obey_Fail_Like_3": "Seeing that intimidation isn't working at all, $self$ backs off with a dark expression.",
+                "com_interaction_demand_obey_Fail_1": "The intimidation falls completely flat; $self$'s expression hardens as the air turns ice-cold.",
+                "com_interaction_demand_obey_Fail_2": "$self$'s forceful command only sparks open defiance, leaving the standoff taut and hostile.",
+                "com_interaction_demand_obey_Fail_3": "The pressure fails to break them at all, leaving $self$ clenching their jaw under an unflinching glare.",
+                "com_interaction_demand_obey_Refuse_Afraid_1": "$self$ stumbles back trembling, voice cracking as they shake their head desperately: \"...N-no... Even if I'm terrified of you, I can't do this... Please let me go...\"",
+                "com_interaction_demand_obey_Refuse_Afraid_2": "$self$ wraps their arms around themselves, pale and shaking uncontrollably: \"...Stop pushing me... I can't take any more—I really can't obey you...\"",
+                "com_interaction_demand_obey_Refuse_Afraid_3": "$self$ shrinks back in panic, shaking their head over and over: \"...I'm sorry, I'm sorry... I just can't agree to this...\"",
+                "com_interaction_demand_obey_Refuse_Like_1": "Disappointment and chill fill $self$'s eyes as they step back and shake their head: \"$target$, I never thought you'd try to coerce me like this... I'm not going along with it.\"",
+                "com_interaction_demand_obey_Refuse_Like_2": "$self$ frowns and looks away, voice quiet yet firm: \"Don't order me around like that... I barely recognize you right now, and I'm not obeying you.\"",
+                "com_interaction_demand_obey_Refuse_Like_3": "$self$ draws a steady breath and refuses coldly: \"No matter how close we are, you have no right to force me.\"",
+                "com_interaction_demand_obey_Refuse_1": "$self$ meets $target$'s glare without yielding an inch: \"Back off! Who the hell do you think you are, ordering me around?\"",
+                "com_interaction_demand_obey_Refuse_2": "$self$ turns away in open disgust, voice cutting and absolute: \"Keep dreaming! I will never obey you!\"",
+                "com_interaction_demand_obey_Refuse_3": "$self$ lets out a sharp, furious scoff: \"Drop the act, $target$—I'm not doing a damn thing you say!\""
+            }
+        }
+    }
+}

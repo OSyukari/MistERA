@@ -1,0 +1,389 @@
+{
+    "_doc": "Unlocked PMS care dialogue option ('照料'). Appears when the current talk target has symptomatic PMS (requireSymptomaticPMS: true) and the player has noticed the hint during a talk today (daily kojo variable pms_hint_noticed >= 1). Branches responses and effects by SocialEncounter traits (shutin/individual vs group/default), analgesic inventory availability, and daily stay count (pms_care_stay_count).",
+    "Events": {
+        "list": [
+            {
+                "ID": "Opt_PMSCare",
+                "allowDuplicate": false,
+                "trigger": "OnDialogue_Options",
+                "UISpec": { "displayMode": "AVG" },
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] },
+                        { "parameters": [ "isPlayer" ] }
+                    ]
+                },
+                "TargetValidators": [
+                    {
+                        "refkeys": [ "target" ],
+                        "baseScope": "CurrentTarget",
+                        "chara_conditions": [
+                            { "parameters": [ "exists" ] },
+                            { "parameters": [ "excludePlayer" ] },
+                            { "parameters": [ "isConscious" ] },
+                            { "requireSymptomaticPMS": true },
+                            {
+                                "relationshipTargetKey": "self",
+                                "requireKojoVariable": {
+                                    "isDailyVariable": true,
+                                    "variableID": "pms_hint_noticed",
+                                    "operand": "gte",
+                                    "value": 1
+                                }
+                            }
+                        ],
+                        "minTargetCount": 1
+                    }
+                ],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "_open",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Open", "kojo_open" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_menu" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "care_menu",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "question": "Opt_PMSCare_question",
+                        "options": [
+                            {
+                                "option": "Opt_PMSCare_reassure",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_reassure" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_PMSCare_offer",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_offer" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_PMSCare_care",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_care" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_PMSCare_stay",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_stay" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_PMSCare_leave",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Leave", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_reassure",
+                        "options": [
+                            {
+                                "option": "_reassure_solitary",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "5" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "2" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "120", "-1", "-1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Reassure_Solitary", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_reassure_social",
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "8" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "4" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Reassure_Social", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_offer",
+                        "_comment": "Consume 1 analgesic from player inventory if available; TransferItemByKey [self, self, ...] routes to Recycler and returns false without side effects if player lacks the item.",
+                        "options": [
+                            {
+                                "option": "_has_analgesic",
+                                "Results": [
+                                    { "Type": "TransferItemByKey", "arguments": [ "self", "self", "consumable_medicine_analgesic", "1", "true" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "do_offer_analgesic" ] }
+                                ]
+                            },
+                            {
+                                "option": "_no_analgesic",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "do_offer_warmdrink" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "do_offer_analgesic",
+                        "options": [
+                            {
+                                "option": "_analgesic_solitary",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_analgesic", "80", "-1", "-1" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "18" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "8" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Offer_Analgesic_Solitary", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_analgesic_social",
+                                "Results": [
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_analgesic", "80", "-1", "-1" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "15" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "7" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Offer_Analgesic_Social", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "do_offer_warmdrink",
+                        "options": [
+                            {
+                                "option": "_warmdrink_solitary",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "12" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "5" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Offer_WarmDrink_Solitary", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_warmdrink_social",
+                                "Results": [
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "10" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "4" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Offer_WarmDrink_Social", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_care",
+                        "options": [
+                            {
+                                "option": "_care_solitary",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "10" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "6" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Attentive_Solitary", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_care_social",
+                                "Results": [
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "10" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "6" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Attentive_Social", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_stay",
+                        "options": [
+                            {
+                                "option": "_stay_solitary_intimate",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] },
+                                        { "parameters": [ "hasRelationshipWith", "self", "relationship_couple", "relationship_marriage" ] },
+                                        {
+                                            "relationshipTargetKey": "self",
+                                            "requireKojoVariable": {
+                                                "isDailyVariable": true,
+                                                "variableID": "pms_care_stay_count",
+                                                "operand": "lt",
+                                                "value": 3
+                                            }
+                                        }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "true", "pms_care_stay_count", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "10" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "5" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Stay_Solitary_Intimate", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_stay_solitary_first",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] },
+                                        {
+                                            "relationshipTargetKey": "self",
+                                            "requireKojoVariable": {
+                                                "isDailyVariable": true,
+                                                "variableID": "pms_care_stay_count",
+                                                "operand": "eq",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "true", "pms_care_stay_count", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "6" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "3" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "120", "-1", "-1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Stay_Solitary_First", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_stay_solitary_overstay",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "requireTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] },
+                                        {
+                                            "relationshipTargetKey": "self",
+                                            "requireKojoVariable": {
+                                                "isDailyVariable": true,
+                                                "variableID": "pms_care_stay_count",
+                                                "operand": "gte",
+                                                "value": 1
+                                            }
+                                        }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "true", "pms_care_stay_count", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "20" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "-240", "-1", "-1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Stay_Solitary_Overstay", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_stay_social_welcome",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "excludeTraits": [ "trait_SocialEncounter_shutin", "trait_SocialEncounter_individual" ] },
+                                        {
+                                            "relationshipTargetKey": "self",
+                                            "requireKojoVariable": {
+                                                "isDailyVariable": true,
+                                                "variableID": "pms_care_stay_count",
+                                                "operand": "lt",
+                                                "value": 3
+                                            }
+                                        }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "true", "pms_care_stay_count", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "10" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "5" ] },
+                                    { "Type": "AddStatus", "arguments": [ "target", "chara_status_pms_soothed", "240", "-1", "-1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Stay_Social_Welcome", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_stay_enough",
+                                "Results": [
+                                    { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "true", "pms_care_stay_count", "1" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "PMS_Care_Stay_Enough", "kojo_result" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "care_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "care_done",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Opt_PMSCare_done",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": [] }
+                        ],
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Opt_PMSCare": "照料",
+                "Opt_PMSCare_question": "$kojo_open$\n要怎样照料$target.name$？",
+                "Opt_PMSCare_reassure": "轻声安抚",
+                "Opt_PMSCare_offer": "递上止痛药 / 热饮",
+                "Opt_PMSCare_care": "细心照料",
+                "Opt_PMSCare_stay": "陪在身边",
+                "Opt_PMSCare_leave": "离开",
+                "Opt_PMSCare_done": "$kojo_result$"
+            },
+            "en-us": {
+                "Opt_PMSCare": "Care For",
+                "Opt_PMSCare_question": "$kojo_open$\nHow would you like to care for $target.name$?",
+                "Opt_PMSCare_reassure": "Gently reassure",
+                "Opt_PMSCare_offer": "Offer painkiller / warm drink",
+                "Opt_PMSCare_care": "Care attentively",
+                "Opt_PMSCare_stay": "Stay by her side",
+                "Opt_PMSCare_leave": "Leave",
+                "Opt_PMSCare_done": "$kojo_result$"
+            }
+        }
+    }
+}

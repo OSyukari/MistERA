@@ -1,0 +1,83 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_topic_excited",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "分享方（话题拥有者）｜对方兴致勃勃回应（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_excited_Owner_Success_1",
+                                "com_interaction_talk_topic_excited_Owner_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "分享方（话题拥有者）｜对方反应平淡（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_excited_Owner_Fail_1",
+                                "com_interaction_talk_topic_excited_Owner_Fail_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾听方｜被对方的热情感染（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_excited_Listener_Success_1",
+                                "com_interaction_talk_topic_excited_Listener_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾听方｜没太跟上兴奋点（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_excited_Listener_Fail_1",
+                                "com_interaction_talk_topic_excited_Listener_Fail_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_talk_topic_excited_Owner_Success_1": "「真的太爽了！当时我整个人都激动得不行！」",
+                "com_interaction_talk_topic_excited_Owner_Success_2": "「你也觉得很厉害对吧！下次有机会一定得再试一次！」",
+                "com_interaction_talk_topic_excited_Owner_Fail_1": "「欸，反应这么冷淡吗……明明超精彩的说。」",
+                "com_interaction_talk_topic_excited_Owner_Fail_2": "「好吧好吧，看来只有我一个人这么兴奋……」",
+                "com_interaction_talk_topic_excited_Listener_Success_1": "「听你这么一说，连我都跟着兴奋起来了！」",
+                "com_interaction_talk_topic_excited_Listener_Success_2": "「哇，听起来也太精彩了吧，快再多讲讲细节！」",
+                "com_interaction_talk_topic_excited_Listener_Fail_1": "「哦、哦，听起来挺不错的……大概？」",
+                "com_interaction_talk_topic_excited_Listener_Fail_2": "「你语速太快啦，我有点没跟上重点……」"
+            },
+            "en-us": {
+                "com_interaction_talk_topic_excited_Owner_Success_1": "\"It was such a rush! I could barely sit still when it happened!\"",
+                "com_interaction_talk_topic_excited_Owner_Success_2": "\"Awesome, right?! I can't wait to do that again!\"",
+                "com_interaction_talk_topic_excited_Owner_Fail_1": "\"Aww, that's all? Come on, it was way cooler in person!\"",
+                "com_interaction_talk_topic_excited_Owner_Fail_2": "\"Okay, okay, guess I'm the only one hyped about it...\"",
+                "com_interaction_talk_topic_excited_Listener_Success_1": "\"You're getting me pumped just hearing about it!\"",
+                "com_interaction_talk_topic_excited_Listener_Success_2": "\"Whoa, that sounds amazing—tell me the rest!\"",
+                "com_interaction_talk_topic_excited_Listener_Fail_1": "\"Oh, nice... sounds pretty neat, I guess?\"",
+                "com_interaction_talk_topic_excited_Listener_Fail_2": "\"Slow down a bit, I kind of lost track of what happened.\""
+            }
+        }
+    }
+}

@@ -57,6 +57,156 @@ public static class EventUtility
     {
         "relationship_couple", "relationship_marriage", "relationship_fwb", "relationship_slave"
     };
+
+    static readonly string[] AuthorityOverRelationshipTypeIDs = new[]
+    {
+        "relationship_parent:A",
+        "relationship_stepparent:A",
+        "relationship_family_guardian:A",
+        "relationship_slave:A",
+        "relationship_servant:A",
+        "relationship_subordinate:A",
+        "relationship_prisoner:A",
+        "relationship_mentor:A",
+        "relationship_ba_teacher_student:A",
+        "relationship_erav_filmstudio_director_actor:A",
+        "relationship_bully:A"
+    };
+
+    static readonly string[] CompromisingRecordTokens = new[]
+    {
+        "sex", "nsfw", "touch", "undress", "shower", "naked",
+        "com_sex_", "com_touch_", "com_furniture_takeShower", "com_furniture_changeOutfit"
+    };
+
+    static bool IsCompromisingRecordToken(string value)
+    {
+        if (string.IsNullOrEmpty(value)) return false;
+        for (int i = 0; i < CompromisingRecordTokens.Length; i++)
+        {
+            if (value.IndexOf(CompromisingRecordTokens[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+        }
+        return false;
+    }
+
+    static bool RecordingFeaturesTarget(KojoRecording rec, Character_Trainable target)
+    {
+        if (rec == null || target == null || rec.ActorSettings == null) return false;
+        for (int i = 0; i < rec.ActorSettings.Count; i++)
+        {
+            var actor = rec.ActorSettings[i];
+            if (actor == null) continue;
+            if ((!string.IsNullOrEmpty(target.BaseID) && actor.baseID == target.BaseID)
+                || (actor.refID != -1 && actor.refID == target.RefID))
+                return true;
+        }
+        return false;
+    }
+
+    static bool RecordingHasCompromisingContent(KojoRecording rec)
+    {
+        if (rec == null || rec.collect == null) return false;
+        var coms = scr_System_Serializer.current?.MasterList?.COMs;
+        foreach (var kvp in rec.collect)
+        {
+            var mc = kvp.Value;
+            if (mc == null || mc.apRecords == null) continue;
+            for (int i = 0; i < mc.apRecords.Count; i++)
+            {
+                var ap = mc.apRecords[i];
+                if (ap == null) continue;
+                if (IsCompromisingRecordToken(ap.targetCOMID)) return true;
+                if (ap.extraCOMTags != null)
+                {
+                    for (int t = 0; t < ap.extraCOMTags.Count; t++)
+                        if (IsCompromisingRecordToken(ap.extraCOMTags[t])) return true;
+                }
+                if (coms != null && !string.IsNullOrEmpty(ap.targetCOMID))
+                {
+                    var comDef = coms.GetByID(ap.targetCOMID);
+                    if (comDef?.comTags != null)
+                    {
+                        for (int t = 0; t < comDef.comTags.Count; t++)
+                            if (IsCompromisingRecordToken(comDef.comTags[t])) return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    static bool InventoryHasCompromisingRecording(Inventory inv, Character_Trainable target)
+    {
+        if (inv == null || inv.Contents == null || target == null) return false;
+        for (int i = 0; i < inv.Contents.Count; i++)
+        {
+            var item = inv.Contents[i];
+            if (item == null || item.markForDelete || item.Count < 1) continue;
+            var recComp = item.Comp_Records;
+            if (recComp == null || recComp.Records == null) continue;
+            if (RecordingFeaturesTarget(recComp.Records, target) && RecordingHasCompromisingContent(recComp.Records))
+                return true;
+        }
+        return false;
+    }
+
+    static bool HasCompromisingRecordingOf(Character_Trainable holder, Character_Trainable target)
+    {
+        if (holder == null || target == null) return false;
+        var homeInv = holder.FactionManager?.Faction_Home?.Inventory;
+        var partyInv = holder.FactionManager?.CurrentActiveParty?.Inventory;
+        var selfInv = holder.Inventory;
+
+        if (InventoryHasCompromisingRecording(homeInv, target)) return true;
+        if (partyInv != null && !ReferenceEquals(partyInv, homeInv) && InventoryHasCompromisingRecording(partyInv, target)) return true;
+        if (selfInv != null && !ReferenceEquals(selfInv, homeInv) && !ReferenceEquals(selfInv, partyInv) && InventoryHasCompromisingRecording(selfInv, target)) return true;
+        return false;
+    }
+
+    static bool HasWeaponEquippedOrCarried(Character_Trainable actor)
+    {
+        if (actor == null) return false;
+        if (actor.Inventory?.Contents != null)
+        {
+            for (int i = 0; i < actor.Inventory.Contents.Count; i++)
+            {
+                var item = actor.Inventory.Contents[i];
+                if (item != null && !item.markForDelete && item.Count > 0 && item.Comp_Weapon != null)
+                    return true;
+            }
+        }
+        var equipped = scr_System_CampaignManager.current?.GetAllEquippedItemsFrom(actor);
+        if (equipped != null)
+        {
+            for (int i = 0; i < equipped.Count; i++)
+            {
+                var item = equipped[i];
+                if (item != null && !item.markForDelete && item.Comp_Weapon != null)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    static bool HasPhysicalAdvantageOver(Character_Trainable coercer, Character_Trainable target)
+    {
+        if (coercer == null || target == null) return false;
+        if (target.isRestrained) return true;
+        if (target.Stats?.Stamina != null && target.Stats.Stamina.ValuePercentile < 0.35f) return true;
+        if (target.Stats?.HP != null && target.Stats.HP.ValuePercentile < 0.5f) return true;
+        if (HasWeaponEquippedOrCarried(coercer)) return true;
+
+        float coercerStr = coercer.Stats?.Strength != null ? coercer.Stats.Strength.FinalValue() : 0f;
+        float targetStr = target.Stats?.Strength != null ? target.Stats.Strength.FinalValue() : 0f;
+        if (coercerStr > targetStr) return true;
+
+        int coercerMelee = coercer.GetSkillLevel("skill_melee");
+        int targetMelee = target.GetSkillLevel("skill_melee");
+        if (coercerMelee > targetMelee) return true;
+
+        return false;
+    }
     /// <summary>
     /// This function does not automatically register and start this event in handler
     /// </summary>
@@ -435,6 +585,9 @@ public static class EventUtility
         var parts = new List<string>();
         if (cond.parameters.Count > 0) parts.Add(String.Join(" ", cond.parameters));
         if (cond.charaReq != null) parts.Add("charaReq");
+        if (cond.requireTraits != null && cond.requireTraits.Count > 0) parts.Add("requireTraits");
+        if (cond.excludeTraits != null && cond.excludeTraits.Count > 0) parts.Add("excludeTraits");
+        if (cond.requireSymptomaticPMS) parts.Add("requireSymptomaticPMS");
         if (cond.selfRelationshipRequirement != null) parts.Add("selfRelationshipRequirement");
         if (cond.requireKojoVariable != null) parts.Add($"requireKojoVariable {cond.requireKojoVariable.variableID}");
         if (cond.requireFactionDebt != null) parts.Add("requireFactionDebt");
@@ -570,13 +723,47 @@ public static class EventUtility
         return true;
     }
 
+    static bool IsRoomQuietOneOnOne(Room_Instance room)
+    {
+        if (room == null) return false;
+        var occupants = room.RoomChara;
+        int awakeNoticing = 0;
+        for (int i = 0; i < occupants.Count; i++)
+        {
+            var occ = occupants[i];
+            if (occ == null || occ.isTimeStopped) continue;
+            if (room.OccupantCanNotice(i))
+            {
+                awakeNoticing++;
+                if (awakeNoticing > 2) return false;
+            }
+        }
+        return true;
+    }
+
     public static bool isValid(Event.RoomCondition r, Character_Trainable c)
     {
-        if (r.parameters.Count < 1) return true;
+        bool hasBoolChecks = r.isPlayerPrivateRoom || r.isSelfRoomOwner || r.notSelfRoomOwner || r.isQuietOneOnOne;
+        if (!hasBoolChecks && r.parameters.Count < 1) return true;
         else if (c == null) return false;
 
         var room = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID);
         if (room == null) return false;
+
+        if (hasBoolChecks)
+        {
+            var faction = room.FactionOwner as Manageable;
+            if (r.isPlayerPrivateRoom && (!room.isRoomPrivate || faction == null || !faction.IsRoomOwner(room.RefID, 0)))
+                return false;
+            if (r.isSelfRoomOwner && (faction == null || !faction.IsRoomOwner(room.RefID, c.RefID)))
+                return false;
+            if (r.notSelfRoomOwner && faction != null && faction.IsRoomOwner(room.RefID, c.RefID))
+                return false;
+            if (r.isQuietOneOnOne && !IsRoomQuietOneOnOne(room))
+                return false;
+        }
+
+        if (r.parameters.Count < 1) return true;
 
         switch (r.parameters[0])
         {
@@ -651,6 +838,34 @@ public static class EventUtility
             if (!CharaReqUtility.Validate(r.charaReq, ref reqTooltip, c, out var reqHardlock)) return false;
         }
 
+        if (r.requireTraits != null && r.requireTraits.Count > 0)
+        {
+            if (c?.Stats == null) return false;
+            bool matched = false;
+            for (int i = 0; i < r.requireTraits.Count; i++)
+            {
+                if (c.Stats.HasTrait(r.requireTraits[i])) { matched = true; break; }
+            }
+            if (!matched) return false;
+        }
+
+        if (r.excludeTraits != null && r.excludeTraits.Count > 0)
+        {
+            if (c == null) return false;
+            if (c.Stats != null)
+            {
+                for (int i = 0; i < r.excludeTraits.Count; i++)
+                {
+                    if (c.Stats.HasTrait(r.excludeTraits[i])) return false;
+                }
+            }
+        }
+
+        if (r.requireSymptomaticPMS)
+        {
+            if (c?.Stats == null || !c.Stats.HasSymptomaticPMS()) return false;
+        }
+
         if (r.parameters.Count < 1) return true;
         else if (r.parameters[0] == "isSilent")
             return ev != null && (r.parameters.Count < 2 ? ev.silent
@@ -694,6 +909,11 @@ public static class EventUtility
             case "isPlayer":
                 //if (debug) Debug.Log($"excludePlayer {c.FirstName} {scr_System_CampaignManager.current.Player == c}");
                 return scr_System_CampaignManager.current.Player == c;
+            case "isPlayerPartyMember":
+            {
+                bool expected = r.parameters.Count < 2 || !bool.TryParse(r.parameters[1], out var exp) || exp;
+                return scr_System_CampaignManager.current.isPlayerPartyMember(c.RefID) == expected;
+            }
             case "hasCampaignRole":
                 return r.parameters.Count >= 2 && CampaignRoles.Has(c, r.parameters[1]);
             case "isActorBaseID":
@@ -1180,6 +1400,100 @@ public static class EventUtility
                 var st = c.Stats?.FindStatusEXByExactID(r.parameters[1]);
                 return st != null && st.Severity >= minVal;
             }
+            case "statusEXLte":
+            {
+                if (r.parameters.Count < 3 || string.IsNullOrEmpty(r.parameters[1])) return false;
+                if (!float.TryParse(r.parameters[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float maxVal)) return false;
+                var st = c.Stats?.FindStatusEXByExactID(r.parameters[1]);
+                return st != null && st.Severity <= maxVal;
+            }
+            case "isQuietOneOnOne":
+            {
+                bool expected = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                return IsRoomQuietOneOnOne(room) == expected;
+            }
+            case "isHostileAttitude":
+            {
+                bool expected = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                return (c.Relationships != null && c.Relationships.IsHostileAttitude()) == expected;
+            }
+            case "isNegativeAttitude":
+            {
+                bool expected = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                return (c.Relationships != null && c.Relationships.IsNegativeAttitude()) == expected;
+            }
+            case "isAfraidAttitude":
+            {
+                bool expected = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                string attId = c.Relationships?.GetCurrentAttitude()?.ID;
+                bool isAfraid = attId == "character_attitude_afraid" || attId == "character_attitude_terrified";
+                return isAfraid == expected;
+            }
+            case "hasCompromisingRecording":
+            {
+                if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var recHolders)
+                    || recHolders == null || recHolders.Count == 0 || recHolders[0] == null)
+                    return false;
+                return HasCompromisingRecordingOf(recHolders[0], c);
+            }
+            case "hasPhysicalAdvantage":
+            {
+                if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var physCoercers)
+                    || physCoercers == null || physCoercers.Count == 0 || physCoercers[0] == null)
+                    return false;
+                return HasPhysicalAdvantageOver(physCoercers[0], c);
+            }
+            case "hasAuthorityOver":
+            {
+                if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var authHolders)
+                    || authHolders == null || authHolders.Count == 0 || authHolders[0] == null || authHolders[0] == c)
+                    return false;
+                return authHolders[0].Relationships?.PeekRelationshipWith(c)?.HasRelationshipType(AuthorityOverRelationshipTypeIDs) == true;
+            }
+            case "hasDebtOrSecretLeverage":
+            {
+                if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var levHolders)
+                    || levHolders == null || levHolders.Count == 0 || levHolders[0] == null || levHolders[0] == c)
+                    return false;
+                var levRel = c.Relationships?.PeekRelationshipWith(levHolders[0]);
+                if (levRel == null) return false;
+                var levMgr = levRel.Manager ?? c.Relationships;
+                return levMgr != null
+                    && (levMgr.GetKojoVariable(false, levRel, "owed_debt") > 0
+                        || levMgr.GetKojoVariable(false, levRel, "known_secret") > 0);
+            }
+            case "cookedMealTogether":
+            {
+                if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var cookPartners)
+                    || cookPartners == null || cookPartners.Count == 0 || cookPartners[0] == null || cookPartners[0] == c)
+                    return false;
+                var fac = c.CurrentRoom?.FactionOwner as Manageable;
+                if (fac?.MealManager == null || scr_System_Time.current == null) return false;
+                int hour = scr_System_Time.current.getCurrentTime().Hour;
+                return fac.MealManager.CookedTogetherAtHour(hour, c.RefID, cookPartners[0].RefID);
+            }
+            case "relScoreGte":
+            {
+                if (r.parameters.Count < 4) return false;
+                if (!TryResolveExecTargets(ev, r.parameters[1], out var relTargets) || relTargets == null || relTargets.Count == 0 || relTargets[0] == null)
+                    return false;
+                if (!Enum.TryParse<RelationshipScoreType>(r.parameters[2], out var scoreType) || scoreType == RelationshipScoreType.None)
+                    return false;
+                if (!float.TryParse(r.parameters[3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float minVal))
+                    return false;
+                var rel = c.Relationships?.PeekRelationshipWith(relTargets[0]);
+                if (rel == null) return minVal <= 0f;
+                float cur = scoreType switch
+                {
+                    RelationshipScoreType.Goodwill => rel.Goodwill,
+                    RelationshipScoreType.Badwill => rel.Badwill,
+                    RelationshipScoreType.Trust => rel.Trust,
+                    RelationshipScoreType.Fear => rel.Fear,
+                    RelationshipScoreType.Desire => rel.Desire,
+                    _ => 0f
+                };
+                return cur >= minVal;
+            }
             case "isHighLust":
             {
                 bool want = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
@@ -1414,12 +1728,26 @@ public static class EventUtility
                     if (self == null) return false;
                     room = scr_System_CampaignManager.current.GetCharaRoomInstance(self.RefID);
                     charaRefs = room == null ? new List<Character_Trainable>() : scr_System_CampaignManager.current.CharaInRoom(room.RefID);
+                    bool explicitlyTargetsPlayer = false;
+                    if (scope.chara_conditions != null)
+                    {
+                        for (int ci = 0; ci < scope.chara_conditions.Count; ci++)
+                        {
+                            var cond = scope.chara_conditions[ci];
+                            if (cond?.parameters != null && cond.parameters.Count > 0 && cond.parameters[0] == "isPlayer")
+                            {
+                                explicitlyTargetsPlayer = true;
+                                break;
+                            }
+                        }
+                    }
                     foreach (var chara in Ordered(charaRefs))
                     {
                         if (Full()) break;
                         if (chara == self) continue;
-                        // came along with self: teammates or the carried (TravelsTogether - both mechanisms)
-                        if (scr_System_CampaignManager.current.TravelsTogether(self, chara)) continue;
+                        // came along with self: teammates or the carried (TravelsTogether - both mechanisms),
+                        // unless the scope explicitly targets the player (e.g. a party follower reacting to entering the player's room).
+                        if (!explicitlyTargetsPlayer && scr_System_CampaignManager.current.TravelsTogether(self, chara)) continue;
                         if (!MapUtility.CanSee(self, chara)) continue;   // behind a stall's door (room divider)
                         bool isvalid = true;
                         foreach (var cond in scope.chara_conditions) if (!isValid(cond, ev, chara)) isvalid = false;
@@ -6667,6 +6995,311 @@ public static class EventUtility
                 };
                 return true;
             }
+            case Event.EventEntry.ExecutionType.RemoveFromPlayerParty:
+            {
+                var party = scr_System_CampaignManager.current?.party;
+                if (party == null) return false;
+                string scopeKey = exec.arguments != null && exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0])
+                    ? exec.arguments[0] : "self";
+                if (!TryResolveExecTargets(owner, scopeKey, out var partyTargets) || partyTargets == null || partyTargets.Count == 0)
+                    return false;
+                bool removedAny = false;
+                for (int i = 0; i < partyTargets.Count; i++)
+                {
+                    var t = partyTargets[i];
+                    if (t != null && party.HasMember(t.RefID))
+                    {
+                        party.RemoveFromParty(t);
+                        removedAny = true;
+                    }
+                }
+                return removedAny;
+            }
+            case Event.EventEntry.ExecutionType.SetPartyLeaveSnooze:
+            {
+                string scopeKey = exec.arguments != null && exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0])
+                    ? exec.arguments[0] : "self";
+                int minutes = 45;
+                if (exec.arguments != null && exec.arguments.Count >= 2
+                    && int.TryParse(exec.arguments[1], out var parsedMin) && parsedMin > 0)
+                    minutes = parsedMin;
+                if (!TryResolveExecTargets(owner, scopeKey, out var snoozeTargets) || snoozeTargets == null || snoozeTargets.Count == 0)
+                    return false;
+                int hours = minutes / 60;
+                int mins = minutes % 60;
+                for (int i = 0; i < snoozeTargets.Count; i++)
+                {
+                    snoozeTargets[i]?.Relationships?.BehaviorCooldown("party_leave_snooze", hours, mins);
+                }
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.SetDeepTalkAtmosphere:
+            {
+                string targetKey = exec.arguments != null && exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0])
+                    ? exec.arguments[0] : "target";
+                string otherKey = exec.arguments != null && exec.arguments.Count >= 2 && !string.IsNullOrEmpty(exec.arguments[1])
+                    ? exec.arguments[1] : "self";
+                int minutes = RelationshipManager.DeepTalkAtmosphereDefaultMinutes;
+                if (exec.arguments != null && exec.arguments.Count >= 3
+                    && int.TryParse(exec.arguments[2], out var parsedMin) && parsedMin > 0)
+                    minutes = parsedMin;
+                if (!TryResolveExecTargets(owner, targetKey, out var dtTargets) || dtTargets == null || dtTargets.Count == 0)
+                    return false;
+                if (!TryResolveExecTargets(owner, otherKey, out var dtOthers) || dtOthers == null || dtOthers.Count == 0 || dtOthers[0] == null)
+                    return false;
+                var other = dtOthers[0];
+                for (int i = 0; i < dtTargets.Count; i++)
+                {
+                    dtTargets[i]?.Relationships?.SetDeepTalkAtmosphere(other, minutes);
+                }
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.SetIntimidatedPressure:
+            {
+                string targetKey = exec.arguments != null && exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0])
+                    ? exec.arguments[0] : "target";
+                string otherKey = exec.arguments != null && exec.arguments.Count >= 2 && !string.IsNullOrEmpty(exec.arguments[1])
+                    ? exec.arguments[1] : "self";
+                int minutes = RelationshipManager.IntimidatedPressureDefaultMinutes;
+                if (exec.arguments != null && exec.arguments.Count >= 3
+                    && int.TryParse(exec.arguments[2], out var parsedMin) && parsedMin > 0)
+                    minutes = parsedMin;
+                if (!TryResolveExecTargets(owner, targetKey, out var ipTargets) || ipTargets == null || ipTargets.Count == 0)
+                    return false;
+                if (!TryResolveExecTargets(owner, otherKey, out var ipOthers) || ipOthers == null || ipOthers.Count == 0 || ipOthers[0] == null)
+                    return false;
+                var other = ipOthers[0];
+                for (int i = 0; i < ipTargets.Count; i++)
+                {
+                    ipTargets[i]?.Relationships?.SetIntimidatedPressure(other, minutes);
+                }
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.ForceRefreshAttitude:
+            {
+                string targetKey = exec.arguments != null && exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0])
+                    ? exec.arguments[0] : "target";
+                if (!TryResolveExecTargets(owner, targetKey, out var attTargets) || attTargets == null || attTargets.Count == 0)
+                    return false;
+                for (int i = 0; i < attTargets.Count; i++)
+                {
+                    attTargets[i]?.Relationships?.SelectAttitude(false);
+                }
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.AddMoodletMemory:
+            {
+                if (exec.arguments == null || exec.arguments.Count < 5) return false;
+                if (!TryResolveExecTargets(owner, exec.arguments[0], out var memTargets) || memTargets == null || memTargets.Count == 0)
+                    return false;
+                if (!TryResolveExecTargets(owner, exec.arguments[1], out var memOthers) || memOthers == null || memOthers.Count == 0 || memOthers[0] == null)
+                    return false;
+                if (!float.TryParse(exec.arguments[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float moodDelta))
+                    return false;
+                if (!float.TryParse(exec.arguments[3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float stressDelta))
+                    return false;
+                string descKey = exec.arguments[4];
+                var other = memOthers[0];
+                for (int i = 0; i < memTargets.Count; i++)
+                {
+                    var t = memTargets[i];
+                    if (t == null || t.Memory == null) continue;
+                    string desc = LocalizeDictionary.QueryThenParse(descKey)
+                        .Replace("$target$", other.CallName)
+                        .Replace("$self$", t.CallName);
+                    var mem = new MemInstance(
+                        new List<int> { other.RefID },
+                        new List<string>(),
+                        "", -1, other.RefID, false,
+                        moodDelta < 0 || stressDelta < 0 ? Memory_Response.Refuse : Memory_Response.Accept,
+                        Memory_Attitude.Neutral, desc);
+                    mem.AddMoodletScore(moodDelta, stressDelta, 0f);
+                    t.Memory.AddEntry(mem, new List<string> { "forbidMerge" });
+                }
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.PopulateGiftOptions:
+            {
+                if (exec.arguments == null || exec.arguments.Count < 1 || string.IsNullOrEmpty(exec.arguments[0])) return false;
+                string storeKey = exec.arguments[0];
+                string selectedItemKey = exec.arguments.Count >= 2 && !string.IsNullOrEmpty(exec.arguments[1])
+                    ? exec.arguments[1] : "giftItemID";
+                int maxCount = 6;
+                if (exec.arguments.Count >= 3 && int.TryParse(exec.arguments[2], out var parsedMax) && parsedMax > 0)
+                    maxCount = parsedMax;
+
+                var options = new List<Event.EventEntry.Options>();
+                owner.StoredOptions[storeKey] = options;
+
+                var giver = owner.Self ?? scr_System_CampaignManager.current?.Player;
+                if (giver == null) return true;
+
+                var invs = CollectPlayerGiftInventories(giver);
+                var countsByID = new Dictionary<string, int>();
+                var orderedIDs = new List<string>();
+                for (int invIdx = 0; invIdx < invs.Count; invIdx++)
+                {
+                    var contents = invs[invIdx]?.Contents;
+                    if (contents == null) continue;
+                    for (int i = 0; i < contents.Count; i++)
+                    {
+                        var inst = contents[i];
+                        if (inst == null || inst.markForDelete || inst.Count < 1 || string.IsNullOrEmpty(inst.BaseID)) continue;
+                        var baseItem = inst.Base;
+                        if (!IsGiftableItem(baseItem)) continue;
+                        if (countsByID.ContainsKey(inst.BaseID))
+                        {
+                            countsByID[inst.BaseID] += inst.Count;
+                        }
+                        else
+                        {
+                            countsByID[inst.BaseID] = inst.Count;
+                            orderedIDs.Add(inst.BaseID);
+                        }
+                    }
+                }
+
+                var itemsIndex = scr_System_Serializer.current?.MasterList?.Items;
+                int added = 0;
+                for (int i = 0; i < orderedIDs.Count && added < maxCount; i++)
+                {
+                    string itemID = orderedIDs[i];
+                    var baseItem = itemsIndex?.GetByID(itemID);
+                    if (baseItem == null) continue;
+                    int count = countsByID[itemID];
+                    string displayName = baseItem.DisplayName;
+                    string capturedID = itemID;
+                    string capturedName = displayName;
+                    options.Add(new Event.EventEntry.Options()
+                    {
+                        option = $"{displayName} (x{count})",
+                        onSelect = ev =>
+                        {
+                            ev.AppendStrings[selectedItemKey] = new List<string> { capturedID };
+                            ev.AppendStrings["giftItemName"] = new List<string> { capturedName };
+                        }
+                    });
+                    added++;
+                }
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.GiveGiftItem:
+            {
+                string giverKey = exec.arguments != null && exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0])
+                    ? exec.arguments[0] : "self";
+                string targetKey = exec.arguments != null && exec.arguments.Count >= 2 && !string.IsNullOrEmpty(exec.arguments[1])
+                    ? exec.arguments[1] : "target";
+                string selectedItemKey = exec.arguments != null && exec.arguments.Count >= 3 && !string.IsNullOrEmpty(exec.arguments[2])
+                    ? exec.arguments[2] : "giftItemID";
+
+                if (!TryResolveExecTargets(owner, giverKey, out var givers) || givers == null || givers.Count == 0 || givers[0] == null)
+                    return false;
+                if (!TryResolveExecTargets(owner, targetKey, out var giftTargets) || giftTargets == null || giftTargets.Count == 0 || giftTargets[0] == null)
+                    return false;
+                var giver = givers[0];
+                var target = giftTargets[0];
+
+                string itemID = GetFirstAppendString(owner, selectedItemKey);
+                if (string.IsNullOrEmpty(itemID)) return false;
+
+                var baseItem = scr_System_Serializer.current?.MasterList?.Items?.GetByID(itemID);
+                if (!IsGiftableItem(baseItem)) return false;
+
+                var invs = CollectPlayerGiftInventories(giver);
+                FactionInventory sourceInv = null;
+                var reqEntry = new ItemEntry(itemID, "", 1, false);
+                for (int i = 0; i < invs.Count; i++)
+                {
+                    if (invs[i] != null && invs[i].HasRequiredItems(reqEntry, 1))
+                    {
+                        sourceInv = invs[i];
+                        break;
+                    }
+                }
+                if (sourceInv == null) return false;
+
+                var removed = sourceInv.RemoveItem(itemID, 1);
+                if (removed == null || removed.Count == 0) return false;
+                var recycler = scr_System_CampaignManager.current?.Recycler;
+                if (recycler != null) recycler.AddItem(removed);
+
+                int pref = target.Template != null ? target.Template.EvaluateItemPreference(baseItem) : 0;
+                string reactionKey;
+                float goodwillDelta = 0f, trustDelta = 0f, badwillDelta = 0f;
+                float moodDelta = 0f, stressDelta = 0f;
+                string memLocKey;
+
+                if (pref >= 2)
+                {
+                    reactionKey = "Gift_Loved";
+                    goodwillDelta = 15f;
+                    trustDelta = 6f;
+                    moodDelta = 2f;
+                    stressDelta = 1f;
+                    memLocKey = "mem_gift_loved";
+                }
+                else if (pref == 1)
+                {
+                    reactionKey = "Gift_Liked";
+                    goodwillDelta = 8f;
+                    trustDelta = 3f;
+                    moodDelta = 1f;
+                    stressDelta = 1f;
+                    memLocKey = "mem_gift_liked";
+                }
+                else if (pref < 0)
+                {
+                    reactionKey = "Gift_Disliked";
+                    goodwillDelta = -2f;
+                    badwillDelta = 3f;
+                    moodDelta = -1f;
+                    stressDelta = 0f;
+                    memLocKey = "mem_gift_disliked";
+                }
+                else
+                {
+                    reactionKey = "Gift_Neutral";
+                    goodwillDelta = 3f;
+                    trustDelta = 1f;
+                    moodDelta = 1f;
+                    stressDelta = 0f;
+                    memLocKey = "mem_gift_neutral";
+                }
+
+                owner.AppendStrings["giftReactionKey"] = new List<string> { reactionKey };
+                owner.AppendStrings["giftItemName"] = new List<string> { baseItem.DisplayName };
+
+                if (target.Relationships != null)
+                {
+                    if (goodwillDelta != 0f)
+                        target.Relationships.IncreaseRelationshipWith(giver.RefID, RelationshipScoreType.Goodwill, goodwillDelta, owner.message.exp, silent: false);
+                    if (trustDelta != 0f)
+                        target.Relationships.IncreaseRelationshipWith(giver.RefID, RelationshipScoreType.Trust, trustDelta, owner.message.exp, silent: false);
+                    if (badwillDelta != 0f)
+                        target.Relationships.IncreaseRelationshipWith(giver.RefID, RelationshipScoreType.Badwill, badwillDelta, owner.message.exp, silent: false);
+
+                    var rel = target.Relationships.FindRelationshipWith(giver);
+                    if (rel != null)
+                        target.Relationships.SetKojoVariable(true, rel, "gift_given_today", 1);
+                }
+
+                if (target.Memory != null && (moodDelta != 0f || stressDelta != 0f))
+                {
+                    string desc = LocalizeDictionary.QueryThenParse(memLocKey)
+                        .Replace("$target$", giver.CallName)
+                        .Replace("$item$", baseItem.DisplayName);
+                    var mem = new MemInstance(
+                        new List<int> { giver.RefID },
+                        new List<string>(),
+                        "", -1, giver.RefID, false,
+                        pref < 0 ? Memory_Response.Refuse : Memory_Response.Accept,
+                        Memory_Attitude.Neutral, desc);
+                    mem.AddMoodletScore(moodDelta, stressDelta, 0f);
+                    target.Memory.AddEntry(mem, new List<string> { "forbidMerge" });
+                }
+
+                return true;
+            }
             default: return true;
 
         }
@@ -6689,6 +7322,44 @@ public static class EventUtility
     {
         if (owner == null || string.IsNullOrEmpty(key)) return "";
         return owner.AppendStrings.TryGetValue(key, out var list) && list != null && list.Count > 0 ? list[0] : "";
+    }
+
+    static readonly HashSet<string> NonGiftableItemTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "item_money", "quest", "quest_item", "do_not_use", "do_not_sell",
+        "hidden", "trash", "wardrobe_only", "furniture_packed",
+        "equipment_discarded", "noFactionReq", "item_recorder", "item_records",
+        "allow_remote_communication"
+    };
+
+    static bool IsGiftableItem(Item_Base item)
+    {
+        if (item == null || string.IsNullOrEmpty(item.ID)) return false;
+        if (item.ID.StartsWith("currency_", StringComparison.OrdinalIgnoreCase)) return false;
+        if (item.Tags != null)
+        {
+            for (int i = 0; i < item.Tags.Count; i++)
+                if (NonGiftableItemTags.Contains(item.Tags[i])) return false;
+        }
+        return true;
+    }
+
+    static List<FactionInventory> CollectPlayerGiftInventories(Character_Trainable giver)
+    {
+        var result = new List<FactionInventory>(3);
+        var fm = giver?.FactionManager;
+        if (fm == null) return result;
+
+        void TryAdd(I_IsJobGiver fac)
+        {
+            if (fac == null || !fac.isPlayerFaction || fac.Inventory == null) return;
+            if (!result.Contains(fac.Inventory)) result.Add(fac.Inventory);
+        }
+
+        TryAdd(fm.CurrentActiveParty);
+        TryAdd(fm.CurrentlyActiveFaction);
+        TryAdd(fm.Faction_Home);
+        return result;
     }
 
     static Manageable ResolveApprovalFactionArg(EventInstance owner, string arg)

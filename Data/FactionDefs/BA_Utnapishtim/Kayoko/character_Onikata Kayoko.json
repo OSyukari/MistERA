@@ -99,6 +99,8 @@
       "stat_PSY": 11,
       "stat_WIL": 14,
       "personalityID": "personality_default",
+      "likedTags": [ "music", "music_practice", "coffee", "movie", "moviecd", "pet_care" ],
+      "dislikedTags": [ "fashion", "cute" ],
       "traits_body_sex": [
           "trait_Sensitivity_B_sensitive", "trait_Sensitivity_M_default", "trait_Sensitivity_C_supersensitive",
           "trait_Sensitivity_V_sensitive", "trait_Sensitivity_A_default",
@@ -114,7 +116,8 @@
         "trait_MemoryCapacity_high",
         "trait_MemoryRetention_high",
         "trait_CleanlinessTolerance_low",
-        "trait_MentalFortitude_high"
+        "trait_MentalFortitude_high",
+        "trait_SocialEncounter_individual"
       ],
 
       "initialInventory":[

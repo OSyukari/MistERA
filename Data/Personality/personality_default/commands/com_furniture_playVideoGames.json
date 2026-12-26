@@ -140,6 +140,20 @@
                                         "com_furniture_playVideoGames_21",
                                         "com_furniture_playVideoGames_22"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_furniture_playVideoGames_Neutral_Success_1",
+                                        "com_furniture_playVideoGames_Neutral_Success_2",
+                                        "com_furniture_playVideoGames_Neutral_Success_3"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -750,7 +764,10 @@
                 "com_furniture_playVideoGames_Self_Success_3": "屏幕上的结算画面跳出来，$self$满意地关掉设备，心里轻松了不少。",
                 "com_furniture_playVideoGames_Self_Fail_1": "$self$盯着屏幕上的失败提示叹了口气，老是在同一个地方栽跟头，越打越急。",
                 "com_furniture_playVideoGames_Self_Fail_2": "\"算了，今天手气和手感都不太对，再打也是白折腾。\" $self$把手柄搁到桌上。",
-                "com_furniture_playVideoGames_Self_Fail_3": "揉着有点发涩的眼睛，$self$干脆退出了这一局，打算先歇会儿。"
+                "com_furniture_playVideoGames_Self_Fail_3": "揉着有点发涩的眼睛，$self$干脆退出了这一局，打算先歇会儿。",
+                "com_furniture_playVideoGames_Neutral_Success_1": "$self$把手柄放回茶几上：\"嗯，这把打得还算顺利，今天就先到这儿吧。\"",
+                "com_furniture_playVideoGames_Neutral_Success_2": "\"通关了，节奏刚好。\" $self$活动了一下手腕，神色平静地关掉了主机。",
+                "com_furniture_playVideoGames_Neutral_Success_3": "$self$朝$target$点了点头：\"配合得还行，先歇会儿吧。\""
             },
             "en-us": {
                 "com_furniture_playVideoGames_Begin_1": "$self$ tosses a spare controller without hesitation, eyes full of excitement: \"Been waiting for you to say that! Log in, quick!\"",
@@ -918,7 +935,10 @@
                 "com_furniture_playVideoGames_Interrupt_35": "$self$ nods slightly as a greeting, attention quickly returning to the screen.",
                 "com_furniture_playVideoGames_Interrupt_36": "$self$ asks casually: \"You haven't slept either?\"",
                 "com_furniture_playVideoGames_Interrupt_37": "$self$ moves over a bit to make space, but doesn't speak.",
-                "com_furniture_playVideoGames_Interrupt_38": "$self$ says calmly: \"Wait five minutes, round is almost over.\""
+                "com_furniture_playVideoGames_Interrupt_38": "$self$ says calmly: \"Wait five minutes, round is almost over.\"",
+                "com_furniture_playVideoGames_Neutral_Success_1": "$self$ sets the controller back on the coffee table: \"That went smoothly enough. Let's wrap up for now.\"",
+                "com_furniture_playVideoGames_Neutral_Success_2": "\"Stage clear, decent pace.\" $self$ rolls her wrists and calmly turns off the console.",
+                "com_furniture_playVideoGames_Neutral_Success_3": "$self$ nods at $target$: \"Not a bad run. Let's take a break.\""
             }
         }
     }

@@ -13,10 +13,12 @@ public class initScript_BoardSimulation : MonoBehaviour
     public List<string> spareWeapons = new List<string>();
 
     static BoardSimulation settings = new BoardSimulation();
-    static bool useNewCombat = true;
+    const int Old = 0, Board = 1, Cards = 2;
+    static int system = Board;
     static int extraEnemies = 0;
     public BoardSimulation Settings { get { return settings; } }
-    public bool UseNewCombat { get { return useNewCombat; } }
+    public bool UseNewCombat { get { return system == Board; } }
+    public bool UseCards { get { return system == Cards; } }
     /// <summary>How many more enemies than the encounter has</summary>
     public int ExtraEnemies { get { return extraEnemies; } }
 
@@ -30,9 +32,13 @@ public class initScript_BoardSimulation : MonoBehaviour
         public Func<int> get;
         public Action<int> set;
         public Func<int, string> text;
-        /// <summary>Also has an effect in the old combat</summary>
+        /// <summary>Has an effect in every combat system</summary>
         public bool always = false;
+        /// <summary>Also has an effect in the card combat</summary>
+        public bool cards = false;
         public prefab_BoardSimOption row;
+
+        public bool Used { get { return always || system == Board || cards && system == Cards; } }
 
         public void Step(int by)
         {
@@ -53,7 +59,7 @@ public class initScript_BoardSimulation : MonoBehaviour
 
         var fields = scr_System_Serializer.current.MasterList.BoardCombat.fields;
         var s = settings;
-        Add("system", Range(0, 1), () => useNewCombat ? 1 : 0, n => useNewCombat = n == 1, n => Text(n == 1 ? "new" : "old"), true);
+        Add("system", Range(Old, Cards), () => system, n => system = n, n => Text(n == Cards ? "cards" : n == Board ? "new" : "old"), true);
         Add("extra", Range(0, MostExtra), () => extraEnemies, n => { extraEnemies = n; menu.RefreshEnemies(); }, n => "+" + n, true);
         Add("field", Range(-1, fields.Count - 1), () => fields.FindIndex(f => f.ID == s.field), n => ChooseField(n < 0 ? "" : fields[n].ID), n => n < 0 ? $"{Text("ofEncounter")}: {FieldName(Defined().ID)}" : FieldName(fields[n].ID));
         Add("columns", Range(3, 9, true), () => s.columns, n => s.columns = n, n => OfField(n, Defined().columns.ToString()));
@@ -63,8 +69,8 @@ public class initScript_BoardSimulation : MonoBehaviour
         Add("startB", Range(1, 9, true), () => s.startB, n => s.startB = n, n => OfField(n, Columns(Defined().startB)));
         Add("dark", Range(0, 1, true), () => s.dark, n => s.dark = n, n => n == AsField ? OfField(n, YesNo(Defined().dark)) : YesNo(n == 1));
         Add("lantern", s.lantern, on => s.lantern = on, () => s.lantern);
-        Add("firearm", Range(0, 3), () => s.firearm, n => s.firearm = n, n => n.ToString());
-        Add("melee", Range(0, 3), () => s.melee, n => s.melee = n, n => n.ToString());
+        Add("firearm", Range(0, 3), () => s.firearm, n => s.firearm = n, n => n.ToString(), cards: true);
+        Add("melee", Range(0, 3), () => s.melee, n => s.melee = n, n => n.ToString(), cards: true);
         Add("spare", Range(-1, spareWeapons.Count - 1), () => spareWeapons.IndexOf(s.spare), n => s.spare = n < 0 ? "" : spareWeapons[n], n => n < 0 ? Text("none") : ItemName(spareWeapons[n]));
         Add("armor", Range(0, 2), () => s.armor, n => s.armor = n, n => Text("armor" + n));
         Add("speedA", Range(0, MostSpeed), () => s.speedA, n => s.speedA = n, n => "+" + n);
@@ -80,14 +86,14 @@ public class initScript_BoardSimulation : MonoBehaviour
             string tip = Text(o.key + "Tip");
             o.row.label.SetExternalTooltip(tip);
             o.row.value.SetExternalTooltip(tip);
-            register(o.row.btn_prev, new Button_Step(menu, this, o, -1));
-            register(o.row.btn_next, new Button_Step(menu, this, o, 1));
+            register(o.row.btn_prev, new Button_Step(menu, o, -1));
+            register(o.row.btn_next, new Button_Step(menu, o, 1));
         }
         Refresh();
     }
-    void Add(string key, int[] values, Func<int> get, Action<int> set, Func<int, string> text, bool always = false)
+    void Add(string key, int[] values, Func<int> get, Action<int> set, Func<int, string> text, bool always = false, bool cards = false)
     {
-        options.Add(new Option { key = key, values = values, get = get, set = set, text = text, always = always });
+        options.Add(new Option { key = key, values = values, get = get, set = set, text = text, always = always, cards = cards });
     }
     void Add(string key, bool now, Action<bool> set, Func<bool> get) { Add(key, Range(0, 1), () => get() ? 1 : 0, n => set(n == 1), n => YesNo(n == 1)); }
 
@@ -97,7 +103,7 @@ public class initScript_BoardSimulation : MonoBehaviour
         foreach (var o in options)
         {
             string value = o.text(o.get());
-            o.row.value.SetText(o.always || useNewCombat ? value : $"<color=#ffffff60>{value}</color>");
+            o.row.value.SetText(o.Used ? value : $"<color=#ffffff60>{value}</color>");
         }
     }
 
@@ -127,14 +133,13 @@ public class initScript_BoardSimulation : MonoBehaviour
 
     class Button_Step : ButtonValidator, I_ButtonClickable
     {
-        readonly initScript_BoardSimulation section;
         readonly Option option;
         readonly int by;
-        public Button_Step(scr_Menu parent, initScript_BoardSimulation section, Option option, int by) : base(parent) { this.section = section; this.option = option; this.by = by; }
+        public Button_Step(scr_Menu parent, Option option, int by) : base(parent) { this.option = option; this.by = by; }
         public override bool IsButtonValid()
         {
-            bool valid = option.always || section.UseNewCombat;
-            tooltip = valid ? "" : Text("needsNew");
+            bool valid = option.Used;
+            tooltip = valid ? "" : Text(option.cards ? "needsNew" : "needsBoard");
             state = valid ? ButtonValidator_States.Valid : ButtonValidator_States.Invalid;
             return valid;
         }

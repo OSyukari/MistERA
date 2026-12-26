@@ -261,51 +261,53 @@ public static class MapUtility
     static readonly List<Character_Trainable> _moodletBuffer = new List<Character_Trainable>(16);
 
 
-    public static bool CheckReverseInterrupt(List<EvaluationPackage> eps, Character_Trainable self, Character_Trainable target)
+    public static bool CheckReverseInterrupt(List<EvaluationPackage> eps, Character_Trainable self, Character_Trainable target, HashSet<string> excludeResponseKeys = null)
     {
-        if (self == null || target == null) return false;
+        if (self == null || target == null || eps == null) return false;
         if (self.RefID == 0) return false;
+        if (self.CurrentRoom != null && ReferenceEquals(self.CurrentRoom, target.CurrentRoom) && !CanSee(self, target)) return false;
         var rel = self.Relationships.FindRelationshipWith(target);
         if (rel == null) return false;
-        bool debug = true || scr_System_CentralControl.current.LogPrefs.DLog_Interrupt;
+        bool debug = scr_System_CentralControl.current.LogPrefs.DLog_Interrupt;
 
-        foreach (var ap in eps)
+        foreach (var ep in eps)
         {
-            if (ap.Package.isTemporaryAP) continue;
-            if (ap.job.Actors.Contains(self) && ap.job.Actors.Contains(target)) continue;
+            if (ep == null || ep.Package.isTemporaryAP) continue;
+            if (ep.job.Actors.Contains(self) && ep.job.Actors.Contains(target)) continue;
 
-            foreach(var ep in eps)
+            var kol2 = new KojoCollector(self, ep.targetCOM.ID, "_Interrupt");
+            kol2.LoadEP(ep, target);
+            var kol4 = self.Relationships.GetKOJOMessage_Suffix(kol2, null, excludeResponseKeys);
+            if (kol4 != null)
             {
-                var kol2 = new KojoCollector(self, ep.targetCOM.ID, "_Interrupt");
-                kol2.LoadEP(ep, target);
-                var kol4 = self.Relationships.GetKOJOMessage_Suffix(kol2, null);
-                if (kol4 != null)
+                kol4.ReplaceString("$self$", self.FirstName);
+                kol4.ReplaceString("$target$", target.FirstName);
+                kol4.ReplaceString("$epDescription$", ep.Description_Ongoing);
+                kol4.LoadRelevantActors(ep.ActorRefs);
+                kol4.autoAnimate = true;
+                scr_UpdateHandler.current.AppendKojoMessage(kol4, self.CurrentRoom);
+                self.Relationships.MarkDailyGreeted(target);
+                target.Relationships?.MarkDailyGreeted(self);
+                if (debug) Debug.Log($"Interrupt [{self.FirstName}] visible? {kol4.VisibleTo(scr_System_CampaignManager.current.Player, self.CurrentRoom)} : {kol4.collect.message}");
+                return true;
+            }
+            else
+            {
+                var kol3 = kol2.Copy("Interrupt", "");
+                //kol3.LoadRel(rel);
+                kol3 = self.Relationships.GetKOJOMessage_Suffix(kol3, null, excludeResponseKeys);
+                if (kol3 != null)
                 {
-                    kol4.ReplaceString("$self$", self.FirstName);
-                    kol4.ReplaceString("$target$", target.FirstName);
-                    kol4.ReplaceString("$epDescription$", ep.Description_Ongoing);
-                    kol4.LoadRelevantActors(ep.ActorRefs);
-                    kol4.autoAnimate = true;
-                    scr_UpdateHandler.current.AppendKojoMessage(kol4, self.CurrentRoom);
-                    if (debug) Debug.Log($"Interrupt [{self.FirstName}] visible? {kol4.VisibleTo(scr_System_CampaignManager.current.Player, self.CurrentRoom)} : {kol4.collect.message}");
+                    kol3.ReplaceString("$self$", self.FirstName);
+                    kol3.ReplaceString("$target$", target.FirstName);
+                    kol3.ReplaceString("$epDescription$", ep.Description_Ongoing);
+                    kol3.LoadRelevantActors(ep.ActorRefs);
+                    kol3.autoAnimate = true;
+                    scr_UpdateHandler.current.AppendKojoMessage(kol3, self.CurrentRoom);
+                    self.Relationships.MarkDailyGreeted(target);
+                    target.Relationships?.MarkDailyGreeted(self);
+                    if (debug) Debug.Log($"Interrupt [{self.FirstName}] visible? {kol3.VisibleTo(scr_System_CampaignManager.current.Player, self.CurrentRoom)} : {kol3.collect.message}");
                     return true;
-                }
-                else
-                {
-                    var kol3 = kol2.Copy("Interrupt", "");
-                    //kol3.LoadRel(rel);
-                    kol3 = self.Relationships.GetKOJOMessage_Suffix(kol3, null);
-                    if (kol3 != null)
-                    {
-                        kol3.ReplaceString("$self$", self.FirstName);
-                        kol3.ReplaceString("$target$", target.FirstName);
-                        kol3.ReplaceString("$epDescription$", ep.Description_Ongoing);
-                        kol3.LoadRelevantActors(ep.ActorRefs);
-                        kol3.autoAnimate = true;
-                        scr_UpdateHandler.current.AppendKojoMessage(kol3, self.CurrentRoom);
-                        if (debug) Debug.Log($"Interrupt [{self.FirstName}] visible? {kol3.VisibleTo(scr_System_CampaignManager.current.Player, self.CurrentRoom)} : {kol3.collect.message}");
-                        return true;
-                    }
                 }
             }
         }

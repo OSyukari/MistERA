@@ -15,11 +15,11 @@ public class ActionPackage_Talk : ActionPackage
     {
     }
 
-    Knowledge_Instance selectedTopicInstance = null;
-    TalkTopicMemory selectedMemoryTopic = null;
-    string selectedTopic = string.Empty;
-    string selectedMoodKeyword = string.Empty;
-    int topicOwnerRef = -1;
+    [JsonProperty] Knowledge_Instance selectedTopicInstance = null;
+    [JsonProperty] TalkTopicMemory selectedMemoryTopic = null;
+    [JsonProperty] string selectedTopic = string.Empty;
+    [JsonProperty] string selectedMoodKeyword = string.Empty;
+    [JsonProperty] int topicOwnerRef = -1;
 
     [JsonIgnore] public int TopicOwnerRef { get { return topicOwnerRef; } }
     [JsonIgnore] public string SelectedTopicID { get { return selectedTopic; } }
@@ -72,6 +72,20 @@ public class ActionPackage_Talk : ActionPackage
         {
             return false;
         }
+    }
+
+    protected override bool PreEvaluate()
+    {
+        if (!base.PreEvaluate()) return false;
+        if (targetCOM != null && targetCOM.ID == "com_interaction_talk_topic"
+            && doer != null && doer.Count == 1
+            && receiver != null && receiver.Count == 1
+            && ActionPackage_Social.ShouldShowApologize(doer[0], receiver[0]))
+        {
+            isValid = false;
+            return false;
+        }
+        return true;
     }
 
     public override int canJoinAP(Character_Trainable c, out List<int> doers, out List<int> receivers, out List<string> tooltips)
@@ -227,6 +241,35 @@ public class ActionPackage_Talk : ActionPackage
                     // base learning is 0.1;
                     i.Skills.AddKnowledgeScore(selectedTopic, 0.1);
                     if (m != null) m.exp.AddStats(i.RefID, expname.baseID, 0.1);
+                }
+            }
+        }
+
+        // Subtle PMS hint during player-involved talk: once per day per NPC when symptomatic,
+        // flag daily kojo variable "pms_hint_noticed" = 1 (unlocking Opt_PMSCare) and append hint kojo.
+        var player = scr_System_CampaignManager.current?.Player;
+        if (player != null && Actors != null && Actors.Contains(player))
+        {
+            var targetCollector = m ?? this.job?.m;
+            for (int idx = 0; idx < Actors.Count; idx++)
+            {
+                var npc = Actors[idx];
+                if (npc == null || npc == player || npc.Stats == null || npc.Relationships == null) continue;
+                if (npc.Stats.isConsciousnessUnconscious || npc.Stats.isSleeping) continue;
+                if (!npc.Stats.HasSymptomaticPMS()) continue;
+
+                var rel = npc.Relationships.FindRelationshipWith(player);
+                if (rel == null) continue;
+                if (npc.Relationships.GetKojoVariable(true, rel, "pms_hint_noticed") != 0) continue;
+
+                npc.Relationships.SetKojoVariable(true, rel, "pms_hint_noticed", 1);
+
+                var kol = new KojoCollector(npc, "PMS_Talk_Hint");
+                kol.LoadRel(rel);
+                kol = npc.Relationships.GetKOJOMessage_Suffix(kol, null);
+                if (kol != null && targetCollector != null)
+                {
+                    targetCollector.AddKojo(kol);
                 }
             }
         }

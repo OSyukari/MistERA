@@ -1,0 +1,95 @@
+{
+    "_doc": "Fallback stubs for P3-7 Bedroom Privacy & Knocking, P3-8 Shared Cooking meal chat, and P3-9 Bystander Banter & Partner Jealousy kojo entries (personality_base).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Accept",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bedroom_knock_accept" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Decline",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bedroom_knock_decline" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Bathroom",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bedroom_knock_bathroom" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Sleeping",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bedroom_knock_sleeping" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bedroom_Sneak_Caught",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bedroom_sneak_caught" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bystander_BFF_Banter",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bystander_bff_banter" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bystander_Partner_Jealousy",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_bystander_partner_jealousy" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Meal_Chat_CookedTogether",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_meal_chat_cooked_together" ] } ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_base_bedroom_knock_accept": "门内传来$self$的回应：\"请进吧，$target$。\"",
+                "kojo_base_bedroom_knock_decline": "$self$隔着门回绝道：\"现在不太方便，请回吧。\"",
+                "kojo_base_bedroom_knock_bathroom": "门内传来$self$急忙的应声：\"我现在不方便开门，请稍后再来吧！\"",
+                "kojo_base_bedroom_knock_sleeping": "门内一片安静，没有回应——$self$似乎正在休息。",
+                "kojo_base_bedroom_sneak_caught": "$self$脸色一沉，不满地看向突然推门而入的$target$：\"进别人房间前请先敲门！\"",
+                "kojo_base_bystander_bff_banter": "一旁的$self$笑着看了看$target$和$partner$：\"你们俩看起来聊得挺投机嘛。\"",
+                "kojo_base_bystander_partner_jealousy": "不远处的$self$瞥向与$partner$亲近的$target$，神色微冷：\"……$target$，稍微注意一下分寸吧。\"",
+                "kojo_base_meal_chat_cooked_together": "$self$满意地尝了口饭菜，向$target$笑道：\"一起做出来的饭菜，吃起来果然格外香呢。\""
+            },
+            "en-us": {
+                "kojo_base_bedroom_knock_accept": "$self$ answers from inside. \"Come in, $target$.\"",
+                "kojo_base_bedroom_knock_decline": "$self$ declines through the door. \"Now isn't a good time. Please leave.\"",
+                "kojo_base_bedroom_knock_bathroom": "$self$ calls out hurriedly from inside. \"I'm busy right now—please come back later!\"",
+                "kojo_base_bedroom_knock_sleeping": "There is no answer from inside—$self$ seems to be asleep.",
+                "kojo_base_bedroom_sneak_caught": "$self$ frowns sharply as $target$ walks in unannounced. \"Please knock before entering someone's room!\"",
+                "kojo_base_bystander_bff_banter": "Watching from nearby, $self$ smiles at $target$ and $partner$. \"Looks like you two are having a good time.\"",
+                "kojo_base_bystander_partner_jealousy": "From nearby, $self$ casts a cool glance at $target$ and $partner$. \"...$target$, mind your distance a little.\"",
+                "kojo_base_meal_chat_cooked_together": "$self$ smiles warmly at $target$ after a bite. \"A meal we cooked together really does taste extra good.\""
+            }
+        }
+    }
+}

@@ -377,6 +377,18 @@
                                             "responses": [
                                                 "pb_com_interaction_talk_5"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                            "responses": [
+                                                "pb_com_interaction_talk_8"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -395,6 +407,13 @@
                                         "pb_com_interaction_talk_4"
                                     ]
                                 }
+                            ],
+                            "_comment": "受方 D20 失败兜底",
+                            "extraSelfPortraitTags": [
+                                "doubt",
+                                "bored",
+                                "awkward",
+                                "tired"
                             ],
                             "responses": [
                                 "pb_com_interaction_talk_1"
@@ -419,6 +438,18 @@
                                     "_comment": "2.5.3 成功（正面反馈）行动结束结果",
                                     "responses": [
                                         "pb_com_interaction_talk_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_interaction_talk_8"
                                     ]
                                 }
                             ],
@@ -562,6 +593,7 @@
                 "pb_com_interaction_talk_5": "(unimplemented)",
                 "pb_com_interaction_talk_6": "(unimplemented)",
                 "pb_com_interaction_talk_7": "(unimplemented)",
+                "pb_com_interaction_talk_8": "(unimplemented)",
                 "pb_com_interaction_talk_Refuse_1": "$self$神色冷淡地摇了摇头。\n\"我现在不太想说话。\"",
                 "pb_com_interaction_talk_Refuse_2": "$self$别过脸去，没打算搭话。\n\"抱歉，改天再聊吧。\"",
                 "pb_com_interaction_talk_Refuse_3": "(unimplemented)"

@@ -2402,6 +2402,138 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         return true;
     }
 
+    static readonly List<string> FriendlyPartyStayRelTypes = new List<string>()
+    {
+        "relationship_friend", "relationship_bff", "relationship_couple", "relationship_marriage", "relationship_fwb"
+    };
+
+    static bool IsPlayerEatingMeal(Character_Trainable player)
+    {
+        var pkgs = player?.CurrentJob?.ActivePackages;
+        if (pkgs == null) return false;
+        for (int i = 0; i < pkgs.Count; i++)
+        {
+            var ap = pkgs[i];
+            if (ap?.targetCOM != null && ap.targetCOM.ID == "com_furniture_getmeal")
+                return true;
+        }
+        return false;
+    }
+
+    static bool IsSharedActivityWithPlayer(RecreationBooking booking, Job_Activity activityJob, Character_Trainable player)
+    {
+        if (player == null) return false;
+        if (booking?.Session != null)
+        {
+            var playerMember = booking.Session.MemberOf(player.RefID);
+            if (playerMember != null && playerMember.IsAttending) return true;
+        }
+        if (activityJob != null && (activityJob.AwaitsParticipant(player) || activityJob.IsCurrentParticipant(player) || activityJob.TookPart(player)))
+            return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Checks if a player-party follower has a pressing schedule reason (sleep, booked/upcoming activity,
+    /// scheduled job, or mealtime) to politely ask to leave the party. Zero-allocation on the common no-op path.
+    /// </summary>
+    void TryStartPartyFollowPoliteLeave(I_IsJobGiver currentJobFaction, I_IsJobGiver currentLocaleFaction, int currentHour)
+    {
+        if (!canAct || isSleeping || Stats.isConsciousnessUnconscious || isTimeStopped || isRestrained || Climaxing) return;
+        if (InteractionJob.isActive || CurrentJob is Job_Sex_Group) return;
+        if (Relationships == null || Relationships.BehaviorInCooldown("party_leave_snooze")) return;
+
+        var cm = scr_System_CampaignManager.current;
+        var player = cm?.Player;
+        if (player == null || !player.canAct || player.isSleeping || player.isTimeStopped
+            || player.InteractionJob.isActive || player.CurrentJob is Job_Sex_Group) return;
+
+        var evHandler = scr_UpdateHandler.current?.EventHandler;
+        if (evHandler == null || evHandler.activeEvents.Count > 0) return;
+
+        string reason = null;
+        if (shouldSleep)
+        {
+            reason = "sleep";
+        }
+        else if (ShouldLeaveForBookedActivity(currentJobFaction, currentHour, out var bookedJob)
+            && !IsSharedActivityWithPlayer(FactionManager?.GetEffectiveBooking(currentHour), bookedJob, player))
+        {
+            reason = "activity";
+        }
+        else
+        {
+            var upcoming = FactionManager?.GetUpcomingBooking();
+            var earlyJob = upcoming != null ? TryFindScheduledJobNode.FindEarlyActivityJob(FactionManager, upcoming) : null;
+            bool isSharedUpcoming = IsSharedActivityWithPlayer(upcoming, earlyJob, player);
+            bool hasEarlyActivity = earlyJob != null
+                && earlyJob.Phase == ActivityPhase.Gathering
+                && CurrentJob != earlyJob
+                && earlyJob.AwaitsParticipant(this)
+                && !isSharedUpcoming;
+            if (hasEarlyActivity)
+            {
+                reason = "activity";
+            }
+            else if (FactionUtility.ShouldTravelForNextHourSchedule(this, currentLocaleFaction, currentHour, out var nextFaction, out _))
+            {
+                bool isNextHourActivity = upcoming != null && upcoming.Faction == nextFaction;
+                if (!isNextHourActivity)
+                {
+                    reason = "job";
+                }
+                else if (!isSharedUpcoming)
+                {
+                    reason = "activity";
+                }
+            }
+            else
+            {
+                var currentPost = GetJobPost(currentHour);
+                bool hasScheduledJob = currentPost != null
+                    && currentPost.comIDs != null && currentPost.comIDs.Count > 0
+                    && !currentPost.comIDs.Contains("com_furniture_sleep");
+                if (hasScheduledJob)
+                {
+                    reason = "job";
+                }
+                else if (canEat && !IsPlayerEatingMeal(player)
+                    && ((currentLocaleFaction != null && currentLocaleFaction.isMealHour)
+                    || (FactionManager?.Faction_Home != null && FactionManager.Faction_Home.isMealHour)))
+                {
+                    reason = "meal";
+                }
+            }
+        }
+
+        if (reason == null) return;
+
+        var ev = new EventInstance(this, "PartyFollow_PoliteLeave", "");
+        ev.displayOverride = true;
+        ev.Targets["player"] = new List<Character_Trainable>() { player };
+        ev.AppendStrings["leaveReason"] = new List<string>() { reason };
+        ev.AppendStrings["leaveKojoKey"] = new List<string>() { "PartyFollow_Leave_" + reason };
+        if (forceSleep) ev.AppendStrings["forceSleep"] = new List<string>() { "true" };
+
+        bool willingToStay = false;
+        if (!forceSleep)
+        {
+            var rel = Relationships.PeekRelationshipWith(player);
+            if (rel != null)
+            {
+                willingToStay = rel.Goodwill >= 20f || rel.HasRelationshipType(FriendlyPartyStayRelTypes);
+            }
+        }
+        if (willingToStay) ev.AppendStrings["willingToStay"] = new List<string>() { "true" };
+
+        if (evHandler.StartEvent(ev, false))
+        {
+            // Short guard so a multi-tick burst cannot fire a second prompt before the player answers.
+            // If the player asks them to stay and they accept, SetPartyLeaveSnooze sets the 45-minute cooldown.
+            Relationships.BehaviorCooldown("party_leave_snooze", 0, 5);
+        }
+    }
+
     public void TryGetJob(int currentHour, List<string> s)
     {
         I_IsJobGiver currentJobFaction = FactionManager.CurrentActiveParty != null ? FactionManager.CurrentActiveParty : FactionManager.CurrentlyActiveFaction;
@@ -2470,6 +2602,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
         if (scr_System_CampaignManager.current.PlayerPartyMembers.Contains(RefID))
         {
+            TryStartPartyFollowPoliteLeave(currentJobFaction, currentLocaleFaction, currentHour);
             if (log) ss += "is following player";
             if(s != null) s.Add(ss);
             return;

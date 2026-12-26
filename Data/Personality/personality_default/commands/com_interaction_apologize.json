@@ -1,0 +1,377 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_apologize_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被动接受（屈服）",
+                                    "responses": [
+                                        "com_interaction_apologize_Begin_Forced_1",
+                                        "com_interaction_apologize_Begin_Forced_2",
+                                        "com_interaction_apologize_Begin_Forced_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "gentle",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方主动倾听（好感）",
+                                    "responses": [
+                                        "com_interaction_apologize_Begin_Like_1",
+                                        "com_interaction_apologize_Begin_Like_2",
+                                        "com_interaction_apologize_Begin_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "focused",
+                                "neutral",
+                                "surprised"
+                            ],
+                            "_comment": "受方停步倾听（普通/惊讶）",
+                            "responses": [
+                                "com_interaction_apologize_Begin_Neutral_1",
+                                "com_interaction_apologize_Begin_Neutral_2",
+                                "com_interaction_apologize_Begin_Neutral_3"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "apology",
+                                "focused",
+                                "calm"
+                            ],
+                            "_comment": "行动开始兜底",
+                            "responses": [
+                                "com_interaction_apologize_Begin_Doer_1",
+                                "com_interaction_apologize_Begin_Doer_2",
+                                "com_interaction_apologize_Begin_Doer_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_apologize",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "happy",
+                                                "gentle",
+                                                "relaxed",
+                                                "shy"
+                                            ],
+                                            "_comment": "成功（好感：欣然接受道歉）",
+                                            "responses": [
+                                                "com_interaction_apologize_Success_Like_1",
+                                                "com_interaction_apologize_Success_Like_2",
+                                                "com_interaction_apologize_Success_Like_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed",
+                                                "calm",
+                                                "gentle"
+                                            ],
+                                            "_comment": "成功（中立：神色缓和接受道歉）",
+                                            "responses": [
+                                                "com_interaction_apologize_Success_Neutral_1",
+                                                "com_interaction_apologize_Success_Neutral_2",
+                                                "com_interaction_apologize_Success_Neutral_3"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：勉强接受道歉）",
+                                    "extraSelfPortraitTags": [
+                                        "doubt",
+                                        "pouting",
+                                        "annoyed",
+                                        "tired"
+                                    ],
+                                    "responses": [
+                                        "com_interaction_apologize_Success_Dislike_1",
+                                        "com_interaction_apologize_Success_Dislike_2",
+                                        "com_interaction_apologize_Success_Dislike_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（仍未消气）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "annoyed",
+                                "disappointed",
+                                "glare",
+                                "cold"
+                            ],
+                            "responses": [
+                                "com_interaction_apologize_Receiver_Fail_1",
+                                "com_interaction_apologize_Receiver_Fail_2",
+                                "com_interaction_apologize_Receiver_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "gentle",
+                                        "relaxed",
+                                        "shy"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "com_interaction_apologize_Success_Like_1",
+                                        "com_interaction_apologize_Success_Like_2",
+                                        "com_interaction_apologize_Success_Like_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "calm",
+                                        "gentle"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "com_interaction_apologize_Success_Neutral_1",
+                                        "com_interaction_apologize_Success_Neutral_2",
+                                        "com_interaction_apologize_Success_Neutral_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "doubt",
+                                "pouting",
+                                "annoyed",
+                                "tired"
+                            ],
+                            "responses": [
+                                "com_interaction_apologize_Success_Dislike_1",
+                                "com_interaction_apologize_Success_Dislike_2",
+                                "com_interaction_apologize_Success_Dislike_3"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "awkward",
+                                        "shy"
+                                    ],
+                                    "_comment": "失败但态度缓和",
+                                    "responses": [
+                                        "com_interaction_apologize_Fail_Like_1",
+                                        "com_interaction_apologize_Fail_Like_2",
+                                        "com_interaction_apologize_Fail_Like_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "失败且负面反馈",
+                            "extraSelfPortraitTags": [
+                                "frustrated",
+                                "awkward",
+                                "disappointed",
+                                "tired"
+                            ],
+                            "responses": [
+                                "com_interaction_apologize_Fail_1",
+                                "com_interaction_apologize_Fail_2",
+                                "com_interaction_apologize_Fail_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_apologize_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "友好拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "awkward",
+                                        "gentle"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_interaction_apologize_Refuse_Like_1",
+                                        "com_interaction_apologize_Refuse_Like_2",
+                                        "com_interaction_apologize_Refuse_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "cold",
+                                "glare",
+                                "distant"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "冷淡拒绝",
+                            "responses": [
+                                "com_interaction_apologize_Refuse_1",
+                                "com_interaction_apologize_Refuse_2",
+                                "com_interaction_apologize_Refuse_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_apologize_Begin_Forced_1": "$self$下意识绷紧了肩膀，低着头不敢直视$target$：“……你想说什么就说吧。”",
+                "com_interaction_apologize_Begin_Forced_2": "$self$微微缩了一下，声音有些发紧：“……我听着呢。”",
+                "com_interaction_apologize_Begin_Forced_3": "$self$垂下眼帘，僵硬地点了点头，等着$target$开口。",
+                "com_interaction_apologize_Begin_Like_1": "$self$见$target$神色认真，微微放软了语气：“怎么突然这么正式？说说看吧。”",
+                "com_interaction_apologize_Begin_Like_2": "$self$停下脚步转向$target$，轻轻叹了口气：“好吧，我听你说。”",
+                "com_interaction_apologize_Begin_Like_3": "“嗯？是想跟我道歉吗？”$self$神情柔和了些，安静地看着$target$。",
+                "com_interaction_apologize_Begin_Neutral_1": "$self$停下动作，平静地看向$target$：“有什么话，直说吧。”",
+                "com_interaction_apologize_Begin_Neutral_2": "$self$微微一愣，随即转过身来：“找我道歉？行，你说说看。”",
+                "com_interaction_apologize_Begin_Neutral_3": "$self$抱起双臂，示意$target$继续往下说。",
+                "com_interaction_apologize_Begin_Doer_1": "$self$深吸了一口气，郑重地朝$target$低下了头。",
+                "com_interaction_apologize_Begin_Doer_2": "$self$放缓语气，诚恳地望向$target$：“有件事我想向你道个歉。”",
+                "com_interaction_apologize_Begin_Doer_3": "$self$停在$target$面前，神色认真地开口赔礼。",
+                "com_interaction_apologize_Success_Like_1": "$self$忍不住轻笑了一声，拍拍$target$的肩膀：“好啦，你都这么认真地道歉了，我哪还会记仇呀。”",
+                "com_interaction_apologize_Success_Like_2": "$self$展颜一笑，语气彻底软了下来：“没事的，过去就过去了，别放在心上。”",
+                "com_interaction_apologize_Success_Like_3": "“既然$target$这么有诚意，那这件事就一笔勾销吧。”$self$温柔地点了点头。",
+                "com_interaction_apologize_Success_Neutral_1": "$self$听完后神色缓和了不少，轻轻点了点头：“嗯，你的歉意我收到了，就这样吧。”",
+                "com_interaction_apologize_Success_Neutral_2": "$self$松开紧锁的眉头，呼出一口气：“行吧，既然你把话说开了，我也就不计较了。”",
+                "com_interaction_apologize_Success_Neutral_3": "“好吧，下不为例。”$self$的语气平静了下来，不再揪着不放。",
+                "com_interaction_apologize_Success_Dislike_1": "$self$沉默了几秒，勉强哼了一声：“……算了，这次就姑且原谅你吧。”",
+                "com_interaction_apologize_Success_Dislike_2": "$self$别过脸去，语气依旧硬邦邦的：“知道了，别再有下次。”",
+                "com_interaction_apologize_Success_Dislike_3": "$self$皱着眉叹了口气：“嘴上说说倒容易……行吧，这件事先翻篇。”",
+                "com_interaction_apologize_Receiver_Fail_1": "$self$冷冷地别开视线，脸色丝毫没有缓和：“我现在还气着呢，别指望一句对不起就能翻篇。”",
+                "com_interaction_apologize_Receiver_Fail_2": "$self$皱紧眉头往后退了半步：“抱歉，我这会儿冷静不下来，你先让我静一静吧。”",
+                "com_interaction_apologize_Receiver_Fail_3": "“光说这些可不够。”$self$语气生硬地打断了$target$，“等我气消了再说吧。”",
+                "com_interaction_apologize_Fail_Like_1": "$self$挠了挠头，显得有些局促：“好像没说清楚……等会儿再好好跟你赔罪吧。”",
+                "com_interaction_apologize_Fail_Like_2": "$self$露出一丝歉意的苦笑：“看来我还是不太擅长道歉啊……”",
+                "com_interaction_apologize_Fail_Like_3": "“对不起，我刚才话说得太笨拙了。”$self$小声补充道。",
+                "com_interaction_apologize_Fail_1": "$self$僵在原地，明显感觉到气氛并没有缓和下来。",
+                "com_interaction_apologize_Fail_2": "$self$叹了口气，自知这番道歉并没有起到什么作用。",
+                "com_interaction_apologize_Fail_3": "道歉的话落了空，$self$有些无奈地垂下了视线。",
+                "com_interaction_apologize_Refuse_Like_1": "$self$轻轻摆了摆手：“现在先别提这个啦，回头有空再慢慢说吧。”",
+                "com_interaction_apologize_Refuse_Like_2": "“我这会儿脑子有点乱，等我缓一缓再听你说好吗？”$self$轻声说道。",
+                "com_interaction_apologize_Refuse_Like_3": "$self$勉强笑了笑：“抱歉，我现在还不太想聊这件事。”",
+                "com_interaction_apologize_Refuse_1": "$self$冷着脸转过身去：“我不想听你解释，走开。”",
+                "com_interaction_apologize_Refuse_2": "“省省吧，你现在说什么我都不想听。”$self$头也不回地拒绝了。",
+                "com_interaction_apologize_Refuse_3": "$self$厌烦地皱起眉头：“离我远点，我现在没心情听你道歉。”"
+            },
+            "en-us": {
+                "com_interaction_apologize_Begin_Forced_1": "$self$ tenses up instinctively and keeps their head low: \"...Just say what you want to say.\"",
+                "com_interaction_apologize_Begin_Forced_2": "$self$ flinches slightly, voice tight: \"...I'm listening.\"",
+                "com_interaction_apologize_Begin_Forced_3": "$self$ lowers their gaze and nods stiffly, waiting for $target$ to speak.",
+                "com_interaction_apologize_Begin_Like_1": "Seeing $target$'s earnest expression, $self$'s tone softens: \"Why so formal all of a sudden? Go ahead, I'm listening.\"",
+                "com_interaction_apologize_Begin_Like_2": "$self$ pauses and turns toward $target$ with a quiet sigh: \"Alright, let's hear it.\"",
+                "com_interaction_apologize_Begin_Like_3": "\"Hm? Are you trying to apologize?\" $self$'s expression eases as they wait quietly for $target$.",
+                "com_interaction_apologize_Begin_Neutral_1": "$self$ stops and looks at $target$ evenly: \"If you have something to say, go ahead.\"",
+                "com_interaction_apologize_Begin_Neutral_2": "$self$ blinks in mild surprise before turning around: \"An apology? Alright, I'll hear you out.\"",
+                "com_interaction_apologize_Begin_Neutral_3": "$self$ folds their arms and gestures for $target$ to continue.",
+                "com_interaction_apologize_Begin_Doer_1": "$self$ takes a deep breath and bows earnestly toward $target$.",
+                "com_interaction_apologize_Begin_Doer_2": "$self$ softens their tone and meets $target$'s eyes sincerely: \"There's something I owe you an apology for.\"",
+                "com_interaction_apologize_Begin_Doer_3": "$self$ steps up to $target$ with a serious expression to make amends.",
+                "com_interaction_apologize_Success_Like_1": "$self$ lets out a soft laugh and pats $target$'s shoulder: \"Alright, alright—if you're apologizing that sincerely, how could I stay mad?\"",
+                "com_interaction_apologize_Success_Like_2": "$self$ breaks into a warm smile, all tension gone: \"It's fine. What's done is done, don't worry about it.\"",
+                "com_interaction_apologize_Success_Like_3": "\"Since $target$ is being so genuine about it, let's call it water under the bridge.\" $self$ nods gently.",
+                "com_interaction_apologize_Success_Neutral_1": "$self$'s expression softens as they give a small nod: \"Alright, I accept your apology. Let's leave it at that.\"",
+                "com_interaction_apologize_Success_Neutral_2": "$self$'s brow unknits with a quiet exhale: \"Fair enough. Since you've owned up to it, I won't hold it against you.\"",
+                "com_interaction_apologize_Success_Neutral_3": "\"Fine, just don't let it happen again.\" $self$'s tone settles back to calm.",
+                "com_interaction_apologize_Success_Dislike_1": "$self$ stays silent for a beat before letting out a reluctant huff: \"...Fine. I'll let it slide this time.\"",
+                "com_interaction_apologize_Success_Dislike_2": "$self$ looks away, voice still clipped: \"Message received. Just make sure there isn't a next time.\"",
+                "com_interaction_apologize_Success_Dislike_3": "$self$ frowns with a tired sigh: \"Words are cheap... whatever, let's just move past it.\"",
+                "com_interaction_apologize_Receiver_Fail_1": "$self$ looks away coldly, expression unchanged: \"I'm still upset. Don't expect a quick 'sorry' to fix everything.\"",
+                "com_interaction_apologize_Receiver_Fail_2": "$self$ knits their brows and steps back: \"Sorry, I need time to cool down. Please leave me alone for a bit.\"",
+                "com_interaction_apologize_Receiver_Fail_3": "\"That's not going to cut it.\" $self$ cuts $target$ off curtly. \"Talk to me again once I've cooled off.\"",
+                "com_interaction_apologize_Fail_1": "$self$ stiffens in place, clearly sensing the tension hasn't eased at all.",
+                "com_interaction_apologize_Fail_2": "$self$ lets out a quiet sigh, realizing the apology didn't get through.",
+                "com_interaction_apologize_Fail_3": "The apology falls flat, and $self$ lowers their gaze helplessly.",
+                "com_interaction_apologize_Fail_Like_1": "$self$ scratches their head awkwardly: \"That didn't come out right... let me make it up to you properly later.\"",
+                "com_interaction_apologize_Fail_Like_2": "$self$ offers a sheepish, apologetic smile: \"Guess I'm still pretty clumsy at apologizing...\"",
+                "com_interaction_apologize_Fail_Like_3": "\"Sorry, I phrased that terribly,\" $self$ adds quietly.",
+                "com_interaction_apologize_Refuse_Like_1": "$self$ gives a small wave of their hand: \"Let's not get into it right now—we can talk about it later.\"",
+                "com_interaction_apologize_Refuse_Like_2": "\"My head's a bit of a mess right now. Give me a little time before we talk, okay?\" $self$ says softly.",
+                "com_interaction_apologize_Refuse_Like_3": "$self$ manages a faint smile: \"Sorry, I'm just not ready to talk about that yet.\"",
+                "com_interaction_apologize_Refuse_1": "$self$ turns away coldly: \"I don't want to hear your excuses. Leave me alone.\"",
+                "com_interaction_apologize_Refuse_2": "\"Save it. I'm not in the mood to listen to anything you say right now.\" $self$ refuses without looking back.",
+                "com_interaction_apologize_Refuse_3": "$self$ frowns in irritation: \"Step back. I have no patience for an apology right now.\""
+            }
+        }
+    }
+}

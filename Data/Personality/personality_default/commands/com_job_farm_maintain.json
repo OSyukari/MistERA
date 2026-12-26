@@ -395,6 +395,20 @@
                                         "com_job_farm_maintain_6",
                                         "com_job_farm_maintain_16"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_job_farm_maintain_Neutral_Success_1",
+                                        "com_job_farm_maintain_Neutral_Success_2",
+                                        "com_job_farm_maintain_Neutral_Success_3"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -598,7 +612,10 @@
                 "com_job_farm_maintain_Self_Success_3": "活干得比预想中顺当，$self$把工具收拾好，长出一口气。",
                 "com_job_farm_maintain_Self_Fail_1": "$self$盯着一地歪斜的苗叶直叹气，忙活半天反倒弄坏了好几棵。",
                 "com_job_farm_maintain_Self_Fail_2": "\"虫子没清干净，水还浇多了……\" $self$苦恼地放下水桶。",
-                "com_job_farm_maintain_Self_Fail_3": "太阳晒得人发晕，活也没干利索，$self$摇摇头先撤回阴凉处歇着。"
+                "com_job_farm_maintain_Self_Fail_3": "太阳晒得人发晕，活也没干利索，$self$摇摇头先撤回阴凉处歇着。",
+                "com_job_farm_maintain_Neutral_Success_1": "$self$把水桶和工具归回原位：\"水浇完草也除过了，今天先到这儿吧。\"",
+                "com_job_farm_maintain_Neutral_Success_2": "\"这块田打理得差不多了，收工。\" $self$拍了拍袖口上的土。",
+                "com_job_farm_maintain_Neutral_Success_3": "$self$直起腰朝$target$点点头：\"维护都做完了，辛苦。\""
             },
             "en-us": {
                 "kojo_default_com_job_farm_maintain_accept_success_1": "$self$ hummed a song as they carefully watered and fertilized the crops.",
@@ -654,7 +671,10 @@
                 "com_job_farm_maintain_9": "$self$ looked at the withered leaves and smiled helplessly, but wasn't too depressed. \"Although it failed, sweating in the sun didn't feel too bad.\"",
                 "com_job_farm_maintain_10": "$self$ patted the dirt off her body. \"At least I learned how to fertilize, I'll definitely grow them well next time!\"",
                 "com_job_farm_maintain_11": "$self$ looked at the leaves eaten by bugs, her eyes turning red with anger. \"I tried so hard... why couldn't I save them!\"",
-                "com_job_farm_maintain_12": "$self$ sat dejectedly on the ridge, breaking a dry twig. \"Wasted a whole afternoon... I'm such an idiot.\""
+                "com_job_farm_maintain_12": "$self$ sat dejectedly on the ridge, breaking a dry twig. \"Wasted a whole afternoon... I'm such an idiot.\"",
+                "com_job_farm_maintain_Neutral_Success_1": "$self$ puts the bucket and tools back in place: \"Watering and weeding are done. That's enough for today.\"",
+                "com_job_farm_maintain_Neutral_Success_2": "\"This field is sorted out. Wrapping up.\" $self$ brushes the soil off her sleeves.",
+                "com_job_farm_maintain_Neutral_Success_3": "$self$ straightens up and nods to $target$: \"Maintenance is all done. Good work.\""
             }
         }
     }

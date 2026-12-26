@@ -286,7 +286,7 @@
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 10
                 },
-                "DifficultyCheck": { "baseD20Check": 5 },
+                "DifficultyCheck": { "baseD20Check": 0 },
                 "description_begin":{ "Entries":[{"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_takingBreak_description_begin_ordered_1", "com_furniture_takingBreak_description_begin_ordered_2", "com_furniture_takingBreak_description_begin_ordered_3"]}, {"texts":["com_furniture_takingBreak_description_begin_1", "com_furniture_takingBreak_description_begin_2", "com_furniture_takingBreak_description_begin_3"]}], "keepLooking":false },
                 "description_ongoing":{ "Entries":[{"texts":["com_furniture_takingBreak_description_ongoing_1", "com_furniture_takingBreak_description_ongoing_2", "com_furniture_takingBreak_description_ongoing_3"]}], "keepLooking":false },
                 "description_onComplete":{ "Entries":[{"keepLooking":true, "texts":["com_furniture_takingBreak_description_onComplete_1", "com_furniture_takingBreak_description_onComplete_2", "com_furniture_takingBreak_description_onComplete_3"]}] },
@@ -365,7 +365,7 @@
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 10
                 },
-                "DifficultyCheck": { "baseD20Check": 5 },
+                "DifficultyCheck": { "baseD20Check": 0 },
                 "description_begin":{ "Entries":[{"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_takingLongBreak_begin_ordered_1", "com_furniture_takingLongBreak_begin_ordered_2", "com_furniture_takingLongBreak_begin_ordered_3"]}, {"texts":["com_furniture_takingLongBreak_begin_1", "com_furniture_takingLongBreak_begin_2", "com_furniture_takingLongBreak_begin_3"]}], "keepLooking":false },
                 "description_ongoing":{ "Entries":[{"texts":["com_furniture_takingLongBreak_ongoing_1", "com_furniture_takingLongBreak_ongoing_2", "com_furniture_takingLongBreak_ongoing_3"]}], "keepLooking":false },
                 "description_onComplete":{ "Entries":[{"keepLooking":true, "texts":["com_furniture_takingLongBreak_description_onComplete_1", "com_furniture_takingLongBreak_description_onComplete_2", "com_furniture_takingLongBreak_description_onComplete_3"]}] },
@@ -418,6 +418,11 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_playVideoGames_displayName_1",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_game_session"],
+                    "triggerChance": 0.4,
+                    "allowOnFailure": true
+                },
                 "comTags": [
                     "furniture",
                     "TV",
@@ -577,6 +582,11 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_watchVideo_displayName_1",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_watch_video"],
+                    "triggerChance": 0.35,
+                    "allowOnFailure": true
+                },
                 "comTags": [
                     "furniture",
                     "TV",
@@ -736,6 +746,11 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_readBooks_displayName_1",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_read_book"],
+                    "triggerChance": 0.35,
+                    "allowOnFailure": true
+                },
                 "comTags": [
                     "furniture",
                     "recreation",
@@ -1895,6 +1910,11 @@
                 "HideWhenInvalid": false,
                 "displayName": "com_furniture_getmeal_displayName",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_meal_taste"],
+                    "triggerChance": 0.35,
+                    "allowOnFailure": false
+                },
                 "comTags": [
                     "furniture",
                     "social",
@@ -2183,6 +2203,11 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_training_shooting_displayName_1",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_training_drill"],
+                    "triggerChance": 0.4,
+                    "allowOnFailure": true
+                },
                 "comTags": [
                     "furniture",
                     "recreation",
@@ -2241,6 +2266,11 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_training_melee_displayName_1",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_training_drill"],
+                    "triggerChance": 0.4,
+                    "allowOnFailure": true
+                },
                 "comTags": [
                     "furniture",
                     "recreation",
@@ -2299,6 +2329,11 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_music_practice_displayName_1",
                 "timeScale": 30,
+                "expEventConfig": {
+                    "expEventIDs": ["exp_event_music_practice"],
+                    "triggerChance": 0.4,
+                    "allowOnFailure": true
+                },
                 "comTags": [
                     "furniture",
                     "recreation",

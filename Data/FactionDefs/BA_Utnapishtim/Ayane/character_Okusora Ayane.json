@@ -105,6 +105,8 @@
       "stat_PSY": 10,
       "stat_WIL": 13,
       "personalityID": "personality_default",
+      "likedTags": [ "reading", "paperbook", "tea", "food_meal", "stroll", "relaxation" ],
+      "dislikedTags": [ "erotic", "combat", "melee" ],
       "traits_body_sex": [
           "trait_Sensitivity_B_supersensitive", "trait_Sensitivity_M_default", "trait_Sensitivity_C_sensitive",
           "trait_Sensitivity_V_sensitive", "trait_Sensitivity_A_default",
@@ -122,7 +124,8 @@
         "trait_SelfEsteem_low",
         "trait_MemoryCapacity_high",
         "trait_MemoryRetention_high",
-        "trait_MentalFortitude_low"
+        "trait_MentalFortitude_low",
+        "trait_SocialEncounter_group"
       ],
 
       "initialInventory":[

@@ -111,7 +111,47 @@ public partial class ResponseEntry
                 v.ValidateIntegrity();
             }
         }
-        public bool GetRandomResponse(out MessageCollect_KojoEntry response, KojoCollector kol, bool skipExecute = false)
+        /// <summary>
+        /// Scoped response-key deduplication set used during same-room greeting passes.
+        /// Set/restored via try/finally by callers such as <see cref="RelationshipManager.NotifyMeeting"/>.
+        /// </summary>
+        internal static HashSet<string> ActiveExcludeResponseKeys;
+
+        static string PickResponseKey(List<string> responses, HashSet<string> excludeResponseKeys)
+        {
+            if (responses == null || responses.Count == 0) return "";
+            if (excludeResponseKeys == null) return Utility.GetRandomElement(responses);
+
+            int unusedCount = 0;
+            for (int i = 0; i < responses.Count; i++)
+            {
+                string key = responses[i];
+                if (!string.IsNullOrEmpty(key) && !excludeResponseKeys.Contains(key)) unusedCount++;
+            }
+
+            string chosen;
+            if (unusedCount > 0)
+            {
+                int pick = UnityEngine.Random.Range(0, unusedCount);
+                chosen = "";
+                for (int i = 0; i < responses.Count; i++)
+                {
+                    string key = responses[i];
+                    if (string.IsNullOrEmpty(key) || excludeResponseKeys.Contains(key)) continue;
+                    if (pick == 0) { chosen = key; break; }
+                    pick--;
+                }
+            }
+            else
+            {
+                chosen = Utility.GetRandomElement(responses);
+            }
+
+            if (!string.IsNullOrEmpty(chosen)) excludeResponseKeys.Add(chosen);
+            return chosen;
+        }
+
+        public bool GetRandomResponse(out MessageCollect_KojoEntry response, KojoCollector kol, bool skipExecute = false, HashSet<string> excludeResponseKeys = null)
         {
             // first apply cost
             if (disabled || !isValid(kol))
@@ -120,13 +160,14 @@ public partial class ResponseEntry
                 return false;
             }
 
+            var activeExcludes = excludeResponseKeys ?? ActiveExcludeResponseKeys;
             MessageCollect_KojoEntry returnV = new MessageCollect_KojoEntry(-1);
 
             if (this.variants.Count > 0)
             {
                 foreach (var variant in variants)
                 {
-                    if (variant.GetRandomResponse(out response, kol, skipExecute))
+                    if (variant.GetRandomResponse(out response, kol, skipExecute, activeExcludes))
                     {
                         if (!variant.keepLooking) return true;
                         returnV.Merge(response);
@@ -140,7 +181,7 @@ public partial class ResponseEntry
             string result = "";
             if (responses.Count > 0)
             {
-                result = LocalizeDictionary.ExpandChoices(LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses)));
+                result = LocalizeDictionary.ExpandChoices(LocalizeDictionary.QueryThenParse(PickResponseKey(responses, activeExcludes)));
                 result = result.Replace("$self$", kol.Owner.FirstName).Replace("$target$", kol.Target != null ? kol.Target.FirstName : !string.IsNullOrEmpty(kol.targetNameOverride) ? kol.targetNameOverride : "null");
             }
 
@@ -198,7 +239,7 @@ public partial class ResponseEntry
 
             return true;
         }
-        public bool GetRandomResponse(out MessageCollect_KojoEntry response, Character_Relationship rel, EvaluationPackage ep, List<string> selfTags, List<string> targetTags, bool isPlayerInvolved = false, bool skipExecute = false)
+        public bool GetRandomResponse(out MessageCollect_KojoEntry response, Character_Relationship rel, EvaluationPackage ep, List<string> selfTags, List<string> targetTags, bool isPlayerInvolved = false, bool skipExecute = false, HashSet<string> excludeResponseKeys = null)
         {
             // first apply cost
             if (disabled || !isValid(rel, selfTags, targetTags, ep))
@@ -207,13 +248,14 @@ public partial class ResponseEntry
                 return false;
             }
 
+            var activeExcludes = excludeResponseKeys ?? ActiveExcludeResponseKeys;
             MessageCollect_KojoEntry returnV = new MessageCollect_KojoEntry(-1);
 
             if (this.variants.Count > 0)
             {
                 foreach (var variant in variants)
                 {
-                    if (variant.GetRandomResponse(out response, rel, ep, selfTags, targetTags, isPlayerInvolved, skipExecute))
+                    if (variant.GetRandomResponse(out response, rel, ep, selfTags, targetTags, isPlayerInvolved, skipExecute, activeExcludes))
                     {
                         if (!variant.keepLooking) return true;
                         returnV.Merge(response);
@@ -227,7 +269,7 @@ public partial class ResponseEntry
             string result = "";
             if (responses.Count > 0)
             {
-                result = LocalizeDictionary.ExpandChoices(LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses)));
+                result = LocalizeDictionary.ExpandChoices(LocalizeDictionary.QueryThenParse(PickResponseKey(responses, activeExcludes)));
                 result = result.Replace("$self$", rel.Owner.FirstName).Replace("$target$", rel.Target.FirstName);
             }
 

@@ -2,9 +2,9 @@
     "Items":{
         "list":[
         {
-            "id":"weapon_simple_sling",
+            "id":"weapon_simple_sling", "weight":0.1,
             "promptTags":["sling","holding weapon"],
-            "Tags":["ranged","simple"],
+            "Tags":["ranged","simple","sling"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Weapon", 
@@ -23,9 +23,9 @@
             ]
         },
         {
-            "id":"weapon_simple_shortbow",
+            "id":"weapon_simple_shortbow", "weight":1,
             "promptTags":["bow","holding bow","archery"],
-            "Tags":["simple","ranged"],
+            "Tags":["simple","ranged","bow"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Weapon", 
@@ -44,9 +44,9 @@
             ]
         },
         {
-            "id":"weapon_simple_lightcrossbow",
+            "id":"weapon_simple_lightcrossbow", "weight":3,
             "promptTags":["crossbow","holding weapon"],
-            "Tags":["simple","ranged"],
+            "Tags":["simple","ranged","crossbow"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Weapon", 

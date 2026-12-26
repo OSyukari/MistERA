@@ -1446,7 +1446,7 @@ public partial class scr_UpdateHandler : MonoBehaviour
                 // before any NPC moves (PlayerMeetUtility); the loop top runs the prompt and the NPC half waits for it
                 var playerRoomBefore = cnManager.Player.CurrentRoom;
                 cnManager.FreeUpdateOneStep(ref totalUpdateTime, ref updateTime, 3, 3);
-                if (PlayerMeetUtility.TryStart(playerRoomBefore))
+                if (BedroomPrivacyUtility.ConsumePendingPrompt() || PlayerMeetUtility.TryStart(playerRoomBefore))
                 {
                     npcPhasePending = true;
                     npcPhasePendingTime = scr_System_Time.current.getCurrentTime();

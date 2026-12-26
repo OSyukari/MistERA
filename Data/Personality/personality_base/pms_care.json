@@ -1,0 +1,176 @@
+{
+    "_doc": "Fallback stubs for PMS talk hint and '照料' care menu kojo entries (personality_base).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Talk_Hint",
+                    "template": "none",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [ "kojo_base_pms_talk_hint" ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Open",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_open" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Reassure_Solitary",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_reassure" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Reassure_Social",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_reassure" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_Analgesic_Solitary",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_offer_analgesic" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_Analgesic_Social",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_offer_analgesic" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_WarmDrink_Solitary",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_offer_warmdrink" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Offer_WarmDrink_Social",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_offer_warmdrink" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Attentive_Solitary",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_attentive" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Attentive_Social",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_attentive" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Solitary_Intimate",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_stay_welcome" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Solitary_First",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_stay_first" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Solitary_Overstay",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_stay_overstay" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Social_Welcome",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_stay_welcome" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Stay_Enough",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_stay_enough" ] } ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "PMS_Care_Leave",
+                    "template": "response",
+                    "variants": [ { "responses": [ "kojo_base_pms_care_leave" ] } ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_base_pms_talk_hint": "交谈间，$self$的神色略显疲惫，似乎身体有些不适。",
+                "kojo_base_pms_care_open": "\"……怎么了？我只是有点累。\"",
+                "kojo_base_pms_care_reassure": "\"……谢谢，感觉好些了。\"",
+                "kojo_base_pms_care_offer_analgesic": "\"……正好需要止痛药，多谢了。\"",
+                "kojo_base_pms_care_offer_warmdrink": "\"……热饮很舒服，谢谢。\"",
+                "kojo_base_pms_care_attentive": "\"……多谢你这么细心照料。\"",
+                "kojo_base_pms_care_stay_first": "\"……谢谢你陪我坐了一会儿，接下来我自己歇歇就好。\"",
+                "kojo_base_pms_care_stay_overstay": "\"……我现在想一个人静一静，请别一直待在这里。\"",
+                "kojo_base_pms_care_stay_welcome": "\"……有你在旁边陪着，安心多了。\"",
+                "kojo_base_pms_care_stay_enough": "\"今天已经陪我够久了，谢谢。\"",
+                "kojo_base_pms_care_leave": "\"好，我先休息一会儿。\""
+            },
+            "en-us": {
+                "kojo_base_pms_talk_hint": "During the conversation, $self$ looks slightly fatigued and uncomfortable.",
+                "kojo_base_pms_care_open": "\"...What is it? I'm just a bit tired.\"",
+                "kojo_base_pms_care_reassure": "\"...Thanks, that helps a bit.\"",
+                "kojo_base_pms_care_offer_analgesic": "\"...Just what I needed. Thank you.\"",
+                "kojo_base_pms_care_offer_warmdrink": "\"...The warm drink feels nice. Thanks.\"",
+                "kojo_base_pms_care_attentive": "\"...Thank you for taking care of things.\"",
+                "kojo_base_pms_care_stay_first": "\"...Thanks for sitting with me a bit. I'll rest alone now.\"",
+                "kojo_base_pms_care_stay_overstay": "\"...I just want some time alone right now. Please give me space.\"",
+                "kojo_base_pms_care_stay_welcome": "\"...Having you here makes me feel better.\"",
+                "kojo_base_pms_care_stay_enough": "\"You've stayed plenty today. Thanks.\"",
+                "kojo_base_pms_care_leave": "\"Alright, I'll rest for a while.\""
+            }
+        }
+    }
+}

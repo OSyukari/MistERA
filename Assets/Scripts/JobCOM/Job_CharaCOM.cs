@@ -172,7 +172,10 @@ public class Job_CharaCOM : Job
             }
             else
             {
-                ActionPackage newP = new ActionPackage_Interaction(this, desiredCOM, new List<int>() { c.RefID }, new List<int>() { Owner.RefID }, -1);
+                var doers = new List<int>(1) { c.RefID };
+                var receivers = new List<int>(1) { Owner.RefID };
+                ActionPackage newP = desiredCOM.MakePackage(this, doers, receivers, -1)
+                    ?? new ActionPackage_Interaction(this, desiredCOM, doers, receivers, -1);
                 // the player allowed this heat step (OnNPCHeatApproachPlayer): accepted without a roll
                 if (desiredCOM.comTags.Contains(HeatApproachUtility.Tag_HeatApproach) && HeatApproachUtility.ConsumePlayerAllowed(c))
                     newP.acceptOnNextRequest = true;

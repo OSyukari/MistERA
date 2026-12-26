@@ -1,0 +1,172 @@
+{
+    "_comment":"Skeletons and zombies. How they fight: Data/Combat/card_foes.json. Not placed in any expedition or event yet",
+    "humanoid_Races":
+    {
+        "list": [
+            {
+                "ID": "creature_undead_skeleton",
+                "_comment":"Bones only: no organs, needs neither food nor sleep",
+                "bodyPartRoot":"head_skeleton_base",
+                "addStatsKeyword":["hp","mp","energy","stamina","physical"],
+                "needs":[],
+                "RaceType":["humanoid", "undead", "skeleton"]
+            },
+            {
+                "ID": "creature_undead_zombie",
+                "bodyPartRoot":"head_humanoid_base",
+                "addStatsKeyword":["hp","mp","energy","stamina","physical"],
+                "needs":[],
+                "RaceType":["humanoid", "undead", "zombie"]
+            }
+        ]
+    },
+    "BodyPartBases":
+    {
+        "BodyPart_Base":
+        [
+            {
+                "id": "head_skeleton_base",
+                "displayName":"%%bodyPart_base_head%%",
+                "tooltip":"An {0}'s skull.",
+                "AvailableSlots":["Hair", "Face", "Eyes"],
+                "childID":["torso_skeleton_base"],
+                "tags":["head"],
+                "sortOrder":0
+            },
+            {
+                "id": "torso_skeleton_base",
+                "displayName":"%%bodyPart_base_torso%%",
+                "tooltip":"An {0}'s ribcage.",
+                "AvailableSlots":["Neck", "Torso"],
+                "childID":["lower_skeleton_base", "arm_skeleton_base_L", "arm_skeleton_base_R"],
+                "tags":["torso"],
+                "sortOrder":1
+            },
+            {
+                "id": "arm_skeleton_base_L",
+                "displayName":"%%bodyPart_base_arm%%",
+                "tooltip":"An {0}'s arm.",
+                "AvailableSlots":["Shoulder", "Arm", "Hand"],
+                "tags":["arm"],
+                "sortOrder":2
+            },
+            {
+                "id": "arm_skeleton_base_R",
+                "displayName":"%%bodyPart_base_arm%%",
+                "tooltip":"An {0}'s arm.",
+                "AvailableSlots":["Shoulder", "Arm", "Hand"],
+                "tags":["arm"],
+                "sortOrder":3
+            },
+            {
+                "id": "lower_skeleton_base",
+                "displayName":"%%bodyPart_base_lower%%",
+                "tooltip":"An {0}'s hips.",
+                "AvailableSlots":["Lower"],
+                "childID":["leg_skeleton_base_L", "leg_skeleton_base_R"],
+                "tags":["lower"],
+                "sortOrder":4
+            },
+            {
+                "id": "leg_skeleton_base_L",
+                "displayName":"%%bodyPart_base_leg%%",
+                "tooltip":"An {0}'s leg.",
+                "AvailableSlots":["Thigh", "Leg", "Feet"],
+                "tags":["knee", "leg", "feet"],
+                "sortOrder":5
+            },
+            {
+                "id": "leg_skeleton_base_R",
+                "displayName":"%%bodyPart_base_leg%%",
+                "tooltip":"An {0}'s leg.",
+                "AvailableSlots":["Thigh", "Leg", "Feet"],
+                "tags":["knee", "leg", "feet"],
+                "sortOrder":6
+            }
+        ]
+    },
+    "Character_Bases":
+    {
+        "generators":[
+            {
+                "ID":"creature_skeleton_sword",
+                "title":"creature_undead_skeleton",
+                "targetBaseIDs":["creature_undead_skeleton_template"],
+                "str_var":1, "con_var":1, "psy_var":0, "wil_var":0,
+                "Appearance":"Male",
+                "inventoryOverride":[ {"ID":"weapon_simple_cutlass","nameOverwrite":""} ]
+            },
+            {
+                "ID":"creature_skeleton_archer",
+                "title":"creature_undead_skeleton_archer",
+                "targetBaseIDs":["creature_undead_skeleton_archer_template"],
+                "str_var":1, "con_var":1, "psy_var":0, "wil_var":0,
+                "Appearance":"Male",
+                "inventoryOverride":[ {"ID":"weapon_simple_shortbow","nameOverwrite":""} ]
+            },
+            {
+                "ID":"creature_skeleton_warrior",
+                "title":"creature_undead_skeleton_warrior",
+                "targetBaseIDs":["creature_undead_skeleton_warrior_template"],
+                "str_var":2, "con_var":2, "psy_var":0, "wil_var":0,
+                "Appearance":"Male",
+                "inventoryOverride":[
+                    {"ID":"weapon_simple_cutlass","nameOverwrite":""},
+                    {"ID":"clothing_outer_head_helmet","nameOverwrite":""},
+                    {"ID":"clothing_outer_breastplate","nameOverwrite":""}
+                ]
+            },
+            {
+                "ID":"creature_zombie",
+                "title":"creature_undead_zombie",
+                "targetBaseIDs":["creature_undead_zombie_template"],
+                "str_var":3, "con_var":2, "psy_var":0, "wil_var":0,
+                "heightVariation": 10,
+                "weightVariation": 12,
+                "Appearance":"Male"
+            }
+        ]
+    },
+    "Encounters":{
+        "list":[
+            { "ID":"skeletons_1", "frontline":["creature_skeleton_sword","creature_skeleton_sword","creature_skeleton_sword","creature_skeleton_sword"] },
+            { "ID":"skeletons_2", "frontline":["creature_skeleton_sword","creature_skeleton_sword","creature_skeleton_sword","creature_skeleton_sword"], "support":["creature_skeleton_archer","creature_skeleton_archer"] },
+            { "ID":"skeletons_3", "frontline":["creature_skeleton_warrior","creature_skeleton_sword","creature_skeleton_sword","creature_skeleton_sword"], "support":["creature_skeleton_archer","creature_skeleton_archer"] },
+            { "ID":"zombies_1", "frontline":["creature_zombie","creature_zombie","creature_zombie","creature_zombie","creature_zombie","creature_zombie"] },
+            { "ID":"zombies_2", "frontline":["creature_zombie","creature_zombie","creature_zombie","creature_zombie","creature_zombie","creature_zombie","creature_zombie","creature_zombie"] },
+            { "ID":"undead_1", "frontline":["creature_skeleton_sword","creature_skeleton_sword","creature_skeleton_sword","creature_zombie","creature_zombie","creature_zombie"] }
+        ]
+    },
+    "Dictionary":
+    {
+        "Entries":
+        {
+            "zh-cn":
+            {
+"creature_undead_skeleton":"骷髅",
+"creature_undead_skeleton_archer":"骷髅弓手",
+"creature_undead_skeleton_warrior":"骷髅战士",
+"creature_undead_zombie":"丧尸",
+"skeletons_1":"骷髅1",
+"skeletons_2":"骷髅2：弓手",
+"skeletons_3":"骷髅3：战士",
+"zombies_1":"丧尸群1",
+"zombies_2":"丧尸群2",
+"undead_1":"亡灵混合1"
+            },
+            "en-us":
+            {
+"creature_undead_skeleton":"Skeleton",
+"creature_undead_skeleton_archer":"Skeleton Archer",
+"creature_undead_skeleton_warrior":"Skeleton Warrior",
+"creature_undead_zombie":"Zombie",
+"skeletons_1":"Skeletons 1",
+"skeletons_2":"Skeletons 2: Archers",
+"skeletons_3":"Skeletons 3: Warrior",
+"zombies_1":"Zombies 1",
+"zombies_2":"Zombies 2",
+"undead_1":"Undead 1"
+            }
+        }
+    }
+}

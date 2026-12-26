@@ -63,6 +63,7 @@ public class MasterList
                 list.Add(SexBehaviors);
                 list.Add(Cards);
                 list.Add(BoardCombat);
+                list.Add(CardCombat);
             }
             return list;
         }
@@ -96,6 +97,8 @@ public class MasterList
     public Index_CombatActionPresets CombatActionPresets = new Index_CombatActionPresets();
     /// <summary>The new combat (Docs/Combat/Plan_UnityPort.md)</summary>
     public Index_BoardCombat BoardCombat = new Index_BoardCombat();
+    /// <summary>The combat with cards (Docs/Combat/Plan_CardsUnityPort.md)</summary>
+    public Index_CardCombat CardCombat = new Index_CardCombat();
     //public Index_CharGenTemplates CharGenTemplates = new Index_CharGenTemplates();
     public Index_EncounterGen Encounters = new Index_EncounterGen();
     //public Index_ExperienceInitializer ExperienceInitializers = new Index_ExperienceInitializer();

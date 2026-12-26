@@ -101,7 +101,7 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
     /// <summary>The begin event of a silent launch (launchEventID "") with a trust reward to pay: shows the gains (FlushMessageExpAll).</summary>
     public const string TrustRewardEventID = "Recreation_Activity_TrustReward";
     /// <summary>Trust each keeper of their promise gains towards each other one (RecreationActivity.trustRewardEligible).</summary>
-    public const float KeptPromiseTrust = 1f;
+    public const float KeptPromiseTrust = 3f;
 
     /// <summary>The instance this job coordinates (RecreationUtility.ActivityKeyFor / ResolveActivityInstance).</summary>
     [JsonProperty] public RecreationActivityKey key = null;
@@ -838,6 +838,40 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
     {
         if (first == second || !IsCurrentParticipant(first) || !IsCurrentParticipant(second)) return false;
         return SharesGroup(first.RefID, second.RefID);
+    }
+
+    /// <summary>c is a confirmed booked attendee physically at the venue while the activity is Gathering or Launched.</summary>
+    public bool IsConfirmedAtVenue(Character_Trainable c)
+    {
+        if (c == null || setupPending || (phase != ActivityPhase.Gathering && phase != ActivityPhase.Launched)) return false;
+        if (phase == ActivityPhase.Gathering ? !GatherOpen : !VisitIsLive) return false;
+        if (!IsConfirmedAttendee(c)) return false;
+        var rec = FindParticipant(c.RefID);
+        if (rec != null && (rec.state == ActivityParticipantState.Left || rec.state == ActivityParticipantState.Released)) return false;
+        var venue = Venue;
+        return venue != null && scr_System_CampaignManager.current.GetCharaRoomInstance(c.RefID)?.FactionOwner?.Faction == venue;
+    }
+
+    /// <summary>Both characters are confirmed booked groupmates physically at the venue during Gathering or Launched.</summary>
+    public bool SharesConfirmedVenueGroup(Character_Trainable first, Character_Trainable second)
+    {
+        if (first == null || second == null || first == second) return false;
+        if (!IsConfirmedAtVenue(first) || !IsConfirmedAtVenue(second)) return false;
+        return SharesGroup(first.RefID, second.RefID);
+    }
+
+    /// <summary>Both characters share an active companion group for acceptance bonuses (Launched participants or confirmed booked groupmates at the venue during Gathering/Launched).</summary>
+    public bool SharesActivityCompanionGroup(Character_Trainable first, Character_Trainable second)
+    {
+        return SharesLaunchedGroup(first, second) || SharesConfirmedVenueGroup(first, second);
+    }
+
+    /// <summary>True when command is one of this activity's own activityCommands (or a child of one) or basic chat.</summary>
+    public bool IsBookedActivityOrChatCommand(COM command)
+    {
+        if (command == null) return false;
+        if (command.ID == "com_interaction_talk" || command.ID == "com_interaction_talk_topic") return true;
+        return MatchesCommand(VisitActivity?.activityCommands, command);
     }
 
     [JsonIgnore] readonly Dictionary<string, Stat_Modifier> activityMoodletModifiers = new Dictionary<string, Stat_Modifier>();
@@ -2067,7 +2101,7 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
     {
         var tookPart = new List<Character_Trainable>();
         var kept = new List<Character_Trainable>();
-        Character_Trainable player = null, host = null;
+        Character_Trainable player = null, host = null, npcTookPart = null;
         int hostRef = key.isSession && _session != null ? _session.hostRef : -1;
         for (int i = 0; i < participants.Count; i++)
         {
@@ -2078,7 +2112,11 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
             tookPart.Add(c);
             if (rec.keptPromise) kept.Add(c);
             if (c.RefID == 0) player = c;
-            else if (c.RefID == hostRef) host = c;
+            else
+            {
+                if (npcTookPart == null) npcTookPart = c;
+                if (c.RefID == hostRef) host = c;
+            }
         }
         if (tookPart.Count == 0) return null;
 
@@ -2096,12 +2134,28 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
             if (list.Count > 0) ev.Targets[kvp.Key] = list;
         }
         ev.Targets["tookPart"] = tookPart;
+        if (npcTookPart != null)
+        {
+            ev.Targets["npcTookPart"] = new List<Character_Trainable>() { npcTookPart };
+            ev.AppendStrings["hasNpcTookPart"] = new List<string>() { "true" };
+        }
+        if (player != null)
+        {
+            if (!ev.Targets.ContainsKey("player")) ev.Targets["player"] = new List<Character_Trainable>() { player };
+            ev.AppendStrings["playerTookPart"] = new List<string>() { "true" };
+        }
         if (kept.Count > 0)
         {
             ev.Targets["keptPromise"] = kept;
             ev.AppendStrings["hasKeptPromise"] = new List<string>() { "true" };
         }
-        if (VisitActivity?.trustRewardEligible == true) ev.AppendStrings["activityTrustEligible"] = new List<string>() { "true" };
+        var visitAct = VisitActivity;
+        if (visitAct != null)
+        {
+            if (visitAct.trustRewardEligible) ev.AppendStrings["activityTrustEligible"] = new List<string>() { "true" };
+            if (!string.IsNullOrEmpty(visitAct.ID)) ev.AppendStrings["activityID"] = new List<string>() { visitAct.ID };
+            if (!string.IsNullOrEmpty(visitAct.TypeID)) ev.AppendStrings["activityTypeID"] = new List<string>() { visitAct.TypeID };
+        }
         ev.AppendStrings["activityEnded"] = new List<string>() { "true" };
         ev.AppendStrings["activityName"] = new List<string>() { string.IsNullOrEmpty(activityNameKey) ? "" : LocalizeDictionary.QueryThenParse(activityNameKey) };
         ev.AppendStrings["playerInvite"] = new List<string>() { PlayerInviteStatus() };

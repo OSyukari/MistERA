@@ -121,6 +121,8 @@
     "stat_PSY": 10,
     "stat_WIL": 10,
     "personalityID": "personality_default",
+    "likedTags": [ "coffee", "tea", "reading", "paperbook", "relaxation", "sauna" ],
+    "dislikedTags": [ "gaming", "arcade", "erotic" ],
     "traits_body_sex": [
         "trait_Sensitivity_B_default", "trait_Sensitivity_M_default", "trait_Sensitivity_C_default",
         "trait_Sensitivity_V_default", "trait_Sensitivity_A_default",
@@ -145,7 +147,8 @@
         ],
         "traits":[
             "trait_SleepLength_less",
-            "trait_SleepQuality_shallow"
+            "trait_SleepQuality_shallow",
+            "trait_SocialEncounter_default"
         ],
     "initialInventory":[
             { "ID":"clothing_bluearchive_Navigator_SleevelessMinidress" },

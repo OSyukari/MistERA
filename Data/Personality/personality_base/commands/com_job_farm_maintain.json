@@ -351,6 +351,18 @@
                                     "responses": [
                                         "pb_com_job_farm_maintain_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_job_farm_maintain_10"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -490,6 +502,7 @@
                 "pb_com_job_farm_maintain_7": "(unimplemented)",
                 "pb_com_job_farm_maintain_8": "(unimplemented)",
                 "pb_com_job_farm_maintain_9": "(unimplemented)",
+                "pb_com_job_farm_maintain_10": "(unimplemented)",
                 "pb_com_job_farm_maintain_Refuse_1": "$self$摇头拒绝。\n\"农田维护的事现在不干，你自己处理吧。\"",
                 "pb_com_job_farm_maintain_Refuse_2": "$self$摆手推辞。\n\"先不了，我现在没空去弄田里的事。\"",
                 "pb_com_job_farm_maintain_Refuse_3": "(unimplemented)"

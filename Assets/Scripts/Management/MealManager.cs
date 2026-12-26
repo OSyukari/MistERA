@@ -7,6 +7,7 @@ using UnityEngine;
 public class MealManager
 {
     [JsonProperty] private List<AdditiveEntry> additives = new List<AdditiveEntry>();
+    [JsonProperty] private Dictionary<int, List<int>> cookedByHour = new Dictionary<int, List<int>>();
     Manageable Owner = null;
 
     public void ReEstablishParent(Manageable owner)
@@ -18,6 +19,41 @@ public class MealManager
     public MealManager(Manageable owner)
     {
         ReEstablishParent(owner);
+    }
+
+    // ── Shared cooking tracking (P3-8) ──────────────────────────────────────
+
+    public void RecordCoCooks(int mealHour, List<int> actorRefs)
+    {
+        if (actorRefs == null || actorRefs.Count < 2) return;
+        if (cookedByHour == null) cookedByHour = new Dictionary<int, List<int>>();
+        if (!cookedByHour.TryGetValue(mealHour, out var cooks) || cooks == null)
+        {
+            cooks = new List<int>(actorRefs.Count);
+            cookedByHour[mealHour] = cooks;
+        }
+        for (int i = 0; i < actorRefs.Count; i++)
+        {
+            int actorRef = actorRefs[i];
+            if (!cooks.Contains(actorRef)) cooks.Add(actorRef);
+        }
+    }
+
+    public bool CookedTogetherAtHour(int mealHour, int charaA, int charaB)
+    {
+        if (cookedByHour == null || charaA == charaB) return false;
+        if (cookedByHour.TryGetValue(mealHour, out var curr) && curr != null
+            && curr.Contains(charaA) && curr.Contains(charaB))
+            return true;
+        if (cookedByHour.TryGetValue(mealHour - 1, out var prev) && prev != null
+            && prev.Contains(charaA) && prev.Contains(charaB))
+            return true;
+        return false;
+    }
+
+    public void ClearCookedByHour()
+    {
+        cookedByHour?.Clear();
     }
 
     // ── Poison management ───────────────────────────────────────────────────

@@ -51,6 +51,12 @@ public abstract class CharaTemplate
     public string characterComment = "";
     /// <summary> non-body traits </summary>
     public List<string> traits = new List<string>();
+    /// <summary>Preferred item / media / recreation tags (weighted recreation AI and gift reactions).</summary>
+    [JsonProperty] public List<string> likedTags = new List<string>();
+    /// <summary>Disliked item / media / recreation tags.</summary>
+    [JsonProperty] public List<string> dislikedTags = new List<string>();
+    /// <summary>Specific loved item base IDs (always evaluated as Loved).</summary>
+    [JsonProperty] public List<string> likedItemIDs = new List<string>();
     /// <summary> non-sexual body traits (skin, hair...), seed data copied onto Character_Body </summary>
     public List<string> traits_body = new List<string>();
     /// <summary> seed data copied onto Character_Body.hairstyle (null = random default hairstyle) </summary>
@@ -117,6 +123,76 @@ public abstract class CharaTemplate
             if (t.Parent.isBodyTrait) result.Add(t);
         }
     }
+
+    static bool ContainsTagIgnoreCase(List<string> list, string value)
+    {
+        if (list == null || string.IsNullOrEmpty(value)) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (string.Equals(list[i], value, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+
+    int EvaluateTagPreferenceInternal(IEnumerable<string> tags, string itemID, IEnumerable<string> extraTags = null)
+    {
+        bool hasLikedIDs = likedItemIDs != null && likedItemIDs.Count > 0;
+        bool hasLikedTags = likedTags != null && likedTags.Count > 0;
+        bool hasDislikedTags = dislikedTags != null && dislikedTags.Count > 0;
+        if (!hasLikedIDs && !hasLikedTags && !hasDislikedTags) return 0;
+
+        if (hasLikedIDs && !string.IsNullOrEmpty(itemID) && ContainsTagIgnoreCase(likedItemIDs, itemID))
+            return 2;
+
+        if (!hasLikedTags && !hasDislikedTags) return 0;
+
+        int likedCount = 0;
+        HashSet<string> matchedLiked = null;
+
+        bool CheckTags(IEnumerable<string> src)
+        {
+            if (src == null) return false;
+            foreach (var tag in src)
+            {
+                if (string.IsNullOrEmpty(tag)) continue;
+                if (hasDislikedTags && ContainsTagIgnoreCase(dislikedTags, tag)) return true;
+                if (hasLikedTags && ContainsTagIgnoreCase(likedTags, tag))
+                {
+                    if (matchedLiked == null) matchedLiked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    if (matchedLiked.Add(tag)) likedCount++;
+                }
+            }
+            return false;
+        }
+
+        if (CheckTags(tags) || CheckTags(extraTags)) return -1;
+        if (likedCount >= 2) return 2;
+        if (likedCount == 1) return 1;
+        return 0;
+    }
+
+    /// <summary>
+    /// Evaluates how much this character prefers an item: +2 (Loved: likedItemIDs match or 2+ likedTags),
+    /// +1 (Liked: 1 likedTag), -1 (Disliked: any dislikedTag), 0 (Neutral).
+    /// </summary>
+    public int EvaluateItemPreference(Item_Base item)
+    {
+        if (item == null) return 0;
+        var media = !string.IsNullOrEmpty(item.ID) ? ItemComponentTemplate_Media.Of(item.ID) : null;
+        return EvaluateTagPreferenceInternal(item.Tags, item.ID, media?.mediaTags);
+    }
+
+    /// <summary>
+    /// Multiplicative weight for AI selection: 2.2f (Loved), 1.6f (Liked), 0.45f (Disliked), 1.0f (Neutral).
+    /// </summary>
+    public float GetTagPreferenceWeight(IEnumerable<string> tags, string itemID = null)
+    {
+        int score = EvaluateTagPreferenceInternal(tags, itemID);
+        if (score >= 2) return 2.2f;
+        if (score == 1) return 1.6f;
+        if (score < 0) return 0.45f;
+        return 1.0f;
+    }
 }
 
 public class presetInventory
@@ -170,6 +246,9 @@ public class CharaSafeTemplate : CharaTemplate
         this.initialRelationship = new List<RelationshipManager.presetRelationship>(t.initialRelationship);
         this.initialExperiences = new List<string>(t.initialExperiences);
         this.basicExperience = t.basicExperience;
+        this.likedTags = t.likedTags != null ? new List<string>(t.likedTags) : new List<string>();
+        this.dislikedTags = t.dislikedTags != null ? new List<string>(t.dislikedTags) : new List<string>();
+        this.likedItemIDs = t.likedItemIDs != null ? new List<string>(t.likedItemIDs) : new List<string>();
     }
 
     public override void SetGender(Humanoid_GenderAppearance gender)
@@ -331,6 +410,9 @@ public class CharaTrainableTemplate : CharaTemplate
         this.initialRelationship = new List<RelationshipManager.presetRelationship>(t.initialRelationship);
         this.initialExperiences = new List<string>(t.initialExperiences);
         this.basicExperience = t.basicExperience;
+        this.likedTags = t.likedTags != null ? new List<string>(t.likedTags) : new List<string>();
+        this.dislikedTags = t.dislikedTags != null ? new List<string>(t.dislikedTags) : new List<string>();
+        this.likedItemIDs = t.likedItemIDs != null ? new List<string>(t.likedItemIDs) : new List<string>();
         this.Age = (t as CharaTrainableTemplate)?.Age;
     }
 }

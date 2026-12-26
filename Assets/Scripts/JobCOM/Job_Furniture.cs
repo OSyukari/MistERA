@@ -940,7 +940,7 @@ public class Job_Furniture : Job
             // NPCs only auto-join symmetric/mutual commands (TreatReceiverAsDoer); unequal/asymmetric commands stay player-joinable via UI
             var list2 = MakePackagesJoinable(c, mutualOnly: true);
 
-            var pl1 = list1.Count > 0 ? Utility.GetRandomElement(list1) : null;
+            var pl1 = PickWeightedPackage(c, list1);
             // join an ongoing package over starting one - the player's first (Job.PickJoinable / JoinPackage)
             var pl2 = PickJoinable(list2);
             activityDispatchHints.Remove(c.RefID);
@@ -1446,6 +1446,56 @@ public class Job_Furniture : Job
     public bool CanCOMAcceptMoreActor(COM com, Character_Trainable c)
     {
         return CanCOMAcceptMoreActor(com, c.RefID);
+    }
+
+    static ActionPackage PickWeightedPackage(Character_Trainable c, List<ActionPackage> packages)
+    {
+        if (packages == null || packages.Count == 0) return null;
+        if (packages.Count == 1) return packages[0];
+
+        var tpl = c?.Template;
+        if (tpl == null || ((tpl.likedTags == null || tpl.likedTags.Count == 0)
+            && (tpl.dislikedTags == null || tpl.dislikedTags.Count == 0)
+            && (tpl.likedItemIDs == null || tpl.likedItemIDs.Count == 0)))
+        {
+            return Utility.GetRandomElement(packages);
+        }
+
+        float total = 0f;
+        float[] weights = new float[packages.Count];
+        var tagBuf = new List<string>(8);
+        for (int i = 0; i < packages.Count; i++)
+        {
+            var com = packages[i]?.targetCOM;
+            float w = 1f;
+            if (com != null)
+            {
+                tagBuf.Clear();
+                string itemID = null;
+                if (com is COM_UseItemCOM useItem && useItem.InnerItem != null)
+                {
+                    itemID = useItem.InnerItem.ID;
+                    if (useItem.InnerItem.Tags != null) tagBuf.AddRange(useItem.InnerItem.Tags);
+                    var media = ItemComponentTemplate_Media.Of(itemID);
+                    if (media?.mediaTags != null) tagBuf.AddRange(media.mediaTags);
+                }
+                if (com.comTags != null) tagBuf.AddRange(com.comTags);
+                w = tpl.GetTagPreferenceWeight(tagBuf, itemID);
+            }
+            if (w < 0.01f) w = 0.01f;
+            weights[i] = w;
+            total += w;
+        }
+
+        if (total <= 0f) return Utility.GetRandomElement(packages);
+        float roll = UnityEngine.Random.Range(0f, total);
+        float acc = 0f;
+        for (int i = 0; i < packages.Count; i++)
+        {
+            acc += weights[i];
+            if (roll <= acc) return packages[i];
+        }
+        return packages[packages.Count - 1];
     }
 
     public override void OnAfterDeserialize()

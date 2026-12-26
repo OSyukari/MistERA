@@ -1,0 +1,111 @@
+{
+    "_doc": "P3-8 Gift-Giving ('赠礼') and Money-Coercion ('砸钱利诱') kojo entries (female, personality_default).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Gift_Loved",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_gift_loved_1", "kojo_gift_loved_2", "kojo_gift_loved_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Gift_Liked",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_gift_liked_1", "kojo_gift_liked_2", "kojo_gift_liked_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Gift_Neutral",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_gift_neutral_1", "kojo_gift_neutral_2", "kojo_gift_neutral_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Gift_Disliked",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_gift_disliked_1", "kojo_gift_disliked_2", "kojo_gift_disliked_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Bribe_Success",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_bribe_success_1", "kojo_threaten_bribe_success_2", "kojo_threaten_bribe_success_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Threaten_Bribe_Refuse",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_threaten_bribe_refuse_1", "kojo_threaten_bribe_refuse_2", "kojo_threaten_bribe_refuse_3" ] }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_gift_loved_1": "「诶、这个是送给我的吗！？……太棒了，我一直都很喜欢这种！谢谢你，$target$！」",
+                "kojo_gift_loved_2": "「……你竟然连我的喜好都记得这么清楚。这份礼物，我会好好珍惜的。」",
+                "kojo_gift_loved_3": "$self$的眼睛顿时亮了起来，捧着礼物露出由衷的笑容：「真的可以收下吗？太开心了！」",
+                "kojo_gift_liked_1": "「嗯，这个正合我意呢。谢谢你的心意，$target$。」",
+                "kojo_gift_liked_2": "「挑得很有眼光嘛，我很喜欢。我会好好用起来的。」",
+                "kojo_gift_liked_3": "$self$接过礼物轻轻点头，嘴角扬起一抹温和的笑意：「谢谢，我很开心。」",
+                "kojo_gift_neutral_1": "「给我的？嗯，谢谢你特意准备。」",
+                "kojo_gift_neutral_2": "「虽然平时不太会主动买这种，不过既然是你的心意，我就收下了。」",
+                "kojo_gift_neutral_3": "$self$礼貌地接过礼物收好：「谢谢，$target$。」",
+                "kojo_gift_disliked_1": "「唔……这个嘛，其实不太合我的口味呢……不过既然送来了，就先收着吧。」",
+                "kojo_gift_disliked_2": "$self$盯着手里的东西微微皱起眉，勉强维持着礼貌：「……谢谢，下次不用特意挑这种了。」",
+                "kojo_gift_disliked_3": "「呃……你觉得我会喜欢这个吗？算了，还是谢了。」",
+                "kojo_threaten_bribe_success_1": "$self$盯着被强塞进手里的那叠钞票，脸色沉了下来，指节微微发白：「……拿钱来压我吗？好，这笔账我记下了，你想让我做什么？」",
+                "kojo_threaten_bribe_success_2": "「……一万日元就想把我绑住吗？真是令人不快的手段……罢了，拿了你的钱，短时间内我不会违抗你。」",
+                "kojo_threaten_bribe_success_3": "$self$咬了咬唇，终究没把钱推回去，只是眼神里多了几分戒备与畏怯：「……我知道了。这笔人情，我认了。」",
+                "kojo_threaten_bribe_refuse_1": "「想用钱砸我？……你先看看自己口袋里够不够数再说吧。」$self$冷冷瞥了一眼，转身不再理会。",
+                "kojo_threaten_bribe_refuse_2": "「连拿得出手的筹码都没有，就别在这里摆阔了。」（需要 ¥10,000）",
+                "kojo_threaten_bribe_refuse_3": "$self$看着你空空如也的手，嗤笑了一声：「没钱就别学人家搞利诱这套。」（需要 ¥10,000）"
+            },
+            "en-us": {
+                "kojo_gift_loved_1": "\"W-wait, is this really for me?! I've always loved this kind of thing! Thank you so much, $target$!\"",
+                "kojo_gift_loved_2": "\"...You actually remembered my tastes this well. I'll treasure this.\"",
+                "kojo_gift_loved_3": "$self$'s eyes light up as she holds the gift close with a genuine smile. \"May I really keep it? I'm so happy!\"",
+                "kojo_gift_liked_1": "\"Oh, this is right up my alley. Thank you for thinking of me, $target$.\"",
+                "kojo_gift_liked_2": "\"You've got good taste—I like this a lot. I'll put it to good use.\"",
+                "kojo_gift_liked_3": "$self$ accepts the gift with a warm smile. \"Thank you, that really made my day.\"",
+                "kojo_gift_neutral_1": "\"For me? Well, thank you for the thought.\"",
+                "kojo_gift_neutral_2": "\"Not something I'd usually pick out myself, but I appreciate the gesture.\"",
+                "kojo_gift_neutral_3": "$self$ accepts the gift politely and tucks it away. \"Thanks, $target$.\"",
+                "kojo_gift_disliked_1": "\"Ah... this isn't really my thing, to be honest... Still, I'll take it for now.\"",
+                "kojo_gift_disliked_2": "$self$ frowns slightly at the gift, keeping her tone polite. \"...Thanks, though you don't need to get me this sort of thing next time.\"",
+                "kojo_gift_disliked_3": "\"Uh... did you think I'd like this? Never mind—thanks anyway.\"",
+                "kojo_threaten_bribe_success_1": "$self$ stares down at the wad of cash forced into her hand, her expression darkening. \"...Trying to buy my compliance? Fine. I owe you now—what do you want?\"",
+                "kojo_threaten_bribe_success_2": "\"...¥10,000 to put me in your debt? How distasteful... Very well. Since I've taken it, I won't cross you for now.\"",
+                "kojo_threaten_bribe_success_3": "$self$ bites her lip and doesn't push the money back, a wary tension settling into her eyes. \"...Understood. I'll remember what I owe you.\"",
+                "kojo_threaten_bribe_refuse_1": "\"Trying to throw money at me? Check your own wallet first.\" $self$ shoots you a cold look and turns away.",
+                "kojo_threaten_bribe_refuse_2": "\"Don't act like a big spender when you can't even put the cash on the table.\" (Requires ¥10,000)",
+                "kojo_threaten_bribe_refuse_3": "$self$ glances at your empty hand and scoffs. \"Save the bribery act for when you actually have the money.\" (Requires ¥10,000)"
+            }
+        }
+    }
+}

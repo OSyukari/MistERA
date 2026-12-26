@@ -49,6 +49,26 @@ public partial class EvaluationPackage
     /// requester is never penalized, asked or demanded for their own act - and granted when it runs (GrantRequesterPermissions).</summary>
     List<MissingPermission> requesterPermissions = new List<MissingPermission>();
 
+    /// <summary>Warm-atmosphere and coerced auto-grants queued during RequestMissingPermissions and committed only if the
+    /// act is accepted or forced (CommitPendingPermissionGrants), preventing grant kojo on a refused attempt.</summary>
+    [JsonIgnore] List<MissingPermission> pendingWarmGrants = new List<MissingPermission>();
+    [JsonIgnore] List<MissingPermission> pendingCoercedGrants = new List<MissingPermission>();
+
+    bool IsPendingAutoGrant(PermissionDefinition definition, Character_Trainable granter, Character_Trainable holder)
+    {
+        for (int i = 0; i < pendingWarmGrants.Count; i++)
+        {
+            var m = pendingWarmGrants[i];
+            if (m.Definition == definition && m.Granter == granter && m.Holder == holder) return true;
+        }
+        for (int i = 0; i < pendingCoercedGrants.Count; i++)
+        {
+            var m = pendingCoercedGrants[i];
+            if (m.Definition == definition && m.Granter == granter && m.Holder == holder) return true;
+        }
+        return false;
+    }
+
     /// <summary>Clears what the latest Evaluate found (Evaluate, before the willingness checks).</summary>
     void ResetPermissionResults()
     {
@@ -151,7 +171,8 @@ public partial class EvaluationPackage
 
             // Preview the same individual grants the action would receive, without storing them.
             if (query.Error.Length == 0 && (Package?.PreviewPermissionGrants == PermissionGrantSource.Event
-                || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request && PermissionService.AcceptsRequest(self, holder, query))))
+                || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request && PermissionService.AcceptsRequest(self, holder, query))
+                || IsPendingAutoGrant(definition, self, holder)))
             {
                 definition.EvaluateActPermission(this, result, self, holder, query, true);
                 continue;
@@ -235,6 +256,8 @@ public partial class EvaluationPackage
         if (permissionRequestsDone) return;
         permissionRequestsDone = true;
         permissionKojoTarget = kojoTarget;
+        pendingWarmGrants.Clear();
+        pendingCoercedGrants.Clear();
         if (Package == null || targetCOM == null || Doer == null) return;
         if (Receiver == null && (Package.Master == null || Package.Master == Doer)) return;
         if (Receiver != null && Doer == Receiver) return;
@@ -269,9 +292,23 @@ public partial class EvaluationPackage
             }
             if (!PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query))
             {
+                // P3-4: Coerced temporary permission under active intimidated pressure + afraid/terrified attitude.
+                // Defer grant & kojo until TryRespond confirms acceptance/force so a refused act never grants or logs it.
+                if (PermissionService.AcceptsCoercedRequest(missing.Granter, missing.Holder, missing.Query))
+                {
+                    pendingCoercedGrants.Add(missing);
+                    continue;
+                }
+
                 // refusal kojo once per scene for the pair and permission; the next rounds ask again silently
                 if (!ShouldSuppressRefusedPermissionKojo(missing) && TryRecordPermissionAnswer(missing))
                     LogPermissionKojo(missing.Granter, missing.Holder, PermissionRefusedKojoID(missing.Definition.ID), PermissionGrantType.Normal);
+                continue;
+            }
+            // P3-3: Warm atmosphere framing grant — defer until TryRespond confirms acceptance/force to avoid refusal whiplash.
+            if (missing.Granter.Relationships != null && missing.Granter.Relationships.HasDeepTalkAtmosphere(missing.Holder))
+            {
+                pendingWarmGrants.Add(missing);
                 continue;
             }
             // Lifetime is independent of request eligibility (nonpartners receive today's grant).
@@ -282,6 +319,53 @@ public partial class EvaluationPackage
                 && Package.ResolveInEvent)
                 EventUtility.LogPermissionGrant(Package.SourceEvent, missing, grantType, permissionKojoTarget);
         }
+    }
+
+    /// <summary>
+    /// Commits deferred warm-atmosphere and coerced auto-grants only when the act is accepted or forced;
+    /// discards them silently when the NPC refuses so no grant or framing kojo fires on a rejected attempt.
+    /// </summary>
+    internal void CommitPendingPermissionGrants(Memory_Response forceAccept)
+    {
+        if (pendingWarmGrants.Count == 0 && pendingCoercedGrants.Count == 0) return;
+        bool accepted = response >= Memory_Response.Accept || forceAccept >= Memory_Response.Accept;
+        if (accepted)
+        {
+            for (int i = 0; i < pendingWarmGrants.Count; i++)
+            {
+                var missing = pendingWarmGrants[i];
+                var grantType = PermissionService.ResolveGrantType(missing.Query, PermissionGrantSource.Request);
+                if (!PermissionService.TryGrant(missing.Granter, missing.Holder, missing.Definition.ID, PermissionGrantSource.Request,
+                    out var changed) || !changed) continue;
+                LogPermissionKojo(missing.Granter, missing.Holder, "Permission_WarmAtmosphere_Grant", grantType);
+                if (!LogPermissionKojo(missing.Granter, missing.Holder, PermissionGrantedKojoID(missing.Definition.ID), grantType)
+                    && Package.ResolveInEvent)
+                    EventUtility.LogPermissionGrant(Package.SourceEvent, missing, grantType, permissionKojoTarget);
+            }
+            for (int i = 0; i < pendingCoercedGrants.Count; i++)
+            {
+                var missing = pendingCoercedGrants[i];
+                if (!PermissionService.TryGrantCoerced(missing.Granter, missing.Holder, missing.Definition.ID, out var coercedChanged)
+                    || !coercedChanged) continue;
+                LogPermissionKojo(missing.Granter, missing.Holder, "Permission_Coerced_Grant", PermissionGrantType.Temporary);
+                missing.Granter.Relationships?.IncreaseRelationshipWith(missing.Holder.RefID, RelationshipScoreType.Badwill, 8f, null, silent: false);
+                if (missing.Granter.Memory != null)
+                {
+                    string desc = LocalizeDictionary.QueryThenParse("mem_coerced_permission_grant")
+                        .Replace("$target$", missing.Holder.CallName)
+                        .Replace("$permission$", LocalizeDictionary.QueryThenParse(missing.Definition.displayName));
+                    var mem = new MemInstance(
+                        new List<int> { missing.Holder.RefID },
+                        new List<string> { "coerced" },
+                        "", -1, missing.Holder.RefID, false,
+                        Memory_Response.Refuse, Memory_Attitude.Neutral, desc);
+                    mem.AddMoodletScore(-1f, -1f, 0f);
+                    missing.Granter.Memory.AddEntry(mem, new List<string> { "forbidMerge", "coerced" });
+                }
+            }
+        }
+        pendingWarmGrants.Clear();
+        pendingCoercedGrants.Clear();
     }
 
     /// <summary>Kojo the granter says when a request for permissionID is refused ([id]_Refused) - shared with the

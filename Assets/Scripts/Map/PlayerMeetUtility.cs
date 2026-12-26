@@ -23,6 +23,8 @@ public static class PlayerMeetUtility
     public const string OptionsKey = "meetOptions";
     public const int HoldMinutes = 1;
 
+    static readonly HashSet<string> _greetUsedResponses = new HashSet<string>();
+
     /// <summary> roomBefore = the player's room before this minute's player APs ran. True when the prompt started. </summary>
     public static bool TryStart(Room_Instance roomBefore)
     {
@@ -42,6 +44,7 @@ public static class PlayerMeetUtility
             if (c == null || c == player || cnManager.TravelsWithPlayer(c.RefID)) continue;
             if (!MapUtility.CanSee(player, c)) continue;
             if (SaidGoodbye(player, c)) continue;
+            if (c.Relationships != null && c.Relationships.BehaviorInCooldown(RelationshipManager.HallwayMeetCooldownID)) continue;
             bool asleep = IsAsleep(c);
             // arrival: only those on their way out
             if (!passing && (asleep || !IsEnRoute(c))) continue;
@@ -61,7 +64,7 @@ public static class PlayerMeetUtility
             () => scr_UpdateHandler.current.AddEventCallback(() => Greet(player, awake))
         };
         // [道别] / [继续前进] (the event's own options, PlayerMeet.json)
-        ev.FunctionCalls["goodbye"] = new List<Action>() { () => RememberGoodbye(player, met) };
+        ev.FunctionCalls["goodbye"] = new List<Action>() { () => { RememberGoodbye(player, met); SetHallwayMeetCooldown(met); } };
 
         var greetResults = new List<Event.EventEntry.Executor>()
         {
@@ -74,7 +77,7 @@ public static class PlayerMeetUtility
             options.Add(new Event.EventEntry.Options()
             {
                 option = "PlayerMeet_stop",
-                onSelect = e => StopPlayerMovement(player),
+                onSelect = e => { StopPlayerMovement(player); SetHallwayMeetCooldown(met); },
             });
             string helloDisabled = timeStop ? "PlayerMeet_timeStopped" : awake.Count < 1 ? "PlayerMeet_allAsleep" : "";
             bool canHello = helloDisabled.Length == 0;
@@ -83,7 +86,7 @@ public static class PlayerMeetUtility
                 option = "PlayerMeet_stopHello",
                 line = "PlayerMeet_helloLine",
                 tooltip = "PlayerMeet_helloTooltip",
-                onSelect = canHello ? (Action<EventInstance>)(e => { StopPlayerMovement(player); Hold(awake); }) : null,
+                onSelect = canHello ? (Action<EventInstance>)(e => { StopPlayerMovement(player); Hold(awake); SetHallwayMeetCooldown(met); }) : null,
                 disabledReasonKey = helloDisabled,
                 Results = canHello ? greetResults : new List<Event.EventEntry.Executor>(),
             });
@@ -95,7 +98,7 @@ public static class PlayerMeetUtility
                 option = "PlayerMeet_hello",
                 line = "PlayerMeet_helloLine",
                 tooltip = "PlayerMeet_helloTooltip",
-                onSelect = e => Hold(awake),
+                onSelect = e => { Hold(awake); SetHallwayMeetCooldown(met); },
                 Results = greetResults,
             });
         }
@@ -197,15 +200,38 @@ public static class PlayerMeetUtility
         }
     }
 
+    static void SetHallwayMeetCooldown(List<Character_Trainable> charas)
+    {
+        if (charas == null) return;
+        for (int i = 0; i < charas.Count; i++)
+        {
+            charas[i]?.Relationships?.BehaviorCooldown(
+                RelationshipManager.HallwayMeetCooldownID,
+                0,
+                RelationshipManager.HallwayMeetCooldownMinutes);
+        }
+    }
+
     /// <summary> each awake character met greets the player (the room meeting's DailyGreeting kojo) </summary>
     static void Greet(Character_Trainable player, List<Character_Trainable> charas)
     {
+        if (player == null || charas == null || charas.Count == 0) return;
         UtilityEX.GetEPsFrom(player, out List<EvaluationPackage> playerEPs);
-        foreach (var c in charas)
+        _greetUsedResponses.Clear();
+        try
         {
-            if (c == null || c.forbidGreeting || player.CurrentRoom != c.CurrentRoom) continue;
-            UtilityEX.GetEPsFrom(c, out List<EvaluationPackage> eps);
-            c.Relationships.NotifyMeeting(player, eps, playerEPs, "DailyGreeting");
+            foreach (var c in charas)
+            {
+                if (c == null || c.forbidGreeting || player.CurrentRoom != c.CurrentRoom) continue;
+                if (!MapUtility.CanSee(player, c)) continue;
+                UtilityEX.GetEPsFrom(c, out List<EvaluationPackage> eps);
+                if (c.Relationships.NotifyMeeting(player, eps, playerEPs, "DailyGreeting", _greetUsedResponses))
+                    c.Relationships.SetRoomGreetingCooldown(player);
+            }
+        }
+        finally
+        {
+            _greetUsedResponses.Clear();
         }
     }
 

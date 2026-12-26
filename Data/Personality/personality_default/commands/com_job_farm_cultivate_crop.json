@@ -396,6 +396,20 @@
                                         "com_job_farm_cultivate_crop_6",
                                         "com_job_farm_cultivate_crop_15"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "com_job_farm_cultivate_crop_Neutral_Success_1",
+                                        "com_job_farm_cultivate_crop_Neutral_Success_2",
+                                        "com_job_farm_cultivate_crop_Neutral_Success_3"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -604,7 +618,10 @@
                 "com_job_farm_cultivate_crop_Self_Success_3": "收拾好工具站起身，$self$满意地看了一眼刚栽好的那片地，准备回去歇会儿。",
                 "com_job_farm_cultivate_crop_Self_Fail_1": "$self$看着歪歪扭扭栽得深浅不一的苗株，无奈地揉了揉酸痛的后腰。",
                 "com_job_farm_cultivate_crop_Self_Fail_2": "\"土太硬了，挖得手生疼也没种齐整……\" $self$叹了口气，把铲子插回土里。",
-                "com_job_farm_cultivate_crop_Self_Fail_3": "忙活了半天效果却不太理想，$self$摇摇头收起工具，打算先回去休息。"
+                "com_job_farm_cultivate_crop_Self_Fail_3": "忙活了半天效果却不太理想，$self$摇摇头收起工具，打算先回去休息。",
+                "com_job_farm_cultivate_crop_Neutral_Success_1": "$self$拍干净手套上的泥土，直起腰：\"这批都种下去了，接下来看长势吧。\"",
+                "com_job_farm_cultivate_crop_Neutral_Success_2": "\"行距和深浅都差不多了，先收工吧。\" $self$把小铲子收进工具箱。",
+                "com_job_farm_cultivate_crop_Neutral_Success_3": "$self$朝$target$点了点头：\"这块地弄完了，辛苦。\""
             },
             "en-us": {
                 "kojo_default_com_job_farm_cultivate_crop_refuse_1": "$self$: \"Planting crops, huh... why don't you find someone more experienced to work with?\"",
@@ -669,7 +686,10 @@
                 "com_job_farm_cultivate_crop_9": "Even though the seedlings didn't survive the first night, $self$ wasn't discouraged. \"At least I learned a lot, next time will be better!\"",
                 "com_job_farm_cultivate_crop_10": "$self$ smiled bitterly at the withered leaves, then patted $target$ on the back. \"It's okay, having fun in the process is what matters!\"",
                 "com_job_farm_cultivate_crop_11": "$self$ looked at the dead plant, her eyes turning slightly red. \"How could this happen... I tried so hard...\"",
-                "com_job_farm_cultivate_crop_12": "$self$ irritably threw the tools into the box. \"Wasted two hours, what a disaster.\""
+                "com_job_farm_cultivate_crop_12": "$self$ irritably threw the tools into the box. \"Wasted two hours, what a disaster.\"",
+                "com_job_farm_cultivate_crop_Neutral_Success_1": "$self$ brushes the dirt off her gloves and straightens up: \"This batch is all planted. Let's see how they grow.\"",
+                "com_job_farm_cultivate_crop_Neutral_Success_2": "\"Spacing and depth look fine. Let's wrap up.\" $self$ puts the trowel back in the toolbox.",
+                "com_job_farm_cultivate_crop_Neutral_Success_3": "$self$ nods to $target$: \"This plot is done. Good work.\""
             }
         }
     }

@@ -310,10 +310,10 @@ public static class ExpEventRunner
             foreach (var actor in actors)
             {
                 if (actor.Memory == null) continue;
+                int duration = -1;
                 TalkTopicMemory topicMem = hasTopic
-                    ? BuildTalkTopicMemory(inline.effectiveTalkTopic, actor, actors, runtimeContext, out int durOverride)
+                    ? BuildTalkTopicMemory(inline.effectiveTalkTopic, actor, actors, runtimeContext, out duration)
                     : null;
-                int duration = hasTopic ? (topicMem?.Definition != null && topicMem.Definition.durationOverride > 0 ? topicMem.Definition.durationOverride : -1) : -1;
 
                 var otherRefs = actors.Where(a => a.RefID != actor.RefID).Select(a => a.RefID).ToList();
                 var memInst = new MemInstance(otherRefs, new List<string>(), ap.targetCOM?.ID ?? "", ap.COMVariantID, ap.masterRef, true, Memory_Response.Accept, Memory_Attitude.Neutral, combinedText);

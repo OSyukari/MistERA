@@ -1,0 +1,90 @@
+
+{
+    "_comment":"Combat with cards (Docs/Combat/Plan_Cards.md): how kinds of enemies fight. The first one that fits the race and template tags is used. HP and weight come from the character, armor is the higher one of Armor and what is worn",
+    "_comment_sets":"Steps: letters of cards (card_rules.json), M move, B back, g guard, h before a letter = heavy. Cost: cards, if it is not one per step. The ID only keeps two enemies from doing the same in one round",
+    "CardCombat":{
+        "foes":[
+            {
+                "ID":"hobgoblin", "RequireTags":["hobgoblin"],
+                "Speed":0, "Damage":6, "Armor":1, "Leader":true,
+                "Hits":[ {"ID":"bite","Damage":5}, {"ID":"club","Damage":6} ],
+                "Sets":[ {"ID":"smash","Steps":"V"}, {"ID":"heavy_smash","Steps":"hV","Cost":2}, {"ID":"sweep_smash","Steps":"H V"}, {"ID":"step_smash","Steps":"M V"}, {"ID":"charge","Steps":"M C"}, {"ID":"grab_smash","Steps":"G V"}, {"ID":"grab_maul","Steps":"G G"} ],
+                "Close":[ {"ID":"march","Steps":"M"}, {"ID":"advance","Steps":"M M"} ]
+            },
+            {
+                "ID":"goblin", "RequireTags":["goblin"],
+                "Speed":1, "Damage":5, "Coward":true, "Clash":true,
+                "Hits":[ {"ID":"bite","Damage":3}, {"ID":"club","Damage":5} ],
+                "Sets":[ {"ID":"swing","Steps":"H"}, {"ID":"chop","Steps":"V"}, {"ID":"swing_chop","Steps":"H V"}, {"ID":"chop_stab","Steps":"V T"}, {"ID":"grab","Steps":"G"}, {"ID":"grab_maul","Steps":"G G"}, {"ID":"grab_chop","Steps":"G V"}, {"ID":"rush_chop","Steps":"M V"}, {"ID":"rush_grab","Steps":"M G"}, {"ID":"swing_back","Steps":"H B"} ],
+                "Close":[ {"ID":"approach","Steps":"M"}, {"ID":"advance","Steps":"M M"}, {"ID":"advance_guard","Steps":"M g"}, {"ID":"stone","Steps":"R"}, {"ID":"stone_advance","Steps":"R M"} ],
+                "Stall":[ {"ID":"stone","Steps":"R"} ]
+            },
+            {
+                "ID":"skeleton_archer", "RequireTags":["skeleton_archer"],
+                "Speed":2, "Damage":4, "Bones":true, "PosturePerHp":0.57,
+                "Hits":[ {"ID":"dagger","Damage":4} ],
+                "Sets":[ {"ID":"shoot","Steps":"A"}, {"ID":"shoot_twice","Steps":"A A"}, {"ID":"back_shoot","Steps":"B A"}, {"ID":"slash","Steps":"H"} ],
+                "Close":[ {"ID":"advance","Steps":"M"} ]
+            },
+            {
+                "ID":"skeleton_warrior", "RequireTags":["skeleton_warrior"],
+                "Speed":0, "Damage":6, "Armor":2, "Bones":true, "PosturePerHp":0.86,
+                "Hits":[ {"ID":"sword","Damage":6} ],
+                "Sets":[ {"ID":"cleave","Steps":"H"}, {"ID":"chop","Steps":"V"}, {"ID":"heavy_chop","Steps":"hV","Cost":2}, {"ID":"heavy_cleave","Steps":"hH","Cost":2}, {"ID":"cleave_chop","Steps":"H V"}, {"ID":"step_chop","Steps":"M V"}, {"ID":"step_cleave","Steps":"M H"} ],
+                "Close":[ {"ID":"march","Steps":"M"}, {"ID":"advance","Steps":"M M"} ]
+            },
+            {
+                "ID":"skeleton", "RequireTags":["skeleton"],
+                "Speed":2, "Damage":5, "Bones":true, "PosturePerHp":0.6,
+                "Hits":[ {"ID":"sword","Damage":5} ],
+                "Sets":[ {"ID":"slash","Steps":"H"}, {"ID":"cut_down","Steps":"V"}, {"ID":"stab","Steps":"T"}, {"ID":"slash_cut","Steps":"H V"}, {"ID":"cut_stab","Steps":"V T"}, {"ID":"stab_slash","Steps":"T H"}, {"ID":"step_slash","Steps":"M H"}, {"ID":"step_stab","Steps":"M T"} ],
+                "Close":[ {"ID":"march","Steps":"M"}, {"ID":"advance","Steps":"M M"} ]
+            },
+            {
+                "ID":"zombie", "RequireTags":["zombie"],
+                "Speed":-3, "Damage":4, "Unarmed":true, "Clumsy":true,
+                "Hits":[ {"ID":"bite","Damage":5}, {"ID":"claws","Damage":3} ],
+                "Sets":[ {"ID":"grab","Steps":"G"}, {"ID":"claw","Steps":"H"} ],
+                "Close":[ {"ID":"shamble","Steps":"M"} ]
+            },
+            {
+                "ID":"spider", "RequireTags":["spider"],
+                "Speed":3, "Damage":3, "Beast":true, "Ambush":true, "Hunter":true, "Col":2,
+                "Hits":[ {"ID":"bite","Damage":3}, {"ID":"legs","Damage":2} ],
+                "Sets":[ {"ID":"web_pounce","Steps":"W P"}, {"ID":"pounce_bite","Steps":"P G"}, {"ID":"rush_pounce","Steps":"M P"}, {"ID":"bite_bite","Steps":"G G"} ],
+                "Close":[ {"ID":"creep","Steps":"M"} ]
+            },
+            {
+                "ID":"bear", "RequireTags":["bear"],
+                "Speed":1, "Damage":6, "Armor":1, "Beast":true, "PosturePerHp":0.71,
+                "Hits":[ {"ID":"bite","Damage":6}, {"ID":"claw","Damage":6} ],
+                "Sets":[ {"ID":"pounce","Steps":"P"}, {"ID":"pounce_claw","Steps":"P H"}, {"ID":"pounce_maul","Steps":"P G"}, {"ID":"run_pounce","Steps":"M P"}, {"ID":"claw_claw","Steps":"H V"}, {"ID":"bite_maul","Steps":"G G"} ],
+                "Close":[ {"ID":"lumber","Steps":"M"}, {"ID":"advance","Steps":"M M"} ]
+            },
+            {
+                "_comment":"not in the prototype: gores and charges. No riders yet, it fights on its own",
+                "ID":"boar", "RequireTags":["boar"],
+                "Speed":2, "Damage":5, "Armor":1, "Beast":true,
+                "Hits":[ {"ID":"tusks","Damage":5} ],
+                "Sets":[ {"ID":"gore","Steps":"T"}, {"ID":"gore_twice","Steps":"T T"}, {"ID":"charge","Steps":"M C"}, {"ID":"run_gore","Steps":"M T"} ],
+                "Close":[ {"ID":"trot","Steps":"M"}, {"ID":"run","Steps":"M M"} ]
+            },
+            {
+                "_comment":"dogs, and every animal without its own entry",
+                "ID":"animal", "RequireTags":["animal"],
+                "Speed":4, "Damage":4, "Beast":true, "PosturePerHp":0.78,
+                "Hits":[ {"ID":"bite","Damage":4}, {"ID":"claw","Damage":3} ],
+                "Sets":[ {"ID":"pounce","Steps":"P"}, {"ID":"pounce_claw","Steps":"P H"}, {"ID":"pounce_bite","Steps":"P G"}, {"ID":"run_pounce","Steps":"M P"}, {"ID":"claw_claw","Steps":"H H"}, {"ID":"bite","Steps":"G"}, {"ID":"bite_maul","Steps":"G G"} ],
+                "Close":[ {"ID":"lope","Steps":"M"}, {"ID":"sprint","Steps":"M M"} ]
+            },
+            {
+                "_comment":"not in the prototype: everybody else, so any encounter can be tried. Does not use guns or bows yet",
+                "ID":"person",
+                "Speed":1, "Damage":4, "Clash":true,
+                "Hits":[ {"ID":"weapon","Damage":4} ],
+                "Sets":[ {"ID":"swing","Steps":"H"}, {"ID":"chop","Steps":"V"}, {"ID":"stab","Steps":"T"}, {"ID":"swing_chop","Steps":"H V"}, {"ID":"chop_stab","Steps":"V T"}, {"ID":"guard_swing","Steps":"g H"}, {"ID":"step_swing","Steps":"M H"}, {"ID":"step_stab","Steps":"M T"} ],
+                "Close":[ {"ID":"approach","Steps":"M"}, {"ID":"advance_guard","Steps":"M g"} ]
+            }
+        ]
+    }
+}

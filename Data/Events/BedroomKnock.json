@@ -1,0 +1,58 @@
+{
+    "_doc": "P3-7 Bedroom Privacy & Knocking: fired from code (BedroomPrivacyUtility.TryInterceptEntry), no trigger, the player only. Intercepts stepping into an occupied private bedroom when no free-entry condition holds. Self = player; Targets.evTarget = present room owners; $knockRoom$ = target room; $ownerNames$ = present owners. StoredOptions bedroomKnockOptions provides [敲门] and [悄悄推门]; [算了] is the default-cancel option.",
+    "Events": {
+        "list": [
+            {
+                "ID": "BedroomKnock",
+                "allowDuplicate": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "ask",
+                        "question": "BedroomKnock_question",
+                        "loadOptionsKey": "bedroomKnockOptions",
+                        "loadOptionsResults": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ],
+                        "options": [
+                            {
+                                "option": "BedroomKnock_stepBack",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "stepBack" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "BedroomKnock_question": "$self.name$来到$knockRoom$门前，$ownerNames$似乎正在里面。",
+                "BedroomKnock_knock": "敲门",
+                "BedroomKnock_knockTooltip": "礼貌地敲门示意，征得同意后再进入房间。",
+                "BedroomKnock_sneak": "悄悄推门",
+                "BedroomKnock_sneakTooltip": "不打招呼直接推门而入。若对方醒着，会引起反感。",
+                "BedroomKnock_stepBack": "算了",
+                "BedroomKnock_sneakCaughtMem": "$target$没有敲门就擅自闯进了自己的房间"
+            },
+            "en-us": {
+                "BedroomKnock_question": "$self.name$ stops outside $knockRoom$; $ownerNames$ appears to be inside.",
+                "BedroomKnock_knock": "Knock",
+                "BedroomKnock_knockTooltip": "Knock politely and wait to be invited in.",
+                "BedroomKnock_sneak": "Slip inside",
+                "BedroomKnock_sneakTooltip": "Push the door open without knocking. Getting caught awake will upset the owner.",
+                "BedroomKnock_stepBack": "Never mind",
+                "BedroomKnock_sneakCaughtMem": "$target$ barged into my room without knocking"
+            }
+        }
+    }
+}

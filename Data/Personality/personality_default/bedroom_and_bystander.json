@@ -1,0 +1,157 @@
+{
+    "_doc": "P3-7 Bedroom Privacy & Knocking, P3-8 Shared Cooking meal chat, and P3-9 Bystander Banter & Partner Jealousy kojo entries (personality_default).",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Accept",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bedroom_knock_accept_1", "kojo_bedroom_knock_accept_2", "kojo_bedroom_knock_accept_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Decline",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bedroom_knock_decline_1", "kojo_bedroom_knock_decline_2", "kojo_bedroom_knock_decline_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Bathroom",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bedroom_knock_bathroom_1", "kojo_bedroom_knock_bathroom_2", "kojo_bedroom_knock_bathroom_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Sleeping",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bedroom_knock_sleeping_1", "kojo_bedroom_knock_sleeping_2", "kojo_bedroom_knock_sleeping_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bedroom_Sneak_Caught",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bedroom_sneak_caught_1", "kojo_bedroom_sneak_caught_2", "kojo_bedroom_sneak_caught_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bystander_BFF_Banter",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bystander_bff_banter_1", "kojo_bystander_bff_banter_2", "kojo_bystander_bff_banter_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bystander_Partner_Jealousy",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_bystander_partner_jealousy_1", "kojo_bystander_partner_jealousy_2", "kojo_bystander_partner_jealousy_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Meal_Chat_CookedTogether",
+                    "template": "response",
+                    "variants": [
+                        { "responses": [ "kojo_meal_chat_cooked_together_1", "kojo_meal_chat_cooked_together_2", "kojo_meal_chat_cooked_together_3" ] }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "kojo_bedroom_knock_accept_1": "门内传来$self$轻快的应声：\"是$target$吗？门没锁，进来吧。\"",
+                "kojo_bedroom_knock_accept_2": "$self$走过来拉开房门，见是$target$便微微一笑：\"找我有事吗？请进吧。\"",
+                "kojo_bedroom_knock_accept_3": "敲门声刚落，房门便从里头打开，$self$侧身让出一条道：\"刚好闲着呢，进来说话吧，$target$。\"",
+
+                "kojo_bedroom_knock_decline_1": "门后只传来$self$冷淡的回绝：\"我现在不想见客，麻烦你离开吧，$target$。\"",
+                "kojo_bedroom_knock_decline_2": "$self$隔着门板硬邦邦地回了一句：\"不好意思，我现在不方便，请你回去。\"",
+                "kojo_bedroom_knock_decline_3": "屋内沉默了一瞬，随后响起$self$带着疏离的声音：\"我需要一个人静一静，别来打扰我。\"",
+
+                "kojo_bedroom_knock_bathroom_1": "门内隐约传来水声与$self$略显慌张的喊声：\"等、等一下！我现在正在里面呢，过会儿再来吧！\"",
+                "kojo_bedroom_knock_bathroom_2": "隔着门板传来$self$有些不好意思的声音：\"呀，我现在正好不方便开门……$target$，能等我整理完再说吗？\"",
+                "kojo_bedroom_knock_bathroom_3": "房内传来匆忙的动静，紧接着是$self$急促的回应：\"别进来！我现在在忙私事，稍后再来找我吧！\"",
+
+                "kojo_bedroom_knock_sleeping_1": "敲门声在安静的走廊里回荡了几下，门内毫无回应——$self$似乎正睡得沉。",
+                "kojo_bedroom_knock_sleeping_2": "轻轻敲了几下门，里头只隐约透出平稳的呼吸声，看来$self$已经休息了。",
+                "kojo_bedroom_knock_sleeping_3": "等了一会儿也没听见应门声，房间里静悄悄的，$self$大概还在熟睡吧。",
+
+                "kojo_bedroom_sneak_caught_1": "门被突然推开，$self$猛地转过头，脸色瞬间沉了下来：\"$target$？！进别人房间前不知道要敲门吗！\"",
+                "kojo_bedroom_sneak_caught_2": "$self$惊得肩头一颤，看清是不请自来的$target$后顿时气不打一处来：\"你干什么啊……连声招呼都不打就闯进来，太没礼貌了！\"",
+                "kojo_bedroom_sneak_caught_3": "毫无预警的开门声让$self$骤然蹙紧眉头，语气满是恼火：\"出去！这里是我自己的房间，别随随便便就往里闯！\"",
+
+                "kojo_bystander_bff_banter_1": "一旁的$self$托着腮瞄了眼聊得正欢的$target$和$partner$，忍不住轻笑打趣：\"哟，你们俩感情真不错嘛，看得我都快插不上话啦。\"",
+                "kojo_bystander_bff_banter_2": "$self$顺着视线看过去，眼底带起几分促狭的笑意：\"$partner$跟$target$凑在一块儿的时候，气氛总是特别热闹呢。\"",
+                "kojo_bystander_bff_banter_3": "旁观的$self$弯起唇角，半开玩笑地朝$partner$挤了挤眼：\"难得见你笑得这么开心呀，$target$可真有本事。\"",
+
+                "kojo_bystander_partner_jealousy_1": "不远处的$self$将$target$与$partner$亲近的模样尽收眼底，微微抿紧唇瓣，神色明显冷了几分：\"……$target$，你们俩是不是靠得太近了点？\"",
+                "kojo_bystander_partner_jealousy_2": "$self$盯着与$partner$说笑的$target$，指尖不自觉地收紧，语气里透出藏不住的醋意：\"当着我的面跟别人这么热络……$target$还真是游刃有余呢。\"",
+                "kojo_bystander_partner_jealousy_3": "$self$轻轻哼了一声，别过脸去却还是忍不住斜睨了一眼$target$：\"……看来某人眼里完全没有我了呢。\"",
+
+                "kojo_meal_chat_cooked_together_1": "$self$夹起一口热腾腾的菜肴，眉眼弯弯地看向$target$：\"一起动手做的饭菜，吃起来果然比平时香多了呢！\"",
+                "kojo_meal_chat_cooked_together_2": "$self$满意地尝了一口，笑吟吟地冲$target$点头：\"火候和调味都刚刚好——多亏有你帮手，这顿饭吃得真开心。\"",
+                "kojo_meal_chat_cooked_together_3": "餐桌间弥漫着刚出锅的香气，$self$语气轻快地说道：\"两个人一起在厨房忙活出来的味道，感觉格外暖心呢。下次再一起做饭吧，$target$。\""
+            },
+            "en-us": {
+                "kojo_bedroom_knock_accept_1": "$self$'s bright voice answers from inside. \"Is that $target$? It's unlocked—come on in.\"",
+                "kojo_bedroom_knock_accept_2": "$self$ opens the door and offers a warm smile upon seeing $target$. \"Need something? Come inside.\"",
+                "kojo_bedroom_knock_accept_3": "Almost as soon as you knock, the door swings open and $self$ steps aside. \"I've got a moment—come on in, $target$.\"",
+
+                "kojo_bedroom_knock_decline_1": "Only a cool refusal comes through the closed door. \"I'm not up for visitors right now. Please leave, $target$.\"",
+                "kojo_bedroom_knock_decline_2": "$self$ calls back flatly from behind the door. \"Sorry, this isn't a good time. Please go away.\"",
+                "kojo_bedroom_knock_decline_3": "After a brief silence, $self$'s distant voice answers from inside. \"I want to be left alone right now. Don't bother me.\"",
+
+                "kojo_bedroom_knock_bathroom_1": "Faint running water and $self$'s flustered voice carry through the door. \"W-wait! I'm busy in here right now—come back in a bit!\"",
+                "kojo_bedroom_knock_bathroom_2": "$self$ calls out awkwardly from behind the door. \"Ah, I can't open the door right now... $target$, could you give me a little while?\"",
+                "kojo_bedroom_knock_bathroom_3": "A hurried rustle sounds inside before $self$ shouts back, \"Don't come in! I'm in the middle of something private—try again later!\"",
+
+                "kojo_bedroom_knock_sleeping_1": "Your knock echoes softly down the quiet hall with no reply—$self$ seems to be fast asleep.",
+                "kojo_bedroom_knock_sleeping_2": "You tap lightly on the door, hearing only slow, even breathing inside. $self$ must be resting.",
+                "kojo_bedroom_knock_sleeping_3": "A few moments pass in complete silence. The room is still—$self$ is probably sound asleep.",
+
+                "kojo_bedroom_sneak_caught_1": "As the door swings open, $self$ whips around, her expression darkening at once. \"$target$?! Don't you know how to knock before walking into someone's room?!\"",
+                "kojo_bedroom_sneak_caught_2": "$self$ jumps in surprise, then glares the moment she sees $target$. \"What do you think you're doing... barging in without a word? That's way out of line!\"",
+                "kojo_bedroom_sneak_caught_3": "Startled by the sudden intrusion, $self$'s brows knit in anger. \"Get out! This is my private room—don't just stroll in uninvited!\"",
+
+                "kojo_bystander_bff_banter_1": "Watching from nearby, $self$ rests her chin on her hand and chuckles at $target$ and $partner$. \"Oh my, you two sure are getting along—I can hardly get a word in edgewise.\"",
+                "kojo_bystander_bff_banter_2": "$self$ glances over with a playful glint in her eye. \"Things always get lively whenever $partner$ and $target$ end up together.\"",
+                "kojo_bystander_bff_banter_3": "Smiling knowingly from the side, $self$ shoots $partner$ a teasing wink. \"Rare to see you grinning like that—$target$ really knows how to cheer you up.\"",
+
+                "kojo_bystander_partner_jealousy_1": "From a few steps away, $self$ watches $target$ getting cozy with $partner$, her lips pressing into a cool line. \"...$target$, aren't you two standing a little too close?\"",
+                "kojo_bystander_partner_jealousy_2": "$self$'s fingers tighten slightly as she watches $target$ and $partner$, a sharp edge of jealousy slipping into her voice. \"Getting that friendly right in front of me... you certainly don't hold back, $target$.\"",
+                "kojo_bystander_partner_jealousy_3": "$self$ lets out a quiet huff, looking away while still stealing a frosty glance at $target$. \"...Guess someone's completely forgotten I'm standing right here.\"",
+
+                "kojo_meal_chat_cooked_together_1": "$self$ takes a bite of the warm dish and smiles brightly at $target$. \"Food really does taste twice as good when we cook it together!\"",
+                "kojo_meal_chat_cooked_together_2": "$self$ nods happily after a taste, beaming at $target$. \"The seasoning turned out just right—thanks for helping in the kitchen. This hits the spot!\"",
+                "kojo_meal_chat_cooked_together_3": "Fresh aroma drifts across the table as $self$ laughs warmly. \"A meal made side by side feels extra comforting. Let's cook together again soon, $target$.\""
+            }
+        }
+    }
+}

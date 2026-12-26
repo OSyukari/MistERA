@@ -1,0 +1,377 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_hobby_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被动接受（屈服）",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Begin_Forced_1",
+                                        "com_interaction_talk_hobby_Begin_Forced_2",
+                                        "com_interaction_talk_hobby_Begin_Forced_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "excited",
+                                        "intrigued",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "受方主动接话（好感）",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Begin_Like_1",
+                                        "com_interaction_talk_hobby_Begin_Like_2",
+                                        "com_interaction_talk_hobby_Begin_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "neutral",
+                                "thinking"
+                            ],
+                            "_comment": "受方回应话题（普通/惊讶）",
+                            "responses": [
+                                "com_interaction_talk_hobby_Begin_Neutral_1",
+                                "com_interaction_talk_hobby_Begin_Neutral_2",
+                                "com_interaction_talk_hobby_Begin_Neutral_3"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "focused",
+                                "relaxed",
+                                "calm"
+                            ],
+                            "_comment": "行动开始兜底",
+                            "responses": [
+                                "com_interaction_talk_hobby_Begin_Doer_1",
+                                "com_interaction_talk_hobby_Begin_Doer_2",
+                                "com_interaction_talk_hobby_Begin_Doer_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_hobby",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "happy",
+                                                "excited",
+                                                "intrigued",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "成功（好感：聊起兴趣眉飞色舞）",
+                                            "responses": [
+                                                "com_interaction_talk_hobby_Success_Like_1",
+                                                "com_interaction_talk_hobby_Success_Like_2",
+                                                "com_interaction_talk_hobby_Success_Like_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed",
+                                                "happy",
+                                                "calm"
+                                            ],
+                                            "_comment": "成功（中立：微笑放松地聊兴趣）",
+                                            "responses": [
+                                                "com_interaction_talk_hobby_Success_Neutral_1",
+                                                "com_interaction_talk_hobby_Success_Neutral_2",
+                                                "com_interaction_talk_hobby_Success_Neutral_3"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：略微松口聊了两句）",
+                                    "extraSelfPortraitTags": [
+                                        "calm",
+                                        "doubt",
+                                        "neutral",
+                                        "bored"
+                                    ],
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Success_Dislike_1",
+                                        "com_interaction_talk_hobby_Success_Dislike_2",
+                                        "com_interaction_talk_hobby_Success_Dislike_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（话题没聊到一块儿）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "doubt",
+                                "bored",
+                                "tired"
+                            ],
+                            "responses": [
+                                "com_interaction_talk_hobby_Receiver_Fail_1",
+                                "com_interaction_talk_hobby_Receiver_Fail_2",
+                                "com_interaction_talk_hobby_Receiver_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "excited",
+                                        "intrigued",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Success_Like_1",
+                                        "com_interaction_talk_hobby_Success_Like_2",
+                                        "com_interaction_talk_hobby_Success_Like_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "happy",
+                                        "calm"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Success_Neutral_1",
+                                        "com_interaction_talk_hobby_Success_Neutral_2",
+                                        "com_interaction_talk_hobby_Success_Neutral_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "calm",
+                                "doubt",
+                                "neutral",
+                                "bored"
+                            ],
+                            "responses": [
+                                "com_interaction_talk_hobby_Success_Dislike_1",
+                                "com_interaction_talk_hobby_Success_Dislike_2",
+                                "com_interaction_talk_hobby_Success_Dislike_3"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "shy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "失败但态度轻松",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Fail_Like_1",
+                                        "com_interaction_talk_hobby_Fail_Like_2",
+                                        "com_interaction_talk_hobby_Fail_Like_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "失败且冷场",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "bored",
+                                "tired",
+                                "disappointed"
+                            ],
+                            "responses": [
+                                "com_interaction_talk_hobby_Fail_1",
+                                "com_interaction_talk_hobby_Fail_2",
+                                "com_interaction_talk_hobby_Fail_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_hobby_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "友好拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy",
+                                        "gentle"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Refuse_Like_1",
+                                        "com_interaction_talk_hobby_Refuse_Like_2",
+                                        "com_interaction_talk_hobby_Refuse_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "uninterested",
+                                "cold",
+                                "busy",
+                                "distant"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "冷淡拒绝",
+                            "responses": [
+                                "com_interaction_talk_hobby_Refuse_1",
+                                "com_interaction_talk_hobby_Refuse_2",
+                                "com_interaction_talk_hobby_Refuse_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_talk_hobby_Begin_Forced_1": "$self$有些拘谨地低下头：“……你问我平时喜欢做什么吗？也没什么特别的……”",
+                "com_interaction_talk_hobby_Begin_Forced_2": "$self$犹豫了一下，还是不敢违逆，小声答道：“……好，我说就是了。”",
+                "com_interaction_talk_hobby_Begin_Forced_3": "$self$绷着神色点了点头，勉强顺着$target$的话头讲了起来。",
+                "com_interaction_talk_hobby_Begin_Like_1": "听到$target$提起自己的爱好，$self$顿时精神一振：“诶，你也想听这个吗？那我可要好好讲讲了！”",
+                "com_interaction_talk_hobby_Begin_Like_2": "$self$眼睛一亮，兴致勃勃地朝$target$凑近了些：“说到这个我可就不困了！”",
+                "com_interaction_talk_hobby_Begin_Like_3": "“难得$target$主动问起呢，来，坐近点聊！”$self$笑着打开了话匣子。",
+                "com_interaction_talk_hobby_Begin_Neutral_1": "$self$愣了一下，随即想了想：“问我平时的兴趣？嗯……倒是可以聊聊。”",
+                "com_interaction_talk_hobby_Begin_Neutral_2": "$self$略显意外地挑了挑眉：“没想到你会对这个感兴趣，那我就随便说说吧。”",
+                "com_interaction_talk_hobby_Begin_Neutral_3": "“平时喜欢做的事啊……”$self$思索片刻，慢慢开了口。",
+                "com_interaction_talk_hobby_Begin_Doer_1": "$self$放松了姿态，笑着和$target$聊起各自平时的消遣。",
+                "com_interaction_talk_hobby_Begin_Doer_2": "$self$顺着轻松的气氛，向$target$提起了一些有趣的爱好。",
+                "com_interaction_talk_hobby_Begin_Doer_3": "“对了，$target$平时闲着的时候都喜欢干点什么？”$self$随口问道。",
+                "com_interaction_talk_hobby_Success_Like_1": "$self$眼睛亮晶晶的，越说越起劲：“没想到$target$这么懂行！下次有机会一定要带你一起试试！”",
+                "com_interaction_talk_hobby_Success_Like_2": "$self$笑得眉眼弯弯，整个人都放松了下来：“能找到聊得来的人真好，刚才说得我都停不下来了。”",
+                "com_interaction_talk_hobby_Success_Like_3": "“哈哈，跟你聊这些太痛快了！”$self$意犹未尽地看着$target$，“回头再接着分享吧。”",
+                "com_interaction_talk_hobby_Success_Neutral_1": "$self$唇角带着轻松的笑意点了点头：“嗯，聊起喜欢的东西心情确实会好不少，谢谢你听我说这么多。”",
+                "com_interaction_talk_hobby_Success_Neutral_2": "$self$神态舒展了些：“没想到还挺投缘的，有空可以再聊聊这些。”",
+                "com_interaction_talk_hobby_Success_Neutral_3": "“跟你闲聊这些还挺放松的。”$self$微笑着收住了话头。",
+                "com_interaction_talk_hobby_Success_Dislike_1": "$self$稍微缓和了一点神色，淡淡地收尾：“……大概就是这样，听完就算了吧。”",
+                "com_interaction_talk_hobby_Success_Dislike_2": "$self$虽然话不多，但也没再那么紧绷：“行了，关于我的事说到这儿就行。”",
+                "com_interaction_talk_hobby_Success_Dislike_3": "“嗯，你还算听得进去。”$self$语气平淡地结束了话题。",
+                "com_interaction_talk_hobby_Receiver_Fail_1": "$self$说着说着顿住了，空气里泛起一阵尴尬的沉默：“呃……好像不太好解释，算了，换个话题吧。”",
+                "com_interaction_talk_hobby_Receiver_Fail_2": "$self$干笑了两声，神色有些局促：“看来咱俩的兴趣不太搭边呢，有点冷场了……”",
+                "com_interaction_talk_hobby_Receiver_Fail_3": "话头没能接上，$self$略显尴尬地移开了视线：“嗯……看来你对这个不太感兴趣，先这样吧。”",
+                "com_interaction_talk_hobby_Fail_Like_1": "$self$不好意思地笑了笑：“哎呀，不小心说跑题了，下次再找个大家都感兴趣的话题吧。”",
+                "com_interaction_talk_hobby_Fail_Like_2": "$self$轻轻摊了摊手：“好像没聊到点子上呢，不过也挺轻松的。”",
+                "com_interaction_talk_hobby_Fail_Like_3": "“哈哈，看来这个话题有点冷门啊。”$self$自嘲地笑了一声。",
+                "com_interaction_talk_hobby_Fail_1": "话题没能展开，$self$有些尴尬地清了清嗓子，结束了交谈。",
+                "com_interaction_talk_hobby_Fail_2": "$self$叹了口气，明显感觉到两人在兴趣上完全不在一个频道。",
+                "com_interaction_talk_hobby_Fail_3": "短暂的冷场过后，$self$无奈地收回了话头。",
+                "com_interaction_talk_hobby_Refuse_Like_1": "$self$歉意地笑了笑：“现在手头还有点事，等空下来我再好好跟你聊我的爱好吧。”",
+                "com_interaction_talk_hobby_Refuse_Like_2": "“真不好意思$target$，我这会儿得先忙一下，改天再细聊！”$self$摆了摆手。",
+                "com_interaction_talk_hobby_Refuse_Like_3": "$self$略带遗憾地摇头：“下次吧，等我有空了再慢慢讲给你听。”",
+                "com_interaction_talk_hobby_Refuse_1": "$self$冷淡地摇了摇头：“我的私事没什么好聊的。”",
+                "com_interaction_talk_hobby_Refuse_2": "“现在没空闲聊这些。”$self$不耐烦地打断了话头。",
+                "com_interaction_talk_hobby_Refuse_3": "$self$移开视线，显然没有分享个人兴趣的打算。"
+            },
+            "en-us": {
+                "com_interaction_talk_hobby_Begin_Forced_1": "$self$ lowers their head stiffly: \"...You want to know what I do in my free time? It's nothing special...\"",
+                "com_interaction_talk_hobby_Begin_Forced_2": "$self$ hesitates, not daring to refuse, and answers quietly: \"...Alright, I'll tell you.\"",
+                "com_interaction_talk_hobby_Begin_Forced_3": "$self$ nods tensely and reluctantly follows $target$'s prompt.",
+                "com_interaction_talk_hobby_Begin_Like_1": "Hearing $target$ bring up their hobby, $self$ perks right up: \"Oh, you want to hear about that? Then you're in for a treat!\"",
+                "com_interaction_talk_hobby_Begin_Like_2": "$self$'s eyes light up as they lean in eagerly: \"Now you've got me talking—I could go on about this all day!\"",
+                "com_interaction_talk_hobby_Begin_Like_3": "\"It's not every day $target$ asks about this—come on, let's chat!\" $self$ smiles and dives right in.",
+                "com_interaction_talk_hobby_Begin_Neutral_1": "$self$ pauses a moment to think: \"My hobbies? Hmm... sure, I don't mind talking about that.\"",
+                "com_interaction_talk_hobby_Begin_Neutral_2": "$self$ raises an eyebrow in mild surprise: \"Didn't expect you to ask about that. Alright, I'll tell you a bit.\"",
+                "com_interaction_talk_hobby_Begin_Neutral_3": "\"Things I like doing in my spare time, huh...\" $self$ considers for a second before speaking up.",
+                "com_interaction_talk_hobby_Begin_Doer_1": "$self$ relaxes their posture and chats easily with $target$ about favorite pastimes.",
+                "com_interaction_talk_hobby_Begin_Doer_2": "Following the easygoing mood, $self$ brings up a few hobbies with $target$.",
+                "com_interaction_talk_hobby_Begin_Doer_3": "\"Say, $target$, what do you usually like doing when you have free time?\" $self$ asks casually.",
+                "com_interaction_talk_hobby_Success_Like_1": "$self$'s eyes practically sparkle as they get carried away: \"I didn't know $target$ knew so much about this! We have to try it together sometime!\"",
+                "com_interaction_talk_hobby_Success_Like_2": "$self$ smiles brightly, completely at ease: \"It's so nice talking to someone who actually gets it. I couldn't stop myself once I started.\"",
+                "com_interaction_talk_hobby_Success_Like_3": "\"Haha, talking about this with you is a blast!\" $self$ looks at $target$ eagerly. \"Let's pick this up again later.\"",
+                "com_interaction_talk_hobby_Success_Neutral_1": "$self$ nods with an easy smile: \"Talking about things you enjoy really does lift the mood. Thanks for listening.\"",
+                "com_interaction_talk_hobby_Success_Neutral_2": "$self$'s shoulders relax a little: \"That went nicer than I expected. We can chat about this again sometime.\"",
+                "com_interaction_talk_hobby_Success_Neutral_3": "\"That was a surprisingly relaxing chat,\" $self$ says with a pleasant smile as the topic wraps up.",
+                "com_interaction_talk_hobby_Success_Dislike_1": "$self$'s expression eases just a fraction as they wrap up flatly: \"...That's about all there is to it. Enough about that.\"",
+                "com_interaction_talk_hobby_Success_Dislike_2": "$self$ keeps it brief, though slightly less stiff than before: \"Alright, that's plenty about me.\"",
+                "com_interaction_talk_hobby_Success_Dislike_3": "\"Well, at least you actually listened.\" $self$ closes the topic evenly.",
+                "com_interaction_talk_hobby_Receiver_Fail_1": "$self$ trails off into an awkward pause: \"Uh... it's a bit hard to explain, I guess. Never mind, let's change the subject.\"",
+                "com_interaction_talk_hobby_Receiver_Fail_2": "$self$ lets out a dry chuckle, looking a little uncomfortable: \"Guess our tastes don't quite line up... kind of killed the mood there.\"",
+                "com_interaction_talk_hobby_Receiver_Fail_3": "The conversation stalls, and $self$ glances away awkwardly: \"Yeah... doesn't seem like your thing. Let's leave it there.\"",
+                "com_interaction_talk_hobby_Fail_Like_1": "$self$ laughs sheepishly: \"Oops, guess I went off on a tangent. Let's find a topic we're both into next time.\"",
+                "com_interaction_talk_hobby_Fail_Like_2": "$self$ shrugs lightly: \"Didn't quite click on that one, though it was still nice chatting.\"",
+                "com_interaction_talk_hobby_Fail_Like_3": "\"Haha, guess that hobby's a little too niche, huh?\" $self$ chuckles at themselves.",
+                "com_interaction_talk_hobby_Fail_1": "The topic fails to take off, and $self$ clears their throat awkwardly to wrap things up.",
+                "com_interaction_talk_hobby_Fail_2": "$self$ sighs quietly, realizing they and $target$ are on completely different wavelengths.",
+                "com_interaction_talk_hobby_Fail_3": "After a brief, awkward silence, $self$ lets the topic drop.",
+                "com_interaction_talk_hobby_Refuse_Like_1": "$self$ smiles apologetically: \"I'm a bit tied up at the moment—let's chat about hobbies once I'm free.\"",
+                "com_interaction_talk_hobby_Refuse_Like_2": "\"Sorry $target$, I've got to take care of something first. Let's talk about it another time!\" $self$ waves.",
+                "com_interaction_talk_hobby_Refuse_Like_3": "$self$ shakes their head regretfully: \"Next time—I'll tell you all about it when I have a spare moment.\"",
+                "com_interaction_talk_hobby_Refuse_1": "$self$ shakes their head coldly: \"My personal hobbies aren't really any of your business.\"",
+                "com_interaction_talk_hobby_Refuse_2": "\"I don't have time for small talk like this.\" $self$ cuts it short.",
+                "com_interaction_talk_hobby_Refuse_3": "$self$ looks away, clearly uninterested in sharing personal interests."
+            }
+        }
+    }
+}

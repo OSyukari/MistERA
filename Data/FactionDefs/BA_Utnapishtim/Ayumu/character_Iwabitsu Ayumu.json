@@ -109,6 +109,8 @@
       "stat_PSY": 12,
       "stat_WIL": 16,
       "personalityID": "personality_default",
+      "likedTags": [ "tea", "sweet", "reading", "paperbook", "plush", "relaxation" ],
+      "dislikedTags": [ "combat", "shooting", "melee" ],
       "traits_body_sex": [
           "trait_Sensitivity_B_default", "trait_Sensitivity_M_default", "trait_Sensitivity_C_default",
           "trait_Sensitivity_V_default", "trait_Sensitivity_A_default",
@@ -119,6 +121,9 @@
       ],
       "Height":179,
       "Weight":74,
+      "traits":[
+        "trait_SocialEncounter_default"
+      ],
       "initialRelationship":[
 
             {

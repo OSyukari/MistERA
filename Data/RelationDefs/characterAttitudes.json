@@ -244,7 +244,21 @@
                 "character_attitude_longing_tooltip": "有些渴望。小幅提高对指令的服从度，欲望积累略有增强。",
                 "character_attitude_stressed_tooltip": "紧张不安。略微降低对指令的服从度。",
                 "character_attitude_relaxed_tooltip": "放松自在。略微提高对指令的服从度。",
-                "character_attitude_neutral_tooltip": "情绪平常，没有明显偏向，对服从度几乎没有影响。"
+                "character_attitude_neutral_tooltip": "情绪平常，没有明显偏向，对服从度几乎没有影响。",
+
+                "character_attitude_terrified_beat": "$self.name$脸色煞白，眼神慌乱地避开视线，止不住地微微发抖（$newAttitude$）。",
+                "character_attitude_afraid_beat": "$self.name$下意识地缩了缩肩，神色间浮起难以掩饰的畏惧（$newAttitude$）。",
+                "character_attitude_angry_beat": "$self.name$眉峰骤然一沉，眼神冷了下来，怒意几乎藏不住（$newAttitude$）。",
+                "character_attitude_focused_beat": "$self.name$深吸了一口气，收拢心神，神情变得沉着而专注（$newAttitude$）。",
+                "character_attitude_happy_beat": "$self.name$眉眼舒展，唇角扬起明快的笑意，整个人都轻快起来（$newAttitude$）。",
+                "character_attitude_aroused_beat": "$self.name$耳根微微泛红，呼吸悄然变得有些急促，眼神也染上了几分迷离（$newAttitude$）。",
+                "character_attitude_secure_beat": "$self.name$轻轻呼出一口气，原本戒备的姿态柔和下来，神色安稳了许多（$newAttitude$）。",
+                "character_attitude_resentful_beat": "$self.name$抿紧嘴角，眼底掠过一丝压抑的不快与芥蒂（$newAttitude$）。",
+                "character_attitude_content_beat": "$self.name$神情柔和下来，眼底透出几分恬静而满足的暖意（$newAttitude$）。",
+                "character_attitude_longing_beat": "$self.name$的目光停驻了片刻，眸光微动，流露出一丝克制不住的渴望（$newAttitude$）。",
+                "character_attitude_stressed_beat": "$self.name$微微蹙起眉头，肩背不自觉地绷紧，显出几分焦躁与紧绷（$newAttitude$）。",
+                "character_attitude_relaxed_beat": "$self.name$慢慢松开紧绷的肩头，神态变得悠闲而自在（$newAttitude$）。",
+                "character_attitude_neutral_beat": "$self.name$渐渐平复了心绪，神色重新归于平静（$newAttitude$）。"
             },
             "en-us":
             {
@@ -278,7 +292,21 @@
                 "character_attitude_longing_tooltip": "A bit longing. Modestly raises obedience to commands, and desire builds up a bit more easily.",
                 "character_attitude_stressed_tooltip": "Tense and on edge. Slightly lowers obedience to commands.",
                 "character_attitude_relaxed_tooltip": "Relaxed and at ease. Slightly raises obedience to commands.",
-                "character_attitude_neutral_tooltip": "Emotionally neutral, no strong lean either way. Barely affects obedience."
+                "character_attitude_neutral_tooltip": "Emotionally neutral, no strong lean either way. Barely affects obedience.",
+
+                "character_attitude_terrified_beat": "$self.name$ turns pale, darting anxious glances away while fighting back a faint tremor ($newAttitude$).",
+                "character_attitude_afraid_beat": "$self.name$ instinctively draws back, an unmistakable unease tightening their expression ($newAttitude$).",
+                "character_attitude_angry_beat": "$self.name$'s brow darkens and their gaze turns sharp, barely holding back anger ($newAttitude$).",
+                "character_attitude_focused_beat": "$self.name$ draws a steady breath, gathering their resolve with clear focus ($newAttitude$).",
+                "character_attitude_happy_beat": "$self.name$'s expression brightens into a warm, genuine smile ($newAttitude$).",
+                "character_attitude_aroused_beat": "A faint flush rises on $self.name$'s cheeks as their breathing grows noticeably warmer ($newAttitude$).",
+                "character_attitude_secure_beat": "$self.name$ lets out a quiet breath, their guard softening into calm reassurance ($newAttitude$).",
+                "character_attitude_resentful_beat": "$self.name$ presses their lips together, a quiet undercurrent of resentment showing in their eyes ($newAttitude$).",
+                "character_attitude_content_beat": "$self.name$'s expression softens with quiet warmth and contentment ($newAttitude$).",
+                "character_attitude_longing_beat": "$self.name$'s gaze lingers a beat longer than usual, softened by quiet longing ($newAttitude$).",
+                "character_attitude_stressed_beat": "$self.name$'s brow furrows and their shoulders stiffen with mounting tension ($newAttitude$).",
+                "character_attitude_relaxed_beat": "$self.name$'s shoulders drop as they settle into an easy, unhurried calm ($newAttitude$).",
+                "character_attitude_neutral_beat": "$self.name$ composes themselves, their expression settling back to calm neutrality ($newAttitude$)."
             }
         }
     }

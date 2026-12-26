@@ -273,10 +273,12 @@ public class ActionPackage_PathTo : ActionPackage
 
             var prev = Doer.CurrentRoom;
 
-           // scr_System_CampaignManager.current.AddLog(visible, recording ? Doer.CurrentRoom : null, -1, s, true, true);
-
-
-
+            // P3-7: Intercept player stepping into an occupied private bedroom before MoveCharacterTo.
+            if (Doer.RefID == 0)
+            {
+                var nextRoom = scr_System_CampaignManager.current.Map.GetRoomByRef(pc.Target);
+                if (BedroomPrivacyUtility.TryInterceptEntry(Doer, this, nextRoom)) return;
+            }
 
             scr_System_CampaignManager.current. MoveCharacterTo(Doer, pc.Target);
 

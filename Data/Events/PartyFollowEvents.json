@@ -1,0 +1,192 @@
+{
+    "_doc": "Party-follow immersion events: (1) PartyFollow_EnterPlayerBedroom fires via OnEnterRoom when an awake, conscious party follower enters the player's private bedroom (per-character 120-min cooldown); (2) PartyFollow_PoliteLeave fires from Character_Trainable.TryStartPartyFollowPoliteLeave when a follower has a pressing schedule reason (sleep, activity, job, meal) and asks whether to leave or stay a little longer.",
+    "Events": {
+        "list": [
+            {
+                "ID": "PartyFollow_EnterPlayerBedroom",
+                "_comment": "Non-blocking reaction when a party follower enters the player's private room that they do not own.",
+                "trigger": "OnEnterRoom",
+                "allowDuplicate": true,
+                "cooldownTime": 120,
+                "cooldownRestrictSelf": true,
+                "cooldownRestrictTarget": false,
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "excludePlayer" ] },
+                        { "parameters": [ "isPlayerPartyMember" ] },
+                        { "parameters": [ "canAct" ] },
+                        { "parameters": [ "isConscious" ] }
+                    ],
+                    "room_conditions": [
+                        {
+                            "isPlayerPrivateRoom": true,
+                            "notSelfRoomOwner": true
+                        }
+                    ]
+                },
+                "TargetValidators": [
+                    {
+                        "refkeys": [ "player" ],
+                        "baseScope": "AllCharaInSelfRoom_ExcludeSelf",
+                        "minTargetCount": 1,
+                        "chara_conditions": [
+                            { "parameters": [ "isPlayer" ] }
+                        ]
+                    }
+                ],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "fetch bedroom reaction",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "self", "player", "PartyFollow_EnterPlayerBedroom", "bedroomLine" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "say" ] }
+                                ]
+                            },
+                            {
+                                "option": "skip",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "say",
+                        "UISpec": { "portraitRefKey": "self" },
+                        "line": "PartyFollow_BedroomLine",
+                        "isLast": true
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "end", "line": "", "isLast": true }
+                ]
+            },
+            {
+                "ID": "PartyFollow_PoliteLeave",
+                "_comment": "Fired from Character_Trainable.TryStartPartyFollowPoliteLeave. Self = follower, Targets.player = player. AppendStrings: leaveReason (sleep/activity/job/meal), leaveKojoKey (PartyFollow_Leave_<reason>), optional forceSleep, optional willingToStay.",
+                "allowDuplicate": false,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "fetch leave kojo",
+                                "Results": [
+                                    { "Type": "GetKojoEntryFromAppendStrings", "arguments": [ "self", "player", "leaveKojoKey", "leaveLine" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "ask" ] }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ask" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "ask",
+                        "UISpec": { "portraitRefKey": "self" },
+                        "question": "PartyFollow_LeaveQuestion",
+                        "options": [
+                            {
+                                "option": "PartyFollow_Leave_OptGo",
+                                "isDefaultAccept": true,
+                                "Results": [
+                                    { "Type": "RemoveFromPlayerParty", "arguments": [ "self" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            },
+                            {
+                                "option": "PartyFollow_Leave_OptStay",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "check_stay" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "check_stay",
+                        "options": [
+                            {
+                                "option": "willing to stay",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "willingToStay" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "stay_accept_fetch" ] }
+                                ]
+                            },
+                            {
+                                "option": "must leave",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "stay_refuse_fetch" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "stay_accept_fetch",
+                        "options": [
+                            {
+                                "option": "accept stay",
+                                "Results": [
+                                    { "Type": "SetPartyLeaveSnooze", "arguments": [ "self", "45" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "self", "player", "PartyFollow_Stay_Accept", "stayLine" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "stay_show" ] }
+                                ]
+                            },
+                            {
+                                "option": "skip",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "stay_refuse_fetch",
+                        "options": [
+                            {
+                                "option": "refuse stay",
+                                "Results": [
+                                    { "Type": "RemoveFromPlayerParty", "arguments": [ "self" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "self", "player", "PartyFollow_Stay_Refuse", "stayLine" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "stay_show" ] }
+                                ]
+                            },
+                            {
+                                "option": "skip",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "stay_show",
+                        "UISpec": { "portraitRefKey": "self" },
+                        "line": "PartyFollow_StayLine",
+                        "isLast": true
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "end", "line": "", "isLast": true }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "PartyFollow_BedroomLine": "$bedroomLine$",
+                "PartyFollow_LeaveQuestion": "$leaveLine$",
+                "PartyFollow_Leave_OptGo": "好的，你去忙吧",
+                "PartyFollow_Leave_OptStay": "再陪我一会儿",
+                "PartyFollow_StayLine": "$stayLine$"
+            },
+            "en-us": {
+                "PartyFollow_BedroomLine": "$bedroomLine$",
+                "PartyFollow_LeaveQuestion": "$leaveLine$",
+                "PartyFollow_Leave_OptGo": "Sure, go ahead",
+                "PartyFollow_Leave_OptStay": "Stay with me a bit longer",
+                "PartyFollow_StayLine": "$stayLine$"
+            }
+        }
+    }
+}

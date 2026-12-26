@@ -188,6 +188,165 @@ public class MemoryManager
         return changed;
     }
 
+    static bool HasStatModWithSign(List<Stat_Modifier> mods, int sign)
+    {
+        if (mods == null) return false;
+        for (int i = 0; i < mods.Count; i++)
+        {
+            var m = mods[i];
+            if (m == null || m.valueType != Stat_Modifier_Type.number) continue;
+            string raw = !string.IsNullOrEmpty(m.valueString_backup) ? m.valueString_backup : m.valueString;
+            if (int.TryParse(raw, out int val))
+            {
+                if (sign < 0 && val < 0) return true;
+                if (sign > 0 && val > 0) return true;
+            }
+        }
+        return false;
+    }
+
+    static bool EntryReferencesTarget(Memory_Entry entry, int targetRef)
+    {
+        if (entry == null || entry.interactions == null) return false;
+        var interactions = entry.interactions;
+        for (int i = 0; i < interactions.Count; i++)
+        {
+            var inst = interactions[i];
+            if (inst == null || inst.targets == null) continue;
+            for (int t = 0; t < inst.targets.Count; t++)
+            {
+                if (inst.targets[t] == targetRef) return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// True if any non-expired memory within window references targetRef and carries negative mood/stress or a Refuse response.
+    /// Zero-LINQ, scans newest-first.
+    /// </summary>
+    public bool HasRecentNegativeMemoryWith(int targetRef, TimeSpan window)
+    {
+        if (entries == null || entries.Count == 0 || scr_System_Time.current == null) return false;
+        DateTime cutoff = scr_System_Time.current.getCurrentTime() - window;
+        var values = entries.Values;
+        for (int i = values.Count - 1; i >= 0; i--)
+        {
+            var entry = values[i];
+            if (entry == null) continue;
+            if (entry.EndTime < cutoff) break;
+            if (entry.Duration == 0) continue;
+            if (!EntryReferencesTarget(entry, targetRef)) continue;
+
+            if (HasStatModWithSign(entry.Mod_Mood, -1) || HasStatModWithSign(entry.Mod_Stress, -1))
+                return true;
+
+            var interactions = entry.interactions;
+            if (interactions == null) continue;
+            for (int j = 0; j < interactions.Count; j++)
+            {
+                var inst = interactions[j];
+                if (inst == null) continue;
+                if (inst.response == Memory_Response.Refuse || inst.Mood < 0 || inst.Stress < 0)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// True if any non-expired memory within window carries positive mood/stress or activity/recreation/job/cooking tags.
+    /// Zero-LINQ, scans newest-first.
+    /// </summary>
+    public bool HasRecentPositiveOrActivityMemory(TimeSpan window)
+    {
+        if (entries == null || entries.Count == 0 || scr_System_Time.current == null) return false;
+        DateTime cutoff = scr_System_Time.current.getCurrentTime() - window;
+        var values = entries.Values;
+        for (int i = values.Count - 1; i >= 0; i--)
+        {
+            var entry = values[i];
+            if (entry == null) continue;
+            if (entry.EndTime < cutoff) break;
+            if (entry.Duration == 0) continue;
+
+            if (HasStatModWithSign(entry.Mod_Mood, 1) || HasStatModWithSign(entry.Mod_Stress, 1))
+                return true;
+
+            var interactions = entry.interactions;
+            if (interactions == null) continue;
+            for (int j = 0; j < interactions.Count; j++)
+            {
+                var inst = interactions[j];
+                if (inst == null) continue;
+                if (inst.Mood > 0 || inst.Stress > 0) return true;
+                var tags = inst.tags;
+                if (tags == null) continue;
+                for (int k = 0; k < tags.Count; k++)
+                {
+                    string tag = tags[k];
+                    if (tag == "activity" || tag == "recreation" || tag == "job" || tag == "cooking")
+                        return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// True if any non-expired memory within window contains a recent outfit-change or shower command.
+    /// Zero-LINQ, scans newest-first.
+    /// </summary>
+    public bool HasRecentOutfitOrShowerMemory(TimeSpan window)
+    {
+        if (entries == null || entries.Count == 0 || scr_System_Time.current == null) return false;
+        DateTime cutoff = scr_System_Time.current.getCurrentTime() - window;
+        var values = entries.Values;
+        for (int i = values.Count - 1; i >= 0; i--)
+        {
+            var entry = values[i];
+            if (entry == null) continue;
+            if (entry.EndTime < cutoff) break;
+            if (entry.Duration == 0) continue;
+
+            var interactions = entry.interactions;
+            if (interactions == null) continue;
+            for (int j = 0; j < interactions.Count; j++)
+            {
+                var inst = interactions[j];
+                if (inst == null) continue;
+                if (inst.comID == "com_furniture_changeOutfit"
+                    || inst.comID == "com_furniture_changeOutfit_other"
+                    || inst.comID == "com_furniture_takeShower")
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Clears negative mood and stress modifiers on recent non-expired memories referencing targetRef
+    /// and refreshes cached moodlets/attitudes if any entry changed. Zero-LINQ, scans newest-first.
+    /// </summary>
+    public void SoftenRecentNegativeMemoriesWith(int targetRef, TimeSpan window)
+    {
+        if (entries == null || entries.Count == 0 || scr_System_Time.current == null) return;
+        DateTime cutoff = scr_System_Time.current.getCurrentTime() - window;
+        bool changed = false;
+        var values = entries.Values;
+        for (int i = values.Count - 1; i >= 0; i--)
+        {
+            var entry = values[i];
+            if (entry == null) continue;
+            if (entry.EndTime < cutoff) break;
+            if (entry.Duration == 0) continue;
+            if (!EntryReferencesTarget(entry, targetRef)) continue;
+
+            if (entry.ClearNegativeMoodAndStress()) changed = true;
+        }
+        if (changed) ClearCacheKeepEntries();
+    }
+
 
     /// <summary>
     /// Wipe all 0 duration memory entries
@@ -261,11 +420,12 @@ public class MemoryManager
     /// <returns></returns>
     public int MatchBlacklist(Character_Relationship rel, COM com)
     {
-        if (rel.Target == null || rel.Target == rel.Owner) return 0;
+        if (rel == null || rel.Target == null || rel.Target == rel.Owner || com == null) return 0;
 
         int count = 0;
         foreach(var b in Blacklist)
         {
+            if (b == null || b.targetCOM == null) continue;
             if (!b.targets.Contains(rel.Target.RefID)) continue;
            // if (!ep.Package.actorRefs.Contains(source.RefID)) continue;
            // if (b.targets.Count < 1 || ep.Package.DoerRefs.Count < 1 || !Utility.ListContainsLoose(b.targets, ep.Package.DoerRefs)) continue;

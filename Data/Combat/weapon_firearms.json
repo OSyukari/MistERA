@@ -2,7 +2,7 @@
     "Items":{
         "list":[
         {
-            "id":"firearm_handgun",
+            "id":"firearm_handgun", "weight":1,
             "displayName":"firearm_handgun",
             "Tags":["firearm","ranged"],
             "itemComps_Template":[
@@ -23,7 +23,7 @@
             ]
         },
         {
-            "id":"firearm_rifle",
+            "id":"firearm_rifle", "weight":4,
             "displayName":"firearm_rifle",
             "Tags":["firearm","ranged","rifle"],
             "itemComps_Template":[

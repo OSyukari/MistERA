@@ -1,0 +1,25 @@
+{
+    "baseID": "creature_undead_skeleton_template",
+    "Portrait":{
+        "portraitPriorityList":[]
+    },
+    "Template":{
+        "Appearance": "Male",
+        "BodyType": "Default",
+        "stat_STR": 10,
+        "stat_CON": 6,
+        "stat_PSY": 3,
+        "stat_WIL": 10,
+        "Height":170,
+        "Weight":20,
+        "personalityID": "personality_base",
+        "initialRelationship":[
+        ]
+    },
+    "firstName": "creature_undead_skeleton",
+    "middleName": "",
+    "lastName": "",
+    "nameDisplayFormat": "chara_fullname_firstToLast",
+    "race": "creature_undead_skeleton",
+    "raceTemplate": "humanRaceAddon_standard"
+}

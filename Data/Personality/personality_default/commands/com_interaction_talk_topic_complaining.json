@@ -28,6 +28,28 @@
                                 "com_interaction_talk_topic_complaining_Owner_Fail_1",
                                 "com_interaction_talk_topic_complaining_Owner_Fail_2"
                             ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾听方｜认真共情安慰（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_complaining_Listener_Success_1",
+                                "com_interaction_talk_topic_complaining_Listener_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_listener"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾听方｜敷衍回应走神（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_complaining_Listener_Fail_1",
+                                "com_interaction_talk_topic_complaining_Listener_Fail_2"
+                            ]
                         }
                     ]
                 }
@@ -40,13 +62,21 @@
                 "com_interaction_talk_topic_complaining_Owner_Success_1": "「唉，跟你吐完槽心里舒服多了……」",
                 "com_interaction_talk_topic_complaining_Owner_Success_2": "「对吧对吧！你也觉得太过分了对吧！」",
                 "com_interaction_talk_topic_complaining_Owner_Fail_1": "「……你根本就没在听嘛。」",
-                "com_interaction_talk_topic_complaining_Owner_Fail_2": "「喂，我正吐槽呢，你走什么神啊……」"
+                "com_interaction_talk_topic_complaining_Owner_Fail_2": "「喂，我正吐槽呢，你走什么神啊……」",
+                "com_interaction_talk_topic_complaining_Listener_Success_1": "「听起来真让人头大，辛苦你啦。」",
+                "com_interaction_talk_topic_complaining_Listener_Success_2": "「换作是我也会气坏的，难怪你这么郁闷。」",
+                "com_interaction_talk_topic_complaining_Listener_Fail_1": "「嗯、嗯，是吗……那确实挺麻烦的。」",
+                "com_interaction_talk_topic_complaining_Listener_Fail_2": "「啊抱歉，刚才走神了，你说到哪儿了？」"
             },
             "en-us": {
                 "com_interaction_talk_topic_complaining_Owner_Success_1": "\"Sigh... venting to you made me feel a lot better.\"",
                 "com_interaction_talk_topic_complaining_Owner_Success_2": "\"Right?! You think that was totally unreasonable too, right?!\"",
                 "com_interaction_talk_topic_complaining_Owner_Fail_1": "\"...You weren't even listening, were you.\"",
-                "com_interaction_talk_topic_complaining_Owner_Fail_2": "\"Hey, I'm in the middle of venting here, stop zoning out...\""
+                "com_interaction_talk_topic_complaining_Owner_Fail_2": "\"Hey, I'm in the middle of venting here, stop zoning out...\"",
+                "com_interaction_talk_topic_complaining_Listener_Success_1": "\"That sounds genuinely exhausting—no wonder you're frustrated.\"",
+                "com_interaction_talk_topic_complaining_Listener_Success_2": "\"I'd be annoyed too if that happened to me. You handled it well.\"",
+                "com_interaction_talk_topic_complaining_Listener_Fail_1": "\"Uh-huh, yeah... sounds rough, I guess.\"",
+                "com_interaction_talk_topic_complaining_Listener_Fail_2": "\"Oh, sorry, I zoned out for a second—what happened again?\""
             }
         }
     }

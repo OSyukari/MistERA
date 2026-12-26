@@ -1,0 +1,117 @@
+{
+    "_comment":"Giant spider. How it fights: Data/Combat/card_foes.json. Not placed in any expedition or event yet",
+    "humanoid_Races":
+    {
+        "list": [
+            {
+                "ID": "creature_beastRace_spider",
+                "bodyPartRoot":"head_spider_base",
+                "addStatsKeyword":["hp","mp","energy","stamina","hunger","sleep","physical"],
+                "needs":[
+                    {
+                        "ID":"food",
+                        "displayName":"food need",
+                        "tooltip":"tooltip",
+                        "statusDebuffID": "chara_status_malnourished",
+                        "consumeItemByTag": "food_meal",
+                        "requiresStatKeyword": "hunger",
+                        "overwritesNeedsIDs": []
+                    }
+                ],
+                "RaceType":["animal", "spider"],
+                "defaultTraits":["trait_Morality_instinct"]
+            }
+        ]
+    },
+    "BodyPartBases":
+    {
+        "BodyPart_Base":
+        [
+            {
+                "id": "head_spider_base",
+                "displayName":"%%bodyPart_base_head%%",
+                "tooltip":"An {0}'s head.",
+                "AvailableSlots":["Face", "Eyes"],
+                "childID":["body_spider_base"],
+                "internalID":["mouth_beast_base"],
+                "tags":["head","jaw"],
+                "traceSlots":["Face"],
+                "sortOrder":0,
+                "NaturalWeapon":{
+                    "Mass":6,
+                    "DamageTypes":
+                    {
+                        "Impact":   {"targetDamageTypes":["Pierce"],"convertRatio":0.6}
+                    }
+                }
+            },
+            {
+                "id": "body_spider_base",
+                "displayName":"",
+                "tooltip":"An {0}'s body.",
+                "AvailableSlots":["Torso"],
+                "childID":["leg_spider_base","leg_spider_base","leg_spider_base","leg_spider_base","leg_spider_base","leg_spider_base","leg_spider_base","leg_spider_base"],
+                "internalID":["stomach_beast_base"],
+                "tags":["torso","lower"],
+                "traceSlots":["Torso"],
+                "sortOrder":1
+            },
+            {
+                "id": "leg_spider_base",
+                "displayName":"",
+                "tooltip":"An {0}'s leg.",
+                "AvailableSlots":["Leg"],
+                "tags":["leg"],
+                "traceSlots":["Leg"],
+                "sortOrder":2,
+                "NaturalDefense":
+                {
+                    "integrity":4,
+                    "armorLayers": [ { "applyToDamageTypes":["Blunt","Slash"], "damageReductionValue":1 } ]
+                }
+            }
+        ]
+    },
+    "Character_Bases":
+    {
+        "generators":[
+            {
+                "ID":"creature_animal_spider",
+                "title":"creature_animal_spider",
+                "targetBaseIDs":["creature_animal_spider_template"],
+                "str_var":2, "con_var":2, "psy_var":0, "wil_var":1,
+                "weightVariation": 8,
+                "Appearance":"Male"
+            }
+        ]
+    },
+    "Encounters":{
+        "list":[
+            { "ID":"spiders_1", "frontline":["creature_animal_spider"] },
+            { "ID":"spiders_2", "frontline":["creature_animal_spider","creature_animal_spider","creature_animal_spider"] },
+            { "ID":"spiders_goblins_1", "frontline":["creature_animal_spider","creature_animal_spider","creature_goblin_club","creature_goblin_club","creature_goblin_club"], "support":["creature_goblin_slinger"] }
+        ]
+    },
+    "Dictionary":
+    {
+        "Entries":
+        {
+            "zh-cn":
+            {
+"creature_beastRace_spider":"蜘蛛",
+"creature_animal_spider":"巨型蜘蛛",
+"spiders_1":"巨型蜘蛛1",
+"spiders_2":"巨型蜘蛛2",
+"spiders_goblins_1":"蜘蛛与哥布林1"
+            },
+            "en-us":
+            {
+"creature_beastRace_spider":"Spider",
+"creature_animal_spider":"Giant Spider",
+"spiders_1":"Giant Spiders 1",
+"spiders_2":"Giant Spiders 2",
+"spiders_goblins_1":"Spiders and Goblins 1"
+            }
+        }
+    }
+}

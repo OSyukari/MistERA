@@ -465,6 +465,24 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "受方处于恐惧/害怕状态时拒绝拥抱",
+                                    "responses": [
+                                        "com_touch_hug_Refuse_Fear_1",
+                                        "com_touch_hug_Refuse_Fear_2",
+                                        "com_touch_hug_Refuse_Fear_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireEPSuccess": false,
                                         "selfTags": [
                                             "justWokenUp"
@@ -728,7 +746,10 @@
                 "com_touch_hug_Refuse_3": "$self$摆了摆手，直接回绝了$target$：“这种事别指使我。”",
                 "com_touch_hug_Refuse_4": "“抱歉，$target$，我不想凑过去。”",
                 "com_touch_hug_Refuse_5": "$self$收回手臂插进兜里，挑了挑眉：“随你咯。”",
-                "com_touch_hug_Refuse_6": "“躲这么远干嘛，又不会咬你。”"
+                "com_touch_hug_Refuse_6": "“躲这么远干嘛，又不会咬你。”",
+                "com_touch_hug_Refuse_Fear_1": "$self$猛地往后缩了一步，护住胸口声音发颤：“别、别碰我……求你离我远一点……”",
+                "com_touch_hug_Refuse_Fear_2": "$self$脸色发白，僵硬地避开$target$伸过来的手：“对不起……我现在实在没法让你抱……”",
+                "com_touch_hug_Refuse_Fear_3": "$self$肩膀抖了一下，垂着眼往后退开半步：“请……请别靠这么近……”"
             },
             "en-us": {
                 "com_touch_hug_Begin_1": "$self$ naturally opened her arms and buried her face deep in the crook of $target$'s neck, letting out a comfortable sigh.",
@@ -802,7 +823,10 @@
                 "com_touch_hug_51": "$self$ took advantage of the moment $target$ relaxed to stomp hard on their foot. \"Die, you pervert!\"",
                 "com_touch_hug_52": "$self$'s face turned pale as a wave of nausea rose in her stomach. \"I'm going to be sick...\"",
                 "com_touch_hug_53": "$self$ stared coldly at $target$, voice devoid of any fluctuation. \"Cheap tactics like this only make me sick.\"",
-                "com_touch_hug_54": "$self$ pushed $target$ away and walked off without a word, not even deigning to look back."
+                "com_touch_hug_54": "$self$ pushed $target$ away and walked off without a word, not even deigning to look back.",
+                "com_touch_hug_Refuse_Fear_1": "$self$ flinched back sharply, wrapping her arms around herself with a trembling voice. \"D-don't touch me... please stay back...\"",
+                "com_touch_hug_Refuse_Fear_2": "$self$ turned pale and stiffly pulled away from $target$'s reaching hands. \"I'm sorry... I really can't let you hug me right now...\"",
+                "com_touch_hug_Refuse_Fear_3": "$self$'s shoulders trembled as she took half a step back, keeping her eyes down. \"Pl-please... don't come any closer...\""
             }
         }
     }

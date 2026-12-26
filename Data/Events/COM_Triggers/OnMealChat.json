@@ -42,7 +42,7 @@
                                 "option": "meal_opt_chat_with",
                                 "forEachTargetKey": "others",
                                 "bindTargetKey": "picked",
-                                "apPreviews": [ { "doer": "me", "receiver": "picked", "com": "com_interaction_talk", "ignoreStatCost": true } ],
+                                "apPreviews": [ { "doer": "me", "receiver": "picked", "com": "com_interaction_talk", "ignoreStatCost": true, "forceAccept": true } ],
                                 "apSuccessLabel": "player_chat_line",
                                 "apFailureLabel": "player_chat_failed"
                             },
@@ -88,6 +88,18 @@
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "player_chat_kojo",
                         "options": [
+                            {
+                                "option": "cooked together reaction",
+                                "target_chara_conditions": {
+                                    "picked": [
+                                        { "parameters": [ "cookedMealTogether", "me" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": ["picked", "me", "Meal_Chat_CookedTogether", "mealChatKojo"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "player_chat_kojo_line"] }
+                                ]
+                            },
                             {
                                 "option": "reaction",
                                 "Results": [
@@ -209,7 +221,7 @@
                                 "option": "show the talk",
                                 "Results": [
                                     { "Type": "FlushMessageAll", "arguments": ["dc", "ac", "before", "kojo", "exp", "kojo_after", "after"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "approach_kojo"] }
+                                    { "Type": "JumpToLabel", "arguments": ["", "pair_loop"] }
                                 ]
                             }
                         ]
@@ -232,12 +244,24 @@
                         "label": "approach_line",
                         "UISpec": { "portraitRefKey": "npc", "selfTags": ["relaxed", "happy"] },
                         "line": "meal_chat_approach",
-                        "nextEntryLabel": "approach_done"
+                        "nextEntryLabel": "approach_kojo"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "approach_kojo",
                         "options": [
+                            {
+                                "option": "cooked together reaction",
+                                "target_chara_conditions": {
+                                    "npc": [
+                                        { "parameters": [ "cookedMealTogether", "me" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": ["npc", "me", "Meal_Chat_CookedTogether", "mealApproachKojo"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "approach_kojo_line"] }
+                                ]
+                            },
                             {
                                 "option": "reaction",
                                 "Results": [
@@ -247,7 +271,7 @@
                             },
                             {
                                 "option": "no reaction",
-                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "pair_loop"] } ]
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "approach_done"] } ]
                             }
                         ]
                     },
@@ -256,7 +280,7 @@
                         "label": "approach_kojo_line",
                         "UISpec": { "portraitRefKey": "npc" },
                         "line": "$mealApproachKojo$",
-                        "nextEntryLabel": "pair_loop"
+                        "nextEntryLabel": "approach_done"
                     },
 
                     {
@@ -302,6 +326,18 @@
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "pair_kojo",
                         "options": [
+                            {
+                                "option": "cooked together reaction",
+                                "target_chara_conditions": {
+                                    "pair_b": [
+                                        { "parameters": [ "cookedMealTogether", "pair_a" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": ["pair_b", "pair_a", "Meal_Chat_CookedTogether", "mealChatKojo"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "pair_kojo_line"] }
+                                ]
+                            },
                             {
                                 "option": "reaction",
                                 "Results": [

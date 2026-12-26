@@ -2022,6 +2022,9 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             case "ActionPackage_Talk":
                 returnValue = new ActionPackage_Talk(job, this, doers, receivers, masterRef);
                 break;
+            case "ActionPackage_Social":
+                returnValue = new ActionPackage_Social(job, this, doers, receivers, masterRef);
+                break;
             case "ActionPackage_WaitUntilNextHour":
                 returnValue = new ActionPackage_WaitUntilNextHour(job, this, doers, receivers, masterRef);
                 break;

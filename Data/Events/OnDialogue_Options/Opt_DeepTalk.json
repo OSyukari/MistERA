@@ -1,0 +1,124 @@
+{
+    "_doc": "P3-3 Deep Talk ('交心') dialogue option. Appears when alone/quiet one-on-one (isQuietOneOnOne), target Goodwill >= 20, non-hostile attitude, and daily deep_talk_done == 0. Dynamically picks a grounded topic (stress, closeness, or craft), awards Trust +12 & Goodwill +8, relieves Stress / boosts Mood (+1/+1 moodlet memory), marks daily deep_talk_done = 1, and activates a 60-minute warm atmosphere window (SetDeepTalkAtmosphere) without popping any permission prompt.",
+    "Events": {
+        "list": [
+            {
+                "ID": "Opt_DeepTalk",
+                "allowDuplicate": false,
+                "trigger": "OnDialogue_Options",
+                "UISpec": { "displayMode": "AVG" },
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] },
+                        { "parameters": [ "isPlayer" ] }
+                    ],
+                    "room_conditions": [
+                        { "isQuietOneOnOne": true }
+                    ]
+                },
+                "TargetValidators": [
+                    {
+                        "refkeys": [ "target" ],
+                        "baseScope": "CurrentTarget",
+                        "chara_conditions": [
+                            { "parameters": [ "exists" ] },
+                            { "parameters": [ "excludePlayer" ] },
+                            { "parameters": [ "isConscious" ] },
+                            { "parameters": [ "relScoreGte", "self", "Goodwill", "20" ] },
+                            { "parameters": [ "isHostileAttitude", "false" ] },
+                            {
+                                "relationshipTargetKey": "self",
+                                "requireKojoVariable": {
+                                    "isDailyVariable": true,
+                                    "variableID": "deep_talk_done",
+                                    "operand": "eq",
+                                    "value": 0
+                                }
+                            }
+                        ],
+                        "minTargetCount": 1
+                    }
+                ],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "_topic_stress",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "statusEXLte", "chara_status_stress", "-1" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "SetRelKojoVariable", "arguments": [ "target", "self", "true", "deep_talk_done", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "12" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "8" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "1", "1", "mem_deep_talk_warm" ] },
+                                    { "Type": "SetDeepTalkAtmosphere", "arguments": [ "target", "self", "60" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DeepTalk_Stress", "kojo_deeptalk" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "deeptalk_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_topic_closeness",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "relScoreGte", "self", "Goodwill", "50" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "SetRelKojoVariable", "arguments": [ "target", "self", "true", "deep_talk_done", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "12" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "8" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "1", "1", "mem_deep_talk_warm" ] },
+                                    { "Type": "SetDeepTalkAtmosphere", "arguments": [ "target", "self", "60" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DeepTalk_Closeness", "kojo_deeptalk" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "deeptalk_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_topic_craft",
+                                "Results": [
+                                    { "Type": "SetRelKojoVariable", "arguments": [ "target", "self", "true", "deep_talk_done", "1" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Trust", "12" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Goodwill", "8" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "1", "1", "mem_deep_talk_warm" ] },
+                                    { "Type": "SetDeepTalkAtmosphere", "arguments": [ "target", "self", "60" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DeepTalk_Craft", "kojo_deeptalk" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "deeptalk_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "deeptalk_done",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Opt_DeepTalk_done",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": [] }
+                        ],
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Opt_DeepTalk": "交心",
+                "Opt_DeepTalk_tooltip": "在安静的独处环境中深入交谈，提升信赖与好感，并营造一段温热的亲密气氛。",
+                "Opt_DeepTalk_done": "$kojo_deeptalk$",
+                "mem_deep_talk_warm": "与$target$静下心来深谈了一番"
+            },
+            "en-us": {
+                "Opt_DeepTalk": "Deep Talk",
+                "Opt_DeepTalk_tooltip": "Have a quiet 1-on-1 heart-to-heart to build Trust and Goodwill and set a warm atmosphere.",
+                "Opt_DeepTalk_done": "$kojo_deeptalk$",
+                "mem_deep_talk_warm": "Had a quiet, heartfelt talk with $target$"
+            }
+        }
+    }
+}

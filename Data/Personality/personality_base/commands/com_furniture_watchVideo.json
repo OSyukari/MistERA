@@ -351,6 +351,18 @@
                                     "responses": [
                                         "pb_com_furniture_watchVideo_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_furniture_watchVideo_10"
+                                    ]
                                 }
                             ],
                             "_comment": "2.5.4 成功（负面反馈）行动结束结果",
@@ -490,6 +502,7 @@
                 "pb_com_furniture_watchVideo_7": "(unimplemented)",
                 "pb_com_furniture_watchVideo_8": "(unimplemented)",
                 "pb_com_furniture_watchVideo_9": "(unimplemented)",
+                "pb_com_furniture_watchVideo_10": "(unimplemented)",
                 "pb_com_furniture_watchVideo_Refuse_1": "$self$摇了摇头。\n\"现在不太想看，你自己看吧。\"",
                 "pb_com_furniture_watchVideo_Refuse_2": "$self$移开视线，婉拒道。\n\"不了，我没什么兴致。\"",
                 "pb_com_furniture_watchVideo_Refuse_3": "(unimplemented)"

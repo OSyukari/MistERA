@@ -1,0 +1,417 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_tease_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被动接受（屈服）",
+                                    "responses": [
+                                        "com_interaction_tease_Begin_Forced_1",
+                                        "com_interaction_tease_Begin_Forced_2",
+                                        "com_interaction_tease_Begin_Forced_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "smug",
+                                        "happy",
+                                        "blush",
+                                        "intrigued"
+                                    ],
+                                    "_comment": "受方饶有兴致（好感）",
+                                    "responses": [
+                                        "com_interaction_tease_Begin_Like_1",
+                                        "com_interaction_tease_Begin_Like_2",
+                                        "com_interaction_tease_Begin_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "doubt",
+                                "focused"
+                            ],
+                            "_comment": "受方微微挑眉（普通/惊讶）",
+                            "responses": [
+                                "com_interaction_tease_Begin_Neutral_1",
+                                "com_interaction_tease_Begin_Neutral_2",
+                                "com_interaction_tease_Begin_Neutral_3"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "smug",
+                                "relaxed",
+                                "focused"
+                            ],
+                            "_comment": "行动开始兜底",
+                            "responses": [
+                                "com_interaction_tease_Begin_Doer_1",
+                                "com_interaction_tease_Begin_Doer_2",
+                                "com_interaction_tease_Begin_Doer_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_tease",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Love"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "affectionate",
+                                                "happy",
+                                                "shy"
+                                            ],
+                                            "_comment": "成功（爱慕：脸红调情、明确回应好感）",
+                                            "responses": [
+                                                "com_interaction_tease_Success_Love_1",
+                                                "com_interaction_tease_Success_Love_2",
+                                                "com_interaction_tease_Success_Love_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "smug",
+                                                "happy",
+                                                "intrigued"
+                                            ],
+                                            "_comment": "成功（好感：俏皮拌嘴、微红接招）",
+                                            "responses": [
+                                                "com_interaction_tease_Success_Like_1",
+                                                "com_interaction_tease_Success_Like_2",
+                                                "com_interaction_tease_Success_Like_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed",
+                                                "smug",
+                                                "happy"
+                                            ],
+                                            "_comment": "成功（中立：忍俊不禁、友好带过）",
+                                            "responses": [
+                                                "com_interaction_tease_Success_Neutral_1",
+                                                "com_interaction_tease_Success_Neutral_2",
+                                                "com_interaction_tease_Success_Neutral_3"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：冷淡敷衍带过）",
+                                    "extraSelfPortraitTags": [
+                                        "annoyed",
+                                        "doubt",
+                                        "cold",
+                                        "pouting"
+                                    ],
+                                    "responses": [
+                                        "com_interaction_tease_Success_Dislike_1",
+                                        "com_interaction_tease_Success_Dislike_2",
+                                        "com_interaction_tease_Success_Dislike_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（越界惹恼、冷眼瞪视）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "annoyed",
+                                "disgust"
+                            ],
+                            "responses": [
+                                "com_interaction_tease_Receiver_Fail_1",
+                                "com_interaction_tease_Receiver_Fail_2",
+                                "com_interaction_tease_Receiver_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Love"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "affectionate",
+                                        "happy",
+                                        "shy"
+                                    ],
+                                    "_comment": "成功（爱慕）",
+                                    "responses": [
+                                        "com_interaction_tease_Success_Love_1",
+                                        "com_interaction_tease_Success_Love_2",
+                                        "com_interaction_tease_Success_Love_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "smug",
+                                        "happy",
+                                        "intrigued"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "com_interaction_tease_Success_Like_1",
+                                        "com_interaction_tease_Success_Like_2",
+                                        "com_interaction_tease_Success_Like_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "smug",
+                                        "happy"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "com_interaction_tease_Success_Neutral_1",
+                                        "com_interaction_tease_Success_Neutral_2",
+                                        "com_interaction_tease_Success_Neutral_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "annoyed",
+                                "doubt",
+                                "cold",
+                                "pouting"
+                            ],
+                            "responses": [
+                                "com_interaction_tease_Success_Dislike_1",
+                                "com_interaction_tease_Success_Dislike_2",
+                                "com_interaction_tease_Success_Dislike_3"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "shy",
+                                        "pouting"
+                                    ],
+                                    "_comment": "失败但态度缓和",
+                                    "responses": [
+                                        "com_interaction_tease_Fail_Like_1",
+                                        "com_interaction_tease_Fail_Like_2",
+                                        "com_interaction_tease_Fail_Like_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "失败且惹恼对方",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "annoyed",
+                                "glare",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "com_interaction_tease_Fail_1",
+                                "com_interaction_tease_Fail_2",
+                                "com_interaction_tease_Fail_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_tease_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "友好拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "apology",
+                                        "pouting"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_interaction_tease_Refuse_Like_1",
+                                        "com_interaction_tease_Refuse_Like_2",
+                                        "com_interaction_tease_Refuse_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "cold",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "冷淡拒绝",
+                            "responses": [
+                                "com_interaction_tease_Refuse_1",
+                                "com_interaction_tease_Refuse_2",
+                                "com_interaction_tease_Refuse_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_tease_Begin_Forced_1": "$self$听出$target$话里的调侃，不由得往后缩了缩身子。",
+                "com_interaction_tease_Begin_Forced_2": "$self$紧张地攥紧了衣角，低声道：“……别这样拿我开玩笑……”",
+                "com_interaction_tease_Begin_Forced_3": "$self$僵在原地，眼神躲闪地避开了$target$的目光。",
+                "com_interaction_tease_Begin_Like_1": "$self$似笑非笑地挑起眉梢：“哟，看$target$这副表情，又想拿我打趣了？”",
+                "com_interaction_tease_Begin_Like_2": "$self$眼尾带笑，耳根微热地凑近了半步：“嗯？你想说什么？”",
+                "com_interaction_tease_Begin_Like_3": "“总觉得你没安好心呢……”$self$嘴上这么说着，神色却透着几分期待。",
+                "com_interaction_tease_Begin_Neutral_1": "$self$微微一愣，狐疑地看向$target$：“怎么突然笑得这么奇怪？”",
+                "com_interaction_tease_Begin_Neutral_2": "$self$挑了挑眉：“你想开什么玩笑？”",
+                "com_interaction_tease_Begin_Neutral_3": "$self$停下脚步，带着几分审视看向凑近的$target$。",
+                "com_interaction_tease_Begin_Doer_1": "$self$眼底掠过一丝狡黠的笑意，朝$target$抛出一句打趣。",
+                "com_interaction_tease_Begin_Doer_2": "$self$微微偏过头，用带着几分调侃的语气向$target$搭话。",
+                "com_interaction_tease_Begin_Doer_3": "$self$唇角一扬，故意拿$target$逗起了乐子。",
+                "com_interaction_tease_Success_Love_1": "$self$脸颊一下子红透了，却没躲开视线，反而轻笑着靠过来：“$target$就爱逗我……要是真把我撩动心了，你可得负责哦。”",
+                "com_interaction_tease_Success_Love_2": "$self$红着脸嗔怪地轻推了$target$一下，眼波流转：“讨厌，明知道我吃你这一套还故意说这种话……”",
+                "com_interaction_tease_Success_Love_3": "“嘴上这么会哄人，那我也稍微回应一下好了？”$self$双颊绯红，含笑凝望着$target$。",
+                "com_interaction_tease_Success_Like_1": "$self$耳根悄悄泛红，笑着反唇相讥：“哦？$target$今天胆子不小嘛，敢这么拿我打趣了。”",
+                "com_interaction_tease_Success_Like_2": "$self$忍不住笑出声来，脸颊微热地回敬了一句：“行啊你，嘴皮子越来越溜了，下次我也得找机会逗回来。”",
+                "com_interaction_tease_Success_Like_3": "“少贫嘴啦你——”$self$抿唇笑着瞪了$target$一眼，眼底却满是笑意。",
+                "com_interaction_tease_Success_Neutral_1": "$self$失笑地摇了摇头，顺手把话头带过：“哈哈，你这人还挺会开玩笑的。”",
+                "com_interaction_tease_Success_Neutral_2": "$self$露出一抹啼笑皆非的浅笑：“行了行了，别拿我打趣了，说正事吧。”",
+                "com_interaction_tease_Success_Neutral_3": "“真拿你没办法。”$self$无奈地笑了笑，礼貌地把这句玩笑揭了过去。",
+                "com_interaction_tease_Success_Dislike_1": "$self$面无表情地看了$target$一眼：“……不好笑，说完了吗？”",
+                "com_interaction_tease_Success_Dislike_2": "$self$敷衍地扯了扯嘴角，语气冷淡：“无聊的玩笑就到此为止吧。”",
+                "com_interaction_tease_Success_Dislike_3": "“我可没觉得这有什么好笑的。”$self$冷着脸别过头去。",
+                "com_interaction_tease_Receiver_Fail_1": "$self$瞬间沉下脸，冷冷地瞪着$target$：“开玩笑也得有个分寸，你这话说得太越界了！”",
+                "com_interaction_tease_Receiver_Fail_2": "$self$眉头紧锁，明显动了怒：“我跟你还没熟到能随便这么打趣的地步，请自重。”",
+                "com_interaction_tease_Receiver_Fail_3": "“闭嘴，一点都不好笑！”$self$厌烦地狠狠剐了$target$一眼，气氛瞬间降至冰点。",
+                "com_interaction_tease_Fail_Like_1": "$self$吐了吐舌头，略显尴尬地赔笑：“哎呀，玩笑开过头了，别生气嘛。”",
+                "com_interaction_tease_Fail_Like_2": "$self$摸了摸鼻子，小声嘀咕：“本来想逗你笑一下的，好像翻车了……”",
+                "com_interaction_tease_Fail_Like_3": "“好吧好吧，是我嘴欠，下次不这么逗你了。”$self$举起双手示弱。",
+                "com_interaction_tease_Fail_1": "玩笑明显踩到了雷区，$self$看着瞬间冷下来的气氛，心里暗叫不妙。",
+                "com_interaction_tease_Fail_2": "$self$察觉到自己话说得太过了，一时竟不知该如何收场。",
+                "com_interaction_tease_Fail_3": "这句打趣彻底惹恼了对方，$self$尴尬地闭上了嘴。",
+                "com_interaction_tease_Refuse_Like_1": "$self$微微嘟起嘴摆了摆手：“喂，我现在可没心情陪你胡闹，等会儿再说啦。”",
+                "com_interaction_tease_Refuse_Like_2": "“少来逗我了，我这会儿正忙呢。”$self$带着点窘迫婉拒道。",
+                "com_interaction_tease_Refuse_Like_3": "$self$脸微红地别过头：“别闹了，回头有空再聊吧。”",
+                "com_interaction_tease_Refuse_1": "$self$冷冷地瞪了$target$一眼：“别拿这种轻浮的语气跟我说话。”",
+                "com_interaction_tease_Refuse_2": "“滚远点，我没兴趣陪你开这种玩笑。”$self$毫不客气地斥责道。",
+                "com_interaction_tease_Refuse_3": "$self$满脸嫌恶地退开半步：“请你放尊重点。”"
+            },
+            "en-us": {
+                "com_interaction_tease_Begin_Forced_1": "Catching the teasing lilt in $target$'s voice, $self$ shrinks back slightly.",
+                "com_interaction_tease_Begin_Forced_2": "$self$ clutches their sleeve nervously and murmurs: \"...Please don't mess with me like that...\"",
+                "com_interaction_tease_Begin_Forced_3": "$self$ freezes in place, darting their eyes away from $target$.",
+                "com_interaction_tease_Begin_Like_1": "$self$ raises an eyebrow with a knowing half-smile: \"Oh? With a look like that, $target$, you're definitely about to tease me.\"",
+                "com_interaction_tease_Begin_Like_2": "$self$ steps half a pace closer, eyes crinkling and ears faintly warm: \"Hm? What's on your mind?\"",
+                "com_interaction_tease_Begin_Like_3": "\"I get the feeling you're up to no good...\" $self$ says, though their expression is clearly entertained.",
+                "com_interaction_tease_Begin_Neutral_1": "$self$ blinks and eyes $target$ skeptically: \"Why are you grinning like that all of a sudden?\"",
+                "com_interaction_tease_Begin_Neutral_2": "$self$ arches a brow: \"What kind of joke are you about to pull?\"",
+                "com_interaction_tease_Begin_Neutral_3": "$self$ pauses and regards $target$ with a guarded, curious look.",
+                "com_interaction_tease_Begin_Doer_1": "A mischievous glint flashes in $self$'s eyes as they toss a teasing remark at $target$.",
+                "com_interaction_tease_Begin_Doer_2": "$self$ tilts their head and addresses $target$ in a playful, teasing tone.",
+                "com_interaction_tease_Begin_Doer_3": "$self$ smirks lightly, deliberately poking fun at $target$.",
+                "com_interaction_tease_Success_Love_1": "$self$ blushes deep crimson, yet holds $target$'s gaze and leans in with a soft laugh: \"You love getting a rise out of me, $target$... if you keep flirting like that, you'd better take responsibility.\"",
+                "com_interaction_tease_Success_Love_2": "$self$ flushes and gives $target$ a playful, light shove, eyes shining warmly: \"Honestly—you know I'm weak to that, and you still say it on purpose...\"",
+                "com_interaction_tease_Success_Love_3": "\"Such a smooth tongue... maybe I should return the favor?\" $self$'s cheeks glow pink as they gaze fondly at $target$.",
+                "com_interaction_tease_Success_Like_1": "$self$'s ears turn pink as they shoot back with a grin: \"Oh? Feeling bold today, $target$, teasing me like that?\"",
+                "com_interaction_tease_Success_Like_2": "$self$ laughs, cheeks faintly flushed, and banters right back: \"Careful now—keep talking like that and I'll have to get you back for it.\"",
+                "com_interaction_tease_Success_Like_3": "\"Oh, stop being such a smart-aleck—\" $self$ tries to glare at $target$, failing to hide an amused smile.",
+                "com_interaction_tease_Success_Neutral_1": "$self$ chuckles wryly and shakes their head, brushing it off easily: \"Haha, you sure like joking around, don't you?\"",
+                "com_interaction_tease_Success_Neutral_2": "$self$ gives an amused, wry smile: \"Alright, alright, enough teasing—let's keep it moving.\"",
+                "com_interaction_tease_Success_Neutral_3": "\"What am I going to do with you?\" $self$ smiles good-naturedly and lets the remark slide.",
+                "com_interaction_tease_Success_Dislike_1": "$self$ gives $target$ a flat, unimpressed look: \"...Not funny. Are you done?\"",
+                "com_interaction_tease_Success_Dislike_2": "$self$'s mouth twitches coldly: \"Let's leave the childish jokes there.\"",
+                "com_interaction_tease_Success_Dislike_3": "\"I don't see what's supposed to be amusing about that.\" $self$ looks away coldly.",
+                "com_interaction_tease_Receiver_Fail_1": "$self$'s face darkens instantly as they glare daggers at $target$: \"Know your limits—you just crossed a line!\"",
+                "com_interaction_tease_Receiver_Fail_2": "$self$'s brows knit in sharp anger: \"We're nowhere near close enough for you to joke like that. Watch yourself.\"",
+                "com_interaction_tease_Receiver_Fail_3": "\"Shut up—that isn't funny at all!\" $self$ shoots $target$ a furious glare, turning the air ice-cold.",
+                "com_interaction_tease_Fail_Like_1": "$self$ winces with an awkward grin: \"Whoops, went a little too far there—don't be mad, okay?\"",
+                "com_interaction_tease_Fail_Like_2": "$self$ rubs their nose and mutters: \"That was supposed to make you laugh... guess it completely bombed.\"",
+                "com_interaction_tease_Fail_Like_3": "\"Okay, okay, my bad—I'll behave next time.\" $self$ raises both hands in surrender.",
+                "com_interaction_tease_Fail_1": "The tease clearly struck a nerve, and $self$ grimaces as the mood turns freezing.",
+                "com_interaction_tease_Fail_2": "$self$ realizes they pushed way too far and scrambles for a way to smooth it over.",
+                "com_interaction_tease_Fail_3": "The joke completely backfires, leaving $self$ awkwardly shutting their mouth.",
+                "com_interaction_tease_Refuse_Like_1": "$self$ pouts lightly and waves them off: \"Hey, I'm not in the mood for teasing right now—later, okay?\"",
+                "com_interaction_tease_Refuse_Like_2": "\"Quit messing with me, I'm busy right now.\" $self$ declines with a slight flush.",
+                "com_interaction_tease_Refuse_Like_3": "$self$ turns away with pink cheeks: \"Cut it out—let's talk when I'm free.\"",
+                "com_interaction_tease_Refuse_1": "$self$ glares coldly at $target$: \"Don't use that flippant tone with me.\"",
+                "com_interaction_tease_Refuse_2": "\"Back off. I have zero interest in your jokes.\" $self$ snaps.",
+                "com_interaction_tease_Refuse_3": "$self$ steps back in visible disgust: \"Show some respect.\""
+            }
+        }
+    }
+}

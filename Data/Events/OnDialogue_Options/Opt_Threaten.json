@@ -1,0 +1,321 @@
+{
+    "_doc": "P3-4 Plausible Leverage Coercion ('威胁') dialogue option under OnDialogue_Options. Opens a multi-tactic coercion sub-menu grounded in real game state: compromising recording blackmail, physical intimidation (alone + physical advantage), pulling authority rank, debt/secret leverage, or a verbal bluff (succeeds only if already afraid/terrified, otherwise backfires).",
+    "Events": {
+        "list": [
+            {
+                "ID": "Opt_Threaten",
+                "allowDuplicate": false,
+                "trigger": "OnDialogue_Options",
+                "UISpec": { "displayMode": "AVG" },
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] },
+                        { "parameters": [ "isPlayer" ] }
+                    ]
+                },
+                "TargetValidators": [
+                    {
+                        "refkeys": [ "target" ],
+                        "baseScope": "CurrentTarget",
+                        "chara_conditions": [
+                            { "parameters": [ "exists" ] },
+                            { "parameters": [ "excludePlayer" ] },
+                            { "parameters": [ "isConscious" ] }
+                        ],
+                        "minTargetCount": 1
+                    }
+                ],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "threaten_menu",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "question": "Opt_Threaten_question",
+                        "options": [
+                            {
+                                "option": "Opt_Threaten_recording",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "hasCompromisingRecording", "self" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_recording" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_Threaten_physical",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_physical" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_Threaten_authority",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "hasAuthorityOver", "self" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_authority" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_Threaten_leverage",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "hasDebtOrSecretLeverage", "self" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_leverage" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_Threaten_verbal",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_verbal" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_Threaten_bribe",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_bribe" ] }
+                                ]
+                            },
+                            {
+                                "option": "Opt_Threaten_cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_cancel" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_recording",
+                        "options": [
+                            {
+                                "option": "_do_recording",
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Fear", "40" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "20" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-2", "mem_threatened_recording" ] },
+                                    { "Type": "SetIntimidatedPressure", "arguments": [ "target", "self", "60" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Recording_Success", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_physical",
+                        "options": [
+                            {
+                                "option": "_physical_success",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "isQuietOneOnOne", "true" ] },
+                                        { "parameters": [ "hasPhysicalAdvantage", "self" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Fear", "35" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "25" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-2", "mem_threatened_physical_success" ] },
+                                    { "Type": "SetIntimidatedPressure", "arguments": [ "target", "self", "60" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Physical_Success", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_physical_fail",
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "25" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-1", "mem_threatened_failure" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Physical_Fail", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_authority",
+                        "options": [
+                            {
+                                "option": "_do_authority",
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Fear", "25" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "15" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-1", "mem_threatened_authority" ] },
+                                    { "Type": "SetIntimidatedPressure", "arguments": [ "target", "self", "45" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Authority_Success", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_leverage",
+                        "options": [
+                            {
+                                "option": "_do_leverage",
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Fear", "30" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "15" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-1", "mem_threatened_leverage" ] },
+                                    { "Type": "SetIntimidatedPressure", "arguments": [ "target", "self", "45" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Leverage_Success", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_verbal",
+                        "options": [
+                            {
+                                "option": "_verbal_success",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "isAfraidAttitude", "true" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Fear", "15" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "10" ] },
+                                    { "Type": "SetIntimidatedPressure", "arguments": [ "target", "self", "45" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Verbal_Success", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_verbal_bluff_fail",
+                                "Results": [
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "25" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-1", "mem_threatened_failure" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Bluff_Fail", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_bribe",
+                        "_comment": "Spends 10,000 JPY from player inventory to indebt the target (owed_debt += 10000, unlocking leverage threats) and apply intimidation pressure.",
+                        "options": [
+                            {
+                                "option": "_bribe_success",
+                                "Results": [
+                                    { "Type": "TransferItemByKey", "arguments": [ "self", "target", "currency_JPY", "10000", "true" ] },
+                                    { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "false", "owed_debt", "10000" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Fear", "15" ] },
+                                    { "Type": "IncreaseRelationship", "arguments": [ "target", "self", "Badwill", "10" ] },
+                                    { "Type": "AddMoodletMemory", "arguments": [ "target", "self", "-1", "-1", "mem_threatened_bribe" ] },
+                                    { "Type": "SetIntimidatedPressure", "arguments": [ "target", "self", "45" ] },
+                                    { "Type": "ForceRefreshAttitude", "arguments": [ "target" ] },
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Bribe_Success", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_bribe_insufficient",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "Threaten_Bribe_Refuse", "kojo_threaten" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "threaten_done" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "threaten_done",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Opt_Threaten_done",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": [] }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "threaten_cancel",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Opt_Threaten": "威胁",
+                "Opt_Threaten_tooltip": "动用手头的把柄、武力优势或身份权威向对方施压，令其心生畏惧并在一段时间内更容易顺从；若虚张声势失败，则会大幅招致恶感。",
+                "Opt_Threaten_question": "要如何向$target.firstname$施压？",
+                "Opt_Threaten_recording": "拿录像要挟",
+                "Opt_Threaten_recording_tooltip": "需要持有对方的私密或不利录像（可通过相机或录制手段获取）。必定成功，大幅提升恐惧并施加威慑。",
+                "Opt_Threaten_physical": "武力威慑",
+                "Opt_Threaten_physical_tooltip": "需要与对方安静独处且自身具备体格或武力优势；若不满足条件，威慑将失败并招致恶感。",
+                "Opt_Threaten_authority": "仗势施压",
+                "Opt_Threaten_authority_tooltip": "需要自身对对方拥有身份、职级或管辖上的权威优势。必定成功，提升恐惧并施加威慑。",
+                "Opt_Threaten_leverage": "拿把柄威胁",
+                "Opt_Threaten_leverage_tooltip": "需要掌握对方的债务或秘密把柄。必定成功，提升恐惧并施加威慑。",
+                "Opt_Threaten_verbal": "言语恐吓",
+                "Opt_Threaten_verbal_tooltip": "仅靠言语虚张声势：只有当对方已经心生畏惧时才会奏效，否则将被看穿并招致大量恶感。",
+                "Opt_Threaten_bribe": "砸钱利诱",
+                "Opt_Threaten_bribe_tooltip": "直接拿出 ¥10,000 强塞给对方买下人情与债务把柄（使对方欠债并立刻解锁「拿把柄威胁」），同时提升恐惧并施加威慑。",
+                "Opt_Threaten_cancel": "放弃",
+                "Opt_Threaten_done": "$kojo_threaten$",
+                "mem_threatened_success": "遭到了$target$的威吓",
+                "mem_threatened_recording": "被$target$拿私密录像要挟，倍感屈辱与恐惧",
+                "mem_threatened_physical_success": "被$target$以武力压制威慑，心生畏惧",
+                "mem_threatened_authority": "被$target$仗势施压，不得不低头",
+                "mem_threatened_leverage": "被$target$抓着把柄要挟，处境被动",
+                "mem_threatened_bribe": "被$target$砸钱强行买下了人情与债务把柄，心中倍感压迫",
+                "mem_threatened_failure": "被$target$出言威胁，心中十分恼火",
+                "mem_coerced_permission_grant": "在$target$的威慑下勉强顺从了「$permission$」"
+            },
+            "en-us": {
+                "Opt_Threaten": "Threaten",
+                "Opt_Threaten_tooltip": "Use leverage, physical advantage, or authority to intimidate them, raising Fear and making them more compliant for a while; a failed bluff sharply increases Badwill.",
+                "Opt_Threaten_question": "How will you pressure $target.firstname$?",
+                "Opt_Threaten_recording": "Blackmail with Recording",
+                "Opt_Threaten_recording_tooltip": "Requires a compromising recording of the target (captured via camera or recording). Guaranteed to succeed, sharply raising Fear and applying Intimidated.",
+                "Opt_Threaten_physical": "Physical Intimidation",
+                "Opt_Threaten_physical_tooltip": "Requires being alone in a quiet space with a physical advantage; otherwise the attempt fails and increases Badwill.",
+                "Opt_Threaten_authority": "Pull Rank",
+                "Opt_Threaten_authority_tooltip": "Requires holding authority or superior rank over the target. Guaranteed to succeed, raising Fear and applying Intimidated.",
+                "Opt_Threaten_leverage": "Leverage Debt or Secret",
+                "Opt_Threaten_leverage_tooltip": "Requires holding debt or secret leverage over the target. Guaranteed to succeed, raising Fear and applying Intimidated.",
+                "Opt_Threaten_verbal": "Verbal Bluff",
+                "Opt_Threaten_verbal_tooltip": "An empty verbal bluff: only works if the target is already afraid; otherwise it backfires and sharply increases Badwill.",
+                "Opt_Threaten_bribe": "Coerce with Money",
+                "Opt_Threaten_bribe_tooltip": "Spend ¥10,000 to buy leverage and indebt the target (immediately unlocking 'Leverage Debt or Secret'), raising Fear and applying Intimidated.",
+                "Opt_Threaten_cancel": "Back Down",
+                "Opt_Threaten_done": "$kojo_threaten$",
+                "mem_threatened_success": "Was intimidated by $target$",
+                "mem_threatened_recording": "Was blackmailed by $target$ with a compromising recording",
+                "mem_threatened_physical_success": "Was physically intimidated by $target$",
+                "mem_threatened_authority": "Was pressured by $target$ pulling rank",
+                "mem_threatened_leverage": "Was coerced by $target$ using personal leverage",
+                "mem_threatened_bribe": "Was pressured into debt by $target$ throwing money around",
+                "mem_threatened_failure": "Was threatened by $target$ and felt furious",
+                "mem_coerced_permission_grant": "Reluctantly gave in to '$permission$' under $target$'s intimidation"
+            }
+        }
+    }
+}

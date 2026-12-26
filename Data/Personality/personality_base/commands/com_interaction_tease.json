@@ -1,0 +1,317 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_tease_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被动接受（屈服）",
+                                    "responses": [
+                                        "pb_com_interaction_tease_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "smug",
+                                        "happy",
+                                        "blush",
+                                        "intrigued"
+                                    ],
+                                    "_comment": "受方饶有兴致（好感）",
+                                    "responses": [
+                                        "pb_com_interaction_tease_Begin_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "doubt",
+                                "focused"
+                            ],
+                            "_comment": "受方微微挑眉（普通/惊讶）",
+                            "responses": [
+                                "pb_com_interaction_tease_Begin_1"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "smug",
+                                "relaxed",
+                                "focused"
+                            ],
+                            "_comment": "行动开始兜底",
+                            "responses": [
+                                "pb_com_interaction_tease_Begin_4"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_tease",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Love"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "affectionate",
+                                                "happy",
+                                                "shy"
+                                            ],
+                                            "_comment": "成功（爱慕：脸红调情、明确回应好感）",
+                                            "responses": [
+                                                "pb_com_interaction_tease_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "smug",
+                                                "happy",
+                                                "intrigued"
+                                            ],
+                                            "_comment": "成功（好感：俏皮拌嘴、微红接招）",
+                                            "responses": [
+                                                "pb_com_interaction_tease_4"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed",
+                                                "smug",
+                                                "happy"
+                                            ],
+                                            "_comment": "成功（中立：忍俊不禁、友好带过）",
+                                            "responses": [
+                                                "pb_com_interaction_tease_5"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：冷淡敷衍带过）",
+                                    "extraSelfPortraitTags": [
+                                        "annoyed",
+                                        "doubt",
+                                        "cold",
+                                        "pouting"
+                                    ],
+                                    "responses": [
+                                        "pb_com_interaction_tease_2"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（越界惹恼、冷眼瞪视）",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "annoyed",
+                                "disgust"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_tease_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Love"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "affectionate",
+                                        "happy",
+                                        "shy"
+                                    ],
+                                    "_comment": "成功（爱慕）",
+                                    "responses": [
+                                        "pb_com_interaction_tease_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "smug",
+                                        "happy",
+                                        "intrigued"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "pb_com_interaction_tease_4"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "smug",
+                                        "happy"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "pb_com_interaction_tease_5"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "annoyed",
+                                "doubt",
+                                "cold",
+                                "pouting"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_tease_2"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "shy",
+                                        "pouting"
+                                    ],
+                                    "_comment": "失败但态度缓和",
+                                    "responses": [
+                                        "pb_com_interaction_tease_7"
+                                    ]
+                                }
+                            ],
+                            "_comment": "失败且惹恼对方",
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "annoyed",
+                                "glare",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_tease_6"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_tease_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "友好拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "apology",
+                                        "pouting"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_interaction_tease_Refuse_2"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "glare",
+                                "cold",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "冷淡拒绝",
+                            "responses": [
+                                "pb_com_interaction_tease_Refuse_1"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_interaction_tease_Begin_1": "(unimplemented)",
+                "pb_com_interaction_tease_Begin_2": "(unimplemented)",
+                "pb_com_interaction_tease_Begin_3": "(unimplemented)",
+                "pb_com_interaction_tease_Begin_4": "(unimplemented)",
+                "pb_com_interaction_tease_1": "(unimplemented)",
+                "pb_com_interaction_tease_2": "(unimplemented)",
+                "pb_com_interaction_tease_3": "(unimplemented)",
+                "pb_com_interaction_tease_4": "(unimplemented)",
+                "pb_com_interaction_tease_5": "(unimplemented)",
+                "pb_com_interaction_tease_6": "(unimplemented)",
+                "pb_com_interaction_tease_7": "(unimplemented)",
+                "pb_com_interaction_tease_Refuse_1": "(unimplemented)",
+                "pb_com_interaction_tease_Refuse_2": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

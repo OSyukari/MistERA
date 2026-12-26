@@ -2234,6 +2234,14 @@ public static class UtilityEX
                     parsedSuccessful = true;
                 }
                 break;
+#if UNITY_EDITOR
+            case "dummymenu":
+                {
+                    var opened = scr_Canvas_DummyMenuTest.Open();
+                    if (opened != null) parsedSuccessful = true;
+                }
+                break;
+#endif
             case "setFactionMembertype":
                 if (parsed.Count() >= 3)
                 {

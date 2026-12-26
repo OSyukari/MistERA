@@ -1,0 +1,164 @@
+{
+    "_doc": "P3-8 Clean Gift-Giving ('赠礼') dialogue option under OnDialogue_Options. Gated on daily gift_given_today == 0. Populates up to 6 giftable non-currency, non-quest items from player inventory, consumes 1 of the chosen item, evaluates target.Template.EvaluateItemPreference(item), applies scaled Goodwill/Trust/Badwill/Moodlet, sets gift_given_today = 1, and emits Gift_Loved / Gift_Liked / Gift_Neutral / Gift_Disliked kojo.",
+    "Events": {
+        "list": [
+            {
+                "ID": "Opt_GiveGift",
+                "allowDuplicate": false,
+                "trigger": "OnDialogue_Options",
+                "UISpec": { "displayMode": "AVG" },
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] },
+                        { "parameters": [ "isPlayer" ] }
+                    ]
+                },
+                "TargetValidators": [
+                    {
+                        "refkeys": [ "target" ],
+                        "baseScope": "CurrentTarget",
+                        "chara_conditions": [
+                            { "parameters": [ "exists" ] },
+                            { "parameters": [ "excludePlayer" ] },
+                            { "parameters": [ "isConscious" ] },
+                            {
+                                "relationshipTargetKey": "self",
+                                "requireKojoVariable": {
+                                    "isDailyVariable": true,
+                                    "variableID": "gift_given_today",
+                                    "operand": "eq",
+                                    "value": 0
+                                }
+                            }
+                        ],
+                        "minTargetCount": 1
+                    }
+                ],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "build_gifts",
+                        "options": [
+                            {
+                                "option": "_has_gifts",
+                                "Results": [
+                                    { "Type": "PopulateGiftOptions", "arguments": [ "giftOptions", "giftItemID", "6" ] },
+                                    { "Type": "ExistStoredOptions", "arguments": [ "giftOptions" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "gift_menu" ] }
+                                ]
+                            },
+                            {
+                                "option": "_no_gifts",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "gift_empty" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "gift_menu",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "question": "Opt_GiveGift_question",
+                        "loadOptionsKey": "giftOptions",
+                        "loadOptionsResults": [
+                            { "Type": "JumpToLabel", "arguments": [ "", "do_give" ] }
+                        ],
+                        "options": [
+                            {
+                                "option": "Opt_GiveGift_cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "gift_cancel" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "do_give",
+                        "options": [
+                            {
+                                "option": "_give_ok",
+                                "Results": [
+                                    { "Type": "GiveGiftItem", "arguments": [ "self", "target", "giftItemID" ] },
+                                    { "Type": "GetKojoEntryFromAppendStrings", "arguments": [ "target", "self", "giftReactionKey", "kojo_gift" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "gift_done" ] }
+                                ]
+                            },
+                            {
+                                "option": "_give_ok_no_kojo",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "gift_done_fallback" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "gift_done",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Opt_GiveGift_done",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": [] }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "gift_done_fallback",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Opt_GiveGift_done_fallback",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": [] }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "gift_empty",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Opt_GiveGift_empty",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "gift_cancel",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Opt_GiveGift": "赠礼",
+                "Opt_GiveGift_tooltip": "从随身或据点库存中挑选一件物品赠予对方（每日限一次）。投其所好可大幅提升好感与信赖。",
+                "Opt_GiveGift_question": "要送给$target.firstname$什么礼物？",
+                "Opt_GiveGift_cancel": "算了",
+                "Opt_GiveGift_empty": "翻了翻手头的物品，现在并没有适合当作礼物送出去的东西。",
+                "Opt_GiveGift_done": "你将「$giftItemName$」递给了$target.firstname$。\n$kojo_gift$",
+                "Opt_GiveGift_done_fallback": "你将「$giftItemName$」递给了$target.firstname$，对方收下了这份心意。",
+                "mem_gift_loved": "收到了$target$送来的「$item$」，正是自己最喜欢的礼物",
+                "mem_gift_liked": "收到了$target$送来的「$item$」，心情十分愉快",
+                "mem_gift_neutral": "收到了$target$送来的「$item$」",
+                "mem_gift_disliked": "收到了$target$送来的「$item$」，并不是自己喜欢的东西"
+            },
+            "en-us": {
+                "Opt_GiveGift": "Give Gift",
+                "Opt_GiveGift_tooltip": "Choose an item from your inventory to give as a gift (once per day). Matching their preferences greatly boosts Goodwill and Trust.",
+                "Opt_GiveGift_question": "What would you like to give to $target.firstname$?",
+                "Opt_GiveGift_cancel": "Never mind",
+                "Opt_GiveGift_empty": "You check your belongings, but don't have anything suitable to give as a gift right now.",
+                "Opt_GiveGift_done": "You hand '$giftItemName$' to $target.firstname$.\n$kojo_gift$",
+                "Opt_GiveGift_done_fallback": "You hand '$giftItemName$' to $target.firstname$, and she accepts it.",
+                "mem_gift_loved": "Received '$item$' from $target$ — it's one of my absolute favorites",
+                "mem_gift_liked": "Received '$item$' from $target$ and felt really happy",
+                "mem_gift_neutral": "Received '$item$' as a gift from $target$",
+                "mem_gift_disliked": "Received '$item$' from $target$, though it isn't really my taste"
+            }
+        }
+    }
+}

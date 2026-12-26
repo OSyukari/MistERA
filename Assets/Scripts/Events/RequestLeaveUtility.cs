@@ -76,8 +76,8 @@ public static class RequestLeaveUtility
                 && (room.isRoomPrivate || subject.IsInBlockingDivider || SleepSexUtility.RoomHasPrivacyFurniture(room))
                 && (!subject.IsInBlockingDivider || target.ScopeRef == subject.ScopeRef))
                 reason = RequestLeaveReason.PrivateAction;
-            // PrivateRoom: subject owns the private room, target is a stranger not linked to them
-            else if (conscious && !invitedToSex && !handledBySexEncounter && room.isRoomPrivate && isRoomOwner(subject, room) && !isLinkedTo(target, subject, room) && isStranger(subject, target))
+            // PrivateRoom: subject owns the private room, target is a stranger not linked to them (unless granted visit allowance)
+            else if (conscious && !invitedToSex && !handledBySexEncounter && room.isRoomPrivate && isRoomOwner(subject, room) && !isLinkedTo(target, subject, room) && !BedroomPrivacyUtility.HasVisitAllowance(subject, target) && isStranger(subject, target))
                 reason = RequestLeaveReason.PrivateRoom;
         }
         if (reason == RequestLeaveReason.None) return false;

@@ -588,6 +588,37 @@
                     ]
                 }
             ]
+        },
+        {
+            "statusID":"chara_status_pms_soothed",
+            "_comment":"Temporary non-stacking comfort buff from caring for someone during symptomatic PMS. Severity decays 1/min from cap 240 (4h) back to 0.",
+            "variationMode": {
+                "baselineVariation":{
+                    "$type":"Status_Base+BaselineVariation_Linear, Assembly-CSharp",
+                    "baseValue":0,
+                    "decaySpeed":1
+                }
+            },
+            "variants":[
+                {
+                    "displayable":false,
+                    "threshold":0
+                },
+                {
+                    "displayName":"chara_status_pms_soothed_1",
+                    "threshold":240,
+                    "stat_modifiers":[
+                        {
+                            "statID":"chara_status_mood",
+                            "modKey":"chara_status_pms_soothed", "type":"setBase", "valueType":"number", "valueString":"1"
+                        },
+                        {
+                            "statID":"chara_status_stress",
+                            "modKey":"chara_status_pms_soothed", "type":"setBase", "valueType":"number", "valueString":"1"
+                        }
+                    ]
+                }
+            ]
         }
     ]
     },
@@ -610,6 +641,9 @@
 "chara_status_sauna_refreshed": "桑拿舒畅",
 "chara_status_sauna_refreshed_1": "桑拿舒畅",
 "chara_status_sauna_refreshed_tooltip": "蒸完桑拿后身心放松，暂时缓解%%chara_status_stress%%（不可叠加，最长持续3小时）。",
+"chara_status_pms_soothed": "舒缓照料",
+"chara_status_pms_soothed_1": "舒缓照料",
+"chara_status_pms_soothed_tooltip": "受到体贴照料后身心舒缓，暂时提升%%chara_status_mood%%并缓解%%chara_status_stress%%（不可叠加，最长持续4小时）。",
 "chara_status_stress_0": "%%chara_status_stress%%：平静",
 "chara_status_stress_1": "%%chara_status_stress%%：放松",
 "chara_status_stress_m1": "%%chara_status_stress%%：紧张",
@@ -679,6 +713,9 @@
 "chara_status_mood_m2": "Terrible Mood",
 
 "chara_status_stress": "Stress",
+"chara_status_pms_soothed": "Soothed",
+"chara_status_pms_soothed_1": "Soothed",
+"chara_status_pms_soothed_tooltip": "Comforted by thoughtful care, temporarily lifting %%chara_status_mood%% and easing %%chara_status_stress%% (non-stacking, up to 4 hours).",
 "chara_status_stress_0": "Calm",
 "chara_status_stress_1": "Relaxed",
 "chara_status_stress_m1": "Tense",

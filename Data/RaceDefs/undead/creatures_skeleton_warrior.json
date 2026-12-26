@@ -1,0 +1,27 @@
+{
+    "baseID": "creature_undead_skeleton_warrior_template",
+    "Portrait":{
+        "portraitPriorityList":[]
+    },
+    "_comment":"large bones. Helmet and breastplate add their own weight",
+    "Template":{
+        "actorKeyword": ["skeleton_warrior"],
+        "Appearance": "Male",
+        "BodyType": "Default",
+        "stat_STR": 14,
+        "stat_CON": 18,
+        "stat_PSY": 3,
+        "stat_WIL": 12,
+        "Height":180,
+        "Weight":38,
+        "personalityID": "personality_base",
+        "initialRelationship":[
+        ]
+    },
+    "firstName": "creature_undead_skeleton_warrior",
+    "middleName": "",
+    "lastName": "",
+    "nameDisplayFormat": "chara_fullname_firstToLast",
+    "race": "creature_undead_skeleton",
+    "raceTemplate": "humanRaceAddon_standard"
+}

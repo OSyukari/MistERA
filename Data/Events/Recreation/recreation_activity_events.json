@@ -82,9 +82,75 @@
             },
             {
                 "ID": "Recreation_Activity_End",
-                "_comment": "Generic end event of a launched activity that ran its course (RecreationActivity.endEventID \"\" - Job_Activity.EndJob; never after a failed gathering or a cancellation). Only notes the end; a custom endEventID may replace it to add activity-specific relationship bonuses (the trust reward is paid by the job at the launch either way). SELF ONLY DECIDES VISIBILITY. Targets: tookPart (at the launch or joining late), keptPromise (agreed beforehand + on time - the trust reward's group, hasKeptPromise when set), plus the outcome events' participants / mandatory / optional / host / <role IDs> / waited / late / player. AppendStrings: activityEnded, activityName, playerInvite, activityTrustEligible, mediaName.",
+                "_comment": "Generic end event of a launched activity that ran its course (RecreationActivity.endEventID \"\" - Job_Activity.EndJob; never after a failed gathering or a cancellation). Notes the end and, when an NPC took part (npcTookPart), fetches a relationship-scaled Activity_End_WrapUp kojo line. SELF ONLY DECIDES VISIBILITY. Targets: tookPart, npcTookPart, keptPromise, plus the outcome events' targets. AppendStrings: activityEnded, activityName, activityID, activityTypeID, playerInvite, activityTrustEligible, hasNpcTookPart, playerTookPart, mediaName.",
                 "events": [
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "isLast": true, "line": "Recreation_Activity_End_line" }
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "line": "Recreation_Activity_End_line" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "npc wrap-up with player",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "hasNpcTookPart" ] },
+                                    { "Type": "ExistAppendStrings", "arguments": [ "playerTookPart" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "fetch_wrapup_player" ] }
+                                ]
+                            },
+                            {
+                                "option": "npc wrap-up solo",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "hasNpcTookPart" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "fetch_wrapup_solo" ] }
+                                ]
+                            },
+                            {
+                                "option": "no npc",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "fetch_wrapup_player",
+                        "options": [
+                            {
+                                "option": "fetch",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "npcTookPart", "player", "Activity_End_WrapUp", "wrapupLine" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "show_wrapup" ] }
+                                ]
+                            },
+                            {
+                                "option": "skip",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "fetch_wrapup_solo",
+                        "options": [
+                            {
+                                "option": "fetch",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "npcTookPart", "npcTookPart", "Activity_End_WrapUp", "wrapupLine" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "show_wrapup" ] }
+                                ]
+                            },
+                            {
+                                "option": "skip",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "show_wrapup",
+                        "UISpec": { "portraitRefKey": "npcTookPart" },
+                        "line": "Recreation_Activity_End_wrapup",
+                        "isLast": true
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "end", "line": "", "isLast": true }
                 ]
             },
             {
@@ -128,6 +194,7 @@
                 "Recreation_MediaSession_Begin_late": "$joining.name$悄悄加入了正在进行的$activityName$。",
                 "Recreation_Activity_TrustReward_line": "$keptPromise.name$都如约准时到场，$activityName$开始了。",
                 "Recreation_Activity_End_line":"$tookPart.name$的$activityName$结束了。",
+                "Recreation_Activity_End_wrapup": "$wrapupLine$",
                 "Recreation_WalkIn_Confirm_question": "$companions.name$正在进行【$command$】（$activityName$）。\n要加入吗？$feeText$",
                 "Recreation_WalkIn_Confirm_join": "加入",
                 "Recreation_WalkIn_Confirm_cancel": "算了"

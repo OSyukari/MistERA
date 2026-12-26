@@ -1,0 +1,377 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_compliment_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "受方被动接受（屈服）",
+                                    "responses": [
+                                        "com_interaction_compliment_Begin_Forced_1",
+                                        "com_interaction_compliment_Begin_Forced_2",
+                                        "com_interaction_compliment_Begin_Forced_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "shy",
+                                        "blush",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "受方欣然倾听（好感）",
+                                    "responses": [
+                                        "com_interaction_compliment_Begin_Like_1",
+                                        "com_interaction_compliment_Begin_Like_2",
+                                        "com_interaction_compliment_Begin_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "surprised",
+                                "neutral",
+                                "focused"
+                            ],
+                            "_comment": "受方略微意外（普通/惊讶）",
+                            "responses": [
+                                "com_interaction_compliment_Begin_Neutral_1",
+                                "com_interaction_compliment_Begin_Neutral_2",
+                                "com_interaction_compliment_Begin_Neutral_3"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed",
+                                "calm"
+                            ],
+                            "_comment": "行动开始兜底",
+                            "responses": [
+                                "com_interaction_compliment_Begin_Doer_1",
+                                "com_interaction_compliment_Begin_Doer_2",
+                                "com_interaction_compliment_Begin_Doer_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_compliment",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "happy",
+                                                "blush",
+                                                "shy",
+                                                "excited"
+                                            ],
+                                            "_comment": "成功（好感：害羞欣喜）",
+                                            "responses": [
+                                                "com_interaction_compliment_Success_Like_1",
+                                                "com_interaction_compliment_Success_Like_2",
+                                                "com_interaction_compliment_Success_Like_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "relaxed",
+                                                "happy",
+                                                "calm"
+                                            ],
+                                            "_comment": "成功（中立：礼貌致谢点头）",
+                                            "responses": [
+                                                "com_interaction_compliment_Success_Neutral_1",
+                                                "com_interaction_compliment_Success_Neutral_2",
+                                                "com_interaction_compliment_Success_Neutral_3"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "成功（厌恶：半信半疑勉强收下）",
+                                    "extraSelfPortraitTags": [
+                                        "doubt",
+                                        "pouting",
+                                        "awkward",
+                                        "calm"
+                                    ],
+                                    "responses": [
+                                        "com_interaction_compliment_Success_Dislike_1",
+                                        "com_interaction_compliment_Success_Dislike_2",
+                                        "com_interaction_compliment_Success_Dislike_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 D20 失败兜底（觉得像客套奉承，礼貌敷衍过去）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "doubt",
+                                "uninterested",
+                                "bored"
+                            ],
+                            "responses": [
+                                "com_interaction_compliment_Receiver_Fail_1",
+                                "com_interaction_compliment_Receiver_Fail_2",
+                                "com_interaction_compliment_Receiver_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "blush",
+                                        "shy",
+                                        "excited"
+                                    ],
+                                    "_comment": "成功（好感）",
+                                    "responses": [
+                                        "com_interaction_compliment_Success_Like_1",
+                                        "com_interaction_compliment_Success_Like_2",
+                                        "com_interaction_compliment_Success_Like_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "happy",
+                                        "calm"
+                                    ],
+                                    "_comment": "成功（中立）",
+                                    "responses": [
+                                        "com_interaction_compliment_Success_Neutral_1",
+                                        "com_interaction_compliment_Success_Neutral_2",
+                                        "com_interaction_compliment_Success_Neutral_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "成功（厌恶）",
+                            "extraSelfPortraitTags": [
+                                "doubt",
+                                "pouting",
+                                "awkward",
+                                "calm"
+                            ],
+                            "responses": [
+                                "com_interaction_compliment_Success_Dislike_1",
+                                "com_interaction_compliment_Success_Dislike_2",
+                                "com_interaction_compliment_Success_Dislike_3"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "shy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "失败但态度轻松",
+                                    "responses": [
+                                        "com_interaction_compliment_Fail_Like_1",
+                                        "com_interaction_compliment_Fail_Like_2",
+                                        "com_interaction_compliment_Fail_Like_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "失败且尴尬",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "disappointed",
+                                "tired",
+                                "doubt"
+                            ],
+                            "responses": [
+                                "com_interaction_compliment_Fail_1",
+                                "com_interaction_compliment_Fail_2",
+                                "com_interaction_compliment_Fail_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_compliment_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "友好拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy",
+                                        "gentle"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_interaction_compliment_Refuse_Like_1",
+                                        "com_interaction_compliment_Refuse_Like_2",
+                                        "com_interaction_compliment_Refuse_Like_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "cold",
+                                "annoyed",
+                                "uninterested",
+                                "distant"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "冷淡拒绝",
+                            "responses": [
+                                "com_interaction_compliment_Refuse_1",
+                                "com_interaction_compliment_Refuse_2",
+                                "com_interaction_compliment_Refuse_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_compliment_Begin_Forced_1": "$self$警惕地僵了一下，低声道：“……你突然夸我做什么？”",
+                "com_interaction_compliment_Begin_Forced_2": "$self$不敢躲开视线，只是紧张地抿住了嘴唇。",
+                "com_interaction_compliment_Begin_Forced_3": "$self$微微缩起肩膀，不安地听着$target$开口。",
+                "com_interaction_compliment_Begin_Like_1": "$self$眨了眨眼，唇角忍不住微微扬起：“嗯？怎么突然这么看着我？”",
+                "com_interaction_compliment_Begin_Like_2": "$self$转过脸看向$target$，耳根略微泛红：“有什么好话想说吗？”",
+                "com_interaction_compliment_Begin_Like_3": "$self$好奇地歪了歪头，带着笑意听$target$往下说。",
+                "com_interaction_compliment_Begin_Neutral_1": "$self$有些意外地转过头来：“嗯？你在说我吗？”",
+                "com_interaction_compliment_Begin_Neutral_2": "$self$停下脚步，平静地听着$target$开口。",
+                "com_interaction_compliment_Begin_Neutral_3": "$self$眨了眨眼，似乎没料到$target$会突然搭话。",
+                "com_interaction_compliment_Begin_Doer_1": "$self$微笑着看向$target$，由衷地夸赞了一句。",
+                "com_interaction_compliment_Begin_Doer_2": "$self$语气真诚地对$target$说出了心里的赞赏。",
+                "com_interaction_compliment_Begin_Doer_3": "$self$神色轻松，顺口称赞了$target$几句。",
+                "com_interaction_compliment_Success_Like_1": "$self$脸颊一热，有些不好意思地笑了出来：“突然这么夸我……怪让人害羞的，不过我挺开心的。”",
+                "com_interaction_compliment_Success_Like_2": "$self$眼睛弯成月牙，忍不住抿嘴偷笑：“真的吗？$target$嘴也太甜了吧。”",
+                "com_interaction_compliment_Success_Like_3": "“被$target$这么一夸，我今天心情都变好了呢。”$self$略显羞涩地低下头笑了笑。",
+                "com_interaction_compliment_Success_Neutral_1": "$self$微笑着点点头，神情颇为受用：“谢谢你的夸奖，听着挺让人高兴的。”",
+                "com_interaction_compliment_Success_Neutral_2": "$self$礼貌地回以一笑：“承蒙夸奖，我也只是尽力而为而已。”",
+                "com_interaction_compliment_Success_Neutral_3": "“谢谢，你能注意到这点我还挺意外的。”$self$温和地颔首致意。",
+                "com_interaction_compliment_Success_Dislike_1": "$self$狐疑地瞥了$target$一眼，轻哼了一声：“……这话我姑且先收下了，别打什么奇怪的主意就行。”",
+                "com_interaction_compliment_Success_Dislike_2": "$self$嘴角微不可察地动了一下，随即板起脸：“少来这套……算了，谢谢。”",
+                "com_interaction_compliment_Success_Dislike_3": "“难得从你嘴里听到句中听的话。”$self$淡淡应了一声。",
+                "com_interaction_compliment_Receiver_Fail_1": "$self$干笑了两声，礼貌地摆了摆手：“哈哈，你太客气了……这话听着有点像在捧杀我呢。”",
+                "com_interaction_compliment_Receiver_Fail_2": "$self$略显尴尬地移开视线，随口敷衍过去：“啊……谢谢，不过倒也没那么夸张啦。”",
+                "com_interaction_compliment_Receiver_Fail_3": "“客套话就免了吧。”$self$礼貌却疏离地笑了笑，轻轻岔开了话题。",
+                "com_interaction_compliment_Fail_Like_1": "$self$挠了挠脸颊，有些窘迫地笑了：“哎呀，我是不是夸得太生硬了？”",
+                "com_interaction_compliment_Fail_Like_2": "$self$不好意思地笑了一声：“本来是真心想夸你的，结果说出来怪怪的。”",
+                "com_interaction_compliment_Fail_Like_3": "“算了，当我刚才嘴瓢了吧。”$self$笑着掩饰住一丝尴尬。",
+                "com_interaction_compliment_Fail_1": "夸奖听起来有些生硬，$self$只觉得气氛一下子尴尬了不少。",
+                "com_interaction_compliment_Fail_2": "$self$轻咳了一声，意识到这句奉承实在没说到点子上。",
+                "com_interaction_compliment_Fail_3": "话一出口就显得过于客套，$self$只得无奈地收住了口。",
+                "com_interaction_compliment_Refuse_Like_1": "$self$不好意思地摆摆手：“哎呀，先别夸我了，我这会儿正忙着呢。”",
+                "com_interaction_compliment_Refuse_Like_2": "“好意我心领啦，回头有空再聊吧。”$self$笑着婉拒了。",
+                "com_interaction_compliment_Refuse_Like_3": "$self$轻轻摇头：“我现在没工夫听好话，先去忙事了哦。”",
+                "com_interaction_compliment_Refuse_1": "$self$冷冷地扫了$target$一眼：“省省你的恭维吧，我不吃这套。”",
+                "com_interaction_compliment_Refuse_2": "“少来拍马屁，我没兴趣。”$self$头也不抬地打断了。",
+                "com_interaction_compliment_Refuse_3": "$self$面无表情地转开身，显然不想听任何奉承。"
+            },
+            "en-us": {
+                "com_interaction_compliment_Begin_Forced_1": "$self$ stiffens warily and mutters: \"...Why are you complimenting me all of a sudden?\"",
+                "com_interaction_compliment_Begin_Forced_2": "$self$ dares not look away, simply pressing their lips together nervously.",
+                "com_interaction_compliment_Begin_Forced_3": "$self$ hunches their shoulders slightly, listening uneasily as $target$ speaks.",
+                "com_interaction_compliment_Begin_Like_1": "$self$ blinks, the corners of their mouth curling up: \"Hm? Why are you looking at me like that?\"",
+                "com_interaction_compliment_Begin_Like_2": "$self$ turns to $target$, ears tinting faintly pink: \"Got something nice to say?\"",
+                "com_interaction_compliment_Begin_Like_3": "$self$ tilts their head curiously with a soft smile, waiting for $target$ to go on.",
+                "com_interaction_compliment_Begin_Neutral_1": "$self$ turns in mild surprise: \"Hm? Are you talking about me?\"",
+                "com_interaction_compliment_Begin_Neutral_2": "$self$ pauses and listens evenly as $target$ speaks up.",
+                "com_interaction_compliment_Begin_Neutral_3": "$self$ blinks, seemingly caught off guard by $target$ speaking up.",
+                "com_interaction_compliment_Begin_Doer_1": "$self$ smiles warmly at $target$ and offers a genuine compliment.",
+                "com_interaction_compliment_Begin_Doer_2": "$self$ voices their appreciation to $target$ in a sincere tone.",
+                "com_interaction_compliment_Begin_Doer_3": "$self$ looks relaxed and pays $target$ a thoughtful compliment.",
+                "com_interaction_compliment_Success_Like_1": "$self$'s cheeks warm as they let out a flustered, pleased laugh: \"Saying that out of nowhere is embarrassing... though I'm really glad to hear it.\"",
+                "com_interaction_compliment_Success_Like_2": "$self$'s eyes crinkle happily as they try to hide a grin: \"Really? You're such a smooth talker, $target$.\"",
+                "com_interaction_compliment_Success_Like_3": "\"Hearing that from $target$ just made my whole day.\" $self$ ducks their head with a shy smile.",
+                "com_interaction_compliment_Success_Neutral_1": "$self$ gives an appreciative nod and a warm smile: \"Thank you—that's really nice to hear.\"",
+                "com_interaction_compliment_Success_Neutral_2": "$self$ returns a polite smile: \"That's kind of you to say. I just do what I can.\"",
+                "com_interaction_compliment_Success_Neutral_3": "\"Thanks, I'm actually surprised you noticed.\" $self$ nods graciously.",
+                "com_interaction_compliment_Success_Dislike_1": "$self$ shoots $target$ a skeptical glance with a soft huff: \"...I'll take it for now, as long as you're not after something.\"",
+                "com_interaction_compliment_Success_Dislike_2": "The corner of $self$'s mouth twitches before they school their face again: \"Cut it out... fine, thanks.\"",
+                "com_interaction_compliment_Success_Dislike_3": "\"Rare to hear something halfway decent from you.\" $self$ replies flatly.",
+                "com_interaction_compliment_Receiver_Fail_1": "$self$ lets out a dry laugh and waves it off politely: \"Haha, you're laying it on a bit thick... feels like flattery.\"",
+                "com_interaction_compliment_Receiver_Fail_2": "$self$ glances away awkwardly and brushes it off: \"Ah... thanks, though I think you're exaggerating a bit.\"",
+                "com_interaction_compliment_Receiver_Fail_3": "\"No need for empty flattery.\" $self$ offers a polite but distant smile and changes the subject.",
+                "com_interaction_compliment_Fail_Like_1": "$self$ scratches their cheek with an embarrassed laugh: \"Oof, did that come out way too stiff?\"",
+                "com_interaction_compliment_Fail_Like_2": "$self$ chuckles sheepishly: \"I genuinely meant to compliment you, I swear—it just sounded weird out loud.\"",
+                "com_interaction_compliment_Fail_Like_3": "\"Alright, pretend I didn't stumble over that.\" $self$ laughs to brush off the awkwardness.",
+                "com_interaction_compliment_Fail_1": "The compliment comes out stiff, leaving $self$ acutely aware of the awkward air.",
+                "com_interaction_compliment_Fail_2": "$self$ clears their throat, realizing the flattery completely missed the mark.",
+                "com_interaction_compliment_Fail_3": "It sounded hollow the moment it left their mouth, and $self$ trails off helplessly.",
+                "com_interaction_compliment_Refuse_Like_1": "$self$ waves shyly: \"Ah, save the praise for later—I've got my hands full right now.\"",
+                "com_interaction_compliment_Refuse_Like_2": "\"I appreciate the thought, really, let's chat later!\" $self$ declines with a smile.",
+                "com_interaction_compliment_Refuse_Like_3": "$self$ shakes their head lightly: \"No time for sweet talk right now, I have to run.\"",
+                "com_interaction_compliment_Refuse_1": "$self$ gives $target$ a cold look: \"Save the flattery. I'm not buying it.\"",
+                "com_interaction_compliment_Refuse_2": "\"Don't bother buttering me up. Not interested.\" $self$ cuts it off without looking up.",
+                "com_interaction_compliment_Refuse_3": "$self$ turns away expressionlessly, clearly unwilling to entertain any flattery."
+            }
+        }
+    }
+}

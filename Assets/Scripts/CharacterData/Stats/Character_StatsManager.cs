@@ -239,6 +239,28 @@ public class StatsManager : I_StatsManager
         if (_statusInstances.TryGetValue(statID, out var value)) return value;
         else return null;
     }
+
+    static readonly string[] PMSStatusIDs = new[]
+    {
+        "chara_status_pms_luteal",
+        "chara_status_pms_menstrual",
+        "chara_status_pms_luteal_elf",
+        "chara_status_pms_menstrual_elf"
+    };
+
+    /// <summary>
+    /// True only when the character has an active PMS status currently on a symptomatic (displayable) variant.
+    /// Asymptomatic days (displayable == false) return false.
+    /// </summary>
+    public bool HasSymptomaticPMS()
+    {
+        for (int i = 0; i < PMSStatusIDs.Length; i++)
+        {
+            var status = FindStatusByExactID(PMSStatusIDs[i]);
+            if (status != null && status.Displayable) return true;
+        }
+        return false;
+    }
     int _statModsVersion = 0;
     [JsonIgnore] public int StatModsVersion { get { return _statModsVersion; } }
     /// <summary>

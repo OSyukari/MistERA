@@ -1672,6 +1672,22 @@ public class Character_Factions
     }
 
     /// <summary>
+    /// True if this character is currently on a work shift at currentHour (a work faction claims the hour and is not
+    /// overridden by a booked recreation visit) or their current job has an active package tagged "job".
+    /// </summary>
+    public bool IsOnWorkShift(int currentHour)
+    {
+        if (currentHour < 0) currentHour = scr_System_Time.current != null ? scr_System_Time.current.getCurrentTime().Hour : 0;
+        var priorityHome = HomeFactions.Count > 0 ? HomeFactions[0] : null;
+        var booking = GetEffectiveBooking(currentHour, 0);
+        if (booking == null && WorkingFactionAt(currentHour, 0, priorityHome) != null)
+            return true;
+        if (Owner != null && Owner.CurrentJob != null && Owner.CurrentJob.hasActivePackgeWithTag(Owner.RefID, "job"))
+            return true;
+        return false;
+    }
+
+    /// <summary>
     /// The booking that actually drives hour (-1 = now), daysLookahead days from today, or null: the booking covering it
     /// (GetBookingAt), unless the priority home forbids work, or a work schedule claims the hour (WorkingFactionAt) and the
     /// booking is not overrideWork. An unpaid membership fee (CanWorkFor) does NOT drop it - it only stops new visits

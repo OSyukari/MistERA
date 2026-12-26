@@ -1989,10 +1989,23 @@ public static partial class RecreationUtility
         return CharacterWeight(c, booking?.GetActivity(c?.FactionManager));
     }
 
-    /// <summary>Future personal preferences may use mainTypeTag and secondaryTags here. Neutral for now.</summary>
+    /// <summary>Personal preference multiplier based on activity mainTypeTag and secondaryTags.</summary>
     static float PersonalityFactor(Character_Trainable c, Manageable venue, RecreationActivity activity)
     {
-        return 1f;
+        if (c?.Template == null || activity == null) return 1f;
+        var tpl = c.Template;
+        if ((tpl.likedTags == null || tpl.likedTags.Count == 0)
+            && (tpl.dislikedTags == null || tpl.dislikedTags.Count == 0))
+            return 1f;
+
+        var tags = new List<string>(1 + (activity.secondaryTags?.Count ?? 0));
+        if (!string.IsNullOrEmpty(activity.mainTypeTag)) tags.Add(activity.mainTypeTag);
+        if (activity.secondaryTags != null)
+        {
+            for (int i = 0; i < activity.secondaryTags.Count; i++)
+                if (!string.IsNullOrEmpty(activity.secondaryTags[i])) tags.Add(activity.secondaryTags[i]);
+        }
+        return tpl.GetTagPreferenceWeight(tags);
     }
 
     /// <summary>
@@ -2077,7 +2090,7 @@ public static partial class RecreationUtility
             }
             if (cand.activity.requireMedia != null)
             {
-                cand.mediaItemID = PickMedia(cand.faction, cand.activity);
+                cand.mediaItemID = PickMedia(cand.faction, cand.activity, picker: ctx.c);
                 if (string.IsNullOrEmpty(cand.mediaItemID)) return null;
                 cand.fixedHours = MediaHours(cand.mediaItemID);
             }
@@ -2520,7 +2533,7 @@ public static partial class RecreationUtility
         var bookedActivity = booking.GetActivity(f);
         if (bookedActivity?.requireMedia != null)
         {
-            booking.mediaItemID = PickMedia(booking.Faction, bookedActivity);
+            booking.mediaItemID = PickMedia(booking.Faction, bookedActivity, picker: c);
             if (string.IsNullOrEmpty(booking.mediaItemID)) return false;
         }
         if (!TrySelectActivityRoom(bookedActivity, booking.Faction, booking.AbsStart, booking.AbsEnd, c,
