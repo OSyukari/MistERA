@@ -274,6 +274,7 @@
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99641"]},{"parameters":["appendStringEquals","duelTrigger","expose"]}]},
         "TargetValidators": [
+          {"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},
           {"refKeys":["target"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [

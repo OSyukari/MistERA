@@ -357,12 +357,21 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     private IEnumerator DrawCardIcon(IEnumerator draw)
     {
+        // The fitter stretches the anchors. Restore the nameplate's centered origin
+        // before SetNativeSize and the handler's offsets are applied on a reused seat.
+        bool manual = preserveIconPlacement && currentHandler != null &&
+            (currentHandler.icon_offset_x != 0 || currentHandler.icon_offset_y != 0 ||
+             currentHandler.icon_offset_size != 1);
+        if (manual)
+        {
+            cardIconFitter.enabled = false;
+            var rect = picture.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot;
+        }
         yield return draw;
         var sprite = picture.sprite;
         if (sprite == null || sprite.rect.height <= 0) yield break;
-        // Fixed duel seats use the room icon viewport and the handler's native offsets.
-        // Only card thumbnails need to refit the sprite to a different frame.
-        if (!preserveIconPlacement)
+        if (!manual)
         {
             picture.rectTransform.localScale = Vector3.one;
             cardIconFitter.aspectRatio = sprite.rect.width / sprite.rect.height;

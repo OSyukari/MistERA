@@ -23,6 +23,36 @@ namespace MistEra.Duels
         static string gameRoot, legacyRoot;
         static string root; // null when the game folder is not writable
         static readonly object cleanupGate = new object();
+        // A filesystem call cannot be interrupted safely. Keep on-demand thumbnails in memory
+        // until an abandoned boot pass has actually stopped touching the cache.
+        static volatile Task draining;
+        static bool DiskAvailable => root != null && draining?.IsCompleted != false;
+        const int IdleSeconds = 30;
+
+        sealed class Scan
+        {
+            public volatile bool stopped;
+            public volatile string file;
+            public volatile string phase = "Waiting for card art worker";
+            public volatile int done;
+            public volatile int total;
+            public int revision;
+
+            public void Begin(string name, string path, int count = 0)
+            {
+                phase = name;
+                file = path;
+                done = 0;
+                total = count;
+                System.Threading.Interlocked.Increment(ref revision);
+            }
+
+            public void Advance()
+            {
+                done++;
+                System.Threading.Interlocked.Increment(ref revision);
+            }
+        }
 
         // Main thread (Application paths), before the first thumbnail is read or written.
         public static void Initialize()
@@ -51,29 +81,39 @@ namespace MistEra.Duels
         {
             Initialize();
             string linkedRoot = DuelArtwork.ConfiguredRoot();
-            Task.Run(() => Cleanup(linkedRoot));
+            var pending = draining;
+            if (pending?.IsCompleted == false)
+                pending.ContinueWith(_ => Cleanup(linkedRoot), TaskScheduler.Default);
+            else Task.Run(() => Cleanup(linkedRoot));
         }
 
         // Any thread, after Initialize: deletes every thumbnail whose source is gone, or is outside both this game folder
         // and the linked art folder (unlinked, or cached by another copy of the game). Also removes unfinished writes and
         // the cache earlier versions kept in persistentDataPath.
-        static void Cleanup(string linkedRoot)
+        static void Cleanup(string linkedRoot, Scan scan = null)
         {
+            scan?.Begin("Waiting for card art cleanup", root);
             lock (cleanupGate)
             {
-                DeleteLegacy();
-                if (root == null) return;
+                if (scan?.stopped == true) return;
+                DeleteLegacy(scan);
+                if (root == null || scan?.stopped == true) return;
                 try
                 {
                     string game = FolderPrefix(gameRoot);
                     string linked = string.IsNullOrEmpty(linkedRoot) ? null : FolderPrefix(linkedRoot);
                     int removed = 0;
-                    foreach (var file in Directory.GetFiles(root))
+                    scan?.Begin("Listing card art cache", root);
+                    var files = Directory.GetFiles(root);
+                    scan?.Begin("Cleaning card art cache", root, files.Length);
+                    foreach (var file in files)
                     {
+                        if (scan?.stopped == true) return;
+                        if (scan != null) scan.file = file;
                         bool temp = file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase);
-                        if (!temp && !file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase)) continue;
-                        if (!temp && IsWanted(file, game, linked)) continue;
-                        if (TryDelete(file)) removed++;
+                        if ((temp || (file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase) &&
+                            !IsWanted(file, game, linked))) && scan?.stopped != true && TryDelete(file)) removed++;
+                        scan?.Advance();
                     }
                     if (removed > 0) Debug.Log($"Card art cache: {removed} unused thumbnails removed");
                 }
@@ -118,20 +158,29 @@ namespace MistEra.Duels
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return false; }
         }
 
-        static void DeleteLegacy()
+        static void DeleteLegacy(Scan scan)
         {
             try
             {
+                scan?.Begin("Listing old card art cache", legacyRoot);
                 if (string.IsNullOrEmpty(legacyRoot) || !Directory.Exists(legacyRoot)) return;
                 if (root != null && string.Equals(Path.GetFullPath(legacyRoot), Path.GetFullPath(root), StringComparison.OrdinalIgnoreCase)) return;
-                foreach (var file in Directory.GetFiles(legacyRoot))
+                var files = Directory.GetFiles(legacyRoot);
+                scan?.Begin("Cleaning old card art cache", legacyRoot, files.Length);
+                foreach (var file in files)
+                {
+                    if (scan?.stopped == true) return;
+                    if (scan != null) scan.file = file;
                     if (file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase) ||
                         file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)) TryDelete(file);
+                    scan?.Advance();
+                }
+                if (scan?.stopped == true) return;
                 // Only empty folders are removed.
-                if (Directory.GetFileSystemEntries(legacyRoot).Length > 0) return;
+                if (Directory.GetFileSystemEntries(legacyRoot).Length > 0 || scan?.stopped == true) return;
                 Directory.Delete(legacyRoot);
                 string parent = Path.GetDirectoryName(legacyRoot);
-                if (Directory.GetFileSystemEntries(parent).Length == 0) Directory.Delete(parent);
+                if (Directory.GetFileSystemEntries(parent).Length == 0 && scan?.stopped != true) Directory.Delete(parent);
             }
             catch (Exception ex) { Debug.LogWarning($"Card art legacy cache cleanup: {ex.Message}"); }
         }
@@ -175,7 +224,7 @@ namespace MistEra.Duels
         public static byte[] Read(string source, out int width, out int height)
         {
             width = height = 0;
-            if (root == null) return null;
+            if (!DiskAvailable) return null;
             try
             {
                 string path = CachePath(source);
@@ -246,7 +295,7 @@ namespace MistEra.Duels
 
         static void Write(string source, byte[] chain, int width, int height)
         {
-            if (root == null) return;
+            if (!DiskAvailable) return;
             string path = CachePath(source);
             string temp = path + ".tmp";
             try
@@ -346,76 +395,150 @@ namespace MistEra.Duels
             return chain;
         }
 
+        public const string Checking = "Checking card art cache";
+
+        static IEnumerator WaitForScan(Task<List<string>> check, Scan scan, Func<double> seconds,
+            Action<string, int, int> report)
+        {
+            int last = -1;
+            double deadline = 0;
+            try
+            {
+                while (!check.IsCompleted)
+                {
+                    int revision = System.Threading.Volatile.Read(ref scan.revision);
+                    double now = seconds();
+                    if (revision != last)
+                    {
+                        last = revision;
+                        deadline = now + IdleSeconds;
+                        report?.Invoke(scan.phase, scan.done, scan.total);
+                    }
+                    else if (now >= deadline && !check.IsCompleted)
+                    {
+                        scan.stopped = true;
+                        Debug.LogWarning($"Card art cache stalled for {IdleSeconds}s during {scan.phase} " +
+                            $"({scan.done}/{scan.total}) at {scan.file}. Continuing with on-demand thumbnails.");
+                        yield break;
+                    }
+                    yield return null;
+                }
+                if (check.IsFaulted || check.IsCanceled)
+                    Debug.LogWarning($"Card art cache check failed during {scan.phase} at {scan.file}: " +
+                        (check.Exception?.GetBaseException().Message ?? "cancelled"));
+            }
+            finally
+            {
+                if (check.Status != TaskStatus.RanToCompletion)
+                {
+                    scan.stopped = true;
+                    draining = check;
+                }
+            }
+        }
+
         // Boot: makes sure every source has a current thumbnail. Current ones are only header-checked, on a worker.
         // WebP builds entirely on workers; other formats decode on Unity's worker, and only their pixel copy runs here.
-        // onCheck(done, total) counts the header checks, onProgress(done, total) the thumbnails that needed building.
+        // onCheck reports cleanup and header checks, onProgress counts thumbnails that needed building.
         // Unused thumbnails are removed first (Cleanup).
-        public static IEnumerator BuildCoroutine(ICollection<string> sources, Action<int, int> onCheck, Action<int, int> onProgress)
+        public static IEnumerator BuildCoroutine(ICollection<string> sources, Action<string, int, int> onCheck, Action<int, int> onProgress)
         {
             Initialize();
+            if (draining?.IsCompleted == false) yield break;
             string linkedRoot = DuelArtwork.ConfiguredRoot();
             var all = new List<string>(sources);
             var watch = System.Diagnostics.Stopwatch.StartNew();
-            int checkedCount = 0;
+            var scan = new Scan();
             var check = Task.Run(() =>
             {
-                Cleanup(linkedRoot);
+                Cleanup(linkedRoot, scan);
                 var stale = new List<string>();
-                if (root == null) return stale;
+                if (root == null || scan.stopped) return stale;
+                scan.Begin(Checking, root, all.Count);
                 foreach (var source in all)
                 {
+                    if (scan.stopped) break;
+                    scan.file = source;
                     if (File.Exists(source) && !IsCurrent(source)) stale.Add(source);
-                    System.Threading.Interlocked.Increment(ref checkedCount);
+                    scan.Advance();
                 }
                 return stale;
             });
-            while (!check.IsCompleted)
-            {
-                onCheck?.Invoke(System.Threading.Volatile.Read(ref checkedCount), all.Count);
-                yield return null;
-            }
-            if (check.IsFaulted)
-            {
-                Debug.LogWarning($"Card art cache check failed: {check.Exception?.GetBaseException().Message}");
-                yield break;
-            }
+            yield return WaitForScan(check, scan, () => watch.Elapsed.TotalSeconds, onCheck);
+            if (scan.stopped) yield break;
             var toBuild = check.Result;
             int total = toBuild.Count;
             Debug.Log($"Card art cache: {all.Count} thumbnails checked in {watch.ElapsedMilliseconds} ms, {total} to build");
             if (total == 0) yield break;
             watch.Restart();
+            yield return BuildMissing(toBuild, onProgress, () => watch.Elapsed.TotalSeconds,
+                (path, pixels, width, height) => Task.Run(() => BuildLogged(path, pixels, width, height)));
+        }
 
+        static IEnumerator BuildMissing(List<string> toBuild, Action<int, int> onProgress, Func<double> seconds,
+            Func<string, byte[], int, int, Task> startBuild)
+        {
+            int total = toBuild.Count;
             int maxInFlight = Math.Max(2, Environment.ProcessorCount - 1);
-            var tasks = new List<Task>(maxInFlight);
+            var tasks = new List<(string source, Task work)>(maxInFlight);
             var requests = new List<(string source, UnityWebRequest request)>();
             int next = 0, done = 0;
-            while (done < total)
+            double deadline = seconds() + IdleSeconds;
+            try
             {
-                while (next < total && tasks.Count + requests.Count < maxInFlight)
+                while (done < total)
                 {
-                    string source = toBuild[next++];
-                    if (IsWebP(source)) tasks.Add(Task.Run(() => BuildLogged(source, null, 0, 0)));
-                    else requests.Add((source, RequestPixels(source)));
-                }
-                yield return null;
-                for (int i = requests.Count - 1; i >= 0; i--)
-                {
-                    var (source, request) = requests[i];
-                    if (!request.isDone) continue;
-                    requests.RemoveAt(i);
-                    var pixels = TakePixels(request, source, out int width, out int height);
-                    if (pixels == null) done++;
-                    else tasks.Add(Task.Run(() => BuildLogged(source, pixels, width, height)));
-                }
-                for (int i = tasks.Count - 1; i >= 0; i--)
-                    if (tasks[i].IsCompleted)
+                    while (next < total && tasks.Count + requests.Count < maxInFlight)
                     {
-                        tasks.RemoveAt(i);
-                        done++;
+                        string source = toBuild[next++];
+                        if (IsWebP(source))
+                        {
+                            tasks.Add((source, startBuild(source, null, 0, 0)));
+                        }
+                        else requests.Add((source, RequestPixels(source)));
                     }
-                onProgress?.Invoke(done, total);
+                    yield return null;
+                    int previous = done;
+                    for (int i = requests.Count - 1; i >= 0; i--)
+                    {
+                        var (source, request) = requests[i];
+                        if (!request.isDone) continue;
+                        requests.RemoveAt(i);
+                        var pixels = TakePixels(request, source, out int width, out int height);
+                        if (pixels == null) done++;
+                        else
+                        {
+                            tasks.Add((source, startBuild(source, pixels, width, height)));
+                            deadline = seconds() + IdleSeconds;
+                        }
+                    }
+                    for (int i = tasks.Count - 1; i >= 0; i--)
+                        if (tasks[i].work.IsCompleted)
+                        {
+                            tasks.RemoveAt(i);
+                            done++;
+                        }
+                    onProgress?.Invoke(done, total);
+                    if (done != previous) deadline = seconds() + IdleSeconds;
+                    else if (seconds() >= deadline)
+                    {
+                        var pending = tasks.ConvertAll(t => t.source);
+                        pending.AddRange(requests.ConvertAll(r => r.source));
+                        Debug.LogWarning($"Card art cache build stalled for {IdleSeconds}s ({done}/{total}). Pending: {string.Join(", ", pending)}");
+                        yield break;
+                    }
+                }
             }
-            Debug.Log($"Card art cache: {total} thumbnails built in {watch.ElapsedMilliseconds} ms");
+            finally
+            {
+                if (tasks.Count > 0) draining = Task.WhenAll(tasks.ConvertAll(t => t.work));
+                foreach (var entry in requests)
+                {
+                    entry.request.Abort();
+                    entry.request.Dispose();
+                }
+            }
+            Debug.Log($"Card art cache: {total} thumbnails built in {(long)(seconds() * 1000)} ms");
         }
 
         static void BuildLogged(string source, byte[] pixels, int width, int height)

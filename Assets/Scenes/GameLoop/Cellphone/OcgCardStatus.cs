@@ -313,7 +313,15 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         if (hints != null)
             foreach (uint desc in hints.Descriptions)
-                Row("granted", BuilderText("effect_added", OcgCardHintDescText(desc)), "added");
+            {
+                bool fan = false;
+                foreach (string key in OcgCardHints.FanStatusKeys(desc))
+                {
+                    Row("granted", BuilderText("effect_added", StatusText(key)), "added");
+                    fan = true;
+                }
+                if (!fan) Row("granted", BuilderText("effect_added", OcgCardHintDescText(desc)), "added");
+            }
         BoardCanvas.cardInfo.SetStatus(overlayLines,
             limits == 0 ? null : string.Format(StatusText("summary"), exhausted, limits));
     }

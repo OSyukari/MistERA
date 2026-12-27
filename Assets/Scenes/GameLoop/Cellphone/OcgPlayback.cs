@@ -347,7 +347,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void ApplyFlightEvent(OcgLogEntry entry)
     {
         ApplyPlaybackEvent(entry);
-        if (entry.Kind != OcgMsg.Move || !IsPublicPile(entry.To.Location)) return;
+        if (entry.Kind != OcgMsg.Move || !(IsPublicPile(entry.To.Location) || FaceUpExtra(entry.To))) return;
         int slot = PlaybackSlot(entry.To);
         if (slot >= 0) pendingPileArrivals.Add(slot);
     }
@@ -355,10 +355,17 @@ public abstract partial class scr_Menu_DuelCanvas
     private static bool IsPublicPile(byte location) =>
         location == OcgLocation.Grave || location == OcgLocation.Removed;
 
-    // The pile anchor represents only the top card. An Extra Deck icon and
-    // an Xyz host also have no face for the individual card being inspected.
+    private static bool FaceUpExtra(OcgCardRef card) =>
+        card.Location == OcgLocation.Extra && (card.Position & OcgPosition.FaceUp) != 0;
+
+    // Only the top face is fully visible on a pile.
     private bool HasIndividualTile(OcgCardRef card)
     {
+        if (FaceUpExtra(card))
+        {
+            int top = ExtraPreviewSlot(card.Controller, int.MaxValue, true);
+            return top >= 0 && playbackRefs[top].Sequence == card.Sequence;
+        }
         if (IsPublicPile(card.Location))
             return card.Sequence == PlaybackCount(card.Controller, card.Location) - 1;
         return card.Location == OcgLocation.Hand || card.Location == OcgLocation.MZone ||
@@ -511,12 +518,17 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         else
         {
-            bool hidden = to.Location == OcgLocation.Deck || to.Location == OcgLocation.Extra ||
-                to.Location == OcgLocation.Hand && to.Controller != 0 ||
-                (to.Location & OcgLocation.Overlay) == 0 && to.Location != OcgLocation.Grave &&
-                (to.Position & OcgPosition.FaceDown) != 0;
-            TakeFlight(kind, from, to, visible, hidden ? 0 : to.Code);
+            TakeFlight(kind, from, to, visible, FlightDestinationCode(to));
         }
+    }
+
+    private static uint FlightDestinationCode(OcgCardRef to)
+    {
+        if (to.Location == OcgLocation.Extra) return FaceUpExtra(to) ? to.Code : 0;
+        bool hidden = to.Location == OcgLocation.Deck || to.Location == OcgLocation.Hand && to.Controller != 0 ||
+            (to.Location & OcgLocation.Overlay) == 0 && to.Location != OcgLocation.Grave &&
+            (to.Position & OcgPosition.FaceDown) != 0;
+        return hidden ? 0 : to.Code;
     }
 
     private void TakeFlight(MotionKind kind, OcgCardRef from, OcgCardRef to, uint start, uint end,
@@ -524,6 +536,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var key = centered ? (0, CardZone.Monster, 0) : PlaybackAnchor(from);
         if (!playbackAnchors.TryGetValue(key, out var source)) return;
+        if (!centered && FaceUpExtra(from)) source = (RectTransform)source.GetChild(source.childCount - 1);
         var layer = BoardCanvas.animationLayer;
         if (flightCount == flights.Count)
         {
@@ -587,18 +600,23 @@ public abstract partial class scr_Menu_DuelCanvas
         var card = code == 0 ? null : OcgCard(code);
         string art = null;
         if (card != null) playbackHost.Art?.TryGetValue(card.id, out art);
+        BindMotionCard(f.view, card, art);
+    }
+
+    private void BindMotionCard(DuelCardView view, CardsDB.CardInfo card, string art)
+    {
         Sprite face = null;
         if (card != null)
         {
             if (!artwork.TryGetCached(card, art, out var sprite, thumb: true)) sprite = artwork.Get(card, art);
             face = artwork.Face(card, sprite);
         }
-        f.view.Artwork = artwork;
-        f.view.Bind(card, face, card == null ? artwork.Back() : null, fallbackBack, card == null, false);
+        view.Artwork = artwork;
+        view.Bind(card, face, card == null ? artwork.Back() : null, fallbackBack, card == null, false);
         if (card != null)
         {
-            f.view.SetAttributeIcon(artwork.Attribute(card));
-            f.view.SetName(DuelNames.Card(card));
+            view.SetAttributeIcon(artwork.Attribute(card));
+            view.SetName(DuelNames.Card(card));
         }
     }
 
@@ -645,6 +663,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         if (f.slot >= 0) f.destination = playbackRefs[f.slot];
         if (!playbackAnchors.TryGetValue(PlaybackAnchor(f.destination), out var target)) return false;
+        if (FaceUpExtra(f.destination)) target = (RectTransform)target.GetChild(target.childCount - 1);
         f.endPosition = target.TransformPoint(target.rect.center);
         f.endScale = FlightScale(f, target);
         f.endAngle = (Quaternion.Inverse(BoardCanvas.animationLayer.rotation) * target.rotation).eulerAngles.z;

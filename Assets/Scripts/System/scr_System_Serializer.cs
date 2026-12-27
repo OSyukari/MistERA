@@ -594,8 +594,9 @@ public class scr_System_Serializer : MonoBehaviour
         Debug.Log($"Card art cache: {files.Count} card images found in {watch.ElapsedMilliseconds} ms");
 
         yield return MistEra.Duels.CardArtCache.BuildCoroutine(files,
-            (done, total) => Observer_LoadProgress?.Invoke(0.93f + 0.005f * done / Mathf.Max(total, 1),
-                $"Checking card art cache... {done}/{total}"),
+            (phase, done, total) => Observer_LoadProgress?.Invoke(
+                phase == MistEra.Duels.CardArtCache.Checking ? 0.93f + 0.005f * done / Mathf.Max(total, 1) : 0.93f,
+                total > 0 ? $"{phase}... {done}/{total}" : $"{phase}..."),
             (done, total) => Observer_LoadProgress?.Invoke(0.935f + 0.015f * done / Mathf.Max(total, 1),
                 $"Caching card art... {done}/{total}"));
     }

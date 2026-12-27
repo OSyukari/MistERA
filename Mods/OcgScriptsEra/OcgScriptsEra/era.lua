@@ -21,8 +21,68 @@ Era.SET_PREFECTTEAM=0xe2c
 --Native EFFECT_CHANGE_LINK. This changes the live rating, preserving the printed arrows.
 EFFECT_CHANGE_LINK=382
 EFFECT_CANNOT_BE_RITUAL_MATERIAL=383
+EFFECT_ERA_FREE_EX_ZONE=384
 EFFECT_FLAG2_PENDULUM_CSPELL=0x10
 ERA_DESC_ACTIVATE_CSPELL=1168
+
+--ERA Pendulum helper: allow non-Pendulum-Summon card effects to Special Summon face-up Extra Deck
+--Pendulum Monsters as if face-down in MR5 (any MMZ or EMZ) without affecting Pendulum Summons.
+local function attachFreeExZone(targets)
+	local added={}
+	local function mark(tc)
+		if tc and tc:IsLocation(LOCATION_EXTRA) and tc:IsFaceup() and tc:IsType(TYPE_PENDULUM) then
+			local e=Effect.CreateEffect(tc)
+			e:SetType(EFFECT_TYPE_SINGLE)
+			e:SetCode(EFFECT_ERA_FREE_EX_ZONE)
+			e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE+EFFECT_FLAG_IGNORE_IMMUNE)
+			e:SetReset(RESET_EVENT+RESETS_STANDARD)
+			tc:RegisterEffect(e,true)
+			added[#added+1]=e
+		end
+	end
+	if aux.GetValueType(targets)=="Card" then
+		mark(targets)
+	elseif aux.GetValueType(targets)=="Group" then
+		for tc in aux.Next(targets) do mark(tc) end
+	end
+	return added
+end
+local function detachFreeExZone(added)
+	for i=1,#added do added[i]:Reset() end
+end
+function Era.GetLocationCountFromExFree(tp,uplayer,mg,c,zone)
+	local added=attachFreeExZone(c)
+	local count,list
+	if zone~=nil then
+		count,list=Duel.GetLocationCountFromEx(tp,uplayer,mg,c,zone)
+	else
+		count,list=Duel.GetLocationCountFromEx(tp,uplayer,mg,c)
+	end
+	detachFreeExZone(added)
+	return count,list
+end
+function Era.SpecialSummonFromExFree(targets,sumtype,sumplayer,toplayer,nocheck,nolimit,pos,zone)
+	local added=attachFreeExZone(targets)
+	local res
+	if zone~=nil then
+		res=Duel.SpecialSummon(targets,sumtype,sumplayer,toplayer,nocheck,nolimit,pos,zone)
+	else
+		res=Duel.SpecialSummon(targets,sumtype,sumplayer,toplayer,nocheck,nolimit,pos)
+	end
+	detachFreeExZone(added)
+	return res
+end
+function Era.SpecialSummonStepFromExFree(tc,sumtype,sumplayer,toplayer,nocheck,nolimit,pos,zone)
+	local added=attachFreeExZone(tc)
+	local res
+	if zone~=nil then
+		res=Duel.SpecialSummonStep(tc,sumtype,sumplayer,toplayer,nocheck,nolimit,pos,zone)
+	else
+		res=Duel.SpecialSummonStep(tc,sumtype,sumplayer,toplayer,nocheck,nolimit,pos)
+	end
+	detachFreeExZone(added)
+	return res
+end
 
 --ERA Pendulum helper: register alternate activation from hand into S/T Zone as a Continuous Spell.
 function Era.EnablePendulumAsContinuousSpell(c)
@@ -791,10 +851,11 @@ function Era.Doremi.AddFan(c,tp,tc,idolCode)
 		if ct>=2 then newMask=bit.bor(mask,Era.Doremi.BOX_BIT); stage=2
 		else newMask=bit.bor(mask,b); stage=0 end
 	end
-	if tc:GetFlagEffect(ERA_FLAG_DOREMI_FAN)==0 then
-		tc:RegisterFlagEffect(ERA_FLAG_DOREMI_FAN,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,newMask,aux.Stringid(79860,2))
-	else
-		tc:SetFlagEffectLabel(ERA_FLAG_DOREMI_FAN,newMask)
+	if newMask~=mask then
+		-- Changing the label alone sends no client hint. Replace it so the old
+		-- description is removed first. OcgCardHints.FanStatusKeys reads the mask.
+		if mask~=0 then tc:ResetFlagEffect(ERA_FLAG_DOREMI_FAN) end
+		tc:RegisterFlagEffect(ERA_FLAG_DOREMI_FAN,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,newMask,0xe0f90000+newMask)
 	end
 	if stage==1 then
 		local opp=1-tp
@@ -1382,7 +1443,13 @@ do
 	function S.player(p) return Duel.GetFlagEffectLabel(p,PLAYER) or 0 end
 	function S.change(p,n)
 		if Duel.GetFlagEffect(p,PLAYER)==0 then Duel.RegisterFlagEffect(p,PLAYER,0,0,1,0) end
-		Duel.SetFlagEffectLabel(p,PLAYER,math.max(0,S.player(p)+n))
+		local prev=S.player(p)
+		local nextVal=math.max(0,prev+n)
+		Duel.SetFlagEffectLabel(p,PLAYER,nextVal)
+		local delta=nextVal-prev
+		if delta~=0 and Stage and Stage.Notify then
+			pcall(Stage.Notify,"player_counter",p,delta,HAPPY)
+		end
 	end
 	function S.total(p) return S.player(p)+Duel.GetCounter(p,LOCATION_ONFIELD,LOCATION_ONFIELD,HAPPY) end
 	function S.marked(c) return c:IsFaceup() and c:GetCounter(HAPPY)>0 end
@@ -3244,7 +3311,7 @@ do
 	end
 	function M.spfilter(c,e,tp)
 		if c:IsLocation(LOCATION_EXTRA) then
-			if c:IsFacedown() or Duel.GetLocationCountFromEx(tp,tp,nil,c)<=0 then return false end
+			if c:IsFacedown() or Era.GetLocationCountFromExFree(tp,tp,nil,c)<=0 then return false end
 		elseif Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return false end
 		return c:IsCanBeSpecialSummoned(e,0,tp,false,false)
 	end
@@ -3252,7 +3319,7 @@ do
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(f),tp,loc,0,1,1,nil,e,tp)
 		local tc=g:GetFirst()
-		if not tc or not Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then return false end
+		if not tc or not Era.SpecialSummonStepFromExFree(tc,0,tp,tp,false,false,POS_FACEUP) then return false end
 		if disable then
 			for _,code in ipairs({EFFECT_DISABLE,EFFECT_DISABLE_EFFECT}) do
 				local d=Effect.CreateEffect(e:GetHandler())
@@ -3276,7 +3343,7 @@ do
 		end
 		local e=M.effect(c,EFFECT_TYPE_IGNITION,nil,LOCATION_GRAVE,id,function(e,tp)
 			local tc=Duel.GetFirstTarget()
-			if tc and tc:IsRelateToEffect(e) and valid(tc,e,tp) then Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP) end
+			if tc and tc:IsRelateToEffect(e) and valid(tc,e,tp) then Era.SpecialSummonFromExFree(tc,0,tp,tp,false,false,POS_FACEUP) end
 		end)
 		e:SetCategory(CATEGORY_SPECIAL_SUMMON)
 		e:SetProperty(EFFECT_FLAG_CARD_TARGET)
@@ -4871,7 +4938,7 @@ do
 			local function spf(tc)
 				if not (tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc)) then return false end
 				if tc:IsLocation(LOCATION_EXTRA) then
-					return tc:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,tc)>0
+					return tc:IsFaceup() and Era.GetLocationCountFromExFree(tp,tp,nil,tc)>0
 						and tc:IsCanBeSpecialSummoned(eff,0,tp,false,false)
 				end
 				return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
@@ -4884,7 +4951,7 @@ do
 			local function spf(tc)
 				if not (tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc)) then return false end
 				if tc:IsLocation(LOCATION_EXTRA) then
-					return tc:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,tc)>0
+					return tc:IsFaceup() and Era.GetLocationCountFromExFree(tp,tp,nil,tc)>0
 						and tc:IsCanBeSpecialSummoned(eff,0,tp,false,false)
 				end
 				return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
@@ -4897,7 +4964,7 @@ do
 			if not E.IsPendulum(tc) then
 				E.Rewrite(tc,tp,eff:GetHandler())
 			end
-			Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+			Era.SpecialSummonFromExFree(tc,0,tp,tp,false,false,POS_FACEUP)
 		end)
 		c:RegisterEffect(e,true)
 		return e

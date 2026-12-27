@@ -11,6 +11,99 @@ using UnityEngine;
 
 public static class DuelNameChecks
 {
+    static void CheckHeaders(IEnumerable<CardsDB.CardInfo> cards, Dictionary_Index translation)
+    {
+        var header = new Regex(@"<style=""(Pendulum|Monster|Hyperdimension)"">([^<>\r\n]+)</style>");
+        foreach (var card in cards)
+        {
+            string key = "duel_card_desc_" + card.id.ToString(CultureInfo.InvariantCulture);
+            translation.Entries["zh-cn"].TryGetValue(key, out string zh);
+            translation.Entries["en-us"].TryGetValue(key, out string en);
+            bool Has(string type) => card.type?.Contains(type) == true || card.typeline?.Contains(type) == true;
+            // Some Fusion/Xyz imports only identify their Pendulum section in the localized text.
+            bool PendulumSection(string text) => text != null &&
+                (text.Contains("<style=\"Pendulum\">") || text.Contains("【灵摆】") ||
+                 text.Contains("【ERA灵摆效果】") || text.Contains("Pendulum Scale =") ||
+                 text.Contains("[ Pendulum Effect ]") || text.Contains("【ERA Pendulum Effect】"));
+            bool pendulum = Has("Pendulum") || PendulumSection(zh) || PendulumSection(en);
+            bool hyper = Has("Hyperdimension") || card.recipe?.kind == MaterialKind.Hyperdimension;
+            if (!pendulum && !hyper) continue;
+
+            Check(zh, "zh-cn");
+            // Vidolium has no bundled English description. Validate it as soon as one is supplied.
+            if (card.id != 70488851 || en != null) Check(en, "en-us");
+
+            void Check(string raw, string lang)
+            {
+                string context = lang + " " + key;
+                Assert.IsFalse(string.IsNullOrWhiteSpace(raw), context);
+                var matches = header.Matches(raw).Cast<Match>().ToArray();
+                CollectionAssert.AreEqual(pendulum ? new[] { "Pendulum", "Monster" } : new[] { "Hyperdimension" },
+                    matches.Select(m => m.Groups[1].Value).ToArray(), context);
+                foreach (var match in matches)
+                    Assert.IsFalse(string.IsNullOrWhiteSpace(match.Groups[2].Value), context);
+                if (pendulum && card.tags?.Contains("E.R.A") == true)
+                {
+                    string scale = card.scale.ToString(CultureInfo.InvariantCulture);
+                    string title = lang == "zh-cn" ? "ERA灵摆" : "ERA Pendulum";
+                    Assert.AreEqual($"←{scale} {title} {scale}→", matches[0].Groups[2].Value, context);
+                }
+                string plain = DuelNames.FormatHeaders(raw, plain: true);
+                StringAssert.DoesNotContain("<style", plain, context);
+                StringAssert.DoesNotContain("</style>", plain, context);
+                StringAssert.DoesNotContain("----------------------------------------", plain, context);
+            }
+        }
+
+        foreach (string path in new[] { "Assets/Scenes/GameLoop/Duel/Board/CardText.prefab",
+                     "Assets/Scenes/Assets_Loose/Text Popup.prefab" })
+            CheckHeaderMesh(path);
+    }
+
+    static void CheckHeaderMesh(string path)
+    {
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        var canvas = new GameObject("Card header test", typeof(Canvas));
+        try
+        {
+            var obj = Object.Instantiate(prefab, canvas.transform, false);
+            var label = obj.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            label.OnPreRenderText += DuelCardDetails.DrawHeaderRules;
+            foreach (string name in new[] { "Pendulum", "Monster", "Hyperdimension" })
+            {
+                string raw = $"Body<style=\"{name}\">{name} Effect</style>Body";
+                Assert.AreEqual($"Body\n{name} Effect\nBody", DuelNames.FormatHeaders(raw, plain: true));
+                label.text = DuelNames.FormatHeaders(raw);
+                foreach (int width in new[] { 320, 640, 130 })
+                {
+                    label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+                    label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 400);
+                    label.ForceMeshUpdate(true);
+                    var info = label.textInfo;
+                    Assert.GreaterOrEqual(info.lineCount, 3, name);
+                    if (width >= 320) Assert.AreEqual(3, info.lineCount, name);
+                    var line = info.lineInfo[1];
+                    Assert.Greater(line.visibleCharacterCount, 1, $"{path} {name} {width} isolated leading rule");
+                    Assert.Greater(info.lineInfo[info.lineCount - 2].visibleCharacterCount, 1,
+                        $"{path} {name} {width} isolated trailing rule");
+                    Assert.AreEqual(TMPro.HorizontalAlignmentOptions.Center, line.alignment);
+                    var left = info.characterInfo[line.firstVisibleCharacterIndex];
+                    var right = info.characterInfo[info.lineInfo[info.lineCount - 2].lastVisibleCharacterIndex];
+                    Assert.AreEqual('-', left.character, name);
+                    Assert.AreEqual('-', right.character, name);
+                    Assert.AreEqual(info.characterInfo[0].color, info.characterInfo[line.firstVisibleCharacterIndex + 2].color);
+                    Assert.AreNotEqual(left.color, info.characterInfo[0].color);
+                    var mesh = info.meshInfo[left.materialReferenceIndex];
+                    Assert.AreEqual(label.rectTransform.rect.xMin + label.margin.x, mesh.vertices[left.vertexIndex].x, .01f);
+                    Assert.AreEqual(label.rectTransform.rect.xMax - label.margin.z, mesh.vertices[right.vertexIndex + 2].x, .01f);
+                    Assert.AreEqual(0, mesh.colors32[left.vertexIndex].a);
+                    Assert.Greater(mesh.colors32[left.vertexIndex + 2].a, 0);
+                }
+            }
+        }
+        finally { Object.DestroyImmediate(canvas); }
+    }
+
     public static void Run()
     {
         string projectRoot = Path.Combine(Application.dataPath, "..");
@@ -31,6 +124,7 @@ public static class DuelNameChecks
         translation.MergeWith(ocgTranslation);
         translation.MergeWith(eraTranslation);
         translation.MergeWith(originalTranslation);
+        CheckHeaders(cards, translation);
         ocgTranslation.cachedLang = "zh-cn";
         eraTranslation.cachedLang = "zh-cn";
         originalTranslation.cachedLang = "zh-cn";

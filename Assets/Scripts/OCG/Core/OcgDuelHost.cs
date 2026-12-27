@@ -1601,7 +1601,8 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
                         break;
                     }
                     int seat = player > 1 ? -1 : CoreToSeat(player);
-                    Add(id, seat, 0, notifyValues.Count > 0 ? notifyValues[0] : 0, text: text);
+                    Add(id, seat, 0, notifyValues.Count > 0 ? notifyValues[0] : 0,
+                        description: notifyValues.Count > 1 ? (uint)notifyValues[1] : 0, text: text);
                     try
                     {
                         if (StageNotified != null && replay == null)

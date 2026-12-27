@@ -54,7 +54,7 @@ function s.szcon(e)
 end
 function s.spfilter(c,e,tp)
 	return c:IsFaceup() and c:IsSetCard(SET_BEE) and c:IsLevel(1)
-		and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+		and Era.GetLocationCountFromExFree(tp,tp,nil,c)>0
 		and c:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP_ATTACK)
 end
 function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -66,7 +66,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,s.spfilter,tp,LOCATION_EXTRA,0,1,1,nil,e,tp)
 	if #g>0 then
-		Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP_ATTACK)
+		Era.SpecialSummonFromExFree(g,0,tp,tp,false,false,POS_FACEUP_ATTACK)
 	end
 end
 function s.eptg(e,tp,eg,ep,ev,re,r,rp,chk)

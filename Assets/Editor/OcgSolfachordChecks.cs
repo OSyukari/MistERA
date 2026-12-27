@@ -71,7 +71,8 @@ local function ex(id,p,pos) return Debug.AddCard(id,p or 0,p or 0,LOCATION_EXTRA
 
     static OcgPlayerBoard[] Play(string setup, Func<OcgPrompt, OcgReply>[] commands,
         uint trigger = 0, uint pick = 0, string[] notices = null, string verify = null,
-        Action<OcgPrompt> final = null, bool yes = true, int optionIndex = 0)
+        Action<OcgPrompt> final = null, bool yes = true, int optionIndex = 0,
+        Action<byte, uint> opponentHint = null)
     {
         const string name = "solfachord_scenario.lua";
         var board = new OcgBoard();
@@ -87,6 +88,9 @@ local function ex(id,p,pos) return Debug.AddCard(id,p or 0,p or 0,LOCATION_EXTRA
                 var p = new OcgPrompt();
                 var values = new List<int>();
                 int command = 0;
+                // Follow the opponent's first monster. RESET_LEAVE sends its
+                // description removal at the destination, after MSG_MOVE.
+                byte seat = 1, zone = OcgLocation.MZone, slot = 0;
                 for (int step = 0; step < 500 && !duel.Ended; step++)
                 {
                     duel.Process();
@@ -95,9 +99,19 @@ local function ex(id,p,pos) return Debug.AddCard(id,p or 0,p or 0,LOCATION_EXTRA
                         byte msg = duel.Buffer[o];
                         int len = OcgMsg.Length(duel.Buffer, o);
                         Assert.Greater(len, 0);
+                        if (msg == OcgMsg.Move && duel.Buffer[o + 5] == seat &&
+                            duel.Buffer[o + 6] == zone && duel.Buffer[o + 7] == slot)
+                        {
+                            seat = duel.Buffer[o + 9];
+                            zone = duel.Buffer[o + 10];
+                            slot = duel.Buffer[o + 11];
+                        }
+                        if (msg == OcgMsg.CardHint && duel.Buffer[o + 1] == seat &&
+                            duel.Buffer[o + 2] == zone && duel.Buffer[o + 3] == slot)
+                            opponentHint?.Invoke(duel.Buffer[o + 5], BitConverter.ToUInt32(duel.Buffer, o + 6));
                         if (msg == OcgMsg.StageNotify)
                         {
-                            string key = OcgStage.ReadNotify(duel.Buffer, o, out int seat, values);
+                            string key = OcgStage.ReadNotify(duel.Buffer, o, out _, values);
                             if (key.StartsWith("duel:", StringComparison.Ordinal))
                             {
                                 int doer = values.Count > 0 ? values[0] : 0;
@@ -272,6 +286,31 @@ local function ex(id,p,pos) return Debug.AddCard(id,p or 0,p or 0,LOCATION_EXTRA
             verify: "local opp=Duel.GetFieldCard(1,LOCATION_MZONE,0); assert(Era.Doremi.IsFanOf(opp,39835))");
     }
 
+    [TestCase(0, "fan_39835")]
+    [TestCase(1, "fan_39830,fan_39835")]
+    [TestCase(2, "fan_all")]
+    public void AngeliaSummonUpdatesFanHint(int existing, string expected)
+    {
+        string setup = "local c=m(39830,0); local opp=m(55226153,0,1); h(79861); d(39835); d(39831,1)";
+        for (int i = 0; i < existing; i++)
+            setup += $"\nEra.Doremi.AddFan(c,0,opp,{39830 + i})";
+        var hints = new List<uint>();
+        Play(setup, new[] { Activate(79861) }, trigger: 39835,
+            verify: "assert(Era.Doremi.IsFanOf(Duel.GetFieldCard(1,LOCATION_MZONE,0),39835))",
+            opponentHint: (type, desc) =>
+            {
+                if (type == OcgCardHintType.DescAdd) hints.Add(desc);
+                if (type == OcgCardHintType.DescRemove) hints.Remove(desc);
+            });
+        CollectionAssert.AreEqual(expected.Split(','), OcgCardHints.FanStatusKeys(hints.Single()));
+        var entries = JObject.Parse(File.ReadAllText(Path.Combine(Root, "Data", "Dictionary_UI",
+            "dictionary_DuelBoard.json")))["Dictionary"]["Entries"];
+        foreach (string key in expected.Split(','))
+            foreach (string locale in new[] { "zh-cn", "en-us" })
+                Assert.IsNotEmpty((string)entries[locale]["duel_Board_status_" + key]);
+        Assert.AreEqual("安杰莉娅推", (string)entries["zh-cn"]["duel_Board_status_fan_39835"]);
+    }
+
     [Test]
     public void FansAttackAndScandalEffect()
     {
@@ -283,10 +322,14 @@ local function ex(id,p,pos) return Debug.AddCard(id,p or 0,p or 0,LOCATION_EXTRA
             verify: "local c=Duel.GetFieldCard(0,LOCATION_MZONE,0); assert(Era.IsAroused(c) and c:IsHasEffect(EFFECT_ERA_TOUCH))");
 
         // Scandal: Cutia P-effect when opp controls 2 Cutia Fans sends both to GY and deals 1400 damage
+        bool removed = false;
         var b2 = Play(
             "local p=pz(39830,0); local o1=m(55226153,0,1); local o2=m(92610868,1,1); Era.Doremi.AddFan(p,0,o1,39830); Era.Doremi.AddFan(p,0,o2,39830)\nd(79860)\nd(39831,1)",
             new[] { Activate(39830) },
-            notices: new[] { "duel:39830:business" });
+            notices: new[] { "duel:39830:business" },
+            opponentHint: (type, desc) =>
+                removed |= type == OcgCardHintType.DescRemove && OcgCardHints.FanStatusKeys(desc).Contains("fan_39830"));
+        Assert.IsTrue(removed, "Leaving the field must remove the fan hint");
         Assert.AreEqual(0, b2[1].MZone.Count(c => c != null));
         Assert.AreEqual(6600, b2[0].LP);
     }

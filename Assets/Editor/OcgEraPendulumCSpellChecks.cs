@@ -270,4 +270,62 @@ assert(v:GetCounter(0x6a)>=2, '39643 in SZone should gain Resonance Counters fro
         Assert.IsTrue(players[0].Hand.Any(c => c.Code == 79860), "39830 in SZone should search Solfachord S/T 79860");
         Assert.IsTrue(players[0].Extra.Any(c => c.Code == 39830), "39830 should send itself to Extra Deck");
     }
+
+    [Test]
+    public static void EraCardEffectSummonsFaceUpExtraPendulumToMainMonsterZoneWhenEmzOccupied()
+    {
+        // With EMZ (seq 5) occupied by a non-Link monster and no Link Arrows, ERA card effects
+        // (Solfachord 39830, Secret Bee 39721) must still Special Summon face-up Extra Deck Pendulums
+        // into open Main Monster Zones via EFFECT_ERA_FREE_EX_ZONE.
+        var players = Play(@"
+m(39832,5)
+m(39830,0)
+st(39721,2,0,POS_FACEUP)
+ex(39833,0,POS_FACEUP)
+ex(39722,0,POS_FACEUP)
+", new[]
+        {
+            Activate(39830),
+            Activate(39721),
+        }, verify: @"
+local fancia=Duel.GetFirstMatchingCard(Card.IsCode,0,LOCATION_MZONE,0,nil,39833)
+assert(fancia~=nil and fancia:GetSequence()<5, '39833 should summon into a Main Monster Zone when EMZ is occupied')
+local bee=Duel.GetFirstMatchingCard(Card.IsCode,0,LOCATION_MZONE,0,nil,39722)
+assert(bee~=nil and bee:GetSequence()<5, '39722 should summon into a Main Monster Zone when EMZ is occupied')
+assert(not fancia:IsHasEffect(EFFECT_ERA_FREE_EX_ZONE), 'Transient EFFECT_ERA_FREE_EX_ZONE must be cleared after summon')
+assert(not bee:IsHasEffect(EFFECT_ERA_FREE_EX_ZONE), 'Transient EFFECT_ERA_FREE_EX_ZONE must be cleared after summon')
+");
+        Assert.IsTrue(players[0].MZone.Take(5).Any(c => c != null && c.Code == 39833));
+        Assert.IsTrue(players[0].MZone.Take(5).Any(c => c != null && c.Code == 39722));
+    }
+
+    [Test]
+    public static void StandardPendulumSummonAndLinkStillRequireEmzOrLinkedZone()
+    {
+        // With EMZ (seq 5) occupied and no Link Arrows:
+        // 1) A regular Pendulum Summon from face-up Extra Deck must still be blocked (strict MR5).
+        // 2) Standard Duel.GetLocationCountFromEx returns 0 for face-up Extra Pendulum, while
+        //    Era.GetLocationCountFromExFree returns > 0.
+        // 3) Link Monsters (e.g. 65741786 I:P Masquerena) must still return 0 even under Era.GetLocationCountFromExFree.
+        Play(@"
+m(39832,5)
+pz(39830,0)
+pz(39835,1)
+ex(39833,0,POS_FACEUP)
+ex(65741786,0,POS_FACEDOWN)
+", Array.Empty<Func<OcgPrompt, OcgReply>>(), verify: @"
+local pend=Duel.GetFirstMatchingCard(Card.IsCode,0,LOCATION_EXTRA,0,nil,39833)
+assert(pend~=nil and pend:IsFaceup(), '39833 should remain face-up in Extra Deck')
+assert(Duel.GetLocationCountFromEx(0,0,nil,pend)==0, 'Standard MR5 GetLocationCountFromEx must be 0 when EMZ is occupied')
+assert(Era.GetLocationCountFromExFree(0,0,nil,pend)>0, 'Era.GetLocationCountFromExFree must allow MMZs for face-up Extra Pendulum')
+assert(not pend:IsHasEffect(EFFECT_ERA_FREE_EX_ZONE), 'GetLocationCountFromExFree must not leak EFFECT_ERA_FREE_EX_ZONE')
+local link=Duel.GetFirstMatchingCard(Card.IsCode,0,LOCATION_EXTRA,0,nil,65741786)
+assert(link~=nil and link:IsType(TYPE_LINK), '65741786 should be a Link Monster in Extra Deck')
+assert(Era.GetLocationCountFromExFree(0,0,nil,link)==0, 'Link Monster must still require EMZ/linked zone')
+", final: p =>
+        {
+            Assert.IsFalse(p.SpSummonable.Any(c => c.Code == 39830 || c.Code == 39835 || c.Code == 39833),
+                "Regular Pendulum Summon from face-up Extra Deck must remain blocked when EMZ is occupied");
+        });
+    }
 }

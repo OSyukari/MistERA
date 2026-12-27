@@ -22,7 +22,7 @@ function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function s.spfilter(c,e,tp)
 	return c:IsFaceup() and Era.EcM.IsPendulum(c)
-		and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+		and Era.GetLocationCountFromExFree(tp,tp,nil,c)>0
 		and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -33,7 +33,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,s.spfilter,tp,LOCATION_EXTRA,0,1,1,nil,e,tp)
 	local tc=g:GetFirst()
-	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
+	if tc and Era.SpecialSummonFromExFree(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
 		Era.NotifyCards(tp,nil,{tc})
 		Stage.Notify("duel:79724:encore",tp,0,0,1,Era.OriginOwner(tc),Era.OriginCode(tc))
 		-- 79724_EcMワンモア・ショット.ERB L117: calls ENCOMATE_EX_EROTICS (records history + triggers 79720:ex_sex) after encore.

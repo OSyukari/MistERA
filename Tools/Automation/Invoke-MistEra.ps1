@@ -25,6 +25,7 @@ param(
     [switch]$DuelSetup,
     [switch]$DuelNavigation,
     [switch]$DuelLoading,
+    [switch]$CardArtCache,
     [switch]$DuelPortraits,
     [switch]$DuelPortraitLibrary,
     [switch]$Indecenturion,
@@ -59,6 +60,7 @@ param(
     [switch]$ComboGpu,
     [switch]$Machina,
     [switch]$DebugRoomPhone,
+    [switch]$PhoneHome,
     [switch]$HoverableText,
     [switch]$TournamentDecks,
     [switch]$DuelCommandMenu,
@@ -157,8 +159,12 @@ if ($EraArchetypes) {
 if ($PlayerCards) { $testName = 'CardDefinitionTests.PlayerAndPortableCards' }
 if ($DuelSetup) { $testName = 'EraPracticeChecks.DuelSetupMemoryAndControls' }
 if ($DuelNavigation) { $testName = 'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas' }
-if ($DuelLoading) {
+if ($DuelLoading -or $CardArtCache) {
     $loadingTests = @(
+        'CardArtCacheChecks.StartupScanHandlesStallsProgressAndFailure'
+        'CardArtCacheChecks.StartupBuildReleasesLoadingWhileWorkerDrains'
+    )
+    if ($DuelLoading) { $loadingTests += @(
         'DuelCanvasPrefabChecks.DuelLoadingScreenUsesDiagonalCardAndResetsForCampaignLoads'
         'DuelCanvasPrefabChecks.DuelPortraitLoadingFinishesEmptyRosterAndUnwindsInterruptedHandlers'
         'DuelCanvasPrefabChecks.PortraitFolderPreparationYieldsAndPublishesOnlyCurrentResults'
@@ -166,7 +172,7 @@ if ($DuelLoading) {
         'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas'
         'EraPracticeChecks.DuelSetupMemoryAndControls'
         'EraRosterChecks.SharedBindingsSurviveReload'
-    )
+    ) }
     $testName = $loadingTests[0]
 }
 if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
@@ -204,6 +210,7 @@ if ($RightClickNavigation) { $testName = 'CardDefinitionTests.RightClickNavigati
 if ($EndboardEditor) { $testName = 'CardDefinitionTests.EndboardEditor' }
 if ($ComboParity) { $testName = 'CardDefinitionTests.DuelLabOpeningParity' }
 if ($DebugRoomPhone) { $testName = 'RemoteCommunicationTests.DebugRoomStart_GrantsOneCellphoneOnlyInDebugRoom' }
+if ($PhoneHome) { $testName = 'PhoneHomeChecks.SceneTilesSurviveNavigation' }
 if ($ComboGpu) { $testName = 'CardDefinitionTests.ComboGpuParity' }
 if ($Machina) { $testName = 'CardDefinitionTests.MachinaCards' }
 if ($HoverableText) { $testName = 'EraSaveChecks.HoverableTextBeforeStart' }
@@ -356,7 +363,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($SocialReactionP1) { $exact = $socialP1Filter }
         if ($SocialReactionP2) { $exact = $socialP2Filter }
         if ($SocialReactionP3) { $exact = $socialP3Filter }
-        if ($DuelLoading) { $exact = '^(?:' + (($loadingTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
+        if ($DuelLoading -or $CardArtCache) { $exact = '^(?:' + (($loadingTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($DuelStatus) { $exact = $statusFilter }
         if ($DuelBodies) { $exact = $bodyFilter }
         if ($MadMachine) { $exact = $machineFilter }
@@ -450,7 +457,7 @@ function Invoke-EditorStep([string]$Step) {
                 })
                 if ($expected.Count -lt 16) { throw 'Incomplete SocialReactionP1/P2/P3 discovery' }
             }
-            if ($DuelLoading) { $expected = $loadingTests }
+            if ($DuelLoading -or $CardArtCache) { $expected = $loadingTests }
             if ($IndecenturionNarration) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (.+)$') { $Matches[1] }
@@ -566,7 +573,8 @@ function Invoke-EditorStep([string]$Step) {
             }
             if ($EraPendulum) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
-                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $pendulumFilter) { $Matches[1] }
+                    # The second match captures only the class in group 1. Compare the full test name.
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $pendulumFilter) { $Matches[0] }
                 })
                 if ($expected.Count -lt 6) { throw 'Incomplete EraPendulum discovery' }
             }
@@ -577,7 +585,7 @@ function Invoke-EditorStep([string]$Step) {
             }
             $result.test = $testName
             if ($QuestionCommands -or $SocialReactionP1 -or $SocialReactionP2 -or $SocialReactionP3) { $result.test = $expected }
-            if ($DuelLoading) { $result.test = $expected }
+            if ($DuelLoading -or $CardArtCache) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
             if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration -or $MatEvents) { $result.test = $expected }
         } else {

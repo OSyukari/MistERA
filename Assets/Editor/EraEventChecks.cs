@@ -6908,4 +6908,108 @@ public class EraEventChecks
         }
         Assert.IsEmpty(errors, string.Join("\n", errors));
     }
+
+    [Test]
+    public void EraDuelEventLinesResolveTargetPlaceholders()
+    {
+        var bareToken = new System.Text.RegularExpressions.Regex(@"\$([a-zA-Z0-9_]+)\$");
+        var dottedToken = new System.Text.RegularExpressions.Regex(@"\$([a-zA-Z0-9_]+)\.([a-zA-Z0-9_]+)\$");
+        var validProps = new HashSet<string> { "firstname", "name", "refID", "room_name", "nameCount" };
+        var errors = new List<string>();
+        string dir = EraDuelEventsDir();
+        int checkedPacks = 0;
+
+        foreach (string evPath in Directory.GetFiles(dir, "*_Events.json"))
+        {
+            string locPath = evPath.Substring(0, evPath.Length - "_Events.json".Length) + "_Events_loc.json";
+            if (!File.Exists(locPath)) continue;
+            checkedPacks++;
+            var evDoc = JObject.Parse(File.ReadAllText(evPath));
+            var locEntries = JObject.Parse(File.ReadAllText(locPath))["Dictionary"]?["Entries"];
+            if (locEntries == null) continue;
+
+            foreach (var ev in evDoc["Events"]["list"])
+            {
+                string id = (string)ev["ID"];
+                var refKeys = new HashSet<string>(
+                    ev.SelectTokens("TargetValidators[*].refKeys[*]").Values<string>());
+                var lineKeys = new HashSet<string>();
+                foreach (var node in ev["events"])
+                {
+                    string lineKey = (string)node["line"];
+                    if (!string.IsNullOrEmpty(lineKey)) lineKeys.Add(lineKey);
+                    foreach (var seg in node.SelectTokens("options[*].apSegmentLines[*]").Values<string>())
+                        if (!string.IsNullOrEmpty(seg)) lineKeys.Add(seg);
+                }
+
+                foreach (string lineKey in lineKeys)
+                {
+                    foreach (string lang in new[] { "zh-cn", "en-us" })
+                    {
+                        string text = (string)locEntries[lang]?[lineKey];
+                        if (string.IsNullOrEmpty(text)) continue;
+
+                        foreach (System.Text.RegularExpressions.Match m in bareToken.Matches(text))
+                        {
+                            string tok = m.Groups[1].Value;
+                            if (refKeys.Contains(tok))
+                                errors.Add($"{id} ({lang} {lineKey}): bare placeholder ${tok}$ matches TargetValidator refKey; use ${tok}.firstname$ or ${tok}.name$");
+                        }
+
+                        foreach (System.Text.RegularExpressions.Match m in dottedToken.Matches(text))
+                        {
+                            string refKey = m.Groups[1].Value;
+                            string prop = m.Groups[2].Value;
+                            if (refKey != "self" && !refKeys.Contains(refKey))
+                                errors.Add($"{id} ({lang} {lineKey}): placeholder ${refKey}.{prop}$ references unknown refKey (bound: {string.Join(", ", refKeys)})");
+                            if (!validProps.Contains(prop))
+                                errors.Add($"{id} ({lang} {lineKey}): placeholder ${refKey}.{prop}$ uses unknown property '{prop}'");
+                        }
+                    }
+                }
+            }
+        }
+
+        Assert.Greater(checkedPacks, 0, "Expected EraDuel_nsfw packs to be scanned.");
+        Assert.IsEmpty(errors, string.Join("\n", errors));
+
+        // Runtime verification that ParseEventEntry resolves both alphabetic and digit-suffixed refKeys.
+        var host = new GameObject("PlaceholderCheckHost");
+        host.SetActive(false);
+        var prevTime = scr_System_Time.current;
+        var owner = ScriptableObject.CreateInstance<Character_Trainable>();
+        var idol = ScriptableObject.CreateInstance<Character_Trainable>();
+        var actress1 = ScriptableObject.CreateInstance<Character_Trainable>();
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.Static | BindingFlags.NonPublic);
+        var oldCache = cache.GetValue(null);
+        try
+        {
+            scr_System_Time.current = host.AddComponent<scr_System_Time>();
+            owner.FirstName = "Producer";
+            idol.FirstName = "Cutia";
+            actress1.FirstName = "Madonna";
+            cache.SetValue(null, new Dictionary<string, string>
+            {
+                ["Producer"] = "Producer",
+                ["Cutia"] = "Cutia",
+                ["Madonna"] = "Madonna",
+                ["test_sc_line"] = "$owner.firstname$ meets $idol.firstname$ and $actress1.firstname$"
+            });
+            var ev = new EventInstance(null, "", "", immediateInit: false);
+            ev.Targets["owner"] = new List<Character_Trainable> { owner };
+            ev.Targets["idol"] = new List<Character_Trainable> { idol };
+            ev.Targets["actress1"] = new List<Character_Trainable> { actress1 };
+            string parsed = UtilityEX.ParseEventEntry(ev, "test_sc_line");
+            Assert.AreEqual("Producer meets Cutia and Madonna", parsed);
+        }
+        finally
+        {
+            cache.SetValue(null, oldCache);
+            scr_System_Time.current = prevTime;
+            UnityEngine.Object.DestroyImmediate(owner);
+            UnityEngine.Object.DestroyImmediate(idol);
+            UnityEngine.Object.DestroyImmediate(actress1);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
 }

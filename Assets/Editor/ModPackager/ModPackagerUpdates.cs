@@ -39,6 +39,49 @@ public static partial class ModPackager
             throw new InvalidDataException($"Unsafe update path: {path}");
     }
 
+    static bool StampVersion(ModPackageSource src, ModBuild build)
+    {
+        string path = Path.Combine(ModsRoot, src.source, AboutFolder, AboutFile);
+        string version = DateTime.Now.ToString("yyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+        string text;
+        Encoding encoding;
+        using (var reader = new StreamReader(path, new UTF8Encoding(false, true), true))
+        {
+            text = reader.ReadToEnd();
+            encoding = reader.CurrentEncoding;
+        }
+        string original = text;
+        var about = JObject.Parse(text);
+        var property = about.Property("version");
+        if (property?.Value.Type == JTokenType.String && (string)property.Value == version) return false;
+
+        // Patch only the top-level value. About files also contain hand-formatted dictionaries.
+        string quoted = JsonConvert.ToString(version);
+        if (property == null)
+            text = text.Insert(text.IndexOf('{') + 1, "\"version\": " + quoted + ",");
+        else
+        {
+            var location = (IJsonLineInfo)property;
+            int offset = 0;
+            for (int line = 1; line < location.LineNumber; line++)
+                offset = text.IndexOf('\n', offset) + 1;
+            offset += location.LinePosition;
+            var value = new Regex("\\G\\s*(\"(?:[^\"\\\\]|\\\\.)*\"|[^,}\\s]+)").Match(text, offset).Groups[1];
+            if (!value.Success) throw new InvalidDataException($"Cannot locate version in {path}");
+            text = text.Remove(value.Index, value.Length).Insert(value.Index, quoted);
+        }
+        about["version"] = version;
+        if (!JToken.DeepEquals(about, JObject.Parse(text))) throw new InvalidDataException($"Cannot safely update version in {path}");
+        build.stampedPath = path;
+        build.stampedText = text;
+        if (File.ReadAllText(path) != original) throw new IOException($"Source changed while stamping {path}");
+        WriteAtomic(path, text, build, encoding);
+        // Hold the stamped file stable while 7z and the catalog read it.
+        build.stampedSource = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        if (File.ReadAllText(path) != text) throw new IOException($"Source changed while stamping {path}");
+        return true;
+    }
+
     static ModPackage ReadUpdateMetadata(ModPackageSource src)
     {
         string aboutRoot = src.kind == ModPackageKind.Mod ? src.source : $"{AssetPacksFolder}/{src.group}";
@@ -129,26 +172,33 @@ public static partial class ModPackager
         catch { return false; }
     }
 
-    static void SaveUpdateCatalog(ModCatalog catalog)
+    static void SaveUpdateCatalog(ModCatalog catalog, ModBuild build = null)
     {
         catalog.packages.Sort((a, b) => string.CompareOrdinal(a.id, b.id));
-        WriteAtomic(UpdateCatalogPath, JsonConvert.SerializeObject(catalog, Formatting.Indented));
-        SaveCatalogText(catalog);
+        WriteAtomic(UpdateCatalogPath, JsonConvert.SerializeObject(catalog, Formatting.Indented), build);
+        SaveCatalogText(catalog, build);
     }
 
-    static void WriteAtomic(string path, string text)
+    static void WriteAtomic(string path, string text, ModBuild build = null, Encoding encoding = null)
     {
-        string temporary = path + ".tmp";
-        File.WriteAllText(temporary, text, new UTF8Encoding(false));
-        if (File.Exists(path)) File.Replace(temporary, path, null);
-        else File.Move(temporary, path);
+        string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            File.WriteAllText(temporary, text, encoding ?? new UTF8Encoding(false));
+            if (build != null) build.Install(temporary, path);
+            else if (File.Exists(path)) File.Replace(temporary, path, null);
+            else File.Move(temporary, path);
+        }
+        finally { if (File.Exists(temporary)) File.Delete(temporary); }
     }
 
     /// <summary>Writes catalog-text.json: every catalog package's About name/description looked up in its About
     /// Dictionary, per language. Read from the About files on disk, so it also refreshes packages that were not rebuilt;
     /// a package whose About is gone keeps its previous text. Keys without a dictionary entry are left out (the game
     /// then shows the catalog's raw name).</summary>
-    public static void SaveCatalogText(ModCatalog catalog)
+    public static void SaveCatalogText(ModCatalog catalog) => SaveCatalogText(catalog, null);
+
+    static void SaveCatalogText(ModCatalog catalog, ModBuild build)
     {
         ModCatalogText previous = null;
         if (File.Exists(UpdateCatalogTextPath))
@@ -179,7 +229,7 @@ public static partial class ModPackager
             if (entry.name.Count > 0 || entry.description.Count > 0 || entry.updateNote.Count > 0) text.packages[package.id] = entry;
         }
         UpdateValidation.ValidateCatalogText(text);
-        WriteAtomic(UpdateCatalogTextPath, JsonConvert.SerializeObject(text, Formatting.Indented));
+        WriteAtomic(UpdateCatalogTextPath, JsonConvert.SerializeObject(text, Formatting.Indented), build);
     }
 
     /// <summary>Rebuilds catalog-text.json for the current catalog without building any package.</summary>
@@ -203,7 +253,7 @@ public static partial class ModPackager
     }
 
     /// <summary>Points the package's catalog entry at the 7z BuildArchive just made (same file as the manual download).</summary>
-    static void UpdateCatalog(ModPackageSource src, ModPackageManifest manifest)
+    static void UpdateCatalog(ModPackageSource src, ModPackageManifest manifest, ModBuild build)
     {
         var catalog = LoadUpdateCatalog();
         var stale = new List<string>();
@@ -226,7 +276,9 @@ public static partial class ModPackager
             }
         }
         UpdateValidation.ValidateCatalog(catalog);
-        SaveUpdateCatalog(catalog);
+        if (build != null && SourceFingerprint(src) != src.sourceFingerprint)
+            throw new IOException("Source changed while preparing catalog; refresh and rebuild");
+        SaveUpdateCatalog(catalog, build);
         DeleteStaleAssets(stale, catalog, manifest);
     }
 

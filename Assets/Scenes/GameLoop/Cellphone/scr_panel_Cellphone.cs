@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// - Phone frame, home wallpaper, and per-app background drawing
 /// - Status bar (clock + current app header)
 /// - Navigation buttons wired by optionID: 100 = Home, 101 = Back
-/// - Home screen populated via prefab_AppIcon (scr_phone_appicon: click on selfRect + icon + appname)
+/// - Scene-authored home tiles with localized labels and click handlers
 /// - Contacts screen listing the player's remote contacts (Character_Relationship.hasRemoteContact) via RemoteCommunicationUtility.GetContacts,
 ///   using a single scr_SelectableText button prefab (reusing parent canvas prefab_text_linkbutton).
 /// </summary>
@@ -44,8 +44,6 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     public scr_HoverableText empty_Contacts;
 
     [Header("Prefabs")]
-    /// <summary>App icon tile prefab (handles click on selfRect + icon Image + appname scr_HoverableText).</summary>
-    public scr_phone_appicon prefab_AppIcon;
     /// <summary>Single button prefab for each contact row (assign parent canvas prefab_text_linkbutton).</summary>
     public scr_SelectableText prefab_ContactButton;
 
@@ -54,28 +52,19 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     [UnityEngine.Serialization.FormerlySerializedAs("practiceDuelCanvas")]
     [SerializeField] private RectTransform duelSetupCanvas;
 
-    [Header("App Icons (Optional)")]
-    public Sprite icon_Contacts;
-    public Sprite icon_DeckEdit;
-    public Sprite icon_PracticeDuels;
-    public Sprite icon_OnlineDuels;
-
-    public class PhoneAppDef
-    {
-        public string id;
-        public string labelKey;
-        public string tooltipKey;
-        public Sprite icon;
-        public Action onOpen;
-    }
+    [Header("Home apps")]
+    public RectTransform standardApps;
+    public scr_phone_appicon appContacts;
+    public scr_phone_appicon appCalendar;
+    public RectTransform duelApps;
+    public scr_phone_appicon appOnlineDuels;
+    public scr_phone_appicon appDeckEditor;
+    public scr_phone_appicon appPracticeDuels;
 
     private PhoneScreen currentScreen = PhoneScreen.Home;
     private readonly Stack<PhoneScreen> navStack = new Stack<PhoneScreen>();
-    private readonly List<PhoneAppDef> registeredApps = new List<PhoneAppDef>();
-    private readonly List<scr_phone_appicon> homeTiles = new List<scr_phone_appicon>();
     private readonly List<scr_SelectableText> contactButtons = new List<scr_SelectableText>();
     private readonly List<GameObject> contactObjects = new List<GameObject>();
-    private bool homeBuilt = false;
 
     public bool IsOnHomeScreen => currentScreen == PhoneScreen.Home;
     public bool HasPreviousScreen => navStack.Count > 0 || currentScreen != PhoneScreen.Home;
@@ -112,60 +101,37 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
             }
         }
 
-        RegisterDefaultApps();
-        BuildHomeApps();
+        BindApp(appContacts, "phone_app_contacts", () => OpenScreen(PhoneScreen.Contacts));
+        BindApp(appCalendar, "phone_app_calendar", () => OpenScreen(PhoneScreen.Calendar));
+        BindApp(appOnlineDuels, "phone_app_duel",
+            () => OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = false }));
+        BindApp(appDeckEditor, "phone_app_builder",
+            () => scr_Menu_DeckBuilder.OpenBuilder(this, deckBuilderCanvas.GetComponent<scr_Menu_DeckBuilder>()));
+        BindApp(appPracticeDuels, "phone_app_practice",
+            () => OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = true }));
+        RefreshHomeApps(MistEra.Duels.DuelCatalog.Available);
         ApplyScreenState();
     }
 
-    /// <summary>
-    /// Registers built-in cellphone apps shown on the Home screen.
-    /// Add new apps here as future cellphone features are implemented.
-    /// </summary>
-    protected virtual void RegisterDefaultApps()
+    static void BindApp(scr_phone_appicon tile, string labelKey, System.Action launch)
     {
-        if (registeredApps.Count > 0) return;
-
-        registeredApps.Add(new PhoneAppDef
-        {
-            id = "contacts",
-            labelKey = "phone_app_contacts",
-            tooltipKey = "phone_app_contacts_tooltip",
-            icon = icon_Contacts,
-            onOpen = () => OpenScreen(PhoneScreen.Contacts)
-        });
-        registeredApps.Add(new PhoneAppDef
-        {
-            id = "calendar",
-            labelKey = "phone_app_calendar",
-            tooltipKey = "phone_app_calendar_tooltip",
-            icon = icon_Contacts,
-            onOpen = () => OpenScreen(PhoneScreen.Calendar)
-        });
-        RegisterDuelApps();
+        string tooltipKey = labelKey + "_tooltip";
+        tile.appname.SetText(LocalizeDictionary.QueryThenParse(labelKey));
+        tile.SetBadge(0);
+        tile.Bind(launch, tooltipProvider: () => LocalizeDictionary.QueryThenParse(tooltipKey));
     }
 
-    // The duel apps open the duel canvases. Each canvas owns its control script and session handling.
-    private void RegisterDuelApps()
+    void RefreshHomeApps(bool duelsAvailable)
     {
-        if (!MistEra.Duels.DuelCatalog.Available) return;
-        registeredApps.Add(new PhoneAppDef
-        {
-            id = "duel", labelKey = "phone_app_duel", tooltipKey = "phone_app_duel_tooltip",
-            icon = icon_OnlineDuels,
-            onOpen = () => OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = false })
-        });
-        registeredApps.Add(new PhoneAppDef
-        {
-            id = "builder", labelKey = "phone_app_builder", tooltipKey = "phone_app_builder_tooltip",
-            icon = icon_DeckEdit,
-            onOpen = () => scr_Menu_DuelCanvas.OpenBuilder(this, deckBuilderCanvas.GetComponent<scr_Menu_DeckBuilder>())
-        });
-        registeredApps.Add(new PhoneAppDef
-        {
-            id = "practice", labelKey = "phone_app_practice", tooltipKey = "phone_app_practice_tooltip",
-            icon = icon_PracticeDuels,
-            onOpen = () => OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = true })
-        });
+        content_HomeApps.gameObject.SetActive(true);
+        standardApps.gameObject.SetActive(true);
+        duelApps.gameObject.SetActive(duelsAvailable);
+        appContacts.Refresh();
+        appCalendar.Refresh();
+        if (!duelsAvailable) return;
+        appOnlineDuels.Refresh();
+        appDeckEditor.Refresh();
+        appPracticeDuels.Refresh();
     }
 
     private void OpenDuel(scr_Menu_DuelCanvas.DuelSetupConfig config) =>
@@ -210,8 +176,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
         RefreshStatusBar();
 
-        if (!homeBuilt) BuildHomeApps();
-        for (int i = 0; i < homeTiles.Count; i++) homeTiles[i]?.Refresh();
+        RefreshHomeApps(MistEra.Duels.DuelCatalog.Available);
         if (currentScreen == PhoneScreen.Contacts) RebuildContacts();
         else if (currentScreen == PhoneScreen.Calendar) RebuildCalendar();
 
@@ -281,33 +246,6 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         if (statusTimeText == null || scr_System_Time.current == null) return;
         DateTime now = scr_System_Time.current.getCurrentTime();
         statusTimeText.text = now.Hour.ToString("D2") + ":" + now.Minute.ToString("D2");
-    }
-
-    void BuildHomeApps()
-    {
-        for (int i = 0; i < homeTiles.Count; i++)
-        {
-            if (homeTiles[i] != null) Destroy(homeTiles[i].gameObject);
-        }
-        homeTiles.Clear();
-        homeBuilt = true;
-
-        if (content_HomeApps == null || prefab_AppIcon == null) return;
-
-        for (int i = 0; i < registeredApps.Count; i++)
-        {
-            var app = registeredApps[i];
-            var tile = Instantiate(prefab_AppIcon);
-            tile.transform.SetParent(content_HomeApps, false);
-            tile.SetDisplay(app.icon, LocalizeDictionary.QueryThenParse(app.labelKey));
-            tile.SetBadge(0);
-            tile.Bind(
-                onClickAction: () => app.onOpen?.Invoke(),
-                isValidCheck: null,
-                tooltipProvider: () => string.IsNullOrEmpty(app.tooltipKey) ? "" : LocalizeDictionary.QueryThenParse(app.tooltipKey)
-            );
-            homeTiles.Add(tile);
-        }
     }
 
     void RebuildContacts()
@@ -650,11 +588,6 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
     protected override void OnDestroy()
     {
-        for (int i = 0; i < homeTiles.Count; i++)
-        {
-            if (homeTiles[i] != null) Destroy(homeTiles[i].gameObject);
-        }
-        homeTiles.Clear();
         ClearDynamicList(contactButtons, contactObjects);
         base.OnDestroy();
     }
@@ -702,28 +635,6 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         public void OnClickButton()
         {
             parent.GoBack();
-        }
-    }
-
-    class Button_LaunchApp : ButtonValidator, I_ButtonClickable
-    {
-        PhoneAppDef app;
-
-        public Button_LaunchApp(scr_panel_Cellphone parent, PhoneAppDef app) : base(parent)
-        {
-            this.app = app;
-        }
-
-        public override bool IsButtonValid()
-        {
-            tooltip = string.IsNullOrEmpty(app.tooltipKey) ? "" : LocalizeDictionary.QueryThenParse(app.tooltipKey);
-            state = ButtonValidator_States.Valid;
-            return true;
-        }
-
-        public void OnClickButton()
-        {
-            app.onOpen?.Invoke();
         }
     }
 

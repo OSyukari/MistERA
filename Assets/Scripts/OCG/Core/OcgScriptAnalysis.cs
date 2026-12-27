@@ -15,6 +15,9 @@ namespace MistEra.Duels.Ocg
             public bool Partial;
             public int OperationLine;
             public uint Description, CountCode, TargetLine, CostLine, ConditionLine;
+            internal List<(uint code, uint index, string[] operations)> Options;
+            internal int OperationsBeforeChoice;
+            internal List<List<uint>> OptionOrders;
         }
 
         // OcgLibrary owns immutable arrays and replaces them when reloading scripts.
@@ -26,6 +29,61 @@ namespace MistEra.Duels.Ocg
 
         public static OcgScriptAnalysis Analyze(byte[] script) =>
             script == null || script.Length == 0 || script.Length > 1024 * 1024 ? Empty : Cache.GetValue(script, Parse);
+
+        // Match the whole prompt to one declaration before numbering any row.
+        // The string slot, Lua return value and printed position can all differ.
+        public int[] OptionNumbers(uint code, List<uint> values, int operationLine = 0)
+        {
+            if (code == 0 || values.Count == 0 || values.Count > 16) return null;
+            int[] result = null;
+            foreach (var effect in effects)
+            {
+                if (effect.OptionOrders == null || operationLine > 0 && effect.OperationLine != operationLine) continue;
+                foreach (var order in effect.OptionOrders)
+                {
+                    var candidate = new int[values.Count];
+                    bool matches = true;
+                    for (int i = 0; i < values.Count; i++)
+                    {
+                        uint value = values[i];
+                        if (value >> 4 != code) return null;
+                        candidate[i] = 1 + order.IndexOf(order[0] < 16 ? value & 15 : value);
+                        if (candidate[i] <= (i == 0 ? 0 : candidate[i - 1])) { matches = false; break; }
+                    }
+                    if (!matches) continue;
+                    if (result != null)
+                        for (int i = 0; i < values.Count; i++)
+                            if (result[i] != candidate[i]) return null;
+                    result = candidate;
+                }
+            }
+            return result;
+        }
+
+        // Resolve by the script's string ID. The displayed position changes when
+        // disabled choices are omitted. A zero owner here means GetID()'s "id".
+        public Summary FindOption(uint code, uint description, out string[] operations, int operationLine = 0)
+        {
+            operations = null;
+            if (code == 0 || description >> 4 != code) return null;
+            Summary match = null;
+            foreach (var effect in effects)
+            {
+                if (effect.Options == null || operationLine > 0 && effect.OperationLine != operationLine) continue;
+                foreach (var option in effect.Options)
+                {
+                    if ((option.code != 0 && option.code != code) || option.index != (description & 15)) continue;
+                    if (match != null || option.operations == null || option.operations.Length == 0)
+                    {
+                        operations = null;
+                        return null;
+                    }
+                    match = effect;
+                    operations = option.operations;
+                }
+            }
+            return match;
+        }
 
         static OcgScriptAnalysis Parse(byte[] bytes)
         {
@@ -295,7 +353,7 @@ namespace MistEra.Duels.Ocg
                 var unknown = new List<string>();
                 summary.Conditions = Extract(binding.Condition, Part.Condition, summary, unknown);
                 summary.Costs = Extract(binding.Cost, Part.Cost, summary, unknown);
-                summary.Targets = Extract(binding.Target, Part.Target, summary, unknown);
+                summary.Targets = Extract(binding.Target, Part.Target, summary, unknown, operation: binding.Operation);
                 summary.Operations = Extract(binding.Operation, Part.Operation, summary, unknown);
                 summary.Unknown = unknown.ToArray();
                 summary.Partial |= unknown.Count > 0 || summary.Operations.Length == 0 || budget <= 0;
@@ -304,12 +362,305 @@ namespace MistEra.Duels.Ocg
 
             enum Part { Condition, Cost, Target, Operation }
 
+            bool StringId(int cursor, out uint code, out uint index)
+            {
+                code = index = 0;
+                if (At(cursor) != "aux" || At(cursor + 1) != "." || At(cursor + 2) != "Stringid" ||
+                    At(cursor + 3) != "(" || At(cursor + 5) != "," || At(cursor + 7) != ")") return false;
+                string owner = At(cursor + 4);
+                code = Number(owner);
+                return (owner == "id" || code != 0) && uint.TryParse(At(cursor + 6), out index) && index < 16;
+            }
+
+            static void RecordOrder(Summary summary, List<uint> order)
+            {
+                if (order.Count < 2 || order.Count > 16) return;
+                for (int i = 1; i < order.Count; i++)
+                    if (order[i] >> 4 != order[0] >> 4 || order.IndexOf(order[i]) != i) return;
+                (summary.OptionOrders ??= new List<List<uint>>()).Add(order);
+            }
+
+            // Pair each conditional append with its parallel return value. An
+            // offset table can use zero-based keys, Lua array appends cannot.
+            bool PackedChoices(int function, int call, string list, Summary summary,
+                Dictionary<int, (uint code, uint index)> choices, out string map, out bool zeroBased)
+            {
+                map = null;
+                zeroBased = false;
+                var order = new List<uint>();
+                string offset = null;
+                bool declared = false, mapped = true, last = false;
+                for (int i = function + 1; i < call && --budget > 0; i++)
+                {
+                    if (map != null && At(i) == map && i != call - 2) mapped = false;
+                    if (At(i) != list || At(i - 1) == "#") continue;
+                    if (!declared)
+                    {
+                        if (At(i - 1) != "local") return false;
+                        int assignment = i + 1;
+                        while (assignment < call && At(assignment) == ",") assignment += 2;
+                        if (At(assignment) != "=" || At(assignment + 1) != "{" || At(assignment + 2) != "}") return false;
+                        declared = true;
+                        continue;
+                    }
+                    if (last || At(i + 1) != "[") return false;
+                    int close = end[i + 1];
+                    bool append = At(i + 2) == "#";
+                    if (append && (At(i + 3) != list || At(i + 4) != "+" || At(i + 5) != "1" || close != i + 6)) return false;
+                    if (!append && (close != i + 3 || !Ident(At(i + 2)[0]))) return false;
+                    offset ??= At(i + 2);
+                    if (offset != At(i + 2) || At(close + 1) != "=" ||
+                        !StringId(close + 2, out uint code, out uint index)) return false;
+                    order.Add((code << 4) | index);
+                    int j = close + 10;
+                    if (At(j) == ";") j++;
+                    if (At(j + 1) == "[" && At(j) != list)
+                    {
+                        int keyEnd = end[j + 1];
+                        bool zero = !append && keyEnd == j + 5 && At(j + 3) == "-" && At(j + 4) == "1";
+                        if (map == null) { map = At(j); zeroBased = zero; }
+                        if (map != At(j) || zero != zeroBased || At(j + 2) != offset ||
+                            (append ? keyEnd != j + 6 || At(j + 3) != map || At(j + 4) != "+" || At(j + 5) != "1"
+                                    : !zero && keyEnd != j + 3) ||
+                            At(keyEnd + 1) != "=" || !int.TryParse(At(keyEnd + 2), out int value) ||
+                            choices.ContainsKey(value)) return false;
+                        choices.Add(value, (code, index));
+                        j = keyEnd + 3;
+                        if (At(j) == ";") j++;
+                    }
+                    else mapped = false;
+                    if (!append)
+                    {
+                        if (At(j) == offset && At(j + 1) == "=" && At(j + 2) == offset &&
+                            At(j + 3) == "+" && At(j + 4) == "1") j += 5;
+                        else last = true;
+                    }
+                    if (At(j) != "end" && At(j) != "local" && At(j) != "if" && At(j) != ";") return false;
+                    i = j - 1;
+                }
+                if (budget <= 0 || order.Count < 2) return false;
+                RecordOrder(summary, order);
+                return mapped && map != null && choices.Count == order.Count;
+            }
+
+            // Auxiliary.SelectFromOptions returns the original one-based table
+            // position (or its explicit third field). Duel.SelectOption is zero-based.
+            void ReadOptions(int call, bool helper, int function, int operation, Summary summary)
+            {
+                bool wrapped = At(call - 1) == "[";
+                int assignment = call - (wrapped ? 3 : 1);
+                string variable = At(assignment - 1);
+                if (At(assignment) != "=" || variable.Length == 0 || !Ident(variable[0])) return;
+                int open = call + 3, close = end[open];
+                int cursor = open + 1;
+                while (cursor < close && At(cursor) != ",") cursor = end[cursor] + 1;
+                var choices = new Dictionary<int, (uint code, uint index)>();
+                if (!helper && cursor + 7 == close && At(cursor + 1) == "table" && At(cursor + 2) == "." &&
+                    At(cursor + 3) == "unpack" && At(cursor + 4) == "(" && At(cursor + 6) == ")")
+                {
+                    if (!PackedChoices(function, call, At(cursor + 5), summary, choices, out string map, out bool zero)) return;
+                    cursor = close + 1;
+                    bool shifted = At(cursor) == "+" && At(cursor + 1) == "1";
+                    if (shifted) cursor += 2;
+                    if (wrapped)
+                    {
+                        if (At(call - 2) != map || zero == shifted || At(cursor++) != "]") return;
+                    }
+                    else if (At(cursor) == "local" && At(cursor + 2) == "=" && At(cursor + 3) == map &&
+                        At(cursor + 4) == "[" && At(cursor + 5) == variable)
+                    {
+                        variable = At(cursor + 1);
+                        cursor += 6;
+                        if (!shifted && At(cursor) == "+" && At(cursor + 1) == "1") { shifted = true; cursor += 2; }
+                        if (zero == shifted || At(cursor++) != "]") return;
+                    }
+                    else
+                    {
+                        if (zero == shifted) return;
+                        variable = map + "[" + variable + "]";
+                    }
+                    ReadBranches(function, operation, cursor, variable, choices, summary);
+                    return;
+                }
+                if (wrapped) return;
+                var order = new List<uint>();
+                while (cursor < close && --budget > 0)
+                {
+                    if (At(cursor++) != ",") return;
+                    int value = choices.Count;
+                    int table = cursor;
+                    if (helper)
+                    {
+                        if (At(cursor++) != "{") return;
+                        while (cursor < end[table] && At(cursor) != ",") cursor = end[cursor] + 1;
+                        if (At(cursor++) != ",") return;
+                        value++;
+                    }
+                    if (!StringId(cursor, out uint code, out uint index)) return;
+                    order.Add((code << 4) | index);
+                    cursor += 8;
+                    if (helper)
+                    {
+                        if (At(cursor) == ",")
+                        {
+                            cursor++;
+                            if (cursor < end[table] && !int.TryParse(At(cursor++), out value)) return;
+                        }
+                        if (cursor++ != end[table]) return;
+                    }
+                    if (choices.ContainsKey(value)) return;
+                    choices.Add(value, (code, index));
+                }
+                if (choices.Count < 2 || cursor != close) return;
+                // A scaled return (e.g. [A,C] * 2 in a sibling elseif)
+                // is a remapped subset, not an independent printed order.
+                if (!helper && At(close + 1) == "*" && int.TryParse(At(close + 2), out int scale) && scale > 1)
+                    return;
+                RecordOrder(summary, order);
+                cursor++;
+                ReadBranches(function, operation, cursor, variable, choices, summary);
+            }
+
+            // Only skip alternate arms of the exact enclosing if. Their default
+            // assignments are never executed on the path that opened the menu.
+            int AfterSelection(int function, int cursor)
+            {
+                if (At(cursor) == ";") cursor++;
+                if (At(cursor) != "elseif" && At(cursor) != "else" && At(cursor) != "end") return cursor;
+                for (int i = cursor - 1; i > function && --budget > 0; i--)
+                {
+                    if (end[i] < cursor) continue;
+                    if (At(i) != "if") return cursor;
+                    return end[i] + 1;
+                }
+                return cursor;
+            }
+
+            bool ReadSelector(ref int cursor, string selector)
+            {
+                int size = selector == "e:GetLabel()" ? 5 : selector.Contains("[") ? 4 : 1;
+                if (cursor + size > tokens.Count) return false;
+                if (size == 1 ? At(cursor) != selector : string.Concat(tokens.GetRange(cursor, size)) != selector) return false;
+                cursor += size;
+                return true;
+            }
+
+            void ReadBranches(int function, int operation, int cursor, string variable,
+                Dictionary<int, (uint code, uint index)> choices, Summary summary)
+            {
+                cursor = AfterSelection(function, cursor);
+                if (operation != 0)
+                {
+                    if (operation < 0 || At(cursor) != "e" || At(cursor + 1) != ":" ||
+                        At(cursor + 2) != "SetLabel" || At(cursor + 3) != "(") return;
+                    cursor += 4;
+                    if (!ReadSelector(ref cursor, variable) || At(cursor++) != ")") return;
+                    for (int i = cursor; i < end[function] && --budget > 0; i++)
+                        if (At(i) == "SetLabel" && At(i - 2) == "e") return;
+                    function = operation;
+                    cursor = function + 1;
+                    while (cursor < end[function] && At(cursor) != "(") cursor++;
+                    cursor = end[cursor] + 1;
+                    variable = "e:GetLabel()";
+                    // Allow setup locals before the label is read, including a
+                    // direct comparison in the first if instead of a local copy.
+                    while (cursor < end[function] && At(cursor) == "local" && --budget > 0)
+                    {
+                        if (At(cursor + 2) != "=") return;
+                        int rhs = cursor + 3;
+                        if (ReadSelector(ref rhs, variable))
+                        {
+                            variable = At(cursor + 1);
+                            cursor = rhs;
+                            break;
+                        }
+                        int line = lines[cursor];
+                        while (cursor < end[function] && lines[cursor] == line && --budget > 0)
+                        {
+                            if (At(cursor) == "SetLabel" || At(cursor) == "function" || At(cursor) == "if") return;
+                            cursor++;
+                        }
+                    }
+                }
+                if (At(cursor) != "if" && At(cursor) != "local" && At(cursor) != ";") return;
+                while (cursor < end[function] && --budget > 0 && At(cursor) != "if")
+                {
+                    if (At(cursor) == variable || At(cursor) == "function" || At(cursor) == "SetLabel") return;
+                    cursor++;
+                }
+                if (cursor >= end[function] || At(cursor) != "if") return;
+                int stop = end[cursor];
+                var branches = new List<(uint, uint, string[])>();
+                var selected = new List<int>();
+                while (cursor < stop && --budget > 0)
+                {
+                    selected.Clear();
+                    if (At(cursor) == "else")
+                    {
+                        if (choices.Count != 1) return;
+                        selected.AddRange(choices.Keys);
+                        cursor++;
+                    }
+                    else
+                    {
+                        do
+                        {
+                            cursor++;
+                            if (!ReadSelector(ref cursor, variable) || At(cursor++) != "==" ||
+                                !int.TryParse(At(cursor++), out int value) || !choices.ContainsKey(value)) return;
+                            selected.Add(value);
+                        } while (At(cursor) == "or" && --budget > 0);
+                        if (At(cursor++) != "then") return;
+                    }
+                    int first = cursor;
+                    while (cursor < stop && --budget > 0 && At(cursor) != "else" && At(cursor) != "elseif")
+                        cursor = end[cursor] + 1;
+                    var operations = Extract(function, Part.Operation, new Summary(), new List<string>(),
+                        first: first, limit: cursor, depth: 1);
+                    if (budget <= 0) return;
+                    foreach (int value in selected)
+                    {
+                        if (!choices.TryGetValue(value, out var choice)) return;
+                        choices.Remove(value);
+                        branches.Add((choice.code, choice.index, operations));
+                    }
+                }
+                if (budget <= 0 || choices.Count != 0) return;
+                if (summary.Options == null) summary.Options = branches;
+                else summary.Options.AddRange(branches);
+            }
+
             static void Add(List<string> list, string value)
             {
                 if (!list.Contains(value)) list.Add(value);
             }
 
-            string[] Extract(int function, Part part, Summary summary, List<string> unknown)
+            static string SourceZone(string own, string other)
+            {
+                if (own != "0" && other != "0" && own != other) return null;
+                switch (own == "0" ? other : own)
+                {
+                    case "LOCATION_MZONE": case "LOCATION_SZONE": case "LOCATION_ONFIELD": return "field";
+                    case "LOCATION_HAND": return "hand";
+                    case "LOCATION_GRAVE": return "gy";
+                    case "LOCATION_EXTRA": return "extra";
+                    case "LOCATION_DECK": return "deck";
+                    case "LOCATION_PZONE": return "pendulum";
+                    case "LOCATION_REMOVED": return "removed";
+                    default: return null;
+                }
+            }
+
+            static string ZoneAction(string action, string source)
+            {
+                if (source == null || source == "self" || uint.TryParse(source, out _)) return action;
+                if (action == "banish" && source == "removed") return action;
+                if (action == "summon" && source == "field") return action;
+                return action + "_" + source;
+            }
+
+            string[] Extract(int function, Part part, Summary summary, List<string> unknown,
+                int operation = 0, int first = 0, int limit = 0, int depth = 0)
             {
                 if (function <= 0)
                 {
@@ -336,7 +687,8 @@ namespace MistEra.Duels.Ocg
                     return Array.Empty<string>();
                 }
 
-                for (int i = body; i < end[function] && --budget > 0; i++)
+                if (limit == 0) limit = end[function];
+                for (int i = first == 0 ? body : first; i < limit && --budget > 0; i++)
                 {
                     string name = At(i);
                     if (name == "function") { summary.Partial = true; i = end[i]; continue; }
@@ -357,10 +709,23 @@ namespace MistEra.Duels.Ocg
                             if (updates.TryGetValue(At(i + 2), out var u)) updates[name] = u;
                             if (values.TryGetValue(At(i + 2), out var v)) values[name] = v;
                         }
-                        if (At(i + 2) == "Duel" && At(i + 4) == "SelectMatchingCard" && At(i + 5) == "(")
+                        if (At(i + 2) == "Duel" && (At(i + 4) == "SelectMatchingCard" || At(i + 4) == "GetMatchingGroup" ||
+                            At(i + 4) == "GetFieldGroup") && At(i + 5) == "(")
                         {
                             var select = Args(i + 5);
-                            if (Arg(select, 3) == "LOCATION_DECK" && Arg(select, 4) == "0") locals[name] = "deck";
+                            int zone = At(i + 4) == "SelectMatchingCard" ? 3 : At(i + 4) == "GetFieldGroup" ? 1 : 2;
+                            string source = SourceZone(Arg(select, zone), Arg(select, zone + 1));
+                            if (depth > 0 && source != null) locals[name] = source;
+                            else if (Arg(select, zone) == "LOCATION_DECK" && Arg(select, zone + 1) == "0") locals[name] = "deck";
+                        }
+                        if (depth > 0 && At(i + 2) == "Duel" && At(i + 4) == "GetDecktopGroup") locals[name] = "top";
+                        if (At(i + 3) == ":" && locals.TryGetValue(At(i + 2), out string origin))
+                        {
+                            string methodName = At(i + 4);
+                            if (methodName == "Select" && origin == "deck") locals[name] = origin;
+                            else if (depth > 0 && (methodName == "GetFirst" || methodName == "Select" ||
+                                methodName == "FilterSelect" || methodName == "SelectSubGroup" || methodName == "RandomSelect"))
+                                locals[name] = methodName == "RandomSelect" && origin == "hand" ? "random_hand" : origin;
                         }
                     }
                     if ((At(i + 1) != "." && At(i + 1) != ":") || At(i + 3) != "(")
@@ -374,6 +739,17 @@ namespace MistEra.Duels.Ocg
                     var args = Args(i + 3);
                     string arg = Arg(args, 0);
                     string call = name + At(i + 1) + method;
+                    if (depth == 0 && (part == Part.Operation || part == Part.Target && operation > 0) &&
+                        (call == "aux.SelectFromOptions" || call == "Duel.SelectOption"))
+                    {
+                        // The short menu title must not include only the first alternative.
+                        summary.OperationsBeforeChoice = summary.Options == null && part == Part.Operation ? output.Count : 0;
+                        ReadOptions(i, call == "aux.SelectFromOptions", function, operation, summary);
+                    }
+                    // Include direct script helpers such as s.apply1(e,tp), once
+                    // only, without recursively following arbitrary Lua calls.
+                    if (depth == 1 && functions.TryGetValue(call, out int helper) && helper > 0)
+                        foreach (var token in Extract(helper, Part.Operation, summary, unknown, depth: 2)) Add(output, token);
                     if (part == Part.Target)
                     {
                         if (call == "Duel.SelectTarget")
@@ -391,9 +767,15 @@ namespace MistEra.Duels.Ocg
                     {
                         switch (method)
                         {
+                            case "Merge":
+                                if (!locals.TryGetValue(arg, out var merged) || !locals.TryGetValue(name, out var current) ||
+                                    current != merged) locals.Remove(name);
+                                break;
                             case "SetCode":
                                 if (arg == "EFFECT_UPDATE_ATTACK") updates[name] = "atk";
                                 else if (arg == "EFFECT_UPDATE_DEFENSE") updates[name] = "def";
+                                else if (depth > 0 && arg == "EFFECT_EXTRA_ATTACK") updates[name] = "extra_attack";
+                                else if (depth > 0 && arg == "EFFECT_EXTRA_PENDULUM_SUMMON") updates[name] = "extra_pendulum";
                                 else { updates.Remove(name); Add(unknown, method); }
                                 break;
                             case "SetValue": values[name] = arg; break;
@@ -422,16 +804,43 @@ namespace MistEra.Duels.Ocg
                     {
                         case "Duel.Draw": Add(output, Quantity("draw", Arg(args, 1), locals, summary)); break;
                         case "Duel.Recover": Add(output, Quantity("recover", Arg(args, 1), locals, summary)); break;
-                        case "Duel.Damage": Add(output, Quantity("damage", Arg(args, 1), locals, summary)); break;
+                        case "Duel.Damage":
+                            Add(output, Quantity(depth > 0 && arg == "tp" ? "damage_self" : "damage", Arg(args, 1), locals, summary));
+                            break;
                         case "Duel.PayLPCost": Add(output, Quantity("pay_lp", Arg(args, 1), locals, summary)); break;
                         case "Duel.Destroy": Add(output, "destroy"); break;
-                        case "Duel.Remove": Add(output, "banish"); break;
-                        case "Duel.SendtoGrave": Add(output, Arg(args, 1).Contains("REASON_DISCARD") ? "discard" : "grave"); break;
+                        case "Duel.Remove":
+                            Add(output, depth > 0 && locals.TryGetValue(arg, out var removed) ? ZoneAction("banish", removed) : "banish");
+                            break;
+                        case "Duel.MoveToField":
+                            Add(output, Arg(args, 3) switch
+                            {
+                                "LOCATION_PZONE" => "place_pendulum",
+                                "LOCATION_SZONE" => "place_spell",
+                                "LOCATION_MZONE" => "place_monster",
+                                _ => "place_field"
+                            });
+                            break;
+                        case "Duel.SendtoExtraP": Add(output, "faceup_extra"); break;
+                        case "Duel.RegisterEffect":
+                            if (updates.TryGetValue(arg, out var registered) && registered == "extra_pendulum") Add(output, registered);
+                            else Add(unknown, call);
+                            break;
+                        case "Duel.SendtoGrave":
+                            if (Arg(args, 1).Contains("REASON_DISCARD")) Add(output, "discard");
+                            else if (depth > 0 && locals.TryGetValue(arg, out var sent) && (sent == "deck" || sent == "extra"))
+                                Add(output, "grave_" + sent);
+                            else Add(output, "grave");
+                            break;
                         case "Duel.SendtoHand": Add(output, locals.TryGetValue(arg, out var from) && from == "deck" ? "search" : "hand"); break;
-                        case "Duel.SendtoDeck": Add(output, "deck"); break;
+                        case "Duel.SendtoDeck":
+                            Add(output, depth > 0 && arg.EndsWith(":Filter(Card.IsAbleToExtra,nil)", StringComparison.Ordinal)
+                                ? "to_extra" : "deck");
+                            break;
                         case "Duel.SpecialSummon": case "Duel.SpecialSummonStep":
-                            Add(output, arg == "e:GetHandler()" || (locals.TryGetValue(arg, out var obj) && obj == "self")
-                                ? "summon_self" : "summon"); break;
+                            locals.TryGetValue(arg, out var obj);
+                            Add(output, arg == "e:GetHandler()" || obj == "self" ? "summon_self" :
+                                depth > 0 ? ZoneAction("summon", obj) : "summon"); break;
                         case "Duel.SSet": case "Duel.MSet": Add(output, "set"); break;
                         case "Duel.Summon": Add(output, "normal"); break;
                         case "Duel.ChangePosition": Add(output, "position"); break;

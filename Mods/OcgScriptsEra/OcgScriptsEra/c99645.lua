@@ -39,7 +39,7 @@ function s.spfilter(c,e,tp)
 		return false
 	end
 	if c:IsLocation(LOCATION_EXTRA) then
-		return c:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+		return c:IsFaceup() and Era.GetLocationCountFromExFree(tp,tp,nil,c)>0
 	end
 	return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 end
@@ -54,7 +54,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 		if i==2 and not Duel.SelectYesNo(tp,aux.Stringid(id,1)) then break end
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 		local sg=g:Select(tp,1,1,nil)
-		Duel.SpecialSummon(sg,0,tp,tp,false,false,POS_FACEUP)
+		Era.SpecialSummonFromExFree(sg,0,tp,tp,false,false,POS_FACEUP)
 	end
 end
 

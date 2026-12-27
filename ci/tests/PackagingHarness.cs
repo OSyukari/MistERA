@@ -11,7 +11,8 @@ namespace UnityEngine
     public static class Application { public static string dataPath; }
     public static class Debug
     {
-        public static void Log(object value) => Console.WriteLine(value);
+        public static Action OnLog;
+        public static void Log(object value) { Console.WriteLine(value); OnLog?.Invoke(); }
         public static void LogWarning(object value) => Console.WriteLine(value);
         public static void LogError(object value) => Console.Error.WriteLine(value);
         public static void LogException(Exception value) => Console.Error.WriteLine(value);
@@ -50,7 +51,10 @@ static class PackagingHarness
         Directory.CreateDirectory(UnityEngine.Application.dataPath);
         ModPackagerSettings.OutputFolder = Path.Combine(root, "Packages");
         ModPackagerSettings.SevenZipPath = args[1];
-        Put(Path.Combine(ModPackager.ModsRoot, "Base/About/About.json"), "{\"ModID\":\"mist.base\",\"name\":\"Base\",\"version\":\"one\"}");
+        string about = Path.Combine(ModPackager.ModsRoot, "Base/About/About.json");
+        string original = "{\r\n  \"ModID\":\"mist.base\",\"name\":\"Base\",\"nested\":{\"version\":\"keep\"},\r\n  \"version\": \"1.0.0\"\r\n}";
+        Put(about, original);
+        string today = DateTime.Now.ToString("yyMMdd", System.Globalization.CultureInfo.InvariantCulture);
         Put(Path.Combine(ModPackager.ModsRoot, "Child/About/About.json"), "{\"ModID\":\"mist.child\",\"dependency\":[\"mist.base\"]}");
         Put(Path.Combine(ModPackager.ModsRoot, "Assetpacks/Pack/About/About.json"), "{\"name\":\"Art\",\"author\":\"Author\"}");
         Put(Path.Combine(ModPackager.ModsRoot, "Assetpacks/Pack/A/image.png"), "A");
@@ -64,6 +68,13 @@ static class PackagingHarness
         UpdateValidation.ValidateCatalog(first);
         Assert(first.packages.Single(p => p.id == "Child").dependencies.Single() == "mist.base", "Dependency metadata");
         string tools = Path.GetDirectoryName(args[1]);
+        Assert(File.ReadAllText(about) == original.Replace("1.0.0", today), "Only the top-level version changes");
+        Assert(first.packages.Where(p => p.kind == "mod").All(p => p.version == today), "Existing and missing versions stamped");
+        Assert(first.packages.Where(p => p.kind == "assetpack").All(p => p.version == ""), "Asset packs untouched");
+        string unpacked = Path.Combine(root, "Extracted", "Base");
+        SevenZip.ExtractPackage(tools, Path.Combine(ModPackagerSettings.OutputFolder, first.packages.Single(p => p.id == "Base").asset),
+            unpacked, path => path == "Base" || path.StartsWith("Base/"));
+        Assert(File.ReadAllText(Path.Combine(unpacked, "Base/About/About.json")) == File.ReadAllText(about), "Archive carries stamped source");
         foreach (var package in first.packages)
         {
             var entry = manifest.packages.Single(p => p.id == package.id);
@@ -83,16 +94,47 @@ static class PackagingHarness
         string oldAsset = first.packages.Single(p => p.id == "Base").asset;
         string oldHash = first.packages.Single(p => p.id == "Base").sha256;
         Assert(ModPackager.Build(baseSource, manifest) == null && Catalog().packages.Single(p => p.id == "Base").asset == oldAsset, "Stable package asset name");
-        string about = Path.Combine(ModPackager.ModsRoot, "Base/About/About.json");
+        Assert(ModPackager.GetStatus(ModPackager.Discover().Single(s => s.id == "Base"), manifest.packages.Single(p => p.id == "Base")) == ModPackageStatus.UpToDate, "Stamp included in fingerprint");
         // the fingerprint is path/size/write time (no content reads), so a real same-size edit is detected by its new write time
         var time = File.GetLastWriteTimeUtc(about);
-        File.WriteAllText(about, File.ReadAllText(about).Replace("one", "two")); File.SetLastWriteTimeUtc(about, time.AddSeconds(2));
+        File.WriteAllText(about, File.ReadAllText(about).Replace("Base", "Test")); File.SetLastWriteTimeUtc(about, time.AddSeconds(2));
         baseSource = ModPackager.Discover().Single(s => s.id == "Base");
         Assert(ModPackager.GetStatus(baseSource, manifest.packages.Single(p => p.id == "Base")) == ModPackageStatus.SourceChanged, "Detect same-size content change");
         Assert(ModPackager.Build(baseSource, manifest) == null, "Rebuild data metadata");
         var rebuilt = Catalog().packages.Single(p => p.id == "Base");
+        Assert(rebuilt.version == today && File.GetLastWriteTimeUtc(about) == time.AddSeconds(2), "Same-day edit avoids rewriting version");
         Assert(rebuilt.asset == oldAsset && rebuilt.sha256 != oldHash && rebuilt.sha256 == manifest.packages.Single(p => p.id == "Base").sha256, "Catalog follows the rebuilt 7z");
         Assert(Directory.GetFiles(ModPackagerSettings.OutputFolder, "*.zip").Length == 0, "No ZIP packages");
+        Put(about, original);
+        // Simulate a manifest from before date stamping, with a missing archive.
+        var unchanged = ModPackager.Discover().Single(s => s.id == "Base");
+        var prior = manifest.packages.Single(p => p.id == "Base");
+        prior.sourceFingerprint = unchanged.sourceFingerprint;
+        string archive = Path.Combine(ModPackagerSettings.OutputFolder, oldAsset);
+        File.Delete(archive);
+        Assert(ModPackager.Build(unchanged, manifest) == null && File.ReadAllText(about) == original &&
+            Catalog().packages.Single(p => p.id == "Base").version == "1.0.0", "Missing archive alone preserves prior version");
+        rebuilt = Catalog().packages.Single(p => p.id == "Base");
+        Put(about, original.Replace("1.0.0", "1.0.01"));
+        string beforeFailure = File.ReadAllText(about);
+        string catalogText = Path.Combine(ModPackagerSettings.OutputFolder, "catalog-text.json");
+        var previousArchive = File.ReadAllBytes(archive);
+        bool editBlocked = false;
+        UnityEngine.Debug.OnLog = () =>
+        {
+            try { using (File.Open(about, FileMode.Open, FileAccess.Write, FileShare.ReadWrite)) { } }
+            catch (IOException) { editBlocked = true; }
+        };
+        using (File.Open(catalogText, FileMode.Open, FileAccess.Read, FileShare.Read))
+            Assert(ModPackager.Build(baseSource, manifest) != null, "Locked catalog text fails the build");
+        UnityEngine.Debug.OnLog = null;
+        Assert(editBlocked, "Stamped source protected through catalog generation");
+        Assert(baseSource.sourceFingerprint == ModPackager.Discover().Single(s => s.id == "Base").sourceFingerprint, "Rollback refreshes source state");
+        Assert(File.ReadAllText(about) == beforeFailure && File.ReadAllBytes(archive).SequenceEqual(previousArchive), "Failed build restores source and archive");
+        Assert(Catalog().packages.Single(p => p.id == "Base").sha256 == rebuilt.sha256 &&
+            ModPackager.LoadManifest().packages.Single(p => p.id == "Base").sha256 == rebuilt.sha256 &&
+            manifest.packages.Single(p => p.id == "Base").sha256 == rebuilt.sha256, "Failed build restores catalog and manifest");
+        Assert(ModPackager.Build(baseSource, manifest) == null && File.ReadAllText(about) == original.Replace("1.0.0", today), "Changed mod stamped on retry");
         string sharedAbout = Path.Combine(ModPackager.ModsRoot, "Assetpacks/Pack/About/About.json");
         File.WriteAllText(sharedAbout, "{\"name\":\"Art2\",\"author\":\"Author\"}");
         Assert(ModPackager.Build(ModPackager.Discover().Single(s => s.id == "Pack_A"), manifest) == null, "Coordinated shared group rebuild");

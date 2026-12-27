@@ -97,7 +97,7 @@ end
 
 function s.spfilter(c,e,tp)
 	if not Era.IsFemale(c) or not c:IsCanBeSpecialSummoned(e,0,tp,false,false) then return false end
-	if c:IsLocation(LOCATION_EXTRA) then return Duel.GetLocationCountFromEx(tp,tp,nil,c)>0 end
+	if c:IsLocation(LOCATION_EXTRA) then return Era.GetLocationCountFromExFree(tp,tp,nil,c)>0 end
 	return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 end
 function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -107,7 +107,7 @@ end
 function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local sc=Duel.SelectMatchingCard(tp,s.spfilter,tp,LOCATION_DECK+LOCATION_EXTRA,0,1,1,nil,e,tp):GetFirst()
-	if sc then Duel.SpecialSummon(sc,0,tp,tp,false,false,POS_FACEUP) end
+	if sc then Era.SpecialSummonFromExFree(sc,0,tp,tp,false,false,POS_FACEUP) end
 end
 
 function s.wincon(e,tp,eg,ep,ev,re,r,rp)

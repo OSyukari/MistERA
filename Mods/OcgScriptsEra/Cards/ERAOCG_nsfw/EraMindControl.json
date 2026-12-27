@@ -37,7 +37,7 @@
               79847,
               79848
             ],
-            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC monster effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC monster from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
+            "desc": "【ERA Pendulum Effect】(You can also activate this card from your hand as a Continuous Spell; its Pendulum Effects also apply while it is face-up in your Spell & Trap Zone.)\nYou can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC monster effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC monster from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
           },
           {
             "id": 39871,
@@ -72,7 +72,7 @@
               79847,
               79848
             ],
-            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC Spell effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC Spell from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
+            "desc": "【ERA Pendulum Effect】(You can also activate this card from your hand as a Continuous Spell; its Pendulum Effects also apply while it is face-up in your Spell & Trap Zone.)\nYou can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC Spell effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC Spell from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
           },
           {
             "id": 39872,
@@ -107,7 +107,7 @@
               79847,
               79848
             ],
-            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC Trap effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC Trap from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
+            "desc": "【ERA Pendulum Effect】(You can also activate this card from your hand as a Continuous Spell; its Pendulum Effects also apply while it is face-up in your Spell & Trap Zone.)\nYou can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC Trap effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC Trap from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
           },
           {
             "id": 59840,
@@ -958,7 +958,7 @@
               79847,
               79848
             ],
-            "desc": "Each effect once per turn per name. ① Special Summon this card from your hand, shuffle 2 random standard Mind Control Spells into your opponent’s Deck, then each player draws 1. ② If Normal or Special Summoned: Special Summon 1 non-Extra Deck MC monster from your hand, GY or face-up Extra Deck. ③ Banish this card from your GY to put 3 MC cards from your opponent’s GY on top of their Deck."
+            "desc": "Each effect once per turn per name. ① Special Summon this card from your hand, shuffle 2 random standard Mind Control Spells into your opponent’s Deck, then each player draws 1. ② If Normal or Special Summoned: Special Summon 1 non-Extra Deck MC monster from your hand, GY or face-up Extra Deck (can be Summoned to a Main Monster Zone). ③ Banish this card from your GY to put 3 MC cards from your opponent’s GY on top of their Deck."
           },
           {
             "id": 99735,
@@ -1067,7 +1067,7 @@
               79855,
               79857
             ],
-            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① When your opponent activates a non-MC effect, erase 2 MC Spells from their GY from the duel to change it to “Add 1 random cube command to your hand.” ② Once per turn per name, erase any number of MC Spells from their GY from the duel. Generate 1 random cube command in their Deck for each pair. Your opponent relives the hypnosis and exposes themselves. Monster: Summon, Magic and Trap Mind Controllers. Once per turn, you can also shuffle these from hand or field into the Deck to Special Summon this card from your Extra Deck in Attack Position. Each effect once per turn per name. ① If Special Summoned from the Extra Deck: Shuffle 5 random cube commands into your opponent’s Deck. ② If sent from the Monster Zone to the face-up Extra Deck, place this card in a Pendulum Zone. After adding cards to your opponent’s Deck this way, if it contains more than 40 cards, your opponent draws until 40 remain."
+            "desc": "【ERA Pendulum Effect】(This card's Pendulum Effects also apply while it is face-up in your Spell & Trap Zone.)\nYou can only Pendulum Summon Level 3 MC monsters. ① When your opponent activates a non-MC effect, erase 2 MC Spells from their GY from the duel to change it to “Add 1 random cube command to your hand.” ② Once per turn per name, erase any number of MC Spells from their GY from the duel. Generate 1 random cube command in their Deck for each pair. Your opponent relives the hypnosis and exposes themselves. Monster: Summon, Magic and Trap Mind Controllers. Once per turn, you can also shuffle these from hand or field into the Deck to Special Summon this card from your Extra Deck in Attack Position. Each effect once per turn per name. ① If Special Summoned from the Extra Deck: Shuffle 5 random cube commands into your opponent’s Deck. ② If sent from the Monster Zone to the face-up Extra Deck, place this card in a Pendulum Zone. After adding cards to your opponent’s Deck this way, if it contains more than 40 cards, your opponent draws until 40 remain."
           },
           {
             "id": 79884,

@@ -214,7 +214,8 @@ public abstract partial class scr_Menu_DuelCanvas
             case OcgMsg.TossDice: line = string.Format(HistoryLabel("dice"), e.Value); break;
             case OcgMsg.StageNotify:
                 if (string.IsNullOrEmpty(e.Text) || e.Text.StartsWith("duel:", System.StringComparison.Ordinal)) return null;
-                line = e.Text;
+                line = e.Text == "player_counter" ? PlayerCounterText(e) : e.Text;
+                if (string.IsNullOrEmpty(line)) return null;
                 break;
             case OcgMsg.WinIntercepted:
             case OcgMsg.Win: return OcgResult(e.Seat, null);
@@ -224,6 +225,13 @@ public abstract partial class scr_Menu_DuelCanvas
             e.Kind == OcgMsg.ChainSolved || e.Kind == OcgMsg.ChainNegated || e.Kind == OcgMsg.ChainDisabled))
             line = HistoryJoin(BoardLabel("Chain") + " " + e.Link, line);
         return e.Kind == OcgMsg.Hint ? line : HistoryJoin(HistorySeat(e.Seat), line);
+    }
+
+    private static string PlayerCounterText(OcgLogEntry e)
+    {
+        if (e.Value == 0) return null;
+        string action = string.Format(HistoryLabel(e.Value > 0 ? "put" : "remove"), System.Math.Abs(e.Value));
+        return e.Description != 0 ? action + " · " + CounterName(e.Description) : action;
     }
 
     private static string HistoryCardTip(uint code, uint description = 0)

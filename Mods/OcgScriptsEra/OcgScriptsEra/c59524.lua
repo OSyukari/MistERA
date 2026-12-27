@@ -63,7 +63,7 @@ function s.spfilter(c,e,tp)
 		and not c:IsType(TYPE_FUSION+TYPE_SYNCHRO+TYPE_XYZ+TYPE_LINK)
 		and c:IsCanBeSpecialSummoned(e,0,tp,false,false)) then return false end
 	if c:IsLocation(LOCATION_HAND) then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 end
-	return c:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+	return c:IsFaceup() and Era.GetLocationCountFromExFree(tp,tp,nil,c)>0
 end
 function s.lv9pp(c)
 	return c:IsFaceup() and c:IsSetCard(SET_PP) and c:IsLevel(9)
@@ -79,7 +79,7 @@ function s.pop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,s.spfilter,tp,LOCATION_HAND+LOCATION_EXTRA,0,1,1,nil,e,tp)
-	if #g==0 or Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)==0 then return end
+	if #g==0 or Era.SpecialSummonFromExFree(g,0,tp,tp,false,false,POS_FACEUP)==0 then return end
 	if Duel.IsExistingMatchingCard(s.lv9pp,tp,LOCATION_MZONE,0,1,nil) then
 		if Duel.GetFieldGroupCount(tp,0,LOCATION_DECK)>0 then
 			local dg=Duel.GetDecktopGroup(1-tp,1)

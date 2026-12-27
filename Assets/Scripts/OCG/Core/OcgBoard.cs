@@ -61,6 +61,24 @@ namespace MistEra.Duels.Ocg
 
     public sealed class OcgCardHints
     {
+        // Era.Doremi.IDOL_BITS order. The group bit supersedes both individual fans.
+        static readonly string[] FanKeys = {
+            "fan_39830", "fan_39831", "fan_39832", "fan_39833", "fan_39834",
+            "fan_39835", "fan_39836", "fan_59884", "fan_59885", "fan_59886"
+        };
+
+        public static IEnumerable<string> FanStatusKeys(uint description)
+        {
+            if ((description & 0xfffff800u) != 0xe0f90000u) yield break;
+            if ((description & 0x400) != 0)
+            {
+                yield return "fan_all";
+                yield break;
+            }
+            for (int i = 0; i < FanKeys.Length; i++)
+                if ((description & (1u << i)) != 0) yield return FanKeys[i];
+        }
+
         public readonly List<uint> Descriptions = new List<uint>();
         public int Turn;
         public uint CardCode, Race, Attribute, Number;

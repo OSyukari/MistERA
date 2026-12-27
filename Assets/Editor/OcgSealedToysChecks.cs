@@ -929,6 +929,79 @@ Debug.ReloadFieldEnd()";
         finally { OcgLibrary.ScriptError -= Capture; }
     }
 
+    [Test] public static void PlayerHappyCounterEmitsSystemNotify()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        OcgLibrary.InitializeDefault(Path.Combine(root, "Data"));
+        string mod = Path.Combine(root, "Mods", "OcgScriptsEra");
+        foreach (string module in new[] { "EraSealedToys", "EraSugarRush", "EraSlaveTokens" })
+            OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(mod, "Cards", "ERAOCG_nsfw", module + ".json")));
+
+        const string setup = @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59680,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
+Debug.AddCard(79680,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.ReloadFieldEnd()";
+        var notices = new List<(int player, int delta, int counter)>();
+        var vals = new List<int>();
+        var errors = new List<string>();
+        void Capture(IntPtr handle, string text) => errors.Add(text);
+        OcgLibrary.ScriptError += Capture;
+        OcgLibrary.SetVirtualScript("sugar_player_counter.lua", setup);
+        try
+        {
+            using var duel = OcgDuel.Create(59681);
+            Assert.IsTrue(duel.LoadScript("sugar_player_counter.lua"), string.Join("\n", errors));
+            duel.Start();
+            var p = new OcgPrompt();
+            bool activated = false;
+            bool finished = false;
+            for (int n = 0; n < 300 && !duel.Ended && !finished; n++)
+            {
+                duel.Process();
+                Assert.IsEmpty(errors, string.Join("\n", errors));
+                for (int i = 0; i < duel.Length;)
+                {
+                    int len = OcgMsg.Length(duel.Buffer, i);
+                    Assert.Greater(len, 0);
+                    if (duel.Buffer[i] == OcgMsg.StageNotify)
+                    {
+                        string key = OcgStage.ReadNotify(duel.Buffer, i, out int who, vals);
+                        if (key == "player_counter" && vals.Count >= 2)
+                            notices.Add((who, vals[0], vals[1]));
+                    }
+                    else if (OcgPrompt.IsPrompt(duel.Buffer[i]))
+                    {
+                        p.Parse(duel.Buffer, i);
+                        if (p.Kind == OcgPromptKind.IdleCommand)
+                        {
+                            if (activated) { finished = true; break; }
+                            duel.Respond(p.Activate(p.Activatable.FindIndex(a => a.Card.Code == 79680)));
+                            activated = true;
+                        }
+                        else if (p.Kind == OcgPromptKind.SelectChain && p.Player == 0 && p.Activatable.Exists(a => a.Card.Code == 59680))
+                            duel.Respond(p.Chain(p.Activatable.FindIndex(a => a.Card.Code == 59680)));
+                        else if (p.Kind == OcgPromptKind.SelectChain) duel.Respond(p.Pass());
+                        else if (p.Kind == OcgPromptKind.YesNo) duel.Respond(p.No());
+                        else duel.Respond(OcgSimpleBot.Choose(p, 0, 0, null));
+                    }
+                    i += len;
+                }
+            }
+            Assert.IsTrue(finished, "Duel did not return to IdleCommand");
+            Assert.AreEqual(2, notices.Count, "Expected player_counter notice for both 79680 and 59680");
+            foreach (var notice in notices)
+            {
+                Assert.AreEqual(1, notice.player);
+                Assert.AreEqual(1, notice.delta);
+                Assert.AreEqual(0x1e08, notice.counter);
+            }
+        }
+        finally { OcgLibrary.ScriptError -= Capture; }
+    }
+
     const System.Reflection.BindingFlags SugarInstanceFields =
         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
 

@@ -218,14 +218,13 @@ public static partial class ModPackager
         }
     }
 
-    public static void SaveManifest(ModPackageManifest manifest)
+    public static void SaveManifest(ModPackageManifest manifest) => SaveManifest(manifest, null);
+
+    static void SaveManifest(ModPackageManifest manifest, ModBuild build)
     {
         Directory.CreateDirectory(ModPackagerSettings.OutputFolder);
         manifest.packages.Sort((a, b) => string.CompareOrdinal(a.id, b.id));
-        string tmp = ManifestPath + ".tmp";
-        File.WriteAllText(tmp, JsonConvert.SerializeObject(manifest, Formatting.Indented), new UTF8Encoding(false));
-        if (File.Exists(ManifestPath)) File.Delete(ManifestPath);
-        File.Move(tmp, ManifestPath);
+        WriteAtomic(ManifestPath, JsonConvert.SerializeObject(manifest, Formatting.Indented), build);
     }
 
     public static ModPackageStatus GetStatus(ModPackageSource src, ModPackageEntry entry)
@@ -254,19 +253,81 @@ public static partial class ModPackager
     /// updater catalog entry. On failure the previous archive and entries are kept. Returns null on success, else the error.</summary>
     public static string Build(ModPackageSource src, ModPackageManifest manifest)
     {
-        string error = BuildArchive(src, manifest);
-        if (error != null) return error;
-        try { UpdateCatalog(src, manifest); }
+        var build = src.kind == ModPackageKind.Mod ? new ModBuild() : null;
+        var target = build == null ? manifest : new ModPackageManifest { schema = manifest.schema, packages = manifest.packages.ToList() };
+        try
+        {
+            string error = BuildArchive(src, target, build);
+            if (error != null) return error;
+            UpdateCatalog(src, target, build);
+            if (build != null)
+            {
+                manifest.packages = target.packages;
+                build.committed = true;
+            }
+            return null;
+        }
         catch (Exception e)
         {
             Debug.LogException(e);
             return e.Message;
         }
-        return null;
+        finally
+        {
+            build?.Finish();
+            if (build != null && !build.committed && build.stampedPath != null)
+            {
+                try { ScanFiles(src); src.sourceFingerprint = SourceFingerprint(src); }
+                catch (Exception e) { src.errors.Add(e.Message); }
+            }
+        }
+    }
+
+    // Keep the original files until the archive, manifest and both catalogs agree.
+    // .bak files are excluded by ScanFiles, including the original About.json.
+    sealed class ModBuild
+    {
+        readonly Stack<(string path, string backup)> writes = new Stack<(string, string)>();
+        public FileStream stampedSource;
+        public string stampedPath;
+        public string stampedText;
+        public bool committed;
+
+        public void Install(string temporary, string path)
+        {
+            string backup = null;
+            if (File.Exists(path))
+            {
+                backup = path + "." + Guid.NewGuid().ToString("N") + ".bak";
+                File.Replace(temporary, path, backup);
+            }
+            else File.Move(temporary, path);
+            writes.Push((path, backup));
+        }
+
+        public void Finish()
+        {
+            stampedSource?.Dispose();
+            foreach (var (path, backup) in writes)
+            {
+                try
+                {
+                    if (committed)
+                    {
+                        if (backup != null) File.Delete(backup);
+                    }
+                    else if (path == stampedPath && (!File.Exists(path) || File.ReadAllText(path) != stampedText))
+                        Debug.LogError($"Mod Packager: {path} changed externally. Original retained at {backup}");
+                    else if (backup == null) File.Delete(path);
+                    else File.Replace(backup, path, null);
+                }
+                catch (Exception e) { Debug.LogError($"Mod Packager cleanup failed for {path} (backup {backup}): {e.Message}"); }
+            }
+        }
     }
 
     /// <summary>Builds the package's 7z and saves its manifest entry; the updater catalog is left to the caller.</summary>
-    static string BuildArchive(ModPackageSource src, ModPackageManifest manifest)
+    static string BuildArchive(ModPackageSource src, ModPackageManifest manifest, ModBuild build = null)
     {
         if (src.errors.Count > 0) return string.Join("; ", src.errors);
         string sevenZip = ModPackagerSettings.SevenZipPath;
@@ -286,7 +347,13 @@ public static partial class ModPackager
         {
             ScanFiles(src);
             ReadUpdateMetadata(src);
+            var entry = manifest.packages.FirstOrDefault(p => p.id == src.id);
             string fingerprint = SourceFingerprint(src);
+            if (build != null && entry?.sourceFingerprint != fingerprint && StampVersion(src, build))
+            {
+                ScanFiles(src);
+                fingerprint = SourceFingerprint(src);
+            }
             src.sourceFingerprint = fingerprint;
             if (File.Exists(tmpPath)) File.Delete(tmpPath);
             File.WriteAllLines(listPath, src.files.Select(f => f.Replace('/', '\\')), new UTF8Encoding(false));
@@ -303,15 +370,23 @@ public static partial class ModPackager
 
             if (SourceFingerprint(src) != fingerprint) throw new IOException("Source changed while packaging; refresh and rebuild");
 
-            var entry = manifest.packages.FirstOrDefault(p => p.id == src.id);
-            // a renamed package leaves its old archive behind; remove it so the folder only holds current packages
-            if (entry != null && entry.asset != asset)
+            if (build != null)
             {
-                string old = Path.Combine(outDir, entry.asset);
-                if (File.Exists(old)) File.Delete(old);
+                build.Install(tmpPath, finalPath);
+                // Keep the caller's previous entry intact until the catalog succeeds.
+                manifest.packages.Remove(entry);
+                entry = null;
             }
-            if (File.Exists(finalPath)) File.Delete(finalPath);
-            File.Move(tmpPath, finalPath);
+            else
+            {
+                if (entry != null && entry.asset != asset)
+                {
+                    string old = Path.Combine(outDir, entry.asset);
+                    if (File.Exists(old)) File.Delete(old);
+                }
+                if (File.Exists(finalPath)) File.Delete(finalPath);
+                File.Move(tmpPath, finalPath);
+            }
 
             if (entry == null)
             {
@@ -329,7 +404,7 @@ public static partial class ModPackager
             entry.sourceSize = src.size;
             entry.sourceLatestWrite = FormatUtc(src.latestWriteUtc);
             entry.sourceFingerprint = fingerprint;
-            SaveManifest(manifest);
+            SaveManifest(manifest, build);
             Debug.Log($"Mod Packager: built [{src.id}] -> {finalPath} ({src.files.Count} files, {FormatSize(entry.size)})");
             return null;
         }

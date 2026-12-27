@@ -545,6 +545,7 @@ const std::map<uint64_t, uint64_t> category_checklist{
 #define EFFECT_OPPO_SELECT_SPSUMMON_ZONE	380
 #define EFFECT_CHANGE_LINK			382 // Mist Era: current rating only, never the arrows
 #define EFFECT_CANNOT_BE_RITUAL_MATERIAL	383
+#define EFFECT_ERA_FREE_EX_ZONE			384 // Mist Era: face-up Extra Deck Pendulum summons as if face-down (0x7f in MR5)
 
 //#define EVENT_STARTUP		1000
 #define EVENT_FLIP			1001

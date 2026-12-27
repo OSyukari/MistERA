@@ -17,7 +17,7 @@ end
 function s.spfilter(c,e,tp)
 	if not (c:IsType(TYPE_MONSTER) and Era.IsFemale(c)) then return false end
 	if c:IsLocation(LOCATION_EXTRA) then
-		return c:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+		return c:IsFaceup() and Era.GetLocationCountFromExFree(tp,tp,nil,c)>0
 			and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
 	end
 	if c:IsLocation(LOCATION_REMOVED) and not c:IsFaceup() then return false end
@@ -41,7 +41,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	if not Era.EcM.IsPendulum(tc) then
 		Era.EcM.Rewrite(tc,tp,e:GetHandler())
 	end
-	if Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
+	if Era.SpecialSummonFromExFree(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
 		Era.NotifyCards(tp,nil,{tc})
 		Stage.Notify("duel:79727:call",tp,0,0,1,Era.OriginOwner(tc),Era.OriginCode(tc))
 	end

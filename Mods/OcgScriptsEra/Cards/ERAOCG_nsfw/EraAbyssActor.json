@@ -6,7 +6,9 @@
         "data": [
           {
             "id": 39873,
-            "eraSourceLinks": [1192],
+            "eraSourceLinks": [
+              1192
+            ],
             "eraocgId": 39873,
             "name": "Lewd Abyss Actor - Libido Dramatist",
             "type": "Pendulum Effect Monster",
@@ -27,12 +29,14 @@
               "Pendulum",
               "Effect"
             ],
-            "desc": "【Pendulum Effect】You can only use the Pendulum Effect of this card's name once per turn.\n① If your Spell/Trap Card or effect is activated while this card is in your Spell & Trap Zone: You can Special Summon this card from your Spell & Trap Zone.\n【Monster Effect】You can only use each of the ① and ② Monster Effects of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Lewd Abyss Script\" Spell/Trap from your Deck to your hand, or, if you do not add a card, destroy 1 Set Spell/Trap your opponent controls.\n② If this face-up card in the Monster Zone is added to your Extra Deck face-up: You can shuffle 1 \"Lewd Abyss Script\" Spell/Trap from your GY into the Deck, and if you do, place this card from your face-up Extra Deck face-up in your opponent's Spell & Trap Zone.",
+            "desc": "【ERA Pendulum Effect】(You can also activate this card from your hand as a Continuous Spell; its Pendulum Effects also apply while it is face-up in your Spell & Trap Zone.)\nYou can only use the Pendulum Effect of this card's name once per turn.\n① If your Spell/Trap Card or effect is activated while this card is in your Spell & Trap Zone: You can Special Summon this card from your Spell & Trap Zone.\n【Monster Effect】You can only use each of the ① and ② Monster Effects of this card's name once per turn.\n① If this card is Normal or Special Summoned: You can add 1 \"Lewd Abyss Script\" Spell/Trap from your Deck to your hand, or, if you do not add a card, destroy 1 Set Spell/Trap your opponent controls.\n② If this face-up card in the Monster Zone is added to your Extra Deck face-up: You can shuffle 1 \"Lewd Abyss Script\" Spell/Trap from your GY into the Deck, and if you do, place this card from your face-up Extra Deck face-up in your opponent's Spell & Trap Zone.",
             "abilities": []
           },
           {
             "id": 39874,
-            "eraSourceLinks": [1193],
+            "eraSourceLinks": [
+              1193
+            ],
             "eraocgId": 39874,
             "name": "Lewd Abyss Actor - Wallow Madonna",
             "type": "Pendulum Effect Monster",
@@ -53,12 +57,14 @@
               "Pendulum",
               "Effect"
             ],
-            "desc": "【Pendulum Effect】You can only use each of the ① and ② Pendulum Effects of this card's name once per turn.\n① During your Main Phase: You can pay 1000 LP; Special Summon this card from your Spell & Trap Zone, and if you do, place 1 \"Lewd Abyss Actor\" Pendulum Monster from your Deck face-up in your Spell & Trap Zone, except \"Lewd Abyss Actor - Wallow Madonna\", also you cannot Special Summon monsters for the rest of this turn, except \"Abyss Actor\" monsters.\n② When a \"Lewd Abyss Script\" Spell/Trap Card or effect is activated while this card is in the Spell & Trap Zone: Special Summon 1 Female monster from your Deck to your opponent's field, then destroy this card.\n【Monster Effect】You can only use the Monster Effect of this card's name once per turn.\n① If another Female monster(s) you control is destroyed by battle or card effect while this card is face-up in your Extra Deck: You can place this card from your Extra Deck face-up in your opponent's Spell & Trap Zone.",
+            "desc": "【ERA Pendulum Effect】(You can also activate this card from your hand as a Continuous Spell; its Pendulum Effects also apply while it is face-up in your Spell & Trap Zone.)\nYou can only use each of the ① and ② Pendulum Effects of this card's name once per turn.\n① During your Main Phase: You can pay 1000 LP; Special Summon this card from your Spell & Trap Zone, and if you do, place 1 \"Lewd Abyss Actor\" Pendulum Monster from your Deck face-up in your Spell & Trap Zone, except \"Lewd Abyss Actor - Wallow Madonna\", also you cannot Special Summon monsters for the rest of this turn, except \"Abyss Actor\" monsters.\n② When a \"Lewd Abyss Script\" Spell/Trap Card or effect is activated while this card is in the Spell & Trap Zone: Special Summon 1 Female monster from your Deck to your opponent's field, then destroy this card.\n【Monster Effect】You can only use the Monster Effect of this card's name once per turn.\n① If another Female monster(s) you control is destroyed by battle or card effect while this card is face-up in your Extra Deck: You can place this card from your Extra Deck face-up in your opponent's Spell & Trap Zone.",
             "abilities": []
           },
           {
             "id": 59830,
-            "eraSourceLinks": [1191],
+            "eraSourceLinks": [
+              1191
+            ],
             "eraocgId": 59830,
             "name": "Lewd Abyss Actor - Tingle Little Star",
             "type": "Link Monster",
@@ -88,7 +94,9 @@
           },
           {
             "id": 59831,
-            "eraSourceLinks": [1190],
+            "eraSourceLinks": [
+              1190
+            ],
             "eraCharacter": "era_duel_1190",
             "eraocgId": 59831,
             "name": "Lewd Abyss Actor - Sexy Heroine",

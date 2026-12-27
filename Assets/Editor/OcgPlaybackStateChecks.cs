@@ -152,6 +152,61 @@ public static class OcgPlaybackStateChecks
                 Assert.AreEqual(maxx, Code(arriving));
                 Move(arriving, a);
             }
+            var destination = type.GetMethod("FlightDestinationCode", BindingFlags.NonPublic | BindingFlags.Static);
+            var stackTile = Call("TakeDirectTile", board.backZones, true);
+            var stack = board.backZones.GetChild(board.backZones.childCount - 1).Find("Stack");
+            void CheckLayer(int depth, uint code)
+            {
+                var layer = stack.Find("CardBack" + depth);
+                Assert.AreEqual(code == 0, layer.GetComponent<UnityEngine.UI.RawImage>().enabled);
+                var view = layer.GetComponentInChildren<DuelCardView>(true);
+                if (code == 0) Assert.IsTrue(view == null || !view.gameObject.activeSelf);
+                else
+                {
+                    Assert.IsTrue(view.gameObject.activeSelf);
+                    var bound = typeof(DuelCardView).GetProperty("BoundCard", flags).GetValue(view);
+                    Assert.AreEqual((int)code, ((CardsDB.CardInfo)bound).id);
+                }
+            }
+            foreach (byte seat in new byte[] { 0, 1 })
+            {
+                int Top(int below = int.MaxValue) => (int)Call("ExtraPreviewSlot", (int)seat, below, true);
+                var hidden = new OcgCardRef { Controller = seat, Location = OcgLocation.Extra,
+                    Position = OcgPosition.FaceDownDefense, Code = blue };
+                Move(default, hidden);
+                Assert.AreEqual(0u, destination.Invoke(null, new object[] { hidden }));
+                Assert.AreEqual(-1, Top());
+                var older = hidden;
+                older.Position = OcgPosition.FaceUpAttack;
+                older.Sequence = 1;
+                Move(default, older);
+                int previous = (int)Call("PlaybackSlot", older);
+                Assert.AreEqual(previous, Top());
+                var newest = older;
+                newest.Sequence = 2;
+                newest.Code = maxx;
+                Assert.AreEqual(maxx, destination.Invoke(null, new object[] { newest }));
+                Call("ApplyFlightEvent", new OcgLogEntry { Kind = OcgMsg.Move, To = newest });
+                Assert.AreEqual(previous, Top(), "Keep the previous face visible during flight");
+                Call("ReleaseFlights");
+                Assert.AreEqual(Call("PlaybackSlot", newest), Top());
+                Assert.AreEqual(previous, Top(2));
+                Assert.AreEqual(-1, Top(1));
+                Call("ShowDeckStack", stackTile, (int)seat, true, true);
+                CheckLayer(0, maxx);
+                CheckLayer(1, blue);
+                CheckLayer(2, 0);
+                Move(newest, default);
+                Assert.AreEqual(previous, Top());
+                Call("ShowDeckStack", stackTile, (int)seat, true, true);
+                CheckLayer(0, blue);
+                CheckLayer(1, 0);
+                Move(older, default);
+                Assert.AreEqual(-1, Top());
+                Call("ShowDeckStack", stackTile, (int)seat, true, true);
+                CheckLayer(0, 0);
+                Move(hidden, default);
+            }
             var anchor = type.GetMethod("PlaybackAnchor", BindingFlags.NonPublic | BindingFlags.Static);
             var animation = type.GetMethod("AnimationFor", BindingFlags.NonPublic | BindingFlags.Static);
             var together = type.GetMethod("Together", BindingFlags.NonPublic | BindingFlags.Static);

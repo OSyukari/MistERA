@@ -25,20 +25,6 @@ public class scr_phone_appicon : MonoBehaviour
     private Color baseIconColor = Color.white;
     private bool capturedBaseColor = false;
 
-    public void SetDisplay(Sprite iconSprite, string displayName)
-    {
-        if (icon != null && iconSprite != null)
-        {
-            icon.sprite = iconSprite;
-            icon.gameObject.SetActive(true);
-        }
-
-        if (appname != null)
-        {
-            appname.SetText(displayName ?? "");
-        }
-    }
-
     public void SetBadge(int count)
     {
         if (badge != null) badge.SetActive(count > 0);
@@ -70,6 +56,9 @@ public class scr_phone_appicon : MonoBehaviour
 
     public void Refresh()
     {
+        gameObject.SetActive(true);
+        icon.gameObject.SetActive(true);
+        appname.gameObject.SetActive(true);
         isInteractable = canClick == null || canClick();
 
         if (icon != null)

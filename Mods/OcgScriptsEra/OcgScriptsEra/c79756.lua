@@ -40,7 +40,7 @@ end
 function s.spfilter(c,e,tp)
 	if not (c:IsCode(39725) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)) then return false end
 	if c:IsLocation(LOCATION_EXTRA) then
-		return c:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+		return c:IsFaceup() and Era.GetLocationCountFromExFree(tp,tp,nil,c)>0
 	end
 	return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 end
@@ -52,6 +52,6 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(s.spfilter),tp,LOCATION_EXTRA+LOCATION_GRAVE,0,1,1,nil,e,tp)
 	if #g>0 then
-		Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)
+		Era.SpecialSummonFromExFree(g,0,tp,tp,false,false,POS_FACEUP)
 	end
 end

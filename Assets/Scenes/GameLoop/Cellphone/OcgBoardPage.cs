@@ -579,7 +579,10 @@ public abstract partial class scr_Menu_DuelCanvas
             case OcgMsg.Recover: return seat + BoardLabel("Recover") + " " + e.Value;
             case OcgMsg.PayLpCost: return seat + BoardLabel("Pay LP") + " " + e.Value;
             case OcgMsg.Attack: return seat + Caption("attack");
-            case OcgMsg.StageNotify: return e.Text != null && e.Text.StartsWith("duel:") ? null : seat + e.Text;
+            case OcgMsg.StageNotify:
+                if (e.Text == null || e.Text.StartsWith("duel:")) return null;
+                string notifyText = e.Text == "player_counter" ? PlayerCounterText(e) : e.Text;
+                return string.IsNullOrEmpty(notifyText) ? null : seat + notifyText;
             case OcgMsg.WinIntercepted: return OcgResult(e.Seat, null);
             case OcgMsg.Win: return OcgResult(e.Seat, null);
         }
@@ -883,6 +886,78 @@ public abstract partial class scr_Menu_DuelCanvas
         if (LocalizeDictionary.HasKey("duel_Board_" + key)) return CoreLabel(key);
         string text = LocalCardText.GetHintDescription(desc);
         return string.IsNullOrWhiteSpace(text) || text.Contains("%ls") || text.Contains("%d") ? null : text;
+    }
+
+    // SELECT_OPTION carries string IDs, not a card reference. A target callback can
+    // ask before its chain link exists, while an older link is still on the board.
+    private string OcgOptionQuestion(OcgDuelHost host, OcgPrompt p,
+        List<(string label, OcgReply reply, string tip)> choices, out string context,
+        out string tip, out int slot, out Card source)
+    {
+        context = tip = null;
+        source = null;
+        slot = -1;
+        var pending = OcgPendingEffect(host.Log);
+        var chain = host.Board.Chain;
+        uint code = p.Values.Count > 0 ? p.Values[0] >> 4 : 0;
+        foreach (uint value in p.Values)
+            if (value < 10000 || value >> 4 != code) { code = 0; break; }
+
+        int operationLine = 0;
+        string effectName = null;
+        if (pending.Kind == OcgMsg.ChainSolving && pending.Link > 0 && pending.Link <= chain.Count &&
+            chain[pending.Link - 1].Code == pending.Code &&
+            (code == 0 || code == OcgLibrary.BaseId((int)pending.Code)))
+        {
+            source = OcgCard(pending.Code);
+            slot = OcgHandlerSlot(host, chain[pending.Link - 1]);
+            context = string.Format(CoreLabel("resolving"), "P" + (pending.Seat + 1), OcgCardName(pending.Code));
+            if (OcgInspection.Chain(host, pending.Link - 1, out var effect, OcgViewer))
+            {
+                (effectName, tip) = DescribeEffect(effect);
+                if (effect.Script == code) operationLine = (int)effect.OperationLine;
+            }
+        }
+        else if (code != 0 && (source = OcgCard(code)) != null)
+            context = OcgCardName(code);
+
+        var analysis = OcgScriptAnalysis.Analyze(OcgLibrary.CardScript(code));
+        var numbers = analysis.OptionNumbers(code, p.Values, operationLine);
+        OcgScriptAnalysis.Summary owner = null;
+        var alternatives = new List<string>();
+        for (int i = 0; i < p.Values.Count; i++)
+        {
+            uint value = p.Values[i];
+            string label = OcgChoiceText(value) ?? string.Format(CoreLabel("option_n"), numbers?[i] ?? i + 1);
+            var match = analysis.FindOption(code, value, out var operations, operationLine);
+            if (i == 0) owner = match;
+            else if (owner != match) owner = null;
+            string branch = null;
+            if (operations != null && operations.Length > 0)
+            {
+                string actions = EffectTokens(operations);
+                alternatives.Add(actions);
+                branch = label + "\n" + StatusText("possible", actions) + "\n" + StatusText("generated");
+            }
+            choices.Add((label, p.Choose(i), branch));
+        }
+        if (owner != null && alternatives.Count == p.Values.Count)
+        {
+            string options = string.Join(CoreLabel("option_or"), alternatives);
+            effectName = owner.OperationsBeforeChoice > 0
+                ? EffectTokens(owner.Operations, System.Math.Min(2, owner.OperationsBeforeChoice))
+                : options;
+            tip ??= StatusText("possible", options) + "\n" + StatusText("generated");
+        }
+        return string.IsNullOrEmpty(effectName) ? CoreLabel("choose_option") :
+            effectName + " · " + CoreLabel("choose_option");
+    }
+
+    private void BindOcgChoices(initScript_DuelDecisionPanel decision,
+        List<(string label, OcgReply reply, string tip)> choices, System.Action<OcgReply> send)
+    {
+        foreach (var (label, reply, tip) in choices)
+            AddButtonRow(decision.optionsRow, decision.optionButtonPrefab, label, () => send(reply), tip);
     }
 
     // A resolution can open a prompt after several intervening moves, including a summon.
@@ -1221,6 +1296,53 @@ public abstract partial class scr_Menu_DuelCanvas
         return (field, list);
     }
 
+    // The core appends face-up arrivals at the high end of the Extra Deck.
+    // The owner's hidden cards also have artwork, so always check position.
+    private int ExtraPreviewSlot(int seat, int belowOrder, bool presenting)
+    {
+        int best = -1;
+        for (int i = 0; i < boardSnapshot.Length; i++)
+        {
+            ref var item = ref boardSnapshot[i];
+            if (item.zone != CardZone.ExtraDeck || item.seat != seat || item.order >= belowOrder ||
+                item.card == null || presenting && pendingPileArrivals.Contains(i)) continue;
+            byte position = presenting ? playbackRefs[i].Position : ocgSlotMeta[i].position;
+            if ((position & OcgPosition.FaceUp) == 0) continue;
+            if (best < 0 || item.order > boardSnapshot[best].order) best = i;
+        }
+        return best;
+    }
+
+    private void ShowDeckStack(BoardTile tile, int seat, bool extra, bool presenting)
+    {
+        var stack = tile.parts["Stack"].transform;
+        int below = int.MaxValue;
+        for (int i = 0; i < stack.childCount; i++)
+        {
+            int slot = extra && below > 0 ? ExtraPreviewSlot(seat, below, presenting) : -1;
+            below = slot < 0 ? 0 : boardSnapshot[slot].order;
+            var view = tile.extraFaces?[i];
+            if (slot < 0 && view == null) continue;
+            // The prefab draws its three layers back to front.
+            var layer = stack.GetChild(stack.childCount - 1 - i);
+            layer.GetComponent<RawImage>().enabled = slot < 0;
+            if (slot < 0)
+            {
+                view.gameObject.SetActive(false);
+                continue;
+            }
+            if (view == null)
+            {
+                tile.extraFaces ??= new DuelCardView[stack.childCount];
+                tile.extraFaces[i] = view = DuelCardView.CreateFrom(duelCardViewPrefab, layer);
+                view.Fit();
+            }
+            view.gameObject.SetActive(true);
+            ref var item = ref boardSnapshot[slot];
+            BindMotionCard(view, item.card, item.art);
+        }
+    }
+
     private void DrawOcgBoard(bool popupOnly)
     {
         var host = ocgHost;
@@ -1256,7 +1378,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var activations = new HashSet<int>();                // commands using the activation highlight
         var phases = new (string label, OcgReply reply)[phaseCodes.Length];
         var hasPhase = new bool[phaseCodes.Length];
-        var choices = new List<(string label, OcgReply reply)>();
+        var choices = new List<(string label, OcgReply reply, string tip)>();
         var positions = new List<(string label, OcgReply reply)>();   // listed in the command menu, not the decision panel
         var pickSlots = new Dictionary<int, int>();       // slot -> index into Cards (or Cards.Count + Selected index)
         int stage = OcgPhaseStage(host.Board.Phase);
@@ -1339,27 +1461,26 @@ public abstract partial class scr_Menu_DuelCanvas
                 case OcgPromptKind.EffectYesNo:
                 case OcgPromptKind.YesNo:
                     prompt = OcgQuestion(host, p, stage, out questionContext, out questionTip, out questionSlot, out questionSource);
-                    choices.Add((CoreLabel("yes"), p.Yes()));
-                    choices.Add((CoreLabel("no"), p.No()));
+                    choices.Add((CoreLabel("yes"), p.Yes(), null));
+                    choices.Add((CoreLabel("no"), p.No(), null));
                     break;
                 case OcgPromptKind.Option:
-                    prompt = CoreLabel("choose_option");
-                    for (int i = 0; i < p.Values.Count; i++)
-                        choices.Add((OcgChoiceText(p.Values[i]) ?? string.Format(CoreLabel("option_n"), i + 1), p.Choose(i)));
+                    prompt = OcgOptionQuestion(host, p, choices, out questionContext, out questionTip,
+                        out questionSlot, out questionSource);
                     break;
                 case OcgPromptKind.StageAsk:
                     prompt = p.StageId;
-                    for (int i = 0; i < p.Count; i++) choices.Add((string.Format(CoreLabel("option_n"), i + 1), p.Choose(i)));
+                    for (int i = 0; i < p.Count; i++) choices.Add((string.Format(CoreLabel("option_n"), i + 1), p.Choose(i), null));
                     break;
                 case OcgPromptKind.AnnounceNumber:
                     prompt = CoreLabel("declare");
-                    for (int i = 0; i < p.Values.Count; i++) choices.Add((p.Values[i].ToString(), p.Choose(i)));
+                    for (int i = 0; i < p.Values.Count; i++) choices.Add((p.Values[i].ToString(), p.Choose(i), null));
                     break;
                 case OcgPromptKind.AnnounceRace:
                 case OcgPromptKind.AnnounceAttribute:
                     prompt = CoreLabel("declare");
                     for (int bit = 0, n = 0; bit < 32; bit++)
-                        if ((p.Mask & (1u << bit)) != 0) choices.Add((string.Format(CoreLabel("option_n"), ++n), p.Announce(1u << bit)));
+                        if ((p.Mask & (1u << bit)) != 0) choices.Add((string.Format(CoreLabel("option_n"), ++n), p.Announce(1u << bit), null));
                     break;
                 case OcgPromptKind.SelectPosition:
                     prompt = OcgCardName(p.Card.Code) + " · " + CoreLabel("position");
@@ -1370,9 +1491,9 @@ public abstract partial class scr_Menu_DuelCanvas
                     break;
                 case OcgPromptKind.RockPaperScissors:
                     prompt = CoreLabel("hand");
-                    choices.Add((CoreLabel("rock"), p.Hand(1)));
-                    choices.Add((CoreLabel("paper"), p.Hand(2)));
-                    choices.Add((CoreLabel("scissors"), p.Hand(3)));
+                    choices.Add((CoreLabel("rock"), p.Hand(1), null));
+                    choices.Add((CoreLabel("paper"), p.Hand(2), null));
+                    choices.Add((CoreLabel("scissors"), p.Hand(3), null));
                     break;
             }
             if (host.Retries > 0) prompt = CoreLabel("retry") + (prompt == null ? "" : " · " + prompt);
@@ -1668,6 +1789,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 concealed: preview >= 0 && (cards[preview].set || cards[preview].card == null), boardSlot: preview);
             if (presenting) RememberAnchor(tile, seat, zone, 0);
             string icon = zone == CardZone.Graveyard ? "Grave" : zone == CardZone.Banished ? "Exile" : "Stack";
+            if (icon == "Stack") ShowDeckStack(boardTiles[tile], seat, zone == CardZone.ExtraDeck, presenting);
             Decorate(tile, "Spell", preview >= 0 ? null : icon, legal && !picking && !placing, target, 0,
                 placing || picking && !target, label, seat, zone: zone, activates: activates);
         }
@@ -1889,8 +2011,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 title = prompt ?? CoreLabel("choose_option");
                 if (p.Kind is OcgPromptKind.EffectYesNo or OcgPromptKind.YesNo)
                     decisionCancel = () => SendOcgReply(p.No());
-                foreach (var (label, reply) in choices)
-                    AddButtonRow(decision.optionsRow, decision.optionButtonPrefab, label, () => SendOcgReply(reply));
+                BindOcgChoices(decision, choices, SendOcgReply);
             }
             else if (placing)
             {

@@ -356,6 +356,24 @@ public sealed class DuelCanvasPrefabChecks
             Assert.IsNotNull(plate.iconRoot.GetComponent<RectMask2D>());
             Assert.AreSame(plate.iconRoot, plate.icon.transform.parent);
             Assert.IsTrue(new SerializedObject(plate.icon).FindProperty("preserveIconPlacement").boolValue);
+            plate.iconRoot.gameObject.SetActive(true);
+            plate.icon.gameObject.SetActive(true);
+            plate.gameObject.SetActive(true);
+            CheckLoadedIcon(plate, 1024, 1024); // Raye's native icon dimensions.
+            CheckLoadedIcon(plate, 640, 960, true, -9.2f, -312.7f, 0.6f); // Sensei
+            CheckLoadedIcon(plate, 320, 160);
+            CheckLoadedIcon(plate, 512, 512, true, scale: 0.25f);
+            CheckLoadedIcon(plate, 256, 320, true, y: -12);
+            CheckLoadedIcon(plate, 256, 320, true, x: 8);
+            CheckLoadedIcon(plate, 1024, 1024);
+            // Ordinary card thumbnails always fit, even with a manually framed source.
+            var settings = new SerializedObject(plate.icon);
+            settings.FindProperty("preserveIconPlacement").boolValue = false;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            CheckLoadedIcon(plate, 320, 160, x: 8, y: -12, scale: 0.6f);
+            settings.FindProperty("preserveIconPlacement").boolValue = true;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            plate.gameObject.SetActive(false);
             var offset = plate.iconRoot.anchoredPosition;
             var zoom = plate.iconRoot.localScale;
             foreach (bool initial in new[] { false, true })
@@ -374,6 +392,59 @@ public sealed class DuelCanvasPrefabChecks
             }
         }
         finally { Object.DestroyImmediate(plate.gameObject); }
+    }
+
+    static void CheckLoadedIcon(initScript_DuelPlate plate, int width, int height,
+        bool manual = false, float x = 0, float y = 0, float scale = 1)
+    {
+        var box = plate.icon;
+        var image = box.picture;
+        var fitter = image.GetComponent<AspectRatioFitter>();
+        var texture = new Texture2D(width, height);
+        var sprite = Sprite.Create(texture, new Rect(0, 0, width, height), Vector2.one * 0.5f);
+        try
+        {
+            // Step the real post-load coroutine around a simulated portrait handler.
+            box.currentHandler = new PortraitManager.CharaPortrait_Image
+            {
+                icon_offset_x = x, icon_offset_y = y, icon_offset_size = scale
+            };
+            var draw = typeof(scr_CharIconBox).GetMethod("DrawCardIcon", BindingFlags.NonPublic | BindingFlags.Instance);
+            var routine = (System.Collections.IEnumerator)draw.Invoke(box, new object[] { null });
+            fitter.enabled = false;
+            image.enabled = false;
+            Assert.IsTrue(routine.MoveNext());
+            image.sprite = sprite;
+            image.SetNativeSize();
+            image.rectTransform.anchoredPosition = new Vector2(x, y);
+            image.rectTransform.localScale = Vector3.one * scale;
+            Assert.IsFalse(routine.MoveNext());
+            if (manual)
+            {
+                Assert.IsTrue(image.enabled);
+                Assert.IsFalse(fitter.enabled);
+                Assert.AreEqual(Vector2.one * 0.5f, image.rectTransform.anchorMin);
+                Assert.AreEqual(Vector2.one * 0.5f, image.rectTransform.anchorMax);
+                Assert.AreEqual(new Vector2(x, y), image.rectTransform.anchoredPosition);
+                Assert.AreEqual(Vector3.one * scale, image.rectTransform.localScale);
+                Assert.AreEqual(new Vector2(width, height), image.rectTransform.rect.size);
+                return;
+            }
+            Assert.IsTrue(image.enabled && fitter.isActiveAndEnabled);
+            Assert.AreEqual(Vector2.zero, image.rectTransform.anchoredPosition);
+            Assert.AreEqual(Vector3.one, image.rectTransform.localScale);
+            Assert.AreEqual(AspectRatioFitter.AspectMode.EnvelopeParent, fitter.aspectMode);
+            Assert.AreEqual((float)width / height, fitter.aspectRatio);
+            var frame = plate.iconRoot.rect;
+            Assert.AreEqual(frame.height, image.rectTransform.rect.height, 0.01f);
+            Assert.AreEqual(frame.height * width / height, image.rectTransform.rect.width, 0.01f);
+        }
+        finally
+        {
+            image.sprite = null;
+            Object.DestroyImmediate(sprite);
+            Object.DestroyImmediate(texture);
+        }
     }
 
     [Test]
@@ -1562,6 +1633,7 @@ public sealed class DuelCanvasPrefabChecks
             panel.titleHover.OnPointerExit(null);
             Assert.IsFalse(frame.gameObject.activeSelf);
             VerifyCurtainPrompt(copy.GetComponent<scr_Menu_DuelBoard>());
+            VerifyOptionPrompts(boardUi);
             VerifyChoiceRows(copy.GetComponent<scr_Menu_DuelBoard>());
         }
         finally
@@ -1928,6 +2000,142 @@ public sealed class DuelCanvasPrefabChecks
             else Assert.Fail("Unexpected Curtain prompt " + p.Kind);
         }
         Assert.Fail("Missing P1 choice during P2's Curtain. " + host.Error);
+    }
+
+    private static void VerifyOptionPrompts(scr_Menu_DuelBoard board)
+    {
+        const uint spell = 79628, bao = 4731783, blue = 89631139, reborn = 83764718;
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(Application.dataPath, "..",
+            "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw", "EraVaalmonica.json")));
+        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Instance;
+        var canvas = typeof(scr_Menu_DuelCanvas);
+        var panel = board.decision;
+        scr_SelectableText first = null;
+        // Resolve the spell after placing its counter. A Bao A Qu asks during targeting,
+        // before its chain resolves. Discarding a spell leaves only destruction available.
+        Check(spell, 0);
+        Check(bao, 1);
+        Check(bao, 0, single: true);
+        Check(spell, 1);
+
+        // Replay filtered SELECT_OPTION payloads through the actual question builder.
+        // The core expects a dense reply even when the displayed numbers have gaps.
+        using (var host = new OcgDuelHost(73, new[] { new[] { blue }, new[] { blue } },
+            new[] { System.Array.Empty<uint>(), System.Array.Empty<uint>() }, 0, false, false, startHand: 0))
+        {
+            CheckNumbers(93481594, 1, 1, 3);
+            CheckNumbers(93481594, 1, 2, 3);
+            CheckNumbers(27870337, 0, 3);
+            CheckNumbers(95113856, 1, 1, 2, 3, 4);
+            CheckNumbers(81560239, 1, 1, 2);
+            void CheckNumbers(uint code, uint firstSlot, params int[] printed)
+            {
+                var prompt = new OcgPrompt { Kind = OcgPromptKind.Option };
+                foreach (int number in printed) prompt.Values.Add(code * 16 + firstSlot + (uint)number - 1);
+                var choices = new List<(string label, OcgReply reply, string tip)>();
+                canvas.GetMethod("OcgOptionQuestion", hidden).Invoke(board,
+                    new object[] { host, prompt, choices, null, null, -1, null });
+                Assert.AreEqual(printed.Length, choices.Count);
+                for (int i = 0; i < printed.Length; i++)
+                {
+                    var text = (string)canvas.GetMethod("OcgChoiceText", BindingFlags.NonPublic | BindingFlags.Static)
+                        .Invoke(null, new object[] { prompt.Values[i] });
+                    Assert.AreEqual(text ?? "Option " + printed[i], choices[i].label);
+                    Assert.AreEqual(i, choices[i].reply.Value);
+                    StringAssert.Contains("Script summary", choices[i].tip);
+                    string[] actions = code switch
+                    {
+                        93481594 => new[] { "Special Summon from the hand", "additional Pendulum Summon", "Special Summon from the Pendulum Zones" },
+                        27870337 => new[] { "Place in the Pendulum Zone", "Add face-up to the Extra Deck", "Draw" },
+                        95113856 => new[] { "Banish from the field", "Banish at random from the hand", "Banish from the GY", "Banish from the top of the Deck" },
+                        81560239 => new[] { "Special Summon from the Deck", "Special Summon from the hand" },
+                        _ => throw new System.ArgumentOutOfRangeException(nameof(code))
+                    };
+                    StringAssert.Contains(actions[printed[i] - 1], choices[i].tip);
+                }
+            }
+        }
+
+        void Check(uint code, int selected, bool single = false)
+        {
+            Debug.Log($"Checking option prompt for {code}, reply {selected}, single {single}");
+            bool isSpell = code == spell;
+            uint hand = isSpell ? spell : single ? reborn : blue;
+            uint[] main = { hand, blue, blue, blue };
+            uint[] extra = { isSpell ? 59643u : bao };
+            using var host = new OcgDuelHost(73, new[] { main, main }, new[] { extra, System.Array.Empty<uint>() },
+                0, false, false, startHand: 1, topCards: new[] { new[] { hand }, new[] { blue } })
+                { ResponseMode = OcgResponseMode.Off };
+            host.Step();
+            Assert.IsTrue(host.DebugMoveCard(0, OcgLocation.Extra, 0, 0,
+                isSpell ? OcgLocation.SZone : OcgLocation.MZone, 0, OcgPosition.FaceUpAttack));
+            var p = host.Prompt;
+            Assert.AreEqual(OcgPromptKind.IdleCommand, p.Kind);
+            int activation = p.Activatable.FindIndex(a => a.Card.Code == code);
+            Assert.GreaterOrEqual(activation, 0, "Activate " + code);
+            host.Reply(p.Activate(activation));
+            if (p.Kind == OcgPromptKind.SelectPlace)
+            {
+                var places = new List<OcgPlace>();
+                p.AvailablePlaces(places);
+                host.Reply(p.Place(new[] { places[0] }));
+            }
+            if (p.Kind == OcgPromptKind.SelectCard)
+            {
+                Assert.AreEqual(1, p.Cards.Count, "Counter recipient or discard");
+                host.Reply(p.Pick(0));
+            }
+            Assert.AreEqual(OcgPromptKind.Option, p.Kind, code + " " + host.Error);
+            Assert.AreEqual(single ? 1 : 2, p.Values.Count);
+
+            canvas.GetMethod("BuildOcgSnapshot", hidden).Invoke(board, new object[] { host });
+            var choices = new List<(string label, OcgReply reply, string tip)>();
+            object[] args = { host, p, choices, null, null, -1, null };
+            var title = (string)canvas.GetMethod("OcgOptionQuestion", hidden).Invoke(board, args);
+            canvas.GetMethod("BindDecisionTitle", hidden).Invoke(board,
+                new[] { panel, args[3], title, args[4], args[5], args[6] });
+            Assert.IsTrue(panel.context.gameObject.activeSelf);
+            Assert.AreEqual((int)code, ((CardsDB.CardInfo)args[6]).id);
+            var name = (string)canvas.GetMethod("OcgCardName", BindingFlags.NonPublic | BindingFlags.Static)
+                .Invoke(null, new object[] { code });
+            // HoverableText retains the pending caption before Awake in EditMode.
+            StringAssert.Contains(name, panel.context.replaceText);
+            StringAssert.Contains(isSpell ? "Place counter" : "Destroy", panel.title.replaceText);
+            if (isSpell) StringAssert.DoesNotContain("Recover LP", panel.title.replaceText);
+            else if (!single) StringAssert.Contains("Special Summon", panel.title.replaceText);
+            canvas.GetMethod("ClearRows", hidden).Invoke(board, new object[] { panel.optionsRow });
+            canvas.GetMethod("BindOcgChoices", hidden).Invoke(board,
+                new object[] { panel, choices, (System.Action<OcgReply>)host.Reply });
+            var buttons = System.Array.FindAll(panel.optionsRow.GetComponentsInChildren<scr_SelectableText>(true),
+                button => button.gameObject.activeSelf);
+            Assert.AreEqual(p.Values.Count, buttons.Length);
+            if (first == null) first = buttons[0];
+            Assert.AreSame(first, buttons[0]);
+            string left = isSpell ? "Recover LP" : "Destroy";
+            string right = isSpell ? "Take damage" : "Special Summon";
+            for (int i = 0; i < buttons.Length; ++i)
+            {
+                Assert.IsTrue(buttons[i].Hover.UseButtonBounds);
+                string tip = buttons[i].GetCustomTooltip();
+                StringAssert.Contains("Script summary", tip);
+                StringAssert.Contains(i == 0 ? left : right, tip);
+                StringAssert.DoesNotContain(i == 0 ? right : left, tip);
+                if (isSpell) StringAssert.Contains("500", tip);
+                if (isSpell && i == 1) StringAssert.Contains("Search", tip);
+                if ((isSpell && i == 0) || (!isSpell && i == 1)) StringAssert.Contains("Banish", tip);
+            }
+            int before = host.Replies.Count;
+            board.Notify(buttons[selected].optionID);
+            Assert.Greater(host.Replies.Count, before);
+            Assert.AreEqual(selected, host.Replies[before].Value);
+            var player = host.Board.Players[0];
+            if (isSpell) Assert.AreEqual(selected == 0 ? 8500 : 7500, player.LP);
+            else
+            {
+                Assert.AreEqual(OcgPromptKind.SelectCard, p.Kind);
+                Assert.AreEqual(selected == 0 ? bao : blue, p.Cards[0].Card.Code);
+            }
+        }
     }
 
     private static void CheckHistoryBoard(DuelHistoryIcon icon)

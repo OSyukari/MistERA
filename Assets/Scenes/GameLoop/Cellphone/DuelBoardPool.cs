@@ -259,6 +259,7 @@ public abstract partial class scr_Menu_DuelCanvas
         internal CardPointer input;
         internal DuelSourceHighlight highlight;
         internal DuelCardView view;
+        internal DuelCardView[] extraFaces;
         internal Card card;
         internal Character_Trainable actor;
         internal PortraitManager face;

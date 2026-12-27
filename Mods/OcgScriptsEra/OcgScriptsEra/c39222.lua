@@ -83,7 +83,7 @@ end
 function s.ssfilter(c,e,p)
 	if not (Era.IsEraCard(c) or Era.IsGendered(c)) then return false end
 	if c:IsLocation(LOCATION_EXTRA) then
-		return Duel.GetLocationCountFromEx(p,p,nil,c)>0 and c:IsCanBeSpecialSummoned(e,0,p,true,false)
+		return Era.GetLocationCountFromExFree(p,p,nil,c)>0 and c:IsCanBeSpecialSummoned(e,0,p,true,false)
 	end
 	return Duel.GetLocationCount(p,LOCATION_MZONE)>0 and c:IsCanBeSpecialSummoned(e,0,p,true,false)
 end
@@ -131,7 +131,7 @@ function s.efop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.Hint(HINT_SELECTMSG,p,HINTMSG_SPSUMMON)
 			local tc=g:Select(p,1,1,nil):GetFirst()
 			if not tc then break end
-			if Duel.SpecialSummonStep(tc,0,p,p,true,false,POS_FACEUP) then
+			if Era.SpecialSummonStepFromExFree(tc,0,p,p,true,false,POS_FACEUP) then
 				local e1=Effect.CreateEffect(c)
 				e1:SetType(EFFECT_TYPE_SINGLE)
 				e1:SetCode(EFFECT_DISABLE)

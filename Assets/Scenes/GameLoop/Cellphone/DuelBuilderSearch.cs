@@ -240,6 +240,8 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             english = LocalCardText.GetEnglish(card.id);
         }
+        localized = DuelNames.FormatHeaders(localized, plain: true);
+        english = DuelNames.FormatHeaders(english, plain: true);
         if (english == localized) english = string.Empty;
 
         var entry = (localized, english);

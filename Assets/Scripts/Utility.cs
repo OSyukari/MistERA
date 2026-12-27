@@ -347,7 +347,7 @@ public static class UtilityEX
         return returnVal || newTags.Contains("mergeWithAll") || lastTags.Contains("mergeWithAll");
     }
 
-    static Regex regex_eventKeyword = new Regex(@"\$[a-zA-Z\._]+\$");
+    static Regex regex_eventKeyword = new Regex(@"\$[a-zA-Z0-9\._]+\$");
     /// <summary>
     /// This will auto run dictionary query parse on string s<br/>
     /// - Will replace _scopetarget_.name/room<br/>

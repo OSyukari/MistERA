@@ -771,7 +771,8 @@ Duel.RegisterEffect(e,0)
             summoned = true;
             return p.Activate(index);
         });
-        var equipped = hits.Single(h => h.Id == "duel:59650:equip").Cards;
+        // The summon notice captures the attachment before chain-end removal. The equip reaction waits for the End Phase.
+        var equipped = hits.Single(h => h.Id == "duel:59650:summon").Cards;
         var captive = equipped.Single(c => c.Role == 1);
         var free = equipped.Single(c => c.Role == -2 && c.Code == 14558127);
         Assert.AreEqual(14558127, captive.Code);

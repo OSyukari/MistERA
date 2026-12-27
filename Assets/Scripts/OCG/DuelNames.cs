@@ -233,6 +233,23 @@ namespace MistEra.Duels
     // Card identities, filters and deck lists always use the original definitions.
     public static class DuelNames
     {
+        // Keep authored section boundaries independent of translated wording and card type.
+        static readonly System.Text.RegularExpressions.Regex Header = new(
+            @"<style=""(?:Pendulum|Monster|Hyperdimension)"">([^<>\r\n]+)</style>");
+
+        public static string FormatHeaders(string text, bool plain = false)
+        {
+            if (string.IsNullOrEmpty(text) || !text.Contains("<style=")) return text;
+            return Header.Replace(text, match =>
+            {
+                int end = match.Index + match.Length;
+                string before = match.Index > 0 && text[match.Index - 1] != '\n' ? "\n" : "";
+                string after = end < text.Length && text[end] != '\r' && text[end] != '\n'
+                    && !(text[end] == '<' && match.NextMatch().Index == end) ? "\n" : "";
+                return before + (plain ? match.Groups[1].Value : match.Value) + after;
+            });
+        }
+
         static readonly DuelEffectText effects = new();
         public static string EffectLabel(CardsDB.CardInfo card, int index) => effects.EffectLabel(card, index);
         public static string EffectTooltip(CardsDB.CardInfo card, int index) => effects.EffectTooltip(card, index);
@@ -257,7 +274,7 @@ namespace MistEra.Duels
                 if (text.IndexOf(marker) >= 0)
                     text = text.Replace(marker.ToString(), "(" + (n + 1).ToString(CultureInfo.InvariantCulture) + ")");
             }
-            return text;
+            return FormatHeaders(text);
         }
 
         public static string Card(CardsDB.CardInfo card) =>
