@@ -62,13 +62,13 @@ function s.cpop(e,tp,eg,ep,ev,re,r,rp)
 		end
 	elseif code==39833 then
 		-- Fancia ①: place 1 "Solfachord Idol" Pendulum Monster (except Fancia) from Deck in PZone
-		if Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1) then
+		if Era.CanPlacePendulumInSZone(tp) then
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
 			local g=Duel.SelectMatchingCard(tp,function(mc)
 				return mc:IsSetCard(SET_DOREMI_IDOL) and mc:IsType(TYPE_PENDULUM) and not mc:IsCode(39833) and not mc:IsForbidden()
 			end,tp,LOCATION_DECK,0,1,1,nil)
 			if #g>0 then
-				Duel.MoveToField(g:GetFirst(),tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+				Era.PlacePendulumInSZone(g:GetFirst(),tp,tp,c)
 			end
 		end
 	elseif code==39834 then

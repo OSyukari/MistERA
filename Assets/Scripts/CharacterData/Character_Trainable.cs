@@ -3132,6 +3132,129 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         else return false;
     }
 
+    /// <summary>
+    /// UI tooltip explaining why canChooseSleep is currently false, including the exact failing condition,
+    /// the character's current-hour schedule, and their scheduled sleep window.
+    /// </summary>
+    public string GetCannotSleepTooltip()
+    {
+        int currentHour = scr_System_Time.current.getCurrentTime().Hour;
+        var party = this.FactionManager.CurrentParty;
+        bool inActiveParty = party != null && (party.isActive || (party.Room != null && party.Room.RoomChara.Contains(this)));
+
+        string reason;
+        if (ReproductionUtility.IsInIntenseLabor(this))
+        {
+            reason = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_labor");
+        }
+        else if (!canSleep)
+        {
+            if (!hasSleepNeed || Stats.SleepHours <= 0)
+            {
+                reason = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_noNeed");
+            }
+            else
+            {
+                int minAwakeHours = (Stats.SleepHours / 2) + 1;
+                reason = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_notTired")
+                    .Replace("$hours$", minAwakeHours.ToString());
+            }
+        }
+        else if (inActiveParty)
+        {
+            reason = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_partyWindow");
+        }
+        else if (!this.FactionManager.HasSleepSchedule)
+        {
+            reason = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_noSchedule");
+        }
+        else
+        {
+            reason = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_outsideWindow");
+        }
+
+        // Current schedule description
+        string currentSchedule;
+        if (inActiveParty)
+        {
+            currentSchedule = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_partySchedule")
+                .Replace("$party$", party.FactionDisplayName);
+        }
+        else
+        {
+            var slot = this.FactionManager.CurrentJobPost(currentHour);
+            string slotName = slot != null ? slot.Name : "";
+            var faction = this.FactionManager.CurrentJobScheduleFaction(currentHour);
+            if (string.IsNullOrWhiteSpace(slotName))
+            {
+                slotName = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_freeTime");
+            }
+            if (faction != null && !string.IsNullOrWhiteSpace(faction.FactionDisplayName))
+            {
+                currentSchedule = $"{slotName}（{faction.FactionDisplayName}）";
+            }
+            else
+            {
+                currentSchedule = slotName;
+            }
+        }
+
+        // Scheduled sleep window
+        var sleepMask = new bool[24];
+        if (inActiveParty)
+        {
+            foreach (int h in party.SleepHours)
+            {
+                if (h >= 0 && h < 24) sleepMask[h] = true;
+            }
+        }
+        else
+        {
+            this.FactionManager.FillScheduledSleepHours(sleepMask);
+        }
+        string sleepWindow = FormatHourRanges(sleepMask);
+
+        string header = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep");
+        string scheduleLine = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_currentSchedule")
+            .Replace("$hour$", $"{currentHour:D2}:00")
+            .Replace("$schedule$", currentSchedule);
+        string windowLine = LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_sleepWindow")
+            .Replace("$window$", sleepWindow);
+
+        return $"{header}：{reason}\n{scheduleLine}\n{windowLine}";
+    }
+
+    static string FormatHourRanges(bool[] mask24)
+    {
+        int count = 0;
+        int firstFalse = -1;
+        for (int h = 0; h < 24; h++)
+        {
+            if (mask24[h]) count++;
+            else if (firstFalse < 0) firstFalse = h;
+        }
+        if (count == 0) return LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep_none");
+        if (count == 24) return "00:00-24:00";
+
+        var ranges = new List<string>();
+        int offset = 1;
+        while (offset <= 24)
+        {
+            int h = (firstFalse + offset) % 24;
+            if (!mask24[h]) { offset++; continue; }
+            int start = h;
+            int len = 0;
+            while (offset <= 24 && mask24[(firstFalse + offset) % 24])
+            {
+                len++;
+                offset++;
+            }
+            int end = (start + len) % 24;
+            ranges.Add($"{start:D2}:00-{end:D2}:00");
+        }
+        return String.Join(", ", ranges);
+    }
+
 
     [JsonIgnore] public bool shouldRest { get
         {
@@ -4299,10 +4422,28 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 else if (accepted.Count >= 1)
                 {
                     var randRel = Utility.GetRandomElement(accepted);
+                    bool intimateOrPermitted = randRel.HasRelationshipType(SexualRelationshipTypeIDs)
+                        || PermissionService.HasPermission(randRel, "permission_intimacy_high");
+                    if (!intimateOrPermitted)
+                    {
+                        selfTags.Add("reluctant_assault");
+                        var logger = wakeupEV.silent ? wakeupEV.message.exp
+                            : scr_System_CampaignManager.current.isCharaVisibleToPlayer(this.RefID) ? scr_UpdateHandler.current.GetExpLogs() : null;
+                        // Desire pushes passive/reluctant acceptance on the spot, but waking up to an
+                        // unpermitted assault still instills Fear & Badwill that dominate once Desire subsides.
+                        this.Relationships.IncreaseRelationshipWith(randRel.TargetID, RelationshipScoreType.Fear, 20, logger);
+                        this.Relationships.IncreaseRelationshipWith(randRel.TargetID, RelationshipScoreType.Badwill, 15, logger);
+
+                        memInst.ResetInternal(Memory_Response.Accept, Memory_Attitude.Dislike);
+                        memInst.targets = new List<int>() { randRel.TargetID };
+                        memInst.AddMoodletScore(-1, -2, 0);
+                        memEntry.Duration = Stats.MemoryLength * 4;
+                        memEntry.ReEstablishParent(this);
+                    }
                     wakeupEV.AppendStrings["wake_after_assault"] = new List<string> { "success" };
                     var message = this.Relationships.Personality.GetKOJOMessage("OnNightAssaultSuccess", randRel, selfTags, new List<string>());
                     if (message != null && message.message == "") message.message = $"(OnNightAssaultSuccess: {FirstName})";
-                    Debug.Log($"({FirstName}) detected night assault accept count {accepted.Count}, random select {randRel.TargetName}, message {message.message}");
+                    Debug.Log($"({FirstName}) detected night assault accept count {accepted.Count}, random select {randRel.TargetName}, reluctant={!intimateOrPermitted}, message {message.message}");
                     // Deferred twice on purpose: this closure only runs once ExecuteCallback("onWakeUp")
                     // invokes it (after OnCharaWakeUp's Line entry has already queued its own message via
                     // AddEventCallback), and queuing AddLog here rather than calling it directly keeps our

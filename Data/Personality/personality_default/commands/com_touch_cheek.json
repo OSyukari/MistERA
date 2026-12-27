@@ -379,6 +379,46 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_touch_cheek_Receiver_Fail_Intimate_1",
+                                        "com_touch_cheek_Receiver_Fail_Intimate_2",
+                                        "com_touch_cheek_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_touch_cheek_Receiver_Fail_Friendly_1",
+                                        "com_touch_cheek_Receiver_Fail_Friendly_2",
+                                        "com_touch_cheek_Receiver_Fail_Friendly_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "justWokenUp"
                                         ]
@@ -701,7 +741,13 @@
                 "com_touch_cheek_Begin_15": "$self$抬手凑近对方的脸颊，嘴角微扬：“看着挺软的。”",
                 "com_touch_cheek_Begin_16": "“我碰一下脸，别躲啊。”",
                 "com_touch_cheek_Ongoing_2": "“别乱动，脸都要被我捏歪了。”$self$一边轻捏一边偏头看了一眼。",
-                "com_touch_cheek_Ongoing_3": "$self$掌心托着对方的下颌轻轻摩挲着：“挺暖和的。”"
+                "com_touch_cheek_Ongoing_3": "$self$掌心托着对方的下颌轻轻摩挲着：“挺暖和的。”",
+                "com_touch_cheek_Receiver_Fail_Intimate_1": "$self$鼓起脸颊含糊地抗议：“唔——别捏那么重啦，脸都要被你拉变形了！”",
+                "com_touch_cheek_Receiver_Fail_Intimate_2": "$self$笑着把$target$的手拉下来握住：“好啦好啦，都捏红了，别一直玩我的脸嘛。”",
+                "com_touch_cheek_Receiver_Fail_Intimate_3": "$self$眨了眨眼，带着点撒娇的语气：“笨蛋，手劲太大了啦，轻轻摸才舒服嘛。”",
+                "com_touch_cheek_Receiver_Fail_Friendly_1": "$self$连忙拍开$target$的手，揉着脸颊抱怨：“疼疼疼！你这是捏脸还是拧螺丝啊！”",
+                "com_touch_cheek_Receiver_Fail_Friendly_2": "$self$撇了撇嘴往后一仰：“别拿我的脸当橡皮泥捏啦，妆都要花了。”",
+                "com_touch_cheek_Receiver_Fail_Friendly_3": "$self$没好气地瞪了$target$一眼：“行了，捏够了没有？再捏我可要捏回去了哦。”"
             },
             "en-us": {
                 "com_touch_cheek_Begin_1": "$self$ doesn't shy away, but instead leans her cheek into $target$'s palm, like a small animal seeking affection.",

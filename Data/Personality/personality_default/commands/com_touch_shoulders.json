@@ -379,6 +379,46 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_touch_shoulders_Receiver_Fail_Intimate_1",
+                                        "com_touch_shoulders_Receiver_Fail_Intimate_2",
+                                        "com_touch_shoulders_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_touch_shoulders_Receiver_Fail_Friendly_1",
+                                        "com_touch_shoulders_Receiver_Fail_Friendly_2",
+                                        "com_touch_shoulders_Receiver_Fail_Friendly_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "justWokenUp"
                                         ]
@@ -724,7 +764,13 @@
                 "com_touch_shoulders_Ongoing_2": "“力道重了就吱一声。”$self$一边捏肩一边偏头看了一眼。",
                 "com_touch_shoulders_Ongoing_3": "$self$指腹顺着斜方肌来回按压着：“放松点，别跟块石头似的。”",
                 "com_touch_shoulders_5": "$self$揉散了肩颈那块硬结，朝$target$点点头：“平时别总端着架子，累。”",
-                "com_touch_shoulders_6": "“嗯，力道还行吧？”$self$收回手活动了一下指关节。"
+                "com_touch_shoulders_6": "“嗯，力道还行吧？”$self$收回手活动了一下指关节。",
+                "com_touch_shoulders_Receiver_Fail_Intimate_1": "$self$缩了缩肩膀，轻呼一声：“唔，按得太重了啦！虽然知道你是想帮我放松，但手法有点太猛了。”",
+                "com_touch_shoulders_Receiver_Fail_Intimate_2": "$self$回头嗔怪地看了$target$一眼：“手好凉呀，突然搭上来冰了我一激灵。”",
+                "com_touch_shoulders_Receiver_Fail_Intimate_3": "$self$红着脸拍拍$target$的手背：“先停一下啦，这里被你按得有点酸麻了。”",
+                "com_touch_shoulders_Receiver_Fail_Friendly_1": "$self$倒吸一口凉气，连忙扭开肩膀：“疼疼疼！你这是捏肩还是拆骨头啊！”",
+                "com_touch_shoulders_Receiver_Fail_Friendly_2": "$self$抖了抖肩膀躲开：“哇，手也太冰了吧，别突然搭我肩上啦。”",
+                "com_touch_shoulders_Receiver_Fail_Friendly_3": "$self$揉了揉肩膀没好气地笑笑：“行了，你的按摩技术有待提高，先饶了我吧。”"
             },
             "en-us": {
                 "com_touch_shoulders_Begin_A_1": "$self$ naturally leans closer to $target$, dipping her shoulder slightly to meet their hand.",

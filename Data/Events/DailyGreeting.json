@@ -1,0 +1,165 @@
+{
+    "_doc": "Room greeting / non-greeting reaction narration event launched by RelationshipManager.NotifyMeeting (DailyGreeting). Keeps third-person narration here while DailyGreeting kojo supplies character speech lines ($greetingSpeech$).",
+    "Events": {
+        "list": [
+            {
+                "ID": "DailyGreetingEvent",
+                "allowDuplicate": true,
+                "trigger": "None",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] },
+                        { "parameters": [ "isConscious" ] }
+                    ]
+                },
+                "TargetValidators": [],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "pick_narration",
+                        "options": [
+                            {
+                                "option": "_severe_first",
+                                "self_chara_conditions": [
+                                    { "parameters": [ "appendStringEquals", "greetingStressTier", "severe" ] },
+                                    { "parameters": [ "appendStringEquals", "greetingFirstToday", "true" ] }
+                                ],
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration_severe_first" ] }
+                                ]
+                            },
+                            {
+                                "option": "_severe_repeat",
+                                "self_chara_conditions": [
+                                    { "parameters": [ "appendStringEquals", "greetingStressTier", "severe" ] }
+                                ],
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration_severe_repeat" ] }
+                                ]
+                            },
+                            {
+                                "option": "_moderate_first",
+                                "self_chara_conditions": [
+                                    { "parameters": [ "appendStringEquals", "greetingStressTier", "moderate" ] },
+                                    { "parameters": [ "appendStringEquals", "greetingFirstToday", "true" ] }
+                                ],
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration_moderate_first" ] }
+                                ]
+                            },
+                            {
+                                "option": "_moderate_repeat",
+                                "self_chara_conditions": [
+                                    { "parameters": [ "appendStringEquals", "greetingStressTier", "moderate" ] }
+                                ],
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration_moderate_repeat" ] }
+                                ]
+                            },
+                            {
+                                "option": "_normal_first",
+                                "self_chara_conditions": [
+                                    { "parameters": [ "appendStringEquals", "greetingFirstToday", "true" ] }
+                                ],
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration_normal_first" ] }
+                                ]
+                            },
+                            {
+                                "option": "_normal_repeat",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration_normal_repeat" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration_severe_first",
+                        "line": "event_DailyGreeting_severe_first",
+                        "nextEntryLabel": "check_speech"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration_severe_repeat",
+                        "line": "event_DailyGreeting_severe_repeat",
+                        "nextEntryLabel": "check_speech"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration_moderate_first",
+                        "line": "event_DailyGreeting_moderate_first",
+                        "nextEntryLabel": "check_speech"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration_moderate_repeat",
+                        "line": "event_DailyGreeting_moderate_repeat",
+                        "nextEntryLabel": "check_speech"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration_normal_first",
+                        "line": "event_DailyGreeting_normal_first",
+                        "nextEntryLabel": "check_speech"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration_normal_repeat",
+                        "line": "event_DailyGreeting_normal_repeat",
+                        "nextEntryLabel": "check_speech"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "check_speech",
+                        "options": [
+                            {
+                                "option": "_has_speech",
+                                "self_chara_conditions": [
+                                    { "parameters": [ "appendStringEquals", "greetingHasSpeech", "true" ] }
+                                ],
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "print_speech" ] }
+                                ]
+                            },
+                            {
+                                "option": "_silent",
+                                "Results": [
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "print_speech",
+                        "line": "$greetingSpeech$",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "DailyGreetingEvent": "日常照面",
+                "event_DailyGreeting_severe_first": "一看到$target.name$，$self.name$的身体不由自主地僵住了，连忙低下头避开视线，没有开口打招呼。",
+                "event_DailyGreeting_severe_repeat": "$self.name$察觉到$target.name$靠近，绷紧了肩膀，一言不发地避开了目光。",
+                "event_DailyGreeting_moderate_first": "看到$target.name$，$self.name$的神情明显紧绷起来，只是勉强点了点头便移开了视线。",
+                "event_DailyGreeting_moderate_repeat": "$self.name$看到$target.name$后显得有些紧张，沉默地移开了视线。",
+                "event_DailyGreeting_normal_first": "$self.name$今天第一次问候$target.name$。",
+                "event_DailyGreeting_normal_repeat": "$self.name$向$target.name$礼貌地打招呼。"
+            },
+            "en-us": {
+                "DailyGreetingEvent": "Daily Greeting",
+                "event_DailyGreeting_severe_first": "The moment $self.name$ sees $target.name$, their body stiffens; they quickly lower their gaze and avoid greeting them.",
+                "event_DailyGreeting_severe_repeat": "Noticing $target.name$ nearby, $self.name$ tenses their shoulders and looks away in silence.",
+                "event_DailyGreeting_moderate_first": "Seeing $target.name$, $self.name$'s expression tightens; they manage only a stiff nod before looking away.",
+                "event_DailyGreeting_moderate_repeat": "$self.name$ grows visibly tense upon seeing $target.name$ and averts their eyes.",
+                "event_DailyGreeting_normal_first": "$self.name$ greets $target.name$ for the first time today.",
+                "event_DailyGreeting_normal_repeat": "$self.name$ greets $target.name$ politely."
+            }
+        }
+    }
+}

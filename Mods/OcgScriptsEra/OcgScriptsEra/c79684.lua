@@ -13,9 +13,13 @@ function c79684.initial_effect(c)
 		e:SetTarget(function(_,tc) return Era.Sugar.treat(tc) end)
 		c:RegisterEffect(e)
 	end
+	-- eraOCG2 79684: 效果后诱发 ("「シュガァラッシュ」速攻魔法・罠カードが発動した場合").
+	-- Must be TRIGGER_O + EVENT_CHAIN_SOLVED + EFFECT_FLAG_DELAY so it enters SEGOC (自排连锁) alongside
+	-- 59680/59681/59682 in the new chain after the Sugar Rush Spell/Trap resolves.
 	local e=Effect.CreateEffect(c)
-	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O)
-	e:SetCode(EVENT_CHAINING)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	e:SetCode(EVENT_CHAIN_SOLVED)
 	e:SetRange(LOCATION_FZONE)
 	e:SetCategory(CATEGORY_TODECK+CATEGORY_DRAW)
 	e:SetCondition(function(e,tp,eg,ep,ev,re)

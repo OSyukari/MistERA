@@ -19,6 +19,8 @@ public abstract partial class scr_Menu_DuelCanvas
     private CardPageRunner runner;
     private Card previewCard;
     private int previewSlot = -1;
+    private int previewDuelistSeat = -1;
+    private MistEra.Duels.Ocg.OcgDuelistInfo previewDuelist;
     private CardPointer highlightedPointer;
     private bool hasPreviewLinks;
     private string previewName;
@@ -61,6 +63,8 @@ public abstract partial class scr_Menu_DuelCanvas
         ClearBoardPool();
         ClearDynamicList(pageButtons, pageObjects);
         previewCard = null;
+        previewDuelistSeat = -1;
+        previewDuelist = null;
         previewSlot = -1;
         pendingPreviewKey = -1;
         highlightedPointer = null;
@@ -610,7 +614,7 @@ public abstract partial class scr_Menu_DuelCanvas
     // A deck copy passes its key and accessors. Board slots use the duel's own choices.
     private void Preview(Card card, Character_Trainable actor, string nameOverride = null, int slot = -1,
         string artKey = null, System.Func<string> readArt = null, System.Action<string> writeArt = null,
-        bool refresh = false)
+        bool refresh = false, int duelistSeat = -1)
     {
         if (liveBoard && slot >= 0)
         {
@@ -625,13 +629,16 @@ public abstract partial class scr_Menu_DuelCanvas
                 : TileArt(card, artCard, slot, readArt?.Invoke()), out _);
         }
         if (!refresh && previewCard == card && actor == previewActor && previewName == nameOverride && previewSlot == slot &&
-            previewArtKey == artKey) return;
+            previewArtKey == artKey && previewDuelistSeat == duelistSeat) return;
         if (liveBoard && (previewSlot != slot || previewCard != card || previewActor != actor || previewName != nameOverride))
             BoardCanvas.cardInfo.SetOriginalAvailable(false, null);
         previewArtKey = artKey;
         previewArtRead = readArt;
         previewArtWrite = writeArt;
         previewSlot = slot;
+        previewDuelistSeat = duelistSeat;
+        // Text and artwork share one snapshot. During playback the core is ahead of the visible board.
+        previewDuelist = duelistSeat >= 0 && playbackHost == null ? ocgHost.DuelistSnapshot(duelistSeat) : null;
         previewName = nameOverride;
         previewCard = card;
         previewActor = actor;

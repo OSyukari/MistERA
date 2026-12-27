@@ -2078,99 +2078,10 @@ public class Character_Body
                         // ejaculating ends the acts using this penis after their current round
                         EndActsUsingOrgan(shooter);
 
-                        // find valid container for cum
+                        // PT-28: Interactive ejaculation target selection (player), condom keep/remove,
+                        // oral cum branching, first-creampie detection, narration, and OnEjaculate kojo.
+                        EjaculationUtility.HandleEjaculation(Owner, part, shooter, cum, cumAmount, selfTag, message, exp);
 
-                        if (scr_System_CentralControl.current.DLOG_NSFW.log_Cum) Debug.Log($"[CumDebug] {Owner.FirstName} part={shooter.DisplayName} canFuck={shooter.canFuck} lastInteractedCount={shooter.LastInteactedRefs.Count} refs=[{string.Join(",", shooter.LastInteactedRefs.ConvertAll(x => x == null ? "NULL" : $"{x.Owner?.FirstName}.{x.baseID}"))}]");
-
-                        List<BodyInternal_Instance> possiblecontainers = shooter.LastInteactedRefs.FindAll(x => x.canContain);
-                        List<BodyInternal_Instance> possibleEmptyContainers = possiblecontainers.FindAll(x => !x.containsOverCapacity);
-
-                        BodyInternal_Instance container = (possibleEmptyContainers.Count > 0 ? Utility.GetRandomElement(possibleEmptyContainers)
-                                        : (possiblecontainers.Count > 0 ? Utility.GetRandomElement(possiblecontainers) : null));
-
-                        if (scr_System_CentralControl.current.DLOG_NSFW.log_Cum) Debug.Log($"[CumDebug] {Owner.FirstName} containers={possiblecontainers.Count} emptyContainers={possibleEmptyContainers.Count} selectedContainer={container?.Owner?.FirstName}.{container?.baseID ?? "NONE (cum on ground)"}");
-
-
-                        // source snapshot before the load can merge into other contents (Plan_BodyTraces.md 5.3)
-                        var cumTraceSource = TraceSource.FromCum(cum as Item_Instance_Cum);
-
-                        // a condom worn on this penis catches it (ItemComponent_Contents) and stays on
-                        var wornCondom = SingleUseEquipUtility.GetWornContainer(shooter);
-                        if (wornCondom != null)
-                        {
-                            DeliverIntoWornContainer(shooter, wornCondom, cum, cumAmount, selfTag, exp);
-                            // some stays on the penis (surface residue, the load itself is not reduced)
-                            if (shooter.Base.wornContainerCumTraceRatio > 0)
-                                TraceUtility.Land(shooter, null, TraceUtility.CumTraceID, cumAmount * shooter.Base.wornContainerCumTraceRatio, cumTraceSource);
-                        }
-                        else if (container != null)
-                        {   // if valid bodyinternal container exist : Fucker != null && Fucker.canContain
-                            // shot into a vagina / anus: a bit stays on the penis (surface residue, the load itself is not reduced)
-                            if (container.Base.penetratorCumTraceRatio > 0)
-                                TraceUtility.Land(shooter, null, TraceUtility.CumTraceID, cumAmount * container.Base.penetratorCumTraceRatio, cumTraceSource);
-                            // Share only across this ingest and its follow-up grant, never across actors or loads.
-                            var forbiddenIngestExperienceIDs = new HashSet<string>();
-                            if (!container.Ingest(cum, exp, true, forbiddenExperienceIDs: forbiddenIngestExperienceIDs))
-                            {
-                                scr_System_CampaignManager.current.Map.FindRoomByChara(ownerRefID).AddItem(cum);
-                                // cum on ground, write message
-                                exp.AppendClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_none")
-                                    .Replace("$amount$", $"{cum.Comp_Ingestible.amount.ToString("N0")}"));
-                            }
-
-                            exp.PrependClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_prepend"));
-
-                            // handheld toys (onahole) have no Parent part, only an acting owner
-                            container.Owner?.Body?.NotifyInternalsContentChange();
-                            string key = "ui_entry_memory_description_cum_";
-                            // ADDLOG CUM FOR RECEIVER
-                            List<string> containerTags = new List<string>(container.Base.tags) { };
-                            containerTags.Add("cum");
-                            UtilityEX.GetActorTag(ref containerTags, container.Owner);
-                            if (container.Sensitivity != "") containerTags.Add(container.Sensitivity);
-
-                            UtilityEX.CheckExperienceGainNoStimulate(container.Owner, cumAmount, false, containerTags, new List<string>(), exp, forbiddenIngestExperienceIDs);
-
-                            // relationship cost of what the receiver gained here without permission (PermissionDefinition.consequences:
-                            // experience_sex_V_cum_total -> permission_sex_unprotected / _dangerday_creampie, _A_cum_total -> _sex_anal).
-                            // forbiddenIngestExperienceIDs holds every experience this ingest + gain just credited.
-                            bool withoutPermission = PermissionConsequences.Apply(container.Owner, part.Owner, forbiddenIngestExperienceIDs, cumAmount, containerTags, exp);
-
-                            var desc = LocalizeDictionary.QueryThenParse(withoutPermission ? "ui_entry_memory_description_creampie_nopermission" : "ui_entry_memory_description_creampie");
-                            desc = desc.Replace("$target$", part.Owner.FirstName)
-                                        .Replace("$cum_verb$", LocalizeDictionary.QueryThenParse(key + container.Base.ID))
-                                        .Replace("$amount$", cumAmount.ToString("N0"));
-
-                            // ADDLOG CUM FOR SHOOTER
-                            var desc2 = LocalizeDictionary.QueryThenParse( "ui_entry_memory_description_cumOnto");
-                            desc2 = desc2.Replace("$target$", container.Owner.FirstName)
-                                        .Replace("$cum_verb$", LocalizeDictionary.QueryThenParse(key + container.Base.ID))
-                                        .Replace("$amount$", cumAmount.ToString("N0"));
-
-                            var memInst2 = new MemInstance(new List<int>() { part.Owner.RefID }, selfTag, "", -1, -1, false, Memory_Response.Accept, withoutPermission ? Memory_Attitude.Hate : Memory_Attitude.Like, desc);
-                            container.Owner.Memory.AddEntry(memInst2, containerTags, -1, true);
-
-                            var memInst3 = new MemInstance(new List<int>() { container.Owner.RefID }, containerTags, "", -1, -1, true, Memory_Response.Accept, Memory_Attitude.Like, desc2);
-                            part.Owner.Memory.AddEntry(memInst3, selfTag, -1, true);
-                        }
-                        else
-                        {   // cum on ground
-                            var groundRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(ownerRefID);
-                            groundRoom.AddItem(cum);
-                            // always say how much and where it went (no insertion = the floor)
-                            exp.AppendClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_ground")
-                                .Replace("$room$", groundRoom.DisplayNameShort)
-                                .Replace("$amount$", cumAmount.ToString("N0")));
-                            exp.PrependClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_prepend"));
-
-                            // ADDLOG CUM FOR SHOOTER
-                            var desc = LocalizeDictionary.QueryThenParse("ui_entry_memory_description_cum");
-                            desc = desc.Replace("$amount$", cumAmount.ToString("N0"));
-
-
-                            var memInst4 = new MemInstance(new List<int>() { part.Owner.RefID }, new List<string>() { "" }, "", -1, -1, true, Memory_Response.Accept, Memory_Attitude.Like, desc);
-                            part.Owner.Memory.AddEntry(memInst4, selfTag, -1, true);
-                        }
                         climaxDebuff -= 200;
                         part.TryModOwnerStimulationStatus(-200);
 

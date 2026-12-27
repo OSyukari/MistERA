@@ -72,12 +72,12 @@ end
 function s.epcon(e,tp,eg,ep,ev,re,r,rp)
 	local tc=e:GetLabelObject()
 	return tc and tc:GetFlagEffect(id)>0 and tc:IsLocation(LOCATION_MZONE) and tc:IsControler(tp)
-		and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1))
+		and Era.CanPlacePendulumInSZone(tp)
 end
 function s.epop(e,tp,eg,ep,ev,re,r,rp)
 	local tc=e:GetLabelObject()
 	if tc and tc:IsLocation(LOCATION_MZONE) and tc:IsControler(tp)
-		and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1)) then
-		Duel.MoveToField(tc,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+		and Era.CanPlacePendulumInSZone(tp) then
+		Era.PlacePendulumInSZone(tc,tp,tp,tc)
 	end
 end

@@ -983,7 +983,21 @@ public class MemoryManager
         MemInstance memInstance = new MemInstance(targets, targetTags, ep.targetCOM == null ? "" : ep.targetCOM.ID, ep.VariantID, ep.Master == null ? -1 : ep.Master.SocialIdentity.RefID, isDoer, interrupted ? Memory_Response.Interrupted : ep.Response, attitude, description);
         if (memInstance.response == Memory_Response.None) Debug.LogError($"Logging Null response memory on {Owner.FirstName} about {memInstance.description}");
 
-        if ((ep.Response == Memory_Response.Accept || ep.Response >= Memory_Response.Success) && ep.targetCOM != null && ep.targetCOM.DifficultyCheck != null)
+        var effectiveResponse = interrupted ? Memory_Response.Interrupted : ep.Response;
+        var moodCfg = ep.targetCOM != null ? ep.targetCOM.GetEffectiveOutcomeMoodlets(ep.VariantID) : null;
+        if ((moodCfg != null && moodCfg.suppressAttitudeMood) || (ep.targetCOM != null && ep.targetCOM.comTags.Contains("coercion")))
+        {
+            if (!memInstance.tags.Contains("no_attitude_mood")) memInstance.tags.Add("no_attitude_mood");
+        }
+
+        if (moodCfg != null)
+        {
+            if (moodCfg.TryGetDelta(effectiveResponse, isDoer, out float dm, out float ds, out float dl))
+            {
+                memInstance.AddMoodletScore(dm, ds, dl);
+            }
+        }
+        else if ((ep.Response == Memory_Response.Accept || ep.Response >= Memory_Response.Success) && ep.targetCOM != null && ep.targetCOM.DifficultyCheck != null)
         {
             var dc = ep.targetCOM.DifficultyCheck;
             memInstance.AddMoodletScore(dc.moodMod, dc.stressMod, dc.lustMod);

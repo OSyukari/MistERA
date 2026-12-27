@@ -6,7 +6,7 @@ local SET_SPP=SET_SLAVE_PREDICTION_PRINCESS or 0xe76
 local BIBLIO=59526
 
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	-- P① Your Prediction Princess monsters can attack in Defense Position (apply DEF)
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD)
@@ -132,13 +132,13 @@ function s.thop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(s.thfilter),tp,LOCATION_GRAVE+LOCATION_EXTRA,0,1,1,nil)
 	if #g==0 or Duel.SendtoHand(g,nil,REASON_EFFECT)==0 then return end
 	Duel.ConfirmCards(1-tp,g)
-	if (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1))
+	if Era.CanPlacePendulumInSZone(tp)
 		and Duel.IsExistingMatchingCard(s.placefilter,tp,LOCATION_MZONE+LOCATION_EXTRA,0,1,nil)
 		and Duel.SelectYesNo(tp,aux.Stringid(id,3)) then
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
 		local pg=Duel.SelectMatchingCard(tp,s.placefilter,tp,LOCATION_MZONE+LOCATION_EXTRA,0,1,1,nil)
 		if #pg>0 then
-			Duel.MoveToField(pg:GetFirst(),tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+			Era.PlacePendulumInSZone(pg:GetFirst(),tp,tp,e:GetHandler())
 		end
 	end
 end

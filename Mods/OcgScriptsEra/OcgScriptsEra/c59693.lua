@@ -1,7 +1,7 @@
 --EcM Litera (59693)
 local s,id=GetID()
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	Era.EcM.RegisterPendulumSummon(c,id)
 	--P1: When an EcM monster is attacked -> battle damage to you becomes 0, destroy self
 	local e1=Effect.CreateEffect(c)
@@ -9,7 +9,7 @@ function s.initial_effect(c)
 	e1:SetCategory(CATEGORY_DESTROY)
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
 	e1:SetCode(EVENT_ATTACK_ANNOUNCE)
-	e1:SetRange(LOCATION_PZONE)
+	e1:SetRange(LOCATION_SZONE)
 	e1:SetCountLimit(1,id+300000)
 	e1:SetCondition(s.bdcon)
 	e1:SetTarget(s.bdtg)
@@ -33,7 +33,7 @@ function s.initial_effect(c)
 end
 function s.bdcon(e,tp,eg,ep,ev,re,r,rp)
 	local d=Duel.GetAttackTarget()
-	return d and d:IsFaceup() and d:IsControler(tp) and d:IsSetCard(SET_ECM)
+	return e:GetHandler():IsFaceup() and d and d:IsFaceup() and d:IsControler(tp) and d:IsSetCard(SET_ECM)
 end
 function s.bdtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return true end

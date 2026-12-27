@@ -695,6 +695,14 @@
             ],
             "AcceptanceCheck":{ "baseAcceptanceValue":5 },
             "DifficultyCheck":{ "baseD20Check":6 },
+            "outcomeMoodlets":{
+                "suppressAttitudeMood":true,
+                "onSuccess":{ "receiver":{ "mood":-1, "stress":-2 } },
+                "onCriticalSuccess":{ "receiver":{ "mood":-2, "stress":-3 } },
+                "onFailure":{ "receiver":{ "mood":-1, "stress":-1 } },
+                "onCriticalFailure":{ "receiver":{ "mood":-2, "stress":-2 } },
+                "onRefuse":{ "receiver":{ "mood":-1, "stress":-1 } }
+            },
             "description_begin":{
                 "Entries":[
                     {
@@ -848,6 +856,7 @@
                 "com_interaction_goto_schedule_work": "前往工作地点",
                 "com_interaction_goto_schedule_booking": "前往预约地点",
                 "com_interaction_goto_schedule_home": "回家",
+                "com_interaction_goto_schedule_bedroom": "回到寝室",
                 "com_interaction_goto_schedule_noSchedule": "当前时段没有需要前往的地点",
                 "com_interaction_goto_schedule_noPath": "无法找到前往$room$的路线",
                 "com_interaction_goto_schedule_busy": "$name$正在进行无法中断的行动",
@@ -857,6 +866,7 @@
                 "com_interaction_goto_schedule_type_Booking": "预约",
                 "com_interaction_goto_schedule_type_Party": "队伍集合",
                 "com_interaction_goto_schedule_type_Home": "家",
+                "com_interaction_goto_schedule_type_Bedroom": "寝室",
                 "com_interaction_work": "玩家限定。根据当前时段的工作班次，前往有工作设施的房间，或在当前房间执行一次工作指令",
                 "com_interaction_work_displayName": "工作",
                 "com_interaction_work_goto": "前往$room$（$post$）",

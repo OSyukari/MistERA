@@ -273,7 +273,9 @@ Debug.SetPlayerInfo(1,8000,0,0)
     public void ControllerLeavingTheMonsterZoneReachesAScaleOrStaysInExtra(int code, bool battle, bool full)
     {
         // Destroyed attacking Dark Magician, or used as the Link Material for MC Power Source.
-        string setup = Add((uint)code, "MZONE") + (full ? Scales(39871, 39872) : "")
+        // When full=true, all 5 S/T Zones (both scales + middle 3 slots) are occupied so the controller stays in Extra.
+        string setup = Add((uint)code, "MZONE")
+            + (full ? Scales(39871, 39872) + Add(79840, "SZONE", 0, 1) + Add(79840, "SZONE", 0, 2) + Add(79840, "SZONE", 0, 3) : "")
             + (battle ? Add(46986414, "MZONE", 1) : Add(59842, "EXTRA"));
         var p = Run(setup, directAttack: battle, special: battle ? 0u : 59842u).Players[0];
         Assert.AreEqual(!battle, specialOffered);

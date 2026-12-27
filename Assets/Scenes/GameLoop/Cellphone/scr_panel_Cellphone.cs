@@ -20,7 +20,8 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     public enum PhoneScreen
     {
         Home,
-        Contacts
+        Contacts,
+        Calendar
     }
 
     public const int ID_BtnHome = 100;
@@ -132,6 +133,14 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
             icon = icon_Contacts,
             onOpen = () => OpenScreen(PhoneScreen.Contacts)
         });
+        registeredApps.Add(new PhoneAppDef
+        {
+            id = "calendar",
+            labelKey = "phone_app_calendar",
+            tooltipKey = "phone_app_calendar_tooltip",
+            icon = icon_Contacts,
+            onOpen = () => OpenScreen(PhoneScreen.Calendar)
+        });
         RegisterDuelApps();
     }
 
@@ -204,6 +213,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         if (!homeBuilt) BuildHomeApps();
         for (int i = 0; i < homeTiles.Count; i++) homeTiles[i]?.Refresh();
         if (currentScreen == PhoneScreen.Contacts) RebuildContacts();
+        else if (currentScreen == PhoneScreen.Calendar) RebuildCalendar();
 
         ApplyScreenState();
         ValidateAll();
@@ -248,7 +258,11 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
         if (headerTitleText != null)
         {
-            string key = currentScreen == PhoneScreen.Contacts ? "phone_app_contacts" : "phone_title_home";
+            string key = currentScreen == PhoneScreen.Contacts
+                ? "phone_app_contacts"
+                : currentScreen == PhoneScreen.Calendar
+                    ? "phone_app_calendar"
+                    : "phone_title_home";
             headerTitleText.text = LocalizeDictionary.QueryThenParse(key);
         }
     }
@@ -334,6 +348,159 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
             RegisterDynamicButton(btn, new Button_ContactCall(this, target), contactButtons);
             btn.SetText($"{displayName} ({status})");
             contactObjects.Add(btn.gameObject);
+        }
+    }
+
+    void RebuildCalendar()
+    {
+        ClearDynamicList(contactButtons, contactObjects);
+
+        var campaign = scr_System_CampaignManager.current;
+        var player = campaign?.Player;
+        if (player == null || player.FactionManager == null || content_Contacts == null || prefab_ContactButton == null) return;
+
+        var fm = player.FactionManager;
+        fm.PruneBookmarkedSessions();
+        int today = scr_System_Time.current != null ? scr_System_Time.current.getAbsoluteDay() : 0;
+        int totalRows = 0;
+
+        void AddRow(string label, string tip, Action onClick)
+        {
+            var btn = Instantiate(prefab_ContactButton);
+            btn.SelfRect.SetParent(content_Contacts, false);
+            RegisterDynamicButton(btn, new Button_CalendarEntry(this, tip, onClick), contactButtons);
+            btn.SetText(label);
+            contactObjects.Add(btn.gameObject);
+            totalRows++;
+        }
+
+        // 1. Work Schedules (today)
+        var workSlots = new List<(int start, int end, string factionName, string jobName)>();
+        for (int h = 0; h < 24; h++)
+        {
+            var wf = fm.GetWorkingFactionAt(h, 0);
+            if (wf == null) continue;
+            string fName = wf.FactionDisplayName;
+            string jName = wf.GetSchedule(player, h, 0)?.Name ?? "";
+            if (workSlots.Count > 0 && workSlots[workSlots.Count - 1].end == h && workSlots[workSlots.Count - 1].factionName == fName && workSlots[workSlots.Count - 1].jobName == jName)
+            {
+                var prev = workSlots[workSlots.Count - 1];
+                workSlots[workSlots.Count - 1] = (prev.start, h + 1, prev.factionName, prev.jobName);
+            }
+            else
+            {
+                workSlots.Add((h, h + 1, fName, jName));
+            }
+        }
+        AddRow(LocalizeDictionary.QueryThenParse("phone_calendar_section_work"), "", null);
+        if (workSlots.Count == 0)
+        {
+            AddRow(LocalizeDictionary.QueryThenParse("phone_calendar_none"), "", null);
+        }
+        else
+        {
+            for (int i = 0; i < workSlots.Count; i++)
+            {
+                var w = workSlots[i];
+                string line = $"{w.start:D2}:00-{w.end:D2}:00 {w.factionName}" + (string.IsNullOrEmpty(w.jobName) ? "" : $" ({w.jobName})");
+                AddRow(line, line, null);
+            }
+        }
+
+        // Collect live sessions for Bookmarked & Related Factions
+        var reg = campaign.RecreationGroups;
+        var allSessions = reg != null ? reg.All : null;
+        var relatedFactionIDs = new HashSet<string>();
+        if (fm.HomeFactions != null) for (int i = 0; i < fm.HomeFactions.Count; i++) if (fm.HomeFactions[i] != null) relatedFactionIDs.Add(fm.HomeFactions[i].ID);
+        if (fm.WorkFactions != null) for (int i = 0; i < fm.WorkFactions.Count; i++) if (fm.WorkFactions[i] != null) relatedFactionIDs.Add(fm.WorkFactions[i].ID);
+        if (fm.RecreationFactions != null) for (int i = 0; i < fm.RecreationFactions.Count; i++) if (fm.RecreationFactions[i] != null) relatedFactionIDs.Add(fm.RecreationFactions[i].ID);
+
+        var bookmarked = new List<RecreationGroup>();
+        var factionSessions = new List<RecreationGroup>();
+        if (allSessions != null)
+        {
+            for (int i = 0; i < allSessions.Count; i++)
+            {
+                var s = allSessions[i];
+                if (s == null || s.concluded || s.day < today) continue;
+                bool isBm = fm.IsSessionBookmarked(s.createdSerial);
+                if (isBm) bookmarked.Add(s);
+                bool playerRelated = (s.FindMember(player.RefID) != null && s.FindMember(player.RefID).IsAttending)
+                    || (!string.IsNullOrEmpty(s.factionID) && relatedFactionIDs.Contains(s.factionID));
+                if (playerRelated) factionSessions.Add(s);
+            }
+        }
+        Comparison<RecreationGroup> byStart = (a, b) => a.AbsStart.CompareTo(b.AbsStart);
+        bookmarked.Sort(byStart);
+        factionSessions.Sort(byStart);
+
+        string FormatSessionRow(RecreationGroup s, bool showStar)
+        {
+            string dayTag = s.day == today
+                ? LocalizeDictionary.QueryThenParse("phone_calendar_today")
+                : LocalizeDictionary.QueryThenParse("phone_calendar_dayOffset").Replace("$days$", (s.day - today).ToString());
+            int endHour = (s.startHour + s.hours) % 24;
+            var venue = campaign.FindFactionByID(s.factionID);
+            string venueName = venue != null ? venue.FactionDisplayName : s.factionID;
+            string prefix = showStar ? "★ " : "";
+            return $"{prefix}{dayTag} {s.startHour:D2}:00-{endHour:D2}:00 {s.DisplayName} @ {venueName}";
+        }
+
+        string FormatSessionTooltip(RecreationGroup s, bool isBm)
+        {
+            var venue = campaign.FindFactionByID(s.factionID);
+            string venueName = venue != null ? venue.FactionDisplayName : s.factionID;
+            var host = s.Host;
+            string hostName = host != null ? host.FullName : "-";
+            string toggleHint = LocalizeDictionary.QueryThenParse(isBm ? "phone_calendar_click_unbookmark" : "phone_calendar_click_bookmark");
+            return $"{s.DisplayName} @ {venueName}\n{LocalizeDictionary.QueryThenParse("phone_calendar_host").Replace("$host$", hostName)}\n{toggleHint}";
+        }
+
+        // 2. Bookmarked Activities
+        AddRow(LocalizeDictionary.QueryThenParse("phone_calendar_section_bookmarked"), "", null);
+        if (bookmarked.Count == 0)
+        {
+            AddRow(LocalizeDictionary.QueryThenParse("phone_calendar_none"), "", null);
+        }
+        else
+        {
+            for (int i = 0; i < bookmarked.Count; i++)
+            {
+                var s = bookmarked[i];
+                int serial = s.createdSerial;
+                AddRow(FormatSessionRow(s, true), FormatSessionTooltip(s, true), () =>
+                {
+                    fm.UnbookmarkSession(serial);
+                    RefreshPhone();
+                });
+            }
+        }
+
+        // 3. Related Faction Activities
+        AddRow(LocalizeDictionary.QueryThenParse("phone_calendar_section_faction"), "", null);
+        if (factionSessions.Count == 0)
+        {
+            AddRow(LocalizeDictionary.QueryThenParse("phone_calendar_none"), "", null);
+        }
+        else
+        {
+            for (int i = 0; i < factionSessions.Count; i++)
+            {
+                var s = factionSessions[i];
+                int serial = s.createdSerial;
+                bool isBm = fm.IsSessionBookmarked(serial);
+                AddRow(FormatSessionRow(s, isBm), FormatSessionTooltip(s, isBm), () =>
+                {
+                    if (fm.IsSessionBookmarked(serial)) fm.UnbookmarkSession(serial);
+                    else fm.BookmarkSession(serial);
+                    RefreshPhone();
+                });
+            }
+        }
+
+        if (empty_Contacts != null)
+        {
+            empty_Contacts.gameObject.SetActive(totalRows == 0);
         }
     }
 
@@ -592,6 +759,38 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         public override void Destroy()
         {
             target = null;
+            base.Destroy();
+        }
+    }
+
+    class Button_CalendarEntry : ButtonValidator, I_ButtonClickable
+    {
+        string entryTooltip;
+        Action onClick;
+
+        public Button_CalendarEntry(scr_panel_Cellphone parent, string tooltip, Action onClick) : base(parent)
+        {
+            this.entryTooltip = tooltip ?? "";
+            this.onClick = onClick;
+            this.noValidate = true;
+        }
+
+        public override bool IsButtonValid()
+        {
+            tooltip = entryTooltip;
+            bool clickable = onClick != null;
+            state = clickable ? ButtonValidator_States.Valid : ButtonValidator_States.Invalid;
+            return clickable;
+        }
+
+        public void OnClickButton()
+        {
+            onClick?.Invoke();
+        }
+
+        public override void Destroy()
+        {
+            onClick = null;
             base.Destroy();
         }
     }

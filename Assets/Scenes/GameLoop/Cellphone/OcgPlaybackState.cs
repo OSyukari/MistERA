@@ -16,6 +16,11 @@ public abstract partial class scr_Menu_DuelCanvas
     private void RefreshBoardPreview(int slot)
     {
         if (previewCard == null) return;
+        if (previewDuelistSeat >= 0)
+        {
+            PreviewDuelist(previewDuelistSeat, true);
+            return;
+        }
         if ((uint)slot < (uint)boardSnapshot.Length && boardSnapshot[slot].card?.id == previewCard.id)
         {
             var item = boardSnapshot[slot];

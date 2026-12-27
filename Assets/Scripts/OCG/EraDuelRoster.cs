@@ -310,6 +310,13 @@ namespace MistEra.Duels
             return Isolated ? identity : PhysicalActor(-1 - seat, identity);
         }
 
+        // Inspection must not create a physical actor just to read the seat's status.
+        internal bool DuelistAroused(int seat)
+        {
+            if (Isolated) return IsOcgAroused(ResolveDuelist(seat));
+            return bodies != null && bodies.TryGetValue(-1 - seat, out int id) && Owns(id) && IsOcgAroused(Find(id));
+        }
+
         // Older notifications supply a definition but no physical card ID.
         internal Character_Trainable UnnumberedActor(int code, Character_Trainable identity)
         {
@@ -657,6 +664,38 @@ namespace MistEra.Duels
             if (duelistRefId < 0 || cardId <= 0) return;
             duelistCards ??= new Dictionary<int, int>();
             duelistCards[duelistRefId] = cardId;
+        }
+
+        // Resolve once when starting a duel. Restored hosts keep their saved codes.
+        public int OpponentMonster(int originalRef, int actorRef, string baseID, string templateID)
+        {
+            static bool Valid(int code) => code > 0 && code != DeckCatalog.PlayerCardId &&
+                Ocg.OcgLibrary.TryGetCard((uint)code, out var row) && (row.type & Ocg.OcgEraCards.TypeMonster) != 0;
+
+            if (duelistCards != null)
+            {
+                if (duelistCards.TryGetValue(originalRef, out int direct) && Valid(direct)) return direct;
+                if (actorRef != originalRef && duelistCards.TryGetValue(actorRef, out int copy) && Valid(copy)) return copy;
+            }
+            int primary = EraDuelActors.PrimaryMonster(baseID);
+            if (primary == 0) primary = EraDuelActors.PrimaryMonster(templateID);
+            if (Valid(primary)) return primary;
+
+            // Legacy bindings are indexed by identity. Only a printed card can stand in for a duelist.
+            int Bound(Dictionary<int, int> map, int refId)
+            {
+                foreach (var pair in map)
+                    if (pair.Value == refId && links.ContainsKey(pair.Key) && Valid(pair.Key)) return pair.Key;
+                return 0;
+            }
+            int bound = Bound(bindings, originalRef);
+            if (bound == 0) bound = Bound(automatic, originalRef);
+            if (bound == 0 && actorRef != originalRef)
+            {
+                bound = Bound(bindings, actorRef);
+                if (bound == 0) bound = Bound(automatic, actorRef);
+            }
+            return bound != 0 ? bound : Ocg.OcgDuelHost.DuelistAvatarSeat1;
         }
 
         public bool TryGetDuelistCard(int duelistRefId, out int cardId)

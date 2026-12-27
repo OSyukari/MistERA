@@ -2502,6 +2502,22 @@ public static partial class RecreationUtility
         bool organizationInvite = !isPublic && g.source == RecreationBookingSource.Organization && inviter == null;
         var activity = ResolveActivity(g);
         string approvalEventID = activity?.approvalEventID ?? "";
+        bool isOptionalNotice = !isPublic && !organizationInvite && p.fees.Count == 0
+            && string.IsNullOrEmpty(approvalEventID) && !PlayerParticipationMandatory(g, m, p, out _);
+        if (isOptionalNotice)
+        {
+            var noticeEv = new EventInstance(c, "Recreation_InviteNotice", "");
+            if (inviter != null) noticeEv.Targets["inviter"] = new List<Character_Trainable>() { inviter };
+            noticeEv.AppendStrings["activityName"] = new List<string>() { g.DisplayName };
+            noticeEv.AppendStrings["inviteText"] = new List<string>() { DescribeInvite(g, m, PromptPendingParticipants(p)) };
+            noticeEv.FunctionCalls["bookmark"] = new List<Action>() { () => DismissPlayerNotice(p, bookmark: true) };
+            noticeEv.FunctionCalls["dismiss"] = new List<Action>() { () => DismissPlayerNotice(p, bookmark: false) };
+            if (!scr_UpdateHandler.current.EventHandler.StartEvent(noticeEv, false))
+            {
+                DismissPlayerNotice(p, bookmark: false);
+            }
+            return;
+        }
         string targetEvent = isPublic ? Event_PublicInvite : organizationInvite ? "Recreation_OrganizationInvite" : Event_Invite;
         var payer = p.fees.Count > 0 ? p.fees[0].payer : c.FactionManager?.GetWorkFactionSourceOrDefault(g.factionID);
         var ev = new EventInstance(c, !string.IsNullOrEmpty(approvalEventID) ? approvalEventID : targetEvent, "");
@@ -2543,11 +2559,13 @@ public static partial class RecreationUtility
                 ev.AppendStrings["approvalContextText"] = new List<string>() { context };
             }
         };
+        bool joinBlockedAtBuild = false;
         ev.FunctionCalls["buildOptions"] = new List<Action>()
         {
             () =>
             {
                 var defaultOpts = BuildInviteOptions(c, p, out var conflictText, out var feeText, out var mandatoryText, costKey());
+                joinBlockedAtBuild = defaultOpts.Count > 0 && !string.IsNullOrEmpty(defaultOpts[0].disabledReasonKey);
                 if (ev.StoredOptions.TryGetValue("inviteOptions", out var preBuilt) && preBuilt != null && preBuilt.Count > 0)
                 {
                     // Propagate player participation block (if any) to injected options, and keep [支付但不参加] if attached.
@@ -2571,7 +2589,14 @@ public static partial class RecreationUtility
                 ev.AppendStrings["inviteMandatoryText"] = new List<string>() { mandatoryText };
             }
         };
-        ev.FunctionCalls["decline"] = new List<Action>() { () => AnswerPlayerPrompt(p, PromptAnswer.Refuse) };
+        ev.FunctionCalls["decline"] = new List<Action>()
+        {
+            () =>
+            {
+                if (joinBlockedAtBuild && p.fees.Count == 0) DismissPlayerNotice(p, bookmark: false);
+                else AnswerPlayerPrompt(p, PromptAnswer.Refuse);
+            }
+        };
         if (!scr_UpdateHandler.current.EventHandler.StartEvent(ev, false))
         {
             p.answered = true;
@@ -2757,5 +2782,32 @@ public static partial class RecreationUtility
         }
         if (TryConfirm(f, g, m, -1, true)) f.RefreshSchedule();
         OnPlayerAnswered(g);
+    }
+
+    /// <summary>
+    /// Closes a non-mandatory invitation notice (or an already-ineligible prompt with no fees) without penalizing
+    /// the inviter or recording a refusal. When bookmark is true, saves the session serial to the player's calendar.
+    /// </summary>
+    static void DismissPlayerNotice(PlayerPrompt p, bool bookmark)
+    {
+        if (p == null || p.answered) return;
+        p.answered = true;
+        var g = p.session;
+        var m = p.member;
+        var c = m?.Chara ?? Player;
+        var f = c?.FactionManager;
+        if (bookmark && f != null && g != null && g.createdSerial > 0)
+        {
+            f.BookmarkSession(g.createdSerial);
+        }
+        if (m != null && m.state == RecreationMemberState.Invited)
+        {
+            m.state = RecreationMemberState.Declined;
+            m.reason = bookmark ? "bookmarked" : "noticeClosed";
+            f?.DropSession(g);
+            RefreshValidity(g);
+            NotifyActivityChanged(g);
+        }
+        if (g != null) OnPlayerAnswered(g);
     }
 }

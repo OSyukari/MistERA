@@ -54,16 +54,25 @@ public class scr_Canvas_DummyMenuTest : scr_Menu, IPointerClickHandler
         ValidateAll();
     }
 
+    protected override void Start()
+    {
+        base.Start();
+        if (!initialized) Initialize();
+        RefreshMetrics();
+    }
+
     protected override void OnEnable()
     {
-        if (!initialized) Initialize();
         if (panelMain != null) panelMain.gameObject.SetActive(true);
         if (markerTL != null) markerTL.gameObject.SetActive(true);
         if (markerTR != null) markerTR.gameObject.SetActive(true);
         if (markerBL != null) markerBL.gameObject.SetActive(true);
         if (markerBR != null) markerBR.gameObject.SetActive(true);
-        ValidateAll();
-        RefreshMetrics();
+        if (initialized)
+        {
+            ValidateAll();
+            RefreshMetrics();
+        }
     }
 
     public void RefreshMetrics()

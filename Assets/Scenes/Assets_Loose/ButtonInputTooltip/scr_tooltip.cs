@@ -43,35 +43,41 @@ public class scr_tooltip : MonoBehaviour
         //text.text = Utf8.GetString(Windows1252.GetBytes(content));
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(text.rectTransform);
-        x_offset = 15.0f;
-        y_offset = -15.0f;
+        var rootCanvas = GetComponentInParent<Canvas>()?.rootCanvas;
+        float scaleFactor = (rootCanvas != null && rootCanvas.scaleFactor > 0f) ? rootCanvas.scaleFactor : 1f;
+        x_offset = 15.0f * scaleFactor;
+        y_offset = -15.0f * scaleFactor;
         anchor_x = 0;
         anchor_y = 1;
 
-        while (Screen.width < text.preferredWidth)
+        while (Screen.width < text.preferredWidth * scaleFactor && text.fontSize > 8)
         {
             text.fontSize -= 1;
         }
-        while (Screen.height < text.preferredHeight)
+        while (Screen.height < text.preferredHeight * scaleFactor && text.fontSize > 8)
         {
             text.fontSize -= 1;
         }
 
-        float i = Screen.width - text.preferredWidth - Input.mousePosition.x;
+        float prefWidthPx = text.preferredWidth * scaleFactor;
+        float prefHeightPx = text.preferredHeight * scaleFactor;
+
+        float i = Screen.width - prefWidthPx - (Input.mousePosition.x + x_offset);
         if (i < 0)
         {
-            //anchor_x = 1;
             x_offset += i;
         }
 
-        float j = Input.mousePosition.y - text.preferredHeight;
+        float j = (Input.mousePosition.y + y_offset) - prefHeightPx;
         if (j < 0)
         {
-            //anchor_y = 0;
-            y_offset += j;
+            y_offset -= j;
         }
 
-        rectTransform.position = Input.mousePosition + new Vector3(x_offset, y_offset);
+        Vector3 targetPos = Input.mousePosition + new Vector3(x_offset, y_offset);
+        targetPos.x = Mathf.Clamp(targetPos.x, 0f, Mathf.Max(0f, Screen.width - prefWidthPx));
+        targetPos.y = Mathf.Clamp(targetPos.y, prefHeightPx, Screen.height);
+        rectTransform.position = targetPos;
         rectTransform.anchorMin = new Vector2(anchor_x, anchor_y);
         rectTransform.anchorMax = new Vector2(anchor_x, anchor_y);
         rectTransform.pivot = new Vector2(anchor_x, anchor_y);

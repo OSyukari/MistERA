@@ -198,6 +198,13 @@ public class RelationshipType
 
     [JsonProperty] protected int[] PersonalityMod = new int[7];
 
+    /// <summary>Optional same-room presence Stress/Mood moodlet modifiers granted by this relationship side.</summary>
+    public int presenceStressMod = 0;
+    public int presenceMoodMod = 0;
+
+    public virtual int GetPresenceStressMod(bool isA) => presenceStressMod;
+    public virtual int GetPresenceMoodMod(bool isA) => presenceMoodMod;
+
     public virtual bool CanMaintain(Character_Relationship rel, bool validateB = false)
     {
         if (rel.Owner.RefID == 0) return true;
@@ -401,6 +408,18 @@ public class RelationshipType_Inequal : RelationshipType
         if (isA && relationship_A_to_B != null) return relationship_A_to_B.GetRelModForStat(isA, type);
         else if (!isA && relationship_B_to_A != null) return relationship_B_to_A.GetRelModForStat(isA, type);
         else return 0;
+    }
+    public override int GetPresenceStressMod(bool isA)
+    {
+        if (isA && relationship_A_to_B != null) return relationship_A_to_B.GetPresenceStressMod(isA);
+        else if (!isA && relationship_B_to_A != null) return relationship_B_to_A.GetPresenceStressMod(isA);
+        else return presenceStressMod;
+    }
+    public override int GetPresenceMoodMod(bool isA)
+    {
+        if (isA && relationship_A_to_B != null) return relationship_A_to_B.GetPresenceMoodMod(isA);
+        else if (!isA && relationship_B_to_A != null) return relationship_B_to_A.GetPresenceMoodMod(isA);
+        else return presenceMoodMod;
     }
     public override void RaiseInitialScores(float[] stored, float[] bonus, bool isA)
     {

@@ -2,7 +2,7 @@
 local s,id=GetID()
 local SET_ERA_ABYSSSCRIPT=SET_ERA_ABYSSSCRIPT or 0xe71
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	-- P1: If your Spell/Trap Card or effect is activated while in S/T Zone -> Special Summon self
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))

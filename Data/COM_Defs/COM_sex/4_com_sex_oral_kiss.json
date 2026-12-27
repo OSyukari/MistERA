@@ -33,6 +33,7 @@
                 },
                 "_comment_actModifiers":"Provisional, untested new D20 bonuses. Relationships belong to the act owner toward the actual partner, not the master. Parent EP gates ordinary conscious, unrestrained, non-threat actual pairs; setForce (French kiss), special, forced and group contexts stay unchanged. The generated _noSex clone inherits this block.",
                 "AcceptanceCheck":{ "baseAcceptanceValue":20,
+                    "permissionBonus":[{"permissions":["Intimacy_High"], "bonus":2, "minRate":65}],
                     "SkillBonus_Doer":["skill_sensitivity_M"],
                     "SkillBonus_Receiver":["skill_sensitivity_M"],
                     "actModifiers":{

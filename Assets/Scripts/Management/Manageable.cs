@@ -4090,6 +4090,36 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             .Replace("$production$", "none");
 
         if (consumeMessage.Count > 0) DailyReport.AddManageReport(finalstr);
+
+        if (this.isPlayerManagedFaction && scr_System_CampaignManager.current != null)
+        {
+            List<string> shortParts = new List<string>();
+            if (consumeMessage.Count > 0)
+            {
+                shortParts.Add(LocalizeDictionary.QueryThenParse("ui_management_daily_log_consumed")
+                    .Replace("$items$", String.Join("、", consumeMessage)));
+            }
+            List<string> failedNeeds = new List<string>();
+            for (int i = 0; i < DailyCharaMaintenance.Count; i++)
+            {
+                if (DailyCharaMaintenance[i].Item2 < 0)
+                    failedNeeds.Add(LocalizeDictionary.QueryThenParse(DailyCharaMaintenance[i].Item1));
+            }
+            if (failedNeeds.Count > 0)
+            {
+                shortParts.Add(LocalizeDictionary.QueryThenParse("ui_management_daily_log_shortage")
+                    .Replace("$needs$", String.Join("、", failedNeeds)));
+            }
+            if (shortParts.Count > 0)
+            {
+                string logLine = LocalizeDictionary.QueryThenParse("ui_management_daily_log_summary")
+                    .Replace("$faction$", this.FactionDisplayName)
+                    .Replace("$details$", String.Join(" | ", shortParts));
+                var desc = new DescriptionCollector(logLine, VisibilityLevel.Global);
+                scr_System_CampaignManager.current.AddLog(desc, scr_System_CampaignManager.current.Player, false);
+            }
+        }
+
         consumedTokens.Clear();
 
         charaRegisteredForResourceConsumption.Clear();

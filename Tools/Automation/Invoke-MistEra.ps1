@@ -71,6 +71,7 @@ param(
     [switch]$DuelStatus,
     [switch]$DuelLiveCardDisplay,
     [switch]$MatEvents,
+    [switch]$EraPendulum,
     [switch]$SocialReactionP1,
     [switch]$SocialReactionP2,
     [switch]$SocialReactionP3,
@@ -144,6 +145,10 @@ if ($Era05Rewrites) {
 if ($MatEvents) {
     $testName = 'OcgMatEventChecks.EraMatEventsUseApPreviewsAndSuccessOnlyKojo'
     $matFilter = '^(OcgMatEventChecks|EraEventChecks)\..+$'
+}
+if ($EraPendulum) {
+    $testName = 'OcgEraPendulumCSpellChecks.ThirdEraPendulumActivatesAsContinuousSpellWhenPZonesFull'
+    $pendulumFilter = '^(OcgEraPendulumCSpellChecks|OcgAbyssActorChecks|OcgClimaxMagicChecks|OcgEcMChecks|OcgMindControlChecks|OcgPredictionPrincessChecks|OcgSecretBeeChecks|OcgSolfachordChecks|OcgVaalmonicaChecks)\..+$'
 }
 if ($EraArchetypes) {
     $testName = 'OcgSealedToysChecks.ToyPreset'
@@ -359,6 +364,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($EraArchetypes) { $exact = $archetypeFilter }
         if ($Era05Rewrites) { $exact = $rewriteFilter }
         if ($MatEvents) { $exact = $matFilter }
+        if ($EraPendulum) { $exact = $pendulumFilter }
         if ($Anusphere -or $DuelTouch) { $exact = $anusphereFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
@@ -558,6 +564,12 @@ function Invoke-EditorStep([string]$Step) {
                 })
                 if ($expected.Count -lt 7) { throw 'Incomplete EraGeneric discovery' }
             }
+            if ($EraPendulum) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $pendulumFilter) { $Matches[1] }
+                })
+                if ($expected.Count -lt 6) { throw 'Incomplete EraPendulum discovery' }
+            }
             if ($cases.Count -ne $expected.Count -or $doc.DocumentElement.result -ne 'Passed' -or
                 @($cases | Where-Object { $_.result -ne 'Passed' }).Count -or
                 (Compare-Object -CaseSensitive $expected @($cases | ForEach-Object { $_.fullname }))) {
@@ -640,7 +652,7 @@ try {
     $failure = $null
     try {
         Assert-EditorIdle
-        $summary = & $sync -Worker $worker -RunnerLock $lease.Lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary
+        $summary = & $sync -Worker $worker -RunnerLock $lease.Lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents -or $EraPendulum) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary
         $snapshot = $summary.Snapshot
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary

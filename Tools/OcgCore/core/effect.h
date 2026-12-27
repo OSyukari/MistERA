@@ -226,6 +226,7 @@ enum effect_flag2 : uint64_t {
 	EFFECT_FLAG2_COF					= 0x0002,
 	EFFECT_FLAG2_WICKED					= 0x0004,
 	EFFECT_FLAG2_OPTION					= 0x0008,
+	EFFECT_FLAG2_PENDULUM_CSPELL		= 0x0010, // Mist Era: activate Pendulum card from hand into S/T Zone as Continuous Spell
 };
 constexpr effect_flag operator|(effect_flag flag1, effect_flag flag2) {
 	return static_cast<effect_flag>(static_cast<uint64_t>(flag1) | static_cast<uint64_t>(flag2));

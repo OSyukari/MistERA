@@ -5,7 +5,7 @@ local SET_PP=SET_PREDICTIONPRINCESS or 0xcc
 local SET_SPP=SET_SLAVE_PREDICTION_PRINCESS or 0xe76
 
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	-- P① HOPT (Prediction Princess SS lock for the whole turn): destroy self, SS 1 Slave Prediction Princess from Deck/GY to opp field face-down Defense, then optionally search Lv9 Prediction Princess
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))

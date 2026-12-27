@@ -173,6 +173,18 @@ public class ActionPackage_Social : ActionPackage
         return true;
     }
 
+    bool HasD20Success()
+    {
+        if (ListEP == null || ListEP.Count == 0) return false;
+        for (int i = 0; i < ListEP.Count; i++)
+        {
+            var ep = ListEP[i];
+            if (ep == null) continue;
+            if (ep.Response == Memory_Response.Failure || ep.Response == Memory_Response.CriticalFailure) return false;
+        }
+        return true;
+    }
+
     protected override void Execution(MessageCollect m = null, List<Action> eventCollector = null)
     {
         base.Execution(m, eventCollector);
@@ -232,7 +244,7 @@ public class ActionPackage_Social : ActionPackage
             }
 
             case COM_Tease:
-                if (executeSuccessful)
+                if (executeSuccessful && HasD20Success())
                 {
                     var rel = r.Relationships.FindRelationshipWith(d);
                     if (rel != null && rel.CanBeAttractedTo)

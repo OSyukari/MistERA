@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 /// </summary>
 public class ActionPackage_GoToSchedule : ActionPackage_PathTo
 {
-    public enum TargetKind { None, Work, Booking, Party, Home }
+    public enum TargetKind { None, Work, Booking, Party, Home, Bedroom }
 
     /// <summary>A resolved destination: the room, why (kind + the faction/party whose schedule it is) and for which hour.</summary>
     public class Target
@@ -86,10 +86,44 @@ public class ActionPackage_GoToSchedule : ActionPackage_PathTo
         return cost;
     }
 
+    static Room_Instance ResolveBookingRoom(Character_Trainable c, RecreationBooking booking)
+    {
+        if (booking == null || booking.Faction == null) return null;
+        var liveRoom = booking.ActivityJob?.ParentRoom;
+        if (liveRoom != null) return liveRoom;
+        var activity = booking.GetActivity(c.FactionManager);
+        if (activity != null)
+        {
+            var host = booking.Session?.Host ?? c;
+            var rooms = RecreationUtility.FacilityRooms(booking.Faction, activity, host);
+            if (rooms != null && rooms.Count > 0 && rooms[0] != null) return rooms[0];
+        }
+        return booking.Faction.RallyRoom;
+    }
+
+    static Room_Instance ResolveOwnedBedroom(Character_Trainable c, Manageable home)
+    {
+        if (c == null || home == null) return null;
+        var owned = home.GetOwnedRooms(c);
+        if (owned == null || owned.Count == 0) return null;
+        Room_Instance fallback = null;
+        var map = scr_System_CampaignManager.current.Map;
+        for (int i = 0; i < owned.Count; i++)
+        {
+            var r = map.GetRoomByRef(owned[i]);
+            if (r == null) continue;
+            if (r.isRoomPrivate) return r;
+            if (fallback == null) fallback = r;
+        }
+        return fallback;
+    }
+
     /// <summary>
     /// Where c's given hour (daysLookahead days from today) takes place, or null if nowhere / c is already there:
-    /// party gathering at that hour (party MainExit) -> the schedule faction if it isn't the priority home (its
-    /// RallyRoom) -> if includeHome, the priority home when the schedule is empty or points home (its RallyRoom).
+    /// party gathering at that hour (party MainExit) -> an active booking (home or external, targeting its live
+    /// activity room / facility room / RallyRoom) -> the schedule faction if it isn't the priority home (its
+    /// RallyRoom) -> if includeHome, the priority home (its RallyRoom) or the player's owned bedroom when already
+    /// inside the priority home.
     /// </summary>
     static Target ResolveAt(Character_Trainable c, int hour, int daysLookahead, bool includeHome)
     {
@@ -106,6 +140,18 @@ public class ActionPackage_GoToSchedule : ActionPackage_PathTo
             return new Target() { room = gathering, kind = TargetKind.Party, source = job.FactionOwner_Party, hour = hour };
         }
 
+        // scheduled booking (works both inside the player's home faction and at external venues)
+        var booking = c.FactionManager.GetEffectiveBooking(hour, daysLookahead);
+        if (booking != null && booking.Faction != null)
+        {
+            var bookingRoom = ResolveBookingRoom(c, booking);
+            if (bookingRoom != null)
+            {
+                if (c.CurrentRoom == bookingRoom) return null;
+                return new Target() { room = bookingRoom, kind = TargetKind.Booking, source = booking.Faction, hour = hour };
+            }
+        }
+
         var faction = c.FactionManager.CurrentJobScheduleFaction(hour, daysLookahead);
         var home = c.FactionManager.HomeFactions.Count > 0 ? c.FactionManager.HomeFactions[0] : null;
 
@@ -114,16 +160,23 @@ public class ActionPackage_GoToSchedule : ActionPackage_PathTo
             if (c.CurrentRoom.FactionOwner == faction) return null;
             var room = faction.RallyRoom;
             if (room == null) return null;
-            var kind = c.FactionManager.GetEffectiveBooking(hour, daysLookahead) == null && c.FactionManager.WorkFactions.Contains(faction) ? TargetKind.Work : TargetKind.Booking;
+            var kind = c.FactionManager.WorkFactions.Contains(faction) ? TargetKind.Work : TargetKind.Booking;
             return new Target() { room = room, kind = kind, source = faction, hour = hour };
         }
 
         if (includeHome && home != null)
         {
-            if (c.CurrentRoom.FactionOwner == home) return null;
-            var room = home.RallyRoom;
-            if (room == null) return null;
-            return new Target() { room = room, kind = TargetKind.Home, source = home, hour = hour };
+            if (c.CurrentRoom.FactionOwner != home)
+            {
+                var room = home.RallyRoom;
+                if (room == null) return null;
+                return new Target() { room = room, kind = TargetKind.Home, source = home, hour = hour };
+            }
+            var bedroom = ResolveOwnedBedroom(c, home);
+            if (bedroom != null && c.CurrentRoom != bedroom)
+            {
+                return new Target() { room = bedroom, kind = TargetKind.Bedroom, source = home, hour = hour };
+            }
         }
 
         return null;
@@ -154,6 +207,7 @@ public class ActionPackage_GoToSchedule : ActionPackage_PathTo
                 case TargetKind.Booking:
                 case TargetKind.Party: return LocalizeDictionary.QueryThenParse("com_interaction_goto_schedule_booking");
                 case TargetKind.Home: return LocalizeDictionary.QueryThenParse("com_interaction_goto_schedule_home");
+                case TargetKind.Bedroom: return LocalizeDictionary.QueryThenParse("com_interaction_goto_schedule_bedroom");
                 default: return targetCOM != null ? targetCOM.DisplayName() : " - ";
             }
         }

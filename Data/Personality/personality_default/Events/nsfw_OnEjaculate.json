@@ -1,0 +1,199 @@
+{
+    "_doc": {
+        "purpose": "Partner reaction kojo on ejaculation (EjaculationUtility.QueryEjaculateKojo), covering first creampie (V/A), first oral cum, condom finish (internal/mouth/external), oral branching (forced deepthroat / willing deepthroat / swallow / hold / spit), and external cum (face / breast / body / ground).",
+        "selfTags": "ejac_unaware, sleeping, timestop, hypnotised, ejac_coerced, ejac_nopermission, ejac_first_creampie_V, ejac_first_creampie_A, ejac_first_oral, ejac_condom, ejac_vagina, ejac_anus, ejac_mouth, ejac_oral_forced_swallow, ejac_oral_willing_swallow, ejac_oral_swallow, ejac_oral_hold, ejac_oral_spit, ejac_face, ejac_breast, ejac_body, ejac_ground."
+    },
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "OnEjaculate",
+                    "tags": [ "nsfw" ],
+                    "variants": [
+                        {
+                            "_comment": "unaware - timestop",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "requireSelfAction": false, "selfTags": [ "ejac_unaware", "timestop" ] },
+                            "extraSelfPortraitTags": [ "sex", "timestop" ],
+                            "responses": [ "OnEjaculate_unawareTS_1" ]
+                        },
+                        {
+                            "_comment": "unaware - sleeping/unconscious",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "requireSelfAction": false, "selfTags": [ "ejac_unaware" ] },
+                            "extraSelfPortraitTags": [ "sex", "sleeping", "closed_eyes" ],
+                            "responses": [ "OnEjaculate_unaware_1" ]
+                        },
+                        {
+                            "_comment": "oral - forced deepthroat swallow",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_oral_forced_swallow" ] },
+                            "extraSelfPortraitTags": [ "tearful", "fear", "disgust" ],
+                            "responses": [ "OnEjaculate_oral_forced_1" ]
+                        },
+                        {
+                            "_comment": "coerced / nonconsent creampie V",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_vagina", "ejac_coerced" ] },
+                            "variants": [
+                                {
+                                    "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_first_creampie_V" ] },
+                                    "extraSelfPortraitTags": [ "tearful", "fear" ],
+                                    "responses": [ "OnEjaculate_firstV_coerced_1" ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [ "tearful", "fear" ],
+                            "responses": [ "OnEjaculate_V_coerced_1" ]
+                        },
+                        {
+                            "_comment": "unpermitted creampie V",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_vagina", "ejac_nopermission" ] },
+                            "extraSelfPortraitTags": [ "shocked", "angry", "tearful" ],
+                            "responses": [ "OnEjaculate_V_noperm_1" ]
+                        },
+                        {
+                            "_comment": "first creampie V (consensual)",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_first_creampie_V" ] },
+                            "extraSelfPortraitTags": [ "blush", "surprised", "shy" ],
+                            "responses": [ "OnEjaculate_firstV_1" ]
+                        },
+                        {
+                            "_comment": "first creampie A",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_first_creampie_A" ] },
+                            "extraSelfPortraitTags": [ "blush", "surprised" ],
+                            "responses": [ "OnEjaculate_firstA_1" ]
+                        },
+                        {
+                            "_comment": "condom in mouth",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_condom", "ejac_mouth" ] },
+                            "extraSelfPortraitTags": [ "blush", "embarrassed" ],
+                            "responses": [ "OnEjaculate_condom_mouth_1" ]
+                        },
+                        {
+                            "_comment": "condom general",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_condom" ] },
+                            "extraSelfPortraitTags": [ "blush", "relieved" ],
+                            "responses": [ "OnEjaculate_condom_1" ]
+                        },
+                        {
+                            "_comment": "oral - willing deepthroat swallow",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_oral_willing_swallow" ] },
+                            "extraSelfPortraitTags": [ "blush", "happy", "love" ],
+                            "responses": [ "OnEjaculate_oral_willing_1" ]
+                        },
+                        {
+                            "_comment": "oral - first oral cum",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_first_oral" ] },
+                            "extraSelfPortraitTags": [ "blush", "surprised" ],
+                            "responses": [ "OnEjaculate_firstOral_1" ]
+                        },
+                        {
+                            "_comment": "oral - swallow",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_oral_swallow" ] },
+                            "extraSelfPortraitTags": [ "blush", "shy" ],
+                            "responses": [ "OnEjaculate_oral_swallow_1" ]
+                        },
+                        {
+                            "_comment": "oral - hold in mouth",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_oral_hold" ] },
+                            "extraSelfPortraitTags": [ "blush", "embarrassed" ],
+                            "responses": [ "OnEjaculate_oral_hold_1" ]
+                        },
+                        {
+                            "_comment": "oral - spit out",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_oral_spit" ] },
+                            "extraSelfPortraitTags": [ "disgust", "angry" ],
+                            "responses": [ "OnEjaculate_oral_spit_1" ]
+                        },
+                        {
+                            "_comment": "repeat creampie V",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_vagina" ] },
+                            "extraSelfPortraitTags": [ "blush", "shy" ],
+                            "responses": [ "OnEjaculate_V_1" ]
+                        },
+                        {
+                            "_comment": "repeat creampie A",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_anus" ] },
+                            "extraSelfPortraitTags": [ "blush", "embarrassed" ],
+                            "responses": [ "OnEjaculate_A_1" ]
+                        },
+                        {
+                            "_comment": "external - face",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_face" ] },
+                            "extraSelfPortraitTags": [ "blush", "surprised" ],
+                            "responses": [ "OnEjaculate_face_1" ]
+                        },
+                        {
+                            "_comment": "external - breast",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_breast" ] },
+                            "extraSelfPortraitTags": [ "blush", "shy" ],
+                            "responses": [ "OnEjaculate_breast_1" ]
+                        },
+                        {
+                            "_comment": "external - body",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_body" ] },
+                            "extraSelfPortraitTags": [ "blush", "shy" ],
+                            "responses": [ "OnEjaculate_body_1" ]
+                        },
+                        {
+                            "_comment": "ground",
+                            "requirement": { "requireEPSuccess": false, "requireTargetAction": false, "selfTags": [ "ejac_ground" ] },
+                            "extraSelfPortraitTags": [ "blush" ],
+                            "responses": [ "OnEjaculate_ground_1" ]
+                        }
+                    ],
+                    "responses": [ "OnEjaculate_generic_1" ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "OnEjaculate_unawareTS_1": "凝固的时间里，$self$毫无察觉地承受了这一击释放。",
+                "OnEjaculate_unaware_1": "熟睡中的$self$微微皱了皱眉，丝毫没有醒来的迹象。",
+                "OnEjaculate_oral_forced_1": "\"咳、咳呜……！全部灌进喉咙里了……好苦……\"\n\n$self$眼角挂着泪花不住干呕，却只能无力地咽下残留的腥甜。",
+                "OnEjaculate_firstV_coerced_1": "\"不……射在里面了……第一次被内射居然是这样……\"\n\n$self$浑身发颤地按住发烫的小腹，眼神空洞而绝望。",
+                "OnEjaculate_V_coerced_1": "\"唔……又直接射在里面了……\"\n\n$self$咬着唇低下头，强忍着屈辱不再作声。",
+                "OnEjaculate_V_noperm_1": "\"等、等一下！你怎么直接射在里面了……不是说好不行的吗！\"\n\n$self$惊慌地捂住小腹，又羞又气地瞪着$target$。",
+                "OnEjaculate_firstV_1": "\"嗯啊……好烫……这就是，被射在里面的感觉吗……\"\n\n$self$轻轻按着微热的小腹，脸颊红透，呼吸急促而绵软。",
+                "OnEjaculate_firstA_1": "\"呜……连后面都被灌得热热的……好羞耻……\"\n\n$self$红着耳根缩了缩身子，难以置信地感受着体内的温热。",
+                "OnEjaculate_condom_mouth_1": "\"唔……戴着套顶到那么里面射出来……好怪的感觉……\"\n\n$self$红着脸轻喘着气，微微偏过头。",
+                "OnEjaculate_condom_1": "\"呼……幸好有戴着套呢，感觉隔着膜都在发烫……\"\n\n$self$脸颊微红，明显松了一口气。",
+                "OnEjaculate_oral_willing_1": "\"嗯咕……全部喝下去了哦，$target$，舒服吗？\"\n\n$self$舔去嘴角残留的一点白浊，眼波流转地望着$target$。",
+                "OnEjaculate_firstOral_1": "\"唔……第一次被射在嘴里……原来是这种味道啊……\"\n\n$self$红着脸微微发愣，小心翼翼地抿了抿唇。",
+                "OnEjaculate_oral_swallow_1": "\"咳……虽然有点奇怪的味道，还是帮你咽下去了哦。\"\n\n$self$脸颊微红，轻轻擦了擦嘴角。",
+                "OnEjaculate_oral_hold_1": "\"唔嗯……（好满……不知道该咽还是吐出来……）\"\n\n$self$鼓着泛红的脸颊，眼神有些无措地看着$target$。",
+                "OnEjaculate_oral_spit_1": "\"呸……！太呛人了，别突然射在嘴里啊！\"\n\n$self$皱着眉直擦嘴唇，满脸嫌弃。",
+                "OnEjaculate_V_1": "\"啊……好热，在最里面一跳一跳的……\"\n\n$self$轻轻抱住$target$，在余韵中微微喘息。",
+                "OnEjaculate_A_1": "\"唔……后面热乎乎的……真是拿你没办法……\"\n\n$self$羞红着脸埋低了头。",
+                "OnEjaculate_face_1": "\"哇……全射在脸上了！黏糊糊的，眼睛都快睁不开了啦……\"\n\n$self$脸红得像熟透的苹果，眯着眼抗议。",
+                "OnEjaculate_breast_1": "\"嗯……热热的，全都洒在胸口上了呢……\"\n\n$self$低头看着胸前的痕迹，脸颊发烫。",
+                "OnEjaculate_body_1": "\"唔……射了这么多在身上，待会儿得好好洗一下才行……\"\n\n$self$红着脸轻喘着气。",
+                "OnEjaculate_ground_1": "\"呼……射在外面了啊，真是的，弄得地上都是……\"\n\n$self$喘匀了气，脸颊微红地别开视线。",
+                "OnEjaculate_generic_1": "\"呼……已经射出来了吗……\"\n\n$self$微微喘息着，脸颊泛起红晕。"
+            },
+            "en-us": {
+                "OnEjaculate_unawareTS_1": "Frozen in time, $self$ takes the release without the slightest awareness.",
+                "OnEjaculate_unaware_1": "Fast asleep, $self$ furrows her brow slightly with no sign of waking.",
+                "OnEjaculate_oral_forced_1": "\"Cough, ghk...! Straight down my throat... it's bitter...\"\n\nTears spilling down her cheeks, $self$ gags helplessly as she is forced to swallow.",
+                "OnEjaculate_firstV_coerced_1": "\"No... inside... my very first creampie, like this...\"\n\n$self$ trembles, clutching her warm lower belly with a hollow, defeated stare.",
+                "OnEjaculate_V_coerced_1": "\"Ngh... inside again...\"\n\n$self$ bites her lip and looks down, enduring it in silent humiliation.",
+                "OnEjaculate_V_noperm_1": "\"W-wait! Why did you cum inside... I didn't say you could!\"\n\n$self$ clutches her belly in panic, glaring at $target$ in shock and anger.",
+                "OnEjaculate_firstV_1": "\"Nnh... it's so warm... so this is what it feels like inside...\"\n\n$self$ rests a hand over her flushed belly, breathing softly with a bright blush.",
+                "OnEjaculate_firstA_1": "\"Ngh... even back there feels so hot... this is too embarrassing...\"\n\n$self$ shivers with burning ears, stunned by the spreading warmth.",
+                "OnEjaculate_condom_mouth_1": "\"Mmph... finishing that deep with a condom on... that feels so strange...\"\n\n$self$ catches her breath with a deep blush and looks slightly aside.",
+                "OnEjaculate_condom_1": "\"Phew... glad you kept the condom on. I could still feel the heat through it...\"\n\n$self$ blushes faintly, visibly relieved.",
+                "OnEjaculate_oral_willing_1": "\"Mgh... swallowed every drop, $target$. Did that feel good?\"\n\n$self$ licks a stray drop from her lip, gazing up at $target$ warmly.",
+                "OnEjaculate_firstOral_1": "\"Ngh... my first time taking it in my mouth... so that's what it tastes like...\"\n\n$self$ blinks in a blushing daze, gingerly pressing her lips together.",
+                "OnEjaculate_oral_swallow_1": "\"Cough... strange taste, but I swallowed it for you.\"\n\n$self$ wipes the corner of her mouth with a shy blush.",
+                "OnEjaculate_oral_hold_1": "\"Mmph... (It's so full... do I swallow or spit it out...?)\"\n\n$self$ puffs her flushed cheeks, glancing uncertainly at $target$.",
+                "OnEjaculate_oral_spit_1": "\"Pah...! That's way too strong — don't just finish in my mouth like that!\"\n\n$self$ scowls and wipes her lips with obvious distaste.",
+                "OnEjaculate_V_1": "\"Ah... it's so hot, pulsing all the way inside...\"\n\n$self$ leans into $target$, breathing softly in the afterglow.",
+                "OnEjaculate_A_1": "\"Ngh... it's so warm back there... you really don't hold back...\"\n\n$self$ buries her flushed face.",
+                "OnEjaculate_face_1": "\"Whoa... all over my face! It's so sticky I can barely open my eyes...\"\n\n$self$ squints in flustered protest, cheeks bright red.",
+                "OnEjaculate_breast_1": "\"Mmm... so warm, all over my chest...\"\n\n$self$ looks down at her chest with burning cheeks.",
+                "OnEjaculate_body_1": "\"Ngh... you made such a mess on me, I'll need a wash after this...\"\n\n$self$ pants lightly with a blush.",
+                "OnEjaculate_ground_1": "\"Phew... you pulled out... honestly, look at the mess on the floor...\"\n\n$self$ catches her breath and looks away with a faint blush.",
+                "OnEjaculate_generic_1": "\"Phew... did you just finish...?\"\n\n$self$ breathes softly with flushed cheeks."
+            }
+        }
+    }
+}

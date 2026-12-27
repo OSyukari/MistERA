@@ -468,19 +468,23 @@ public partial class EvaluationPackage
 
                 bool forced = isThreat;
                 int moodSeverity = mood == null ? 0 : (int)mood.Severity;
+                var stress = self.Stats.Stress;
+                int stressSeverity = stress == null ? 0 : (int)stress.Severity;
+                float negativeScore = Math.Max(rel.Badwill, rel.Fear);
 
+                average += (moodSeverity + stressSeverity) * 8f;
 
-                if (!forced && moodSeverity > 0) average += (rel.Goodwill / 10 - rel.Badwill / 20);
-                else if (forced || moodSeverity < 0) average += (rel.Goodwill / 20 - rel.Badwill / 10);
-                else average += (rel.Goodwill / 20 - rel.Badwill / 20);
+                if (!forced && moodSeverity > 0 && stressSeverity >= 0) average += (rel.Goodwill / 10f - negativeScore / 20f);
+                else if (forced || moodSeverity < 0 || stressSeverity < 0) average += (rel.Goodwill / 20f - negativeScore / 10f);
+                else average += (rel.Goodwill / 20f - negativeScore / 20f);
 
-                if (!hasPermission) average -= 10;
+                if (!hasPermission) average -= 10f;
 
                 // lower consciousness (100 to 0) higher is penalty (0 to 100)
                 if (self.Stats.isConsciousnessReduced) average -= Math.Clamp((100 - (int)consciousness * 100), 0, 100);
 
-                attitudeRate_pos = (int)Math.Clamp(25 + (average - 50f), 5, 100);
-                attitudeRate_neg = (int)Math.Clamp(25 + (50f - average), 5, 100);
+                attitudeRate_pos = (int)Math.Clamp(25f + (average - 50f), 0f, 100f);
+                attitudeRate_neg = (int)Math.Clamp(25f + (50f - average), 0f, 100f);
             }
 
         }

@@ -203,11 +203,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 original.BaseID.Contains("dummy", System.StringComparison.OrdinalIgnoreCase))) continue;
             int code = seat == 0 ? DeckCatalog.PlayerCardId : OcgDuelHost.DuelistAvatarSeat1;
             if (seat == 0 && !OcgLibrary.TryGetCard((uint)code, out _)) code = OcgDuelHost.DuelistAvatarSeat0;
-            if (seat == 1 && duelRoster != null &&
-                (duelRoster.TryGetDuelistCard(original.RefID, out int bound) ||
-                 duelRoster.TryGetDuelistCard(actor.RefID, out bound)) && bound != DeckCatalog.PlayerCardId &&
-                OcgLibrary.TryGetCard((uint)bound, out var existing) && (existing.type & OcgEraCards.TypeMonster) != 0)
-                code = bound;
+            if (seat == 1 && duelRoster != null)
+                code = duelRoster.OpponentMonster(original.RefID, actor.RefID, original.BaseID, original.baseTemplateID);
             codes[seat] = code;
             int gender = OcgEraCards.GenderCode(EraDuelRoster.ExactGender(actor));
             if (gender != OcgEraCards.GenderNone) genders[code] = gender;
@@ -634,6 +631,22 @@ public abstract partial class scr_Menu_DuelCanvas
         return card != null ? DuelNames.Card(card) : "#" + code;
     }
 
+    private void PreviewDuelist(int seat, bool refresh)
+    {
+        var host = ocgHost;
+        if (!liveBoard || closing || host == null || host != ocgBoardHost) return;
+        int code = host.DuelistCodes[seat];
+        if (code <= 0) code = seat == 0 ? OcgDuelHost.DuelistAvatarSeat0 : OcgDuelHost.DuelistAvatarSeat1;
+        var card = OcgCard((uint)code);
+        if (card == null) return;
+        var actor = duelRoster?.ResolveDuelist(seat) ?? (seat == 0 ? duelPlayer : null);
+        string name = actor?.FullName;
+        if (string.IsNullOrEmpty(name)) name = seat == 0 ? DuelText("p1")
+            : string.IsNullOrEmpty(host.OpponentName) ? DuelText("bot") : host.OpponentName;
+        Preview(card, actor, name, refresh: refresh, duelistSeat: seat);
+        if (!refresh) BoardCanvas.cardInfo.ExpandForTitle(BoardCanvas.Plate(seat == 1).nameRow.SelfRect);
+    }
+
     private OcgCardInfo LiveFace(int slot)
     {
         if (slot < 0 || !liveBoard || playbackHost != null || !OcgMatch || slot >= ocgSlotMeta.Count ||
@@ -648,6 +661,12 @@ public abstract partial class scr_Menu_DuelCanvas
         info = LiveFace(slot);
         hints = null;
         liveGender = null;
+        if (previewDuelist != null && slot < 0)
+        {
+            info = previewDuelist;
+            liveGender = OcgEraCards.GenderName(previewDuelist.Gender);
+            return true;
+        }
         if (info == null) return false;
         var meta = ocgSlotMeta[slot];
         hints = ocgHost.GetCardHints(meta.seat, meta.location, meta.sequence);
@@ -1703,8 +1722,9 @@ public abstract partial class scr_Menu_DuelCanvas
                     if (cards[i].zone == CardZone.Hand && cards[i].seat == seat) { held++; CardTile(hand, i); }
             var pb = host.Board.Players[host.SeatToCore(seat)];
             var plate = board.Plate(top);
+            plate.ShowIcon(duelRoster?.ResolveDuelistPortrait(seat) ?? (top ? null : duelPlayer?.PortraitManager));
             if (presenting) plate.countRow.SetText(BoardLabel("Hand") + " " + held);
-            if (changed || presenting && newSession && playbackHistoryEnd == 0)
+            if (changed || !plate.HasNameBinding)
             {
                 var oppActor = top ? duelRoster?.ResolveDuelist(1) : null;
                 string oppLabel = oppActor != null ? oppActor.FullName
@@ -1713,16 +1733,13 @@ public abstract partial class scr_Menu_DuelCanvas
                 string seatLabel = top
                     ? " · " + oppLabel
                     : (duelPlayer == null ? "" : " · " + duelPlayer.FullName);
-                plate.nameRow.SetText(DuelText(top ? "p2" : "p1") + seatLabel);
+                plate.BindName(DuelText(top ? "p2" : "p1") + seatLabel,
+                    CoreLabel("inspect_duelist"), () => PreviewDuelist(seat, false));
+            }
+            if (changed || presenting && newSession && playbackHistoryEnd == 0)
+            {
                 plate.lpRow.SetText("LP " + pb.LP);
                 plate.countRow.SetText(BoardLabel("Hand") + " " + held);
-                if (newSession)
-                {
-                    var icon = plate.iconRoot.GetComponentInChildren<scr_CharIconBox>(true);
-                    bool show = !top && duelPlayer != null;
-                    icon.gameObject.SetActive(show);
-                    if (show) icon.BindCardIcon(duelPlayer);
-                }
                 var life = plate.lifeFill;
                 life.anchorMax = new Vector2(Mathf.Clamp01(pb.LP / 8000f), life.anchorMax.y);
                 plate.turnIndicator.SetActive(host.CoreToSeat(host.Board.TurnPlayer) == seat);

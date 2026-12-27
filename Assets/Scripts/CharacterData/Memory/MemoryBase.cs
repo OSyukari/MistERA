@@ -1129,7 +1129,7 @@ public class MemInstance
         get
         {
             var value = modMood;
-            if (tags.Contains("unsafe") || tags.Contains("ignored")) return (int)value;
+            if (tags.Contains("unsafe") || tags.Contains("ignored") || tags.Contains("coercion") || tags.Contains("no_attitude_mood")) return (int)value;
             
             value += ((float)Attitude - (float)Memory_Attitude.Neutral);
 

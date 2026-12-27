@@ -137,6 +137,46 @@
                                         "com_interaction_compliment_Success_Dislike_2",
                                         "com_interaction_compliment_Success_Dislike_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_interaction_compliment_Receiver_Fail_Intimate_1",
+                                        "com_interaction_compliment_Receiver_Fail_Intimate_2",
+                                        "com_interaction_compliment_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_interaction_compliment_Receiver_Fail_Friendly_1",
+                                        "com_interaction_compliment_Receiver_Fail_Friendly_2",
+                                        "com_interaction_compliment_Receiver_Fail_Friendly_3"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 D20 失败兜底（觉得像客套奉承，礼貌敷衍过去）",
@@ -332,7 +372,13 @@
                 "com_interaction_compliment_Refuse_Like_3": "$self$轻轻摇头：“我现在没工夫听好话，先去忙事了哦。”",
                 "com_interaction_compliment_Refuse_1": "$self$冷冷地扫了$target$一眼：“省省你的恭维吧，我不吃这套。”",
                 "com_interaction_compliment_Refuse_2": "“少来拍马屁，我没兴趣。”$self$头也不抬地打断了。",
-                "com_interaction_compliment_Refuse_3": "$self$面无表情地转开身，显然不想听任何奉承。"
+                "com_interaction_compliment_Refuse_3": "$self$面无表情地转开身，显然不想听任何奉承。",
+                "com_interaction_compliment_Receiver_Fail_Intimate_1": "$self$红着脸轻轻掐了$target$一下：“突然说这么肉麻的话，听着好不自在呀……不过谢谢啦。”",
+                "com_interaction_compliment_Receiver_Fail_Intimate_2": "$self$羞赧地低下头，小声嘀咕：“夸得也太夸张了啦，我哪有你说得那么好……”",
+                "com_interaction_compliment_Receiver_Fail_Intimate_3": "$self$笑着摇摇头，戳了戳$target$的脸颊：“油嘴滑舌的，这次夸得有点生硬哦，重来！”",
+                "com_interaction_compliment_Receiver_Fail_Friendly_1": "$self$干笑了两声，挥挥手：“哈哈，你这夸得也太浮夸了吧，听得我鸡皮疙瘩都要起来了。”",
+                "com_interaction_compliment_Receiver_Fail_Friendly_2": "$self$有些不好意思地挠了挠头：“呃……虽然谢谢你的好意，但这么夸我反而不知道怎么接了。”",
+                "com_interaction_compliment_Receiver_Fail_Friendly_3": "$self$笑着翻了个白眼：“行啦行啦，少来这套商业互吹，怪别扭的。”"
             },
             "en-us": {
                 "com_interaction_compliment_Begin_Forced_1": "$self$ stiffens warily and mutters: \"...Why are you complimenting me all of a sudden?\"",

@@ -983,6 +983,11 @@
 "ui_furniture_container_cropStatus": "生长: $growth$, $days$日后可收获",
 
 "helper_messageTitle": "指南",
+"helper_expedition_guide": "阵营补给与远征探索",
+"helper_expedition_guide_content": "作为阵营的管理者，你需要确保据点拥有充足的日常补给（如食物），否则成员会出现饥饿、心情下降与信赖流失。\n\n【如何获取补给】\n1. 打开主界面上方的【阵营管理】→ 切换到【远征队伍】标签页。\n2. 新建或编辑远征小队，将合适的NPC成员编入队伍（玩家与囚犯暂不可编入）。\n3. 设定探索目标（例如探索货舱区域以搜寻食物与物资），确认后小队会在安排时间自动出发。\n4. 探索结束后，带回的物资会自动存入据点库存，用于满足每日的阵营消耗。\n\n每日结算时，日志中也会输出简短的阵营消耗与资源不足提示；完整明细可在【阵营管理】→【总览】的每日报告中查看。",
+"ui_management_daily_log_summary": "【每日管理 - $faction$】$details$",
+"ui_management_daily_log_consumed": "消耗：$items$",
+"ui_management_daily_log_shortage": "资源不足：$needs$",
 
 "UI_chara_relationship_text": "$name$的$relation$",               
 
@@ -1167,6 +1172,17 @@
 "ui_event_permissionPreview_request":"将向 $granter$ 请求「$permission$」的许可（给予 $holder$）：",
 "ui_event_apPreview_trustLoss":"若 $name$ 感到反感（$rate$），$name$ 对 $target$ 的信任 -1",
 "ui_ap_onHoverTooltip_cannotSleep":"现在还无法睡觉",
+"ui_ap_onHoverTooltip_cannotSleep_labor":"正在分娩中，无法普通睡眠（需要卧床静养）",
+"ui_ap_onHoverTooltip_cannotSleep_noNeed":"当前角色不需要睡眠",
+"ui_ap_onHoverTooltip_cannotSleep_notTired":"刚睡醒不久，还不困（需清醒至少 $hours$ 小时，或处于疲劳/睡眠不足状态）",
+"ui_ap_onHoverTooltip_cannotSleep_partyWindow":"当前处于队伍行动时段，不在队伍的睡眠时间内",
+"ui_ap_onHoverTooltip_cannotSleep_noSchedule":"时间表中未安排睡眠时段（可在阵营管理-工作分配中设置）",
+"ui_ap_onHoverTooltip_cannotSleep_outsideWindow":"当前不在计划睡眠时段内",
+"ui_ap_onHoverTooltip_cannotSleep_partySchedule":"队伍行动（$party$）",
+"ui_ap_onHoverTooltip_cannotSleep_freeTime":"自由时间",
+"ui_ap_onHoverTooltip_cannotSleep_currentSchedule":"当前日程（$hour$）：$schedule$",
+"ui_ap_onHoverTooltip_cannotSleep_sleepWindow":"计划睡眠时间：$window$（可在阵营管理-工作分配查看）",
+"ui_ap_onHoverTooltip_cannotSleep_none":"无",
 "ui_ap_onHoverTooltip_conflictAP":"由于冲突，以下指令将被移除：\n$names$",
 
 "ui_ap_CharaReqUtility_missingCost":"$name$当前的$stat$不够：需求[$requirement$]，当前为[$amount$]",
@@ -1979,6 +1995,11 @@
 
 
 "helper_messageTitle": "Help",
+"helper_expedition_guide": "Faction Supplies & Expeditions",
+"helper_expedition_guide_content": "As your faction's manager, you are responsible for keeping daily supplies (such as food) stocked. Running short will leave members hungry and reduce mood and trust.\n\n[How to Gather Supplies]\n1. Open [Faction Management] -> switch to the [Expedition Teams] tab.\n2. Create or edit an expedition team and assign NPC members (the player and prisoners cannot join expeditions).\n3. Pick an exploration target (such as the Cargo Area to scavenge food and supplies); the team will depart automatically.\n4. When they return, looted items are deposited into your faction inventory to cover daily upkeep.\n\nEach daily update also logs a brief summary of resources consumed and any shortages; see the full breakdown in [Faction Management] -> [Overview].",
+"ui_management_daily_log_summary": "[Daily Management - $faction$] $details$",
+"ui_management_daily_log_consumed": "Consumed: $items$",
+"ui_management_daily_log_shortage": "Shortage: $needs$",
 
 "UI_chara_relationship_text": "$name$'s $relation$",               
 
@@ -2205,6 +2226,17 @@
 "ui_event_permissionPreview_request":"Asks $granter$ for \"$permission$\" (for $holder$):",
 "ui_event_apPreview_trustLoss":"If $name$ dislikes it ($rate$), $name$'s Trust toward $target$ -1",
 "ui_ap_onHoverTooltip_cannotSleep":"Cannot sleep now",
+"ui_ap_onHoverTooltip_cannotSleep_labor":"Currently in active labor (bed rest required instead of normal sleep)",
+"ui_ap_onHoverTooltip_cannotSleep_noNeed":"This character does not need sleep",
+"ui_ap_onHoverTooltip_cannotSleep_notTired":"Woke up recently and is not tired yet (must stay awake at least $hours$h, or be fatigued/sleep-deprived)",
+"ui_ap_onHoverTooltip_cannotSleep_partyWindow":"Currently outside the party's scheduled sleep hours",
+"ui_ap_onHoverTooltip_cannotSleep_noSchedule":"No sleep hours scheduled (can be set in Management - Work Assignment)",
+"ui_ap_onHoverTooltip_cannotSleep_outsideWindow":"Outside scheduled sleep hours",
+"ui_ap_onHoverTooltip_cannotSleep_partySchedule":"Party activity ($party$)",
+"ui_ap_onHoverTooltip_cannotSleep_freeTime":"Free time",
+"ui_ap_onHoverTooltip_cannotSleep_currentSchedule":"Current schedule ($hour$): $schedule$",
+"ui_ap_onHoverTooltip_cannotSleep_sleepWindow":"Scheduled sleep: $window$ (view in Management - Work Assignment)",
+"ui_ap_onHoverTooltip_cannotSleep_none":"None",
 
 "ui_ap_CharaReqUtility_missingCost":"$name$'s current $stat$ is insufficient: Requires [$requirement$], Current [$amount$]",
 "ui_ap_CharaReqUtility_missingBodypart":"$name$ lacks the required body part type [$bodytags$] for this command",

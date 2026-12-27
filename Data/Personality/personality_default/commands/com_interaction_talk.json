@@ -455,6 +455,46 @@
                                         "com_interaction_talk_8",
                                         "com_interaction_talk_14"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_interaction_talk_Receiver_Fail_Intimate_1",
+                                        "com_interaction_talk_Receiver_Fail_Intimate_2",
+                                        "com_interaction_talk_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_interaction_talk_Receiver_Fail_Friendly_1",
+                                        "com_interaction_talk_Receiver_Fail_Friendly_2",
+                                        "com_interaction_talk_Receiver_Fail_Friendly_3"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 D20 失败兜底",
@@ -722,7 +762,13 @@
                 "com_interaction_talk_Receiver_3": "$self$揉了揉眉心，显得有些疲惫：“抱歉，我刚才没太跟上你的思路……”",
                 "com_interaction_talk_Neutral_Success_1": "$self$听完后点了点头：“嗯，聊得差不多了，回头见。”",
                 "com_interaction_talk_Neutral_Success_2": "“原来是这么回事啊，那我就先去忙别的了。”$self$平静地结束了话题。",
-                "com_interaction_talk_Neutral_Success_3": "$self$礼貌地应了一声：“行，我知道了，有空再聊。”"
+                "com_interaction_talk_Neutral_Success_3": "$self$礼貌地应了一声：“行，我知道了，有空再聊。”",
+                "com_interaction_talk_Receiver_Fail_Intimate_1": "$self$打了个小哈欠，靠在$target$肩上：“唔，刚才有点走神了……不过听你说话还是很安心的。”",
+                "com_interaction_talk_Receiver_Fail_Intimate_2": "$self$不好意思地笑了笑：“抱歉呀，我好像没接上话茬，脑子有点转不动了。”",
+                "com_interaction_talk_Receiver_Fail_Intimate_3": "$self$轻轻捏了捏$target$的手：“聊着聊着好像跑题了呢，待会儿再慢慢说吧。”",
+                "com_interaction_talk_Receiver_Fail_Friendly_1": "$self$挠了挠头，略显尴尬地笑笑：“啊哈哈，好像有点冷场了呢……咱们换个话题吧？”",
+                "com_interaction_talk_Receiver_Fail_Friendly_2": "$self$不好意思地摆摆手：“抱歉抱歉，刚才走神了一下，没太跟上你的节奏。”",
+                "com_interaction_talk_Receiver_Fail_Friendly_3": "$self$耸了耸肩：“看来咱俩今天聊不到一块去呢，歇会儿再说吧。”"
             },
             "en-us": {
                 "com_interaction_talk_Begin_1": "$self$ immediately shuts her book, eyes full of anticipation: \"Sure! I was bored to death anyway!\"",

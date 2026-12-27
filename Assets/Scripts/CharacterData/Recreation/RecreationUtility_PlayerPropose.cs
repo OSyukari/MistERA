@@ -1658,7 +1658,7 @@ public static partial class RecreationUtility
         playerProposalAdvanceWaiver++;
         try
         {
-            if (TryConfirm(f, g, m, int.MaxValue, forced: false))
+            if (TryConfirm(f, g, m, int.MaxValue, forced: true))
             {
                 f.RefreshSchedule();
             }

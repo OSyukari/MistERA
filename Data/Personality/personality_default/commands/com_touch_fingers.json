@@ -379,6 +379,46 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_touch_fingers_Receiver_Fail_Intimate_1",
+                                        "com_touch_fingers_Receiver_Fail_Intimate_2",
+                                        "com_touch_fingers_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_touch_fingers_Receiver_Fail_Friendly_1",
+                                        "com_touch_fingers_Receiver_Fail_Friendly_2",
+                                        "com_touch_fingers_Receiver_Fail_Friendly_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "justWokenUp"
                                         ]
@@ -700,7 +740,13 @@
                 "com_touch_fingers_41": "“手劲儿倒是不小。”$self$看了眼$target$。",
                 "com_touch_fingers_42": "“握起来挺稳的。”$self$随手收回了手。",
                 "com_touch_fingers_Ongoing_2": "“别动，我把你指缝里的凉气捂热乎。”$self$一边揉着指节一边偏头看了一眼。",
-                "com_touch_fingers_Ongoing_3": "$self$拇指在对方指腹上摩挲了两下：“平时手艺挺灵巧吧？”"
+                "com_touch_fingers_Ongoing_3": "$self$拇指在对方指腹上摩挲了两下：“平时手艺挺灵巧吧？”",
+                "com_touch_fingers_Receiver_Fail_Intimate_1": "$self$轻轻抽回手，红着脸嗔怪：“握得太紧了啦，指节都有点勒疼了……温柔一点牵嘛。”",
+                "com_touch_fingers_Receiver_Fail_Intimate_2": "$self$戳了戳$target$的手心：“真是的，捏着手指玩个没完，好痒呀。”",
+                "com_touch_fingers_Receiver_Fail_Intimate_3": "$self$无奈地笑笑，把手指从$target$掌心抽出来：“手心都出汗啦，先歇一会儿再牵吧。”",
+                "com_touch_fingers_Receiver_Fail_Friendly_1": "$self$轻轻抽出手甩了甩：“喂，握得有点太用力啦，指头都要被你捏麻了。”",
+                "com_touch_fingers_Receiver_Fail_Friendly_2": "$self$略显不自在地收回手：“行了行了，一直摸手指怪别扭的，松手吧。”",
+                "com_touch_fingers_Receiver_Fail_Friendly_3": "$self$笑着拍了拍$target$的手背：“好啦，别摆弄我手指头了，怪痒的。”"
             },
             "en-us": {
                 "com_touch_fingers_Begin_1": "$self$ didn't pull back; instead, she interlaced her fingers with $target$'s, holding hands tightly.",

@@ -3,10 +3,48 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public sealed class DuelStatusOverlayChecks
 {
     const string Path = "Assets/Scenes/GameLoop/Duel/Canvas_Duel.prefab";
+
+    [Test]
+    public void DuelistNamesSelectOnlyTheirOwnSeatAndRebindOnReopen()
+    {
+        var copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Path));
+        try
+        {
+            var board = copy.GetComponent<scr_Menu_DuelBoard>();
+            int selected = -1;
+            var click = new PointerEventData(null);
+            foreach (bool initial in new[] { false, true })
+            {
+                foreach (int seat in new[] { 0, 1 })
+                {
+                    var plate = board.Plate(seat == 1);
+                    Assert.AreSame(plate.nameRow.gameObject, plate.nameClick.gameObject);
+                    Assert.IsTrue(plate.nameRow.GetComponent<TMP_Text>().raycastTarget);
+                    plate.nameRow.gameObject.SetActive(initial);
+                    plate.BindName("Previous duel", null, () => Assert.Fail("Stale binding"));
+                    plate.BindName("Duelist", "Inspect", () => selected = seat);
+                    Assert.IsTrue(plate.nameRow.gameObject.activeSelf);
+                }
+                foreach (int seat in new[] { 1, 0 })
+                {
+                    var plate = board.Plate(seat == 1);
+                    selected = -1;
+                    click.dragging = true;
+                    plate.nameClick.OnPointerClick(click);
+                    Assert.AreEqual(-1, selected);
+                    click.dragging = false;
+                    plate.nameClick.OnPointerClick(click);
+                    Assert.AreEqual(seat, selected);
+                }
+            }
+        }
+        finally { Object.DestroyImmediate(copy); }
+    }
 
     [Test]
     public void BoardOverlayIsInsideArtworkAndLeavesPointerInputToTheCard()

@@ -175,7 +175,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void InspectPreviewEffects(bool hasLive)
     {
         inspectedEffects.Clear();
-        if (!hasLive) return;
+        if (!hasLive || previewSlot < 0) return;
         var meta = ocgSlotMeta[previewSlot];
         OcgInspection.Card(ocgHost, meta.seat, meta.location, meta.sequence, inspectedEffects, OcgViewer);
     }
@@ -245,6 +245,17 @@ public abstract partial class scr_Menu_DuelCanvas
             if (card.Forbidden) Row("current", BuilderText("live_forbidden"), "bad");
             foreach (uint packed in card.Counters)
                 if ((packed >> 16) != 0) Row("current", CounterLabel(packed), "count");
+            if (card is OcgDuelistInfo duelist)
+            {
+                if (duelRoster?.DuelistAroused(previewDuelistSeat) == true)
+                    Row("current", DuelText("aroused"), "era");
+                if (duelist.HypnosisStage > 0)
+                    Row("current", StatusText("hypnosis", duelist.HypnosisStage.ToString()), "era");
+                if (duelist.CountdownTurns > 0)
+                    Row("current", StatusText("countdown", duelist.CountdownTurns.ToString()), "count");
+                foreach (int effect in duelist.PlayerEffects)
+                    Row("current", StatusText("player_" + effect), "era");
+            }
             foreach (var e in inspectedEffects)
                 if (e.Aroused)
                     Row("current", e.Conditional ? StatusText("conditional", DuelText("aroused")) : DuelText("aroused"),

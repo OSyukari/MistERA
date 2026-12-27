@@ -4,7 +4,7 @@ local SET_ABYSSACTOR=SET_ABYSSACTOR or 0x10ec
 local SET_ERA_ABYSSACTOR=SET_ERA_ABYSSACTOR or 0xe70
 local SET_ERA_ABYSSSCRIPT=SET_ERA_ABYSSSCRIPT or 0xe71
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	-- P1: Pay 1000 LP -> SS self from S/T Zone, place 1 other EraAbyssActor Pendulum from Deck in S/T Zone, lock to AbyssActor
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))

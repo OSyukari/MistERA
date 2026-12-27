@@ -4,7 +4,7 @@ namespace MistEra.Duels.Ocg
 {
     // One card as reported by query_field_card (card::get_infos). Location fields come from QUERY_POSITION.
     // This is the host's full view: hiding face-down / opponent-hand information is up to the reader.
-    public sealed class OcgCardInfo
+    public class OcgCardInfo
     {
         public uint Flags;                       // QUERY_* fields the core actually wrote
         public uint Code;                        // printed code
@@ -49,6 +49,14 @@ namespace MistEra.Duels.Ocg
             Status = 0;
             LeftScale = RightScale = Link = LinkMarker = 0;
         }
+    }
+
+    // Inspection only. A duelist is never a selectable field slot, even when their
+    // printed monster also happens to be on the field.
+    public sealed class OcgDuelistInfo : OcgCardInfo
+    {
+        public int Gender, HypnosisStage, CountdownTurns;
+        public readonly List<int> PlayerEffects = new List<int>();
     }
 
     public sealed class OcgCardHints

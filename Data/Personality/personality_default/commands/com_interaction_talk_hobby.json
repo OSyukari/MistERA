@@ -137,6 +137,46 @@
                                         "com_interaction_talk_hobby_Success_Dislike_2",
                                         "com_interaction_talk_hobby_Success_Dislike_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Receiver_Fail_Intimate_1",
+                                        "com_interaction_talk_hobby_Receiver_Fail_Intimate_2",
+                                        "com_interaction_talk_hobby_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_interaction_talk_hobby_Receiver_Fail_Friendly_1",
+                                        "com_interaction_talk_hobby_Receiver_Fail_Friendly_2",
+                                        "com_interaction_talk_hobby_Receiver_Fail_Friendly_3"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 D20 失败兜底（话题没聊到一块儿）",
@@ -332,7 +372,13 @@
                 "com_interaction_talk_hobby_Refuse_Like_3": "$self$略带遗憾地摇头：“下次吧，等我有空了再慢慢讲给你听。”",
                 "com_interaction_talk_hobby_Refuse_1": "$self$冷淡地摇了摇头：“我的私事没什么好聊的。”",
                 "com_interaction_talk_hobby_Refuse_2": "“现在没空闲聊这些。”$self$不耐烦地打断了话头。",
-                "com_interaction_talk_hobby_Refuse_3": "$self$移开视线，显然没有分享个人兴趣的打算。"
+                "com_interaction_talk_hobby_Refuse_3": "$self$移开视线，显然没有分享个人兴趣的打算。",
+                "com_interaction_talk_hobby_Receiver_Fail_Intimate_1": "$self$吐了吐舌头，挽住$target$的胳膊：“哎呀，好像讲得太琐碎了，你都听迷糊了吧？”",
+                "com_interaction_talk_hobby_Receiver_Fail_Intimate_2": "$self$笑着摇摇头：“算啦，看来这个兴趣你不太感冒呢，下次换你讲喜欢的东西给我听吧。”",
+                "com_interaction_talk_hobby_Receiver_Fail_Intimate_3": "$self$轻叹一口气，蹭了蹭$target$：“本来想安利给你的，结果我自己都讲卡壳了……”",
+                "com_interaction_talk_hobby_Receiver_Fail_Friendly_1": "$self$挠了挠脸颊，干笑两声：“哈哈，好像一不小心说太偏门了，有点冷场呢。”",
+                "com_interaction_talk_hobby_Receiver_Fail_Friendly_2": "$self$耸耸肩，笑着摆手：“看来这个坑推销失败啦，没事没事，换个咱俩都懂的话题吧。”",
+                "com_interaction_talk_hobby_Receiver_Fail_Friendly_3": "$self$不好意思地笑了笑：“呃，越解释越乱了，下次找个直观点的再给你看吧。”"
             },
             "en-us": {
                 "com_interaction_talk_hobby_Begin_Forced_1": "$self$ lowers their head stiffly: \"...You want to know what I do in my free time? It's nothing special...\"",

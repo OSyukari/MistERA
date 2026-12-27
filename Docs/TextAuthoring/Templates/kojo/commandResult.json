@@ -40,7 +40,7 @@
     }
   ],
 
-  "_comment_required": "Leaves every bound entry must have, by the facts of the commands using the key (pair / solo / d20). path = leaf ids, outer to inner (levels in between may be skipped). Each required leaf needs its own lines. D20 failure = the leaf's own lines below the success child.",
+  "_comment_required": "Leaves every bound entry must have, by the facts of the commands using the key (pair / solo / d20). path = leaf ids, outer to inner (levels in between may be skipped). Each required leaf needs its own lines. D20 failure = the leaf's own lines below the success child (for interpersonal social/touch commands, add `relationship` children such as `intimate` and `friendly` after `success` so lovers/friends do not fall into stranger-toned scolding fallbacks).",
   "required": [
     { "path": ["doer"], "when": ["pair"] },
     { "path": ["receiver"], "when": ["pair"] },

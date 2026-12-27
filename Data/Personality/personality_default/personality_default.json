@@ -324,6 +324,24 @@
                                 "silent": true
                             },
                             {
+                                "_comment": "severe presence stress (e.g. bully victim / prisoner seeing bully/captor): too tense to speak",
+                                "requirement": {
+                                    "requirePresenceStressLTE": -3
+                                },
+                                "forbidPortaitDisplay": true,
+                                "silent": true
+                            },
+                            {
+                                "_comment": "moderate presence stress: guarded short speech",
+                                "requirement": {
+                                    "requirePresenceStressLTE": -1
+                                },
+                                "responses": [
+                                    "kojo_default_event_greeting_stressed_01",
+                                    "kojo_default_event_greeting_stressed_02"
+                                ]
+                            },
+                            {
                                 "requirement": {
                                     "requireKojoVariable": {
                                         "isDailyVariable": true,
@@ -466,6 +484,22 @@
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "ID": "Recreation_Invite_Spoken",
+                        "template": "response",
+                        "variants": [
+                            {
+                                "requirement": {
+                                    "requireSelfAction": false,
+                                    "requireTargetAction": false
+                                },
+                                "responses": [
+                                    "kojo_default_recreation_invite_01",
+                                    "kojo_default_recreation_invite_02"
+                                ]
+                            }
+                        ]
                     }
                 ]
             }
@@ -485,8 +519,12 @@
                 "Descriptor_Rest_1": "($self$) $target$看到了正在享受片刻安宁的$self$",
                 "Descriptor_Recreation_1": "($self$) $target$看到了正在开心地玩耍着的$self$",
                 "kojo_default_event_greeting_02": "($self$) $target$触发了$self$的角色导入口上",
-                "kojo_default_event_greeting_03": "$self$向$target$礼貌地打招呼",
-                "kojo_default_event_greeting_04": "$self$今天第一次问候$target$",
+                "kojo_default_event_greeting_03": "「你好，$target$。」",
+                "kojo_default_event_greeting_04": "「今天也请多关照，$target$。」",
+                "kojo_default_event_greeting_stressed_01": "「……你好。」",
+                "kojo_default_event_greeting_stressed_02": "「……嗯。」",
+                "kojo_default_recreation_invite_01": "「有空的话，要不要一起来？」",
+                "kojo_default_recreation_invite_02": "「要不要一起去？随时欢迎。」",
                 "kojo_default_event_interrupt_01": "<link=\"kojo_default_event_interrupt_01_tooltip\"><color=#373737>$self$看到$epDescription$</color></link>",
                 "kojo_default_event_interrupt_01_tooltip": "interrupt 1",
                 "kojo_default_event_interrupt_02": "<link=\"kojo_default_event_interrupt_02_tooltip\"><color=#373737>$self$看到$target$$epDescription$</color></link>",
@@ -506,8 +544,12 @@
                 "Descriptor_Rest_1": "($self$) $target$ sees $self$ enjoying a moment of peace.",
                 "Descriptor_Recreation_1": "($self$) $target$ sees $self$ happily playing.",
                 "kojo_default_event_greeting_02": "($self$) introductory greeting here",
-                "kojo_default_event_greeting_03": "$self$ greets $target$ politely.",
-                "kojo_default_event_greeting_04": "$self$ greets $target$ for the first time today.",
+                "kojo_default_event_greeting_03": "\"Hello, $target$.\"",
+                "kojo_default_event_greeting_04": "\"Good to see you today, $target$.\"",
+                "kojo_default_event_greeting_stressed_01": "\"...Hello.\"",
+                "kojo_default_event_greeting_stressed_02": "\"...Mm.\"",
+                "kojo_default_recreation_invite_01": "\"Want to come along if you're free?\"",
+                "kojo_default_recreation_invite_02": "\"Care to join? You're welcome anytime.\"",
                 "kojo_default_event_interrupt_01": "<color=#373737>$self$ sees $epDescription$</color>",
                 "kojo_default_event_interrupt_02": "<color=#373737>$self$ sees $target$ $epDescription$</color>",
                 "kojo_default_event_interrupt_03": "<color=#373737>While working, $self$ sees $target$ $epDescription$</color>"

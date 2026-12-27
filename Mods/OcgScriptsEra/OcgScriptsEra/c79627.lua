@@ -18,7 +18,7 @@ function s.ctfilter(c)
 	return c:IsFaceup() and c:IsCanAddCounter(0x6a,1)
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
-	if chk==0 then return Duel.IsExistingMatchingCard(s.ctfilter,tp,LOCATION_PZONE,0,1,nil) end
+	if chk==0 then return Duel.IsExistingMatchingCard(s.ctfilter,tp,LOCATION_SZONE,0,1,nil) end
 	Duel.SetOperationInfo(0,CATEGORY_COUNTER,nil,1,0,0x6a)
 end
 function s.rescount(tp)
@@ -38,7 +38,7 @@ function s.srcCard(e,tp)
 	return Duel.GetFirstMatchingCard(Card.IsOriginalCodeRule,tp,LOCATION_GRAVE+LOCATION_REMOVED,0,nil,id) or c
 end
 function s.activate(e,tp,eg,ep,ev,re,r,rp,op)
-	local cg=Duel.GetMatchingGroup(s.ctfilter,tp,LOCATION_PZONE,0,nil)
+	local cg=Duel.GetMatchingGroup(s.ctfilter,tp,LOCATION_SZONE,0,nil)
 	if #cg>0 then
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_COUNTER)
 		local tc=cg:Select(tp,1,1,nil):GetFirst()

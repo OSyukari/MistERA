@@ -6,7 +6,7 @@ local SET_SPP=SET_SLAVE_PREDICTION_PRINCESS or 0xe76
 local BIBLIO=59526
 
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	-- P① Up to 3 times per turn: if you control another face-up Slave Prediction Princess Monster Card, flip 1 monster or expose opponent (if face-up Bibliomuse on field)
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))

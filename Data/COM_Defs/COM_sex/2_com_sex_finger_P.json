@@ -46,6 +46,15 @@
                 "_comment_actModifiers": "Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 30, Desire 100); cap = AC - 7 - residual 2.",
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 18,
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_High"
+                            ],
+                            "bonus": 2,
+                            "minRate": 65
+                        }
+                    ],
                     "SkillBonus_Doer": [
                         "skill_sexSkill_service"
                     ],

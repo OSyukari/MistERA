@@ -99,6 +99,8 @@ public class SexBehaviorStage : COMTagMatcher
     public bool sensitiveFirst = false;
     /// <summary> null = anyone; true = only a rapist of the scene; false = only a non-rapist </summary>
     public bool? rapist = null;
+    /// <summary> null = anyone; true = only a coerced + stressed victim; false = skips coerced + stressed victims (re-enables once stress relaxes, e.g. after climax) </summary>
+    public bool? coerced = null;
     /// <summary>
     /// null = any scene; true = only alone (masturbation - a solo scene runs self stages only); false = only with a partner.
     /// </summary>

@@ -261,7 +261,8 @@ int32_t effect::is_activateable(uint8_t playerid, const tevent& e, int32_t negle
 					return FALSE;
 			}
 			uint32_t zone = 0xff;
-			if(!(handler->data.type & (TYPE_FIELD | TYPE_PENDULUM)) && is_flag(EFFECT_FLAG_LIMIT_ZONE)) {
+			bool pend_cspell = is_flag(EFFECT_FLAG2_PENDULUM_CSPELL);
+			if((!(handler->data.type & (TYPE_FIELD | TYPE_PENDULUM)) || pend_cspell) && is_flag(EFFECT_FLAG_LIMIT_ZONE)) {
 				pduel->lua->add_param(playerid, PARAM_TYPE_INT);
 				pduel->lua->add_param(e.event_cards , PARAM_TYPE_GROUP);
 				pduel->lua->add_param(e.event_player, PARAM_TYPE_INT);
@@ -278,13 +279,16 @@ int32_t effect::is_activateable(uint8_t playerid, const tevent& e, int32_t negle
 					return FALSE;
 				if(handler->equiping_target)
 					return FALSE;
-				if(!(handler->data.type & (TYPE_FIELD | TYPE_PENDULUM)) && is_flag(EFFECT_FLAG_LIMIT_ZONE) && !(zone & (1u << handler->current.sequence)))
+				if((!(handler->data.type & (TYPE_FIELD | TYPE_PENDULUM)) || pend_cspell) && is_flag(EFFECT_FLAG_LIMIT_ZONE) && !(zone & (1u << handler->current.sequence)))
 					return FALSE;
 			} else {
 				if(handler->data.type & TYPE_MONSTER) {
 					if(!(handler->data.type & TYPE_PENDULUM))
 						return FALSE;
-					if(!pduel->game_field->is_location_useable(playerid, LOCATION_PZONE, 0)
+					if(pend_cspell) {
+						if(pduel->game_field->get_useable_count(handler, playerid, LOCATION_SZONE, playerid, LOCATION_REASON_TOFIELD, zone) <= 0)
+							return FALSE;
+					} else if(!pduel->game_field->is_location_useable(playerid, LOCATION_PZONE, 0)
 						&& !pduel->game_field->is_location_useable(playerid, LOCATION_PZONE, 1))
 						return FALSE;
 				} else if(!(handler->data.type & TYPE_FIELD)
@@ -863,7 +867,7 @@ uint32_t effect::get_active_type(uint8_t uselast) {
 		if(active_type && uselast)
 			return active_type;
 		else if((type & EFFECT_TYPE_ACTIVATE) && (get_handler()->data.type & TYPE_PENDULUM))
-			return TYPE_PENDULUM + TYPE_SPELL;
+			return is_flag(EFFECT_FLAG2_PENDULUM_CSPELL) ? (TYPE_SPELL + TYPE_CONTINUOUS) : (TYPE_PENDULUM + TYPE_SPELL);
 		else
 			return get_handler()->get_type();
 	} else

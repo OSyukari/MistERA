@@ -1235,6 +1235,8 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
             if (charaRoom != null && charaRoom.RefID == room.RefID)
             {
                 var booking = BookingOf(chara);
+                if (booking != null && booking.wardrobePrepared != true && chara.CurrentJob is Job_FollowPlayer)
+                    RecreationUtility.PrepareVisitOutfit(chara, booking, booking.Faction);
                 if (booking?.wardrobePrepared != true) continue;
                 rec.state = ActivityParticipantState.Present;
                 // arrived: the session's no-show check reads it

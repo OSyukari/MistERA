@@ -4,12 +4,12 @@ function s.initial_effect(c)
 	aux.EnablePendulumAttribute(c,false)
 	c:EnableReviveLimit()
 	aux.AddSynchroProcedure(c,aux.FilterBoolFunction(Card.IsSetCard,SET_VAALMONICA),aux.NonTuner(nil),1)
-	c:EnableCounterPermit(0x6a,LOCATION_PZONE)
+	c:EnableCounterPermit(0x6a,LOCATION_SZONE)
 	--P1: place Resonance Counter on LP change + lust mark pulse
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e1:SetCode(EVENT_RECOVER)
-	e1:SetRange(LOCATION_PZONE)
+	e1:SetRange(LOCATION_SZONE)
 	e1:SetCondition(s.ctcon)
 	e1:SetOperation(s.ctop)
 	c:RegisterEffect(e1)
@@ -20,16 +20,18 @@ function s.initial_effect(c)
 	local e2=Effect.CreateEffect(c)
 	e2:SetType(EFFECT_TYPE_FIELD)
 	e2:SetCode(EFFECT_UPDATE_ATTACK)
-	e2:SetRange(LOCATION_PZONE)
+	e2:SetRange(LOCATION_SZONE)
 	e2:SetTargetRange(LOCATION_MZONE,0)
+	e2:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	e2:SetValue(s.atkval)
 	c:RegisterEffect(e2)
-	--P3: Tribute 1 Selettrice Vaalmonica; SS self from PZone
+	--P3: Tribute 1 Selettrice Vaalmonica; SS self from S/T Zone
 	local e3=Effect.CreateEffect(c)
 	e3:SetDescription(aux.Stringid(id,0))
 	e3:SetCategory(CATEGORY_SPECIAL_SUMMON)
 	e3:SetType(EFFECT_TYPE_IGNITION)
-	e3:SetRange(LOCATION_PZONE)
+	e3:SetRange(LOCATION_SZONE)
+	e3:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	e3:SetCost(s.spcost)
 	e3:SetTarget(s.sptg)
 	e3:SetOperation(s.spop)
@@ -70,14 +72,15 @@ function s.initial_effect(c)
 	e7:SetType(EFFECT_TYPE_SINGLE)
 	e7:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
 	e7:SetCode(EFFECT_ERA_TOUCH)
-	e7:SetRange(LOCATION_MZONE+LOCATION_PZONE)
+	e7:SetRange(LOCATION_MZONE+LOCATION_SZONE)
+	e7:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	c:RegisterEffect(e7)
 end
 s.mentioned_counter={
 	[0x6a]=true,
 }
 function s.ctcon(e,tp,eg,ep,ev,re,r,rp)
-	return ep==tp and ev>0
+	return e:GetHandler():IsFaceup() and ep==tp and ev>0
 end
 function s.ctop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
@@ -153,11 +156,11 @@ function s.pencon(e,tp,eg,ep,ev,re,r,rp)
 	return c:IsPreviousLocation(LOCATION_MZONE) and c:IsReason(REASON_BATTLE+REASON_EFFECT)
 end
 function s.pentg(e,tp,eg,ep,ev,re,r,rp,chk)
-	if chk==0 then return Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1) end
+	if chk==0 then return Era.CanPlacePendulumInSZone(tp) end
 end
 function s.penop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	if c:IsRelateToEffect(e) and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1)) then
-		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+	if c:IsRelateToEffect(e) and Era.CanPlacePendulumInSZone(tp) then
+		Era.PlacePendulumInSZone(c,tp,tp,c)
 	end
 end

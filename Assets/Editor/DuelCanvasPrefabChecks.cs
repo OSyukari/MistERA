@@ -303,6 +303,12 @@ public sealed class DuelCanvasPrefabChecks
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Assert.IsNotNull(prefab, "Missing prefab: " + path);
+            if (prefab.TryGetComponent<scr_Menu_DuelBoard>(out var board))
+            {
+                Assert.AreNotSame(board.topPlate, board.bottomPlate);
+                CheckDuelistIcon(board.topPlate);
+                CheckDuelistIcon(board.bottomPlate);
+            }
 
             // 1. No missing scripts anywhere in the prefab hierarchy.
             foreach (var tr in prefab.GetComponentsInChildren<Transform>(true))
@@ -338,6 +344,36 @@ public sealed class DuelCanvasPrefabChecks
                 }
             }
         }
+    }
+
+    static void CheckDuelistIcon(initScript_DuelPlate source)
+    {
+        var plate = Object.Instantiate(source);
+        try
+        {
+            // Bind before the canvas opens, without starting a PlayMode portrait load.
+            plate.gameObject.SetActive(false);
+            Assert.IsNotNull(plate.iconRoot.GetComponent<RectMask2D>());
+            Assert.AreSame(plate.iconRoot, plate.icon.transform.parent);
+            Assert.IsTrue(new SerializedObject(plate.icon).FindProperty("preserveIconPlacement").boolValue);
+            var offset = plate.iconRoot.anchoredPosition;
+            var zoom = plate.iconRoot.localScale;
+            foreach (bool initial in new[] { false, true })
+            {
+                plate.iconRoot.gameObject.SetActive(initial);
+                plate.icon.gameObject.SetActive(initial);
+                var portrait = new PortraitManager();
+                plate.ShowIcon(portrait);
+                Assert.IsTrue(plate.iconRoot.gameObject.activeSelf && plate.icon.gameObject.activeSelf);
+                plate.ShowIcon(null);
+                Assert.IsFalse(plate.iconRoot.gameObject.activeSelf);
+                plate.ShowIcon(portrait);
+                Assert.IsTrue(plate.iconRoot.gameObject.activeSelf && plate.icon.gameObject.activeSelf);
+                Assert.AreEqual(offset, plate.iconRoot.anchoredPosition);
+                Assert.AreEqual(zoom, plate.iconRoot.localScale);
+            }
+        }
+        finally { Object.DestroyImmediate(plate.gameObject); }
     }
 
     [Test]

@@ -51,6 +51,10 @@ public class scr_Canvas_Helper : scr_Menu, IPointerClickHandler
     public List<string> HelperEntries_Era;
     protected void BuildAllEntries()
     {
+        if (HelperEntries == null) HelperEntries = new List<string>();
+        if (!HelperEntries.Contains("helper_expedition_guide"))
+            HelperEntries.Add("helper_expedition_guide");
+
         for(int i = 0; i < HelperEntries.Count; i++)
         {
             var button = Instantiate(prefab_notifierText);

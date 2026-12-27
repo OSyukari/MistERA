@@ -379,6 +379,46 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_touch_butt_Receiver_Fail_Intimate_1",
+                                        "com_touch_butt_Receiver_Fail_Intimate_2",
+                                        "com_touch_butt_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_touch_butt_Receiver_Fail_Friendly_1",
+                                        "com_touch_butt_Receiver_Fail_Friendly_2",
+                                        "com_touch_butt_Receiver_Fail_Friendly_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "justWokenUp"
                                         ]
@@ -700,7 +740,13 @@
                 "com_touch_butt_Refuse_3": "$self$收回手摊了摊掌心：“行吧，不碰就是了。”",
                 "com_touch_butt_Refuse_4": "“躲这么快干嘛，又少不了一块肉。”",
                 "com_touch_butt_Ongoing_2": "“别夹那么紧嘛，放松点才好摸。”$self$手下力道没松。",
-                "com_touch_butt_Ongoing_3": "$self$掌心托着臀肉轻轻掂了掂：“看什么看，手感挺好的。”"
+                "com_touch_butt_Ongoing_3": "$self$掌心托着臀肉轻轻掂了掂：“看什么看，手感挺好的。”",
+                "com_touch_butt_Receiver_Fail_Intimate_1": "$self$红着脸按住$target$不老实的手：“呀！捏得太用力了啦，笨蛋，会留印子的！”",
+                "com_touch_butt_Receiver_Fail_Intimate_2": "$self$娇嗔着瞪了$target$一眼：“真是的，怎么这么没轻没重的……稍微温柔点嘛。”",
+                "com_touch_butt_Receiver_Fail_Intimate_3": "$self$扭了扭腰躲开那只手，耳朵通红：“现在别闹啦，手感有那么好吗，都捏红了……”",
+                "com_touch_butt_Receiver_Fail_Friendly_1": "$self$脸颊一红，连忙拍开$target$的手：“喂喂！再怎么熟也不能随便捏这里啊，给我适可而止！”",
+                "com_touch_butt_Receiver_Fail_Friendly_2": "$self$跳开半步，又羞又气地瞪着$target$：“你手往哪儿放呢！真当我不会生气啊？”",
+                "com_touch_butt_Receiver_Fail_Friendly_3": "$self$护住身后，没好气地喝道：“少趁机占便宜！下次再乱摸我可真翻脸了！”"
             },
             "en-us": {
                 "com_touch_butt_Begin_1": "$self$ didn't look back, simply arching her back naturally to let $target$'s hand rest more comfortably. \"Hmm? Why so clingy all of a sudden?\"",

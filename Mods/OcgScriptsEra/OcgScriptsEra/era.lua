@@ -21,6 +21,46 @@ Era.SET_PREFECTTEAM=0xe2c
 --Native EFFECT_CHANGE_LINK. This changes the live rating, preserving the printed arrows.
 EFFECT_CHANGE_LINK=382
 EFFECT_CANNOT_BE_RITUAL_MATERIAL=383
+EFFECT_FLAG2_PENDULUM_CSPELL=0x10
+ERA_DESC_ACTIVATE_CSPELL=1168
+
+--ERA Pendulum helper: register alternate activation from hand into S/T Zone as a Continuous Spell.
+function Era.EnablePendulumAsContinuousSpell(c)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(ERA_DESC_ACTIVATE_CSPELL)
+	e:SetType(EFFECT_TYPE_ACTIVATE)
+	e:SetCode(EVENT_FREE_CHAIN)
+	e:SetRange(LOCATION_HAND)
+	e:SetProperty(0,EFFECT_FLAG2_PENDULUM_CSPELL)
+	c:RegisterEffect(e)
+end
+function Era.EnablePendulumAttribute(c,reg)
+	aux.EnablePendulumAttribute(c,reg)
+	if reg==nil or reg then
+		Era.EnablePendulumAsContinuousSpell(c)
+	end
+end
+function Era.CanPlacePendulumInSZone(dest)
+	return Duel.CheckLocation(dest,LOCATION_PZONE,0) or Duel.CheckLocation(dest,LOCATION_PZONE,1)
+		or Duel.GetLocationCount(dest,LOCATION_SZONE)>0
+end
+function Era.PlacePendulumInSZone(tc,tp,dest,src)
+	dest=dest or tp
+	if not tc then return false end
+	if tc:IsOriginalType(TYPE_PENDULUM) and (Duel.CheckLocation(dest,LOCATION_PZONE,0) or Duel.CheckLocation(dest,LOCATION_PZONE,1)) then
+		return Duel.MoveToField(tc,tp,dest,LOCATION_PZONE,POS_FACEUP,true)
+	end
+	if Duel.GetLocationCount(dest,LOCATION_SZONE)<=0 then return false end
+	if not Duel.MoveToField(tc,tp,dest,LOCATION_SZONE,POS_FACEUP,true) then return false end
+	local e=Effect.CreateEffect(src or tc)
+	e:SetCode(EFFECT_CHANGE_TYPE)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	e:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET)
+	e:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
+	tc:RegisterEffect(e,true)
+	return true
+end
 RESETS_STANDARD_DISABLE=RESETS_STANDARD_DISABLE or (RESETS_STANDARD+RESET_DISABLE)
 if not Card.IsOriginalType then
 	function Card.IsOriginalType(c,t) return bit.band(c:GetOriginalType(),t)~=0 end
@@ -542,7 +582,7 @@ function Era.ClimaxMagic.PlaceInSZone(tc,tp,dest) dest=dest or tp if not tc then
 function Era.ClimaxMagic.ConvertToPowerSource(tc,tp) local code,owner=Era.OriginCode(tc),Era.OriginOwner(tc) if tc:IsLocation(LOCATION_SZONE) and not tc:IsLocation(LOCATION_PZONE) and not tc:IsLocation(LOCATION_FZONE) and tc:GetControler()==1-tp then if tc:IsFacedown() and Duel.ChangePosition(tc,POS_FACEUP)==0 then return false end else if Duel.GetLocationCount(1-tp,LOCATION_SZONE)<=0 then return false end if not Duel.MoveToField(tc,tp,1-tp,LOCATION_SZONE,POS_FACEUP,true) then return false end end local reset=RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET tc:ReplaceEffect(179813,reset) local name=Effect.CreateEffect(tc) name:SetType(EFFECT_TYPE_SINGLE) name:SetProperty(EFFECT_FLAG_CANNOT_DISABLE) name:SetCode(EFFECT_CHANGE_CODE) name:SetValue(179813) name:SetReset(reset) tc:RegisterEffect(name,true) local kind=name:Clone() kind:SetCode(EFFECT_CHANGE_TYPE) kind:SetValue(TYPE_SPELL+TYPE_CONTINUOUS) tc:RegisterEffect(kind,true) local setc=name:Clone() setc:SetCode(EFFECT_ADD_SETCODE) setc:SetValue(SET_CLIMAX_MAGIC) tc:RegisterEffect(setc,true) local touch=Effect.CreateEffect(tc) touch:SetType(EFFECT_TYPE_SINGLE) touch:SetProperty(EFFECT_FLAG_CANNOT_DISABLE) touch:SetRange(LOCATION_SZONE) touch:SetReset(reset) Era.ContinuousTouch(tc,touch) if Era.OriginCode(tc)~=code or Era.OriginOwner(tc)~=owner then Era.SetOrigin(tc,code,owner,reset) end return true end
 function Era.ClimaxMagic.IsCopyableST(tc,climaxOnly) local t=tc:GetType() local ok=(t==TYPE_SPELL) or (t==TYPE_SPELL+TYPE_QUICKPLAY) or (t==TYPE_TRAP) if not ok then return false end if climaxOnly then return tc:IsSetCard(SET_CLIMAX_MAGIC) end return Era.IsEraCard(tc) end
 function Era.ClimaxMagic.ApplySTEffect(tc,e,tp,eg,ep,ev,re,r,rp) if not tc then return end local te,ceg,cep,cev,cre,cr,crp=tc:CheckActivateEffect(true,true,true) if not te then te=tc:GetActivateEffect() end if not te then return end local op=te:GetOperation() if not op then return end if te:IsHasProperty(EFFECT_FLAG_CARD_TARGET) then local tg=te:GetTarget() if tg then if not tg(e,tp,ceg or eg,cep or ep,cev or ev,cre or re,cr or r,crp or rp,0) then return end tg(e,tp,ceg or eg,cep or ep,cev or ev,cre or re,cr or r,crp or rp,1) end end op(e,tp,ceg or eg,cep or ep,cev or ev,cre or re,cr or r,crp or rp) Duel.ClearTargetCard() end
-function Era.ClimaxMagic.RegisterPendulumBase(c,id,withSearch) aux.EnablePendulumAttribute(c) c:EnableCounterPermit(0x1,LOCATION_SZONE) local e1=Effect.CreateEffect(c) e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS) e1:SetCode(EVENT_CHAIN_SOLVED) e1:SetRange(LOCATION_SZONE) e1:SetCondition(function(e,tp,eg,ep,ev,re) return e:GetHandler():IsFaceup() and Era.ClimaxMagic.IsEraSTFromHand(re) end) e1:SetOperation(function(e,tp) local h=e:GetHandler() if h:AddCounter(0x1,1) then Era.Trigger(h,"lust_mark",h,h:GetCounter(0x1),nil,tp) end end) c:RegisterEffect(e1) if withSearch then local e2=Effect.CreateEffect(c) e2:SetDescription(aux.Stringid(id,0)) e2:SetCategory(CATEGORY_TOHAND+CATEGORY_SEARCH) e2:SetType(EFFECT_TYPE_IGNITION) e2:SetRange(LOCATION_SZONE) e2:SetCountLimit(1,id) e2:SetCondition(function(e) return e:GetHandler():IsFaceup() end) e2:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk) if chk==0 then return Duel.CheckLPCost(tp,800) end Duel.PayLPCost(tp,800) end) local function sfilter(tc,tp) return tc:IsSetCard(SET_CLIMAX_MAGIC) and tc:IsAbleToHand() and not Duel.IsExistingMatchingCard(function(fc) return fc:IsFaceup() and fc:IsCode(tc:GetCode()) end,tp,LOCATION_ONFIELD,0,1,nil) end e2:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk) if chk==0 then return Duel.IsExistingMatchingCard(sfilter,tp,LOCATION_DECK,0,1,nil,tp) end Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK) end) e2:SetOperation(function(e,tp) Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND) local g=Duel.SelectMatchingCard(tp,sfilter,tp,LOCATION_DECK,0,1,1,nil,tp) if #g>0 and Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) local lock=Effect.CreateEffect(e:GetHandler()) lock:SetType(EFFECT_TYPE_FIELD) lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET) lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON) lock:SetTargetRange(1,0) lock:SetTarget(function(_,sc) return not sc:IsRace(RACE_SPELLCASTER) end) lock:SetReset(RESET_PHASE+PHASE_END) Duel.RegisterEffect(lock,tp) end end) c:RegisterEffect(e2) end end
+function Era.ClimaxMagic.RegisterPendulumBase(c,id,withSearch) Era.EnablePendulumAttribute(c) c:EnableCounterPermit(0x1,LOCATION_SZONE) local e1=Effect.CreateEffect(c) e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS) e1:SetCode(EVENT_CHAIN_SOLVED) e1:SetRange(LOCATION_SZONE) e1:SetCondition(function(e,tp,eg,ep,ev,re) return e:GetHandler():IsFaceup() and Era.ClimaxMagic.IsEraSTFromHand(re) end) e1:SetOperation(function(e,tp) local h=e:GetHandler() if h:AddCounter(0x1,1) then Era.Trigger(h,"lust_mark",h,h:GetCounter(0x1),nil,tp) end end) c:RegisterEffect(e1) if withSearch then local e2=Effect.CreateEffect(c) e2:SetDescription(aux.Stringid(id,0)) e2:SetCategory(CATEGORY_TOHAND+CATEGORY_SEARCH) e2:SetType(EFFECT_TYPE_IGNITION) e2:SetRange(LOCATION_SZONE) e2:SetCountLimit(1,id) e2:SetCondition(function(e) return e:GetHandler():IsFaceup() end) e2:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk) if chk==0 then return Duel.CheckLPCost(tp,800) end Duel.PayLPCost(tp,800) end) local function sfilter(tc,tp) return tc:IsSetCard(SET_CLIMAX_MAGIC) and tc:IsAbleToHand() and not Duel.IsExistingMatchingCard(function(fc) return fc:IsFaceup() and fc:IsCode(tc:GetCode()) end,tp,LOCATION_ONFIELD,0,1,nil) end e2:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk) if chk==0 then return Duel.IsExistingMatchingCard(sfilter,tp,LOCATION_DECK,0,1,nil,tp) end Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK) end) e2:SetOperation(function(e,tp) Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND) local g=Duel.SelectMatchingCard(tp,sfilter,tp,LOCATION_DECK,0,1,1,nil,tp) if #g>0 and Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) local lock=Effect.CreateEffect(e:GetHandler()) lock:SetType(EFFECT_TYPE_FIELD) lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET) lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON) lock:SetTargetRange(1,0) lock:SetTarget(function(_,sc) return not sc:IsRace(RACE_SPELLCASTER) end) lock:SetReset(RESET_PHASE+PHASE_END) Duel.RegisterEffect(lock,tp) end end) c:RegisterEffect(e2) end end
 function Era.ClimaxMagic.RegisterAltFusion(c,id,hoptOffset,mat1fn,mat2fn) local e=Effect.CreateEffect(c) e:SetDescription(aux.Stringid(id,3)) e:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_FUSION_SUMMON) e:SetType(EFFECT_TYPE_IGNITION) e:SetRange(LOCATION_EXTRA) e:SetCountLimit(1,id+hoptOffset) local function costfilter(tc) return Era.IsEraCard(tc) and tc:IsType(TYPE_SPELL+TYPE_TRAP) and tc:IsDiscardable() end local function mfilter(tc) return tc:IsFaceup() and tc:IsOriginalType(TYPE_MONSTER) and tc:IsReleasable() end local function checkpair(g,tp,sc) return #g==2 and g:IsExists(function(a) return mat1fn(a) and g:IsExists(mat2fn,1,a) end,1,nil) and Duel.GetLocationCountFromEx(tp,tp,g,sc)>0 end e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk) local mg=Duel.GetMatchingGroup(mfilter,tp,LOCATION_ONFIELD,0,nil) if chk==0 then return Duel.IsExistingMatchingCard(costfilter,tp,LOCATION_HAND,0,1,nil) and mg:CheckSubGroup(checkpair,2,2,tp,e:GetHandler()) end Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DISCARD) local dg=Duel.SelectMatchingCard(tp,costfilter,tp,LOCATION_HAND,0,1,1,nil) Duel.SendtoGrave(dg,REASON_COST+REASON_DISCARD) Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE) local sg=mg:SelectSubGroup(tp,checkpair,false,2,2,tp,e:GetHandler()) e:GetHandler():SetMaterial(sg) Duel.Release(sg,REASON_COST+REASON_FUSION+REASON_MATERIAL) end) e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk) if chk==0 then return e:GetHandler():IsCanBeSpecialSummoned(e,SUMMON_TYPE_FUSION,tp,false,false) end Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,e:GetHandler(),1,tp,LOCATION_EXTRA) end) e:SetOperation(function(e,tp) local sc=e:GetHandler() if sc:IsRelateToEffect(e) and Duel.SpecialSummon(sc,SUMMON_TYPE_FUSION,tp,tp,false,false,POS_FACEUP)>0 then sc:CompleteProcedure() end end) c:RegisterEffect(e) end
 function Era.GrantEra(tc,reset) if tc then tc:RegisterFlagEffect(ERA_FLAG_ERA_CARD,reset or (RESET_EVENT+RESETS_STANDARD),0,1) end end -- also check ERA_FLAG_ERA_CARD in Era.IsEraCard(c)
 function Era.DotZinAct(c,bc) if not c or not bc then return end local tp=c:GetControler() local trig,src if bc:IsSetCard(SET_TENTACLE) then trig,src="zin_act_tentacle",c elseif bc:IsSetCard(SET_SLIME) then trig,src="zin_act_slime",c elseif bc:IsSetCard(SET_GOBLIN) then trig,src="zin_act_goblin",c else local g=Era.Gender(bc) if g==ERA_GENDER_FEMALE then trig,src="zin_act_female",bc elseif g==ERA_GENDER_MALE then trig,src="zin_act_male",bc elseif g==ERA_GENDER_FUTANARI then trig,src="zin_act_futanari",bc else trig,src="zin_act_other",bc end end Era.NotifyCards(tp,src,{c}) Stage.Notify("duel:39820:"..trig,tp,Era.OriginCode(src),0,1,Era.OriginOwner(c),Era.OriginCode(c)) end
@@ -780,20 +820,21 @@ function Era.Doremi.Business(c,tp,idolCode)
 	end
 end
 function Era.Doremi.RegisterPendulumEffect(c,id,isLow)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	local e=Effect.CreateEffect(c)
 	e:SetDescription(aux.Stringid(id,0))
 	e:SetCategory(CATEGORY_TOEXTRA+CATEGORY_TOHAND+CATEGORY_SEARCH)
 	e:SetType(EFFECT_TYPE_IGNITION)
-	e:SetRange(LOCATION_PZONE)
+	e:SetRange(LOCATION_SZONE)
 	e:SetCountLimit(1,id+100000)
+	e:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	local function filter(tc)
 		if isLow then return tc:IsSetCard(SET_SOLFACHORD) and tc:IsType(TYPE_SPELL+TYPE_TRAP) and tc:IsAbleToHand() end
 		return tc:IsSetCard(SET_DOREMI_IDOL) and tc:IsType(TYPE_PENDULUM) and tc:IsLevelBelow(3) and tc:IsAbleToHand()
 	end
 	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
 		if chk==0 then return Duel.IsExistingMatchingCard(filter,tp,LOCATION_DECK,0,1,nil) end
-		Duel.SetOperationInfo(0,CATEGORY_TOEXTRA,e:GetHandler(),1,tp,LOCATION_PZONE)
+		Duel.SetOperationInfo(0,CATEGORY_TOEXTRA,e:GetHandler(),1,tp,LOCATION_SZONE)
 		Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
 	end)
 	e:SetOperation(function(e,tp)
@@ -1467,7 +1508,7 @@ do
 			c:RegisterEffect(e)
 		end
 	end
-	function S.extra(c,operation,count)
+	function S.extra(c,operation,count,target)
 		c:EnableReviveLimit()
 		for _,code in ipairs({EFFECT_CANNOT_BE_BATTLE_TARGET,EFFECT_CANNOT_BE_EFFECT_TARGET}) do
 			local e=Effect.CreateEffect(c)
@@ -1483,12 +1524,17 @@ do
 			return not Duel.IsExistingMatchingCard(function(tc) return tc:IsFaceup() and tc:IsCode(79684) end,
 				e:GetHandlerPlayer(),LOCATION_FZONE,0,1,nil)
 		end)
+		-- eraOCG2 59680/59681/59682: 效果后诱发 ("「シュガァラッシュ」魔法・罠カードが発動した場合に発動できる").
+		-- Must be TRIGGER_O + EVENT_CHAIN_SOLVED + EFFECT_FLAG_DELAY (not QUICK_O + EVENT_CHAINING) so multiple
+		-- Sugar Rush monsters and 79684 enter SEGOC (自排连锁) together in the new chain after resolution.
 		local e=Effect.CreateEffect(c)
-		e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O)
+		e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+		e:SetProperty(EFFECT_FLAG_DELAY)
 		e:SetRange(LOCATION_MZONE)
-		e:SetCode(EVENT_CHAINING)
+		e:SetCode(EVENT_CHAIN_SOLVED)
 		e:SetCondition(function(e,tp,eg,ep,ev,re) return re:IsHasType(EFFECT_TYPE_ACTIVATE) and S.treat(re:GetHandler()) end)
 		if count then e:SetCountLimit(1,count) end
+		if target then e:SetTarget(target) end
 		e:SetOperation(operation)
 		c:RegisterEffect(e)
 	end
@@ -3252,15 +3298,16 @@ do
 	function M.erase(tc) return M.spell(tc) and not tc:IsHasEffect(EFFECT_CANNOT_USE_AS_COST) end
 	function M.rewrite(c,id,kind,range)
 		local cube=id==99737
+		local isSZone=range==LOCATION_PZONE or range==LOCATION_SZONE
 		local function replace(_,p)
 			M.create(p,LOCATION_HAND,1,cube and M.cube or M.standard)
 		end
-		local e=M.effect(c,range==LOCATION_PZONE and EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O or EFFECT_TYPE_QUICK_O,
+		local e=M.effect(c,isSZone and EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O or EFFECT_TYPE_QUICK_O,
 			EVENT_CHAINING,range,not cube and id+300000 or nil,function(e,tp,eg,ep,ev)
 				if Duel.GetChainInfo(ev,CHAININFO_TRIGGERING_EFFECT) then Duel.ChangeChainOperation(ev,replace) end
 			end)
 		e:SetCondition(function(e,tp,eg,ep,ev,re,r,rp)
-			return rp~=tp and (not kind or re:IsActiveType(kind)) and not M.is(re:GetHandler()) and Duel.IsChainDisablable(ev)
+			return (not isSZone or e:GetHandler():IsFaceup()) and rp~=tp and (not kind or re:IsActiveType(kind)) and not M.is(re:GetHandler()) and Duel.IsChainDisablable(ev)
 		end)
 		if cube then
 			e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -3269,7 +3316,7 @@ do
 				local g=Duel.SelectMatchingCard(tp,M.erase,tp,0,LOCATION_GRAVE,2,2,nil)
 				Duel.Vanish(g,REASON_COST)
 			end)
-		elseif range==LOCATION_PZONE then
+		elseif isSZone then
 			e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
 				if chk==0 then return Duel.CheckReleaseGroup(tp,M.face,1,nil) end
 				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
@@ -3279,21 +3326,22 @@ do
 		c:RegisterEffect(e)
 	end
 	function M.pendulum(c,id,kind)
-		aux.EnablePendulumAttribute(c)
+		Era.EnablePendulumAttribute(c,id~=99737)
 		local lock=Effect.CreateEffect(c)
 		lock:SetType(EFFECT_TYPE_FIELD)
 		lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
-		lock:SetRange(LOCATION_PZONE)
+		lock:SetRange(LOCATION_SZONE)
 		lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
 		lock:SetTargetRange(1,0)
+		lock:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 		lock:SetTarget(function(e,tc,p,st)
 			return st&SUMMON_TYPE_PENDULUM==SUMMON_TYPE_PENDULUM and not (tc:IsLevel(3) and M.is(tc))
 		end)
 		c:RegisterEffect(lock)
-		M.rewrite(c,id,kind,LOCATION_PZONE)
-		local function room(p) return Duel.CheckLocation(p,LOCATION_PZONE,0) or Duel.CheckLocation(p,LOCATION_PZONE,1) end
+		M.rewrite(c,id,kind,LOCATION_SZONE)
+		local function room(p) return Era.CanPlacePendulumInSZone(p) end
 		local back=M.effect(c,EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O,EVENT_TO_DECK,LOCATION_EXTRA,id+200000,function(e,tp)
-			if c:IsRelateToEffect(e) and room(tp) then Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true) end
+			if c:IsRelateToEffect(e) and room(tp) then Era.PlacePendulumInSZone(c,tp,tp,c) end
 		end)
 		back:SetProperty(EFFECT_FLAG_DELAY)
 		back:SetCondition(function(e,tp)
@@ -4816,8 +4864,9 @@ do
 		e:SetDescription(aux.Stringid(59690,0))
 		e:SetCategory(CATEGORY_SPECIAL_SUMMON)
 		e:SetType(EFFECT_TYPE_IGNITION)
-		e:SetRange(LOCATION_PZONE)
+		e:SetRange(LOCATION_SZONE)
 		e:SetCountLimit(1,id+100000)
+		e:SetCondition(function(eff) return eff:GetHandler():IsFaceup() end)
 		e:SetTarget(function(eff,tp,eg,ep,ev,re,r,rp,chk)
 			local function spf(tc)
 				if not (tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc)) then return false end
@@ -4912,7 +4961,7 @@ do
 		eSet:SetReset(0)
 		c:RegisterEffect(eSet,true)
 		if not wasPendulum then
-			aux.EnablePendulumAttribute(c)
+			Era.EnablePendulumAttribute(c)
 		end
 		local cid=c:GetOriginalCode()
 		E.RegisterPendulumSummon(c,cid)
@@ -4922,13 +4971,13 @@ do
 		eNeg:SetType(EFFECT_TYPE_QUICK_O)
 		eNeg:SetCode(EVENT_CHAINING)
 		eNeg:SetProperty(EFFECT_FLAG_DAMAGE_STEP+EFFECT_FLAG_DAMAGE_CAL)
-		eNeg:SetRange(LOCATION_PZONE)
+		eNeg:SetRange(LOCATION_SZONE)
 		eNeg:SetCountLimit(1)
 		eNeg:SetCondition(function(eff,p,eg,ep,ev,re,r,rp)
 			if ep==p or not Duel.IsChainNegatable(ev) then return false end
 			local rc=re:GetHandler()
 			local h=eff:GetHandler()
-			return rc and (h:SharesSetCard(rc,SET_ECM) or h:SharesSetCard(rc))
+			return h:IsFaceup() and rc and (h:SharesSetCard(rc,SET_ECM) or h:SharesSetCard(rc))
 		end)
 		eNeg:SetTarget(function(eff,p,eg,ep,ev,re,r,rp,chk)
 			if chk==0 then return true end

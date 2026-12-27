@@ -193,7 +193,7 @@ Debug.ReloadFieldEnd()
                 }
                 if (!usedDmg)
                 {
-                    int i = FindAct(p, 59691);
+                    int i = p.Activatable.FindIndex(a => a.Card.Code == 59691 && a.Description != 1160 && a.Description != 1168);
                     if (i >= 0) { usedDmg = true; return p.Activate(i); }
                 }
                 if (!usedPsum)

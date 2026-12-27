@@ -441,149 +441,6 @@
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
-                                "targetBaseID": "PLAYER"
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "love",
-                                "smile"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_player_1",
-                                "OnFirstExperience_V_player_2",
-                                "OnFirstExperience_V_player_3"
-                            ],
-                            "results": [
-                                {
-                                    "modifyRelationship": [
-                                        {
-                                            "type": "Goodwill",
-                                            "value": 10
-                                        },
-                                        {
-                                            "type": "Trust",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3,
-                                            "reverse": true
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "_comment": "target - machine",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "requireSelfAction": false,
-                                "selfTags": [
-                                    "madmachine"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_machine_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - goblin",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "goblin"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_goblin_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - animal",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "animal"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_animal_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - insect",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "insect"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_monster_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - creature",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "creature"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_monster_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - female",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "female"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "shy"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_V_female_1"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
                                 "selfTags": [
                                     "firstexp_after_unaware"
                                 ]
@@ -826,6 +683,166 @@
                             ],
                             "responses": [
                                 "OnFirstExperience_V_stranger_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_player_neutral_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "love",
+                                        "smile"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_player_1",
+                                        "OnFirstExperience_V_player_2",
+                                        "OnFirstExperience_V_player_3"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Goodwill",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": 5
+                                                },
+                                                {
+                                                    "type": "Desire",
+                                                    "value": 5
+                                                },
+                                                {
+                                                    "type": "Desire",
+                                                    "value": 3,
+                                                    "reverse": true
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "target - machine",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "madmachine"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_machine_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - goblin",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "goblin"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_goblin_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - animal",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "animal"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_animal_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - insect",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "insect"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - creature",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "creature"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - female",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "female"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_female_1"
                             ]
                         },
                         {
@@ -1294,130 +1311,6 @@
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
-                                "targetBaseID": "PLAYER"
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "embarrassed",
-                                "love"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_A_player_1",
-                                "OnFirstExperience_A_player_2"
-                            ],
-                            "results": [
-                                {
-                                    "modifyRelationship": [
-                                        {
-                                            "type": "Goodwill",
-                                            "value": 10
-                                        },
-                                        {
-                                            "type": "Trust",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3,
-                                            "reverse": true
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "_comment": "target - goblin",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "goblin"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_A_monster_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - animal",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "animal"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_A_monster_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - insect",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "insect"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_A_monster_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - creature",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "creature"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_A_monster_1"
-                            ]
-                        },
-                        {
-                            "_comment": "target - female",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "female"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "shy"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_A_female_1"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
                                 "selfTags": [
                                     "firstexp_after_unaware"
                                 ]
@@ -1568,6 +1461,39 @@
                             ]
                         },
                         {
+                            "_comment": "relationship - hostile",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_enemy",
+                                    "relationship_rival",
+                                    "relationship_bully:A"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "blush"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_hostile_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Badwill",
+                                            "value": 10
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 2
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "_comment": "relationship - victim",
                             "requirement": {
                                 "requireEPSuccess": false,
@@ -1584,6 +1510,147 @@
                             ],
                             "responses": [
                                 "OnFirstExperience_A_victim_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_player_neutral_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "embarrassed",
+                                        "love"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_player_1",
+                                        "OnFirstExperience_A_player_2"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Goodwill",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": 5
+                                                },
+                                                {
+                                                    "type": "Desire",
+                                                    "value": 5
+                                                },
+                                                {
+                                                    "type": "Desire",
+                                                    "value": 3,
+                                                    "reverse": true
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "target - goblin",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "goblin"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - animal",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "animal"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - insect",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "insect"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - creature",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "creature"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - female",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "female"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_female_1"
                             ]
                         },
                         {
@@ -1881,15 +1948,64 @@
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
+                                "targetTags": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "love"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_lover_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "love"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_lover_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
                                 "targetBaseID": "PLAYER"
                             },
                             "extraSelfPortraitTags": [
                                 "blush",
-                                "love",
-                                "ahegao"
+                                "shy",
+                                "awkward"
                             ],
                             "responses": [
-                                "OnFirstExperience_W_player_1"
+                                "OnFirstExperience_W_player_neutral_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "love",
+                                        "ahegao"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_player_1"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -1958,38 +2074,6 @@
                             ],
                             "responses": [
                                 "OnFirstExperience_W_monster_1"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "relationship_marriage"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "love"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_W_lover_1"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "relationship_couple"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "love"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_W_lover_1"
                             ]
                         },
                         {
@@ -2427,6 +2511,301 @@
                             ]
                         },
                         {
+                            "_comment": "relationship - friendly",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_friend",
+                                    "relationship_bff",
+                                    "relationship_housemate"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_friend_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 8
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 5
+                                        }
+                                    ],
+                                    "modifyRelationship_reverse": [
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - family",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_parent",
+                                    "relationship_sibling",
+                                    "relationship_stepparent",
+                                    "relationship_family",
+                                    "relationship_family_guardian"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_family_1"
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - hostile",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_enemy",
+                                    "relationship_rival",
+                                    "relationship_bully:A"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "blush"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_hostile_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Badwill",
+                                            "value": 10
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 2
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - victim",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_slave:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_bully:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sad",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_victim_1"
+                            ]
+                        },
+                        {
+                            "_comment": "oral - partner part is penis",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "penis"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_player_neutral_1"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccess": false,
+                                                "requireTargetAction": false,
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "embarrassed"
+                                            ],
+                                            "responses": [
+                                                "OnFirstExperience_M_oralPlayer_1"
+                                            ],
+                                            "results": [
+                                                {
+                                                    "modifyRelationship": [
+                                                        {
+                                                            "type": "Goodwill",
+                                                            "value": 10
+                                                        },
+                                                        {
+                                                            "type": "Trust",
+                                                            "value": 5
+                                                        },
+                                                        {
+                                                            "type": "Desire",
+                                                            "value": 5
+                                                        },
+                                                        {
+                                                            "type": "Desire",
+                                                            "value": 3,
+                                                            "reverse": true
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "disgust"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_oral_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 5
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 3,
+                                            "reverse": true
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "kiss - partner part is mouth",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "mouth"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_player_neutral_1"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccess": false,
+                                                "requireTargetAction": false,
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "love"
+                                            ],
+                                            "responses": [
+                                                "OnFirstExperience_M_kissPlayer_1"
+                                            ],
+                                            "results": [
+                                                {
+                                                    "modifyRelationship": [
+                                                        {
+                                                            "type": "Goodwill",
+                                                            "value": 10
+                                                        },
+                                                        {
+                                                            "type": "Trust",
+                                                            "value": 5
+                                                        },
+                                                        {
+                                                            "type": "Desire",
+                                                            "value": 5
+                                                        },
+                                                        {
+                                                            "type": "Desire",
+                                                            "value": 3,
+                                                            "reverse": true
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_kiss_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 5
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 3,
+                                            "reverse": true
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "_comment": "target - goblin",
                             "requirement": {
                                 "requireEPSuccess": false,
@@ -2509,217 +2888,6 @@
                             ],
                             "responses": [
                                 "OnFirstExperience_M_female_1"
-                            ]
-                        },
-                        {
-                            "_comment": "oral - partner part is penis",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "penis"
-                                ]
-                            },
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "requireEPSuccess": false,
-                                        "requireTargetAction": false,
-                                        "targetBaseID": "PLAYER"
-                                    },
-                                    "extraSelfPortraitTags": [
-                                        "blush",
-                                        "embarrassed"
-                                    ],
-                                    "responses": [
-                                        "OnFirstExperience_M_oralPlayer_1"
-                                    ],
-                                    "results": [
-                                        {
-                                            "modifyRelationship": [
-                                                {
-                                                    "type": "Goodwill",
-                                                    "value": 10
-                                                },
-                                                {
-                                                    "type": "Trust",
-                                                    "value": 5
-                                                },
-                                                {
-                                                    "type": "Desire",
-                                                    "value": 5
-                                                },
-                                                {
-                                                    "type": "Desire",
-                                                    "value": 3,
-                                                    "reverse": true
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "disgust"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_M_oral_1"
-                            ],
-                            "results": [
-                                {
-                                    "modifyRelationship": [
-                                        {
-                                            "type": "Goodwill",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3,
-                                            "reverse": true
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "_comment": "kiss - partner part is mouth",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "targetTags": [
-                                    "mouth"
-                                ]
-                            },
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "requireEPSuccess": false,
-                                        "requireTargetAction": false,
-                                        "targetBaseID": "PLAYER"
-                                    },
-                                    "extraSelfPortraitTags": [
-                                        "blush",
-                                        "shy",
-                                        "love"
-                                    ],
-                                    "responses": [
-                                        "OnFirstExperience_M_kissPlayer_1"
-                                    ],
-                                    "results": [
-                                        {
-                                            "modifyRelationship": [
-                                                {
-                                                    "type": "Goodwill",
-                                                    "value": 10
-                                                },
-                                                {
-                                                    "type": "Trust",
-                                                    "value": 5
-                                                },
-                                                {
-                                                    "type": "Desire",
-                                                    "value": 5
-                                                },
-                                                {
-                                                    "type": "Desire",
-                                                    "value": 3,
-                                                    "reverse": true
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ],
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "surprised"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_M_kiss_1"
-                            ],
-                            "results": [
-                                {
-                                    "modifyRelationship": [
-                                        {
-                                            "type": "Goodwill",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3,
-                                            "reverse": true
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "_comment": "relationship - friendly",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "requireRelationshipTypes": [
-                                    "relationship_friend",
-                                    "relationship_bff",
-                                    "relationship_housemate"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "shy"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_M_friend_1"
-                            ],
-                            "results": [
-                                {
-                                    "modifyRelationship": [
-                                        {
-                                            "type": "Goodwill",
-                                            "value": 8
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 5
-                                        }
-                                    ],
-                                    "modifyRelationship_reverse": [
-                                        {
-                                            "type": "Desire",
-                                            "value": 3
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "_comment": "relationship - family",
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "requireRelationshipTypes": [
-                                    "relationship_parent",
-                                    "relationship_sibling",
-                                    "relationship_stepparent",
-                                    "relationship_family",
-                                    "relationship_family_guardian"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "confused"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_M_family_1"
                             ]
                         },
                         {
@@ -2981,43 +3149,6 @@
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
-                                "targetBaseID": "PLAYER"
-                            },
-                            "extraSelfPortraitTags": [
-                                "blush",
-                                "happy"
-                            ],
-                            "responses": [
-                                "OnFirstExperience_C_player_1"
-                            ],
-                            "results": [
-                                {
-                                    "modifyRelationship": [
-                                        {
-                                            "type": "Goodwill",
-                                            "value": 10
-                                        },
-                                        {
-                                            "type": "Trust",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 5
-                                        },
-                                        {
-                                            "type": "Desire",
-                                            "value": 3,
-                                            "reverse": true
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
                                 "selfTags": [
                                     "firstexp_after_unaware"
                                 ]
@@ -3161,6 +3292,112 @@
                                         {
                                             "type": "Desire",
                                             "value": 3
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - hostile",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_enemy",
+                                    "relationship_rival",
+                                    "relationship_bully:A"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "blush"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_C_hostile_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Badwill",
+                                            "value": 10
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 2
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - victim",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_slave:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_bully:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sad",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_C_victim_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_C_player_neutral_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_C_player_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Goodwill",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": 5
+                                                },
+                                                {
+                                                    "type": "Desire",
+                                                    "value": 5
+                                                },
+                                                {
+                                                    "type": "Desire",
+                                                    "value": 3,
+                                                    "reverse": true
+                                                }
+                                            ]
                                         }
                                     ]
                                 }
@@ -3353,7 +3590,17 @@
                 "OnFirstExperience_A_victim_1": "\"……连后面的第一次，也全都交给你了……\"\n\n$self$低垂着头，温顺得近乎麻木地承受着一切。",
                 "OnFirstExperience_M_friend_1": "\"……刚才那样，以后还能像普通朋友一样相处吗？\"\n\n$self$红着脸抿了抿嘴唇，偷瞄着$target$的神情。",
                 "OnFirstExperience_M_family_1": "\"明明是家人……居然用嘴做了这种事……\"\n\n$self$捂着发烫的脸颊，不敢直视$target$的眼睛。",
-                "OnFirstExperience_C_friend_1": "\"被你看到这种样子……以后可怎么面对你啊，$target$。\"\n\n$self$红着脸轻哼一声，却没有真的生气。"
+                "OnFirstExperience_C_friend_1": "\"被你看到这种样子……以后可怎么面对你啊，$target$。\"\n\n$self$红着脸轻哼一声，却没有真的生气。",
+                "OnFirstExperience_V_player_neutral_1": "\"……就这样结束了啊。\"\n\n$self$避开$target$的视线，神情有些复杂，一时不知该说什么。",
+                "OnFirstExperience_A_hostile_1": "\"……真是屈辱，连后面的第一次都被你这种人拿走了。\"\n\n$self$冷冷别过脸，咬紧了牙关。",
+                "OnFirstExperience_A_player_neutral_1": "\"……就这样结束了啊。\"\n\n$self$避开$target$的视线，神情有些复杂，一时不知该说什么。",
+                "OnFirstExperience_W_player_neutral_1": "\"……就这样结束了啊。\"\n\n$self$避开$target$的视线，神情有些复杂，一时不知该说什么。",
+                "OnFirstExperience_M_hostile_1": "\"……真恶心，嘴里的第一次居然给了最讨厌的你。\"\n\n$self$用力擦着嘴角，冷冷瞪了$target$一眼。",
+                "OnFirstExperience_M_victim_1": "\"……反抗也没用吧，连嘴里的第一次也只能听你的。\"\n\n$self$低垂着眼帘擦了擦嘴角，顺从得近乎麻木。",
+                "OnFirstExperience_M_player_neutral_1": "\"……就这样结束了啊。\"\n\n$self$轻轻擦了擦嘴角，避开$target$的视线，一时不知该说什么。",
+                "OnFirstExperience_C_hostile_1": "\"……真讽刺，我的第一次居然是这样给你的。\"\n\n$self$冷着脸别开视线，眼里满是不甘。",
+                "OnFirstExperience_C_victim_1": "\"……反正也逃不掉，连第一次也早就注定是你的了。\"\n\n$self$垂下眼帘不再挣扎，安静地承受着一切。",
+                "OnFirstExperience_C_player_neutral_1": "\"……就这样结束了啊。\"\n\n$self$避开$target$的视线，神情有些复杂，一时不知该说什么。"
             },
             "en-us": {
                 "OnFirstExperience_V_hypnotised_1": "\"...My first time has been surrendered as instructed...\"\n\n$self$'s eyes remain vacant and compliant as a trickle of blood slides down her thigh, without a trace of resistance.",
@@ -3420,7 +3667,17 @@
                 "OnFirstExperience_A_victim_1": "\"...Even my rear's first time belongs to you now...\"\n\nHead bowed, $self$ endures it with an almost numb obedience.",
                 "OnFirstExperience_M_friend_1": "\"...After doing that, can we really still act like ordinary friends?\"\n\nPursing her lips with a blush, $self$ glances shyly at $target$.",
                 "OnFirstExperience_M_family_1": "\"We're family... yet I just did that with my mouth...\"\n\nCovering her burning cheeks, $self$ can't bring herself to meet $target$'s eyes.",
-                "OnFirstExperience_C_friend_1": "\"Letting you see me like that... how am I supposed to face you now, $target$?\"\n\nHuffing softly with a blush, $self$ doesn't look genuinely upset."
+                "OnFirstExperience_C_friend_1": "\"Letting you see me like that... how am I supposed to face you now, $target$?\"\n\nHuffing softly with a blush, $self$ doesn't look genuinely upset.",
+                "OnFirstExperience_V_player_neutral_1": "\"...So that's how it happened.\"\n\n$self$ avoids $target$'s gaze, expression conflicted and unsure what to say.",
+                "OnFirstExperience_A_hostile_1": "\"...How humiliating, letting someone like you take my rear's first time.\"\n\n$self$ turns away coldly, clenching her jaw.",
+                "OnFirstExperience_A_player_neutral_1": "\"...So that's how it happened.\"\n\n$self$ avoids $target$'s gaze, expression conflicted and unsure what to say.",
+                "OnFirstExperience_W_player_neutral_1": "\"...So that's how it happened.\"\n\n$self$ avoids $target$'s gaze, expression conflicted and unsure what to say.",
+                "OnFirstExperience_M_hostile_1": "\"...Disgusting, giving my mouth's first time to someone I despise.\"\n\n$self$ scrubs at her lips and glares coldly at $target$.",
+                "OnFirstExperience_M_victim_1": "\"...There was no point resisting anyway. Even my mouth's first time was yours to take.\"\n\n$self$ wipes her lips with lowered eyes, compliant to the point of numbness.",
+                "OnFirstExperience_M_player_neutral_1": "\"...So that's how it happened.\"\n\n$self$ lightly wipes her lips and avoids $target$'s gaze, unsure what to say.",
+                "OnFirstExperience_C_hostile_1": "\"...How ironic, giving my first time to you like this.\"\n\n$self$ looks away coldly, resentment flickering in her eyes.",
+                "OnFirstExperience_C_victim_1": "\"...There's no escaping it anyway. Even my first time was always yours.\"\n\n$self$ lowers her eyes and stops struggling, enduring it in silence.",
+                "OnFirstExperience_C_player_neutral_1": "\"...So that's how it happened.\"\n\n$self$ avoids $target$'s gaze, expression conflicted and unsure what to say."
             }
         }
     }

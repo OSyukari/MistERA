@@ -1,0 +1,232 @@
+{
+    "_doc": "Interactive ejaculation destination & condom selection event (EjaculationUtility.HandleEjaculation). Supports keeping or removing a worn condom, choosing current location (default) or partner mouth/face/breast/body/ground, unified oral cum branching (forced deepthroat / willing deepthroat / swallow / hold / spit), first-creampie detection, narration, and OnEjaculate partner kojo.",
+    "Events": {
+        "list": [
+            {
+                "ID": "OnEjaculate",
+                "allowDuplicate": true,
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] }
+                    ]
+                },
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "entry",
+                        "options": [
+                            {
+                                "option": "has_condom",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "hasCondom" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "condom_menu" ] }
+                                ]
+                            },
+                            {
+                                "option": "no_condom",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "target_menu" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "condom_menu",
+                        "question": "event_OnEjaculate_condom_q",
+                        "options": [
+                            {
+                                "option": "event_OnEjaculate_condom_keepCurrent",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "deliver_default" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration" ] }
+                                ]
+                            },
+                            {
+                                "option": "event_OnEjaculate_condom_keepMove",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "keep_condom_build_targets" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "target_menu" ] }
+                                ]
+                            },
+                            {
+                                "option": "event_OnEjaculate_condom_remove",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "remove_condom_build_targets" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "target_menu" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "target_menu",
+                        "question": "event_OnEjaculate_target_q",
+                        "loadOptionsKey": "cumTargets",
+                        "loadOptionsResults": [
+                            { "Type": "JumpToLabel", "arguments": [ "", "narration" ] }
+                        ],
+                        "options": []
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "oral_player_choice",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "question": "event_OnEjaculate_oral_player_q",
+                        "options": [
+                            {
+                                "option": "event_OnEjaculate_oral_opt_swallow",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "oral_swallow" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration" ] }
+                                ]
+                            },
+                            {
+                                "option": "event_OnEjaculate_oral_opt_hold",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "oral_hold" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration" ] }
+                                ]
+                            },
+                            {
+                                "option": "event_OnEjaculate_oral_opt_spit",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "oral_spit" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narration" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narration",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "$ejacNarration$",
+                        "nextEntryLabel": "kojo_branch"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_branch",
+                        "options": [
+                            {
+                                "option": "has_kojo",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "ejacKojo" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "kojo_line" ] }
+                                ]
+                            },
+                            {
+                                "option": "no_kojo",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "kojo_line",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "$ejacKojo$",
+                        "nextEntryLabel": "end"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "isLast": true,
+                        "line": "",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": [ "false" ] }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "event_OnEjaculate_condom_q": "射精感猛然涌上……（当前戴着$condom$）",
+                "event_OnEjaculate_condom_keepCurrent": "直接射在避孕套里（当前位置）",
+                "event_OnEjaculate_condom_keepMove": "保持戴着避孕套，换个位置射",
+                "event_OnEjaculate_condom_remove": "摘下避孕套再射",
+                "event_OnEjaculate_target_q": "快要射出来了——要射在哪里？",
+                "event_OnEjaculate_opt_default_condom_in": "戴着避孕套射在$name$的$organ$里（当前位置）",
+                "event_OnEjaculate_opt_default_condom": "直接射在避孕套里（当前位置）",
+                "event_OnEjaculate_opt_default_in": "直接射在$name$的$organ$里（当前位置）",
+                "event_OnEjaculate_opt_default_ground": "射在地上（当前位置）",
+                "event_OnEjaculate_opt_mouth": "射在$name$的嘴里",
+                "event_OnEjaculate_opt_condom_mouth": "戴着避孕套射在$name$的嘴里",
+                "event_OnEjaculate_opt_part": "射在$name$的$part$上",
+                "event_OnEjaculate_opt_condom_part": "戴着避孕套抵着$name$的$part$射精",
+                "event_OnEjaculate_opt_ground": "抽出来射在地上",
+                "event_OnEjaculate_oral_player_q": "$shooter$在你的嘴里射了出来——要怎么处理口中的精液？",
+                "event_OnEjaculate_oral_opt_swallow": "全部咽下去",
+                "event_OnEjaculate_oral_opt_hold": "暂时含在嘴里",
+                "event_OnEjaculate_oral_opt_spit": "吐出来",
+                "event_OnEjaculate_narr_condom": "$shooter$低哼一声，将滚烫的精液尽数射进了$condom$里（$amount$ ml）。",
+                "event_OnEjaculate_narr_condom_in": "$shooter$抵在$target$的$part$深处猛然一颤，将滚烫的精液尽数射进了$condom$里（$amount$ ml）。",
+                "event_OnEjaculate_narr_condom_mouth": "$shooter$保持戴着$condom$顶入$target$口中深处，在隔着薄膜的包裹下射出了滚烫的精液（$amount$ ml）。",
+                "event_OnEjaculate_narr_condom_part": "$shooter$隔着$condom$抵住$target$的$part$，在轻颤中将精液尽数射进了套内（$amount$ ml）。",
+                "event_OnEjaculate_narr_condom_ground": "$shooter$抽身退开，隔着$condom$在原地射了出来（$amount$ ml）。",
+                "event_OnEjaculate_narr_first_vagina": "$shooter$按住$target$的腰深深顶入，滚烫的精液一股股冲刷进$target$从未接纳过内射的阴道最深处（$amount$ ml）。",
+                "event_OnEjaculate_narr_vagina": "$shooter$抵在$target$的阴道深处剧烈一颤，将滚烫的精液尽数灌了进去（$amount$ ml）。",
+                "event_OnEjaculate_narr_first_anus": "$shooter$按住$target$的臀部顶至后穴深处，滚烫的精液第一次灌满了$target$紧致的肠道（$amount$ ml）。",
+                "event_OnEjaculate_narr_anus": "$shooter$在$target$的后穴深处猛然释放，温热的精液顺着内壁涌入（$amount$ ml）。",
+                "event_OnEjaculate_narr_internal": "$shooter$在$target$的$part$里射了出来（$amount$ ml）。",
+                "event_OnEjaculate_narr_oral_forced": "$shooter$扣住$target$的后脑强行顶入喉咙深处，将滚烫的精液直接灌入，逼迫$target$一口口咽了下去（$amount$ ml）。",
+                "event_OnEjaculate_narr_oral_willing": "$target$主动迎合着含到最深处，随着喉间细微的吞咽声，将$shooter$射出的精液尽数喝了下去（$amount$ ml）。",
+                "event_OnEjaculate_narr_oral_swallow": "$shooter$在$target$口中射了出来，$target$微微一顿，还是将嘴里的精液咽了下去（$amount$ ml）。",
+                "event_OnEjaculate_narr_oral_hold": "$shooter$将滚烫的精液射进了$target$口中，$target$鼓起脸颊暂时将其含在嘴里（$amount$ ml）。",
+                "event_OnEjaculate_narr_oral_spit": "$shooter$刚在$target$口中射精，$target$便皱着眉将嘴里的精液尽数吐了出来（$amount$ ml）。",
+                "event_OnEjaculate_narr_oral_unaware": "$shooter$将滚烫的精液射进了毫无防备的$target$口中（$amount$ ml）。",
+                "event_OnEjaculate_narr_face": "$shooter$抽出肉棒对准$target$的脸颊释放，温热的白浊淅淅沥沥地洒在了$target$的脸上（$amount$ ml）。",
+                "event_OnEjaculate_narr_breast": "$shooter$对准$target$柔软的胸部射了出来，温热的白浊沿着肌肤缓缓滑落（$amount$ ml）。",
+                "event_OnEjaculate_narr_body": "$shooter$将滚烫的精液尽数洒在了$target$的$part$上（$amount$ ml）。",
+                "event_OnEjaculate_narr_ground": "$shooter$退开身子，将滚烫的精液射在了地上（$amount$ ml）。"
+            },
+            "en-us": {
+                "event_OnEjaculate_condom_q": "You are about to cum... (wearing $condom$)",
+                "event_OnEjaculate_condom_keepCurrent": "Cum inside the condom here (default)",
+                "event_OnEjaculate_condom_keepMove": "Keep the condom on and move elsewhere",
+                "event_OnEjaculate_condom_remove": "Take off the condom first",
+                "event_OnEjaculate_target_q": "You are about to cum — where do you finish?",
+                "event_OnEjaculate_opt_default_condom_in": "Cum in the condom inside $name$'s $organ$ (current)",
+                "event_OnEjaculate_opt_default_condom": "Cum inside the condom (current)",
+                "event_OnEjaculate_opt_default_in": "Cum inside $name$'s $organ$ (current)",
+                "event_OnEjaculate_opt_default_ground": "Cum on the floor (current)",
+                "event_OnEjaculate_opt_mouth": "Cum in $name$'s mouth",
+                "event_OnEjaculate_opt_condom_mouth": "Cum in the condom inside $name$'s mouth",
+                "event_OnEjaculate_opt_part": "Cum on $name$'s $part$",
+                "event_OnEjaculate_opt_condom_part": "Cum in the condom against $name$'s $part$",
+                "event_OnEjaculate_opt_ground": "Pull out onto the floor",
+                "event_OnEjaculate_oral_player_q": "$shooter$ just came in your mouth — what do you do?",
+                "event_OnEjaculate_oral_opt_swallow": "Swallow it all",
+                "event_OnEjaculate_oral_opt_hold": "Keep it in your mouth",
+                "event_OnEjaculate_oral_opt_spit": "Spit it out",
+                "event_OnEjaculate_narr_condom": "$shooter$ groans low and empties a hot load into the $condom$ ($amount$ ml).",
+                "event_OnEjaculate_narr_condom_in": "$shooter$ shudders deep inside $target$'s $part$, emptying a hot load into the $condom$ ($amount$ ml).",
+                "event_OnEjaculate_narr_condom_mouth": "$shooter$ pushes deep into $target$'s mouth with the $condom$ still on, releasing a hot load inside the latex ($amount$ ml).",
+                "event_OnEjaculate_narr_condom_part": "$shooter$ presses against $target$'s $part$ and shudders, filling the $condom$ ($amount$ ml).",
+                "event_OnEjaculate_narr_condom_ground": "$shooter$ pulls back and finishes into the $condom$ ($amount$ ml).",
+                "event_OnEjaculate_narr_first_vagina": "$shooter$ grips $target$'s hips and thrusts deep, flooding $target$'s womb with her very first bare creampie ($amount$ ml).",
+                "event_OnEjaculate_narr_vagina": "$shooter$ shudders deep inside $target$'s vagina, pumping a hot load straight inside ($amount$ ml).",
+                "event_OnEjaculate_narr_first_anus": "$shooter$ holds $target$'s hips and thrusts deep, filling $target$'s rear with her very first anal creampie ($amount$ ml).",
+                "event_OnEjaculate_narr_anus": "$shooter$ releases deep inside $target$'s rear as warm semen floods in ($amount$ ml).",
+                "event_OnEjaculate_narr_internal": "$shooter$ finishes inside $target$'s $part$ ($amount$ ml).",
+                "event_OnEjaculate_narr_oral_forced": "$shooter$ pins the back of $target$'s head and thrusts deep into her throat, forcing $target$ to swallow every drop ($amount$ ml).",
+                "event_OnEjaculate_narr_oral_willing": "$target$ eagerly takes $shooter$ all the way to the back of her throat, swallowing every drop with soft gulps ($amount$ ml).",
+                "event_OnEjaculate_narr_oral_swallow": "$shooter$ finishes in $target$'s mouth; after a brief pause, $target$ swallows it down ($amount$ ml).",
+                "event_OnEjaculate_narr_oral_hold": "$shooter$ shoots a warm load into $target$'s mouth; $target$ puffs her cheeks, holding it inside ($amount$ ml).",
+                "event_OnEjaculate_narr_oral_spit": "The moment $shooter$ finishes in $target$'s mouth, $target$ grimaces and spits it out ($amount$ ml).",
+                "event_OnEjaculate_narr_oral_unaware": "$shooter$ empties a warm load into the unsuspecting $target$'s mouth ($amount$ ml).",
+                "event_OnEjaculate_narr_face": "$shooter$ pulls back and finishes across $target$'s face, splattering warm white streaks over her cheeks ($amount$ ml).",
+                "event_OnEjaculate_narr_breast": "$shooter$ finishes over $target$'s soft chest, warm streaks slowly trailing down her skin ($amount$ ml).",
+                "event_OnEjaculate_narr_body": "$shooter$ splashes a hot load across $target$'s $part$ ($amount$ ml).",
+                "event_OnEjaculate_narr_ground": "$shooter$ pulls away and finishes onto the floor ($amount$ ml)."
+            }
+        }
+    }
+}

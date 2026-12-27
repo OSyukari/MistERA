@@ -79,6 +79,9 @@
                             },
                             {
                                 "option": "Opt_Threaten_bribe",
+                                "chara_conditions": [
+                                    { "parameters": [ "hasItemCount", "currency_JPY", "10000" ] }
+                                ],
                                 "Results": [
                                     { "Type": "JumpToLabel", "arguments": [ "", "branch_bribe" ] }
                                 ]
@@ -219,6 +222,9 @@
                         "options": [
                             {
                                 "option": "_bribe_success",
+                                "chara_conditions": [
+                                    { "parameters": [ "hasItemCount", "currency_JPY", "10000" ] }
+                                ],
                                 "Results": [
                                     { "Type": "TransferItemByKey", "arguments": [ "self", "target", "currency_JPY", "10000", "true" ] },
                                     { "Type": "ModRelKojoVariable", "arguments": [ "target", "self", "false", "owed_debt", "10000" ] },

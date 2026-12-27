@@ -2,7 +2,10 @@
 local s,id=c59682,59682
 function s.initial_effect(c)
 	aux.AddFusionProcCodeRep(c,179680,2,false,false)
-	Era.Sugar.extra(c,s.cycle,id+100000)
+	Era.Sugar.extra(c,s.cycle,id+100000,function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsPlayerCanDraw(tp,2) end
+		Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,2)
+	end)
 	local e=Effect.CreateEffect(c)
 	e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
 	e:SetCode(EVENT_SPSUMMON_SUCCESS)

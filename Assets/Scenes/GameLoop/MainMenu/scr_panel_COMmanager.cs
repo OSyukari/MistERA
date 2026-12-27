@@ -1976,7 +1976,7 @@ public class scr_panel_COMmanager : scr_Menu
                         else package.ResetRequest(new List<int>() { scr_System_CampaignManager.current.Player.RefID }, scr_System_CampaignManager.current.CurrentTargetRef > 0 ? new List<int>() { job.targetActorRef } : new List<int>(), 0);//(package as ActionPackage_Sex).ReInitializeCOM(job, com, new List<int>() { scr_System_CampaignManager.current.Player.RefID },
                                                                                                                                                                                                                                               //scr_System_CampaignManager.current.CurrentTargetRef > 0 ? new List<int>() { job.targetActorRef } : new List<int>() { }, 0, false);
                     }
-                    else if (package is ActionPackage_Interaction || package is ActionPackage_ProductionOrder)
+                    else if (package is ActionPackage_Interaction || package is ActionPackage_ProductionOrder || package is ActionPackage_ItemUse)
                     {
                         // an activity package: rebuilt from the running package each time - the player plus the companions it
                         // can take as well (Job_Activity.CompanionsFor), each answering for themselves once joined
@@ -2031,7 +2031,7 @@ public class scr_panel_COMmanager : scr_Menu
                     {
                         returnVal = false;
                         tooltip += package.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_comInvalid"))
-                            .Replace("$tooltips$", LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep"));
+                            .Replace("$tooltips$", scr_System_CampaignManager.current.Player.GetCannotSleepTooltip());
                     }
                     else
                     {
@@ -2533,7 +2533,7 @@ public class scr_panel_COMmanager : scr_Menu
                     {
                         returnVal = false;
                         tooltip += package.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_comInvalid"))
-                            .Replace("$tooltips$", LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep"));
+                            .Replace("$tooltips$", scr_System_CampaignManager.current.Player.GetCannotSleepTooltip());
                     }
                     else
                     {
@@ -2821,6 +2821,28 @@ public class scr_panel_COMmanager : scr_Menu
     public scr_childCOMs childCOMPanel;
     public scr_childCOMs COMOptionsPanel;
 
+    void PositionPopupPanel(scr_childCOMs popup)
+    {
+        if (popup == null || popup.verticalAlignment == null) return;
+        var panel = popup.verticalAlignment;
+        var parent = panel.parent as RectTransform;
+        if (parent == null) return;
+        var rootCanvas = parent.GetComponentInParent<Canvas>()?.rootCanvas;
+        Camera cam = (rootCanvas != null && rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay) ? rootCanvas.worldCamera : null;
+        Vector2 screenPos = Input.mousePosition;
+        if (screenPos == Vector2.zero)
+        {
+            screenPos = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+        }
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPos, cam, out Vector2 localPoint);
+        float desiredX = localPoint.x - panel.rect.width;
+        float minX = parent.rect.xMin - panel.rect.xMin;
+        float maxX = parent.rect.xMax - panel.rect.xMax;
+        var pos = panel.localPosition;
+        pos.x = minX <= maxX ? Mathf.Clamp(desiredX, minX, maxX) : minX;
+        panel.localPosition = pos;
+    }
+
     public void LoadCOMOptionsPanel(ActionPackage sourceAP, List<ActionPackageOptions> options, Action Callback)
     {
         if (options == null || options.Count < 1)
@@ -2828,9 +2850,7 @@ public class scr_panel_COMmanager : scr_Menu
             COMOptionsPanel.Active = false;
             return;
         }
-        Vector2 mousePos = Input.mousePosition;
-        //Debug.Log($"mouse position {mousePos.x}");
-        COMOptionsPanel.verticalAlignment.anchoredPosition = new Vector2(mousePos.x - 400, COMOptionsPanel.verticalAlignment.anchoredPosition.y);
+        PositionPopupPanel(COMOptionsPanel);
         Utility.DestroyAllChildrenFrom(COMOptionsPanel.comList, 1);
         // destroy button id — GameObjects already destroyed above, so only clean up dictionaries
         foreach (var id in COMOptionsPanel.trackedIDs)
@@ -2890,7 +2910,7 @@ public class scr_panel_COMmanager : scr_Menu
     {
         if (childCOMPanel.questionOwner != null) childCOMPanel.Active = false;
         childCOMPanel.ap = sourceAP;
-        childCOMPanel.verticalAlignment.anchoredPosition = new Vector2(Input.mousePosition.x - 400, childCOMPanel.verticalAlignment.anchoredPosition.y);
+        PositionPopupPanel(childCOMPanel);
         Utility.DestroyAllChildrenFrom(childCOMPanel.comList, 1);
         // destroy button id — GameObjects already destroyed above, so only clean up dictionaries
         foreach(var id in childCOMPanel.trackedIDs)
@@ -3598,7 +3618,7 @@ public class scr_panel_COMmanager : scr_Menu
             {
                 returnVal = false;
                 tooltip += ap.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_comInvalid"))
-                    .Replace("$tooltips$", LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_cannotSleep"));
+                    .Replace("$tooltips$", scr_System_CampaignManager.current.Player.GetCannotSleepTooltip());
                 return false;
             }
 

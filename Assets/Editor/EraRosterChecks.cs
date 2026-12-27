@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -16,6 +17,7 @@ public sealed class EraRosterChecks
         SourceSlotsPreserveAuthoredBindingsAndRejectUnrelatedPrimaries();
         MissingSourceTemplateKeepsThePreviousGenderFallback();
         EraLinksInheritCharacterBaseWithoutRepeatingEraCharacter();
+        OpponentUsesPrimaryMonsterOutsideTheDeck();
         var cards = new[]
         {
             new CardsDB.CardInfo { id = 4993187, eraSourceLinks = new[] { 1320, 1335 } },
@@ -36,6 +38,47 @@ public sealed class EraRosterChecks
         Assert.IsNull(saved["bindings"]["1320"]);
         Assert.AreEqual(7, (int)saved["bindings"]["4993187"]);
         Assert.AreEqual(9, (int)saved["automatic"]["1320"]);
+    }
+
+    [Test]
+    public void OpponentUsesPrimaryMonsterOutsideTheDeck()
+    {
+        var catalog = DuelCatalog.Current;
+        OcgLibrary.InitializeDefault(System.IO.Path.Combine(Application.dataPath, "..", "Data"));
+        const int raye = 26077387, roze = 37351133;
+        var roster = new EraDuelRoster();
+        roster.Configure(catalog.AllCards);
+        int Opponent() => roster.OpponentMonster(17, 42, "era_duel_2000", "");
+        Assert.AreEqual(raye, Opponent(), "No card assignments");
+        Assert.AreEqual(roze, roster.OpponentMonster(17, 42, "era_duel_2001", ""));
+        Assert.AreEqual(raye, roster.OpponentMonster(17, 42, "resident", "era_duel_2000"));
+        Assert.AreEqual(OcgDuelHost.DuelistAvatarSeat1, roster.OpponentMonster(17, 42, "unknown", ""));
+        roster.Bind(76072561, 17); // Zero shares Raye's identity key 2000.
+        roster.Bind(roze, 42);
+        Assert.AreEqual(raye, Opponent(), "Shared forms and practice copy bindings cannot replace Raye");
+        Assert.AreEqual(roze, roster.OpponentMonster(17, 42, "unknown", ""));
+        roster.Bind(raye, 17);
+        Assert.AreEqual(raye, roster.OpponentMonster(17, 42, "unknown", ""),
+            "A valid original binding precedes the practice copy even when inserted later");
+
+        uint[] deck = { 89631139, 89631139, 89631139, 89631139, 89631139 };
+        using var host = new OcgDuelHost(2000, new[] { deck, deck },
+            new[] { Array.Empty<uint>(), Array.Empty<uint>() }, 1, false, false,
+            duelistCodes: new[] { OcgDuelHost.DuelistAvatarSeat0, Opponent() });
+        host.Advance();
+        var card = host.DuelistSnapshot(1);
+        Assert.IsNotNull(card, host.Error);
+        Assert.AreEqual((uint)raye, card.Code);
+        Assert.AreEqual(4u, card.Level);
+        Assert.AreEqual(1500, card.Attack);
+        Assert.AreEqual(1500, card.Defense);
+        roster.RegisterDuelistCard(42, roze);
+        Assert.AreEqual(roze, Opponent(), "Explicit practice override");
+        roster.RegisterDuelistCard(17, 89631139);
+        Assert.AreEqual(89631139, Opponent(), "Original duelist override takes precedence");
+        using var restored = OcgDuelHost.Restore(host.CreateSave());
+        Assert.IsFalse(restored.RestoreFailed, restored.Error);
+        Assert.AreEqual((uint)raye, restored.DuelistSnapshot(1).Code);
     }
 
     [Test]

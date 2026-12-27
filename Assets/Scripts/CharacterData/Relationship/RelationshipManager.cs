@@ -754,6 +754,8 @@ public class RelationshipManager
         if (debug) Debug.Log("NotifyMeeting between " + Owner.FirstName + " and " + c.FirstName+"\n"+s);
 
         var rel = FindRelationshipWith(c);
+        bool isDailyGreeting = triggerEventID == "DailyGreeting";
+        bool isFirstToday = isDailyGreeting && GetKojoVariable(true, rel, DailyGreetingVarID) == 0;
 
         //Utility.GetEventTagsFrom(Owner, c, out List<string> selfTags, out List<string> targetTags ,out List<EvaluationPackage> selfEPs);
         //Utility.GetEPsFrom(owner, c, out List<EvaluationPackage> selfEPs, out List<EvaluationPackage> targetEPs);
@@ -776,9 +778,36 @@ public class RelationshipManager
             if (debug) Debug.Log($"[{Owner.FirstName} -> {c.FirstName}] NotifyMeeting [{kol.eventID}{kol.suffix}] result [{kol.collect.message}]\n{Owner.FirstName} = {kol.Owner.FirstName} tags: {String.Join(" ", kol.SelfTags)}\n{c.FirstName} = {kol.Target.FirstName} tags: {String.Join(" ", kol.TargetTags)}");
             kol.ReplaceString("$self$", Owner.FirstName);
             kol.ReplaceString("$target$", c.FirstName);//.message = msg.message.Replace().Replace();
-            scr_UpdateHandler.current.AppendKojoMessage(kol, Owner.CurrentRoom);
-            if (triggerEventID == "DailyGreeting") MarkDailyGreeted(c);
 
+            if (isDailyGreeting)
+            {
+                // Privacy blocker keeps the meeting silent (no narration event, no dailyGreeting consumed).
+                if (kol.SelfTags != null && kol.SelfTags.Contains("privacy")) return false;
+
+                bool visible = c.RefID == 0
+                    || scr_System_CampaignManager.current.isCharaVisibleToPlayer(Owner.RefID)
+                    || (Owner.CurrentRoom != null && Owner.CurrentRoom.HasRecording);
+                if (visible)
+                {
+                    int presenceStress = rel != null ? rel.GetPresenceStressDelta() : 0;
+                    string stressTier = presenceStress <= -3 ? "severe" : presenceStress <= -1 ? "moderate" : "normal";
+                    string speech = kol.collect.message != null ? kol.collect.message.Trim() : "";
+
+                    var ev = new EventInstance(Owner, "DailyGreetingEvent", "", immediateInit: false);
+                    ev.Targets["target"] = new List<Character_Trainable> { c };
+                    ev.AppendStrings["greetingStressTier"] = new List<string> { stressTier };
+                    ev.AppendStrings["greetingFirstToday"] = new List<string> { isFirstToday ? "true" : "false" };
+                    ev.AppendStrings["greetingHasSpeech"] = new List<string> { !string.IsNullOrEmpty(speech) ? "true" : "false" };
+                    if (!string.IsNullOrEmpty(speech)) ev.AppendStrings["greetingSpeech"] = new List<string> { speech };
+                    ev.LoadNext("DailyGreetingEvent", "");
+                    if (ev.isValid) scr_UpdateHandler.current.EventHandler.StartEvent(ev, false);
+                    else if (!string.IsNullOrEmpty(speech)) scr_UpdateHandler.current.AppendKojoMessage(kol, Owner.CurrentRoom);
+                }
+                MarkDailyGreeted(c);
+                return true;
+            }
+
+            scr_UpdateHandler.current.AppendKojoMessage(kol, Owner.CurrentRoom);
             return true;
         }
         return false;

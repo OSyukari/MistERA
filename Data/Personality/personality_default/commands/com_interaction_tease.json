@@ -154,6 +154,46 @@
                                         "com_interaction_tease_Success_Dislike_2",
                                         "com_interaction_tease_Success_Dislike_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_interaction_tease_Receiver_Fail_Intimate_1",
+                                        "com_interaction_tease_Receiver_Fail_Intimate_2",
+                                        "com_interaction_tease_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_interaction_tease_Receiver_Fail_Friendly_1",
+                                        "com_interaction_tease_Receiver_Fail_Friendly_2",
+                                        "com_interaction_tease_Receiver_Fail_Friendly_3"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 D20 失败兜底（越界惹恼、冷眼瞪视）",
@@ -369,7 +409,13 @@
                 "com_interaction_tease_Refuse_Like_3": "$self$脸微红地别过头：“别闹了，回头有空再聊吧。”",
                 "com_interaction_tease_Refuse_1": "$self$冷冷地瞪了$target$一眼：“别拿这种轻浮的语气跟我说话。”",
                 "com_interaction_tease_Refuse_2": "“滚远点，我没兴趣陪你开这种玩笑。”$self$毫不客气地斥责道。",
-                "com_interaction_tease_Refuse_3": "$self$满脸嫌恶地退开半步：“请你放尊重点。”"
+                "com_interaction_tease_Refuse_3": "$self$满脸嫌恶地退开半步：“请你放尊重点。”",
+                "com_interaction_tease_Receiver_Fail_Intimate_1": "$self$鼓起脸颊轻捶了$target$一下：“真是的，就算关系再好，这种玩笑也开过头啦！”",
+                "com_interaction_tease_Receiver_Fail_Intimate_2": "$self$红着耳尖瞪了$target$一眼，语气带着嗔怪：“哼，再这么捉弄我，今晚就不理你了哦。”",
+                "com_interaction_tease_Receiver_Fail_Intimate_3": "$self$叹了口气，无奈地摇摇头：“笨蛋，这个笑话一点都不好笑啦……下次换个温柔点的。”",
+                "com_interaction_tease_Receiver_Fail_Friendly_1": "$self$没好气地白了$target$一眼：“喂喂，这玩笑开得有点过火了吧？好歹看下气氛呀。”",
+                "com_interaction_tease_Receiver_Fail_Friendly_2": "$self$叹了口气，哭笑不得地摆摆手：“行了行了，你这冷笑话把我整无语了，快打住吧。”",
+                "com_interaction_tease_Receiver_Fail_Friendly_3": "$self$轻推了$target$一把，撇了撇嘴：“真是的，也就咱俩熟我才不跟你计较，下次注意点啊。”"
             },
             "en-us": {
                 "com_interaction_tease_Begin_Forced_1": "Catching the teasing lilt in $target$'s voice, $self$ shrinks back slightly.",

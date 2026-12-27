@@ -151,7 +151,7 @@ public static class EventUtility
         return false;
     }
 
-    static bool HasCompromisingRecordingOf(Character_Trainable holder, Character_Trainable target)
+    internal static bool HasCompromisingRecordingOf(Character_Trainable holder, Character_Trainable target)
     {
         if (holder == null || target == null) return false;
         var homeInv = holder.FactionManager?.Faction_Home?.Inventory;
@@ -1323,6 +1323,20 @@ public static class EventUtility
                 if (r.parameters.Count < 4 || !int.TryParse(r.parameters[3], out var minItemCount)) return false;
                 var checkedFaction = scr_System_CampaignManager.current.FindFactionByID(r.parameters[1]);
                 return checkedFaction != null && checkedFaction.Inventory.GetItemCount(r.parameters[2]) >= minItemCount;
+            case "hasItemCount":
+            {
+                // hasItemCount [itemID] [minCount] -- checks c's active party / active faction / home inventory (matching TransferItemByKey)
+                if (c == null || r.parameters.Count < 3 || string.IsNullOrEmpty(r.parameters[1])
+                    || !int.TryParse(r.parameters[2], out var minCharItemCount) || minCharItemCount <= 0) return false;
+                I_IsJobGiver holderFaction = c.FactionManager.CurrentActiveParty != null
+                    ? c.FactionManager.CurrentActiveParty
+                    : c.FactionManager.CurrentlyActiveFaction;
+                if (holderFaction == null) holderFaction = c.FactionManager.Faction_Home;
+                if (holderFaction == null) return false;
+                if (!holderFaction.isPlayerFaction) return true;
+                return holderFaction.Inventory != null
+                    && holderFaction.Inventory.HasRequiredItems(new ItemEntry(r.parameters[1], "", minCharItemCount, false), 1);
+            }
             case "hasPermission":
                 // hasPermission [permissionID] [holderKey | "self"] [optional true|false, default true] -- c (granter) → every
                 // holder: effective from any source (PermissionService.Query). Read-only.

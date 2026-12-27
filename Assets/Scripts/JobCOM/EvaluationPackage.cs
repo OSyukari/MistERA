@@ -827,10 +827,28 @@ public partial class EvaluationPackage : I_ResultStorage
             }
             if ((!targetCOM.comTags.Contains("NonInteraction") || targetCOM.comTags.Contains("followRequest")) && self.Relationships.BehaviorInCooldown("intimidated_pressure_0"))
             {
-                bool isTerrifiedOrHighFear = self.GetCurrentAttitude()?.ID == "character_attitude_terrified" || rel.Fear >= 80f;
-                int pressureBonus = isTerrifiedOrHighFear ? 7 : 5;
+                bool isTerrified = self.GetCurrentAttitude()?.ID == "character_attitude_terrified";
+                int pressureBonus = rel.Fear >= 150f ? 12 : (isTerrified || rel.Fear >= 80f) ? 8 : 5;
                 if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("ui_intimidated_pressure", "威慑")}]", pressureBonus);
                 copy.bonus += pressureBonus;
+
+                if (rel.IsBullyVictim)
+                {
+                    if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("relationship_bully_displayName_B_is_to_A", "被欺凌者")}]", 3);
+                    copy.bonus += 3;
+                }
+
+                bool hasRecording = EventUtility.HasCompromisingRecordingOf(target, self);
+                if (hasRecording)
+                {
+                    if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("Opt_Threaten_recording", "录像要挟")}]", 6);
+                    copy.bonus += 6;
+                }
+                else if (self.Relationships.GetKojoVariable(false, rel, "owed_debt") > 0 || self.Relationships.GetKojoVariable(false, rel, "known_secret") > 0)
+                {
+                    if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("Opt_Threaten_leverage", "把柄要挟")}]", 4);
+                    copy.bonus += 4;
+                }
             }
         }
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Kojo template `firstExperience` (OnFirstExperience_* aftermath kojo). Puts consent (`firstexp_nonconsent`) before partner part / target (`PLAYER`) so non-consensual first experiences override consensual target/part lines, and positions `afterUnaware` before `relationship`.",
+  "_comment": "Kojo template `firstExperience` (OnFirstExperience_* aftermath kojo). Puts consent (`firstexp_nonconsent`), `afterUnaware`, and `relationship` before `target` (`PLAYER`) so non-consensual, after-unaware, and relationship-specific lines (marriage/couple/friend/hostile/victim/stranger) are never shadowed by a generic PLAYER branch.",
   "id": "firstExperience",
   "label": "初次体验后日谈",
 
@@ -38,6 +38,17 @@
       ]
     },
     {
+      "id": "relationship", "kind": "relationship", "label": "关系",
+      "examples": [
+        { "label": "亲密", "group": "intimate" },
+        { "label": "友好", "group": "friendly" },
+        { "label": "家人", "group": "family" },
+        { "label": "敌对", "group": "hostile" },
+        { "label": "受害方（奴隶 / 囚犯）", "group": "victim" },
+        { "label": "陌生人 / 熟人", "group": "distant" }
+      ]
+    },
+    {
       "id": "target", "kind": "target", "label": "对方是谁",
       "tags": ["male", "female", "ambi", "human", "animal", "creature", "insect", "corpse", "pov",
                "humanrace", "playableRace", "humanoid", "large_animal", "dog", "horse", "pig", "bear", "goblin", "android", "child", "corrupted", "madmachine", "toy", "BlueArchive", "NIKKE"],
@@ -49,17 +60,6 @@
         { "label": "昆虫", "requirement": { "targetTags": ["insect"], "requireTargetAction": false, "requireEPSuccess": false } },
         { "label": "魔物 / 异形生物", "requirement": { "targetTags": ["creature"], "requireTargetAction": false, "requireEPSuccess": false } },
         { "label": "女性", "requirement": { "targetTags": ["female"], "requireTargetAction": false, "requireEPSuccess": false } }
-      ]
-    },
-    {
-      "id": "relationship", "kind": "relationship", "label": "关系",
-      "examples": [
-        { "label": "亲密", "group": "intimate" },
-        { "label": "友好", "group": "friendly" },
-        { "label": "家人", "group": "family" },
-        { "label": "敌对", "group": "hostile" },
-        { "label": "受害方（奴隶 / 囚犯）", "group": "victim" },
-        { "label": "陌生人 / 熟人", "group": "distant" }
       ]
     },
     {

@@ -136,6 +136,46 @@
                                         "com_interaction_apologize_Success_Dislike_2",
                                         "com_interaction_apologize_Success_Dislike_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_interaction_apologize_Receiver_Fail_Intimate_1",
+                                        "com_interaction_apologize_Receiver_Fail_Intimate_2",
+                                        "com_interaction_apologize_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_interaction_apologize_Receiver_Fail_Friendly_1",
+                                        "com_interaction_apologize_Receiver_Fail_Friendly_2",
+                                        "com_interaction_apologize_Receiver_Fail_Friendly_3"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 D20 失败兜底（仍未消气）",
@@ -332,7 +372,13 @@
                 "com_interaction_apologize_Refuse_Like_3": "$self$勉强笑了笑：“抱歉，我现在还不太想聊这件事。”",
                 "com_interaction_apologize_Refuse_1": "$self$冷着脸转过身去：“我不想听你解释，走开。”",
                 "com_interaction_apologize_Refuse_2": "“省省吧，你现在说什么我都不想听。”$self$头也不回地拒绝了。",
-                "com_interaction_apologize_Refuse_3": "$self$厌烦地皱起眉头：“离我远点，我现在没心情听你道歉。”"
+                "com_interaction_apologize_Refuse_3": "$self$厌烦地皱起眉头：“离我远点，我现在没心情听你道歉。”",
+                "com_interaction_apologize_Receiver_Fail_Intimate_1": "$self$抿了抿唇，眼眶微微泛红：“……我知道你不是故意的，但现在心里还是有点堵，先抱我一会儿吧。”",
+                "com_interaction_apologize_Receiver_Fail_Intimate_2": "$self$轻叹一声，把脸别向一边：“笨蛋，光说对不起哪够呀……等会儿可得好好哄我。”",
+                "com_interaction_apologize_Receiver_Fail_Intimate_3": "$self$拉了拉$target$的衣角，小声嘟囔：“气还没全消呢……不过，谢谢你肯低头跟我道歉。”",
+                "com_interaction_apologize_Receiver_Fail_Friendly_1": "$self$叹了口气，揉了揉眉心：“话是这么说，但我这会儿还是有点别扭……先缓一缓再聊吧。”",
+                "com_interaction_apologize_Receiver_Fail_Friendly_2": "$self$摆了摆手，语气比刚才缓和了些：“行吧，知道你不是有心的，但这次确实有点过分，下次别这样了。”",
+                "com_interaction_apologize_Receiver_Fail_Friendly_3": "$self$撇了撇嘴，移开视线：“嘴上说得倒是诚恳……算了，看在朋友份上，让我静一会儿就没事了。”"
             },
             "en-us": {
                 "com_interaction_apologize_Begin_Forced_1": "$self$ tenses up instinctively and keeps their head low: \"...Just say what you want to say.\"",

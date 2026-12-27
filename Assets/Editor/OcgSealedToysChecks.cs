@@ -20,7 +20,7 @@ local function x(id) return Debug.AddCard(id,0,0,LOCATION_EXTRA,0,POS_FACEDOWN) 
 local function d(id,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_DECK,0,POS_FACEDOWN) end
 local function st(id,i,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_SZONE,i or 0,POS_FACEUP,true) end
 ";
-    static string Init()
+    internal static string Init()
     {
         string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
         OcgLibrary.InitializeDefault(Path.Combine(root, "Data"));
@@ -656,6 +656,71 @@ local function st(id,i,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_SZONE,i
 
 public static class OcgSugarRushChecks
 {
+    [Test] public static void InspectBothDuelistsAfterChocolateAndRestore()
+    {
+        OcgSealedToysChecks.Init();
+        uint[] deck = { 79680, 89631139, 89631139, 89631139, 89631139 };
+        var rows = new[] {
+            new OcgLibrary.CardRow { code = 100068, type = 17, level = 4, atk = 1500, attribute = 32, race = 1 },
+            default
+        };
+        foreach (int first in new[] { 0, 1 })
+        {
+            using var host = new OcgDuelHost(79680, new[] { deck, deck }, new[] { Array.Empty<uint>(), Array.Empty<uint>() },
+                first, false, false, duelistCodes: new[] { 100068, 89631139 }, duelistRows: rows,
+                genders: new Dictionary<int, int> { [100068] = 2, [89631139] = 1 });
+            Assert.IsNull(host.DuelistSnapshot(first));
+            host.ResponseMode = OcgResponseMode.Off;
+            host.Advance();
+            Assert.AreEqual(OcgPromptKind.IdleCommand, host.Prompt.Kind);
+            Assert.IsEmpty(host.DuelistSnapshot(1 - first).Counters);
+            int index = host.Prompt.Activatable.FindIndex(a => a.Card.Code == 79680);
+            Assert.GreaterOrEqual(index, 0);
+            host.Reply(host.Prompt.Activate(index));
+            for (int n = 0; n < 20 && host.Prompt.Kind != OcgPromptKind.IdleCommand; n++)
+            {
+                var prompt = host.Prompt;
+                if (prompt.Kind == OcgPromptKind.SelectChain) host.Reply(prompt.Pass());
+                else if (prompt.Kind == OcgPromptKind.SelectPlace) host.Reply(host.SuggestReply());
+                else if (prompt.Kind == OcgPromptKind.YesNo) host.Reply(prompt.No());
+                else Assert.Fail("Unexpected Chocolate prompt " + prompt.Kind);
+            }
+            void Inspect(OcgDuelHost duel)
+            {
+                Assert.AreEqual(OcgPromptKind.IdleCommand, duel.Prompt.Kind);
+                int replies = duel.Replies.Count;
+                int log = duel.Log.Count;
+                Assert.AreEqual(1500, duel.DuelistSnapshot(0).Attack);
+                Assert.AreEqual(2, duel.DuelistSnapshot(0).Gender);
+                Assert.AreEqual(3000, duel.DuelistSnapshot(1).Attack);
+                Assert.IsEmpty(duel.DuelistSnapshot(first).Counters);
+                var target = duel.DuelistSnapshot(1 - first);
+                CollectionAssert.AreEqual(new uint[] { 0x11e08 }, target.Counters);
+                Assert.AreSame(target, duel.DuelistSnapshot(1 - first));
+                Assert.AreEqual(replies, duel.Replies.Count);
+                Assert.AreEqual(log, duel.Log.Count);
+            }
+            Inspect(host);
+            using var restored = OcgDuelHost.Restore(host.CreateSave());
+            Assert.IsFalse(restored.RestoreFailed, restored.Error);
+            Inspect(restored);
+            const string script = "duelist_status_fixture.lua";
+            OcgLibrary.SetVirtualScript(script, @"
+Duel.RegisterFlagEffect(0,99631,0,0,1,2)
+Duel.RegisterFlagEffect(0,79606,0,0,1,19)
+Duel.RegisterFlagEffect(0,0x1e0b,0,0,1,4)
+Duel.SkipPhase(0,PHASE_BATTLE,RESET_PHASE+PHASE_END,1)");
+            try { Assert.IsTrue(restored.Duel.LoadScript(script)); }
+            finally { OcgLibrary.RemoveVirtualScript(script); }
+            var active = restored.DuelistSnapshot(first);
+            Assert.AreEqual(2, active.HypnosisStage);
+            Assert.AreEqual(19, active.CountdownTurns);
+            CollectionAssert.Contains(active.Counters, 0x41e0bu);
+            CollectionAssert.Contains(active.PlayerEffects, 183);
+            Assert.AreEqual(0, restored.DuelistSnapshot(1 - first).HypnosisStage);
+        }
+    }
+
     [Test] public static void SugarPreset() => OcgSealedToysChecks.Playout("EraSugarRush");
 
     [Test] public static void PusherSearchesAtThreshold()
@@ -769,6 +834,99 @@ Duel.RegisterEffect(e,0)";
     {
         var p=OcgSealedToysChecks.Play("m(59682) h(79680) d(79685) d(79685)",79680,59682);
         Assert.AreEqual(2,p[0].Grave.Count(c=>c.Code==79685));
+    }
+
+    [Test] public static void SugarRushRespondersOrderChainTogether()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        OcgLibrary.InitializeDefault(Path.Combine(root, "Data"));
+        string mod = Path.Combine(root, "Mods", "OcgScriptsEra");
+        foreach (string module in new[] { "EraSealedToys", "EraSugarRush", "EraSlaveTokens" })
+            OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(mod, "Cards", "ERAOCG_nsfw", module + ".json")));
+
+        const string setup = @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59680,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
+Debug.AddCard(59681,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK,true)
+Debug.AddCard(59682,0,0,LOCATION_MZONE,2,POS_FACEUP_ATTACK,true)
+Debug.AddCard(79684,0,0,LOCATION_SZONE,5,POS_FACEUP,true)
+Debug.AddCard(79680,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(99681,0,0,LOCATION_GRAVE,0,POS_FACEUP,true)
+Debug.AddCard(99682,0,0,LOCATION_GRAVE,0,POS_FACEUP,true)
+Debug.AddCard(79685,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(79685,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(79685,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        var order = new uint[] { 59680, 59681, 59682, 79684 };
+        var chained = new List<uint>();
+        var errors = new List<string>();
+        void Capture(IntPtr handle, string text) => errors.Add(text);
+        OcgLibrary.ScriptError += Capture;
+        OcgLibrary.SetVirtualScript("sugar_segoc.lua", setup);
+        try
+        {
+            using var duel = OcgDuel.Create(59680);
+            Assert.IsTrue(duel.LoadScript("sugar_segoc.lua"), string.Join("\n", errors));
+            duel.Start();
+            var p = new OcgPrompt();
+            bool activated = false;
+            OcgPlayerBoard[] endBoard = null;
+            for (int n = 0; n < 300 && !duel.Ended && endBoard == null; n++)
+            {
+                duel.Process();
+                Assert.IsEmpty(errors, string.Join("\n", errors));
+                for (int i = 0; i < duel.Length;)
+                {
+                    int len = OcgMsg.Length(duel.Buffer, i);
+                    Assert.Greater(len, 0);
+                    if (OcgPrompt.IsPrompt(duel.Buffer[i]))
+                    {
+                        p.Parse(duel.Buffer, i);
+                        if (p.Kind == OcgPromptKind.IdleCommand)
+                        {
+                            if (activated)
+                            {
+                                OcgLibrary.SetVirtualScript("sugar_segoc.lua",
+                                    "assert(Era.Sugar.player(1)==2) assert(Duel.GetFieldCard(0,LOCATION_MZONE,1):GetOverlayCount()==1)");
+                                Assert.IsTrue(duel.LoadScript("sugar_segoc.lua"), string.Join("\n", errors));
+                                var board = new OcgBoard();
+                                board.Read(duel, true);
+                                endBoard = board.Players;
+                                break;
+                            }
+                            int k = p.Activatable.FindIndex(a => a.Card.Code == 79680);
+                            Assert.GreaterOrEqual(k, 0, "Expected 79680 activatable");
+                            duel.Respond(p.Activate(k));
+                            activated = true;
+                        }
+                        else if (p.Kind == OcgPromptKind.SelectChain && p.Player == 0 && p.Activatable.Count > 0 && activated && chained.Count < order.Length)
+                        {
+                            uint next = order[chained.Count];
+                            for (int r = chained.Count; r < order.Length; r++)
+                                Assert.IsTrue(p.Activatable.Exists(a => a.Card.Code == order[r]),
+                                    $"Expected remaining trigger {order[r]} in SEGOC prompt after chaining [{string.Join(",", chained)}], got [{string.Join(",", p.Activatable.Select(a => a.Card.Code))}]");
+                            int idx = p.Activatable.FindIndex(a => a.Card.Code == next);
+                            chained.Add(next);
+                            duel.Respond(p.Chain(idx));
+                        }
+                        else if (p.Kind == OcgPromptKind.SelectChain) duel.Respond(p.Pass());
+                        else if (p.Kind == OcgPromptKind.YesNo) duel.Respond(p.Yes());
+                        else duel.Respond(OcgSimpleBot.Choose(p, 0, 0, null));
+                    }
+                    i += len;
+                }
+            }
+            Assert.NotNull(endBoard, "Duel did not return to IdleCommand");
+            CollectionAssert.AreEqual(order, chained, "All 4 Sugar Rush triggers should chain in player-chosen SEGOC order");
+            Assert.AreEqual(8500, endBoard[0].LP);
+            Assert.AreEqual(8600, endBoard[1].LP);
+            Assert.AreEqual(1, endBoard[0].HandCount);
+            Assert.AreEqual(3, endBoard[0].GraveCount);
+            Assert.AreEqual(2, endBoard[0].DeckCount);
+        }
+        finally { OcgLibrary.ScriptError -= Capture; }
     }
 
     const System.Reflection.BindingFlags SugarInstanceFields =

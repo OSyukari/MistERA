@@ -47,6 +47,63 @@
                 ]
             },
             {
+                "ID": "Recreation_InviteNotice",
+                "allowDuplicate": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "_comment": "Non-mandatory invite notice: fetches the inviter's spoken invitation kojo, then lets the player bookmark it or close without refusal penalty.",
+                        "options": [
+                            {
+                                "option": "_with_inviter",
+                                "target_chara_conditions": {
+                                    "inviter": [ { "parameters": [ "exists" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "inviter", "self", "Recreation_Invite_Spoken", "inviteKojo", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "show_notice" ] }
+                                ]
+                            },
+                            {
+                                "option": "_fallback",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "show_notice" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "show_notice",
+                        "UISpec": { "portraitRefKey": "inviter" },
+                        "question": "Recreation_InviteNotice_question",
+                        "options": [
+                            {
+                                "option": "Recreation_InviteNotice_bookmark",
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "bookmark" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            },
+                            {
+                                "option": "Recreation_InviteNotice_close",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "dismiss" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
                 "ID": "Recreation_OrganizationInvite",
                 "allowDuplicate": true,
                 "events": [
@@ -149,7 +206,10 @@
                 "Recreation_PublicInvite_notice": "活动公告：\n$publicNoticeText$",
                 "Recreation_PublicInvite_others": "$publicOthers$",
                 "Recreation_PublicInvite_question": "$self.name$要参加$activityName$吗？$publicInvitesText$$inviteFeeText$$inviteMandatoryText$$inviteConflictText$",
-                "Recreation_Invite_decline": "拒绝"
+                "Recreation_Invite_decline": "拒绝",
+                "Recreation_InviteNotice_question": "$inviter.name$邀请$self.name$参加$activityName$：\n$inviteKojo$\n$inviteText$",
+                "Recreation_InviteNotice_bookmark": "收藏到日程",
+                "Recreation_InviteNotice_close": "知道了"
             }
         }
     }

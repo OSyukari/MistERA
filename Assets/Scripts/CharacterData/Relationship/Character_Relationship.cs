@@ -67,6 +67,30 @@ public class Character_Relationship
         return results;
     }
     /// <summary>
+    /// Net same-room presence Stress moodlet delta for Owner when sharing a room with Target:
+    /// active relationship presenceStressMod values plus the capped Trust_Raw - Fear_Raw fallback.
+    /// </summary>
+    public int GetPresenceStressDelta()
+    {
+        int stressValue = 0;
+        if (Relationship_Personal != null) stressValue += Relationship_Personal.GetPresenceStressMod(this.isA_Personal);
+        if (Relationship_Bio != null) stressValue += Relationship_Bio.GetPresenceStressMod(this.isA_Bio);
+        foreach (var key in Relationship_Social_Keys)
+        {
+            if (tryGetSocialFaction(key, out var rel, out var isa) && rel != null)
+            {
+                stressValue += rel.GetPresenceStressMod(isa);
+            }
+        }
+
+        var tf = Trust_Raw - Fear_Raw;
+        if (tf >= 25) stressValue += 1;
+        else if (tf <= -100) stressValue -= 2;
+        else if (tf <= -25) stressValue -= 1;
+        return stressValue;
+    }
+
+    /// <summary>
     /// Appends this relationship's moodlet modifiers into <paramref name="results"/>. Caller owns and clears the list.
     /// </summary>
     public void GetMoodletModifiers(List<Stat_Modifier> results)
@@ -89,19 +113,33 @@ public class Character_Relationship
 
             initialized_moodlet = true;
         }
-        var tf = Trust_Raw - Fear_Raw;
-        if (tf >= 25 || tf <= -25)
-        {// trust > fear + 50
-            stressMod.SetNumber(tf >= 25 ? 1 : -1);
+        int stressValue = GetPresenceStressDelta();
+        if (stressValue != 0)
+        {
+            stressMod.SetNumber(stressValue);
             results.Add(stressMod);
         }
 
-        var gb = Goodwill_Raw - Badwill_Raw;
-        if (gb >= 25 || gb <= -25)
+        int relMoodMod = 0;
+        if (Relationship_Personal != null) relMoodMod += Relationship_Personal.GetPresenceMoodMod(this.isA_Personal);
+        if (Relationship_Bio != null) relMoodMod += Relationship_Bio.GetPresenceMoodMod(this.isA_Bio);
+        foreach (var key in Relationship_Social_Keys)
         {
-            moodMod.SetNumber(gb >= 25 ? 1 : -1);
-            results.Add(moodMod);
+            if (tryGetSocialFaction(key, out var rel, out var isa) && rel != null)
+            {
+                relMoodMod += rel.GetPresenceMoodMod(isa);
+            }
+        }
 
+        var gb = Goodwill_Raw - Badwill_Raw;
+        int moodValue = relMoodMod;
+        if (gb >= 25) moodValue += 1;
+        else if (gb <= -25) moodValue -= 1;
+
+        if (moodValue != 0)
+        {
+            moodMod.SetNumber(moodValue);
+            results.Add(moodMod);
         }
     }
 
@@ -647,6 +685,7 @@ public class Character_Relationship
     static readonly string[] RemoteContactTags = { RemoteCommunicationUtility.Tag_GrantsRemoteContact };
     /// <summary>The current personal relationship type (Owner's side) carries grants_remote_contact.</summary>
     [JsonIgnore] public bool PersonalGrantsRemoteContact { get { return TypeHasTag(Relationship_Personal, !isA_Personal, RemoteContactTags); } }
+    [JsonIgnore] public bool IsBullyVictim => Relationship_Personal != null && Relationship_Personal.ID == "relationship_bully" && !isA_Personal;
 
     static bool TypeHasTag(RelationshipType type, bool isB, ICollection<string> tags)
     {

@@ -172,6 +172,88 @@ namespace MistEra.Duels.Ocg
         public readonly bool Dark;
         static int genderScriptSerial;
 
+        // These are player flags, independent of counters on any monster with the
+        // same code. The last three display IDs keep distinct script-local pools
+        // separate without changing the core counter namespace.
+        const string DuelistQuery = @"
+local g=EraGenderTable and EraGenderTable[code] or 0
+local values={g,Duel.GetFlagEffectLabel(p,99631) or 0,Duel.GetFlagEffectLabel(p,79606) or 0}
+local function counter(flag,kind)
+    local n=Duel.GetFlagEffectLabel(p,flag) or 0
+    if n>0 then
+        values[#values+1]=kind
+        values[#values+1]=n
+    end
+end
+counter(179680,0x1e08)
+counter(0x1e02,0x1e02)
+counter(0x1e0b,0x1e0b)
+counter(79613,0xf101)
+counter(79859,0xf102)
+counter(39620,0xf103)
+for _,id in ipairs({EFFECT_CANNOT_DRAW,EFFECT_REVERSE_DAMAGE,EFFECT_REVERSE_RECOVER,
+    EFFECT_SKIP_DP,EFFECT_SKIP_SP,EFFECT_SKIP_M1,EFFECT_SKIP_BP,EFFECT_SKIP_M2,EFFECT_CANNOT_BP,EFFECT_SKIP_TURN}) do
+    if Duel.IsPlayerAffectedByEffect(p,id) then
+        values[#values+1]=0
+        values[#values+1]=id
+    end
+end
+Debug.Message('era_duelist:'..table.concat(values,','))";
+
+        (int replies, int debug, int seat) duelistKey;
+        OcgDuelistInfo duelistInfo;
+
+        public OcgDuelistInfo DuelistSnapshot(int seat)
+        {
+            if ((uint)seat > 1 || !HasPrompt || Finished || VictoryPending || PlanPending || Duel.Handle == IntPtr.Zero) return null;
+            var key = (Replies.Count, DebugVersion, seat);
+            if (duelistInfo != null && duelistKey == key) return duelistInfo;
+            int player = SeatToCore(seat);
+            uint code = (uint)DuelistCodes[seat];
+            if (code == 0) code = (uint)(seat == 0 ? DuelistAvatarSeat0 : DuelistAvatarSeat1);
+            var row = Duel.DuelistRows != null ? Duel.DuelistRows[seat] : default;
+            if (row.code != code && !OcgLibrary.TryGetCard(code, out row)) return null;
+            int stats = lastDuelistStats[seat];
+            int attack = stats == 0 ? row.atk : stats & 0xffff;
+            uint level = stats == 0 ? row.level & 0xff : (uint)(stats >> 16) & 0xff;
+            bool link = (row.type & OcgEraCards.TypeLink) != 0;
+            bool xyz = (row.type & OcgEraCards.TypeXyz) != 0;
+            var info = new OcgDuelistInfo {
+                Code = code, CurrentCode = code, Controller = (byte)player, Owner = player,
+                Position = OcgPosition.FaceUpAttack, Type = row.type, Attribute = row.attribute, Race = row.race,
+                Attack = attack, BaseAttack = attack, Defense = link ? 0 : row.def, BaseDefense = link ? 0 : row.def,
+                Level = xyz || link ? 0 : level, Rank = xyz ? level : 0, Link = link ? level : 0,
+                LinkMarker = link ? (uint)row.def : 0, LeftScale = row.level >> 24, RightScale = (row.level >> 16) & 0xff
+            };
+            const string prefix = "era_duelist:";
+            bool received = false;
+            void Read(IntPtr handle, string message)
+            {
+                if (handle != Duel.Handle || !message.StartsWith(prefix, StringComparison.Ordinal)) return;
+                var fields = message.Substring(prefix.Length).Split(',');
+                if (fields.Length < 3 || fields.Length % 2 != 1 || !int.TryParse(fields[0], out info.Gender) ||
+                    !int.TryParse(fields[1], out info.HypnosisStage) || !int.TryParse(fields[2], out info.CountdownTurns)) return;
+                for (int i = 3; i < fields.Length; i += 2)
+                {
+                    if (!ushort.TryParse(fields[i], out ushort kind) || !ushort.TryParse(fields[i + 1], out ushort value)) return;
+                    if (kind == 0) info.PlayerEffects.Add(value);
+                    else info.Counters.Add(kind | ((uint)value << 16));
+                }
+                received = true;
+            }
+            string name = "era_inspect_" + System.Threading.Interlocked.Increment(ref genderScriptSerial) + ".lua";
+            OcgLibrary.SetVirtualScript(name, $"local p,code={player},{code}\n" + DuelistQuery);
+            OcgLibrary.Notify += Read;
+            try { if (!Duel.LoadScript(name) || !received) return null; }
+            finally
+            {
+                OcgLibrary.Notify -= Read;
+                OcgLibrary.RemoveVirtualScript(name);
+            }
+            duelistKey = key;
+            return duelistInfo = info;
+        }
+
         // Query the committed core only at a prompt. Debug output is synchronous and
         // does not enqueue a Stage notification or advance the replay stream.
         (int replies, int debug, int seat, byte location, int sequence) touchKey;

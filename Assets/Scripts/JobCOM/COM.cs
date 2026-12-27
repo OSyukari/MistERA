@@ -507,6 +507,88 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             return variants[variantID].expEventConfig;
         return expEventConfig;
     }
+
+    /// <summary>Optional per-outcome, per-role moodlet deltas (Mood, Stress, Lust) recorded on interaction memories.</summary>
+    public OutcomeMoodletConfig outcomeMoodlets = null;
+
+    [System.Serializable]
+    public class MoodletDelta
+    {
+        public float mood = 0f;
+        public float stress = 0f;
+        public float lust = 0f;
+    }
+
+    [System.Serializable]
+    public class OutcomeMoodletRoleSet
+    {
+        public MoodletDelta doer = null;
+        public MoodletDelta receiver = null;
+        public MoodletDelta both = null;
+
+        public bool TryAccumulate(bool isDoer, ref float mood, ref float stress, ref float lust)
+        {
+            bool applied = false;
+            if (both != null)
+            {
+                mood += both.mood;
+                stress += both.stress;
+                lust += both.lust;
+                applied = true;
+            }
+            var role = isDoer ? doer : receiver;
+            if (role != null)
+            {
+                mood += role.mood;
+                stress += role.stress;
+                lust += role.lust;
+                applied = true;
+            }
+            return applied;
+        }
+    }
+
+    [System.Serializable]
+    public class OutcomeMoodletConfig
+    {
+        /// <summary>When true, MemInstance.Mood skips the legacy implicit (Attitude - Neutral) bonus/penalty.</summary>
+        public bool suppressAttitudeMood = false;
+
+        public OutcomeMoodletRoleSet onAccept = null;
+        public OutcomeMoodletRoleSet onSuccess = null;
+        public OutcomeMoodletRoleSet onCriticalSuccess = null;
+        public OutcomeMoodletRoleSet onFailure = null;
+        public OutcomeMoodletRoleSet onCriticalFailure = null;
+        public OutcomeMoodletRoleSet onRefuse = null;
+        public OutcomeMoodletRoleSet onInterrupted = null;
+
+        public bool TryGetDelta(Memory_Response response, bool isDoer, out float mood, out float stress, out float lust)
+        {
+            mood = 0f;
+            stress = 0f;
+            lust = 0f;
+            OutcomeMoodletRoleSet slot = null;
+            switch (response)
+            {
+                case Memory_Response.CriticalSuccess: slot = onCriticalSuccess ?? onSuccess; break;
+                case Memory_Response.Success: slot = onSuccess; break;
+                case Memory_Response.Accept: slot = onAccept; break;
+                case Memory_Response.CriticalFailure: slot = onCriticalFailure ?? onFailure; break;
+                case Memory_Response.Failure: slot = onFailure; break;
+                case Memory_Response.Refuse: slot = onRefuse; break;
+                case Memory_Response.Interrupted: slot = onInterrupted; break;
+                default: break;
+            }
+            return slot != null && slot.TryAccumulate(isDoer, ref mood, ref stress, ref lust);
+        }
+    }
+
+    public OutcomeMoodletConfig GetEffectiveOutcomeMoodlets(int variantID)
+    {
+        if (variantID >= 0 && variants != null && variantID < variants.Count && variants[variantID]?.outcomeMoodlets != null)
+            return variants[variantID].outcomeMoodlets;
+        return outcomeMoodlets;
+    }
     /// <summary>
     /// Dictionary key of the hover tooltip (command panel / management link text): the `tooltip` key when set, else the
     /// ID when the dictionary has an entry for it; without either - or with own text off - the text source's
@@ -1649,6 +1731,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         public bool useDefaultEventResult_AP = true;
         public bool useDefaultEventResult_EP = true;
         public COM_ExpEventConfig expEventConfig = null;
+        public OutcomeMoodletConfig outcomeMoodlets = null;
 
         // Entry points (ActionPackage / EvaluationPackage call these): own text first, then the owner's text source - the
         // source's variant of the same index, else its command-level text (Plan_GeneratedCommands.md §4.2).

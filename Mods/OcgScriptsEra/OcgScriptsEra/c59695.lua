@@ -1,15 +1,16 @@
 --EcM Tea Gardner (59695)
 local s,id=GetID()
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	Era.EcM.RegisterPendulumSummon(c,id)
 	--P1: Gain 300 LP x monsters on field
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,1))
 	e1:SetCategory(CATEGORY_RECOVER)
 	e1:SetType(EFFECT_TYPE_IGNITION)
-	e1:SetRange(LOCATION_PZONE)
+	e1:SetRange(LOCATION_SZONE)
 	e1:SetCountLimit(1,id+300000)
+	e1:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	e1:SetTarget(s.rectg)
 	e1:SetOperation(s.recop)
 	c:RegisterEffect(e1)
@@ -17,7 +18,7 @@ function s.initial_effect(c)
 	local e2=Effect.CreateEffect(c)
 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e2:SetCode(EFFECT_SEND_REPLACE)
-	e2:SetRange(LOCATION_PZONE)
+	e2:SetRange(LOCATION_SZONE)
 	e2:SetCountLimit(1,id+400000)
 	e2:SetTarget(s.reptg)
 	e2:SetValue(s.repval)
@@ -52,7 +53,7 @@ function s.repfilter(c,tp,selfc)
 end
 function s.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	if chk==0 then return c:IsDestructable(e) and not c:IsStatus(STATUS_DESTROY_CONFIRMED)
+	if chk==0 then return c:IsFaceup() and c:IsDestructable(e) and not c:IsStatus(STATUS_DESTROY_CONFIRMED)
 		and eg:IsExists(s.repfilter,1,nil,tp,c) end
 	return Duel.SelectEffectYesNo(tp,c,96)
 end
@@ -88,14 +89,14 @@ function s.stfilter(c)
 end
 function s.extg(e,tp,eg,ep,ev,re,r,rp,chk)
 	local canSearch=Duel.IsExistingMatchingCard(s.stfilter,tp,LOCATION_DECK,0,1,nil)
-	local canPlace=Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1)
+	local canPlace=Era.CanPlacePendulumInSZone(tp)
 	if chk==0 then return canSearch or canPlace end
 end
 function s.exop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	Era.EcM.TriggerExSex(tp,c)
 	local canSearch=Duel.IsExistingMatchingCard(s.stfilter,tp,LOCATION_DECK,0,1,nil)
-	local canPlace=c:IsRelateToEffect(e) and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1))
+	local canPlace=c:IsRelateToEffect(e) and Era.CanPlacePendulumInSZone(tp)
 	local op=0
 	if canSearch and canPlace then
 		op=Duel.SelectOption(tp,aux.Stringid(id,4),aux.Stringid(id,5))
@@ -114,7 +115,7 @@ function s.exop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.ConfirmCards(1-tp,g)
 		end
 	else
-		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+		Era.PlacePendulumInSZone(c,tp,tp,c)
 	end
 	Era.EcM.Powerup(tp,id,c)
 end

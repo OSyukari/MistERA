@@ -27,6 +27,7 @@ foreach ($res in $Resolutions) {
     $unhittable = [System.Collections.Generic.List[hashtable]]::new()
     $byPath = @{}
     foreach ($n in $nodes) {
+        if ($n.path -match '^/(CurrentTarget|RenderCamera)') { continue }
         $b = $n.bounds
         $x = [double]$b[0]; $y = [double]$b[1]; $bw = [double]$b[2]; $bh = [double]$b[3]
         if ($bw -le 0.5 -or $bh -le 0.5) { continue }
@@ -40,7 +41,7 @@ foreach ($res in $Resolutions) {
         if ($isOut -and ($n.clickable -or $n.text)) {
             $offscreen.Add(@{ path = $n.path; name = $n.name; bounds = "$($x.ToString('F1')),$($y.ToString('F1')),$($bw.ToString('F1')),$($bh.ToString('F1'))"; clickable = [bool]$n.clickable })
         }
-        if ($n.clickable -and $n.interactable -and -not $n.hit) {
+        if ($n.clickable -and $n.interactable -and -not $n.hit -and $n.visible) {
             $unhittable.Add(@{ path = $n.path; name = $n.name; bounds = "$($x.ToString('F1')),$($y.ToString('F1')),$($bw.ToString('F1')),$($bh.ToString('F1'))" })
         }
     }
@@ -60,7 +61,7 @@ $baseKey = $Resolutions[0]
 $base = $captures[$baseKey]
 $summary = [System.Collections.Generic.List[string]]::new()
 $summary.Add("# UI Resolution Matrix ($Label)")
-$summary.Add("Baseline: **$baseKey** (actual `$($base.actual)`), DriftTolerance: `$DriftTolerance`")
+$summary.Add("Baseline: **$baseKey** (actual $($base.actual)), DriftTolerance: $DriftTolerance")
 $summary.Add("")
 $summary.Add("| Requested | Actual Screen | Image | Off-Screen Controls | Unhittable Clickables | Normalized Drift (vs $baseKey) |")
 $summary.Add("| :--- | :--- | :--- | :---: | :---: | :---: |")
@@ -89,15 +90,15 @@ foreach ($res in $Resolutions) {
         $details.Add("## $res (actual $($c.actual))")
         if ($c.offscreen.Count -gt 0) {
             $details.Add("- **Off-screen:**")
-            foreach ($o in ($c.offscreen | Select-Object -First 15)) { $details.Add("  - ``$($o.name)`` ($($o.path)) bounds=`$($o.bounds)` clickable=$($o.clickable)") }
+            foreach ($o in ($c.offscreen | Select-Object -First 15)) { $details.Add("  - $($o.name) ($($o.path)) bounds=$($o.bounds) clickable=$($o.clickable)") }
         }
         if ($c.unhittable.Count -gt 0) {
             $details.Add("- **Unhittable clickables:**")
-            foreach ($u in ($c.unhittable | Select-Object -First 15)) { $details.Add("  - ``$($u.name)`` ($($u.path)) bounds=`$($u.bounds)`") }
+            foreach ($u in ($c.unhittable | Select-Object -First 15)) { $details.Add("  - $($u.name) ($($u.path)) bounds=$($u.bounds)") }
         }
         if ($drifts.Count -gt 0) {
-            $details.Add("- **Top normalized drifts vs $baseKey:**")
-            foreach ($d in ($drifts | Sort-Object { -$_.maxDrift } | Select-Object -First 15)) { $details.Add("  - ``$($d.name)`` maxDrift=$($d.maxDrift) base=$($d.base) cur=$($d.cur)") }
+            $details.Add("- **Top normalized drifts vs ${baseKey}:**")
+            foreach ($d in ($drifts | Sort-Object { -$_.maxDrift } | Select-Object -First 15)) { $details.Add("  - $($d.name) maxDrift=$($d.maxDrift) base=$($d.base) cur=$($d.cur)") }
         }
         $details.Add("")
     }

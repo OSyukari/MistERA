@@ -4035,7 +4035,8 @@ int32_t field::add_chain(uint16_t step) {
 			}
 			if(phandler->current.location == LOCATION_HAND) {
 				uint32_t zone = 0xff;
-				if(!(phandler->data.type & (TYPE_FIELD | TYPE_PENDULUM)) && peffect->is_flag(EFFECT_FLAG_LIMIT_ZONE)) {
+				bool pend_cspell = peffect->is_flag(EFFECT_FLAG2_PENDULUM_CSPELL);
+				if((!(phandler->data.type & (TYPE_FIELD | TYPE_PENDULUM)) || pend_cspell) && peffect->is_flag(EFFECT_FLAG_LIMIT_ZONE)) {
 					pduel->lua->add_param(clit.triggering_player, PARAM_TYPE_INT);
 					pduel->lua->add_param(clit.evt.event_cards , PARAM_TYPE_GROUP);
 					pduel->lua->add_param(clit.evt.event_player, PARAM_TYPE_INT);
@@ -4051,7 +4052,7 @@ int32_t field::add_chain(uint16_t step) {
 				phandler->set_status(STATUS_ACT_FROM_HAND, TRUE);
 				if(phandler->data.type & TYPE_FIELD)
 					zone = 0x1U << 5;
-				move_to_field(phandler, phandler->current.controler, phandler->current.controler, LOCATION_SZONE, POS_FACEUP, FALSE, 0, (phandler->data.type & TYPE_PENDULUM) ? TRUE : FALSE, zone);
+				move_to_field(phandler, phandler->current.controler, phandler->current.controler, LOCATION_SZONE, POS_FACEUP, FALSE, 0, ((phandler->data.type & TYPE_PENDULUM) && !pend_cspell) ? TRUE : FALSE, zone);
 			} else {
 				phandler->set_status(STATUS_ACT_FROM_HAND, FALSE);
 				change_position(phandler, 0, phandler->current.controler, POS_FACEUP, 0);
@@ -4063,6 +4064,17 @@ int32_t field::add_chain(uint16_t step) {
 		auto& clit = core.new_chains.front();
 		effect* peffect = clit.triggering_effect;
 		card* phandler = peffect->get_handler();
+		if((peffect->type & EFFECT_TYPE_ACTIVATE) && peffect->is_flag(EFFECT_FLAG2_PENDULUM_CSPELL)
+			&& phandler->current.location == LOCATION_SZONE && !phandler->current.pzone) {
+			effect* ceffect = pduel->new_effect();
+			ceffect->owner = phandler;
+			ceffect->type = EFFECT_TYPE_SINGLE;
+			ceffect->code = EFFECT_CHANGE_TYPE;
+			ceffect->flag[0] = EFFECT_FLAG_CANNOT_DISABLE;
+			ceffect->reset_flag = RESET_EVENT | 0x1fc0000;
+			ceffect->value = TYPE_SPELL | TYPE_CONTINUOUS;
+			phandler->add_effect(ceffect);
+		}
 		phandler->refresh_disable_status();
 		if(peffect->type & EFFECT_TYPE_ACTIVATE) {
 			clit.set_triggering_state(phandler);

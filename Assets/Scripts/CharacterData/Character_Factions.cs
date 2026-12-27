@@ -1660,6 +1660,12 @@ public class Character_Factions
     /// priority order: one the character can and should work for, or one that is also the priority home (it keeps its
     /// work-order slot, with home semantics). Null while the priority home forbids work.
     /// </summary>
+    public Manageable GetWorkingFactionAt(int hour, int daysLookahead = 0)
+    {
+        var priorityHome = HomeFactions.Count > 0 ? HomeFactions[0] : null;
+        return WorkingFactionAt(hour, daysLookahead, priorityHome);
+    }
+
     Manageable WorkingFactionAt(int hour, int daysLookahead, Manageable priorityHome)
     {
         if (priorityHome != null && !priorityHome.AllowWorkFaction(Owner)) return null;
@@ -1751,6 +1757,58 @@ public class Character_Factions
     [JsonProperty] protected Manageable.Job_Schedule privateSchedule =  new Manageable.Job_Schedule();
     [JsonProperty] protected Manageable.Job_Schedule pastSchedule = new Manageable.Job_Schedule();
     [JsonIgnore] public bool HasSleepSchedule { get { return privateSchedule.HasWorkHoursWithCOM("com_furniture_sleep"); } }
+
+    /// <summary>Player-bookmarked recreation sessions (RecreationGroup.createdSerial), shown in the cellphone Calendar.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public List<int> bookmarkedSessionSerials = new List<int>();
+
+    public bool IsSessionBookmarked(int sessionSerial)
+    {
+        return sessionSerial > 0 && bookmarkedSessionSerials != null && bookmarkedSessionSerials.Contains(sessionSerial);
+    }
+
+    public void BookmarkSession(int sessionSerial)
+    {
+        if (sessionSerial <= 0) return;
+        if (bookmarkedSessionSerials == null) bookmarkedSessionSerials = new List<int>();
+        if (!bookmarkedSessionSerials.Contains(sessionSerial)) bookmarkedSessionSerials.Add(sessionSerial);
+    }
+
+    public void UnbookmarkSession(int sessionSerial)
+    {
+        if (bookmarkedSessionSerials == null) return;
+        bookmarkedSessionSerials.Remove(sessionSerial);
+    }
+
+    public void PruneBookmarkedSessions()
+    {
+        if (bookmarkedSessionSerials == null || bookmarkedSessionSerials.Count == 0) return;
+        var reg = scr_System_CampaignManager.current?.RecreationGroups;
+        if (reg == null) return;
+        var all = reg.All;
+        for (int i = bookmarkedSessionSerials.Count - 1; i >= 0; i--)
+        {
+            int serial = bookmarkedSessionSerials[i];
+            bool live = false;
+            for (int j = 0; j < all.Count; j++)
+            {
+                var s = all[j];
+                if (s != null && s.createdSerial == serial && !s.concluded) { live = true; break; }
+            }
+            if (!live) bookmarkedSessionSerials.RemoveAt(i);
+        }
+    }
+
+    /// <summary>UI helper: fills a 24-element mask of hours scheduled with com_furniture_sleep in privateSchedule.</summary>
+    public void FillScheduledSleepHours(bool[] mask24)
+    {
+        if (mask24 == null || mask24.Length < 24) return;
+        for (int h = 0; h < 24; h++)
+        {
+            var slot = privateSchedule.Get(h);
+            mask24[h] = slot != null && slot.comIDs != null && slot.comIDs.Contains("com_furniture_sleep");
+        }
+    }
 
     /// <summary>
     /// UI-only accessor spanning today (dayOffset 0) and tomorrow (dayOffset 1), safe for a schedule

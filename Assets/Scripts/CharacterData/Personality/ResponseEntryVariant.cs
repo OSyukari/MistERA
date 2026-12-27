@@ -435,6 +435,8 @@ public partial class ResponseEntry
             public List<string> targetTags = new List<string>();
             /// <summary>Any listed type on the supplied speaker -> listener relationship; null/empty means no filter.</summary>
             public List<string> requireRelationshipTypes = null;
+            /// <summary>When negative, requires speaker -> listener same-room presence Stress delta to be <= this value.</summary>
+            public int requirePresenceStressLTE = 0;
             public List<string> excludeTargetTags = new List<string>();
             public bool requireSelfForced = false;
             public int variantID = -1;
@@ -452,6 +454,8 @@ public partial class ResponseEntry
                 hardlock = false;
                 if (requireRelationshipTypes != null && requireRelationshipTypes.Count > 0
                     && (rel == null || !rel.HasRelationshipType(requireRelationshipTypes))) return false;
+                if (requirePresenceStressLTE < 0
+                    && (rel == null || rel.GetPresenceStressDelta() > requirePresenceStressLTE)) return false;
                 //if (scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents_validations) Debug.Log("Validating kojo req [" + (self == null ? "null" : self.FirstName) + "->" + (target == null ? "null" : target.FirstName) + $"], self[{String.Join("|", selfTags)}" + "] target[" + String.Join("|", targetTags) + "]");
 
                 List<string> tooltips = new List<string>();

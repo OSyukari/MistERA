@@ -2009,16 +2009,27 @@ public class Job_Sex_Group : Job
         // the same partner while still valid; a new partner starts the sequence over (D2) - so does being left alone
         int target = alone ? c.RefID
             : prog.target >= 0 && validTarget.Contains(prog.target) ? prog.target : Utility.GetRandomElement(validTarget);
+        bool coerced = !alone && IsCoercedStressed(c, target, rapist);
         if (target != prog.target)
         {
             prog.target = target;
-            prog.stage = NextStage(profile, -1, rapist, alone);
+            prog.stage = NextStage(profile, -1, rapist, alone, coerced);
             StartStage(profile, prog);
+        }
+        else if (prog.stage < 0 || prog.stage >= profile.stages.Count
+            || !StageApplies(profile.stages[prog.stage], rapist, alone, coerced))
+        {
+            int resumed = NextStage(profile, -1, rapist, alone, coerced);
+            if (resumed != prog.stage)
+            {
+                prog.stage = resumed;
+                StartStage(profile, prog);
+            }
         }
         if (prog.stage < 0 || prog.stage >= profile.stages.Count)
         {
-            ss += "|sex behavior: no stage applies|";
-            return actionCount > 0;
+            ss += coerced ? "|sex behavior: coerced & stressed, staying passive|" : "|sex behavior: no stage applies|";
+            return coerced || actionCount > 0;
         }
 
         var current = profile.stages[prog.stage];
@@ -2034,7 +2045,7 @@ public class Job_Sex_Group : Job
             for (int i = 0; i < profile.stages.Count; i++)
             {
                 var side = profile.stages[i];
-                if (side.alongside != current.ID || !StageApplies(side, rapist, alone)) continue;
+                if (side.alongside != current.ID || !StageApplies(side, rapist, alone, coerced)) continue;
                 if (Utility.Random.NextDouble() >= side.chance) continue;
                 if (TryAddStageAct(c, target, side, candidates, rapist, ref ss, out _, occupiedBodyTags, requests)) return true;
             }
@@ -2049,7 +2060,7 @@ public class Job_Sex_Group : Job
                 ss += $"|sex behavior [{current.ID}]: round {prog.rounds}/{prog.goal}|";
                 return true;
             }
-            int next = NextStage(profile, prog.stage, rapist, alone);
+            int next = NextStage(profile, prog.stage, rapist, alone, coerced);
             if (next < 0) return true;
             prog.stage = next;
             StartStage(profile, prog);
@@ -2071,7 +2082,7 @@ public class Job_Sex_Group : Job
             prog.stalls = 0;
             if (!lubing && !current.sustain && ++prog.rounds >= prog.goal)
             {
-                prog.stage = NextStage(profile, prog.stage, rapist, alone, prog.stage);
+                prog.stage = NextStage(profile, prog.stage, rapist, alone, coerced, prog.stage);
                 StartStage(profile, prog);
             }
             return true;
@@ -2079,24 +2090,39 @@ public class Job_Sex_Group : Job
         if (++prog.stalls >= SexStageMaxStalls)
         {
             ss += $"|sex behavior [{current.ID}]: nothing valid, skipping|";
-            prog.stage = NextStage(profile, prog.stage, rapist, alone, prog.stage);
+            prog.stage = NextStage(profile, prog.stage, rapist, alone, coerced, prog.stage);
             StartStage(profile, prog);
         }
         else ss += $"|sex behavior [{current.ID}]: nothing valid ({prog.stalls})|";
         return actionCount > 0;
     }
 
-    /// <summary> alone: only a self stage (no one else to act on), and SexBehaviorStage.solo decides </summary>
-    static bool StageApplies(SexBehaviorStage stage, bool rapist, bool alone) => (!stage.rapist.HasValue || stage.rapist.Value == rapist)
-        && (!stage.solo.HasValue || stage.solo.Value == alone) && (!alone || stage.self);
+    bool IsCoercedStressed(Character_Trainable c, int targetRef, bool rapist)
+    {
+        if (rapist || c == null) return false;
+        var stress = c.Stats?.Stress;
+        if (stress == null || stress.Severity >= 0f) return false;
+        if (isActorGettingRaped(c.RefID)) return true;
+        var rels = c.Relationships;
+        if (rels != null && rels.BehaviorInCooldown($"intimidated_pressure_{targetRef}")) return true;
+        var att = c.GetCurrentAttitude();
+        return att != null && (att.ID == "character_attitude_terrified" || att.ID == "character_attitude_afraid");
+    }
+
+    /// <summary> alone: only a self stage (no one else to act on), and SexBehaviorStage.solo / rapist / coerced decide </summary>
+    static bool StageApplies(SexBehaviorStage stage, bool rapist, bool alone, bool coerced = false) =>
+        (!stage.rapist.HasValue || stage.rapist.Value == rapist)
+        && (!stage.solo.HasValue || stage.solo.Value == alone)
+        && (!stage.coerced.HasValue || stage.coerced.Value == coerced)
+        && (!alone || stage.self);
 
     /// <summary> the next own (not alongside) stage after index that applies; none = stay at fallback </summary>
-    static int NextStage(SexBehaviorRoot profile, int index, bool rapist, bool alone, int fallback = -1)
+    static int NextStage(SexBehaviorRoot profile, int index, bool rapist, bool alone, bool coerced = false, int fallback = -1)
     {
         for (int i = index + 1; i < profile.stages.Count; i++)
         {
             var s = profile.stages[i];
-            if (!s.IsAlongside && StageApplies(s, rapist, alone)) return i;
+            if (!s.IsAlongside && StageApplies(s, rapist, alone, coerced)) return i;
         }
         return fallback;
     }

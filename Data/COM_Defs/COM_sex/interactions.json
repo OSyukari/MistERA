@@ -260,6 +260,13 @@
             "_comment_actModifiers":"Provisional, untested new D20 bonuses. Relationships belong to the act owner toward the actual partner, not the master. Parent EP gates ordinary conscious, unrestrained, non-threat actual pairs; special, forced and group contexts stay unchanged.",
             "AcceptanceCheck":{
                 "baseAcceptanceValue":22,
+                "permissionBonus":[
+                    {
+                        "permissions":["Intimacy_High"],
+                        "bonus":12,
+                        "minRate":65
+                    }
+                ],
                 "actModifiers":{
                     "enabled":true, "totalMin":0, "totalMax":12,
                     "terms":[

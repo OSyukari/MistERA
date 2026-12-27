@@ -36,28 +36,32 @@
             },
             {
                 "ID": "sex_behavior_default",
-                "_comment": "kiss, touch the chest, then the genitals, then penetrate (lubing first) and keep kissing / touching alongside",
+                "_comment": "kiss, touch the chest, then the genitals, then penetrate (lubing first) and keep kissing / touching alongside; coerced+stressed victims stay passive until stress relaxes (e.g. after climax)",
                 "stages": [
                     {
                         "ID": "kiss",
+                        "coerced": false,
                         "receiverBodyTagsAny": ["mouth"],
                         "comTagsNot": ["penetration"],
                         "minRounds": 1, "maxRounds": 2
                     },
                     {
                         "ID": "chest",
+                        "coerced": false,
                         "receiverBodyTagsAny": ["breast"],
                         "comTagsNot": ["penetration"],
                         "minRounds": 1, "maxRounds": 2
                     },
                     {
                         "ID": "genitals",
+                        "coerced": false,
                         "receiverBodyTagsAny": ["clit", "vagina", "anus", "penis", "testicle"],
                         "comTagsNot": ["penetration"],
                         "minRounds": 1, "maxRounds": 3
                     },
                     {
                         "ID": "penetration",
+                        "coerced": false,
                         "comTagsAll": ["penetration"],
                         "doerBodyTagsAny": ["penis", "vagina", "anus"],
                         "lubeFirst": true,
@@ -65,6 +69,7 @@
                     },
                     {
                         "ID": "touch_alongside",
+                        "coerced": false,
                         "alongside": "penetration",
                         "chance": 0.4,
                         "receiverBodyTagsAny": ["mouth", "breast"],

@@ -74,6 +74,23 @@
                     "debugLogging": true,
                     "variants": [
                         {
+                            "requirement": {
+                                "selfTags": [
+                                    "reluctant_assault"
+                                ]
+                            },
+                            "responses": [
+                                "OnNightAssaultSuccess_Reluctant_1",
+                                "OnNightAssaultSuccess_Reluctant_2"
+                            ],
+                            "keepLooking": true
+                        },
+                        {
+                            "requirement": {
+                                "excludeSelfTags": [
+                                    "reluctant_assault"
+                                ]
+                            },
                             "responses": [
                                 "OnNightAssaultSuccess_1"
                             ],
@@ -512,6 +529,8 @@
                 "OnWakeUp_2": "<color=#373737>($self$) $self$醒来时，发现身上的内衣已不知去向</color>",
                 "OnWakeUp_3": "<color=#373737>($self$) $self$醒来后，赫然发现肌肤上沾染着粘稠的精液</color>",
                 "OnNightAssaultSuccess_1": "尽管睡眠被打断，但$self$并没有对$target$的侵犯行为表露出任何反感……",
+                "OnNightAssaultSuccess_Reluctant_1": "尽管意识已经清醒，但身体被翻涌的情欲拖住，$self$颤抖着没能推开$target$，只能带着恐惧与抗拒被动承受……",
+                "OnNightAssaultSuccess_Reluctant_2": "醒来的瞬间$self$浑身一僵，可翻腾的快感让身体发软，只能咬紧嘴唇、在屈辱与不安中任由$target$继续……",
                 "OnNightAssaultSuccess_2": "<color=#373737>$self$在半梦半醒间，清晰地感觉到了身体传来的阵阵快感</color>",
                 "OnNightAssaultSuccess_3": "<color=#373737>注意到内衣被褪下，$self$却完全没有遮掩身体的打算，任由$target$摆布</color>",
                 "OnNightAssaultSuccess_4": "<color=#373737>$self$从睡梦中醒来，在自己身上发现了属于$target$的精液</color>",

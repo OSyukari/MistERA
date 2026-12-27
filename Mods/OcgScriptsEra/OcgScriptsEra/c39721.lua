@@ -2,7 +2,7 @@
 local s,id=GetID()
 local SET_BEE=SET_SECRET_BEE or 0x1e6a
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	--P1: Special Summon 1 Level 1 Secret Bee from hand or face-up Extra Deck in Attack Position
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))

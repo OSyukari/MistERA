@@ -61,6 +61,46 @@
                                         "com_interaction_talk_topic_Result_Fail_2",
                                         "com_interaction_talk_topic_Result_Fail_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple",
+                                            "relationship_marriage",
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "pouting",
+                                        "shy"
+                                    ],
+                                    "_comment": "受方 D20 失败（亲密关系：嗔怪/撒娇缓和）",
+                                    "responses": [
+                                        "com_interaction_talk_topic_Receiver_Fail_Intimate_1",
+                                        "com_interaction_talk_topic_Receiver_Fail_Intimate_2",
+                                        "com_interaction_talk_topic_Receiver_Fail_Intimate_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_friend",
+                                            "relationship_bff",
+                                            "relationship_housemate"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "pouting",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方 D20 失败（友好关系：无奈吐槽/提醒分寸）",
+                                    "responses": [
+                                        "com_interaction_talk_topic_Receiver_Fail_Friendly_1",
+                                        "com_interaction_talk_topic_Receiver_Fail_Friendly_2",
+                                        "com_interaction_talk_topic_Receiver_Fail_Friendly_3"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定失败",
@@ -451,7 +491,13 @@
                 "com_interaction_talk_topic_Fallback_1": "$self$聊完了这个话题，微微点了点头。",
                 "com_interaction_talk_topic_Refuse_Fallback_1": "$self$摆了摆手：“这个话题我现在不太想聊。”",
                 "com_interaction_talk_topic_Ongoing_Fallback_1": "$self$正专注地倾听并回应着这段交谈。",
-                "com_interaction_talk_topic_Join_Refused_Fallback_1": "$self$笑了笑：“那你们先聊，我就不打岔了。”"
+                "com_interaction_talk_topic_Join_Refused_Fallback_1": "$self$笑了笑：“那你们先聊，我就不打岔了。”",
+                "com_interaction_talk_topic_Receiver_Fail_Intimate_1": "$self$轻轻靠过来，无奈地笑笑：“感觉越聊越岔开了呢……算了，只要能待在你身边就好。”",
+                "com_interaction_talk_topic_Receiver_Fail_Intimate_2": "$self$吐了吐舌头：“好像没聊到点子上呀，下次再接着说这个吧。”",
+                "com_interaction_talk_topic_Receiver_Fail_Intimate_3": "$self$柔声打了个圆场：“唔，一时接不上话了呢，咱们先歇一会儿吧。”",
+                "com_interaction_talk_topic_Receiver_Fail_Friendly_1": "$self$笑了笑，摆摆手：“感觉越聊越跑偏了，算了算了，改天再聊这个吧。”",
+                "com_interaction_talk_topic_Receiver_Fail_Friendly_2": "$self$略显尴尬地耸耸肩：“哈哈，这话题好像有点接不下去了呢。”",
+                "com_interaction_talk_topic_Receiver_Fail_Friendly_3": "$self$笑着转移了话题：“行吧，看来这个点子没聊开，先跳过跳过。”"
             }
         }
     }

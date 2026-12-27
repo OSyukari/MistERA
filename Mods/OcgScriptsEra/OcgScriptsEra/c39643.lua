@@ -1,13 +1,13 @@
 --サキューベ・ヴァルモニカ / Succube Vaalmonica
 local s,id,o=GetID()
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
-	c:EnableCounterPermit(0x6a,LOCATION_PZONE)
+	Era.EnablePendulumAttribute(c)
+	c:EnableCounterPermit(0x6a,LOCATION_SZONE)
 	--P1: place Resonance Counter on LP change
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e1:SetCode(EVENT_RECOVER)
-	e1:SetRange(LOCATION_PZONE)
+	e1:SetRange(LOCATION_SZONE)
 	e1:SetCondition(s.ctcon)
 	e1:SetOperation(s.ctop)
 	c:RegisterEffect(e1)
@@ -20,7 +20,7 @@ function s.initial_effect(c)
 	e2:SetCategory(CATEGORY_SPECIAL_SUMMON)
 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
 	e2:SetCode(EVENT_PHASE+PHASE_END)
-	e2:SetRange(LOCATION_PZONE)
+	e2:SetRange(LOCATION_SZONE)
 	e2:SetCountLimit(1,id)
 	e2:SetCondition(s.spcon)
 	e2:SetTarget(s.sptg)
@@ -31,8 +31,9 @@ function s.initial_effect(c)
 	e3:SetDescription(aux.Stringid(id,1))
 	e3:SetCategory(CATEGORY_SPECIAL_SUMMON)
 	e3:SetType(EFFECT_TYPE_IGNITION)
-	e3:SetRange(LOCATION_PZONE)
+	e3:SetRange(LOCATION_SZONE)
 	e3:SetCountLimit(1)
+	e3:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	e3:SetTarget(s.seltg)
 	e3:SetOperation(s.selop)
 	c:RegisterEffect(e3)
@@ -40,8 +41,9 @@ function s.initial_effect(c)
 	local e4=Effect.CreateEffect(c)
 	e4:SetType(EFFECT_TYPE_FIELD)
 	e4:SetCode(EFFECT_ERA_AROUSED)
-	e4:SetRange(LOCATION_PZONE)
+	e4:SetRange(LOCATION_SZONE)
 	e4:SetTargetRange(LOCATION_MZONE,0)
+	e4:SetCondition(function(e) return e:GetHandler():IsFaceup() end)
 	e4:SetTarget(aux.TargetBoolFunction(Card.IsCode,23093373))
 	c:RegisterEffect(e4)
 	local e4b=e4:Clone()
@@ -73,7 +75,7 @@ s.mentioned_counter={
 	[0x6a]=true,
 }
 function s.ctcon(e,tp,eg,ep,ev,re,r,rp)
-	return ep==tp and ev>0
+	return e:GetHandler():IsFaceup() and ep==tp and ev>0
 end
 function s.ctop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
@@ -83,7 +85,7 @@ function s.ctop(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 function s.spcon(e,tp,eg,ep,ev,re,r,rp)
-	return e:GetHandler():GetCounter(0x6a)>=3
+	return e:GetHandler():IsFaceup() and e:GetHandler():GetCounter(0x6a)>=3
 end
 function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()

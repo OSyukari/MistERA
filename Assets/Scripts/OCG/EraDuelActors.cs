@@ -8,17 +8,23 @@ namespace MistEra.Duels
         // of its identity. Characters never claim cards.
         private static System.Collections.Generic.Dictionary<int, string> dedicated;
         private static System.Collections.Generic.Dictionary<string, int[]> characterCards;
+        private static System.Collections.Generic.Dictionary<string, int> primaryMonsters;
 
         // Second pass once every card is serialized: which character maps to which cards.
         public static void Configure(System.Collections.Generic.IReadOnlyList<CardsDB.CardInfo> cards)
         {
             var byIdentity = new System.Collections.Generic.Dictionary<int, string>();
             var declared = new System.Collections.Generic.Dictionary<int, string>();
+            var monsters = new System.Collections.Generic.Dictionary<string, int>(System.StringComparer.Ordinal);
             foreach (var card in cards)
             {
                 if (string.IsNullOrEmpty(card.eraCharacter)) continue;
                 int assigned = card.AssignedEraId();
                 if (assigned > 0) declared[assigned] = card.eraCharacter;
+                // Alternate forms share the character, but only the original has its ERA number.
+                if (assigned > 0 && assigned == card.eraocgId && card.id != DeckCatalog.PlayerCardId &&
+                    card.type?.EndsWith("Monster", System.StringComparison.Ordinal) == true)
+                    monsters.TryAdd(card.eraCharacter, card.id);
                 int identity = Identity(card);
                 if (byIdentity.TryGetValue(identity, out var other))
                 {
@@ -46,6 +52,7 @@ namespace MistEra.Duels
                 }
             }
             dedicated = byIdentity;
+            primaryMonsters = monsters;
             characterCards = new System.Collections.Generic.Dictionary<string, int[]>(System.StringComparer.Ordinal);
             var lists = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<int>>(System.StringComparer.Ordinal);
             void Register(int identity, int cardId)
@@ -76,6 +83,10 @@ namespace MistEra.Duels
 
         public static int[] CardsOf(string baseID) =>
             characterCards != null && characterCards.TryGetValue(baseID, out var ids) ? ids : System.Array.Empty<int>();
+
+        internal static int PrimaryMonster(string baseID) =>
+            !string.IsNullOrEmpty(baseID) && primaryMonsters != null && primaryMonsters.TryGetValue(baseID, out int code)
+                ? code : 0;
 
         // Character baseID standing for an identity, else null.
         public static string Character(int identity) => Dedicated(identity);

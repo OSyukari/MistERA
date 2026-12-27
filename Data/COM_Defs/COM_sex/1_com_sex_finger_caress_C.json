@@ -48,6 +48,15 @@
                 "_comment_actModifiers": "Provisional, untested new D20 bonuses. Relationships belong to the act owner toward the actual partner, not the master. Parent EP gates ordinary conscious, unrestrained, non-threat actual pairs; special, forced and group contexts stay unchanged. clone_noSex descendants inherit through the existing cloning pipeline; GenerateCOM flags are unchanged.",
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 21,
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_High"
+                            ],
+                            "bonus": 2,
+                            "minRate": 65
+                        }
+                    ],
                     "SkillBonus_Receiver": [
                         "skill_sensitivity_C"
                     ],

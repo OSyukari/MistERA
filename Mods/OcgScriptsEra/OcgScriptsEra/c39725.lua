@@ -3,7 +3,7 @@ local s,id=GetID()
 local SET_HONEY=SET_SECRET_HONEY or 0xe6a
 local SET_BEE=SET_SECRET_BEE or 0x1e6a
 function s.initial_effect(c)
-	aux.EnablePendulumAttribute(c)
+	Era.EnablePendulumAttribute(c)
 	c:SetUniqueOnField(1,0,id,LOCATION_MZONE)
 	--P1: Add 1 "Secret Honey" card from Deck to hand
 	local e1=Effect.CreateEffect(c)
