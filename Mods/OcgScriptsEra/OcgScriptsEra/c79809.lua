@@ -50,10 +50,6 @@ function s.op1(e,tp,eg,ep,ev,re,r,rp)
 	local oppLoc=anyFemale and LOCATION_DECK or 0
 	local g=Duel.GetMatchingGroup(s.plfilter,tp,LOCATION_DECK,oppLoc,nil,anyFemale)
 	if #g==0 then return end
-	if anyFemale then
-		local og=g:Filter(Card.IsControler,nil,1-tp)
-		if #og>0 then Duel.ConfirmCards(tp,og) end
-	end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
 	local tc=g:Select(tp,1,1,nil):GetFirst()
 	if anyFemale then Duel.ShuffleDeck(1-tp) end

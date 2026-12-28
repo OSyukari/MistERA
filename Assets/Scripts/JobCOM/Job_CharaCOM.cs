@@ -272,14 +272,46 @@ public class Job_CharaCOM : Job
     public override string GetJobDescription(int charaRef)
     {
         List<string> names = new List<string>();
-        foreach (var i in GetLastInteractedActorRefs(charaRef)) names.Add(scr_System_CampaignManager.current.FindInstanceByID(i).FirstName);
+        foreach (var i in GetLastInteractedActorRefs(charaRef))
+        {
+            var c = scr_System_CampaignManager.current.FindInstanceByID(i);
+            if (c != null) names.Add(c.FirstName);
+        }
+        if (names.Count == 0 && packages_completed.Count > 0)
+        {
+            for (int pIdx = packages_completed.Count - 1; pIdx >= 0; pIdx--)
+            {
+                var pkg = packages_completed[pIdx];
+                if (pkg == null || !pkg.actorRefs.Contains(charaRef)) continue;
+                for (int aIdx = 0; aIdx < pkg.actorRefs.Count; aIdx++)
+                {
+                    int otherRef = pkg.actorRefs[aIdx];
+                    if (otherRef == charaRef) continue;
+                    var c = scr_System_CampaignManager.current.FindInstanceByID(otherRef);
+                    if (c != null && !names.Contains(c.FirstName)) names.Add(c.FirstName);
+                }
+                if (names.Count > 0) break;
+            }
+        }
 
         List<ActionPackage> ps = packages_previous.FindAll(x => x.actorRefs.Contains(charaRef));
-        //if (p == null) p = packages_previous.Find(x => x.actorRefs.Contains(charaRef));
+        if (ps.Count == 0 && packages_completed.Count > 0)
+            ps = packages_completed.FindAll(x => x.actorRefs.Contains(charaRef));
+
+        if (names.Count == 0)
+        {
+            for (int pIdx = ps.Count - 1; pIdx >= 0; pIdx--)
+            {
+                if (ps[pIdx] != null && !string.IsNullOrEmpty(ps[pIdx].DisplayName))
+                    return ps[pIdx].DisplayName;
+            }
+            return "";
+        }
+
         List<string> tags = new List<string>();
-        foreach(var p in ps) tags.AddRange(p.ComTags);
+        foreach (var p in ps) tags.AddRange(p.ComTags);
         Utility.DistinctInPlace(tags);
-        if (tags.Contains("unsafe")) return LocalizeDictionary.QueryThenParse("chara_currentjob_charaCOM_unsafe").Replace("$target$", String.Join(",",names));
+        if (tags.Contains("unsafe")) return LocalizeDictionary.QueryThenParse("chara_currentjob_charaCOM_unsafe").Replace("$target$", String.Join(",", names));
         else if (tags.Contains("safe")) return LocalizeDictionary.QueryThenParse("chara_currentjob_charaCOM_touch").Replace("$target$", String.Join(",", names));
         else return LocalizeDictionary.QueryThenParse("chara_currentjob_charaCOM").Replace("$target$", String.Join(",", names));
     }

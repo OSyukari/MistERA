@@ -749,6 +749,7 @@ public class TA_Renderer
             case "templateMisplaced":
             case "templateLeafNoFallback":
             case "templateRequiredLeaf":
+            case "templateAxisNotApplicable":
             case "templateBranchField":
                 var tc = (string)f["comment"] ?? "";
                 // a misplaced branch: where it goes (an existing key / a key still to create) or nowhere (never fetched)
@@ -841,6 +842,7 @@ public class TA_Renderer
             case "templateMisplaced":
             case "templateLeafNoFallback":
             case "templateRequiredLeaf":
+            case "templateAxisNotApplicable":
             case "templateBranchField": return "template";
         }
         return "other";

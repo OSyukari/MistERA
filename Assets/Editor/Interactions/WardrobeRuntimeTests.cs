@@ -258,7 +258,37 @@ public static class WardrobeRuntimeTests
             var newDraft = wardrobe.BeginEdit(wardrobe.NewPoolKey(), out _);
             Require(!newDraft.overrideSkin && newDraft.overrideInner && newDraft.overrideOuter, "New draft should default overrideSkin=false.");
 
-            Debug.Log("Wardrobe selection, temporary-home ownership, inventory, save/load, dress code, intendedFor and conditionalOutfit checks passed.");
+            // PT-42 regression: cold #sleep filtered-fallback re-entering BuildRedressCandidates must not wipe worn refs.
+            c.Body.ReEstablishParent(c);
+            c.Appearance = Humanoid_GenderAppearance.Female;
+            var dayShirt = new Item_Instance("clothing_jp_rash_guard", "");
+            dayShirt.RegisterItem(900096);
+            var sleepBra = new Item_Instance("clothing_skin_bra", "");
+            sleepBra.RegisterItem(900097);
+            var sleepPanty = new Item_Instance("clothing_skin_panty", "");
+            sleepPanty.RegisterItem(900098);
+            c.Inventory.Contents.Add(dayShirt);
+            c.Inventory.Contents.Add(sleepBra);
+            c.Inventory.Contents.Add(sleepPanty);
+            Set(wardrobe, "activeKey", OutfitUtility.Key_Sleep);
+            Set(wardrobe, "activePlayerEdited", (bool?)false);
+            Set(wardrobe, "activeOverrideLayers", new List<BodyEquipLayer> { BodyEquipLayer.Outer, BodyEquipLayer.Inner, BodyEquipLayer.Skin });
+            Set(wardrobe, "activePieces", new Dictionary<int, OutfitPiece>
+            {
+                [-2] = new OutfitPiece("clothing_skin_bra"),
+                [-3] = new OutfitPiece("clothing_skin_panty")
+            });
+            ((Dictionary<string, int>)typeof(BodyPart_Instance).GetField("contentsIndex", Fields).GetValue(torso))["Skin||Torso"] = -2;
+            ((Dictionary<string, int>)typeof(BodyPart_Instance).GetField("contentsIndex", Fields).GetValue(lower))["Skin||Lower"] = -3;
+            c.Body.ClearEquipCaches();
+            wardrobe.InvalidateRandomCache();
+            c.ClearRedressCache();
+            var sleepCandidates = c.GetRedressCandidates(BodyEquipLayer.None);
+            Require(sleepCandidates.Count == 0,
+                $"Cold #sleep fallback re-entrancy polluted GetRedressCandidates with {sleepCandidates.Count} item(s).");
+            Require(!c.canRedress, "Character wearing intact #sleep outfit must not report canRedress.");
+
+            Debug.Log("Wardrobe selection, temporary-home ownership, inventory, save/load, dress code, intendedFor, conditionalOutfit and sleep-redress checks passed.");
         }
         finally { UnityEngine.Object.DestroyImmediate(c); }
     }

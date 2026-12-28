@@ -2445,8 +2445,9 @@ public static partial class RecreationUtility
             if (c != null && (pending == null || !pending.Contains(c))) names.Add(c.FullName);
         }
         if (names.Count > 0) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_alsoInvited").Replace("$names$", string.Join(sep, names)));
-        string roleName = LocalizeDictionary.QueryThenParse("recreation_role_" + m.roleID, "");
-        if (!string.IsNullOrEmpty(roleName)) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_role").Replace("$role$", roleName));
+        string roleKey = "recreation_role_" + m.roleID;
+        string roleName = LocalizeDictionary.QueryThenParse(roleKey, "");
+        if (!string.IsNullOrEmpty(roleName) && roleName != roleKey) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_role").Replace("$role$", roleName));
         // someone already covers the role: accepting takes it over from them, refusing leaves it to them - nothing is called off
         if (replacedNames.Count > 0)
             lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_replaces").Replace("$names$", string.Join(sep, replacedNames)));

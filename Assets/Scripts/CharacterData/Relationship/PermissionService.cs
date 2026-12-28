@@ -361,7 +361,8 @@ public static class PermissionService
                 .Replace("$tags$", EventUtility.DescribeRelationshipTags(query.MissingRelationshipTags)));
         if (granter?.Stats == null || !granter.canAct) lines.Add(LocalizeDictionary.QueryThenParse("ui_permission_requestUnavailable"));
         var rel = IsLivePair(granter, holder) ? granter.Relationships.ReadPermissionRelationship(holder) : null;
-        lines.Add(LocalizeDictionary.QueryThenParse(AcceptsRequest(granter, holder, query)
+        bool accepted = AcceptsRequest(granter, holder, query) || AcceptsCoercedRequest(granter, holder, query);
+        lines.Add(LocalizeDictionary.QueryThenParse(accepted
             ? "ui_permission_requestPass" : "ui_permission_requestFail"));
         lines.Add(query.Definition.RequestRequirementsTooltip(rel));
         lines.Add(LocalizeDictionary.QueryThenParse("ui_permission_requestLifetime")

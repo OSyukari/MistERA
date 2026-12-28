@@ -855,7 +855,7 @@ public abstract partial class scr_Menu_DuelCanvas
         switch (item.Position)
         {
             case Facing.Any: return Facing.FaceUp;
-            case Facing.FaceUp: return link || card?.type == "Token" ? Facing.Attack : Facing.FaceDown;
+            case Facing.FaceUp: return link || (card?.type == "Token" && !DuelFaceLabels.IsEraToken(card)) ? Facing.Attack : Facing.FaceDown;
             case Facing.FaceDown: return monster ? Facing.Attack : Facing.Any;
             case Facing.Attack: return monster && !link ? Facing.Defense : Facing.Any;
             default: return Facing.Any;

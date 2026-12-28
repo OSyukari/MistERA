@@ -12,19 +12,27 @@ namespace MistEraAutomation
     {
         static readonly JArray history = new JArray();
         static readonly Dictionary<int, string> previous = new Dictionary<int, string>();
+        static readonly Dictionary<int, HashSet<string>> questionOptions = new Dictionary<int, HashSet<string>>();
+        static readonly Dictionary<string, int> avgEmitted = new Dictionary<string, int>();
+        static int avgGraceUntilFrame = -1;
         static readonly List<JObject> pending = new List<JObject>();
         static readonly List<TMP_Text> labels = new List<TMP_Text>();
         static scr_panel_logs panel;
         static RectTransform lastRoot;
+        static RectTransform lastNonNullRoot;
         static int frame;
 
         public static void Start()
         {
             history.Clear();
             previous.Clear();
+            questionOptions.Clear();
+            avgEmitted.Clear();
+            avgGraceUntilFrame = -1;
             pending.Clear();
             panel = null;
             lastRoot = null;
+            lastNonNullRoot = null;
             TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(Changed);
             TMPro_EventManager.TEXT_CHANGED_EVENT.Add(Changed);
             Canvas.willRenderCanvases -= CheckMode;
@@ -46,11 +54,25 @@ namespace MistEraAutomation
             return null;
         }
 
+        static void SyncMode(RectTransform root)
+        {
+            if (!panel || !root || lastNonNullRoot == root) return;
+            if (lastNonNullRoot == panel.rect_AVG && root == panel.rect_ERA && avgEmitted.Count > 0)
+                avgGraceUntilFrame = Time.frameCount + 5;
+            else if (root == panel.rect_AVG)
+            {
+                avgEmitted.Clear();
+                avgGraceUntilFrame = -1;
+            }
+            lastNonNullRoot = root;
+        }
+
         static void Observe(TMP_Text label)
         {
             var root = ActiveRoot();
             if (!root || !label.transform.IsChildOf(root) || label.transform == root ||
                 !label.textInfo?.textComponent || label.color.a <= 0) return;
+            SyncMode(root);
             int id = label.GetInstanceID();
             string text = label.GetParsedText();
             if (previous.TryGetValue(id, out var last) && last == text) return;
@@ -59,10 +81,41 @@ namespace MistEraAutomation
             var block = label.transform;
             while (block.parent != root) block = block.parent;
             string type = "line";
+            int questionId = 0;
             if (block.TryGetComponent<scr_menu_question>(out var question))
+            {
                 type = question.Text && label.transform.IsChildOf(question.Text.transform) ? "question" : "option";
+                questionId = question.GetInstanceID();
+            }
             else if (block.TryGetComponent<scr_menu_inputField>(out _))
                 type = "input";
+
+            if (type == "option" && questionId != 0)
+            {
+                if (!questionOptions.TryGetValue(questionId, out var seenOptions))
+                    questionOptions[questionId] = seenOptions = new HashSet<string>();
+                if (!seenOptions.Add(text)) return;
+            }
+
+            string mode = root == panel.rect_ERA ? "ERA" : "AVG";
+            string avgKey = type + "\0" + text;
+            if (mode == "AVG")
+            {
+                avgEmitted[avgKey] = avgEmitted.TryGetValue(avgKey, out var n) ? n + 1 : 1;
+            }
+            else if (avgEmitted.Count > 0)
+            {
+                if (Time.frameCount > avgGraceUntilFrame)
+                {
+                    avgEmitted.Clear();
+                }
+                else if (avgEmitted.TryGetValue(avgKey, out var remaining) && remaining > 0)
+                {
+                    if (remaining == 1) avgEmitted.Remove(avgKey);
+                    else avgEmitted[avgKey] = remaining - 1;
+                    return;
+                }
+            }
 
             // TMP callbacks can arrive out of order within a canvas rebuild. Preserve the
             // block's hierarchy position while it exists, even if AVG clears it before Read.
@@ -71,7 +124,7 @@ namespace MistEraAutomation
             var clock = scr_System_Time.current;
             pending.Add(new JObject {
                 ["id"] = id, ["frame"] = frame, ["type"] = type,
-                ["mode"] = root == panel.rect_ERA ? "ERA" : "AVG",
+                ["mode"] = mode,
                 ["block"] = block.GetSiblingIndex(), ["child"] = label.transform.GetSiblingIndex(),
                 ["time"] = clock ? clock.getCurrentTime().ToString("O") : null,
                 ["text"] = text, ["raw"] = label.text
@@ -84,6 +137,7 @@ namespace MistEraAutomation
         {
             var root = ActiveRoot();
             if (lastRoot == root) return;
+            SyncMode(root);
             lastRoot = root;
             Sample();
         }
@@ -113,6 +167,7 @@ namespace MistEraAutomation
         public static JArray Read()
         {
             if (!panel) panel = UnityEngine.Object.FindFirstObjectByType<scr_panel_logs>();
+            CheckMode();
             Sample();
             Flush();
             return (JArray)history.DeepClone();

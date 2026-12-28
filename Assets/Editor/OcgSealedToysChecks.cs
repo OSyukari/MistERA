@@ -674,6 +674,16 @@ public static class OcgSugarRushChecks
             host.Advance();
             Assert.AreEqual(OcgPromptKind.IdleCommand, host.Prompt.Kind);
             Assert.IsEmpty(host.DuelistSnapshot(1 - first).Counters);
+            var committed = new List<(string key, int seat)>();
+            host.StageNotified += (key, seat, args) =>
+            {
+                if (key == "duel:79680:sugar_drug")
+                    CollectionAssert.AreEqual(new[] { 79680, 1, 0 }, args);
+                else if (key == "player_counter")
+                    CollectionAssert.AreEqual(new[] { 1, 0x1e08 }, args);
+                else return;
+                committed.Add((key, seat));
+            };
             int index = host.Prompt.Activatable.FindIndex(a => a.Card.Code == 79680);
             Assert.GreaterOrEqual(index, 0);
             host.Reply(host.Prompt.Activate(index));
@@ -701,6 +711,7 @@ public static class OcgSugarRushChecks
                 Assert.AreEqual(log, duel.Log.Count);
             }
             Inspect(host);
+            CollectionAssert.AreEqual(new[] { ("duel:79680:sugar_drug", first), ("player_counter", 1 - first) }, committed);
             using var restored = OcgDuelHost.Restore(host.CreateSave());
             Assert.IsFalse(restored.RestoreFailed, restored.Error);
             Inspect(restored);
@@ -734,6 +745,25 @@ Duel.SkipPhase(0,PHASE_BATTLE,RESET_PHASE+PHASE_END,1)");
         var p = OcgSealedToysChecks.Play("h(79685) Era.Sugar.change(1,4)",79685);
         Assert.AreEqual(10000,p[1].LP);
         OcgSealedToysChecks.Play("h(79685) Era.Sugar.change(1,44)",79685,win:0x40);
+    }
+
+    [Test] public static void RevivedFriendRetainsDefenseAndDestructionReplacement()
+    {
+        const string setup = @"h(79681) m(39607,0,1) Era.Sugar.change(1,2)
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_CHAIN_END)
+e:SetOperation(function(e)
+  e:Reset()
+  local t=Duel.GetMatchingGroup(Era.Sugar.friend,0,LOCATION_MZONE,0,nil):GetFirst()
+  assert(Duel.SendtoGrave(t,REASON_EFFECT)==1 and t:IsLocation(LOCATION_GRAVE))
+  assert(Duel.SpecialSummon(t,0,0,0,false,false,POS_FACEUP_DEFENSE)==1)
+  assert(t:GetDefense()==600)
+  Duel.Destroy(t,REASON_EFFECT)
+end)
+Duel.RegisterEffect(e,0)";
+        var p = OcgSealedToysChecks.Play(setup,79681,monster:true,verify:"assert(Era.Sugar.player(1)==1)");
+        Assert.AreEqual(2,p[0].MZone.Count(c=>c?.Code==179680 && c.Defense==300));
     }
 
     [Test] public static void FriendReplacesDestruction()
@@ -778,6 +808,7 @@ Duel.RegisterEffect(e,0)";
     [Test] public static void PlayerBranch79680()
     {
         var p = OcgSealedToysChecks.Play("h(79680) d(79685) d(79685) d(79685) g(79680) st(79684,5,1)",79680,
+            notice:"duel:79680:sugar_drug", intensity:1,
             verify:"assert(Era.Sugar.player(1)==1)");
         Assert.AreEqual(8100,p[1].LP);
     }
@@ -785,6 +816,7 @@ Duel.RegisterEffect(e,0)";
     [Test] public static void PlayerBranch79681()
     {
         var p = OcgSealedToysChecks.Play("h(79681) d(79685) d(79685) d(79685) g(79680) st(79684,5,1)",79681,
+            notice:"duel:79681:sugar_drug", intensity:1,
             verify:"assert(Era.Sugar.player(1)==1)");
         Assert.AreEqual(8100,p[1].LP);
     }
@@ -792,6 +824,7 @@ Duel.RegisterEffect(e,0)";
     [Test] public static void PlayerBranch79682()
     {
         var p = OcgSealedToysChecks.Play("h(79682) d(79685) d(79685) d(79685) g(79680) st(79684,5,1)",79682,
+            notice:"duel:79682:sugar_drug", intensity:1,
             verify:"assert(Era.Sugar.player(1)==1)");
         Assert.AreEqual(8100,p[1].LP);
     }
@@ -799,6 +832,7 @@ Duel.RegisterEffect(e,0)";
     [Test] public static void PlayerBranch99680()
     {
         var p = OcgSealedToysChecks.Play("Debug.AddCard(99680,0,0,LOCATION_SZONE,0,POS_FACEDOWN) d(79685) d(79685) d(79685) g(79680) st(79684,5,1)",99680,
+            notice:"duel:99680:sugar_drug", intensity:1,
             verify:"assert(Era.Sugar.player(1)==1)");
         Assert.AreEqual(8100,p[1].LP);
     }
@@ -806,6 +840,7 @@ Duel.RegisterEffect(e,0)";
     [Test] public static void PlayerBranch99681()
     {
         var p = OcgSealedToysChecks.Play("Debug.AddCard(99681,0,0,LOCATION_SZONE,0,POS_FACEDOWN) d(79685) d(79685) d(79685) g(79680) st(79684,5,1)",99681,
+            notice:"duel:99681:sugar_drug", intensity:1,
             verify:"assert(Era.Sugar.player(1)==1)");
         Assert.AreEqual(8100,p[1].LP);
     }
@@ -813,8 +848,16 @@ Duel.RegisterEffect(e,0)";
     [Test] public static void PlayerBranch99682()
     {
         var p = OcgSealedToysChecks.Play("Debug.AddCard(99682,0,0,LOCATION_SZONE,0,POS_FACEDOWN) d(79685) d(79685) d(79685) g(79680) st(79684,5,1)",99682,
+            notice:"duel:99682:sugar_drug", intensity:1,
             verify:"assert(Era.Sugar.player(1)==1)");
         Assert.AreEqual(8100,p[1].LP);
+    }
+
+    [Test] public static void ChocolateReportsNewDuelistTotalWhenAlreadyMarked()
+    {
+        var p = OcgSealedToysChecks.Play("h(79680) Era.Sugar.change(1,2)", 79680,
+            notice: "duel:79680:sugar_drug", intensity: 3, verify: "assert(Era.Sugar.player(1)==3)");
+        Assert.AreEqual(8300, p[1].LP);
     }
 
     [Test] public static void ChefAddsCounterInResponse()
@@ -945,6 +988,7 @@ Debug.AddCard(59680,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
 Debug.AddCard(79680,0,0,LOCATION_HAND,0,POS_FACEUP)
 Debug.ReloadFieldEnd()";
         var notices = new List<(int player, int delta, int counter)>();
+        var order = new List<string>();
         var vals = new List<int>();
         var errors = new List<string>();
         void Capture(IntPtr handle, string text) => errors.Add(text);
@@ -969,6 +1013,8 @@ Debug.ReloadFieldEnd()";
                     if (duel.Buffer[i] == OcgMsg.StageNotify)
                     {
                         string key = OcgStage.ReadNotify(duel.Buffer, i, out int who, vals);
+                        if (key == "player_counter" || key.EndsWith(":sugar_drug", StringComparison.Ordinal))
+                            order.Add(key);
                         if (key == "player_counter" && vals.Count >= 2)
                             notices.Add((who, vals[0], vals[1]));
                     }
@@ -991,6 +1037,8 @@ Debug.ReloadFieldEnd()";
                 }
             }
             Assert.IsTrue(finished, "Duel did not return to IdleCommand");
+            CollectionAssert.AreEqual(new[] { "duel:79680:sugar_drug", "player_counter", "player_counter" }, order,
+                "Only Chocolate triggers the event. Chef adds a second counter after resolution.");
             Assert.AreEqual(2, notices.Count, "Expected player_counter notice for both 79680 and 59680");
             foreach (var notice in notices)
             {
@@ -1013,7 +1061,8 @@ Debug.ReloadFieldEnd()";
         out Dictionary<string, string> loc,
         out bool started,
         out int completed,
-        out float aphrodisiacSeverity)
+        out float aphrodisiacSeverity,
+        bool throughSession = false)
     {
         string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
         string dir = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
@@ -1101,6 +1150,42 @@ Debug.ReloadFieldEnd()";
                 ["duelCounters"] = new List<string> { "3" }
             };
             cache.SetValue(null, extraNames);
+            if (throughSession)
+            {
+                var board = JObject.Parse(File.ReadAllText(Path.Combine(root, "Data", "Dictionary_UI", "dictionary_DuelBoard.json")));
+                extraNames["duel_Board_happy_gain"] = (string)board["Dictionary"]["Entries"][language]["duel_Board_happy_gain"];
+                var roster = new MistEra.Duels.EraDuelRoster();
+                roster.Configure(Array.Empty<CardsDB.CardInfo>());
+                roster.BindDuelist(0, 1);
+                roster.BindDuelist(1, 2);
+                typeof(MistEra.Duels.EraDuelRoster).GetField("practiceCopies", SugarInstanceFields)
+                    .SetValue(roster, new Dictionary<int, int> { [1] = 1, [2] = 2 });
+                uint[] deck = { 79680, 89631139, 89631139, 89631139, 89631139 };
+                using var duel = new OcgDuelHost(79680, new[] { deck, deck }, new[] { Array.Empty<uint>(), Array.Empty<uint>() }, 0, false, false);
+                var session = new DuelSession { duelRoster = roster, ocgHost = duel };
+                var notify = typeof(DuelSession).GetMethod("OnOcgStageNotified", SugarInstanceFields);
+                var busy = typeof(DuelSession).GetField("runningOcgEvent", SugarInstanceFields);
+                var cm = scr_System_CampaignManager.current;
+                int before = cm.Logs.Count;
+                busy.SetValue(session, true);
+                notify.Invoke(session, new object[] { "duel:79680:sugar_drug", 0, new[] { 79680, 1, 0 } });
+                notify.Invoke(session, new object[] { "player_counter", 1, new[] { 1, 0x1e08 } });
+                notify.Invoke(session, new object[] { "player_counter", 1, new[] { -1, 0x1e08 } });
+                Assert.AreEqual(before, cm.Logs.Count);
+                busy.SetValue(session, false);
+                typeof(DuelSession).GetMethod("PumpOcgEvents", SugarInstanceFields).Invoke(session, null);
+                Assert.IsFalse(session.OcgEventsPending);
+                var callbacks = (List<Action>)typeof(scr_UpdateHandler).GetField("eventCallbacks", SugarInstanceFields)
+                    .GetValue(scr_UpdateHandler.current);
+                foreach (var callback in callbacks) callback();
+                Assert.AreEqual(ViewMode.View_Logs, cm.CurrentViewMode);
+                Assert.IsNull(owner.Stats.FindStatusByExactID("chara_status_aphrodisiac"));
+                session.ocgHost = null;
+                aphrodisiacSeverity = target.Stats.FindStatusByExactID("chara_status_aphrodisiac")?.Severity ?? 0f;
+                started = aphrodisiacSeverity > 0;
+                completed = 0;
+                return cm.Logs.Skip(before).OfType<Message_Text>().SelectMany(m => m.Messages).SelectMany(m => m.Iterate()).ToList();
+            }
             var lines = new List<string>();
             int done = 0;
             started = EraDuelEvents.TryStartTrigger(actors[0], scopes, values, () => done++, lines.Add);
@@ -1121,6 +1206,21 @@ Debug.ReloadFieldEnd()";
             foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
             UnityEngine.Object.DestroyImmediate(host);
         }
+    }
+
+    [TestCase("zh-cn", true, "Ecclesia获得了1个快乐指示物。")]
+    [TestCase("en-us", true, "Ecclesia gained 1 Happy Counter.")]
+    [TestCase("en-us", false, "Ecclesia gained 1 Happy Counter.")]
+    public static void DuelistGainFollowsEligibleCue(string language, bool defined, string gain)
+    {
+        OcgSealedToysChecks.Init();
+        var lines = DispatchSugarRushEvent(79680, "sugar_drug", language, defined,
+            out var loc, out _, out _, out float severity, throughSession: true);
+        Assert.AreEqual(defined ? 100f : 0f, severity);
+        string cue = loc["ed_79680_sugar_drug_L146"].Replace("$receiver.firstname$", "Ecclesia");
+        Assert.AreEqual(defined ? 1 : 0, lines.Count(line => line.Contains(cue)), string.Join("\n", lines));
+        Assert.AreEqual(1, lines.Count(line => line == gain));
+        Assert.AreEqual(gain, lines.Last());
     }
 
     [TestCase(79680, 146, "zh-cn")]

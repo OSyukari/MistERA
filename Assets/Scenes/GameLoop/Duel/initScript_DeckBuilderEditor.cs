@@ -31,6 +31,10 @@ public sealed class initScript_DeckBuilderEditor : MonoBehaviour
     public scr_SelectableText clearSearchButton;
     public scr_inputFieldLink searchBarInput;
     public scr_SelectableText clearQueryButton;
+    public RectTransform inventoryRow;
+    public scr_SelectableText ownershipFilterButton;
+    public scr_SelectableText workshopButton;
+    public scr_SelectableText craftMissingButton;
     public RectTransform catalogPane;
     public RectTransform catalogContent;
     public RectTransform customCatalog;

@@ -39,7 +39,6 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	g:Merge(g1)
 	g:Merge(g2)
 	if #g==0 then return end
-	if #g2>0 then Duel.ConfirmCards(tp,Duel.GetFieldGroup(tp,0,LOCATION_DECK)) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
 	local tc=g:Select(tp,1,1,nil):GetFirst()
 	if tc and Duel.SendtoHand(tc,tp,REASON_EFFECT)>0 then

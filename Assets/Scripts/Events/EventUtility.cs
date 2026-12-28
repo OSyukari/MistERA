@@ -1281,6 +1281,8 @@ public static class EventUtility
                 if (r.parameters.Count < 2) return false;
                 I_IsJobGiver active = c.FactionManager.CurrentActiveParty != null ? (I_IsJobGiver)c.FactionManager.CurrentActiveParty : c.FactionManager.CurrentlyActiveFaction;
                 return active != null && active.FactionOwnerRoot != null && active.FactionOwnerRoot.ID == r.parameters[1];
+            case "canSellCardPacks":
+                return scr_System_CampaignManager.current.CanBrowseCardPacks(c);
             case "canRetailTrade":
             {
                 // canRetailTrade -- c is working for (not in a party) a non-player faction that has salesInventory stock, under a
@@ -2583,7 +2585,8 @@ public static class EventUtility
                         .Replace("$granter$", missing.Granter.FirstName)
                         .Replace("$holder$", missing.Holder.FirstName));
                     lines.Add(PermissionService.RequestTooltip(missing.Granter, missing.Holder, missing.Query));
-                    if (PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query)) continue;
+                    if (PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query)
+                        || PermissionService.AcceptsCoercedRequest(missing.Granter, missing.Holder, missing.Query)) continue;
                     allGranted = false;
                     continue;
                 }
@@ -2651,7 +2654,8 @@ public static class EventUtility
             {
                 if (missing == null || missing.Unaware || missing.Definition == null) continue;
                 anyMissing = true;
-                if (!PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query)) allAccepted = false;
+                if (!PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query)
+                    && !PermissionService.AcceptsCoercedRequest(missing.Granter, missing.Holder, missing.Query)) allAccepted = false;
             }
         }
         if (anyMissing && allAccepted)
@@ -2872,7 +2876,8 @@ public static class EventUtility
                 {
                     if (missing == null || missing.Unaware || missing.Definition == null) continue;
                     anyMissing = true;
-                    if (!PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query)) allAccepted = false;
+                    if (!PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query)
+                    && !PermissionService.AcceptsCoercedRequest(missing.Granter, missing.Holder, missing.Query)) allAccepted = false;
                 }
             }
             if (anyMissing && allAccepted)
@@ -4195,26 +4200,33 @@ public static class EventUtility
                     List<string> texts = new List<string>();
                     // debug text only built while DLog_Events_Execute is on (null-conditional Add skips its argument)
                     List<string> texts_debug = debug ? new List<string>() : null;
-                    foreach(var i in requestlist)
+                    owner.usedKojoKeys ??= new HashSet<string>();
+                    var prevExclude = ResponseEntry.Variant.ActiveExcludeResponseKeys;
+                    ResponseEntry.Variant.ActiveExcludeResponseKeys = owner.usedKojoKeys;
+                    try
                     {
-                        var randtarget = Utility.GetRandomElement(targetlist);
-                        var rel = i.Relationships.FindRelationshipWith(randtarget);
-                        if (rel != null)
+                        foreach (var i in requestlist)
                         {
-                            texts_debug?.Add($"fetching kojo self {rel.Owner.FirstName} targe {rel.Target.FirstName} ID {exec.arguments[2]}");
+                            var randtarget = Utility.GetRandomElement(targetlist);
+                            var rel = i.Relationships.FindRelationshipWith(randtarget);
+                            if (rel != null)
+                            {
+                                texts_debug?.Add($"fetching kojo self {rel.Owner.FirstName} targe {rel.Target.FirstName} ID {exec.arguments[2]}");
+                            }
+                            var kol = new KojoCollector(i, ResolveKojoFetchID(i, randtarget, exec.arguments[2]));
+                            kol.LoadRel(rel);
+                            kol = i.Relationships.GetKOJOMessage_Suffix(kol, null);
+                            if (kol != null)
+                            {
+                                kol.ReplaceString("$self$", i.FirstName);
+                                kol.ReplaceString("$target$", randtarget.FirstName);
+                                kol.DumpMessage(texts);
+                            }
                         }
-                        var kol = new KojoCollector(i, ResolveKojoFetchID(i, randtarget, exec.arguments[2]));
-                        kol.LoadRel(rel);
-                        kol = i.Relationships.GetKOJOMessage_Suffix(kol, null);
-                        if (kol != null)
-                        {
-                            kol.ReplaceString("$self$", i.FirstName);
-                            kol.ReplaceString("$target$", randtarget.FirstName);
-                            kol.DumpMessage(texts);
-                        }
-                        //var msg = i.Relationships.Personality.GetKOJOMessage(exec.arguments[2], new List<EvaluationPackage>(), new List<EvaluationPackage>(), rel);
-                       // msg.message = msg.message.Replace("$self$", i.FirstName).Replace("$target$", randtarget.FirstName);
-                        //if (msg.message.Length > 0) texts.Add(msg.message);
+                    }
+                    finally
+                    {
+                        ResponseEntry.Variant.ActiveExcludeResponseKeys = prevExclude;
                     }
                     var storeMode = exec.arguments.Count >= 5 ? exec.arguments[4] : "";
                     StoreKojoAppendStrings(owner, exec.arguments[3], texts, storeMode);
@@ -6184,7 +6196,12 @@ public static class EventUtility
                         }
                     }
 
-                    if (owner.Targets.TryGetValue(exec.arguments[0], out var victims) && FactionUtility.TryGetMemberType(exec.arguments[4], out var status))
+                    if (!FactionUtility.TryGetMemberType(exec.arguments[4], out var status))
+                    {
+                        Debug.LogError($"{exec.Type}: MemberType [{exec.arguments[4]}] not found (event {owner.CurrentEventID})");
+                        return false;
+                    }
+                    if (owner.Targets.TryGetValue(exec.arguments[0], out var victims))
                     {
                         if (victims.Count < 1) return false;
                         var victimsFaction = UtilityEX.GetActiveFactionFrom(victims);
@@ -6375,6 +6392,18 @@ public static class EventUtility
             }
             case Event.EventEntry.ExecutionType.ExistStoredOptions:
                 return exec.arguments.Count >= 1 && owner.StoredOptions.TryGetValue(exec.arguments[0], out var existingOptions) && existingOptions.Count > 0;
+            case Event.EventEntry.ExecutionType.StartCardShopCallback:
+            {
+                var campaign = scr_System_CampaignManager.current;
+                if (exec.arguments.Count != 2 ||
+                    !TryResolveExecTargets(owner, exec.arguments[0], out var buyers) || buyers.Count != 1 ||
+                    buyers[0] != campaign.Player ||
+                    !TryResolveExecTargets(owner, exec.arguments[1], out var clerks) || clerks.Count != 1 ||
+                    !campaign.CanBrowseCardPacks(clerks[0])) return false;
+                var clerk = clerks[0];
+                scr_UpdateHandler.current.AddEventCallback(() => campaign.OpenCardShop(clerk));
+                return true;
+            }
             case Event.EventEntry.ExecutionType.StartRetailTrade:
             case Event.EventEntry.ExecutionType.StartRetailTradeCallback:
             {

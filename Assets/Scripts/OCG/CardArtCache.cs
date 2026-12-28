@@ -90,30 +90,22 @@ namespace MistEra.Duels
         // Any thread, after Initialize: deletes every thumbnail whose source is gone, or is outside both this game folder
         // and the linked art folder (unlinked, or cached by another copy of the game). Also removes unfinished writes and
         // the cache earlier versions kept in persistentDataPath.
-        static void Cleanup(string linkedRoot, Scan scan = null)
+        static void Cleanup(string linkedRoot)
         {
-            scan?.Begin("Waiting for card art cleanup", root);
             lock (cleanupGate)
             {
-                if (scan?.stopped == true) return;
-                DeleteLegacy(scan);
-                if (root == null || scan?.stopped == true) return;
+                DeleteLegacy();
+                if (root == null) return;
                 try
                 {
                     string game = FolderPrefix(gameRoot);
                     string linked = string.IsNullOrEmpty(linkedRoot) ? null : FolderPrefix(linkedRoot);
                     int removed = 0;
-                    scan?.Begin("Listing card art cache", root);
-                    var files = Directory.GetFiles(root);
-                    scan?.Begin("Cleaning card art cache", root, files.Length);
-                    foreach (var file in files)
+                    foreach (var file in Directory.GetFiles(root))
                     {
-                        if (scan?.stopped == true) return;
-                        if (scan != null) scan.file = file;
                         bool temp = file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase);
                         if ((temp || (file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase) &&
-                            !IsWanted(file, game, linked))) && scan?.stopped != true && TryDelete(file)) removed++;
-                        scan?.Advance();
+                            !IsWanted(file, game, linked))) && TryDelete(file)) removed++;
                     }
                     if (removed > 0) Debug.Log($"Card art cache: {removed} unused thumbnails removed");
                 }
@@ -158,29 +150,22 @@ namespace MistEra.Duels
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return false; }
         }
 
-        static void DeleteLegacy(Scan scan)
+        static void DeleteLegacy()
         {
             try
             {
-                scan?.Begin("Listing old card art cache", legacyRoot);
                 if (string.IsNullOrEmpty(legacyRoot) || !Directory.Exists(legacyRoot)) return;
                 if (root != null && string.Equals(Path.GetFullPath(legacyRoot), Path.GetFullPath(root), StringComparison.OrdinalIgnoreCase)) return;
-                var files = Directory.GetFiles(legacyRoot);
-                scan?.Begin("Cleaning old card art cache", legacyRoot, files.Length);
-                foreach (var file in files)
+                foreach (var file in Directory.GetFiles(legacyRoot))
                 {
-                    if (scan?.stopped == true) return;
-                    if (scan != null) scan.file = file;
                     if (file.EndsWith(".texcache", StringComparison.OrdinalIgnoreCase) ||
                         file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)) TryDelete(file);
-                    scan?.Advance();
                 }
-                if (scan?.stopped == true) return;
                 // Only empty folders are removed.
-                if (Directory.GetFileSystemEntries(legacyRoot).Length > 0 || scan?.stopped == true) return;
+                if (Directory.GetFileSystemEntries(legacyRoot).Length > 0) return;
                 Directory.Delete(legacyRoot);
                 string parent = Path.GetDirectoryName(legacyRoot);
-                if (Directory.GetFileSystemEntries(parent).Length == 0 && scan?.stopped != true) Directory.Delete(parent);
+                if (Directory.GetFileSystemEntries(parent).Length == 0) Directory.Delete(parent);
             }
             catch (Exception ex) { Debug.LogWarning($"Card art legacy cache cleanup: {ex.Message}"); }
         }
@@ -260,26 +245,42 @@ namespace MistEra.Duels
             return Build(source, pixels, w, h, out width, out height);
         }
 
-        // Main thread: decodes any other format on Unity's worker, readable and without mips, for TakePixels.
-        public static UnityWebRequest RequestPixels(string source)
+        // An unresolved portrait key must not become a working-directory path or a network request.
+        public static UnityWebRequest RequestTexture(string source, bool pixels, out string error)
         {
-            var parameters = DownloadedTextureParams.Default;
-            parameters.readable = true;
-            parameters.mipmapChain = false;
-            var request = UnityWebRequestTexture.GetTexture(new Uri(source).AbsoluteUri, parameters);
-            request.SendWebRequest();
-            return request;
+            if (!Uri.TryCreate(source, UriKind.Absolute, out var uri) || !uri.IsFile)
+            {
+                error = "Unresolved local image path";
+                return null;
+            }
+            UnityWebRequest request = null;
+            try
+            {
+                var parameters = DownloadedTextureParams.Default;
+                parameters.readable = pixels;
+                parameters.mipmapChain = !pixels;
+                request = UnityWebRequestTexture.GetTexture(uri.AbsoluteUri, parameters);
+                request.SendWebRequest();
+                error = null;
+                return request;
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is FormatException || ex is InvalidOperationException)
+            {
+                request?.Dispose();
+                error = ex.Message;
+                return null;
+            }
         }
 
-        // Main thread: a finished RequestPixels as RGBA32 pixels, bottom row first, or null. Disposes the request.
-        public static byte[] TakePixels(UnityWebRequest request, string source, out int width, out int height)
+        // Main thread: a finished readable request as RGBA32 pixels, bottom row first, or null. Disposes the request.
+        public static byte[] TakePixels(UnityWebRequest request, string source, out int width, out int height, int cardId = 0)
         {
             width = height = 0;
             try
             {
                 if (request.result != UnityWebRequest.Result.Success)
                 {
-                    Debug.LogWarning($"Card art {source}: {request.error}");
+                    Debug.LogWarning($"Card art {source} (card {cardId}): {request.error}");
                     return null;
                 }
                 var texture = DownloadHandlerTexture.GetContent(request);
@@ -439,19 +440,16 @@ namespace MistEra.Duels
 
         // Boot: makes sure every source has a current thumbnail. Current ones are only header-checked, on a worker.
         // WebP builds entirely on workers; other formats decode on Unity's worker, and only their pixel copy runs here.
-        // onCheck reports cleanup and header checks, onProgress counts thumbnails that needed building.
-        // Unused thumbnails are removed first (Cleanup).
+        // Only inspect catalog sources here. Link changes trigger background cleanup of unused thumbnails.
         public static IEnumerator BuildCoroutine(ICollection<string> sources, Action<string, int, int> onCheck, Action<int, int> onProgress)
         {
             Initialize();
             if (draining?.IsCompleted == false) yield break;
-            string linkedRoot = DuelArtwork.ConfiguredRoot();
             var all = new List<string>(sources);
             var watch = System.Diagnostics.Stopwatch.StartNew();
             var scan = new Scan();
             var check = Task.Run(() =>
             {
-                Cleanup(linkedRoot, scan);
                 var stale = new List<string>();
                 if (root == null || scan.stopped) return stale;
                 scan.Begin(Checking, root, all.Count);
@@ -488,6 +486,7 @@ namespace MistEra.Duels
             {
                 while (done < total)
                 {
+                    int previous = done;
                     while (next < total && tasks.Count + requests.Count < maxInFlight)
                     {
                         string source = toBuild[next++];
@@ -495,10 +494,18 @@ namespace MistEra.Duels
                         {
                             tasks.Add((source, startBuild(source, null, 0, 0)));
                         }
-                        else requests.Add((source, RequestPixels(source)));
+                        else
+                        {
+                            var load = RequestTexture(source, true, out var error);
+                            if (load != null) requests.Add((source, load));
+                            else
+                            {
+                                Debug.LogWarning($"Card art {source}: {error}");
+                                done++;
+                            }
+                        }
                     }
                     yield return null;
-                    int previous = done;
                     for (int i = requests.Count - 1; i >= 0; i--)
                     {
                         var (source, request) = requests[i];

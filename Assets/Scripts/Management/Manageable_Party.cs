@@ -1026,6 +1026,7 @@ public class Manageable_Party : I_IsJobGiver
             if (messageLoggin) this.Job.AddResult(LocalizeDictionary.QueryThenParse("ui_management_expedition_notifyCharaMIA").Replace("$location$", kidnapLoc.FactionDisplayName), new List<string>(), new List<Character_Trainable>() { c });
         }
 
+        this.Job.MarkMemberMIA();
         this.Job.RemoveActor(c.RefID);
         InternalUpdate();
         //Debug.Log($"NotifyCharaKidnapped {c.CallName}, status {this.Job.status}, actors[{String.Join("|", this.Job.actorRefID)}], actorInRoom[{String.Join("|", scr_System_CampaignManager.current.CharaInRoom(MainExit.RefID))}] ");

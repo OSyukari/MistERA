@@ -70,6 +70,70 @@ public static class OcgHistoryChecks
             }
         }
         CheckWireHistory();
+        CheckEitherDeckSearch();
+    }
+
+    static void CheckEitherDeckSearch()
+    {
+        const int spell = 79669, own = 39490, other = 60303688, filler = 46986414;
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(root, "Mods", "OcgScriptsEra",
+            "Cards", "ERAOCG_nsfw", "EraGeneric.json")));
+        uint[][] decks = {
+            new uint[] { spell, filler, own, filler },
+            new uint[] { filler, other, filler, filler }
+        };
+        using var host = new OcgDuelHost(spell, decks, new[] { Array.Empty<uint>(), Array.Empty<uint>() },
+            0, false, false, startHand: 1, topCards: decks,
+            genders: new System.Collections.Generic.Dictionary<int, int> {
+                [own] = OcgEraCards.GenderFemale, [other] = OcgEraCards.GenderFemale
+            });
+        var p = host.Prompt;
+        void Advance()
+        {
+            for (int i = 0; i < 12 && host.AwaitingHuman; ++i)
+            {
+                if (p.Kind == OcgPromptKind.SelectChain) host.Reply(p.Pass());
+                else if (p.Kind == OcgPromptKind.SelectPlace) host.Reply(host.SuggestReply());
+                else break;
+            }
+            Assert.IsNull(host.Error);
+            Assert.IsTrue(host.AwaitingHuman);
+        }
+        host.Step();
+        Advance();
+        Assert.AreEqual(OcgPromptKind.IdleCommand, p.Kind);
+        int index = p.Activatable.FindIndex(a => a.Card.Code == spell);
+        Assert.GreaterOrEqual(index, 0);
+        host.Reply(p.Activate(index));
+        Advance();
+        Assert.AreEqual(OcgPromptKind.SelectCard, p.Kind);
+        Assert.AreEqual(0, host.PromptSeat);
+        Assert.AreEqual(2, p.Cards.Count);
+        Assert.IsTrue(p.Cards.Exists(c => c.Card.Code == own && c.Card.Controller == 0 && c.Card.Location == OcgLocation.Deck));
+        int pick = p.Cards.FindIndex(c => c.Card.Code == other && c.Card.Controller == 1 && c.Card.Location == OcgLocation.Deck);
+        Assert.GreaterOrEqual(pick, 0, "Opponent's eligible monster must be visible directly in the prompt");
+        Assert.IsFalse(host.Log.Exists(e => e.Kind == OcgMsg.ConfirmCards), "No inspection before choosing");
+        // A genuine inspection may share this picker only if every visible copy is present.
+        var match = typeof(scr_Menu_DuelCanvas).GetMethod("InspectionIsChoice", BindingFlags.NonPublic | BindingFlags.Static);
+        int first = host.Log.Count;
+        bool Combined() => (bool)match.Invoke(null, new object[] { host, first, host.Log.Count });
+        var deck = new OcgCardRef { Location = OcgLocation.Deck };
+        host.Log.Add(new OcgLogEntry { Kind = OcgMsg.ConfirmCards, Value = 2, Code = other, Seat = 1, From = deck });
+        host.Log.Add(new OcgLogEntry { Kind = OcgMsg.ConfirmCards, Code = own, Seat = 0, From = deck });
+        Assert.IsTrue(Combined());
+        host.Log[first + 1] = host.Log[first];
+        Assert.IsFalse(Combined(), "A second copy cannot use the same option");
+        host.Log.RemoveRange(first, 2);
+        host.Reply(p.Pick(pick));
+        Advance();
+        Assert.AreEqual(OcgPromptKind.IdleCommand, p.Kind);
+        Assert.IsTrue(host.Board.Players[0].Hand.Exists(c => c.Code == other));
+        Assert.AreEqual(6500, host.Board.Players[0].LP);
+        var reveals = host.Log.FindAll(e => e.Kind == OcgMsg.ConfirmCards);
+        Assert.AreEqual(1, reveals.Count);
+        Assert.AreEqual(other, reveals[0].Code);
+        Assert.AreEqual(OcgLocation.Hand, reveals[0].From.Location);
     }
 
     // Exercise rare combinations without changing the native protocol or inserting fixture hooks in the game.
@@ -86,6 +150,23 @@ public static class OcgHistoryChecks
             return host.Log[before];
         }
         // Core player zero is the opponent at this table.
+        void CheckGroup(byte viewer, byte location, int expected, byte from = OcgLocation.Hand, byte sequence = 0)
+        {
+            byte[] message = { OcgMsg.ConfirmCards, viewer, 0, 2,
+                42, 0, 0, 0, 0, from, sequence, 43, 0, 0, 0, 0, location, 1 };
+            int start = host.Log.Count;
+            decode.Invoke(host, new object[] { message, 0, message[0] });
+            Assert.AreEqual(start + 2, host.Log.Count);
+            Assert.AreEqual(expected, host.Log[start].Value);
+            Assert.AreEqual(0, host.Log[start + 1].Value);
+            Assert.AreEqual(viewer == 1 ? 43u : 0u, host.Log[start + 1].Code);
+        }
+        CheckGroup(1, OcgLocation.Deck, 2);
+        CheckGroup(1, OcgLocation.Extra, 2);
+        CheckGroup(0, OcgLocation.Deck, 0);
+        CheckGroup(1, OcgLocation.Hand, 0);
+        CheckGroup(1, OcgLocation.Deck, 2, OcgLocation.Deck);
+        CheckGroup(1, OcgLocation.Deck, 0, OcgLocation.Deck, 2);
         var set = Emit(OcgMsg.Set, 23, 0, 0, 0, 0, OcgLocation.MZone, 2, OcgPosition.FaceDownDefense);
         Assert.AreEqual(0u, set.Code);
         Assert.AreEqual(0u, set.To.Code);

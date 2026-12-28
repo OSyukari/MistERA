@@ -1544,9 +1544,11 @@ public partial class scr_UpdateHandler : MonoBehaviour
 
         
         // halted on a waiting event before any minute ticked (e.g. a dialogue event stopping on its first question):
-        // the resumed pass logs the real elapsed time, so a "0 minutes" line here would only queue up behind the question
-        // likewise an update that only finished a minute stopped by a meet prompt (that minute was counted before)
-        bool skipElapsedLog = (halted || finishMinuteRun) && loopCount == 0;
+        // the resumed pass logs the real elapsed time, so a "0 minutes" line here would only queue up behind the question.
+        // Likewise skip while an interactive post-completion event (e.g. shared shower) is actively waiting for player input
+        // so "Elapsed: N minutes" does not print before the interactive steps.
+        bool skipElapsedLog = ((halted || finishMinuteRun) && loopCount == 0)
+            || (EventHandler.Active && EventHandler.Waiting);
 
         ExecuteEventCallbacks(CallbackResumeUpdate);
         // APs resolved by events after the loop (ExecutePackageOutsideUpdate) settle here, before the player sees the command list
@@ -1577,6 +1579,11 @@ public partial class scr_UpdateHandler : MonoBehaviour
     {
         this.halted = true;
         this.CallbackResumeUpdate = true;
+    }
+
+    internal bool HasPendingEventCallbacks
+    {
+        get { lock (eventCallbacks) return eventCallbacks.Count != 0; }
     }
 
     public void AddEventCallback(Action e)

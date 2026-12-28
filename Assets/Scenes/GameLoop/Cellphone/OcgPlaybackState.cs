@@ -323,7 +323,8 @@ public abstract partial class scr_Menu_DuelCanvas
         // Likewise a host may move to the graveyard before its materials detach.
         if (!field || item.zone != CardZone.Monster && item.zone != CardZone.BackRow)
             item = new BoardCard { attachedTo = -1, equippedTo = -1, materials = item.materials,
-                card = item.card, name = item.name, art = item.art, actorId = item.actorId, artHost = item.artHost };
+                card = item.card, name = item.name, art = item.art, actorId = item.actorId, artHost = item.artHost,
+                ownerSeat = item.ownerSeat, secondaryOwnerSeat = item.secondaryOwnerSeat };
         item.seat = to.Controller;
         item.zone = material ? CardZone.Attached : PlaybackAnchor(to).zone;
         item.column = field ? (item.zone == CardZone.Monster ? OcgMonsterColumn(item.seat, to.Sequence)

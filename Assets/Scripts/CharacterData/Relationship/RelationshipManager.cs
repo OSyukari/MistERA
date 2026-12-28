@@ -95,14 +95,17 @@ public class RelationshipManager
         BehaviorCooldown(DeepTalkAtmosphereCooldownKey(other), minutes / 60, minutes % 60);
     }
 
+    static readonly string PlayerIntimidatedPressureKey = $"{IntimidatedPressureCooldownID}_0";
+
     public static string IntimidatedPressureCooldownKey(Character_Trainable target)
     {
-        return target == null ? "" : $"{IntimidatedPressureCooldownID}_{target.RefID}";
+        if (target == null) return "";
+        return target.RefID == 0 ? PlayerIntimidatedPressureKey : $"{IntimidatedPressureCooldownID}_{target.RefID}";
     }
 
     public bool HasIntimidatedPressure(Character_Trainable other)
     {
-        if (other == null) return false;
+        if (other == null || behaviorCooldown.Count == 0) return false;
         return BehaviorInCooldown(IntimidatedPressureCooldownKey(other));
     }
 
@@ -110,6 +113,15 @@ public class RelationshipManager
     {
         if (other == null || minutes <= 0) return;
         BehaviorCooldown(IntimidatedPressureCooldownKey(other), minutes / 60, minutes % 60);
+    }
+
+    /// <summary>Extends an already-active intimidation timer by extraMinutes (e.g. while executing a command).</summary>
+    public void ExtendIntimidatedPressure(Character_Trainable other, int extraMinutes)
+    {
+        if (other == null || extraMinutes <= 0 || behaviorCooldown.Count == 0) return;
+        string key = IntimidatedPressureCooldownKey(other);
+        if (behaviorCooldown.TryGetValue(key, out int remaining) && remaining > 0)
+            behaviorCooldown[key] = remaining + extraMinutes;
     }
 
     public bool IsNegativeAttitude()
@@ -224,7 +236,7 @@ public class RelationshipManager
             modvalue *= 0.1f;
             //Debug.Log($"{Owner.FirstName} ModPride {modvalue}");
             pride += modvalue;
-            if (m != null) m.AddStats(Owner.RefID, "pride", modvalue);
+            if (m != null) m.AddStats(Owner.RefID, "personality_selfesteem", modvalue);
             double rate = pride / Personality.maxPrideValue;
             CurrentPride = rate >= 0.75 ? PrideLevel.High : rate >= 0.50 ? PrideLevel.Medium : rate >= 0.25 ? PrideLevel.Low : PrideLevel.None;
         }
@@ -781,11 +793,11 @@ public class RelationshipManager
 
             if (isDailyGreeting)
             {
-                // Privacy blocker keeps the meeting silent (no narration event, no dailyGreeting consumed).
+                // Privacy blocker or trespass/leave-request situation keeps the meeting silent (no greeting logged).
                 if (kol.SelfTags != null && kol.SelfTags.Contains("privacy")) return false;
+                if (RequestLeaveUtility.CanRequestLeave(Owner, c, out _)) return false;
 
-                bool visible = c.RefID == 0
-                    || scr_System_CampaignManager.current.isCharaVisibleToPlayer(Owner.RefID)
+                bool visible = c.RefID == 0 || Owner.RefID == 0
                     || (Owner.CurrentRoom != null && Owner.CurrentRoom.HasRecording);
                 if (visible)
                 {

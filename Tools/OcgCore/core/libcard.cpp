@@ -867,7 +867,7 @@ int32_t scriptlib::card_reconstruct_mia(lua_State *L) {
 	const auto zone = c->current.location;
 	if (!((code == 39760 && zone == LOCATION_REMOVED) ||
 	      (code == 39761 && (zone & (LOCATION_MZONE | LOCATION_GRAVE)))) ||
-	    !c->is_position(POS_FACEUP) || (c->data.type & TYPE_TOKEN)) {
+	    !c->is_position(POS_FACEUP) || c->is_vanishing_token()) {
 		lua_pushboolean(L, false);
 		return 1;
 	}

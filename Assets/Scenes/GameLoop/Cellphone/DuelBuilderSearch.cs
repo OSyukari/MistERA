@@ -156,6 +156,7 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 if (!shown.Contains(card.id) &&
                     (related == null || RelatedCards(card, related)) &&
+                    MatchesOwnership(card, catalog) &&
                     MatchesCardFilters(card, catalog, filterSnapshot) &&
                     MatchesBuilderCardText(card, query))
                 {
@@ -181,6 +182,7 @@ public abstract partial class scr_Menu_DuelCanvas
                         if (shown.Contains(parentId)) continue;
                         if (!byId.TryGetValue(parentId, out var parent) || !DuelDecks.Deckable(parent)) continue;
                         if ((related != null && !RelatedCards(parent, related)) ||
+                            !MatchesOwnership(parent, catalog) ||
                             !MatchesCardFilters(parent, catalog, filterSnapshot)) continue;
                         shown.Add(parentId);
                         cachedCatalog.Add(parent);

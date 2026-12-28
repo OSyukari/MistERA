@@ -43,8 +43,9 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	local tc=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(Era.IsFemale),tp,0,LOCATION_GRAVE,1,1,nil):GetFirst()
 	if not tc then return end
 	local code=tc:GetOriginalCode()
+	local origin,owner,gender=Era.CopyIdentity(tc)
 	Duel.SendtoDeck(tc,nil,-2,REASON_EFFECT)
-	local copy=Duel.CreateToken(tp,code)
+	local copy=Era.CreateCardCopy(tp,code,origin,owner,gender)
 	if copy then
 		Duel.SendtoGrave(copy,REASON_EFFECT)
 		Era.Trigger(c,"interrogate",copy,sent and 1 or 0,c)

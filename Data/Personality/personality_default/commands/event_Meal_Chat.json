@@ -25,7 +25,9 @@
                             ],
                             "responses": [
                                 "pd_Meal_Chat_intimate_1",
-                                "pd_Meal_Chat_intimate_2"
+                                "pd_Meal_Chat_intimate_2",
+                                "pd_Meal_Chat_intimate_3",
+                                "pd_Meal_Chat_intimate_4"
                             ]
                         },
                         {
@@ -42,7 +44,9 @@
                             ],
                             "responses": [
                                 "pd_Meal_Chat_like_1",
-                                "pd_Meal_Chat_like_2"
+                                "pd_Meal_Chat_like_2",
+                                "pd_Meal_Chat_like_3",
+                                "pd_Meal_Chat_like_4"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                             ],
                             "responses": [
                                 "pd_Meal_Chat_1",
-                                "pd_Meal_Chat_2"
+                                "pd_Meal_Chat_2",
+                                "pd_Meal_Chat_3",
+                                "pd_Meal_Chat_4"
                             ]
                         }
                     ]
@@ -88,7 +94,9 @@
                             ],
                             "responses": [
                                 "pd_Meal_Chat_Approach_intimate_1",
-                                "pd_Meal_Chat_Approach_intimate_2"
+                                "pd_Meal_Chat_Approach_intimate_2",
+                                "pd_Meal_Chat_Approach_intimate_3",
+                                "pd_Meal_Chat_Approach_intimate_4"
                             ]
                         },
                         {
@@ -105,7 +113,9 @@
                             ],
                             "responses": [
                                 "pd_Meal_Chat_Approach_like_1",
-                                "pd_Meal_Chat_Approach_like_2"
+                                "pd_Meal_Chat_Approach_like_2",
+                                "pd_Meal_Chat_Approach_like_3",
+                                "pd_Meal_Chat_Approach_like_4"
                             ]
                         },
                         {
@@ -121,7 +131,9 @@
                             ],
                             "responses": [
                                 "pd_Meal_Chat_Approach_1",
-                                "pd_Meal_Chat_Approach_2"
+                                "pd_Meal_Chat_Approach_2",
+                                "pd_Meal_Chat_Approach_3",
+                                "pd_Meal_Chat_Approach_4"
                             ]
                         }
                     ]
@@ -134,16 +146,28 @@
             "zh-cn": {
                 "pd_Meal_Chat_intimate_1": "「嘻嘻，跟你边吃边聊，感觉平常的饭菜都变香了呢。」",
                 "pd_Meal_Chat_intimate_2": "「真的假的呀？那你待会儿可要再多跟我说说！」",
+                "pd_Meal_Chat_intimate_3": "「嗯哼，能这样坐在一起慢慢吃饭真好，吃完也别急着走嘛。」",
+                "pd_Meal_Chat_intimate_4": "「哈哈，你刚说得我差点呛到——来，帮我夹一点那个菜。」",
                 "pd_Meal_Chat_like_1": "「哈哈，难怪呢！和你聊天时间过得真快。」",
                 "pd_Meal_Chat_like_2": "「嗯嗯，我也是这么想的！来，别光顾着说，多吃点菜。」",
+                "pd_Meal_Chat_like_3": "「说起来，今天的菜好像比平时更合胃口呢，你也多吃点吧。」",
+                "pd_Meal_Chat_like_4": "「原来还有这种事啊，听你一说感觉挺有意思的。」",
                 "pd_Meal_Chat_1": "「哦，原来是这样啊……边吃边聊也挺不错的。」",
                 "pd_Meal_Chat_2": "「嗯，饭菜趁热吃最好，慢慢来吧。」",
+                "pd_Meal_Chat_3": "「确实呢，大家凑在一块吃饭热闹多了。」",
+                "pd_Meal_Chat_4": "「唔，听起来还不错，一会儿有空我也去看看。」",
                 "pd_Meal_Chat_Approach_intimate_1": "「干嘛一个人埋头吃呀，陪我聊聊天嘛～」",
                 "pd_Meal_Chat_Approach_intimate_2": "「今天的菜味道怎么样？我正好坐你旁边，聊聊今天的事吧。」",
+                "pd_Meal_Chat_Approach_intimate_3": "「呐呐，这个味道不错，要不要尝一口？顺便说说你待会儿有什么安排？」",
+                "pd_Meal_Chat_Approach_intimate_4": "「趁现在饭桌边清静点，跟我讲讲你刚才都在忙些什么呗。」",
                 "pd_Meal_Chat_Approach_like_1": "「难得凑在一桌吃饭，不介意我跟你聊几句吧？」",
                 "pd_Meal_Chat_Approach_like_2": "「看你吃得挺安静的，今天过得顺心吗？」",
+                "pd_Meal_Chat_Approach_like_3": "「今天的伙食还不错吧？正好同桌，聊聊近况怎么样？」",
+                "pd_Meal_Chat_Approach_like_4": "「你平时吃饭都这么规律吗？待会儿吃完有什么打算？」",
                 "pd_Meal_Chat_Approach_1": "「正好同桌，随便聊聊解解闷吧？」",
-                "pd_Meal_Chat_Approach_2": "「这顿饭还合你胃口吗？一个人吃怪冷清的。」"
+                "pd_Meal_Chat_Approach_2": "「这顿饭还合你胃口吗？一个人吃怪冷清的。」",
+                "pd_Meal_Chat_Approach_3": "「今天餐厅人挺多的，介意顺便聊两句吗？」",
+                "pd_Meal_Chat_Approach_4": "「刚才一路忙到现在总算能吃口热饭了，你今天怎么样？」"
             }
         }
     }

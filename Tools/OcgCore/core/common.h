@@ -116,6 +116,7 @@ inline bool check_playerid(int32_t playerid) {
 
 #define TYPE_HYPERDIMENSION 0x8000000
 #define TYPE_EPHEMERAL      0x10000000 // generated card that vanishes on Monster Zone exit
+#define TYPE_ERA_TOKEN      0x20000000 // persistent monster token with ERA material rules
 #define TYPES_EXTRA_DECK	(TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_HYPERDIMENSION)
 
 //Attributes

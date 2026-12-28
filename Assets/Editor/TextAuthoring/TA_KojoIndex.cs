@@ -608,6 +608,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
         if (ck.participants == null) ck.participants = label;
         else if (!(", " + ck.participants + ",").Contains(", " + label + ",")) ck.participants += ", " + label;
         if (com.HasAutoDC) ck.d20 = true;
+        else if (com.baseD20Check > 0) ck.eventD20 = true;
         if (com.comTags.Contains("sex") || com.comTags.Contains("allowedDuringSex")) ck.orderable = true;
         if (req == null) return;
         bool du = CanBeUnaware(req.req_Doers, "doer");
@@ -649,7 +650,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
             var s = commandSuffixes[i];
             if (s.Length > 0 && (key.Length <= s.Length || !key.EndsWith(s, StringComparison.Ordinal))) continue;
             if (!bases.TryGetValue(key.Substring(0, key.Length - s.Length), out var b)) continue;
-            return new TA_KojoTemplate.CommandKey { baseKey = b.baseKey, suffix = s, pair = b.pair, solo = b.solo, d20 = b.d20,
+            return new TA_KojoTemplate.CommandKey { baseKey = b.baseKey, suffix = s, pair = b.pair, solo = b.solo, d20 = b.d20, eventD20 = b.eventD20,
                 mutual = b.mutual, allDoers = b.allDoers, participants = b.participants,
                 doerUnaware = b.doerUnaware, receiverUnaware = b.receiverUnaware, orderable = b.orderable };
         }
@@ -675,7 +676,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
                 merged = new TA_KojoTemplate.CommandKey
                 {
                     baseKey = targetKey, suffix = ck.suffix,
-                    pair = ck.pair, solo = ck.solo, d20 = ck.d20,
+                    pair = ck.pair, solo = ck.solo, d20 = ck.d20, eventD20 = ck.eventD20,
                     mutual = ck.mutual, allDoers = ck.allDoers, participants = ck.participants,
                     doerUnaware = ck.doerUnaware, receiverUnaware = ck.receiverUnaware, orderable = ck.orderable
                 };
@@ -685,6 +686,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
                 merged.pair |= ck.pair;
                 merged.solo |= ck.solo;
                 merged.d20 |= ck.d20;
+                merged.eventD20 |= ck.eventD20;
                 merged.mutual |= ck.mutual;
                 merged.allDoers &= ck.allDoers;
                 merged.doerUnaware |= ck.doerUnaware;

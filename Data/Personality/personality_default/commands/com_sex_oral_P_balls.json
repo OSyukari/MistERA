@@ -656,12 +656,49 @@
                                                 "com_sex_oral_P_balls_94",
                                                 "com_sex_oral_P_balls_95"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_oral_P_balls_115",
+                                                "com_sex_oral_P_balls_116",
+                                                "com_sex_oral_P_balls_117"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_oral_P_balls_112",
+                                                "com_sex_oral_P_balls_113",
+                                                "com_sex_oral_P_balls_114"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_oral_P_balls_112",
-                                        "com_sex_oral_P_balls_113",
-                                        "com_sex_oral_P_balls_114"
+                                        "com_sex_oral_P_balls_115",
+                                        "com_sex_oral_P_balls_116",
+                                        "com_sex_oral_P_balls_117"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {
@@ -1641,7 +1678,7 @@
                 "com_sex_oral_P_balls_Begin_23": "$self$合着眼皮没有任何反应，敏感的囊袋却在湿滑舌尖的舔弄下微微缩紧。",
                 "com_sex_oral_P_balls_Begin_24": "失去意识的$self$呼吸平缓，任由$target$俯在胯间舔吮自己毫无防备的下身。",
                 "com_sex_oral_P_balls_Begin_25": "$self$任由$target$靠近，自己被$target$用温热的唇舌含吮阴囊，呼吸微微一滞。",
-                "com_sex_oral_P_balls_Begin_26": "$self$轻轻抿了抿唇，没有推开被$target$用温热的唇舌含吮阴囊的$target$。",
+                "com_sex_oral_P_balls_Begin_26": "$self$轻轻抿了抿唇，没有推开用温热的唇舌含吮阴囊的$target$。",
                 "com_sex_oral_P_balls_Begin_27": "感受到阴囊传来的触碰，$self$下意识地轻颤了一下，顺势迎合上去。",
                 "com_sex_oral_P_balls_Ongoing_1": "$self$的阴囊正被旁人含在嘴里细致舔吮着，余光瞥见站在旁边的$target$后顿时羞得满脸通红：“别、别盯着人家下面看啊……”",
                 "com_sex_oral_P_balls_Ongoing_2": "胯间传出黏腻的吮吸水声，$self$咬住下唇不敢看$target$，发烫的下身却越来越敏感：“呜……这么色情的样子都被你看见了……”",

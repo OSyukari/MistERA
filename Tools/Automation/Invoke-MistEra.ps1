@@ -10,6 +10,7 @@ param(
     [switch]$UpgradeReload,
     [switch]$CharacterPreset,
     [switch]$SenseiPortrait,
+    [switch]$PortraitHandlers,
     [switch]$NamedSaves,
     [switch]$BodyRegeneration,
     [switch]$SleepSpot,
@@ -19,7 +20,9 @@ param(
     [switch]$Anusphere,
     [switch]$DuelTouch,
     [switch]$EraArchetypes,
+    [switch]$EraTokens,
     [switch]$Era05Rewrites,
+    [switch]$EraCountLimits,
     [switch]$PlayerCards,
     [switch]$DuelRoster,
     [switch]$DuelSetup,
@@ -91,6 +94,15 @@ if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInherita
 if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedActBeforeEitherResumePath' }
 if ($CharacterPreset) { $testName = 'CharacterPresetTests.PresetNamesSurviveSaveAndReload' }
 if ($SenseiPortrait) { $testName = 'SenseiPortraitTests.PresetUsesAppearanceAndPortraitFallback' }
+if ($PortraitHandlers) {
+    $portraitTests = @(
+        'PortraitHandlerTests.GlobalVariants'
+        'PortraitHandlerTests.LayeredComposites'
+        'PortraitHandlerTests.MessageSwitchAndReopen'
+        'PortraitHandlerTests.EquipmentQueuesLayerRefresh'
+    )
+    $testName = $portraitTests[0]
+}
 if ($NamedSaves) { $testName = 'NamedSaveTests.PromptAndDeckNamesProtectExistingFiles' }
 if ($BodyRegeneration) { $testName = 'BodyRegenerationTests.RegenerationIgnoresFinishedActsAndProtectsLiveWork' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
@@ -159,10 +171,23 @@ if ($EraArchetypes) {
 if ($PlayerCards) { $testName = 'CardDefinitionTests.PlayerAndPortableCards' }
 if ($DuelSetup) { $testName = 'EraPracticeChecks.DuelSetupMemoryAndControls' }
 if ($DuelNavigation) { $testName = 'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas' }
+if ($EraCountLimits) {
+    if ($Action -ne 'Test' -or @($PSBoundParameters.Values | Where-Object { $_ -is [switch] -and $_.IsPresent }).Count -gt 1) {
+        throw 'Use Test -EraCountLimits alone'
+    }
+    $limitTests = @(
+        'OcgScriptAnalysisChecks.CountLimitsAreScopedToOneCardName'
+        'OcgTripAromaChecks.CrossArchetypeLimitsAreIndependent'
+    )
+    $testName = $limitTests[0]
+}
 if ($DuelLoading -or $CardArtCache) {
     $loadingTests = @(
         'CardArtCacheChecks.StartupScanHandlesStallsProgressAndFailure'
         'CardArtCacheChecks.StartupBuildReleasesLoadingWhileWorkerDrains'
+        'CardArtCacheChecks.StartupChecksFreshnessWithoutCleaningUnusedFiles'
+        'CardArtCacheChecks.DeckRefreshSurvivesUnresolvedPortraitAndMissingImage'
+        'CardArtCacheChecks.MissingDuelPortraitRestoresCardFaceOnBothCopiesAndReopen'
     )
     if ($DuelLoading) { $loadingTests += @(
         'DuelCanvasPrefabChecks.DuelLoadingScreenUsesDiagonalCardAndResetsForCampaignLoads'
@@ -193,6 +218,10 @@ if ($Pinzhen) { $testName = 'OcgPinzhenChecks' }
 if ($Goblin) { $testName = 'OcgGoblinChecks' }
 if ($EcM) { $testName = 'OcgEcMChecks' }
 if ($EraGeneric) { $testName = 'OcgEraGenericChecks' }
+if ($EraTokens) {
+    $testName = 'OcgTrinityChecks.IchikaTokenXyz'
+    $tokenFilter = '^Ocg(Trinity|DogmatikaBranded|EraGeneric|MIA|Holstein|WombPrison|MindControl|SkyStriker|Goblin|EvilTwin|SugarRush|Phallicism)Checks\..+$'
+}
 if ($BlueArchive) { $testName = 'OcgBlueArchiveChecks.PresetDuels' }
 if ($DuelArtImporter) { $testName = 'OcgModAndImporterChecks.DuelArtImporterMultiSourceAndMasterDuel' }
 if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
@@ -357,8 +386,10 @@ function Invoke-EditorStep([string]$Step) {
         $arguments = @($arguments | Where-Object { $_ -ne '-nographics' })
         $arguments += @('-executeMethod','MistEraAutomation.PlaySession.Start')
     } elseif ($Step -eq 'Test') {
-        if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
+        if ($ComboGpu -or $PortraitHandlers) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
+        if ($PortraitHandlers) { $exact = '^(?:' + (($portraitTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
+        if ($EraCountLimits) { $exact = '^(?:' + (($limitTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($QuestionCommands) { $exact = $commandFilter }
         if ($SocialReactionP1) { $exact = $socialP1Filter }
         if ($SocialReactionP2) { $exact = $socialP2Filter }
@@ -369,6 +400,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($MadMachine) { $exact = $machineFilter }
         if ($IndecenturionNarration) { $exact = $knightFilter }
         if ($EraArchetypes) { $exact = $archetypeFilter }
+        if ($EraTokens) { $exact = $tokenFilter }
         if ($Era05Rewrites) { $exact = $rewriteFilter }
         if ($MatEvents) { $exact = $matFilter }
         if ($EraPendulum) { $exact = $pendulumFilter }
@@ -423,6 +455,20 @@ function Invoke-EditorStep([string]$Step) {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
+            if ($PortraitHandlers) { $expected = $portraitTests }
+            if ($EraTokens) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $tokenFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                foreach ($name in 'IchikaTokenXyz','EraTokenOverlay','EraTokenZoneChanges','BrandTokenOnOpponentFieldSupportsQuemAndSabbat',
+                    'CopiedGenderFollowsSourceAtCreationAndLaterChangesStayLocal','CaptureConvertsOpponentEraTokenBeforeReturningIt',
+                    'ConvertsEraTokenAndKeepsItsIdentity') {
+                    if (!($expected -clike "*.$name*")) { throw "Missing token test $name" }
+                }
+            }
+            if ($EraCountLimits) { $expected = $limitTests }
             if ($QuestionCommands) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $commandFilter) {
@@ -584,6 +630,7 @@ function Invoke-EditorStep([string]$Step) {
                 throw "Unexpected test result. See $xml"
             }
             $result.test = $testName
+            if ($EraCountLimits -or $EraTokens -or $PortraitHandlers) { $result.test = $expected }
             if ($QuestionCommands -or $SocialReactionP1 -or $SocialReactionP2 -or $SocialReactionP3) { $result.test = $expected }
             if ($DuelLoading -or $CardArtCache) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
@@ -660,7 +707,7 @@ try {
     $failure = $null
     try {
         Assert-EditorIdle
-        $summary = & $sync -Worker $worker -RunnerLock $lease.Lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents -or $EraPendulum) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary
+        $summary = & $sync -Worker $worker -RunnerLock $lease.Lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $EraTokens -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents -or $EraPendulum) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary
         $snapshot = $summary.Snapshot
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary

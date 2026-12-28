@@ -84,7 +84,7 @@ function s.gyop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CONFIRM)
 			local ec=erag:Select(tp,1,1,nil):GetFirst()
 			if ec then
-				local copy=Duel.CreateToken(1-tp,ec:GetOriginalCode())
+				local copy=Era.CreateCardCopy(1-tp,ec:GetOriginalCode(),Era.CopyIdentity(ec))
 				if copy then
 					Duel.SendtoDeck(copy,1-tp,SEQ_DECKSHUFFLE,REASON_EFFECT)
 					local e1=Effect.CreateEffect(c)

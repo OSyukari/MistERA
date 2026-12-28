@@ -447,7 +447,7 @@ public class initscript_roomEdit : MonoBehaviour
             { tooltip = LocalizeDictionary.QueryThenParse("ui_room_owner_prisoner"); return false; }
             if (room.Base?.requireHomeMembership == true && !chara.FactionManager.HomeFactions.Contains(script.CurrentFaction))
             { tooltip = residentOnlyTooltip; return false; }
-            if (!room.CanAssignBedOwnership) { tooltip = "select a room with an assignable bed first"; return false; }
+            if (!room.CanAssignBedOwnership) { tooltip = LocalizeDictionary.QueryThenParse("ui_room_owner_selectBedFirst"); return false; }
 
             // room has no owner right now (e.g. its sole owner was just unassigned) but someone else
             // is still physically inside - most likely asleep/unconscious in the bed. Block assigning
@@ -458,7 +458,7 @@ public class initscript_roomEdit : MonoBehaviour
                 {
                     if (occupant != chara)
                     {
-                        tooltip = "room is currently occupied";
+                        tooltip = LocalizeDictionary.QueryThenParse("ui_room_owner_roomOccupied");
                         return false;
                     }
                 }
@@ -478,13 +478,13 @@ public class initscript_roomEdit : MonoBehaviour
                 foreach (var co in existingOwners) if (co != owner) others.Add(co);
                 if (!owner.WouldAgreeToShareRoom(others, script.CurrentFaction, room))
                 {
-                    tooltip = owner.FirstName + " does not agree to share the room";
+                    tooltip = LocalizeDictionary.QueryThenParse("ui_room_owner_disagreeShare").Replace("$name$", owner.FirstName);
                     return false;
                 }
             }
             if (chara != player && existingOwners.Count > 0 && !chara.WouldAgreeToShareRoom(existingOwners, script.CurrentFaction, room))
             {
-                tooltip = chara.FirstName + " does not agree to share the room";
+                tooltip = LocalizeDictionary.QueryThenParse("ui_room_owner_disagreeShare").Replace("$name$", chara.FirstName);
                 return false;
             }
             return true;

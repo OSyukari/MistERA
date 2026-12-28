@@ -1,0 +1,14 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "en-us": {
+                "Opt_CardShop": "Browse booster packs",
+                "Opt_CardShop_question": "\"We rotate our booster packs daily. Want to see what's in stock today?\"",
+                "Opt_CardShop_yes": "Show me today's packs",
+                "Opt_CardShop_no": "Maybe later",
+                "Opt_CardShop_browse": "\"Here's today's selection. Take your time.\"",
+                "Opt_CardShop_cancel": "\"Sure. Let me know if you change your mind.\""
+            }
+        }
+    }
+}

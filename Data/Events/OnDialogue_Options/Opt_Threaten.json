@@ -79,7 +79,7 @@
                             },
                             {
                                 "option": "Opt_Threaten_bribe",
-                                "chara_conditions": [
+                                "self_chara_conditions": [
                                     { "parameters": [ "hasItemCount", "currency_JPY", "10000" ] }
                                 ],
                                 "Results": [
@@ -222,7 +222,7 @@
                         "options": [
                             {
                                 "option": "_bribe_success",
-                                "chara_conditions": [
+                                "self_chara_conditions": [
                                     { "parameters": [ "hasItemCount", "currency_JPY", "10000" ] }
                                 ],
                                 "Results": [

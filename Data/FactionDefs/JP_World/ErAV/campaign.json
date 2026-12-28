@@ -35,10 +35,6 @@
                                 "initArguments": [""]
                             },
                             {
-                                "initClass": "campaign_init_playerPortrait_fromBaseID",
-                                "initArguments": ["Campaign1_Sensei_Template"]
-                            },
-                            {
                                 "initClass": "campaign_init_world",
                                 "initArguments": ["world_erav_modern_jp", "true"]
                             }
@@ -695,10 +691,6 @@
                             {
                                 "initClass": "campaign_init_playerNameIDs",
                                 "initArguments": ["", "", "", "ErAV_Miyama_lastname", "chara_fullname_lastToFirst", "ifEmpty"]
-                            },
-                            {
-                                "initClass": "campaign_init_playerPortrait_fromBaseID",
-                                "initArguments": ["Campaign1_Sensei_Template"]
                             },
                             {
                                 "initClass": "campaign_init_world",

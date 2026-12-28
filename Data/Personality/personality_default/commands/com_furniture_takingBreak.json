@@ -12,7 +12,7 @@
                                 {
                                     "requireSelfOnly": true,
                                     "requirement": {
-                                        "requireEPSuccessGTE": "Success"
+                                        "requireSelfAttitudeGTE": "Neutral"
                                     },
                                     "responses": [
                                         "com_furniture_takingBreak_Self_Success_1",
@@ -29,14 +29,14 @@
                         },
                         {
                             "requirement": {
-                                "requireEPSuccessGTE": "Success"
+                                "requireSelfAttitudeGTE": "Neutral"
                             },
                             "extraSelfPortraitTags": [
                                 "thinking",
                                 "happy",
                                 "resting"
                             ],
-                            "_comment": "2.5.3 成功（正面反馈）行动结束结果",
+                            "_comment": "2.5.3 接受（正面反馈）行动结束结果",
                             "responses": [
                                 "com_furniture_takingBreak_25",
                                 "com_furniture_takingBreak_26",
@@ -45,14 +45,15 @@
                         },
                         {
                             "requirement": {
-                                "requireSelfAction": true,
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "allowRecording": true
                             },
                             "extraSelfPortraitTags": [
                                 "pouting",
                                 "doubt"
                             ],
-                            "_comment": "2.5.4 成功（负面反馈）行动结束结果",
+                            "_comment": "2.5.4 接受（负面反馈）行动结束结果",
                             "responses": [
                                 "com_furniture_takingBreak_31",
                                 "com_furniture_takingBreak_32",
@@ -384,6 +385,64 @@
                     "ID": "com_furniture_takingBreak_Interrupt",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb",
+                                    "relationship_friend",
+                                    "relationship_bff"
+                                ],
+                                "requireEPSuccess": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.0 关系：亲密/友好 有他人登场（恐惧/恶意优先）",
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.2.3 态度：恐惧 有他人登场",
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "responses": [
+                                        "com_furniture_takingBreak_Interrupt_1",
+                                        "com_furniture_takingBreak_Interrupt_2",
+                                        "com_furniture_takingBreak_Interrupt_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Badwill"
+                                    },
+                                    "_comment": "2.2.2 态度：恶意 有他人登场",
+                                    "extraSelfPortraitTags": [
+                                        "disgusted",
+                                        "disappointed"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_furniture_takingBreak_Interrupt_7",
+                                        "com_furniture_takingBreak_Interrupt_8",
+                                        "com_furniture_takingBreak_Interrupt_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_takingBreak_Interrupt_13",
+                                "com_furniture_takingBreak_Interrupt_14",
+                                "com_furniture_takingBreak_Interrupt_15"
+                            ]
+                        },
+                        {
                             "extraSelfPortraitTags": [
                                 "fear",
                                 "trembling"
@@ -478,9 +537,9 @@
                                 {
                                     "requireSelfOnly": true,
                                     "requirement": {
-                                        "requireEPSuccessGTE": "Success"
+                                        "requireSelfAttitudeGTE": "Neutral"
                                     },
-                                    "_comment": "自己（单人） → 自己 ｜ 接受·判定成功",
+                                    "_comment": "自己（单人） → 自己 ｜ 接受（正面/中立）",
                                     "responses": [
                                         "com_furniture_takingLongBreak_Result_Self_Success_1",
                                         "com_furniture_takingLongBreak_Result_Self_Success_2",
@@ -488,7 +547,7 @@
                                     ]
                                 }
                             ],
-                            "_comment": "自己（单人） → 自己 ｜ 接受·判定失败",
+                            "_comment": "自己（单人） → 自己 ｜ 接受（负面态度兜底）",
                             "responses": [
                                 "com_furniture_takingLongBreak_Result_Self_Fail_1",
                                 "com_furniture_takingLongBreak_Result_Self_Fail_2",
@@ -497,14 +556,14 @@
                         },
                         {
                             "requirement": {
-                                "requireEPSuccessGTE": "Success"
+                                "targetBaseID": "PLAYER"
                             },
                             "variants": [
                                 {
                                     "requirement": {
-                                        "targetBaseID": "PLAYER"
+                                        "requireSelfAttitudeGTE": "Neutral"
                                     },
-                                    "_comment": "自己 → 玩家 ｜ 接受·判定成功",
+                                    "_comment": "自己 → 玩家 ｜ 接受（正面/中立）",
                                     "responses": [
                                         "com_furniture_takingLongBreak_Result_Player_Success_1",
                                         "com_furniture_takingLongBreak_Result_Player_Success_2",
@@ -512,40 +571,31 @@
                                     ]
                                 }
                             ],
-                            "_comment": "判定成功（通用）",
+                            "_comment": "自己 → 玩家 ｜ 接受（负面态度兜底）",
+                            "responses": [
+                                "com_furniture_takingLongBreak_Result_Player_Fail_1",
+                                "com_furniture_takingLongBreak_Result_Player_Fail_2",
+                                "com_furniture_takingLongBreak_Result_Player_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeGTE": "Neutral"
+                            },
+                            "_comment": "接受（正面/中立·通用）",
                             "responses": [
                                 "com_furniture_takingLongBreak_Result_Success_1"
                             ]
                         },
                         {
                             "requirement": {
-                                "requireEPSuccessLTE": "Failure"
-                            },
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "targetBaseID": "PLAYER"
-                                    },
-                                    "_comment": "自己 → 玩家 ｜ 接受·判定失败",
-                                    "responses": [
-                                        "com_furniture_takingLongBreak_Result_Player_Fail_1",
-                                        "com_furniture_takingLongBreak_Result_Player_Fail_2",
-                                        "com_furniture_takingLongBreak_Result_Player_Fail_3"
-                                    ]
-                                }
-                            ],
-                            "_comment": "判定失败（通用）",
-                            "responses": [
-                                "com_furniture_takingLongBreak_Result_Failure_1"
-                            ]
-                        },
-                        {
-                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "allowRecording": true
                             },
-                            "_comment": "兜底",
+                            "_comment": "兜底（负面态度）",
                             "responses": [
-                                "com_furniture_takingLongBreak_Fallback_1"
+                                "com_furniture_takingLongBreak_Result_Failure_1"
                             ]
                         }
                     ]

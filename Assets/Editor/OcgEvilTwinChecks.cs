@@ -325,6 +325,8 @@ Debug.AddCard(36326160,0,0,LOCATION_DECK,0,POS_FACEDOWN)
         Assert.Less(board.Players[1].LP, 8000, "159647 Token attacked directly");
         Assert.IsTrue(hits.Any(h => h.Id == "duel:59647:phantom"), "159647 direct attack fired duel:59647:phantom; trace=" + string.Join("; ", trace));
         Assert.IsNull(FindMZone(board.Players[0], 159647), "159647 destroyed at End of Battle Phase");
+        Assert.AreEqual(1, board.Players[0].Grave.Count(c => c.Code == 159647));
+        Assert.AreEqual(1, hits.Count(h => h.Id == "duel:59647:destroy_open"));
         Assert.GreaterOrEqual(board.Players[0].Hand.Count, 1, "159647 destroyed trigger recovered Alive/LiveDo S/T from GY");
     }
 

@@ -420,8 +420,9 @@
                 "timeScale": 30,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_game_session"],
+                    "expEventIDs_onFailure": ["exp_event_game_session_fail"],
                     "triggerChance": 0.4,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": [
                     "furniture",
@@ -584,8 +585,9 @@
                 "timeScale": 30,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_watch_video"],
+                    "expEventIDs_onFailure": ["exp_event_watch_video_fail"],
                     "triggerChance": 0.35,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": [
                     "furniture",
@@ -748,8 +750,9 @@
                 "timeScale": 30,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_read_book"],
+                    "expEventIDs_onFailure": ["exp_event_read_book_fail"],
                     "triggerChance": 0.35,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": [
                     "furniture",
@@ -994,7 +997,7 @@
                 },
                 "DifficultyCheck": { "baseD20Check": 0 },
                 "results_AP": {
-                    "result_event": { "id_overwrite": "com_furniture_takeShower_event", "requireSuccess": true }
+                    "result_event": { "id_overwrite": "com_furniture_takeShower_event", "requireSuccess": true, "printOrder": "BeforeCompletion" }
                 },
                 "results_EP": {
                     "results_character": [
@@ -2205,8 +2208,9 @@
                 "timeScale": 30,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_training_drill"],
+                    "expEventIDs_onFailure": ["exp_event_training_drill_fail"],
                     "triggerChance": 0.4,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": [
                     "furniture",
@@ -2268,8 +2272,9 @@
                 "timeScale": 30,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_training_drill"],
+                    "expEventIDs_onFailure": ["exp_event_training_drill_fail"],
                     "triggerChance": 0.4,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": [
                     "furniture",
@@ -2331,8 +2336,9 @@
                 "timeScale": 30,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_music_practice"],
+                    "expEventIDs_onFailure": ["exp_event_music_practice_fail"],
                     "triggerChance": 0.4,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": [
                     "furniture",

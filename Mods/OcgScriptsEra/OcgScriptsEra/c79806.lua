@@ -81,7 +81,6 @@ end
 function s.op2(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetMatchingGroup(s.spfilter,tp,0,LOCATION_DECK+LOCATION_EXTRA,nil,e,tp)
 	if #g==0 then return end
-	Duel.ConfirmCards(tp,g)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local tc=g:Select(tp,1,1,nil):GetFirst()
 	Duel.ShuffleDeck(1-tp)

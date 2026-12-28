@@ -72,13 +72,12 @@ function s.tkop(e,tp,eg,ep,ev,re,r,rp)
 	local token=Duel.CreateToken(tp,159647)
 	if Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP) then
 		--① Can attack directly
-		local e1=Effect.CreateEffect(c)
+		local e1=Effect.CreateEffect(token)
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_DIRECT_ATTACK)
-		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
-		token:RegisterEffect(e1,true)
+		Era.RegisterTokenEffect(token,e1)
 		--Direct attack sex event (JP 159647 L387-397 攻撃後強制誘発: phantom full-body caress on opponent duelist)
-		local e1b=Effect.CreateEffect(c)
+		local e1b=Effect.CreateEffect(token)
 		e1b:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
 		e1b:SetCode(EVENT_BATTLED)
 		e1b:SetCondition(function(e,tp) return Duel.GetAttacker()==e:GetHandler() and Duel.GetAttackTarget()==nil end)
@@ -86,10 +85,9 @@ function s.tkop(e,tp,eg,ep,ev,re,r,rp)
 			Era.NotifyCards(tp,e:GetHandler(),nil,59647)
 			Stage.Notify("duel:59647:phantom",tp,59647,400,0)
 		end)
-		e1b:SetReset(RESET_EVENT+RESETS_STANDARD)
-		token:RegisterEffect(e1b,true)
+		Era.RegisterTokenEffect(token,e1b)
 		--② Destroyed at the end of the Battle Phase
-		local e2=Effect.CreateEffect(c)
+		local e2=Effect.CreateEffect(token)
 		e2:SetCategory(CATEGORY_DESTROY)
 		e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F)
 		e2:SetCode(EVENT_PHASE+PHASE_BATTLE)
@@ -103,24 +101,14 @@ function s.tkop(e,tp,eg,ep,ev,re,r,rp)
 			local tc=e:GetHandler()
 			if tc:IsRelateToEffect(e) then Duel.Destroy(tc,REASON_EFFECT) end
 		end)
-		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
-		token:RegisterEffect(e2,true)
+		Era.RegisterTokenEffect(token,e2)
 		--③ If destroyed: mill 5, then add 1 "AliVe♡Twin" or "Live♥Do" Spell/Trap from GY to hand
-		--Registered as a field trigger on tp because TYPE_TOKEN vanishes on leaving field.
-		local e3=Effect.CreateEffect(c)
+		-- The same physical token can be revived and destroyed again.
+		local e3=Effect.CreateEffect(token)
 		e3:SetCategory(CATEGORY_DECKDES+CATEGORY_TOHAND)
-		e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+		e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
 		e3:SetProperty(EFFECT_FLAG_DELAY)
 		e3:SetCode(EVENT_DESTROYED)
-		e3:SetLabelObject(token)
-		e3:SetCondition(function(e,tp,eg,ep,ev,re,r,rp)
-			local tk=e:GetLabelObject()
-			if tk and eg:IsContains(tk) then
-				e:Reset()
-				return true
-			end
-			return false
-		end)
 		e3:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
 			if chk==0 then return Duel.IsPlayerCanDiscardDeck(tp,5) end
 			Duel.SetOperationInfo(0,CATEGORY_DECKDES,nil,0,tp,5)
@@ -142,7 +130,7 @@ function s.tkop(e,tp,eg,ep,ev,re,r,rp)
 			end
 			Era.Trigger(c,"destroy_close",nil,0,c,tp)
 		end)
-		Duel.RegisterEffect(e3,tp)
+		Era.RegisterTokenEffect(token,e3)
 	end
 	Duel.SpecialSummonComplete()
 	-- JP 59647 L220: narration-only phantom arrival cue.

@@ -793,7 +793,13 @@ public static class UtilityEX
         }
         else
         {
-            if (Utility.ListContainsLoose(a.actorRefs, b.actorRefs)) return true;
+            if (!Utility.ListContainsLoose(a.actorRefs, b.actorRefs)) return false;
+            // Short non-interrupting social chats ("canbeignored" + "social") coexist with dining ("food_meal")
+            // so talking to one diner does not pause or abort the rest of the table.
+            bool aCanCoexistWithMeal = a.ComTags.Contains("canbeignored") && a.ComTags.Contains("social") && b.ComTags.Contains("food_meal");
+            bool bCanCoexistWithMeal = b.ComTags.Contains("canbeignored") && b.ComTags.Contains("social") && a.ComTags.Contains("food_meal");
+            if (aCanCoexistWithMeal || bCanCoexistWithMeal) return false;
+            return true;
         }
         return false;
     }

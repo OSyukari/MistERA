@@ -257,6 +257,8 @@ namespace MistEra.Duels
         public static string Description(CardsDB.CardInfo card)
         {
             if (card == null || card.id == DuelState.MaterialTokenId) return string.Empty;
+            if (CustomCards.TryGetInstance(card.id, out var merged) && merged.merge != null)
+                return MonsterMerge.Description(merged);
             string key = "duel_card_desc_" + CustomCards.BaseId(card.id).ToString(CultureInfo.InvariantCulture);
             // Only the curated dictionary supplies Simplified Chinese card text.
             // An untranslated card or a token without its own effect stays blank.
@@ -282,6 +284,13 @@ namespace MistEra.Duels
 
         public static string Card(int id, string fallback)
         {
+            if (CustomCards.TryGetInstance(id, out var merged) && merged.merge != null)
+            {
+                string first = Card(merged.baseCardId, null);
+                string second = Card(merged.merge.secondaryId, null);
+                if (!string.IsNullOrEmpty(first) && !string.IsNullOrEmpty(second)) return first + " / " + second;
+                return fallback;
+            }
             id = CustomCards.BaseId(id);
             if (id == DuelState.MaterialTokenId && LocalizeDictionary.Instance != null &&
                 LocalizeDictionary.HasKey("duel_MaterialToken")) return LocalizeDictionary.QueryThenParse("duel_MaterialToken");

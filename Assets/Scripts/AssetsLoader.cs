@@ -78,6 +78,7 @@ public class AssetsLoader
     }
 
     private static Texture2D _placeholderTexture = null;
+    internal static bool IsPlaceholder(Texture2D texture) => texture == _placeholderTexture;
     /// <summary>
     /// Solid-color placeholder returned whenever a texture fails to load (null/empty path, failed web request,
     /// or an undecodable image format), instead of null.

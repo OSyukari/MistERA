@@ -141,6 +141,7 @@ public static class OcgEraGenericChecks
         string eraDir = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw");
         string ocgDir = Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards", "OCG");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraGeneric.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraCrossSupport.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraMindControl.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraGoblin.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraSlaveTokens.json")));
@@ -226,6 +227,50 @@ public static class OcgEraGenericChecks
         foreach (var h in hits)
             EraEventChecks.AssertDuelNotifyMatchesComPolarity(h.Id, h.Doer, h.FirstTarget);
         return (board, hits, trace);
+    }
+
+    [Test]
+    public static void CopiedGenderFollowsSourceAtCreationAndLaterChangesStayLocal()
+    {
+        string lua = GenderHeader + @"
+EraMasterPlayer=0
+EraOpponentGenderTable={[60303688]=ERA_GENDER_MALE}
+Debug.ReloadFieldBegin(DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+local src=Debug.AddCard(60303688,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_PHASE_START+PHASE_STANDBY)
+e:SetOperation(function()
+    assert(Era.Gender(src)==ERA_GENDER_MALE)
+    local first=Era.CreateCardCopy(0,src:GetOriginalCode(),Era.CopyIdentity(src))
+    Era.SetGender(src,src,ERA_GENDER_FUTANARI)
+    local code,owner,gender=Era.CopyIdentity(src)
+    Duel.SendtoGrave(src,REASON_RULE)
+    assert(Era.Gender(src)==ERA_GENDER_MALE)
+    local second=Era.CreateCardCopy(0,src:GetOriginalCode(),code,owner,gender)
+    Duel.SendtoHand(Group.FromCards(first,second),0,REASON_EFFECT)
+    assert(first:GetOwner()==0 and Era.OriginOwner(first)==1 and Era.OriginCode(first)==60303688)
+    assert(Era.Gender(first)==ERA_GENDER_MALE and Era.Gender(second)==ERA_GENDER_FUTANARI)
+    local token=Duel.CreateToken(0,159560)
+    Era.SetStoredCharacter(token,token,Era.CopyIdentity(second))
+    Duel.SpecialSummon(token,0,0,0,false,false,POS_FACEUP_DEFENSE)
+    assert(token:IsLocation(LOCATION_MZONE) and Era.Gender(token)==ERA_GENDER_FUTANARI)
+    local nested=Era.CreateCardCopy(1,token:GetOriginalCode(),Era.CopyIdentity(token))
+    Era.SetGender(token,token,ERA_GENDER_FEMALE)
+    assert(Era.Gender(token)==ERA_GENDER_FEMALE and Era.Gender(second)==ERA_GENDER_FUTANARI)
+    assert(Era.Gender(nested)==ERA_GENDER_FUTANARI and Era.OriginCode(nested)==60303688)
+    Era.SetOrigin(nested,60303688,0)
+    assert(Era.Gender(nested)==ERA_GENDER_FEMALE)
+    Stage.Notify('copy_identity_checked',0)
+end)
+Duel.RegisterEffect(e,0)
+";
+        var (_, hits, _) = RunScenario(lua, (p, i) =>
+            p.Kind == OcgPromptKind.SelectPlace ? DefaultSelect(p) : (OcgReply?)null);
+        Assert.AreEqual(1, hits.Count(h => h.Id == "copy_identity_checked"));
     }
 
     static int FindAct(OcgPrompt p, uint code)

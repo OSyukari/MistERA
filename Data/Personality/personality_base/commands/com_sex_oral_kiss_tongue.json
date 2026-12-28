@@ -107,9 +107,9 @@
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_7",
-                                        "pb_com_sex_oral_kiss_tongue_17",
-                                        "pb_com_sex_oral_kiss_tongue_18"
+                                        "pb_com_sex_oral_kiss_tongue_5",
+                                        "pb_com_sex_oral_kiss_tongue_15",
+                                        "pb_com_sex_oral_kiss_tongue_16"
                                     ],
                                     "variants": [
                                         {
@@ -123,7 +123,44 @@
                                                 "pb_com_sex_oral_kiss_tongue_11",
                                                 "pb_com_sex_oral_kiss_tongue_12"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_kiss_tongue_5",
+                                                "pb_com_sex_oral_kiss_tongue_15",
+                                                "pb_com_sex_oral_kiss_tongue_16"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_kiss_tongue_7",
+                                                "pb_com_sex_oral_kiss_tongue_17",
+                                                "pb_com_sex_oral_kiss_tongue_18"
+                                            ]
                                         }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

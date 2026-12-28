@@ -173,7 +173,7 @@ namespace MistEra.Duels
             DuelDecks.Draft draft, out DuelDecks.Draft updatedDraft)
         {
             updatedDraft = draft;
-            if (!CustomCards.TryGetInstance(sourceId, out var source) ||
+            if (!CustomCards.TryGetInstance(sourceId, out var source) || source.merge != null ||
                 !published.TryGetValue(sourceId, out var previous))
                 throw new IOException("The custom card is no longer available.");
 
@@ -639,7 +639,7 @@ namespace MistEra.Duels
         {
             if (document.Library)
             {
-                if (document.Json["baseCardId"] == null || document.Json.Count != 3)
+                if (document.Json["baseCardId"] == null || document.Json["overrides"] == null || document.Json.Count != 3)
                     throw new JsonSerializationException("Expected baseCardId, uuid and overrides.");
                 yield return Parse(document.Json);
                 yield break;
@@ -655,7 +655,7 @@ namespace MistEra.Duels
                         entry["copies"]?.Type != JTokenType.Integer ||
                         !int.TryParse(entry["copies"].ToString(), out int count) || count < 1)
                         throw new JsonSerializationException("Invalid card entry in " + section);
-                    if (entry["uuid"] != null || entry["overrides"] != null)
+                    if (entry["merge"] == null && (entry["uuid"] != null || entry["overrides"] != null))
                         yield return Parse(entry);
                 }
             }

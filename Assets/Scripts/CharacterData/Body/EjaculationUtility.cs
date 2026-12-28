@@ -249,30 +249,45 @@ public static class EjaculationUtility
                 });
             }
 
-            // Major AllowTraces external body parts
+            // Major AllowTraces external body parts (deduplicated by DisplayName so L/R limbs don't appear twice)
             if (partner.Body.Body != null)
             {
+                var groups = new List<(string label, List<BodyPart_Instance> parts)>();
                 for (int bIdx = 0; bIdx < partner.Body.Body.Count; bIdx++)
                 {
                     var bp = partner.Body.Body[bIdx];
                     if (bp == null || !bp.AllowTraces) continue;
+                    string label = bp.DisplayName;
+                    int found = -1;
+                    for (int g = 0; g < groups.Count; g++)
+                        if (groups[g].label == label) { found = g; break; }
+                    if (found < 0)
+                        groups.Add((label, new List<BodyPart_Instance> { bp }));
+                    else
+                        groups[found].parts.Add(bp);
+                }
+
+                for (int g = 0; g < groups.Count; g++)
+                {
                     var capturedPartner = partner;
-                    var capturedPart = bp;
+                    var capturedParts = groups[g].parts;
+                    string capturedLabel = groups[g].label;
                     string partKey = hasCondom ? "event_OnEjaculate_opt_condom_part" : "event_OnEjaculate_opt_part";
                     options.Add(new Event.EventEntry.Options
                     {
                         option = LocalizeDictionary.QueryThenParse(partKey)
                             .Replace("$name$", capturedPartner.FirstName)
-                            .Replace("$part$", capturedPart.DisplayName),
+                            .Replace("$part$", capturedLabel),
                         boundTarget = capturedPartner,
                         onSelect = _ =>
                         {
                             if (ctx.delivered) return;
+                            var chosenPart = capturedParts.Count == 1 ? capturedParts[0] : Utility.GetRandomElement(capturedParts);
                             var exp = new ExperienceLog();
                             if (ctx.wornCondom != null)
-                                DeliverCondomAt(ctx, capturedPartner, SurfaceTagForPart(capturedPart), "event_OnEjaculate_narr_condom_part", exp, capturedPart.DisplayName);
+                                DeliverCondomAt(ctx, capturedPartner, SurfaceTagForPart(chosenPart), "event_OnEjaculate_narr_condom_part", exp, chosenPart.DisplayName);
                             else
-                                DeliverOntoBodyPart(ctx, capturedPartner, capturedPart, exp);
+                                DeliverOntoBodyPart(ctx, capturedPartner, chosenPart, exp);
                             ApplyEventResults(ev, ctx, exp);
                         }
                     });

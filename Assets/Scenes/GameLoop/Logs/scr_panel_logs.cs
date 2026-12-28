@@ -1574,13 +1574,15 @@ public class scr_panel_logs : scr_Menu, IPointerClickHandler, IScrollHandler
 
         if (scr_UpdateHandler.current.Updating || scr_UpdateHandler.current.EventHandler.Active || canAnimate)
         {
+            bool ranEvent = false;
             if (scr_UpdateHandler.current.EventHandler.Active && !scr_UpdateHandler.current.EventHandler.Waiting && !canAnimate)
             {
                 if (scr_System_CentralControl.current.LogPrefs.DLog_LogsMenu) Debug.Log($"Pre! OnPointerClick updating[{scr_UpdateHandler.current.Updating}] waiting[{scr_UpdateHandler.current.EventHandler.Waiting}] evActive[{scr_UpdateHandler.current.EventHandler.Active}] canAnimate[{canAnimate}]");
                 scr_UpdateHandler.current.EventHandler.Run();
+                ranEvent = true;
             }
             if (!canAnimate && scr_System_CentralControl.current.LogPrefs.DLog_LogsMenu) Debug.Log($"OnPointerClick updating[{scr_UpdateHandler.current.Updating}] waiting[{scr_UpdateHandler.current.EventHandler.Waiting}] evActive[{scr_UpdateHandler.current.EventHandler.Active}] canAnimate[{canAnimate}]");
-            Observer_OnClick?.Invoke(eventData);
+            if (!ranEvent) Observer_OnClick?.Invoke(eventData);
             if (canAnimate && !animationLock)
             {
                 SingleUpdate(eventData.button == PointerEventData.InputButton.Right && currentMode == LogsDisplayMode.ERA);

@@ -102,7 +102,7 @@ function c39911.ctop(e,tp,eg,ep,ev,re,r,rp)
 	if not tc then return end
 	Era.AddAphrodisiacCounter(tc,c,1,c)
 	if tc:GetCounter(COUNTER_APHRODISIAC)>=3 then
-		local origCode,origOwner=Era.OriginCode(tc),Era.OriginOwner(tc)
+		local origCode,origOwner,gender=Era.CopyIdentity(tc)
 		local destP=tc:GetControler()
 		if Duel.GetLocationCount(destP,LOCATION_SZONE)<=0 then destP=1-destP end
 		if Duel.GetLocationCount(destP,LOCATION_SZONE)>0 and Duel.MoveToField(tc,tp,destP,LOCATION_SZONE,POS_FACEUP,true) then
@@ -121,7 +121,7 @@ function c39911.ctop(e,tp,eg,ep,ev,re,r,rp)
 			e2:SetValue(139911)
 			tc:RegisterEffect(e2)
 			tc:RegisterFlagEffect(ERA_FLAG_PUNISHMENT_CROSS,RESET_EVENT+RESETS_STANDARD,0,1)
-			Era.SetOrigin(tc,origCode,origOwner)
+			Era.SetOrigin(tc,origCode,origOwner,nil,gender)
 			Era.Trigger(c,"cross",tc,tc:GetCounter(COUNTER_APHRODISIAC),c)
 		end
 	end
@@ -164,7 +164,7 @@ function c39911.relcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 	local g=Duel.SelectMatchingCard(tp,c39911.crossfilter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,1,nil)
 	local tc=g:GetFirst()
-	e:SetLabel(Era.OriginCode(tc),Era.OriginOwner(tc))
+	e:SetLabel(Era.CopyIdentity(tc))
 	Duel.SendtoGrave(tc,REASON_COST)
 end
 function c39911.spfilter(c,e,tp)
@@ -178,7 +178,7 @@ end
 function c39911.relop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
-	local origCode,origOwner=e:GetLabel()
+	local origCode,origOwner,gender=e:GetLabel()
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(c39911.spfilter),tp,LOCATION_DECK+LOCATION_HAND+LOCATION_GRAVE,0,1,1,nil,e,tp)
 	local tc=g:GetFirst()
@@ -192,7 +192,7 @@ function c39911.relop(e,tp,eg,ep,ev,re,r,rp)
 			e0:SetValue(SET_MAD_MACHINE)
 			e0:SetReset(0)
 			tc:RegisterEffect(e0,true)
-			Era.SetStoredCharacter(tc,c,origCode,origOwner)
+			Era.SetStoredCharacter(tc,c,origCode,origOwner,gender)
 			Era.MachineIntake(tc,tc)
 		end
 		Era.Trigger(c,"release",tc,0,c)

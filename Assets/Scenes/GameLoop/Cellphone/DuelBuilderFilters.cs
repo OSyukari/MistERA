@@ -119,6 +119,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void ResetCardFilters()
     {
+        ownershipFilter = OwnershipFilter.All;
         conditions.Clear();
         relatedTo = null;
         if (fieldQueryInput != null) fieldQueryInput.SetTextWithoutNotify("");

@@ -68,6 +68,13 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             .overrides ??= new MistEra.Duels.CardOverrides();
     [JsonIgnore] internal MistEra.Duels.CardOverrides SavedCardOverrides => playerMonster?.overrides;
 
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    private MistEra.Duels.CardCollection cardCollection;
+    [JsonIgnore] public MistEra.Duels.CardCollection CardCollection =>
+        cardCollection ??= new MistEra.Duels.CardCollection();
+    [JsonIgnore] internal MistEra.Duels.CardCollection ExistingCardCollection => cardCollection;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] internal int? SpiritOwnerRef;
+
     /// <summary>
     /// ID of the Manageable_WorkerPool this character is a fallback worker of, or empty for ordinary
     /// characters. Cleared automatically once they stop being a member of that pool (e.g. recruited).
@@ -3105,6 +3112,16 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
         // Party override: while in an ongoing expedition, the party sleep window is authoritative.
         // Personal schedule is bypassed; NPC sleeps iff the party window says so (and canSleep).
+        if (!keepSessionWake && hasSleepNeed && Stats.SleepHours > 0
+            && (Stats.Fatigued || Stats.GetStatusSeverityByStringMatch("chara_status_sleep_deprived") > 0))
+        {
+            var party = this.FactionManager.CurrentParty;
+            if (party != null && (party.isActive || (party.Room != null && party.Room.RoomChara.Contains(this))))
+            {
+                return party.SleepHours.Contains(scr_System_Time.current.getCurrentTime().Hour);
+            }
+            return true;
+        }
         return IsScheduleSleep(keepSessionWake);
     }
 
@@ -3305,7 +3322,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         foreach (var item in GetRedressCandidates(layer))
         {
-            if (Body.CanEquipWithoutReplacing(item)) return true;
+            if (!Body.IsEquipped(item.RefID) && Body.CanEquipWithoutReplacing(item)) return true;
         }
         return false;
     }
@@ -5042,10 +5059,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// </summary>
     [System.NonSerialized][JsonIgnore] List<Item_Instance>[] _redressCandidates = null;
     [System.NonSerialized][JsonIgnore] bool[] _redressValid = null;
-    // build scratch, reused
+    // build scratch, reused; re-entrant calls (e.g. Wardrobe.GetFilteredFallbackOutfit -> OutfitEquipmentPreview.Apply) get local scratch
     [System.NonSerialized][JsonIgnore] HashSet<int> _redressWorn = null;
     [System.NonSerialized][JsonIgnore] HashSet<int> _redressAdded = null;
     [System.NonSerialized][JsonIgnore] List<Item_Instance> _redressPieces = null;
+    [System.NonSerialized][JsonIgnore] bool _redressBuildInUse = false;
     // Redress iteration copy, reused
     [System.NonSerialized][JsonIgnore] List<Item_Instance> _redressBuffer = null;
     [System.NonSerialized][JsonIgnore] bool _redressBufferInUse = false;
@@ -5148,76 +5166,100 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         OutfitSet projectedOutfit = null, IReadOnlyList<Item_Instance> projectedTakenOff = null)
     {
         result.Clear();
-        if (_redressWorn == null) _redressWorn = new HashSet<int>();
-        if (_redressAdded == null) _redressAdded = new HashSet<int>();
-        var worn = _redressWorn;
-        var added = _redressAdded;
+        bool pooled = !_redressBuildInUse;
+        HashSet<int> worn;
+        HashSet<int> added;
+        if (pooled)
+        {
+            if (_redressWorn == null) _redressWorn = new HashSet<int>();
+            if (_redressAdded == null) _redressAdded = new HashSet<int>();
+            worn = _redressWorn;
+            added = _redressAdded;
+            _redressBuildInUse = true;
+        }
+        else
+        {
+            worn = new HashSet<int>();
+            added = new HashSet<int>();
+        }
         worn.Clear();
         added.Clear();
-        if (projectedOutfit == null)
+        try
         {
-            var equipped = Body.EquippedItemRefs;
-            for (int i = 0; i < equipped.Count; i++) worn.Add(equipped[i]);
-        }
-
-        // A detached change hasn't called NoteTakenOff. Its removals are newer than the live history.
-        if (projectedTakenOff != null)
-        {
-            for (int i = projectedTakenOff.Count - 1; i >= 0; i--)
+            if (projectedOutfit == null)
             {
-                var item = projectedTakenOff[i];
-                if (IsRedressCandidate(item, layer, false, projectedOutfit) && Inventory.Contains(item) && added.Add(item.RefID))
-                    result.Add(item);
+                var equipped = Body.EquippedItemRefs;
+                for (int i = 0; i < equipped.Count; i++) worn.Add(equipped[i]);
             }
-        }
 
-        // what was taken off comes back first, latest first: a spare item of the same slot never takes its place
-        // (e.g. com_furniture_restroom undressing "lower", or the default clothes an outfit change took off)
-        if (takenOffRefs != null)
-        {
-            for (int i = takenOffRefs.Count - 1; i >= 0; i--)
+            // A detached change hasn't called NoteTakenOff. Its removals are newer than the live history.
+            if (projectedTakenOff != null)
             {
-                int id = takenOffRefs[i];
-                if (worn.Contains(id) || added.Contains(id)) continue;
-                Item_Instance item;
-                if (id <= -2) item = projectedOutfit == null && Wardrobe != null && Wardrobe.IsActivePiece(id) ? Wardrobe.GetVirtualItem(id) : null;
-                else
+                for (int i = projectedTakenOff.Count - 1; i >= 0; i--)
                 {
-                    item = scr_System_CampaignManager.current.FindItemInstanceByID(id);
-                    if (item != null && !Inventory.Contains(item)) item = null;
+                    var item = projectedTakenOff[i];
+                    if (IsRedressCandidate(item, layer, false, projectedOutfit) && Inventory.Contains(item) && added.Add(item.RefID))
+                        result.Add(item);
                 }
-                if (!IsRedressCandidate(item, layer, id <= -2, projectedOutfit)) continue;
-                result.Add(item);
-                added.Add(id);
             }
-        }
 
-        if (Wardrobe != null && projectedOutfit == null)
-        {
-            if (_redressPieces == null) _redressPieces = new List<Item_Instance>();
-            var pieces = _redressPieces;
-            Wardrobe.GetActivePieceItems(pieces);
-            for (int i = 0; i < pieces.Count; i++)
+            // what was taken off comes back first, latest first: a spare item of the same slot never takes its place
+            // (e.g. com_furniture_restroom undressing "lower", or the default clothes an outfit change took off)
+            if (takenOffRefs != null)
             {
-                var piece = pieces[i];
-                if (worn.Contains(piece.RefID) || added.Contains(piece.RefID)) continue;
-                if (!IsRedressCandidate(piece, layer, true)) continue;
-                result.Add(piece);
-                added.Add(piece.RefID);
+                for (int i = takenOffRefs.Count - 1; i >= 0; i--)
+                {
+                    int id = takenOffRefs[i];
+                    if (worn.Contains(id) || added.Contains(id)) continue;
+                    Item_Instance item;
+                    if (id <= -2) item = projectedOutfit == null && Wardrobe != null && Wardrobe.IsActivePiece(id) ? Wardrobe.GetVirtualItem(id) : null;
+                    else
+                    {
+                        item = scr_System_CampaignManager.current.FindItemInstanceByID(id);
+                        if (item != null && !Inventory.Contains(item)) item = null;
+                    }
+                    if (!IsRedressCandidate(item, layer, id <= -2, projectedOutfit)) continue;
+                    result.Add(item);
+                    added.Add(id);
+                }
             }
-            pieces.Clear();
+
+            if (Wardrobe != null && projectedOutfit == null)
+            {
+                List<Item_Instance> pieces;
+                if (pooled)
+                {
+                    if (_redressPieces == null) _redressPieces = new List<Item_Instance>();
+                    pieces = _redressPieces;
+                }
+                else pieces = new List<Item_Instance>();
+                Wardrobe.GetActivePieceItems(pieces);
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    var piece = pieces[i];
+                    if (worn.Contains(piece.RefID) || added.Contains(piece.RefID)) continue;
+                    if (!IsRedressCandidate(piece, layer, true)) continue;
+                    result.Add(piece);
+                    added.Add(piece.RefID);
+                }
+                pieces.Clear();
+            }
+            var contents = Inventory.Contents;
+            for (int i = 0; i < contents.Count; i++)
+            {
+                var item = contents[i];
+                if (item == null || worn.Contains(item.RefID) || added.Contains(item.RefID)) continue;
+                if (!IsRedressCandidate(item, layer, false, projectedOutfit)) continue;
+                result.Add(item);
+                added.Add(item.RefID);
+            }
         }
-        var contents = Inventory.Contents;
-        for (int i = 0; i < contents.Count; i++)
+        finally
         {
-            var item = contents[i];
-            if (item == null || worn.Contains(item.RefID) || added.Contains(item.RefID)) continue;
-            if (!IsRedressCandidate(item, layer, false, projectedOutfit)) continue;
-            result.Add(item);
-            added.Add(item.RefID);
+            worn.Clear();
+            added.Clear();
+            if (pooled) _redressBuildInUse = false;
         }
-        worn.Clear();
-        added.Clear();
     }
 
     /// <summary> equippable, of the layer (None = any), and - for an inventory item - not on a layer the active outfit overrides </summary>

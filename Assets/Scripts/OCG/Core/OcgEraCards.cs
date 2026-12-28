@@ -31,6 +31,7 @@ namespace MistEra.Duels.Ocg
             TypeFlip = 0x200000, TypeToon = 0x400000, TypeXyz = 0x800000, TypePendulum = 0x1000000, TypeLink = 0x4000000;
         public const uint TypeHyperdimension = 0x8000000;
         public const uint TypeEphemeral = 0x10000000;
+        public const uint TypeEraToken = 0x20000000;
 
         static readonly Dictionary<string, uint> Races = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase)
         {
@@ -215,6 +216,9 @@ namespace MistEra.Duels.Ocg
             return null;
         }
 
+        public static bool UsesEraTokenRules(List<string> tags) =>
+            tags != null && (tags.Contains("E.R.A") || tags.Contains("BlueArchive"));
+
         public static OcgLibrary.CardRow ToRow(OcgCatalogCard c)
         {
             var row = new OcgLibrary.CardRow { code = (uint)c.id, atk = c.atk, def = c.def, level = (uint)Math.Max(0, c.level) };
@@ -267,7 +271,13 @@ namespace MistEra.Duels.Ocg
                 if (Has("XYZ") || Has("Xyz")) row.type |= TypeXyz;
                 if (Has("Link")) row.type |= TypeLink;
                 if (Has("Ritual")) row.type |= TypeRitual;
-                if (Has("Token") && !Has("Persistent")) row.type |= TypeToken;
+                if (Has("Token") && !Has("Persistent"))
+                {
+                    row.type |= TypeToken;
+                    // Blue Archive originals use ERA rules without the E.R.A event tag.
+                    if (UsesEraTokenRules(c.tags))
+                        row.type |= TypeEraToken;
+                }
                 if (c.tuner || Has("Tuner")) row.type |= TypeTuner;
                 if (Has("Flip")) row.type |= TypeFlip;
                 if (Has("Pendulum")) row.type |= TypePendulum;

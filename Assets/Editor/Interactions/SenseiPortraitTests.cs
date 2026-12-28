@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -7,9 +8,32 @@ using UnityEngine;
 
 public class SenseiPortraitTests
 {
+    static void CheckCampaignPortraits()
+    {
+        var root = Path.Combine(Application.dataPath, "..", "Data/FactionDefs");
+        var japan = JObject.Parse(File.ReadAllText(Path.Combine(root, "JP_World/ErAV/campaign.json")));
+        var sandbox = japan["CampaignSettings"]["list"].Single(c => (string)c["ID"] == "campaign_erav");
+        foreach (var id in new[] { "campaign_jp_sandbox_free", "campaign_jp_sandbox_erav" })
+        {
+            var start = sandbox["extraOptions"].Single(o => (string)o["ID"] == id);
+            Assert.IsFalse(start["initializers"].Any(i => (string)i["initClass"] == "campaign_init_playerPortrait_fromBaseID"
+                || (string)i["initClass"] == "campaign_init_playerPortrait"), id);
+        }
+
+        var archive = JObject.Parse(File.ReadAllText(Path.Combine(root, "BA_Utnapishtim/Faction.json")));
+        var crew = archive["CampaignSettings"]["list"].Single(c => (string)c["ID"] == "campaign_starfarers");
+        foreach (var id in new[] { "campaign1_start_default", "campaign1_start_debug" })
+        {
+            var start = crew["extraOptions"].Single(o => (string)o["ID"] == id);
+            var portrait = start["initializers"].Single(i => (string)i["initClass"] == "campaign_init_playerPortrait_fromBaseID");
+            Assert.AreEqual("Campaign1_Sensei_Template", (string)portrait["initArguments"][0], id);
+        }
+    }
+
     [Test]
     public void PresetUsesAppearanceAndPortraitFallback()
     {
+        CheckCampaignPortraits();
         var oldControl = scr_System_CentralControl.current;
         var oldSerializer = scr_System_Serializer.current;
         var host = new GameObject("Sensei portrait test");

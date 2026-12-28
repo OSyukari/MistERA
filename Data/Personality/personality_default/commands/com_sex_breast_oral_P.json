@@ -661,12 +661,49 @@
                                                 "com_sex_breast_oral_P_FE_Partner_2",
                                                 "com_sex_breast_oral_P_FE_Partner_3"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_breast_oral_P_77",
+                                                "com_sex_breast_oral_P_78",
+                                                "com_sex_breast_oral_P_79"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_breast_oral_P_80",
+                                                "com_sex_breast_oral_P_81",
+                                                "com_sex_breast_oral_P_82"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_breast_oral_P_80",
-                                        "com_sex_breast_oral_P_81",
-                                        "com_sex_breast_oral_P_82"
+                                        "com_sex_breast_oral_P_77",
+                                        "com_sex_breast_oral_P_78",
+                                        "com_sex_breast_oral_P_79"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {
@@ -1509,7 +1546,7 @@
                 "com_sex_breast_oral_P_Begin_15": "“被绑着还要被这样用胸和嘴一起弄……”$self$咬住下唇偏过头，腕间的束缚跟着勒紧。",
                 "com_sex_breast_oral_P_Begin_16": "束缚让$self$无处可躲，她只能绷直脊背，硬着头皮承受$target$胸前与唇舌的双重夹击。",
                 "com_sex_breast_oral_P_Begin_17": "$self$任由$target$靠近，自己被$target$一边乳交一边含弄肉棒，呼吸微微一滞。",
-                "com_sex_breast_oral_P_Begin_18": "$self$轻轻抿了抿唇，没有推开被$target$一边乳交一边含弄肉棒的$target$。",
+                "com_sex_breast_oral_P_Begin_18": "$self$轻轻抿了抿唇，没有推开一边乳交一边含弄肉棒的$target$。",
                 "com_sex_breast_oral_P_Begin_19": "感受到肉棒传来的触碰，$self$下意识地轻颤了一下，顺势迎合上去。",
                 "com_sex_breast_oral_P_Ongoing_1": "施方还在用奶子和嘴同时套弄她的肉棒，$self$余光瞄到$target$站在一旁看着，窘得把脸埋低：“……别盯着看。”",
                 "com_sex_breast_oral_P_Ongoing_2": "“看够了没有……”$self$忍着身下传来的阵阵麻意，顶着$target$的视线咬紧了下唇。",

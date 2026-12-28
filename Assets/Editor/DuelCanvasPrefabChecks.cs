@@ -1669,6 +1669,35 @@ public sealed class DuelCanvasPrefabChecks
         Assert.AreSame(decision, Show(board.decision.choicesContent, 1));
         Assert.IsFalse(picker.gameObject.activeSelf);
         Assert.AreSame(picker, Show(board.picker.choicesContent, 3));
+
+        var type = typeof(scr_Menu_DuelCanvas);
+        type.GetField("cardPage", flags).SetValue(board, board.gameObject);
+        var inspect = type.GetMethod("ShowDeckInspection", flags);
+        var waiting = type.GetField("inspectingDeck", flags);
+        var entries = new List<OcgLogEntry>();
+        for (int i = 0; i < 6; i++)
+            entries.Add(new OcgLogEntry { Kind = OcgMsg.ConfirmCards, Seat = 1, Code = 46986414,
+                From = new OcgCardRef { Controller = 1, Location = OcgLocation.Deck } });
+        foreach (int count in new[] { 6, 2, 6 })
+        {
+            board.picker.gameObject.SetActive(count == 2);
+            inspect.Invoke(board, new object[] { entries, 0, count });
+            Assert.IsTrue(board.picker.gameObject.activeSelf && board.picker.window.gameObject.activeSelf);
+            Assert.IsTrue((bool)waiting.GetValue(board));
+            int visible = 0;
+            foreach (Transform tile in picker.cards)
+            {
+                if (!tile.gameObject.activeSelf) continue;
+                visible++;
+                Assert.IsFalse(tile.Find("Badge").gameObject.activeSelf);
+                Assert.IsFalse(tile.Find("Dim").gameObject.activeSelf);
+            }
+            Assert.AreEqual(count, visible);
+            if (count == 2) type.GetMethod("CancelBoardInput", flags).Invoke(board, null);
+            else board.Notify(board.picker.pickCloseButton.optionID);
+            Assert.IsFalse((bool)waiting.GetValue(board));
+            board.picker.ShowFolder(false);
+        }
     }
 
     public static void VerifyVictoryPanel(OcgDuelHost host)
@@ -1752,6 +1781,169 @@ public sealed class DuelCanvasPrefabChecks
         board.PrepareInitialVisibility();
     }
 
+    private static void VerifyRecoveryTriggers(OcgDuelHost host, scr_Menu_DuelBoard board, uint code)
+    {
+        const string script = "test_repeated_recovery.lua";
+        OcgLibrary.SetVirtualScript(script, $@"
+Debug.ReloadFieldBegin(0,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard({code},0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
+local source=Debug.AddCard(89631139,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK,true)
+for i=0,1 do Debug.AddCard(89631139,1,1,LOCATION_MZONE,i,POS_FACEUP_ATTACK,true) end
+local e=Effect.CreateEffect(source)
+e:SetType(EFFECT_TYPE_IGNITION)
+e:SetRange(LOCATION_MZONE)
+e:SetOperation(function()
+    Duel.Recover(0,100,REASON_EFFECT)
+    Duel.Recover(0,200,REASON_EFFECT)
+end)
+source:RegisterEffect(e)
+Debug.ReloadFieldEnd()");
+        try
+        {
+            using var duel = OcgDuel.Create(73);
+            Assert.IsTrue(duel.LoadScript(script));
+            duel.Start();
+            bool started = false, triggered = false, targeted = false;
+            var p = host.Prompt;
+            var title = typeof(scr_Menu_DuelCanvas).GetMethod("OcgResponseTitle", BindingFlags.NonPublic | BindingFlags.Instance);
+            string Question() => (string)title.Invoke(board, new object[] { host, 3, null, null, -1, null });
+            var commands = typeof(scr_Menu_DuelCanvas).GetMethod("AddChainCommands", BindingFlags.NonPublic | BindingFlags.Static);
+            var inspect = typeof(OcgInspection).GetMethod("Option", BindingFlags.NonPublic | BindingFlags.Static);
+            var entries = new List<OcgEffectInfo>();
+            OcgReply[] Menu(params int[] expected)
+            {
+                var replies = new List<OcgReply>();
+                void Add(int index, OcgReply reply)
+                {
+                    Assert.Less(replies.Count, expected.Length, $"Unexpected extra activation for {code}");
+                    Assert.AreEqual(expected[replies.Count], index);
+                    Assert.AreEqual(p.Chain(index), reply);
+                    replies.Add(reply);
+                }
+                commands.Invoke(null, new object[] { p, (System.Func<int, OcgEffectInfo>)(i => entries[i]),
+                    (System.Action<int, OcgReply>)Add });
+                Assert.AreEqual(expected.Length, replies.Count);
+                return replies.ToArray();
+            }
+            for (int step = 0; step < 500 && !duel.Ended; step++)
+            {
+                duel.Process();
+                for (int o = 0; o < duel.Length; o += OcgMsg.Length(duel.Buffer, o))
+                {
+                    byte msg = duel.Buffer[o];
+                    Assert.AreNotEqual(OcgMsg.Retry, msg);
+                    if (!OcgPrompt.IsPrompt(msg)) continue;
+                    Assert.IsTrue(p.Parse(duel.Buffer, o));
+                    if (p.Kind == OcgPromptKind.IdleCommand)
+                    {
+                        if (started)
+                        {
+                            Assert.IsTrue(triggered && targeted);
+                            var result = new OcgBoard();
+                            result.Read(duel, true);
+                            Assert.AreEqual(8300, result.Players[0].LP);
+                            Assert.AreEqual(1, result.Players[1].Grave.Count);
+                            Assert.IsNotNull(result.Players[1].MZone[0]);
+                            Assert.IsNull(result.Players[1].MZone[1]);
+                            return;
+                        }
+                        started = true;
+                        int recovery = p.Activatable.FindIndex(a => a.Card.Code == 89631139);
+                        Assert.GreaterOrEqual(recovery, 0, $"Recovery source for {code}");
+                        duel.Respond(p.Activate(recovery));
+                    }
+                    else if (p.Kind == OcgPromptKind.SelectChain && p.Activatable.Exists(a => a.Forced))
+                    {
+                        Assert.IsFalse(triggered, "Once per turn");
+                        triggered = true;
+                        Assert.AreEqual(2, p.Activatable.Count);
+                        for (int i = 0; i < p.Activatable.Count; i++)
+                        {
+                            Assert.AreEqual(code, p.Activatable[i].Card.Code);
+                            object[] args = { duel, i, p.Player, null };
+                            Assert.IsTrue((bool)inspect.Invoke(null, args), "Inspect the actual recovery prompt");
+                            entries.Add((OcgEffectInfo)args[3]);
+                        }
+                        Assert.AreNotEqual(0u, entries[0].Id);
+                        Assert.AreEqual(entries[0].Id, entries[1].Id);
+                        var first = p.Activatable[0];
+                        var original = p.Activatable[1];
+                        foreach (var mode in new[] { OcgResponseMode.On, OcgResponseMode.Auto, OcgResponseMode.Off })
+                        {
+                            host.ResponseMode = mode;
+                            Assert.IsFalse(host.TryTimingReply(out _), "Wait for manual activation in " + mode);
+                            Menu(0);
+                            Assert.AreEqual(2, p.Activatable.Count, "Drawing the menu must preserve both triggers");
+                        }
+                        // Sweet Marjoram additionally exercises interleaved alternatives and resolution.
+                        if (code != 79656239) return;
+                        var live = entries[1];
+                        var distinct = live;
+                        distinct.Id++;
+                        entries[1] = distinct;
+                        Menu(0, 1);
+                        entries[1] = default;
+                        Menu(0, 1);
+                        entries[1] = live;
+                        var other = original;
+                        other.Card.Sequence++;
+                        p.Activatable[1] = other;
+                        Assert.IsFalse(host.TryTimingReply(out _), "Separate copies");
+                        Menu(0, 1);
+                        other = original;
+                        other.Description++;
+                        p.Activatable[1] = other;
+                        Assert.IsFalse(host.TryTimingReply(out _), "Different effects");
+                        Menu(0, 1);
+                        p.Activatable.Add(original);
+                        p.Activatable.Add(other);
+                        entries.Add(live);
+                        entries.Add(distinct);
+                        Menu(0, 1, 3);
+                        p.Activatable.RemoveRange(2, 2);
+                        entries.RemoveRange(2, 2);
+                        for (int i = 0; i < 7; i++) host.Board.Chain.Add(new OcgChainLink { Code = 89631139 });
+                        var labels = LocalizeDictionary.Instance.Index;
+                        Assert.AreEqual(labels.Entries[labels.cachedLang]["duel_Board_mandatory_chain"], Question());
+                        other = original;
+                        other.Forced = false;
+                        p.Activatable[1] = other;
+                        Assert.IsFalse(host.TryTimingReply(out _), "Mixed window");
+                        Menu(0, 1);
+                        Assert.AreEqual(labels.Entries[labels.cachedLang]["duel_Board_mandatory_chain"], Question());
+                        p.Activatable[0] = other;
+                        Menu(0, 1);
+                        Assert.AreEqual(labels.Entries[labels.cachedLang]["duel_Board_ask_chain"], Question());
+                        host.ResponseMode = OcgResponseMode.On;
+                        Assert.IsFalse(host.TryTimingReply(out _), "Optional responses stay open at chain seven");
+                        host.ResponseMode = OcgResponseMode.Off;
+                        Assert.IsTrue(host.TryTimingReply(out var pass));
+                        Assert.AreEqual(p.Pass(), pass);
+                        host.Board.Chain.Clear();
+                        p.Activatable[0] = first;
+                        p.Activatable[1] = original;
+                        Assert.IsFalse(host.TryTimingReply(out _));
+                        var visible = Menu(0);
+                        duel.Respond(visible[0]);
+                    }
+                    else if (p.Kind == OcgPromptKind.SelectChain) duel.Respond(p.Pass());
+                    else if (p.Kind == OcgPromptKind.SelectCard)
+                    {
+                        Assert.IsTrue(triggered && !targeted);
+                        targeted = true;
+                        Assert.AreEqual(2, p.Cards.Count);
+                        duel.Respond(p.Pick(p.Cards.FindIndex(c => c.Card.Sequence == 1)));
+                    }
+                    else Assert.Fail("Unexpected recovery prompt " + p.Kind);
+                }
+            }
+            Assert.Fail("Recovery scenario did not return to main phase");
+        }
+        finally { OcgLibrary.RemoveVirtualScript(script); }
+    }
+
     private static void VerifyResponseModes(scr_Menu_DuelBoard board)
     {
         const uint maxx = 23434538, blue = 89631139, dugg = 24079759, entrance = 90711610;
@@ -1811,6 +2003,11 @@ public sealed class DuelCanvasPrefabChecks
         OcgDuelHost Open(uint first, OcgResponseMode mode) => new OcgDuelHost(73,
             new[] { main, main }, new[] { empty, empty }, 0, false, false, startHand: 1,
             topCards: new[] { new[] { first, blue }, new[] { blue } }) { ResponseMode = mode };
+
+        OcgScriptAnalysisChecks.VerifyTriggerEquivalence();
+        using (var host = Open(blue, OcgResponseMode.On))
+            foreach (uint code in OcgScriptAnalysisChecks.RecoveryTriggers)
+                VerifyRecoveryTriggers(host, board, code);
 
         using (var host = Open(maxx, OcgResponseMode.Auto))
         {
@@ -1939,6 +2136,8 @@ public sealed class DuelCanvasPrefabChecks
     private static void VerifyCurtainPrompt(scr_Menu_DuelBoard board)
     {
         OcgLibrary.InitializeDefault(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Data")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(Application.dataPath, "..",
+            "Mods", "OcgScripts", "Cards", "OCG", "eraocg_archetypes.json")));
         VerifyResponseModes(board);
         const uint curtain = 41350417, magician = 46986414;
         uint[] main = { curtain, magician, magician, magician, magician, magician };
@@ -2017,6 +2216,69 @@ public sealed class DuelCanvasPrefabChecks
         Check(bao, 1);
         Check(bao, 0, single: true);
         Check(spell, 1);
+        CheckDestination(39775, 60303688, false);
+        CheckDestination(46640168, 60764609, true);
+
+        // SELECT_OPTION contains no card. Durga picks a monster during resolution,
+        // while Lacrima targets one when its chain link is created.
+        void CheckDestination(uint code, uint monster, bool targeted)
+        {
+            using var host = new OcgDuelHost(73, new[] { new[] { blue }, new[] { blue } },
+                new[] { System.Array.Empty<uint>(), System.Array.Empty<uint>() }, 0, false, false, startHand: 0);
+            var card = new OcgCardRef { Code = monster, Location = OcgLocation.Grave, Position = OcgPosition.FaceUp };
+            host.Board.Players[0].Grave.Add(new OcgCardInfo { Code = monster, Location = card.Location, Position = card.Position });
+            host.Board.Chain.Add(new OcgChainLink { Code = code });
+            host.Log.Add(new OcgLogEntry { Kind = OcgMsg.Chaining, Code = code, Group = 1, Link = 1 });
+            if (targeted)
+                host.Log.Add(new OcgLogEntry { Kind = OcgMsg.BecomeTarget, Code = monster, From = card, Group = 1, Link = 1 });
+            host.Log.Add(new OcgLogEntry { Kind = OcgMsg.ChainSolving, Code = code, Group = 1, Link = 1 });
+            var p = host.Prompt;
+            if (!targeted)
+            {
+                p.Kind = OcgPromptKind.SelectCard;
+                p.Min = p.Max = 1;
+                p.Cards.Add(new OcgPromptCard { Card = card });
+                typeof(OcgDuelHost).GetMethod("TrackOptionSelection", hidden).Invoke(host, new object[] { p.Pick(0) });
+                p.Cards.Clear();
+            }
+            p.Kind = OcgPromptKind.Option;
+            p.Values.AddRange(new uint[] { 1190, 1152 });
+            var language = LocalizeDictionary.Instance.Index;
+            foreach (var lang in new[] { "zh-cn", "en-us" })
+            {
+                language.cachedLang = lang;
+                LocalizeDictionary.ClearCache();
+                bool cn = lang == "zh-cn";
+                var choices = new List<(string label, OcgReply reply, string tip)>();
+                object[] args = { host, p, choices, null, null, -1, null };
+                string title = (string)canvas.GetMethod("OcgOptionQuestion", hidden).Invoke(board, args);
+                string Name(uint id) => (string)canvas.GetMethod("OcgCardName", BindingFlags.NonPublic | BindingFlags.Static)
+                    .Invoke(null, new object[] { id });
+                StringAssert.Contains(Name(code), (string)args[3]);
+                StringAssert.Contains("①", (string)args[3]);
+                StringAssert.Contains(Name(monster), title);
+                StringAssert.Contains(targeted ? (cn ? "对象" : "target") : (cn ? "墓地" : "GY"), title);
+                Assert.AreEqual(2, choices.Count);
+                Assert.AreEqual(cn ? "选项1 加入手卡" : "Option 1 Add to hand", choices[0].label);
+                Assert.AreEqual(cn ? "选项2 特殊召唤" : "Option 2 Special Summon", choices[1].label);
+                Assert.Zero(choices[0].reply.Value);
+                Assert.AreEqual(1, choices[1].reply.Value);
+            }
+            // A second target or an intervening event makes the subject ambiguous.
+            if (targeted)
+                host.Log.Insert(1, new OcgLogEntry { Kind = OcgMsg.BecomeTarget, Group = 1, Link = 1, Code = blue });
+            else
+                host.Log.Add(new OcgLogEntry { Kind = OcgMsg.Move, Group = 1, Link = 1, Code = monster });
+            p.Values.Reverse();
+            var reversed = new List<(string label, OcgReply reply, string tip)>();
+            var fallback = (string)canvas.GetMethod("OcgOptionQuestion", hidden).Invoke(board,
+                new object[] { host, p, reversed, null, null, -1, null });
+            Assert.AreEqual("Choose where to send this monster", fallback);
+            Assert.AreEqual("Option 1 Special Summon", reversed[0].label);
+            Assert.AreEqual("Option 2 Add to hand", reversed[1].label);
+            Assert.Zero(reversed[0].reply.Value);
+            Assert.AreEqual(1, reversed[1].reply.Value);
+        }
 
         // Replay filtered SELECT_OPTION payloads through the actual question builder.
         // The core expects a dense reply even when the displayed numbers have gaps.
@@ -2026,8 +2288,147 @@ public sealed class DuelCanvasPrefabChecks
             CheckNumbers(93481594, 1, 1, 3);
             CheckNumbers(93481594, 1, 2, 3);
             CheckNumbers(27870337, 0, 3);
+            CheckNumbers(27870337, 0, 2, 3);
             CheckNumbers(95113856, 1, 1, 2, 3, 4);
             CheckNumbers(81560239, 1, 1, 2);
+            CheckMixed(35487920, 2, "Shuffle into the Deck");
+            CheckMixed(45536531, 3, "Place face-up on the field");
+            CheckMixed(8165596, 2, "Attach as Xyz Material");
+            VerifyAllMenus();
+            void VerifyAllMenus()
+            {
+                var language = LocalizeDictionary.Instance.Index;
+                var commands = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
+                    Path.Combine(Application.dataPath, "..", "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw",
+                        "Localization", "duel_cards_nsfw_loc.json"))).Dictionary;
+                // Render all labels with the production formatter. The source-card
+                // preview loads the whole catalog per lookup outside PlayMode.
+                var build = canvas.GetMethod("OcgOptionChoices", BindingFlags.Static | BindingFlags.NonPublic);
+                foreach (string lang in new[] { "zh-cn", "en-us" })
+                {
+                    foreach (var entry in commands.Entries[lang])
+                        if (entry.Key.StartsWith("duel_card_798")) language.Entries[lang][entry.Key] = entry.Value;
+                    language.cachedLang = lang;
+                    LocalizeDictionary.ClearCache();
+                    OcgScriptAnalysisChecks.VerifyOptionInventory(Render);
+                    Render(0, new uint[] { 60, 61 });
+                    Render(0, new uint[] { 1163, 58083496u * 16 + 2, 93481594u * 16 + 5 });
+                    Render(0, new uint[] { 10, 39910367u * 16 });
+                    // Also exercise native menus, which have no SelectOption call.
+                    foreach (var pair in language.Entries[lang])
+                    {
+                        if (!pair.Key.StartsWith("duel_Board_menu_")) continue;
+                        string[] key = pair.Key.Split('_');
+                        uint id = uint.Parse(key[3]);
+                        string[] parts = pair.Value.Split('|');
+                        Assert.IsNotEmpty(parts[0], pair.Key);
+                        var ids = new List<uint>();
+                        for (int j = 1; j < parts.Length; j++)
+                        {
+                            var fields = parts[j].Split('=');
+                            Assert.AreEqual(2, fields.Length, pair.Key);
+                            uint slot = uint.Parse(fields[0]);
+                            Assert.Less(slot, 16u, pair.Key);
+                            Assert.IsNotEmpty(fields[1], pair.Key);
+                            Assert.IsFalse(ids.Contains(id * 16 + slot), pair.Key);
+                            ids.Add(id * 16 + slot);
+                        }
+                        Assert.GreaterOrEqual(ids.Count, 2, pair.Key);
+                        Assert.AreEqual(uint.Parse(key[4]), ids[0] & 15, pair.Key);
+                        Render(id, ids.ToArray());
+                        if (id is 99551 or 99665 or 99666 or 99770)
+                        {
+                            string lua = File.ReadAllText(Path.Combine("Mods", "OcgScriptsEra", "OcgScriptsEra", "c" + id + ".lua"));
+                            foreach (uint desc in ids)
+                                StringAssert.Contains("SetDescription(aux.Stringid(" + id + "," + (desc & 15) + "))", lua);
+                        }
+                    }
+                    foreach (uint standard in new uint[] { 1164, 1165, 1166 })
+                        Render(0, new[] { standard, 0u });
+                    foreach (var key in language.Entries[lang].Keys)
+                    {
+                        var procedure = System.Text.RegularExpressions.Regex.Match(key,
+                            @"^duel_Board_option_(?:extra|proc)_(\d+)_(\d+)$");
+                        if (!procedure.Success) continue;
+                        uint id = uint.Parse(procedure.Groups[1].Value);
+                        uint standard = id switch
+                        {
+                            59573 => 1166, 59574 or 59783 or 6034 => 1165, 73218989 => 1164, _ => 1
+                        };
+                        Render(id, new[] { standard, id * 16 + uint.Parse(procedure.Groups[2].Value) });
+                    }
+
+                    void Render(uint id, uint[] values)
+                    {
+                        var prompt = new OcgPrompt { Kind = OcgPromptKind.Option };
+                        prompt.Values.AddRange(values);
+                        var pending = new OcgLogEntry { Kind = OcgMsg.ChainSolving, Code = id };
+                        var choices = new List<(string label, OcgReply reply, string tip)>();
+                        var title = (string)build.Invoke(null, new object[] { prompt, pending, choices, null, null, null, 0 });
+                        string context = lang + " card " + id + " values " + string.Join(",", values);
+                        Assert.IsNotEmpty(title, context);
+                        if (id == 86937530 && values.Length == 1)
+                            StringAssert.Contains(lang == "zh-cn" ? "当前可选项" : "Only available choice", title);
+                        Assert.AreEqual(values.Length, choices.Count, context);
+                        var actions = new HashSet<string>();
+                        for (int i = 0; i < values.Length; ++i)
+                        {
+                            string label = choices[i].label;
+                            var match = System.Text.RegularExpressions.Regex.Match(label,
+                                lang == "zh-cn" ? @"^选项\d+ (.+)$" : @"^Option \d+ (.+)$");
+                            Assert.IsTrue(match.Success, context + " " + label);
+                            string action = match.Groups[1].Value.Trim();
+                            Assert.IsNotEmpty(action, context);
+                            Assert.IsFalse(action.StartsWith("#"), context);
+                            Assert.IsTrue(actions.Add(action), context + " duplicate " + action);
+                            Assert.AreEqual(i, choices[i].reply.Value, context);
+                            if (values[i] == 1213)
+                                StringAssert.Contains(id == 27170599 ? "2000" : lang == "zh-cn" ? "同名卡" : "copy", action);
+                        }
+                    }
+                }
+            }
+            CheckExtraDeck(35569555, 3, 4);
+            CheckExtraDeck(35569555, 3);
+            CheckExtraDeck(35569555, 4);
+            CheckExtraDeck(14220547, 1, 2);
+            CheckExtraDeck(60921537, 1, 2);
+            void CheckExtraDeck(uint code, params uint[] slots)
+            {
+                var prompt = new OcgPrompt { Kind = OcgPromptKind.Option };
+                foreach (uint slot in slots) prompt.Values.Add(code * 16 + slot);
+                foreach (string lang in new[] { "zh-cn", "en-us" })
+                {
+                    LocalizeDictionary.Instance.Index.cachedLang = lang;
+                    LocalizeDictionary.ClearCache();
+                    bool cn = lang == "zh-cn";
+                    var choices = new List<(string label, OcgReply reply, string tip)>();
+                    string title = (string)canvas.GetMethod("OcgOptionQuestion", hidden).Invoke(board,
+                        new object[] { host, prompt, choices, null, null, -1, null });
+                    StringAssert.Contains(cn ? "哪一方的额外卡组" : "whose Extra Deck", title);
+                    StringAssert.Contains(cn ? "送去墓地" : "to the GY", title);
+                    Assert.AreEqual(slots.Length, choices.Count);
+                    for (int i = 0; i < slots.Length; ++i)
+                    {
+                        bool own = slots[i] == 3 || slots[i] == 1;
+                        string pile = cn ? (own ? "自己的额外卡组" : "对方的额外卡组")
+                            : (own ? "Your Extra Deck" : "Opponent’s Extra Deck");
+                        Assert.AreEqual((cn ? "选项" : "Option ") + (i + 1) + " " + pile, choices[i].label);
+                        Assert.AreEqual(i, choices[i].reply.Value);
+                    }
+                }
+            }
+            void CheckMixed(uint code, uint slot, string action)
+            {
+                var prompt = new OcgPrompt { Kind = OcgPromptKind.Option };
+                prompt.Values.AddRange(new uint[] { 1190, code * 16 + slot });
+                var choices = new List<(string label, OcgReply reply, string tip)>();
+                canvas.GetMethod("OcgOptionQuestion", hidden).Invoke(board,
+                    new object[] { host, prompt, choices, null, null, -1, null });
+                Assert.AreEqual("Option 1 Add to hand", choices[0].label);
+                Assert.AreEqual("Option 2 " + action, choices[1].label);
+                Assert.AreEqual(1, choices[1].reply.Value);
+            }
             void CheckNumbers(uint code, uint firstSlot, params int[] printed)
             {
                 var prompt = new OcgPrompt { Kind = OcgPromptKind.Option };
@@ -2038,9 +2439,6 @@ public sealed class DuelCanvasPrefabChecks
                 Assert.AreEqual(printed.Length, choices.Count);
                 for (int i = 0; i < printed.Length; i++)
                 {
-                    var text = (string)canvas.GetMethod("OcgChoiceText", BindingFlags.NonPublic | BindingFlags.Static)
-                        .Invoke(null, new object[] { prompt.Values[i] });
-                    Assert.AreEqual(text ?? "Option " + printed[i], choices[i].label);
                     Assert.AreEqual(i, choices[i].reply.Value);
                     StringAssert.Contains("Script summary", choices[i].tip);
                     string[] actions = code switch
@@ -2052,6 +2450,15 @@ public sealed class DuelCanvasPrefabChecks
                         _ => throw new System.ArgumentOutOfRangeException(nameof(code))
                     };
                     StringAssert.Contains(actions[printed[i] - 1], choices[i].tip);
+                    string[] buttonActions = code switch
+                    {
+                        93481594 => new[] { "Discard 1, search 2, may summon", "Extra Pendulum Summon", "Summon 2 from Pendulum Zones" },
+                        27870337 => new[] { "Place 1 scale", "Place both scales", "Draw 2 with both scales" },
+                        95113856 => new[] { "Field", "Random card in hand", "GY", "Top of Deck" },
+                        81560239 => new[] { "From the Deck", "From the hand" },
+                        _ => throw new System.ArgumentOutOfRangeException(nameof(code))
+                    };
+                    Assert.AreEqual("Option " + printed[i] + " " + buttonActions[printed[i] - 1], choices[i].label);
                 }
             }
         }

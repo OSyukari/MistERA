@@ -181,6 +181,103 @@ public class OcgDogmatikaBrandedChecks
     }
 
     [Test]
+    public void GeneratedKamaTokensHonorOwnerGenderAndRitualRestrictions()
+    {
+        Init();
+        var ids = new uint[] { 79775, 39770 };
+        var table = OcgDuelHost.GenderTable(ids, null);
+        Assert.AreEqual(OcgEraCards.GenderFemale, table[159773]);
+        Assert.AreEqual(OcgEraCards.GenderFemale, table[179776]);
+        var linked = OcgDuelHost.GenderTable(ids, new Dictionary<int, string> { [159773] = "Male" });
+        Assert.AreEqual(OcgEraCards.GenderMale, linked[159773]);
+        string lua = @"
+EraGenderTable={[159773]=" + linked[159773] + @",[179776]=" + table[179776] + @"}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(79775,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(39770,0,0,LOCATION_HAND,1,POS_FACEUP)
+Debug.AddCard(159773,0,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local t=Debug.AddCard(179776,0,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+local lock=Effect.CreateEffect(t)
+lock:SetType(EFFECT_TYPE_SINGLE)
+lock:SetCode(EFFECT_CANNOT_BE_RITUAL_MATERIAL)
+lock:SetValue(1)
+t:RegisterEffect(lock)";
+        bool checkedIdle = false;
+        RunScenario(lua, (p, i) =>
+        {
+            if (p.Kind != OcgPromptKind.IdleCommand) return DefaultSelect(p);
+            checkedIdle = true;
+            Assert.Less(FindAct(p, 79775), 0);
+            return null;
+        });
+        Assert.IsTrue(checkedIdle);
+    }
+
+    [TestCase(true, false)]
+    [TestCase(false, false)]
+    [TestCase(true, true)]
+    [TestCase(false, true)]
+    public void BrandTokenOnOpponentFieldSupportsQuemAndSabbat(bool fusion, bool recover)
+    {
+        Init();
+        uint[] opening = fusion ? new uint[] { 79776 } : new uint[] { 79776, 79775 };
+        uint[] main = fusion ? new uint[] { 79776, 39773, 79776 } : new uint[] { 79776, 79775, 39770, 79776 };
+        uint[] extra = fusion ? new uint[] { 59773 } : Array.Empty<uint>();
+        using var host = new OcgDuelHost(79776, new[] { main, main }, new[] { extra, extra }, 0, false, false,
+            startHand: opening.Length, topCards: new[] { opening, opening },
+            genders: OcgDuelHost.GenderTable(main, null));
+        host.Advance();
+        int action = 0;
+        uint summoned = fusion ? 59773u : 39770u;
+        bool offered = false;
+        for (int i = 0; i < 80 && host.AwaitingHuman; i++)
+        {
+            var p = host.Prompt;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (action == (fusion ? 3 : 2)) break;
+                if (action == 1) Assert.AreEqual(1, CountMZone(host.Board.Players[1], 179776));
+                if (fusion && action == 1)
+                {
+                    int summon = p.Summonable.FindIndex(card => card.Code == 39773);
+                    Assert.GreaterOrEqual(summon, 0);
+                    host.Reply(p.Summon(summon));
+                }
+                else
+                {
+                    uint code = action == 0 ? 79776u : fusion ? 39773u : 79775u;
+                    int act = FindAct(p, code);
+                    Assert.GreaterOrEqual(act, 0, "Cannot activate " + code);
+                    host.Reply(p.Activate(act));
+                }
+                action++;
+            }
+            else if (p.Kind == OcgPromptKind.EffectYesNo && p.Card.Code == summoned)
+            {
+                // Makara can add this material to hand and Papiyas can revive it.
+                Assert.AreEqual(1, CountZone(host.Board.Players[0].Grave, 179776), "Material reaches its owner's GY");
+                offered = true;
+                host.Reply(recover ? p.Yes() : p.No());
+            }
+            else if (p.Kind == OcgPromptKind.SelectChain) host.Reply(p.Pass());
+            else if (offered && recover && p.Kind == OcgPromptKind.SelectCard && FindCard(p, 179776) >= 0)
+                host.Reply(p.Select(new[] { FindCard(p, 179776) }));
+            else host.Reply(DefaultSelect(p));
+        }
+        Assert.AreEqual(1, CountMZone(host.Board.Players[0], summoned));
+        Assert.IsTrue(offered, "Expected the on-summon recovery effect");
+        Assert.AreEqual(0, CountMZone(host.Board.Players[1], 179776));
+        Assert.AreEqual(recover ? 0 : 1, CountZone(host.Board.Players[0].Grave, 179776));
+        Assert.AreEqual(recover && fusion ? 1 : 0, CountZone(host.Board.Players[0].Hand, 179776));
+        Assert.AreEqual(recover && !fusion ? 1 : 0, CountMZone(host.Board.Players[0], 179776));
+        Assert.AreEqual(0, CountZone(host.Board.Players[1].Grave, 179776));
+        Assert.IsEmpty(scriptErrors, string.Join("\n", scriptErrors));
+    }
+
+    [Test]
     public void AllEraAndOcgDogmatikaBrandedDespiaCardsSupported()
     {
         Init();

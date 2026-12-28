@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace MistEra.Duels.Ocg
 {
@@ -164,6 +165,7 @@ namespace MistEra.Duels.Ocg
         // (catalog gender when none is linked). Fixed for the duel; card effects change gender on top (era.lua).
         public const int DuelistAvatarSeat0 = 100068, DuelistAvatarSeat1 = 100069;
         public readonly Dictionary<int, int> Genders;
+        public readonly Dictionary<int, int> OpponentGenders;
         public readonly Dictionary<int, string> CharacterBaseIds;
         public readonly int[] DuelistCodes;
         public readonly bool[] DuelistHasPenis;
@@ -254,13 +256,87 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
             return duelistInfo = info;
         }
 
+        // QUERY_OWNER describes the physical host. A stored character and each
+        // Xyz material can belong to different duelists. Read these only for
+        // cards that need them, once per prompt, outside the simulation.
+        readonly Dictionary<(int seat, byte location, int sequence), int[]> representedOwners = new();
+        readonly Dictionary<(int seat, byte location, int sequence), int> copiedGenders = new();
+        (int replies, int debug) representedAt;
+
+        public bool TryCopiedGender(int seat, byte location, int sequence, out int gender)
+        {
+            gender = 0;
+            return representedAt == (Replies.Count, DebugVersion) &&
+                copiedGenders.TryGetValue((seat, location, sequence), out gender);
+        }
+
+        public int[] RepresentedOwners(int seat, byte location, int sequence, int materials)
+        {
+            if ((uint)seat > 1 || !HasPrompt || Finished || VictoryPending || PlanPending || Duel.Handle == IntPtr.Zero)
+                return null;
+            if (representedAt != (Replies.Count, DebugVersion))
+            {
+                representedOwners.Clear();
+                copiedGenders.Clear();
+                representedAt = (Replies.Count, DebugVersion);
+            }
+            var key = (seat, location, sequence);
+            if (representedOwners.TryGetValue(key, out var owners)) return owners;
+            owners = new int[2 + materials];
+            Array.Fill(owners, -1);
+            const string prefix = "era_owners:";
+            void Read(IntPtr handle, string message)
+            {
+                if (handle != Duel.Handle || !message.StartsWith(prefix, StringComparison.Ordinal)) return;
+                var fields = message.Substring(prefix.Length).Split(',');
+                if (fields.Length == 2 && fields[0] == "gender" && int.TryParse(fields[1], out int gender))
+                {
+                    copiedGenders[key] = gender;
+                    return;
+                }
+                if (fields.Length == 2 && int.TryParse(fields[0], out int index) && (uint)index < owners.Length &&
+                    int.TryParse(fields[1], out int player) && (uint)player <= 1)
+                    owners[index] = CoreToSeat(player);
+            }
+            string name = "era_owners_" + System.Threading.Interlocked.Increment(ref genderScriptSerial) + ".lua";
+            string query = $"local c=Duel.GetFieldCard({SeatToCore(seat)},{location},{sequence})\n" + @"
+if not c then return end
+local function read(i,x)
+    local owner=Era and Era.OriginOwner and Era.OriginOwner(x) or x:GetOwner()
+    Debug.Message('era_owners:'..i..','..owner)
+end
+read(0,c)
+if ERA_FLAG_COPIED_GENDER and c:GetFlagEffect(ERA_FLAG_COPIED_GENDER)>0 then
+    Debug.Message('era_owners:gender,'..Era.Gender(c))
+end
+if Era and Era.OriginCode2 and Era.OriginCode2(c)>0 then Debug.Message('era_owners:1,'..Era.OriginOwner2(c)) end
+if c:GetOverlayCount()>0 then
+    for x in aux.Next(c:GetOverlayGroup()) do read(2+x:GetSequence(),x) end
+end";
+            OcgLibrary.SetVirtualScript(name, query);
+            OcgLibrary.Notify += Read;
+            try { if (!Duel.LoadScript(name)) return null; }
+            finally
+            {
+                OcgLibrary.Notify -= Read;
+                OcgLibrary.RemoveVirtualScript(name);
+            }
+            representedOwners[key] = owners;
+            return owners;
+        }
+
         // Query the committed core only at a prompt. Debug output is synchronous and
         // does not enqueue a Stage notification or advance the replay stream.
         (int replies, int debug, int seat, byte location, int sequence) touchKey;
         int[] touchRecords;
+        int touchOwner = -1;
 
         public IReadOnlyList<int> TouchSnapshot(int seat, byte location, int sequence, bool refresh = false)
+            => TouchSnapshot(seat, location, sequence, out _, refresh);
+
+        public IReadOnlyList<int> TouchSnapshot(int seat, byte location, int sequence, out int ownerSeat, bool refresh = false)
         {
+            ownerSeat = -1;
             if ((uint)seat > 1 || !HasPrompt || Finished || VictoryPending || PlanPending || Duel.Handle == IntPtr.Zero) return null;
             var player = Board.Players[SeatToCore(seat)];
             var slots = location == OcgLocation.MZone ? player.MZone :
@@ -268,7 +344,10 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
             if (slots == null || (uint)sequence >= slots.Length || slots[sequence]?.FaceUp != true) return null;
             var key = (Replies.Count, DebugVersion, seat, location, sequence);
             if (!refresh && touchKey == key && touchRecords != null)
+            {
+                ownerSeat = touchOwner;
                 return touchRecords.Length == 0 ? null : touchRecords;
+            }
 
             const string prefix = "era_touch:";
             var records = new List<int>(5);
@@ -296,6 +375,8 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
             if (invalid || (records.Count > 0 && records[0] != 0)) return null;
             touchKey = key;
             touchRecords = records.ToArray();
+            ownerSeat = touchOwner = touchRecords.Length > 0 ? RecordOwner(touchRecords[3]) : -1;
+            if (touchRecords.Length > 0) touchRecords[3] &= 0xffffff;
             return touchRecords.Length == 0 ? null : touchRecords;
         }
 
@@ -304,11 +385,15 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
             int lp = 8000, int startHand = 5, int drawCount = 1, Dictionary<int, int> genders = null, bool dark = false,
             int[] duelistCodes = null, int[] startHands = null, uint[][] topCards = null,
             OcgLibrary.CardRow[] duelistRows = null, bool[] duelistHasPenis = null, McDuelistStats[] mcStats = null,
-            Dictionary<int, string> characterBaseIds = null)
+            Dictionary<int, string> characterBaseIds = null, Dictionary<int, int> opponentGenders = null)
         {
             this.startHands = startHands;
             this.topCards = topCards;
-            Genders = genders ?? new Dictionary<int, int>();
+            Genders = genders == null ? GenderTable(mains[0].Concat(mains[1]).Concat(extras[0]).Concat(extras[1]), null)
+                : new Dictionary<int, int>(genders);
+            OpponentGenders = opponentGenders == null ? null : new Dictionary<int, int>(opponentGenders);
+            if (genders != null) OcgLibrary.AddGeneratedGenders(Genders, null);
+            if (OpponentGenders != null) OcgLibrary.AddGeneratedGenders(OpponentGenders, null);
             CharacterBaseIds = characterBaseIds;
             DuelistCodes = duelistCodes != null && duelistCodes.Length >= 2 ? new[] { duelistCodes[0], duelistCodes[1] } : new int[2];
             DuelistHasPenis = duelistHasPenis?.Length == 2 ? (bool[])duelistHasPenis.Clone() : new bool[2];
@@ -367,22 +452,24 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
         {
             var sb = new System.Text.StringBuilder("EraGenderTable={");
             foreach (var kv in Genders) sb.Append('[').Append(kv.Key).Append("]=").Append(kv.Value).Append(',');
+            if (OpponentGenders != null)
+            {
+                sb.Append("}\nEraOpponentGenderTable={");
+                foreach (var kv in OpponentGenders) sb.Append('[').Append(kv.Key).Append("]=").Append(kv.Value).Append(',');
+            }
             sb.Append("}\nEraCardTable={");
+            OcgLibrary.AppendGeneratedEraCards(sb);
             var seen = new HashSet<uint>();
             for (int seat = 0; seat < 2; seat++)
             {
-                foreach (var c in mains[seat])
-                    if (seen.Add(c) && OcgLibrary.IsEraCard((int)c))
-                        sb.Append('[').Append(c).Append("]=true,");
-                foreach (var c in extras[seat])
-                    if (seen.Add(c) && OcgLibrary.IsEraCard((int)c))
-                        sb.Append('[').Append(c).Append("]=true,");
+                seen.UnionWith(mains[seat]);
+                seen.UnionWith(extras[seat]);
             }
             foreach (var code in seen)
             {
                 int source = OcgLibrary.BaseId((int)code);
-                if (source != code && !seen.Contains((uint)source) && OcgLibrary.IsEraCard(source))
-                    sb.Append('[').Append(source).Append("]=true,");
+                if (source != code && OcgLibrary.IsEraCard(source))
+                    sb.Append('[').Append(code).Append("]=true,");
             }
             sb.Append("}\nEraCharacterTable={");
             foreach (var cid in OcgLibrary.AllCharacterCardIds())
@@ -438,6 +525,7 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
         public static Dictionary<int, int> GenderTable(IEnumerable<uint> codes, IDictionary<int, string> linked)
         {
             var table = new Dictionary<int, int>();
+            OcgLibrary.AddGeneratedGenders(table, linked);
             foreach (var code in codes)
             {
                 int id = (int)code;
@@ -463,6 +551,8 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
                 levels = new[] { Level[0], Level[1] },
                 lp = lp, startHand = startHand, drawCount = drawCount, startHands = startHands, topCards = topCards,
                 dark = Dark, genders = new Dictionary<int, int>(Genders),
+                opponentGenders = OpponentGenders == null ? null : new Dictionary<int, int>(OpponentGenders),
+                characterBaseIds = CharacterBaseIds == null ? null : new Dictionary<int, string>(CharacterBaseIds),
                 duelistCodes = new[] { DuelistCodes[0], DuelistCodes[1] },
                 duelistRows = Duel.DuelistRows, duelistHasPenis = DuelistHasPenis,
                 mcStats = (McDuelistStats[])mcStats.Clone(),
@@ -497,7 +587,8 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
 #endif
             var host = new OcgDuelHost(save.seed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
                 save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes,
-                save.startHands, save.topCards, save.duelistRows, save.duelistHasPenis, save.mcStats) { RestoredFrom = save };
+                save.startHands, save.topCards, save.duelistRows, save.duelistHasPenis, save.mcStats,
+                save.characterBaseIds, save.opponentGenders) { RestoredFrom = save };
             host.CopyMeta(save);
             host.Duel.EraSource = eraSource;
             host.Duel.ReplayEra(save.eraLog ?? new List<int>());
@@ -540,7 +631,8 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
 #endif
             var host = new OcgDuelHost(newSeed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
                 save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes,
-                save.startHands, save.topCards, save.duelistRows, save.duelistHasPenis, save.mcStats);
+                save.startHands, save.topCards, save.duelistRows, save.duelistHasPenis, save.mcStats,
+                save.characterBaseIds, save.opponentGenders);
             host.CopyMeta(save);
             host.Step();
             return host;
@@ -591,6 +683,13 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
         }
 
         public int CoreToSeat(int player) => player > 1 ? player : player ^ FirstSeat;
+
+        // era.lua encodes original core owner + 1 in bits 24–25. Zero is a legacy record.
+        public int RecordOwner(int packed)
+        {
+            int owner = ((packed >> 24) & 3) - 1;
+            return (uint)owner <= 1 ? CoreToSeat(owner) : -1;
+        }
 
         // Bot strength per seat. Simple: play what it can (dark duels). Easy: one-ply lookahead (OcgPlanner).
         // Medium: turn search (falls back to Easy until it is built).
@@ -1054,6 +1153,26 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
             Changed?.Invoke();
         }
 
+        // SELECT_OPTION does not repeat the card picked by SELECT_CARD. Keep only
+        // the immediately preceding public GY pick, including during replay.
+        uint selectedGraveCode;
+        int selectionLogCount, selectionPlayer;
+        public uint OptionGraveCode => Prompt.Kind == OcgPromptKind.Option &&
+            Prompt.Player == selectionPlayer && Log.Count == selectionLogCount ? selectedGraveCode : 0;
+
+        void TrackOptionSelection(OcgReply reply)
+        {
+            selectedGraveCode = 0;
+            if (Prompt.Kind != OcgPromptKind.SelectCard || !reply.IsBytes ||
+                reply.Bytes == null || reply.Bytes.Length != 2 || reply.Bytes[0] != 1 ||
+                reply.Bytes[1] >= Prompt.Cards.Count) return;
+            var card = Prompt.Cards[reply.Bytes[1]].Card;
+            if (card.Location != OcgLocation.Grave || card.Controller != Prompt.Player) return;
+            selectedGraveCode = card.Code;
+            selectionPlayer = Prompt.Player;
+            selectionLogCount = Log.Count;
+        }
+
         void Send(OcgReply reply)
         {
             // Commands are replay boundaries. Record the same live readings during play and
@@ -1079,6 +1198,7 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
                     try { Duel.LoadScript(name); }
                     finally { OcgLibrary.RemoveVirtualScript(name); }
                 }
+            TrackOptionSelection(reply);
             Replies.Add(reply);
             Duel.Respond(reply);
             HasPrompt = false;
@@ -1325,6 +1445,30 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
             historyField[slot] = c;
         }
 
+        bool IsDeckInspection(byte[] b, int countAt)
+        {
+            // These excavations use ConfirmCards even when only the top three
+            // or five cards remain, making the payload identical to a full view.
+            if (historyLink > 0 && historyLink <= historyLinks.Count &&
+                Log[historyLinks[historyLink - 1]].Code is 39752 or 39895 or 79681) return false;
+            bool deck = false, hand = false;
+            for (int i = 0; i < b[countAt]; i++)
+            {
+                int location = countAt + 6 + i * 7;
+                switch (b[location])
+                {
+                    case OcgLocation.Extra: return true;
+                    case OcgLocation.Hand: hand = true; break;
+                    case OcgLocation.Deck:
+                        // A top slice never includes the bottom (sequence zero).
+                        if (b[location + 1] == 0) return true;
+                        deck = true;
+                        break;
+                }
+            }
+            return deck && hand;
+        }
+
         void LogMessage(byte[] b, int o, byte id)
         {
             switch (id)
@@ -1461,6 +1605,10 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
                 case OcgMsg.ConfirmExtratop:
                 {
                     int countAt = o + (id == OcgMsg.ConfirmCards ? 3 : 2);
+                    // Preserve the native message boundary for deck inspection. The individual
+                    // history entries still carry only the identities visible to this viewer.
+                    int inspection = id == OcgMsg.ConfirmCards && b[countAt] > 1 && !Bot[0] &&
+                        CoreToSeat(b[o + 1]) == 0 && IsDeckInspection(b, countAt) ? b[countAt] : 0;
                     for (int i = 0; i < b[countAt]; ++i)
                     {
                         int offset = countAt + 1 + i * 7;
@@ -1469,7 +1617,7 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
                         // opponent's private inspection of their own hand, sets or deck.
                         if (id != OcgMsg.ConfirmCards || CoreToSeat(b[o + 1]) == 0 || Known(c))
                             c.Code = U32(b, offset);
-                        Add(id, c.Controller, c.Code, 0, c);
+                        Add(id, c.Controller, c.Code, i == 0 ? inspection : 0, c);
                     }
                     break;
                 }
@@ -1592,7 +1740,7 @@ Debug.Message('era_duelist:'..table.concat(values,','))";
                 }
                 case OcgMsg.StageNotify:
                 {
-                    string text = OcgStage.ReadNotify(b, o, out int player, notifyValues);
+                    string text = OcgStage.ReadWireNotify(b, o, out int player, notifyValues);
                     if (text == "era:cards" || text == "era:cards+")
                     {
                         if (text == "era:cards") eventCards.Clear();

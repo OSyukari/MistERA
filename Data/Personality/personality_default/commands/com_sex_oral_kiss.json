@@ -676,12 +676,49 @@
                                                 "com_sex_oral_kiss_195",
                                                 "com_sex_oral_kiss_196"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_oral_kiss_212",
+                                                "com_sex_oral_kiss_213",
+                                                "com_sex_oral_kiss_214"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_oral_kiss_209",
+                                                "com_sex_oral_kiss_210",
+                                                "com_sex_oral_kiss_211"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_oral_kiss_209",
-                                        "com_sex_oral_kiss_210",
-                                        "com_sex_oral_kiss_211"
+                                        "com_sex_oral_kiss_212",
+                                        "com_sex_oral_kiss_213",
+                                        "com_sex_oral_kiss_214"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {
@@ -1816,7 +1853,7 @@
                 "com_sex_oral_kiss_Begin_57": "$self$合着眼皮没有任何反应，柔软的嘴唇却在唇舌的贴合下渐渐沾满湿润的水光。",
                 "com_sex_oral_kiss_Begin_58": "失去意识的$self$呼吸平缓，任由$target$轻轻撬开自己毫无防备的唇齿。",
                 "com_sex_oral_kiss_Begin_59": "$self$任由$target$靠近，自己被$target$贴近唇瓣轻柔地亲吻，呼吸微微一滞。",
-                "com_sex_oral_kiss_Begin_60": "$self$轻轻抿了抿唇，没有推开被$target$贴近唇瓣轻柔地亲吻的$target$。",
+                "com_sex_oral_kiss_Begin_60": "$self$轻轻抿了抿唇，没有推开贴近唇瓣轻柔地亲吻的$target$。",
                 "com_sex_oral_kiss_Begin_61": "感受到嘴唇传来的触碰，$self$下意识地轻颤了一下，顺势迎合上去。",
                 "com_sex_oral_kiss_194": "被缚住手脚的$self$根本躲不开纠缠的唇舌，渐渐放弃了挣扎，舌尖软软地迎合上去：“唔……别吸得这么重……”",
                 "com_sex_oral_kiss_195": "$self$在绳索的束缚下喘息着承受绵密的吻，脸颊烫得发红，发出一声甜腻的鼻音：“哈啊……喘不过气了……再慢一点……”",

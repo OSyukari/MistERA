@@ -83,8 +83,6 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.GetLocationCount(1-tp,LOCATION_MZONE)<=0 then return end
 	local c=e:GetHandler()
 	local ec=c:GetEquipTarget()
-	local dg=Duel.GetFieldGroup(tp,0,LOCATION_DECK)
-	if #dg>0 then Duel.ConfirmCards(tp,dg) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local tc=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(s.spfilter),tp,0,LOCATION_DECK+LOCATION_GRAVE,1,1,nil,e,tp):GetFirst()
 	Duel.ShuffleDeck(1-tp)

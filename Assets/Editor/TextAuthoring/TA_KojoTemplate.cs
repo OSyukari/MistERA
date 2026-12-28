@@ -141,7 +141,7 @@ public static class TA_KojoTemplate
         /// doer / receiver roles, solo = the doer can be alone (listener itself), mutual = equivalent participants,
         /// allDoers = treat-as-doer (no receiver side at all), participants = the resolved value(s) for the docs.
         /// </summary>
-        public bool pair, solo, d20, mutual, allDoers;
+        public bool pair, solo, d20, eventD20, mutual, allDoers;
         public string participants;
         /// <summary>
         /// A kojo-override key (AcceptanceMod Result_EvaluationPackage.overrideKojoEventID): the command(s) whose result
@@ -678,6 +678,18 @@ public static class TA_KojoTemplate
                     for (int k = 0; k < axes.Count; k++) names.Add(tpl.axes[axes[k]].label);
                     if (extra != null) names.Add("扩展分支「" + extra.label + "」");
                     into.Add(Finding("templateMixed", provider, entryID, path, "axes", string.Join("、", names), "template", tpl.id));
+                }
+                if (tpl.axes[axis].when.Count > 0 && c.cmd != null)
+                {
+                    bool applicable = true;
+                    for (int k = 0; k < tpl.axes[axis].when.Count && applicable; k++)
+                    {
+                        var w = tpl.axes[axis].when[k];
+                        applicable = w == "d20" ? (c.cmd.d20 || c.cmd.eventD20) : Fact(tpl, c.cmd, w);
+                    }
+                    if (!applicable)
+                        into.Add(Finding("templateAxisNotApplicable", provider, entryID, path, "axis", tpl.axes[axis].label,
+                            "when", string.Join("、", tpl.axes[axis].when), "template", tpl.id));
                 }
                 // canAct:true speakerStatus (e.g. restrained/carried) may nest inside EP levels; unaware states
                 // (timestop/sleeping/unconscious) belong at top level except inside role.self (requireSelfOnly: true),

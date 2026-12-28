@@ -422,8 +422,9 @@ Debug.AddCard(97001,1,1,LOCATION_HAND,0,POS_FACEDOWN)
             Assert.IsTrue(hits.Any(h => h.Id == id), "missing trigger " + id);
     }
 
-    [Test]
-    public static void Card78902And42504_GYFusionSummonHeroAndDominate()
+    [TestCase(78901u)]
+    [TestCase(666u)]
+    public static void Card78902And42504_GYFusionSummonHeroAndDominate(uint cost)
     {
         int idle = 0;
         var (board, hits) = RunScenario(@"
@@ -453,11 +454,18 @@ Debug.AddCard(97001,1,1,LOCATION_SZONE,0,POS_FACEDOWN)
                 }
                 return null;
             }
+            // The field material now reaches the GY and is another legal cost.
+            if (idle == 2 && p.Kind == OcgPromptKind.SelectCard && p.Cards.Any(x => x.Card.Code == 78901))
+            {
+                Assert.IsTrue(p.Cards.Any(x => x.Card.Code == 666));
+                return p.Select(new[] { p.Cards.FindIndex(x => x.Card.Code == cost) });
+            }
             return DefaultSelect(p);
         });
 
         Assert.IsNotNull(FindMZone(board.Players[0], 42504), "78902 ② Fusion Summoned 42504 using field+GY");
-        Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 78901), "42504 ② banished Sex-Patron from GY");
+        Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == cost), "42504 ② banished selected cost from GY");
+        Assert.IsTrue(board.Players[0].Grave.Any(c => c.Code == (cost == 666 ? 78901u : 666u)));
         Assert.IsFalse(hits.Any(h => h.Id == "duel:42504:dominate"), "42504 has no EROTIC_MOVE in JP ERB (trimmed)");
     }
 

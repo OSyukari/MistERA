@@ -151,7 +151,7 @@ public abstract partial class ActionPackage
     {
         if (!ValidateActivityCommandPolicy())
         {
-            error = "Command is replaced by a room activity.";
+            error = LocalizeDictionary.QueryThenParse("ui_ap_replacedByRoomActivity");
             return false;
         }
         error = "";
@@ -825,6 +825,20 @@ public abstract partial class ActionPackage
 
     public string nameOverwrite = "";
 
+    public bool IsSameRecentAction(ActionPackage other)
+    {
+        if (other == null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return string.Equals(this.targetCOMID, other.targetCOMID, StringComparison.Ordinal)
+            && this.COMVariantID == other.COMVariantID
+            && this.RoomKey == other.RoomKey
+            && this.jobRefID == other.jobRefID
+            && this.IsSexSceneEntry == other.IsSexSceneEntry
+            && string.Equals(this.nameOverwrite, other.nameOverwrite, StringComparison.Ordinal)
+            && Utility.ListEquals(this.DoerRefs, other.DoerRefs)
+            && Utility.ListEquals(this.ReceiverRefs, other.ReceiverRefs);
+    }
+
     protected virtual string DescriptionText(bool isDoer, int charaRef, bool withRoomName = false)
     {
         if (targetCOM == null) return "";
@@ -1411,6 +1425,21 @@ public abstract partial class ActionPackage
                 FurnitureOccupancyUtility.OnPackageBegins(this);
             }
             this.duration = Math.Max(0, this.duration - tickDuration);
+            // Keep active intimidation timers from expiring while the player is actively executing a command with the target.
+            if (tickDuration > 0 && this.isPlayerRelatedPackage && !this.isTemporaryAP)
+            {
+                var playerRef = scr_System_CampaignManager.current?.Player;
+                if (playerRef != null)
+                {
+                    var actors = this.Actors;
+                    for (int i = 0; i < actors.Count; i++)
+                    {
+                        var actor = actors[i];
+                        if (actor != null && actor != playerRef)
+                            actor.Relationships?.ExtendIntimidatedPressure(playerRef, tickDuration);
+                    }
+                }
+            }
 
             if (this.isPaused)
             {
@@ -1580,7 +1609,7 @@ public abstract partial class ActionPackage
         // Outside virtual PreEvaluate: specialized packages cannot accidentally bypass room substitution.
         if (!ValidateActivityCommandPolicy())
         {
-            tooltip.Add("Command is replaced by a room activity.");
+            tooltip.Add(LocalizeDictionary.QueryThenParse("ui_ap_replacedByRoomActivity"));
             isValid = false;
             validVariant = -1;
             return false;
@@ -1749,8 +1778,30 @@ public abstract partial class ActionPackage
             {
                 List<string> s = new List<string>();
 
-                if (targetCOM.variants[validVariant].requirements.requirement.req_Doers.cost_EN != 0) s.Add("EN" + (- targetCOM.variants[validVariant].requirements.requirement.req_Doers.cost_EN).ToString("+0;-#"));
-                if (targetCOM.variants[validVariant].requirements.requirement.req_Doers.cost_ST != 0) s.Add("ST" + (- targetCOM.variants[validVariant].requirements.requirement.req_Doers.cost_ST).ToString("+0;-#"));
+                var varReq = targetCOM.variants[validVariant].requirements;
+                int totalEn = varReq.requirement.req_Doers.cost_EN;
+                var tags = targetCOM.comTags;
+                if (Actors.Count > 1 && tags != null && !tags.Contains("NonInteraction"))
+                {
+                    var primaryDoer = DoerRefs.Count > 0 ? scr_System_CampaignManager.current?.FindInstanceByID(DoerRefs[0]) : null;
+                    float interactionCost = primaryDoer != null ? primaryDoer.Stats.Energy_InteractionCost : -2f;
+                    if (tags.Contains("unsafe") || tags.Contains("safe"))
+                    {
+                        if (tags.Contains("rape") || tags.Contains("service"))
+                        {
+                            int halfCost = -(int)Math.Floor(interactionCost / 2f);
+                            if (halfCost > 0) totalEn += halfCost;
+                        }
+                    }
+                    else
+                    {
+                        int otherCount = targetCOM.requirements.TreatReceiverAsDoer ? Actors.Count - 1 : ReceiverRefs.Count;
+                        int perOther = -(int)interactionCost;
+                        if (perOther > 0 && otherCount > 0) totalEn += perOther * otherCount;
+                    }
+                }
+                if (totalEn != 0) s.Add("EN" + (-totalEn).ToString("+0;-#"));
+                if (varReq.requirement.req_Doers.cost_ST != 0) s.Add("ST" + (- varReq.requirement.req_Doers.cost_ST).ToString("+0;-#"));
 
                 if (s.Count > 0) return String.Join(" ", s);
                 else return "-";
@@ -4930,7 +4981,13 @@ public abstract partial class ActionPackage
             ap.externalAcceptanceBonus = new ExternalAcceptanceBonus { deciderRef = doer.RefID, value = bonus.value, explanation = bonus.explanation };
         if (ap == null || !ap.Validate())
         {
-            if (ap != null) answer.reason = String.Join("\n", ap.tooltip.Where(x => !string.IsNullOrEmpty(x)));
+            if (ap != null)
+            {
+                string targetName = receiver != null ? receiver.FirstName : (wearer != null ? wearer.FirstName : "");
+                answer.reason = String.Join("\n", ap.tooltip.Where(x => !string.IsNullOrEmpty(x)))
+                    .Replace("$target$", targetName)
+                    .Replace("$targetname$", targetName);
+            }
             return answer;
         }
         answer.command = ap;

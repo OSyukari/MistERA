@@ -1056,7 +1056,8 @@ public class MemInstance
     {
         get
         {
-            return (Memory_Attitude)Math.Min(Math.Max((int)Memory_Attitude.None + 1, attitude / stackCount), MaxAttitude);
+            int rounded = stackCount > 0 ? (attitude + stackCount / 2) / stackCount : attitude;
+            return (Memory_Attitude)Math.Min(Math.Max((int)Memory_Attitude.None + 1, rounded), MaxAttitude);
         }
     }
 

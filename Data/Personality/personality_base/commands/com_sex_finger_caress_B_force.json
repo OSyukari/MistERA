@@ -252,9 +252,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_5",
-                                        "pb_com_sex_finger_caress_B_force_24",
-                                        "pb_com_sex_finger_caress_B_force_25"
+                                        "pb_com_sex_finger_caress_B_force_7",
+                                        "pb_com_sex_finger_caress_B_force_30",
+                                        "pb_com_sex_finger_caress_B_force_31"
                                     ],
                                     "variants": [
                                         {
@@ -269,7 +269,44 @@
                                                 "pb_com_sex_finger_caress_B_force_26",
                                                 "pb_com_sex_finger_caress_B_force_27"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_finger_caress_B_force_7",
+                                                "pb_com_sex_finger_caress_B_force_30",
+                                                "pb_com_sex_finger_caress_B_force_31"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_finger_caress_B_force_5",
+                                                "pb_com_sex_finger_caress_B_force_24",
+                                                "pb_com_sex_finger_caress_B_force_25"
+                                            ]
                                         }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

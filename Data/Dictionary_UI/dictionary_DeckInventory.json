@@ -1,0 +1,44 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "deck_builder_inventory_paused": "卡组持有检查及合成与分解功能暂时关闭。无需持有卡片即可组卡和决斗。",
+        "deck_builder_inventory_craft_missing": "补齐缺卡 ({0})",
+        "deck_builder_inventory_craft_hint": "按最低合成费用补齐主卡组、额外卡组和副卡组的缺卡。点击预览费用，确认后一次性合成。",
+        "deck_builder_inventory_complete": "当前卡组没有缺卡。",
+        "deck_builder_inventory_filter_All": "全部卡片",
+        "deck_builder_inventory_filter_Owned": "已持有",
+        "deck_builder_inventory_filter_Unowned": "未持有",
+        "deck_builder_inventory_filter_Surplus": "多余卡片",
+        "deck_builder_inventory_filter_hint": "点击切换全部、已持有、未持有和多余卡片。多余卡片指各版本合计超过 3 张。\n卡池标注持有数／卡组所需数。未持有的卡片会变暗，仍可选中。",
+        "deck_builder_inventory_workshop": "合成与分解 · {0:N0} DP",
+        "deck_builder_inventory_bulk_hint": "批量分解多余卡片。选中一张可收集的卡后，可查看各版本和来源卡包，并合成或分解该卡。",
+        "deck_builder_inventory_workshop_hint": "{0}　持有 {1} 张\n查看各版本和来源卡包，合成或分解该卡，或批量分解多余卡片。",
+        "deck_builder_inventory_owned_count": "×{0}",
+        "deck_builder_inventory_deck_count": "{0}/{1}",
+        "deck_builder_inventory_short_count": "<color=#FF7979>! {0}/{1}</color>",
+        "deck_builder_inventory_missing": "<color=#FF7979>缺 {0} 张</color> · {1}",
+        "deck_builder_inventory_counts_hint": "优先使用高稀有度版本，先分配主卡组和额外卡组，再分配副卡组。缺少的卡片会变暗，仍可保存和练习。"
+      },
+      "en-us": {
+        "deck_builder_inventory_paused": "Collection controls are temporarily disabled. You can build and play decks without owning the cards.",
+        "deck_builder_inventory_craft_missing": "Craft missing ({0})",
+        "deck_builder_inventory_craft_hint": "Preview the cheapest craftable printings for all missing Main, Extra and Side Deck copies. Confirm to craft them together.",
+        "deck_builder_inventory_complete": "This deck has no missing copies.",
+        "deck_builder_inventory_filter_All": "All cards",
+        "deck_builder_inventory_filter_Owned": "Owned",
+        "deck_builder_inventory_filter_Unowned": "Unowned",
+        "deck_builder_inventory_filter_Surplus": "Surplus",
+        "deck_builder_inventory_filter_hint": "Cycle through all, owned, unowned and surplus cards. Surplus means more than three copies across all printings.\nThe catalog shows owned / required. Unowned cards are dimmed and remain selectable.",
+        "deck_builder_inventory_workshop": "Craft & dismantle · {0:N0} DP",
+        "deck_builder_inventory_bulk_hint": "Dismantle surplus cards in bulk. Select a collectible card to see its printings and packs, craft it or dismantle copies.",
+        "deck_builder_inventory_workshop_hint": "{0} · {1} owned\nInspect printings and packs, craft this card, dismantle copies or dismantle surplus cards in bulk.",
+        "deck_builder_inventory_owned_count": "×{0}",
+        "deck_builder_inventory_deck_count": "{0}/{1}",
+        "deck_builder_inventory_short_count": "<color=#FF7979>! {0}/{1}</color>",
+        "deck_builder_inventory_missing": "<color=#FF7979>Missing {0}</color> · {1}",
+        "deck_builder_inventory_counts_hint": "Highest rarities fill Main and Extra first, then Side. Dimmed copies are missing. You can still save and practice."
+      }
+    }
+  }
+}

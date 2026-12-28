@@ -2881,6 +2881,10 @@ public static class EraDuelEvents
     /// All duel-scoped actor lists are provided uniformly in <paramref name="duelScopes"/> so each
     /// JSON event selects and randomly picks its own participants via TargetValidators (ScopeWithinRef).
     /// </summary>
+    static int EffectOwner(Dictionary<string, List<string>> values) =>
+        values.TryGetValue("duelEffectOwner", out var owners) && owners.Count == 1 &&
+        int.TryParse(owners[0], out int seat) && (uint)seat <= 1 ? seat : -1;
+
     // Composite cards (e.g. 59781 Elistella -> 2100 Elis + 2101 Stella, 59782 Sophirene -> 2102 Sophia + 2103 Irene)
     // expand all linked slots from EraDuelRoster in source order and filter each constituent independently.
     public static bool ExpandCompositeTargets(int card,
@@ -2902,9 +2906,10 @@ public static class EraDuelEvents
         if (roster != null && roster.Count(card) > 1)
         {
             int count = roster.Count(card);
+            int ownerSeat = EffectOwner(appendStrings);
             for (int slot = 0; slot < count; slot++)
             {
-                var identity = roster.Resolve(card, slot);
+                var identity = roster.Resolve(card, slot, ownerSeat);
                 if (identity == null) continue;
                 Character_Trainable existing = null;
                 if (slot == 0 && incoming != null)
@@ -2999,7 +3004,7 @@ public static class EraDuelEvents
             if (card == 39903 && triggers[0] == "legatia" && roster != null)
             {
                 const int trudea = 42493140;
-                var actor = roster.UnnumberedActor(trudea, roster.Resolve(trudea));
+                var actor = roster.UnnumberedActor(trudea, roster.Resolve(trudea, ownerSeat: EffectOwner(appendStrings)));
                 if (actor == null) return false;
                 duelScopes["duelTrudea"] = new List<Character_Trainable> { actor };
             }

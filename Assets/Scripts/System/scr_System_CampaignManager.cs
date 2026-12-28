@@ -41,6 +41,9 @@ public class scr_System_CampaignManager_Serializable
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public MistEra.Duels.EraDuelRoster ActiveOcgRoster;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public Dictionary<string, MistEra.Duels.CardShop.Stock> CardShopStock;
+    public MistEra.Duels.ShopTournament LocalTournament;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public EraDuelTouch DuelTouch;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public string LastPlayerDeckKey;
@@ -87,6 +90,8 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     // Keep campaign participants with the save, separate from the engine's replay.
     internal MistEra.Duels.EraDuelRoster ActiveOcgRoster { get; private set; }
+    internal Dictionary<string, MistEra.Duels.CardShop.Stock> CardShopStock;
+    internal MistEra.Duels.ShopTournament LocalTournament;
     internal EraDuelTouch DuelTouch;
     internal bool IsDuelActor(int id) => ActiveOcgRoster?.Owns(id) == true || retiringLegacyRoster?.Owns(id) == true;
 
@@ -106,6 +111,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         obj.ActiveDuel = null;
         obj.ActiveOcgDuel = ActiveOcgDuelHost != null && !ActiveOcgDuelHost.Transient ? ActiveOcgDuelHost.CreateSave() : null;
         obj.ActiveOcgRoster = obj.ActiveOcgDuel == null ? null : ActiveOcgRoster;
+        obj.CardShopStock = CardShopStock;
+        obj.LocalTournament = LocalTournament;
         obj.DuelTouch = DuelTouch;
         obj.LastPlayerDeckKey = LastPlayerDeckKey;
         obj.LastOpponentDeckKey = LastOpponentDeckKey;
@@ -121,6 +128,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         ActiveOcgDuelHost = null;
         pendingOcgDuel = obj?.ActiveOcgDuel;
         ActiveOcgRoster = pendingOcgDuel == null ? null : obj.ActiveOcgRoster;
+        CardShopStock = obj?.CardShopStock;
+        LocalTournament = obj?.LocalTournament;
         DuelTouch = obj?.DuelTouch;
         retiringLegacyRoster = obj?.ActiveDuel?.roster;
         if (obj?.ActiveDuel != null)
@@ -198,7 +207,11 @@ public class scr_System_CampaignManager : MonoBehaviour
     {
         var save = pendingOcgDuel;
         pendingOcgDuel = null;
-        if (save == null) return;
+        if (save == null)
+        {
+            if (LocalTournament != null) LocalTournament.playing = false;
+            return;
+        }
         try
         {
             if (!scr_Menu_DuelCanvas.EnsureOcgLibrary() || !OcgDuelSaveCardsAvailable(save, MistEra.Duels.DuelCatalog.Current))
@@ -216,6 +229,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         }
         finally
         {
+            if (ActiveOcgDuelHost == null && LocalTournament != null) LocalTournament.playing = false;
             if (ActiveOcgDuelHost == null && ActiveOcgRoster != null)
             {
                 // Detach the scene before a failed restore retires its borrowed body.
@@ -825,8 +839,14 @@ public class scr_System_CampaignManager : MonoBehaviour
     public List<ActionPackage> playerAPLogs = new List<ActionPackage>();
     public void LogPlayerPackage(ActionPackage ap)
     {
+        if (ap == null) return;
         ap.nameOverwrite = ap.DisplayName;
-        if (playerAPLogs.Count >= 5)
+        for (int i = playerAPLogs.Count - 1; i >= 0; i--)
+        {
+            if (playerAPLogs[i] != null && playerAPLogs[i].IsSameRecentAction(ap))
+                playerAPLogs.RemoveAt(i);
+        }
+        while (playerAPLogs.Count >= 5)
         {
             playerAPLogs.RemoveAt(0);
         }
@@ -2842,7 +2862,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         foreach (int refID in Map.CharaInRoom(reserveRoomID))
         {
             var c = FindInstanceByID(refID);
-            if (c != null && !c.isTemporaryActor && c.BaseID == baseID) return c;
+            if (c != null && !c.isTemporaryActor && !c.SpiritOwnerRef.HasValue && c.BaseID == baseID) return c;
         }
         return null;
     }
@@ -4486,6 +4506,59 @@ public class scr_System_CampaignManager : MonoBehaviour
         //Combat.StartCombat(teamA, teamB, victoryEvID, drawEvID, defeatEvID, source, forcePlayerInstance);
         menu_Trade trade = scr_System_SceneManager.current.LoadCanvasIntoScene(prefab_FactionExchange.GetComponent<RectTransform>(), CanvasAnchor == null ? null : CanvasAnchor.PanelAnchor_AlwaysEnable).GetComponent<menu_Trade>();
         trade.InitializeWithArgument(fa, fb, allowChara, allowHostile, allowKill, allowTransfer, rescueEventID);
+    }
+
+    public scr_Menu_CardShop prefab_CardShop;
+    public scr_Menu_CardWorkshop prefab_CardWorkshop;
+    internal const string CardShopVenue = "jp_otaku_hobbyshop";
+    private MistEra.Duels.CardPacks shopPacks;
+    private MistEra.Duels.DeckCatalog shopCatalog;
+
+    internal bool CanBrowseCardPacks(Character_Trainable clerk)
+    {
+        if (clerk == null || clerk == Player || clerk.CurrentRoom?.TemplateRoomID != "hobbyshop_floor" ||
+            Player?.CurrentRoom != clerk.CurrentRoom || clerk.FactionManager.CurrentActiveParty != null ||
+            clerk.Stats.isConsciousnessUnconscious) return false;
+        var shop = clerk.FactionManager.CurrentlyActiveFaction;
+        if (shop == null || shop.ID != CardShopVenue || shop.isPlayerFaction) return false;
+        var shift = shop.GetActiveWorkModule(clerk, scr_System_Time.current.getCurrentTime().Hour);
+        return shift != null && shift.workCommands.Contains("otaku_hobby_duty") &&
+            clerk.CurrentRoom.HasFurniture_BaseID("furniture_otaku_hobby_counter") &&
+            MistEra.Duels.DuelCatalog.Available && prefab_CardShop != null;
+    }
+
+    internal MistEra.Duels.CardPacks InstalledPacks(MistEra.Duels.DeckCatalog catalog)
+    {
+        if (shopPacks == null || !ReferenceEquals(catalog, shopCatalog))
+        {
+            shopPacks = MistEra.Duels.CardPacks.LoadInstalled();
+            shopCatalog = catalog;
+        }
+        return shopPacks;
+    }
+
+    internal void OpenCardWorkshop(int selectedCardId, MistEra.Duels.DuelDecks.Draft draft, System.Action refresh,
+        List<MistEra.Duels.DuelDecks.Entry> library, bool craftMissing, Action<CardsDB.CardInfo> addMerged = null)
+    {
+        if (this != current || Player == null || !scr_Menu_DuelCanvas.EnsureOcgLibrary()) return;
+        var catalog = MistEra.Duels.DuelCatalog.Current;
+        var packs = InstalledPacks(catalog);
+        var root = scr_System_SceneManager.current.LoadCanvasIntoScene(prefab_CardWorkshop.GetComponent<RectTransform>(),
+            CanvasAnchor == null ? null : CanvasAnchor.PanelAnchor_AlwaysEnable);
+        root.gameObject.SetActive(true);
+        root.GetComponent<scr_Menu_CardWorkshop>().Open(Player.CardCollection, packs, catalog, selectedCardId, draft, refresh, library, craftMissing, addMerged);
+    }
+
+    internal void OpenCardShop(Character_Trainable clerk)
+    {
+        // Deferred dialogue callbacks can run after a room or shift change.
+        if (this != current || !CanBrowseCardPacks(clerk) || !scr_Menu_DuelCanvas.EnsureOcgLibrary()) return;
+        var catalog = MistEra.Duels.DuelCatalog.Current;
+        var packs = InstalledPacks(catalog);
+        var root = scr_System_SceneManager.current.LoadCanvasIntoScene(prefab_CardShop.GetComponent<RectTransform>(),
+            CanvasAnchor == null ? null : CanvasAnchor.PanelAnchor_AlwaysEnable);
+        root.gameObject.SetActive(true);
+        root.GetComponent<scr_Menu_CardShop>().InitializeShop(CardShopVenue, Player, packs, catalog, clerk);
     }
 
     public scr_Menu_RetailTrade prefab_RetailTrade;

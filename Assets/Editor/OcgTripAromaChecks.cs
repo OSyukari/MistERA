@@ -74,13 +74,16 @@ local function aphro(tc,n) tc:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_O
 
     static OcgPlayerBoard[] Play(string setup, Func<OcgPrompt, OcgReply>[] commands,
         uint trigger = 0, uint pick = 0, string[] notices = null, string verify = null,
-        Action<OcgPrompt> final = null, bool yes = true, int selectCount = 0)
+        Action<OcgPrompt> final = null, bool yes = true, int selectCount = 0,
+        params string[] extraCatalogs)
     {
         const string name = "triparoma_scenario.lua";
         var board = new OcgBoard();
         var received = new List<string>();
         WithCatalog(() =>
         {
+            foreach (string catalog in extraCatalogs)
+                OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(Mod, "Cards", "ERAOCG_nsfw", catalog)));
             OcgLibrary.SetVirtualScript(name, Setup + setup + "\nDebug.ReloadFieldEnd()");
             try
             {
@@ -211,6 +214,62 @@ assert(tc:GetLevel()==3, 'Level 4 reduced to 3, got '..tc:GetLevel())");
             notices: new[] { "duel:39803:bloom", "duel:39803:endPhase" });
         Assert.IsTrue(b[1].SZone.Any(c => c?.Code == 39803 && c.FaceUp));
         Assert.AreEqual(7900, b[1].LP, "Opponent took 100 damage for 1 player Aphrodisiac Counter");
+    }
+
+    [Test]
+    public static void CrossArchetypeLimitsAreIndependent()
+    {
+        // Nepenthes ② used to share 39570 + 100 with Alluring Vampire Lady ①.
+        // Leave a second Vampire, another discard and a legal deck target after both resolve.
+        const string setup = "m(39570) h(39670) h(39670) h(58569561) h(58569561) d(39570) d(39570)";
+        foreach (bool nepenthesFirst in new[] { true, false })
+        {
+            var b = Play(setup, nepenthesFirst
+                ? new[] { Activate(39570), Activate(39670) }
+                : new[] { Activate(39670), Activate(39570) },
+                pick: 58569561,
+                final: p => Assert.IsFalse(p.Activatable.Exists(a => a.Card.Code == 39570 || a.Card.Code == 39670),
+                    "Each effect must still be limited to one use per name"),
+                extraCatalogs: new[] { "EraTraptrix.json", "EraGeneric.json" })[0];
+            CollectionAssert.AreEquivalent(new uint[] { 39570, 39670, 58569561 }, b.Grave.Select(c => c.Code));
+            Assert.AreEqual(1, b.Deck.Count);
+            Assert.AreEqual(1, b.Hand.Count(c => c.Code == 39670));
+        }
+    }
+
+    [Test]
+    public static void LaurelFusionAndCanangaPlacementWorkInEitherOrder()
+    {
+        const string setup = "m(39804) s(39800,0,0) ex(59800) g(39803)";
+        foreach (bool fusionFirst in new[] { true, false })
+        {
+            var b = Play(setup, fusionFirst
+                ? new[] { Activate(39804), Activate(39803) }
+                : new[] { Activate(39803), Activate(39804) },
+                final: p => Assert.IsFalse(p.Activatable.Exists(a => a.Card.Code == 39804),
+                    "Laurel cannot place itself on turn 1"));
+            Assert.IsTrue(b[0].MZone.Any(c => c?.Code == 59800));
+            Assert.IsTrue(b[1].SZone.Any(c => c?.Code == 39803 && c.FaceUp));
+            Assert.AreEqual(7200, b[0].LP);
+        }
+    }
+
+    [Test]
+    public static void CanangaPlacementIsOncePerNameEvenAfterRemovalAndResetsNextTurn()
+    {
+        var b = Play("m(59800) g(39803) g(39803) d(58569561) d(58569561,1)",
+            new Func<OcgPrompt, OcgReply>[] {
+                Activate(39803), Activate(59800),
+                p => {
+                    Assert.IsFalse(p.Activatable.Exists(a => a.Card.Code == 39803),
+                        "Neither copy can place itself again after Magnolia clears the zone");
+                    return p.EndPhase();
+                },
+                EndPhase, Activate(39803)
+            });
+        Assert.AreEqual(6400, b[0].LP);
+        Assert.AreEqual(1, b[0].Grave.Count(c => c.Code == 39803));
+        Assert.IsTrue(b[1].SZone.Any(c => c?.Code == 39803 && c.FaceUp));
     }
 
     [Test]

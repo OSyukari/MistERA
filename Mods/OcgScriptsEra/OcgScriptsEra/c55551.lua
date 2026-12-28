@@ -87,8 +87,6 @@ end
 function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local locs=LOCATION_HAND+LOCATION_DECK+LOCATION_EXTRA
-	local opp_view=Duel.GetFieldGroup(tp,0,locs)
-	if #opp_view>0 then Duel.ConfirmCards(tp,opp_view) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,s.spfilter,tp,locs,locs,1,1,nil,e,tp)
 	local tc=g:GetFirst()

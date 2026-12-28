@@ -118,15 +118,14 @@ namespace MistEra.Duels
             Character_Trainable result = null;
             foreach (var actor in campaign.AllCharacters)
             {
-                if (actor == null || actor.isTemporaryActor ||
+                if (actor == null || actor.isTemporaryActor || actor.SpiritOwnerRef.HasValue ||
                     (actor.BaseID != id && actor.baseTemplateID != id) || campaign.IsStasisCopy(actor)) continue;
                 if (result == null || actor.RefID < result.RefID) result = actor;
             }
             return result;
         }
 
-        // Defined characters are persistent across duels: an existing campaign actor, else one created once in the
-        // campaign's reserve room (dormant, outside the live world). A later world spawn of that base promotes it.
+        // World characters (including practice opponents) remain independent of owner-specific spirits.
         private static readonly System.Collections.Generic.Dictionary<int, int> residents =
             new System.Collections.Generic.Dictionary<int, int>();
         private static scr_System_CampaignManager residentCampaign;
@@ -217,13 +216,34 @@ namespace MistEra.Duels
                 residentCampaign = campaign;
             }
             if (residents.TryGetValue(identity, out int refId) && campaign.FindInstanceByID(refId) is Character_Trainable known &&
-                !known.isTemporaryActor)
+                !known.isTemporaryActor && !known.SpiritOwnerRef.HasValue &&
+                (known.BaseID == Dedicated(identity) || known.baseTemplateID == Dedicated(identity)))
                 return known;
             var actor = FindProjection(identity);
             if (actor == null) actor = campaign.InstantiateReserved(Dedicated(identity));
             if (actor == null) return null;
             residents[identity] = actor.RefID;
             return actor;
+        }
+
+        internal static Character_Trainable Spirit(Character_Trainable owner, int identity, bool create)
+        {
+            var campaign = scr_System_CampaignManager.current;
+            string template = Dedicated(identity);
+            var collection = owner?.ExistingCardCollection;
+            if (campaign == null || template == null || collection?.HasSpirit(template) != true) return null;
+            int id = collection.SpiritActor(template);
+            // A campaign can reuse a released RefID. Require both ends of the binding and the same template.
+            if (id >= 0 && campaign.FindInstanceByID(id) is Character_Trainable actor &&
+                actor.SpiritOwnerRef == owner.RefID && !actor.isTemporaryActor &&
+                (actor.BaseID == template || actor.baseTemplateID == template)) return actor;
+            if (!create || scr_System_Serializer.current?.MasterList?.Character_Bases?.GetByID(template) == null)
+                return null;
+            var spirit = campaign.InstantiateReserved(template);
+            if (spirit == null) return null;
+            spirit.SpiritOwnerRef = owner.RefID;
+            collection.RememberSpirit(template, spirit.RefID);
+            return spirit;
         }
 
         internal static string TemporaryName(int identity, CardsDB.CardInfo card)

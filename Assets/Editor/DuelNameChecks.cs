@@ -236,11 +236,13 @@ public static class DuelNameChecks
             if (card.type != "Token" && card.type != "Normal Monster") StringAssert.Contains("①：", eraDesc, card.name);
         }
         Assert.AreEqual(833, eraCount);
-        Assert.AreEqual(1675, officialCount);
+        Assert.AreEqual(1693, officialCount);
         Assert.AreEqual(63, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));
         Assert.AreEqual("淫教导的天使", translation.QueryThenParse("duel_card_39770"));
-        Assert.AreEqual("淫教导之欲 衍生物", translation.QueryThenParse("duel_card_159773"));
+        Assert.AreEqual("淫教导之欲 ERA衍生物", translation.QueryThenParse("duel_card_159773"));
+        Assert.AreEqual("淫教导之欲 ERA衍生物", translation.QueryThenParse("duel_card_179776"));
+        StringAssert.Contains("淫教导之欲 ERA衍生物", translation.QueryThenParse("duel_card_desc_79776"));
         Assert.AreEqual("淫教导的性徒•艾克莉西娅", translation.QueryThenParse("duel_card_39774"));
         Assert.AreEqual("淫教导的性骑士•弗勒德莉丝", translation.QueryThenParse("duel_card_39775"));
         Assert.AreEqual("淫教导的饲龙•阿不思", translation.QueryThenParse("duel_card_39776"));

@@ -112,6 +112,7 @@ public sealed class QuestionCommandsUIChecks
                     {
                         new Choice { isCommand = true, commandName = "First" },
                         new Choice { isCommand = true, commandName = "Variant", commandFolder = "Group" },
+                        new Choice { isCommand = true, commandName = "Variant B", commandFolder = "Group" },
                         new Choice { isCommand = true, commandName = "Reverse", commandReverse = true },
                         new Choice { isCommand = true, commandName = "Prepare", commandPreparation = true }
                     }
@@ -119,7 +120,7 @@ public sealed class QuestionCommandsUIChecks
                 // The initial display snapshot and the definition diverge before the first swap.
                 // Reusing the original rows would leave the obsolete label and tooltip visible.
                 block.options.AddRange(block.resolvedOptions);
-                block.options[2] = new Choice { isCommand = true, commandName = "Reverse refreshed", commandReverse = true, tooltip = "Updated hint" };
+                block.options[3] = new Choice { isCommand = true, commandName = "Reverse refreshed", commandReverse = true, tooltip = "Updated hint" };
                 var owner = new EventInstance(null, "", "", immediateInit: false);
                 typeof(EventInstance).GetField("currentEntry", Private).SetValue(owner, block);
                 var message = new Message_Question((PortraitManager)null, block, owner, block, System.DateTime.Today);
@@ -166,7 +167,7 @@ public sealed class QuestionCommandsUIChecks
                 Assert.LessOrEqual(panel.localPosition.x + panel.rect.xMax, bounds.xMax + 0.01f);
                 Assert.AreEqual(2, left.CommandGrid.transform.childCount);
                 Assert.IsTrue(right.Preparation.gameObject.activeSelf);
-                Assert.AreEqual(2, popup.comList.childCount);
+                Assert.AreEqual(3, popup.comList.childCount);
                 var item = popup.comList.GetChild(1).GetComponent<scr_SelectableText>();
                 StringAssert.Contains("Variant", item.Text.text);
                 Assert.IsInstanceOf<scr_menu_question.Button_OptionBtn>(item.Validator);

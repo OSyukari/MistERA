@@ -304,6 +304,28 @@ Debug.SetPlayerInfo(1,8000,0,0)
     }
 
     [Test]
+    public void MultitapMaterialRestrictionsSurviveRevival()
+    {
+        var board = Run(Add(79851, "HAND") + @"
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_CHAIN_END)
+e:SetOperation(function(e)
+    e:Reset()
+    local t=Duel.GetMatchingGroup(Card.IsCode,0,LOCATION_MZONE,0,nil,179851):GetFirst()
+    assert(t and Duel.SendtoGrave(t,REASON_EFFECT)==1 and t:IsLocation(LOCATION_GRAVE))
+    assert(Duel.SpecialSummon(t,0,0,0,false,false,POS_FACEUP_ATTACK)==1)
+    for _,code in ipairs({EFFECT_CANNOT_BE_FUSION_MATERIAL,EFFECT_CANNOT_BE_SYNCHRO_MATERIAL,
+        EFFECT_CANNOT_BE_XYZ_MATERIAL,EFFECT_CANNOT_BE_LINK_MATERIAL,EFFECT_CANNOT_BE_RITUAL_MATERIAL}) do
+        assert(t:IsHasEffect(code))
+    end
+end)
+Duel.RegisterEffect(e,0)
+", 79851);
+        Assert.IsTrue(board.Players[0].MZone.Single(c => c?.Code == 179851).Attacking);
+    }
+
+    [Test]
     public void MultitapCreatesDefendingTokenAndCopiesSpellTwice()
     {
         var board = Run(Add(79851, "HAND") + Add(79843, "GRAVE", 1) + Deck(1, 2), 79851);

@@ -13,6 +13,7 @@ namespace MistEra.Duels.Ocg
         {
             public string[] Conditions, Costs, Targets, Operations, Unknown;
             public bool Partial;
+            internal bool EventIndependent;
             public int OperationLine;
             public uint Description, CountCode, TargetLine, CostLine, ConditionLine;
             internal List<(uint code, uint index, string[] operations)> Options;
@@ -93,6 +94,26 @@ namespace MistEra.Duels.Ocg
             return result;
         }
 
+        // Unlike tooltip matching, grouping removes a choice. Require a unique registration
+        // and exact callback lines from the live effect, including absent callbacks.
+        public bool CanCombineTriggers(OcgEffectInfo info)
+        {
+            const uint triggerF = 0x200;
+            if (info.Id == 0 || info.Script == 0 || info.Source != info.Script || info.Granted ||
+                (info.Type & triggerF) == 0 || info.Maximum != 1 || info.Used != 0 || info.OperationLine == 0)
+                return false;
+            bool found = false;
+            foreach (var effect in effects)
+            {
+                if (effect.OperationLine != info.OperationLine || effect.TargetLine != info.TargetLine ||
+                    effect.CostLine != info.CostLine || effect.ConditionLine != info.ConditionLine ||
+                    effect.Description != info.Description || effect.CountCode != info.CountCode) continue;
+                if (found || !effect.EventIndependent) return false;
+                found = true;
+            }
+            return found;
+        }
+
         // A string index or a shared limit alone need not identify an operation. Never
         // break a tie by registration order. Equivalent trigger clones are harmless.
         public Summary Find(int operationLine, uint description, uint countCode, uint targetLine = 0,
@@ -136,6 +157,7 @@ namespace MistEra.Duels.Ocg
         sealed class Binding
         {
             public int Condition, Cost, Target, Operation;
+            public bool Mandatory;
             public uint Description, Count;
             public Binding Copy() => (Binding)MemberwiseClone();
         }
@@ -317,6 +339,7 @@ namespace MistEra.Duels.Ocg
                     if (!vars.TryGetValue(At(i), out var binding)) continue;
                     switch (method)
                     {
+                        case "SetType": binding.Mandatory = arg.Contains("EFFECT_TYPE_TRIGGER_F"); break;
                         case "SetOperation": binding.Operation = Resolve(i + 4, arg); break;
                         case "SetTarget": binding.Target = Resolve(i + 4, arg); break;
                         case "SetCost": binding.Cost = Resolve(i + 4, arg); break;
@@ -341,6 +364,78 @@ namespace MistEra.Duels.Ocg
                 }
             }
 
+            // Only recognize explicit, conventional callback signatures. The event player
+            // equality is safe in a condition because every offered occurrence passed it.
+            // Reject indirect event access and unknown calls, even in nested branches.
+            static readonly string[] callbackArgs = { "e", "tp", "eg", "ep", "ev", "re", "r", "rp", "chk", "chkc" };
+            int dependencyBudget = 100000;
+
+            bool IndependentCallback(int function, bool condition = false)
+            {
+                if (function == 0) return true;
+                if (function < 0 || At(function + 2) != "." || At(function + 4) != "(") return false;
+                int open = function + 4, close = end[open];
+                int count = (close - open) / 2;
+                if (count < 8 || count > callbackArgs.Length || close != open + 2 * count) return false;
+                for (int j = 0; j < count; j++)
+                    if (At(open + 2 * j + 1) != callbackArgs[j] || (j > 0 && At(open + 2 * j) != ",")) return false;
+                int first = close + 1;
+                if (condition && end[function] == first + 4 && At(first) == "return" &&
+                    At(first + 1) == "ep" && At(first + 2) == "==" && At(first + 3) == "tp") return true;
+                return IndependentBody(first, end[function], true);
+            }
+
+            bool IndependentBody(int first, int stop, bool allowFilter)
+            {
+                for (int i = first; i < stop; i++)
+                {
+                    if (--dependencyBudget <= 0) return false;
+                    string word = At(i);
+                    if (word is "eg" or "ep" or "ev" or "re" or "r" or "rp" or "function" or "for" or
+                        "GetChainEvent" or "CHAININFO_CHAIN_ID" or "CheckEvent" or "[" or "{" or "<string>") return false;
+                    // Numeric selectors and aliases can expose an occurrence's unique chain ID.
+                    if (word == "GetChainInfo")
+                    {
+                        if (At(i + 1) != "(" || At(i + 2) != "0" || At(i + 3) != ",") return false;
+                        int close = end[i + 1];
+                        for (int j = i + 3; j < close; j += 2)
+                            if (At(j) != "," || At(j + 1) is not ("CHAININFO_TRIGGERING_PLAYER" or
+                                "CHAININFO_TARGET_CARDS" or "CHAININFO_TARGET_PLAYER" or "CHAININFO_TARGET_PARAM"))
+                                return false;
+                    }
+                    // Do not accept an opaque function value as a selection predicate.
+                    if (word is "SelectTarget" or "SelectMatchingCard" or "GetMatchingGroupCount" or "Filter")
+                    {
+                        int predicate = i + (word is "SelectTarget" or "SelectMatchingCard" ? 4 : 2);
+                        if (At(i + 1) != "(" || (At(predicate) != "nil" && At(predicate + 1) != ".")) return false;
+                    }
+                    if (word == ".")
+                    {
+                        string owner = At(i - 1), member = At(i + 1);
+                        if (owner == "Duel" && member is "Hint" or "SelectTarget" or "SetOperationInfo" or
+                            "GetFirstTarget" or "Destroy" or "GetMatchingGroupCount" or "SelectMatchingCard" or
+                            "SendtoHand" or "ConfirmCards" or "NegateRelatedChain" or "GetChainInfo" or "Remove" or
+                            "ChangePosition" or "SetTargetPlayer" or "SetTargetParam" or "Draw" or "Recover" or "Damage") continue;
+                        if (owner == "Effect" && member == "CreateEffect" ||
+                            owner == "Card" && member is "IsAbleToRemove" or "IsRelateToEffect" ||
+                            owner == "aux" && member == "NegateAnyFilter") continue;
+                        // A locally declared filter may itself consult the chain event.
+                        if (!allowFilter || !functions.TryGetValue(owner + "." + member, out int filter) ||
+                            filter <= 0 || At(filter + 4) != "(" || !IndependentBody(end[filter + 4] + 1, end[filter], false))
+                            return false;
+                    }
+                    if (word == ":" && At(i + 1) is not ("IsLocation" or "IsControler" or "IsOnField" or
+                        "IsFaceup" or "IsType" or "IsRace" or "IsSetCard" or "IsAbleToRemove" or "IsAbleToHand" or
+                        "IsCanChangePosition" or "IsCanBeDisabledByEffect" or "IsRelateToEffect" or "GetHandler" or
+                        "GetCount" or "Filter" or "SetType" or "SetProperty" or "SetCode" or "SetReset" or "SetValue" or
+                        "RegisterEffect" or "Clone")) return false;
+                    if (word == "(" && At(i - 1) == ")") return false;
+                    if (word == "(" && At(i - 2) is not ("." or ":") && Ident(At(i - 1)[0]) &&
+                        At(i - 1) is not ("if" or "and" or "or" or "not" or "return")) return false;
+                }
+                return true;
+            }
+
             Summary Describe(Binding binding)
             {
                 uint Line(int index) => index > 0 ? (uint)lines[index] : 0;
@@ -348,7 +443,9 @@ namespace MistEra.Duels.Ocg
                 {
                     Description = binding.Description, CountCode = binding.Count,
                     OperationLine = (int)Line(binding.Operation), TargetLine = Line(binding.Target),
-                    CostLine = Line(binding.Cost), ConditionLine = Line(binding.Condition)
+                    CostLine = Line(binding.Cost), ConditionLine = Line(binding.Condition),
+                    EventIndependent = binding.Mandatory && IndependentCallback(binding.Condition, true) && IndependentCallback(binding.Cost) &&
+                        IndependentCallback(binding.Target) && IndependentCallback(binding.Operation)
                 };
                 var unknown = new List<string>();
                 summary.Conditions = Extract(binding.Condition, Part.Condition, summary, unknown);

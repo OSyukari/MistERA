@@ -197,19 +197,38 @@ public static class SingleUseEquipUtility
         var options = new List<Event.EventEntry.Options>();
         foreach (var partner in partners)
         {
+            var groups = new List<(string label, List<BodyPart_Instance> parts, bool allowTraces)>();
             foreach (var part in partner.Body.Body)
             {
                 if (part == null) continue;
-                var target = part;
+                string label = part.DisplayName;
+                int found = -1;
+                for (int g = 0; g < groups.Count; g++)
+                    if (groups[g].label == label) { found = g; break; }
+                if (found < 0)
+                    groups.Add((label, new List<BodyPart_Instance> { part }, part.AllowTraces));
+                else
+                {
+                    groups[found].parts.Add(part);
+                    if (part.AllowTraces && !groups[found].allowTraces)
+                        groups[found] = (groups[found].label, groups[found].parts, true);
+                }
+            }
+            for (int g = 0; g < groups.Count; g++)
+            {
+                var capturedParts = groups[g].parts;
+                bool allowTraces = groups[g].allowTraces;
                 options.Add(new Event.EventEntry.Options()
                 {
                     option = LocalizeDictionary.QueryThenParse("event_OnCondomDiscard_onPart")
-                        .Replace("$name$", partner.FirstName).Replace("$part$", part.DisplayName),
+                        .Replace("$name$", partner.FirstName).Replace("$part$", groups[g].label),
                     boundTarget = partner,
                     // parts that can't hold traces are shown disabled, not hidden
-                    disabledReasonKey = part.AllowTraces ? "" : "event_OnCondomDiscard_noTrace",
+                    disabledReasonKey = allowTraces ? "" : "event_OnCondomDiscard_noTrace",
                     onSelect = _ =>
                     {
+                        var validParts = capturedParts.FindAll(p => p.AllowTraces);
+                        var target = validParts.Count == 1 ? validParts[0] : (validParts.Count > 1 ? Utility.GetRandomElement(validParts) : capturedParts[0]);
                         PourOntoPart(used, target);
                         discard();
                     },

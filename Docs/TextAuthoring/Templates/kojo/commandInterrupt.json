@@ -4,7 +4,7 @@
   "label": "被撞见口上",
   "inner": "interaction",
   "bindCommand": ["_Interrupt"],
-  "_comment_speakers": "The speaker is always its EP's doer or receiver (Job.GetActorEPs), the listener the newcomer: a doer + receiver split (alone: a doer branch) covers every speaker, so no generic fallback is needed after it.",
+  "_comment_speakers": "The speaker is always its EP's doer or receiver (Job.GetActorEPs), the listener the newcomer: a doer + receiver split (alone: a doer branch) covers every speaker, so no generic fallback is needed after it. For warm/friendly newcomer reactions, add a `relationship` branch (`requireRelationshipTypes`: intimate/friendly, with `Fear`/`Badwill` attitude children so coerced or hostile friends still react negatively) before the outer `attitude` (`requireSelfAttitudeKey`) branches — `requireSelfAttitudeKey: Goodwill` alone only checks transient global mood and causes relaxed/neutral friends to fall into cold/indifferent fallbacks.",
   "listenerNeverSelf": true,
 
   "fallback": {

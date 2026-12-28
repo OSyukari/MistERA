@@ -14,6 +14,68 @@ public abstract partial class scr_Menu_DuelCanvas
     private OcgDuelHost playbackHost;
     private int playbackHistoryEnd;
     private Coroutine playbackRoutine;
+    private bool inspectingDeck;
+
+    private static bool DeckInspection(OcgLogEntry entry) =>
+        entry.Kind == OcgMsg.ConfirmCards && entry.Value > 1;
+
+    // Deck sequences in a prompt are deliberately anonymous. Match copies by
+    // seat, zone and code, and keep a separate view if any inspected card is missing.
+    private static bool InspectionIsChoice(OcgDuelHost host, int first, int end)
+    {
+        int count = host.Log[first].Value;
+        if (first + count != end || !host.AwaitingHuman || host.PromptSeat != OcgViewer ||
+            host.Prompt.Kind != OcgPromptKind.SelectCard || host.Prompt.Cards.Count < count) return false;
+        var copies = new Dictionary<(int, byte, uint), int>();
+        foreach (var option in host.Prompt.Cards)
+        {
+            var c = option.Card;
+            var key = (host.CoreToSeat(c.Controller), c.Location, c.Code);
+            copies.TryGetValue(key, out int n);
+            copies[key] = n + 1;
+        }
+        for (int i = first; i < end; i++)
+        {
+            var e = host.Log[i];
+            var key = (e.Seat, e.From.Location, e.Code);
+            if (!copies.TryGetValue(key, out int n) || n == 0) return false;
+            copies[key] = n - 1;
+        }
+        return true;
+    }
+
+    private void ShowDeckInspection(List<OcgLogEntry> log, int first, int end)
+    {
+        var picker = BoardCanvas.picker;
+        picker.ShowFolder(true);
+        ClearRows(picker.pickTitleRow);
+        picker.foldButton.gameObject.SetActive(false);
+        string title = HistoryLabel("show");
+        BindButton(picker.pickTitleRow, picker.title, title + " ×" + (end - first), null);
+        BindButton(picker.pickTitleRow, picker.pickCloseButton, string.Format(CoreLabel("close_view"), title),
+            () => inspectingDeck = false, CoreLabel("close_hint"));
+        var sections = new Dictionary<(int, CardZone), Transform>();
+        for (int i = first; i < end; i++)
+        {
+            var e = log[i];
+            var zone = PlaybackAnchor(e.From).zone;
+            var key = (e.Seat, zone);
+            if (!sections.TryGetValue(key, out var section))
+            {
+                section = BeginSection(picker.choicesContent,
+                    DuelText(e.Seat == 0 ? "p1" : "p2") + " · " + BoardLabel(zone.ToString()));
+                sections.Add(key, section);
+            }
+            var card = OcgCard(e.Code);
+            string name = OcgCardName(e.Code);
+            var tile = Tile(section, card, name, liveName: name, concealed: card == null);
+            Decorate(tile, null, card == null ? "Concealed" : null, false, false, 0, false,
+                card == null ? name : null, e.Seat, thumbnail: true);
+        }
+        EndSections();
+        ResetDuelScroll(picker.choicesContent);
+        inspectingDeck = true;
+    }
     private readonly Dictionary<(int, CardZone, int), RectTransform> playbackAnchors = new();
     // Physical slots stay stable when several cards enter the same pile and shift its indices.
     private readonly HashSet<int> pendingPileArrivals = new();
@@ -152,7 +214,7 @@ public abstract partial class scr_Menu_DuelCanvas
     // as normal playback. Reuse its movement rules without rendering intermediate frames.
     private void FollowSkippedMoves(List<OcgLogEntry> log, int index, int end, int drawIndex)
     {
-        while (previewSlot >= 0 && index < end)
+        while (index < end && (previewSlot >= 0 || playbackHost != null))
         {
             var entry = log[index];
             index = entry.Kind == OcgMsg.Draw && entry.Value > 0
@@ -163,11 +225,12 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private bool StartPlayback(OcgDuelHost host, int first, bool opening)
     {
-        if (runner == null || !liveBoard || BoardCanvas.animationSettings.Speed <= 0 ||
+        if (runner == null || !liveBoard ||
             (!opening && boardSnapshot == null)) return false;
+        bool instant = BoardCanvas.animationSettings.Speed <= 0;
         int end = host.Log.Count;
         int i = first;
-        while (i < end && AnimationFor(host.Log[i]) == null) ++i;
+        while (i < end && !DeckInspection(host.Log[i]) && (instant || AnimationFor(host.Log[i]) == null)) ++i;
         if (i == end) return false;
         playbackHost = host;
         playbackHistoryEnd = first;
@@ -224,10 +287,35 @@ public abstract partial class scr_Menu_DuelCanvas
             yield return null; // leave the initiating input callback and finish first layout
             int drawIndex = 0;
             int i = first;
-            for (; i < end && settings.Speed > 0;)
+            for (; i < end;)
             {
                 if (!PlaybackLive(host)) yield break;
                 var entry = host.Log[i];
+                if (DeckInspection(entry))
+                {
+                    int after = i + entry.Value;
+                    if (!InspectionIsChoice(host, i, end))
+                    {
+                        playbackHistoryEnd = after;
+                        DrawOcgHistory(host);
+                        ShowDeckInspection(host.Log, i, after);
+                        while (inspectingDeck && PlaybackLive(host)) yield return null;
+                        if (!PlaybackLive(host)) yield break;
+                        board.picker.ShowFolder(false);
+                    }
+                    i = after;
+                    continue;
+                }
+                if (settings.Speed <= 0)
+                {
+                    int skip = i + 1;
+                    while (skip < end && !DeckInspection(host.Log[skip])) ++skip;
+                    FollowSkippedMoves(host.Log, i, skip, drawIndex);
+                    if (skip < end) RenderPlaybackBoard();
+                    drawIndex = 0;
+                    i = skip;
+                    continue;
+                }
                 if (entry.Kind == OcgMsg.NewTurn)
                 {
                     seat = entry.Seat;
@@ -293,7 +381,6 @@ public abstract partial class scr_Menu_DuelCanvas
                     t += Time.unscaledDeltaTime * settings.Speed;
                 }
             }
-            FollowSkippedMoves(host.Log, i, end, drawIndex);
         }
         finally
         {
@@ -338,6 +425,8 @@ public abstract partial class scr_Menu_DuelCanvas
     private void FinishPlayback()
     {
         if (playbackHost == null) return;
+        inspectingDeck = false;
+        if (cardPage != null) BoardCanvas.picker.ShowFolder(false);
         ReleaseFlights();
         playbackAnchors.Clear();
         EndPlaybackState();

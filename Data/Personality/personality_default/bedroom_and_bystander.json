@@ -8,7 +8,32 @@
                     "ID": "Bedroom_Knock_Accept",
                     "template": "response",
                     "variants": [
+                        {
+                            "requirement": { "requireRelationshipTypes": [ "relationship_bully:B", "relationship_prisoner:B", "relationship_slave:B" ] },
+                            "extraSelfPortraitTags": [ "fear", "trembling" ],
+                            "_comment": "受害方｜被迫开门",
+                            "responses": [ "kojo_bedroom_knock_accept_fear_1", "kojo_bedroom_knock_accept_fear_2", "kojo_bedroom_knock_accept_fear_3" ]
+                        },
+                        {
+                            "requirement": { "requireSelfAttitudeKey": "Fear" },
+                            "extraSelfPortraitTags": [ "fear", "trembling" ],
+                            "_comment": "态度：恐惧｜战战兢兢开门",
+                            "responses": [ "kojo_bedroom_knock_accept_fear_1", "kojo_bedroom_knock_accept_fear_2", "kojo_bedroom_knock_accept_fear_3" ]
+                        },
                         { "responses": [ "kojo_bedroom_knock_accept_1", "kojo_bedroom_knock_accept_2", "kojo_bedroom_knock_accept_3" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Accept_Fear",
+                    "template": "response",
+                    "variants": [
+                        {
+                            "extraSelfPortraitTags": [ "fear", "trembling" ],
+                            "responses": [ "kojo_bedroom_knock_accept_fear_1", "kojo_bedroom_knock_accept_fear_2", "kojo_bedroom_knock_accept_fear_3" ]
+                        }
                     ]
                 }
             },
@@ -90,6 +115,9 @@
                 "kojo_bedroom_knock_accept_1": "门内传来$self$轻快的应声：\"是$target$吗？门没锁，进来吧。\"",
                 "kojo_bedroom_knock_accept_2": "$self$走过来拉开房门，见是$target$便微微一笑：\"找我有事吗？请进吧。\"",
                 "kojo_bedroom_knock_accept_3": "敲门声刚落，房门便从里头打开，$self$侧身让出一条道：\"刚好闲着呢，进来说话吧，$target$。\"",
+                "kojo_bedroom_knock_accept_fear_1": "门内传来一阵急促而慌乱的脚步声，$self$颤抖着拉开一条门缝，低着头不敢直视$target$：\"……请、请进……\"",
+                "kojo_bedroom_knock_accept_fear_2": "敲门声让屋内瞬间静了下来，片刻后门锁轻响，$self$脸色苍白地退后半步让开通道：\"……$target$……门开了……\"",
+                "kojo_bedroom_knock_accept_fear_3": "$self$犹豫了好几秒才战战兢兢地拧开门把手，肩膀微微发抖，声音细得几乎听不清：\"……您找我有什么事吗……请进来吧……\"",
 
                 "kojo_bedroom_knock_decline_1": "门后只传来$self$冷淡的回绝：\"我现在不想见客，麻烦你离开吧，$target$。\"",
                 "kojo_bedroom_knock_decline_2": "$self$隔着门板硬邦邦地回了一句：\"不好意思，我现在不方便，请你回去。\"",
@@ -123,6 +151,9 @@
                 "kojo_bedroom_knock_accept_1": "$self$'s bright voice answers from inside. \"Is that $target$? It's unlocked—come on in.\"",
                 "kojo_bedroom_knock_accept_2": "$self$ opens the door and offers a warm smile upon seeing $target$. \"Need something? Come inside.\"",
                 "kojo_bedroom_knock_accept_3": "Almost as soon as you knock, the door swings open and $self$ steps aside. \"I've got a moment—come on in, $target$.\"",
+                "kojo_bedroom_knock_accept_fear_1": "Hurried, nervous footsteps sound inside before $self$ pulls the door open with trembling hands, eyes fixed on the floor. \"...P-please come in...\"",
+                "kojo_bedroom_knock_accept_fear_2": "The room falls dead silent at your knock. Moments later the lock clicks, and a pale $self$ steps back to clear the doorway. \"...$target$... it's open...\"",
+                "kojo_bedroom_knock_accept_fear_3": "After several hesitant seconds, $self$ turns the handle nervously, shoulders shivering and voice barely a whisper. \"...D-did you need something...? Please come inside...\"",
 
                 "kojo_bedroom_knock_decline_1": "Only a cool refusal comes through the closed door. \"I'm not up for visitors right now. Please leave, $target$.\"",
                 "kojo_bedroom_knock_decline_2": "$self$ calls back flatly from behind the door. \"Sorry, this isn't a good time. Please go away.\"",

@@ -142,7 +142,7 @@
             "atk": 50,
             "def": 0,
             "eraGender": "Female",
-            "desc": "Copies the banished monster’s name and identity. Cannot be used as Fusion, Synchro, Xyz or Link Material. Disappears when it leaves the field.",
+            "desc": "Copies the banished monster’s name, identity and gender. Cannot be used as Fusion, Synchro, Xyz or Link Material. This ERA Token can be sent to the GY, returned to the hand or Deck, or banished.",
             "abilities": []
           },
           {

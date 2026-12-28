@@ -49,6 +49,11 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private bool CancelBoardInput()
     {
+        if (inspectingDeck)
+        {
+            inspectingDeck = false;
+            return true;
+        }
         if (boardWindow is BoardWindow.Pile or BoardWindow.Chain or BoardWindow.Exit or BoardWindow.DebugMenu or BoardWindow.DebugBrowse)
         {
             ClearOcgDebugFocus();

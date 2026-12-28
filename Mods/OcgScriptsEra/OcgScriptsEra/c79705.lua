@@ -82,7 +82,7 @@ function s.repop(e,tp,eg,ep,ev,re,r,rp)
 	if not tc then return end
 	local p=tc:GetControler()
 	local wasSeedbed=Era.IsSeedbed(tc)
-	local origin,owner=Era.OriginCode(tc),Era.OriginOwner(tc)
+	local origin,owner,gender=Era.CopyIdentity(tc)
 	local tokCode=s.slaveCodeFromOrigRace(tc)
 	Era.Trigger(c,"repaint",tc,500)
 	if Duel.Remove(tc,POS_FACEDOWN,REASON_RULE)==0 then return end
@@ -95,7 +95,7 @@ function s.repop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE-RESET_TURN_SET)
 		tok:RegisterEffect(e1)
-		Era.SetStoredCharacter(tok,c,origin,owner)
+		Era.SetStoredCharacter(tok,c,origin,owner,gender)
 		if wasSeedbed then Era.MarkSeedbed(tok) end
 	end
 end

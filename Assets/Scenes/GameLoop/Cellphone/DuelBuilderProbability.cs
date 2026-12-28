@@ -156,7 +156,7 @@ public abstract partial class scr_Menu_DuelCanvas
         BindLabel(cardsRoot, hand.chooseCardsLabel, null, BuilderText("choose_hint"));
         hand.chooseCardsLabel.transform.SetAsFirstSibling();
         DropZone(cardsRoot, payload => DropIntoCategory(selectedCategory, payload));
-        foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c =>
+        foreach (var card in SortBuilderCards(draft.DeckCards.Where(c =>
             category.CardIds.Contains(c.id) && draft.MainCopies(c.id) > 0)))
         {
             Tile(cardsRoot, card, BuilderText("card_choice", DuelNames.Card(card), draft.MainCopies(card.id)),

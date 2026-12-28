@@ -7,7 +7,7 @@ function s.initial_effect(c)
 		local gy=Duel.GetMatchingGroup(M.normal,tp,0,LOCATION_GRAVE,nil)
 		if #gy==0 then return end
 		local copies=Group.CreateGroup()
-		for tc in aux.Next(gy) do copies:AddCard(Duel.CreateToken(1-tp,tc:GetOriginalCode())) end
+		for tc in aux.Next(gy) do copies:AddCard(Era.CreateCardCopy(1-tp,tc:GetOriginalCode(),Era.CopyIdentity(tc))) end
 		local n=Duel.SendtoDeck(copies,1-tp,SEQ_DECKSHUFFLE,REASON_EFFECT)
 		if n>0 then
 			Era.Trigger(c,"expose",nil,n)

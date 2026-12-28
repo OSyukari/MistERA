@@ -356,6 +356,7 @@ public class EventInstance
     /// or store string key that ca
     /// </summary>
     public Dictionary<string, List<string>> AppendStrings = new Dictionary<string, List<string>>();
+    [JsonIgnore] internal HashSet<string> usedKojoKeys;
 
     // Header checks, snapshots and redisplay can parse one entry several times.
     // Keep only the authored choices stable. Actor names and other tokens still resolve normally.

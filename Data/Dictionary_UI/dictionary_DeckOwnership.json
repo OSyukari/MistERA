@@ -1,0 +1,14 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "phone_duel_missing_cards": "还需收集以下卡片（含副卡组）\n{0}",
+                "phone_duel_missing_count": "{0} ×{1}"
+            },
+            "en-us": {
+                "phone_duel_missing_cards": "Missing copies including the Side Deck\n{0}",
+                "phone_duel_missing_count": "{0} ×{1}"
+            }
+        }
+    }
+}

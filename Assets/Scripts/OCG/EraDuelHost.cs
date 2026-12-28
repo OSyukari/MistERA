@@ -283,6 +283,7 @@ namespace MistEra.Duels
         // receiving its definition, actor, art ID or printed characteristics.
         internal struct BoardCard
         {
+            internal int? ownerSeat, secondaryOwnerSeat;
             internal CardZone zone;
             internal int seat, column, attachedTo, equippedTo, materials, counters, actorId, order, portraitStatus;
             internal int artHost;

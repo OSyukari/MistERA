@@ -150,8 +150,10 @@ public static class BedroomPrivacyUtility
         }
 
         var rel = owner.Relationships?.PeekRelationshipWith(player);
-        bool hostile = owner.Relationships != null && owner.Relationships.IsHostileAttitude();
-        bool accept = !hostile && (rel == null || rel.Goodwill >= 0f);
+        bool intimidated = rel != null && (rel.Fear >= 40f || rel.HasRelationshipType(VictimRelTypes));
+        bool hostile = (owner.Relationships != null && owner.Relationships.IsHostileAttitude())
+            || (rel != null && rel.Badwill >= 40f);
+        bool accept = intimidated || (!hostile && (rel == null || rel.Goodwill >= 0f));
 
         if (accept)
         {
@@ -159,7 +161,7 @@ public static class BedroomPrivacyUtility
                 GrantVisitAllowance(presentOwners[i], player);
 
             MovePlayerIntoRoom(player, nextRoom);
-            QueueBedroomKojo(owner, player, "Bedroom_Knock_Accept", nextRoom);
+            QueueBedroomKojo(owner, player, intimidated ? "Bedroom_Knock_Accept_Fear" : "Bedroom_Knock_Accept", nextRoom);
         }
         else
         {
@@ -207,6 +209,11 @@ public static class BedroomPrivacyUtility
 
         QueueBedroomKojo(catcher, player, "Bedroom_Sneak_Caught", nextRoom);
     }
+
+    static readonly List<string> VictimRelTypes = new List<string>()
+    {
+        "relationship_bully:B", "relationship_prisoner:B", "relationship_slave:B"
+    };
 
     static void MovePlayerIntoRoom(Character_Trainable player, Room_Instance nextRoom)
     {

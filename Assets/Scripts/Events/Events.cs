@@ -2150,7 +2150,10 @@ public class Event : I_SerializationCallbackReceiver
             /// sets AppendStrings["giftReactionKey"] to Gift_Loved/Gift_Liked/Gift_Neutral/Gift_Disliked, applies scaled
             /// Goodwill/Trust/Badwill/Moodlet, and sets daily gift_given_today = 1.
             /// </summary>
-            GiveGiftItem
+            GiveGiftItem,
+
+            /// <summary>[buyer, seller] Open the pack counter after the dialogue has finished.</summary>
+            StartCardShopCallback
 
         }
     }

@@ -157,7 +157,10 @@ namespace MistEra.Duels.Ocg
                             int.TryParse(c.characterBaseId.Substring(9), out int numId) && numId > 0)
                             linkBaseIds[numId] = c.characterBaseId;
                     }
-                    if (c.tags != null && c.tags.Contains("E.R.A")) eraCards.Add(c.id);
+                    bool era = c.tags != null && c.tags.Contains("E.R.A");
+                    if (era) eraCards.Add(c.id);
+                    // Effects can generate ordinary ERA cards as well as token definitions.
+                    if (era || c.type == "Token") generatedCards.Add(c.id);
                     characterCardIndexDirty = true;
                     uint code = (uint)c.id;
                     bool isOfficial = cards.ContainsKey(code);
@@ -169,6 +172,30 @@ namespace MistEra.Duels.Ocg
         }
 
         static readonly Dictionary<int, int> catalogGenders = new Dictionary<int, int>();
+        static readonly HashSet<int> generatedCards = new HashSet<int>();
+
+        // Generated cards may be absent from both decks. Snapshot both owner rosters
+        // before the duel starts, without replacing replay or character overrides.
+        internal static void AddGeneratedGenders(Dictionary<int, int> table, IDictionary<int, string> linked)
+        {
+            lock (gate)
+            {
+                foreach (int id in generatedCards)
+                {
+                    if (table.ContainsKey(id)) continue;
+                    if (linked != null && linked.TryGetValue(id, out string gender))
+                        table[id] = OcgEraCards.GenderCode(gender);
+                    else if (catalogGenders.TryGetValue(id, out int value))
+                        table[id] = value;
+                }
+            }
+        }
+
+        internal static void AppendGeneratedEraCards(StringBuilder script)
+        {
+            lock (gate)
+                foreach (int id in eraCards) script.Append('[').Append(id).Append("]=true,");
+        }
         static readonly HashSet<int> eraCards = new HashSet<int>();
         static readonly HashSet<int> characterCards = new HashSet<int>();
         static readonly Dictionary<int, string> characterBaseIds = new Dictionary<int, string>();
@@ -263,6 +290,10 @@ namespace MistEra.Duels.Ocg
         // True when c<code>.lua exists in any script folder (ERA folder first).
         public static bool ScriptExists(uint code)
         {
+#if UNITY_5_3_OR_NEWER
+            if (CustomCards.TryGetInstance((int)code, out var variant) && variant.merge != null)
+                return variant.merge.Script != null;
+#endif
             string file = "c" + BaseId((int)code) + ".lua";
             foreach (var dir in scriptDirs) if (File.Exists(Path.Combine(dir, file))) return true;
             return false;
@@ -279,6 +310,20 @@ namespace MistEra.Duels.Ocg
             if (CustomCards.TryGetInstance((int)code, out var instance))
             {
                 lock (gate) if (!cards.TryGetValue((uint)instance.baseCardId, out row)) return false;
+                if (instance.merge is MergeRecipe recipe)
+                {
+                    lock (gate)
+                    {
+                        if (!cards.TryGetValue((uint)recipe.secondaryId, out var donor)) return false;
+                        if (recipe.secondaryAtk) row.atk = donor.atk;
+                        if (recipe.secondaryDef && (row.type & TypeLink) == 0) row.def = donor.def;
+                        if (recipe.secondaryRace) row.race = donor.race;
+                        if (recipe.secondaryAttribute) row.attribute = donor.attribute;
+                    }
+                    row.code = code;
+                    row.alias = 0;
+                    return true;
+                }
                 var edits = instance.overrides;
                 var changes = OcgEraCards.ToRow(new OcgCatalogCard { race = edits.race, attribute = edits.attribute });
                 if (changes.race != 0) row.race = changes.race;
@@ -334,7 +379,14 @@ namespace MistEra.Duels.Ocg
         }
 
         // Analyze exactly the bytes selected by the duel's script search order, including mod overrides.
-        internal static byte[] CardScript(uint code) => code == 0 ? null : GetScript("./script/c" + BaseId((int)code) + ".lua");
+        internal static byte[] CardScript(uint code)
+        {
+#if UNITY_5_3_OR_NEWER
+            if (CustomCards.TryGetInstance((int)code, out var variant) && variant.merge != null)
+                return variant.merge.Script;
+#endif
+            return code == 0 ? null : GetScript("./script/c" + BaseId((int)code) + ".lua");
+        }
 
         static byte[] GetScript(string name)
         {
@@ -346,6 +398,12 @@ namespace MistEra.Duels.Ocg
                 if (name.StartsWith("./script/", StringComparison.Ordinal))
                 {
                     string file = name.Substring(9);
+#if UNITY_5_3_OR_NEWER
+                    if (file.Length == 15 && file[0] == 'c' && file.EndsWith(".lua", StringComparison.Ordinal)
+                        && int.TryParse(file.AsSpan(1, 10), out int id) && CustomCards.TryGetInstance(id, out var variant)
+                        && variant.merge != null)
+                        return variant.merge.Script;
+#endif
                     foreach (var dir in scriptDirs)
                     {
                         string path = Path.Combine(dir, file);
@@ -393,6 +451,21 @@ namespace MistEra.Duels.Ocg
             if (alias != 0 && Math.Abs((long)source - alias) > ArtworkOffset) { ruleCode = alias; alias = 0; }
             // The core loads scripts and checks original names through alias. Preserve rule_code separately.
             if (source != code && alias == 0) alias = source;
+#if UNITY_5_3_OR_NEWER
+            if (CustomCards.TryGetInstance((int)code, out var variant) && variant.merge != null)
+            {
+                // alias also selects the Lua script. Keep the synthetic script and give
+                // the primary its normal duel name. The script adds the second name.
+                alias = 0;
+                ruleCode = source;
+                lock (gate)
+                {
+                    uint donorId = (uint)variant.merge.secondaryId;
+                    extraSetcodes.TryGetValue(donorId, out var donorExtra);
+                    extra = MergeSets(r.setcode, extra, cards[donorId].setcode, donorExtra);
+                }
+            }
+#endif
             Marshal.WriteInt32(d, 0, (int)r.code);
             Marshal.WriteInt32(d, 4, (int)alias);
             ulong sc = r.setcode;
@@ -424,6 +497,25 @@ namespace MistEra.Duels.Ocg
             Marshal.WriteInt32(d, 76, (int)ruleCode);
             return 0;
         }
+
+#if UNITY_5_3_OR_NEWER
+        static ushort[] MergeSets(ulong primary, ushort[] primaryExtra, ulong secondary, ushort[] secondaryExtra)
+        {
+            var sets = new List<ushort>(16);
+            if (primaryExtra != null) sets.AddRange(primaryExtra);
+            for (; secondary != 0; secondary >>= 16) Add((ushort)secondary);
+            if (secondaryExtra != null) foreach (ushort code in secondaryExtra) Add(code);
+            return sets.ToArray();
+
+            void Add(ushort code)
+            {
+                if (code == 0 || sets.Contains(code)) return;
+                for (ulong check = primary; check != 0; check >>= 16)
+                    if ((ushort)check == code) return;
+                sets.Add(code);
+            }
+        }
+#endif
 
         // Era.Get(key, player, code) from Lua.
         [AOT.MonoPInvokeCallback(typeof(OcgNative.EraReader))]

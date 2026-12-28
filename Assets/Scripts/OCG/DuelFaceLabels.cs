@@ -33,11 +33,18 @@ namespace MistEra.Duels
             return true;
         }
 
-        public static bool IsPersistentToken(CardsDB.CardInfo card) =>
-            card != null && card.type == "Token" && card.typeline?.Contains("Persistent") == true;
+        public static bool IsEraToken(CardsDB.CardInfo card) =>
+            card != null && card.type == "Token" && (card.typeline?.Contains("Persistent") == true ||
+                (Ocg.OcgEraCards.UsesEraTokenRules(card.tags) && card.race != "Continuous" &&
+                 card.typeline?.Contains("Overlay") != true && card.typeline?.Contains("Spell") != true &&
+                 card.typeline?.Contains("Trap") != true));
 
         public static string TypeName(CardsDB.CardInfo card) =>
-            IsPersistentToken(card) ? DeckValue("EraToken") : TypeName(card?.type);
+            IsEraToken(card) ? DeckValue("EraToken") : TypeName(card?.type);
+
+        public static string LiveTypeName(string type, uint flags, CardsDB.CardInfo printed) =>
+            type == "Token" && ((flags & Ocg.OcgEraCards.TypeEraToken) != 0 || IsEraToken(printed))
+                ? DeckValue("EraToken") : TypeName(type);
 
         public static string TypeName(string type) => type switch
         {
@@ -72,7 +79,7 @@ namespace MistEra.Duels
                 return string.Format(Label("duel_face_spell", "{0} Spell"), DeckValue(Ocg.OcgEraCards.SpellTrapSubType(info.Type)));
             if (cardType == "Trap Card")
                 return string.Format(Label("duel_face_trap", "{0} Trap"), DeckValue(Ocg.OcgEraCards.SpellTrapSubType(info.Type)));
-            string typeLabel = IsPersistentToken(printed) && cardType == "Token" ? DeckValue("EraToken") : TypeName(cardType);
+            string typeLabel = LiveTypeName(cardType, info.Type, printed);
             var races = Ocg.OcgEraCards.RaceNames(info.Race, printed?.race);
             if (races.Count == 0) return typeLabel;
             for (int i = 0; i < races.Count; i++) races[i] = DeckValue(races[i]);

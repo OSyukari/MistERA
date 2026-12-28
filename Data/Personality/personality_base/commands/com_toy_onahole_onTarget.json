@@ -317,7 +317,7 @@
                                             "restrained"
                                         ]
                                     },
-                                    "_comment": "受方（被束缚） ｜ 判定失败",
+                                    "_comment": "受方（被束缚） ｜ 接受（负面态度兜底）",
                                     "extraSelfPortraitTags": [
                                         "angry",
                                         "disappointed"
@@ -329,9 +329,9 @@
                                     "variants": [
                                         {
                                             "requirement": {
-                                                "requireEPSuccessGTE": "Success"
+                                                "requireSelfAttitudeGTE": "Neutral"
                                             },
-                                            "_comment": "受方（被束缚） ｜ 判定成功",
+                                            "_comment": "受方（被束缚） ｜ 接受（正面/中立）",
                                             "extraSelfPortraitTags": [
                                                 "shy",
                                                 "awkward"
@@ -341,17 +341,6 @@
                                                 "pb_com_toy_onahole_onTarget_restrained_suc_2"
                                             ]
                                         }
-                                    ]
-                                },
-                                {
-                                    "requirement": {
-                                        "requireEPSuccessGTE": "Success"
-                                    },
-                                    "_comment": "受方 ｜ 判定成功",
-                                    "responses": [
-                                        "pb_com_toy_onahole_onTarget_rec_ok_1",
-                                        "pb_com_toy_onahole_onTarget_rec_ok_2",
-                                        "pb_com_toy_onahole_onTarget_rec_ok_3"
                                     ]
                                 },
                                 {
@@ -369,6 +358,17 @@
                                         "pb_com_toy_onahole_onTarget_woken_1",
                                         "pb_com_toy_onahole_onTarget_woken_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "_comment": "受方 ｜ 接受（正面/中立）",
+                                    "responses": [
+                                        "pb_com_toy_onahole_onTarget_rec_ok_1",
+                                        "pb_com_toy_onahole_onTarget_rec_ok_2",
+                                        "pb_com_toy_onahole_onTarget_rec_ok_3"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -382,14 +382,14 @@
                             "requirement": {
                                 "requireTargetAction": false
                             },
-                            "_comment": "施方 ｜ 判定失败（兜底）",
+                            "_comment": "施方 ｜ 接受（负面态度兜底）",
                             "variants": [
                                 {
                                     "requirement": {
-                                        "requireEPSuccessGTE": "Success",
+                                        "requireSelfAttitudeGTE": "Neutral",
                                         "requireTargetAction": false
                                     },
-                                    "_comment": "施方 ｜ 判定成功",
+                                    "_comment": "施方 ｜ 接受（正面/中立）",
                                     "responses": [
                                         "pb_com_toy_onahole_onTarget_doer_ok_1",
                                         "pb_com_toy_onahole_onTarget_doer_ok_2",

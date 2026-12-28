@@ -70,8 +70,16 @@ public sealed class scr_QuestionCommands : scr_menu_question
         }
         directionLabel = string.IsNullOrEmpty(to) ? from : LocalizeDictionary.QueryThenParse("qc_direction")
             .Replace("$from$", reverse ? to : from).Replace("$to$", reverse ? from : to);
-        Navigation.gameObject.SetActive(forward || backward);
-        Direction.gameObject.SetActive(forward || backward);
+        Navigation.gameObject.SetActive(canSwap && (forward || backward));
+        Direction.gameObject.SetActive(canSwap && (forward || backward));
+        // Count choices per (preparation, folder) so 1-item folders flatten directly into action buttons
+        var folderCounts = new Dictionary<(bool, string), int>();
+        foreach (var choice in choices)
+        {
+            if (!choice.isCommand || choice.commandReverse != reverse || string.IsNullOrEmpty(choice.commandFolder)) continue;
+            var fKey = (choice.commandPreparation, choice.commandFolder);
+            folderCounts[fKey] = folderCounts.TryGetValue(fKey, out var n) ? n + 1 : 1;
+        }
         var folders = new Dictionary<(bool, string), NavigationButton>();
         bool commands = false, preparation = false;
         foreach (var choice in choices)
@@ -80,7 +88,8 @@ public sealed class scr_QuestionCommands : scr_menu_question
             if (choice.commandPreparation) preparation = true;
             else commands = true;
             var parent = choice.commandPreparation ? Preparation : (RectTransform)CommandGrid.transform;
-            if (string.IsNullOrEmpty(choice.commandFolder))
+            if (string.IsNullOrEmpty(choice.commandFolder)
+                || (folderCounts.TryGetValue((choice.commandPreparation, choice.commandFolder), out var fCount) && fCount <= 1))
             {
                 rows.Add(AddOption(choice, parent, prefab_text_linkbutton).button);
                 continue;

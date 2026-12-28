@@ -53,6 +53,8 @@ namespace MistEra.Duels
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
         public Guid uuid;
         public CardOverrides overrides = new CardOverrides();
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public MergeRecipe merge;
 
         public CardInstance() { }
         public CardInstance(int id) => baseCardId = id;
@@ -63,10 +65,16 @@ namespace MistEra.Duels
             if (id?.Type != JTokenType.Integer || !int.TryParse(id.ToString(), out int code) ||
                 code <= 0 || code == DeckCatalog.PlayerCardId ||
                 entry["uuid"]?.Type != JTokenType.String ||
-                !Guid.TryParse((string)entry["uuid"], out var key) || key == Guid.Empty ||
-                !(entry["overrides"] is JObject edits) || edits.Count == 0)
+                !Guid.TryParse((string)entry["uuid"], out var key) || key == Guid.Empty)
                 throw new JsonSerializationException("Invalid portable card at " + entry.Path);
             var result = new CardInstance(code) { uuid = key };
+            if (entry["merge"] is JObject recipe && entry["overrides"] == null)
+            {
+                result.merge = MergeRecipe.Parse(recipe);
+                return result;
+            }
+            if (entry["merge"] != null || !(entry["overrides"] is JObject edits) || edits.Count == 0)
+                throw new JsonSerializationException("Invalid portable card at " + entry.Path);
             foreach (var field in edits.Properties())
             {
                 if (field.Name is "atk" or "def" or "level")
@@ -140,12 +148,18 @@ namespace MistEra.Duels
             var edits = card.overrides;
             if (edits.atk.HasValue || edits.def.HasValue || edits.level.HasValue || edits.tuner.HasValue)
                 key += FormattableString.Invariant($"/{edits.atk}/{edits.def}/{edits.level}/{edits.tuner}");
+            if (card.merge != null) key += "/merge/" + card.merge.Key;
             uint hash = 2166136261;
             foreach (char c in key) hash = unchecked((hash ^ c) * 16777619);
             int code = VariantRange | ((int)hash & (VariantRange - 1));
+            if (card.merge != null && !variants.ContainsKey(code))
+            {
+                // A draft may keep changing after preview. Freeze the native identity.
+                card = MonsterMerge.RegisterScript(code, card);
+            }
             var registered = variants.GetOrAdd(code, card);
             if (registered.uuid != card.uuid || registered.baseCardId != card.baseCardId ||
-                registered.overrides.Key != card.overrides.Key)
+                registered.overrides.Key != card.overrides.Key || registered.merge?.Key != card.merge?.Key)
                 throw new JsonSerializationException("Conflicting runtime card code for " + card.uuid);
             return code;
         }
@@ -166,7 +180,8 @@ namespace MistEra.Duels
             {
                 entry["id"] = v.baseCardId;
                 entry["uuid"] = v.uuid.ToString("D");
-                entry["overrides"] = JObject.FromObject(v.overrides);
+                if (v.merge != null) entry["merge"] = JObject.FromObject(v.merge);
+                else entry["overrides"] = JObject.FromObject(v.overrides);
             }
             return entry;
         }

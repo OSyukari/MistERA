@@ -11,6 +11,93 @@ public static class OcgScriptAnalysisChecks
     static string Scripts(string mod) => Path.Combine("Mods", mod, mod);
     static OcgScriptAnalysis Analyze(string lua) => OcgScriptAnalysis.Analyze(Encoding.UTF8.GetBytes(lua));
 
+    public static readonly uint[] RecoveryTriggers =
+        { 14169843, 21200905, 22174866, 38148100, 40663548, 58569561, 79656239, 85967160, 96789758 };
+
+    // Called from DuelPrompts alongside the live two-recovery scenario.
+    public static void VerifyTriggerEquivalence()
+    {
+        OcgEffectInfo Inspect(uint id, uint code, OcgScriptAnalysis.Summary effect) => new OcgEffectInfo
+        {
+            Id = 17, Source = id, Script = id, Type = 0x20a, Code = code, Maximum = 1,
+            Description = effect.Description, CountCode = effect.CountCode,
+            ConditionLine = effect.ConditionLine, CostLine = effect.CostLine,
+            TargetLine = effect.TargetLine, OperationLine = (uint)effect.OperationLine
+        };
+
+        foreach (uint id in RecoveryTriggers)
+        {
+            var path = Path.Combine(Scripts("OcgScripts"), $"c{id}.lua");
+            var lines = File.ReadAllLines(path);
+            int recovery = System.Array.FindIndex(lines, line => line.Contains("SetCode(EVENT_RECOVER)"));
+            Assert.GreaterOrEqual(recovery, 0, path);
+            int setter = System.Array.FindIndex(lines, recovery, line => line.Contains(":SetOperation("));
+            Assert.Greater(setter, recovery, path);
+            string callback = lines[setter].Split('(', ')')[1];
+            int lineNumber = System.Array.FindIndex(lines, line => line.StartsWith($"function {callback}(")) + 1;
+            Assert.Greater(lineNumber, 0, path);
+            var card = OcgScriptAnalysis.Analyze(File.ReadAllBytes(path));
+            var effect = card.Effects.Single(s => s.OperationLine == lineNumber);
+            Assert.IsTrue(card.CanCombineTriggers(Inspect(id, 1112, effect)), path);
+        }
+
+        const string script = @"function c42.initial_effect(c)
+ local e=Effect.CreateEffect(c)
+ e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F)
+ e:SetCode(EVENT_SUMMON_SUCCESS)
+ e:SetRange(LOCATION_MZONE)
+ e:SetCountLimit(1)
+ e:SetOperation(c42.op)
+ c:RegisterEffect(e)
+end
+function c42.op(e,tp,eg,ep,ev,re,r,rp)
+ Duel.Draw(tp,1,REASON_EFFECT)
+end";
+        var draw = Analyze(script);
+        var info = Inspect(42, 1100, draw.Effects.Single());
+        Assert.IsTrue(draw.CanCombineTriggers(info), "A mandatory summon trigger can also be equivalent");
+        Assert.IsFalse(OcgScriptAnalysis.Analyze(null).CanCombineTriggers(info));
+        Assert.IsFalse(Analyze(script + "\nfunction c42.op(e,tp) end").CanCombineTriggers(info),
+            "Ambiguous operation binding");
+        var changed = info;
+        changed.Maximum = 2;
+        Assert.IsFalse(draw.CanCombineTriggers(changed), "Multiple uses");
+        changed.Maximum = 0;
+        Assert.IsFalse(draw.CanCombineTriggers(changed), "Unlimited uses");
+        changed = info;
+        changed.OperationLine++;
+        Assert.IsFalse(draw.CanCombineTriggers(changed), "Stale operation location");
+        changed = info;
+        changed.Type = 0x8a;
+        Assert.IsFalse(draw.CanCombineTriggers(changed), "Optional trigger");
+
+        // Keep the same script id and callback lines across overrides. Event-dependent
+        // behavior must remain visible even when the effect description is unchanged.
+        foreach (string body in new[]
+        {
+            "Duel.SendtoHand(eg,nil,REASON_EFFECT)", "Duel.Draw(ep,1,REASON_EFFECT)",
+            "Duel.Draw(tp,ev,REASON_EFFECT)", "Duel.Destroy(re:GetHandler(),REASON_EFFECT)",
+            "Duel.Draw(tp,1,r)", "Duel.Draw(rp,1,REASON_EFFECT)",
+            "local g=Duel.GetChainEvent(0) Duel.Destroy(g,REASON_EFFECT)", "UnknownHelper(e,tp)",
+            "Unknown:UseEvent(e,tp)", "Duel.SelectTarget(tp,UnknownFilter,tp,LOCATION_MZONE,0,1,1,nil)",
+            "(UnknownHelper)(e,tp)", "for v in UnknownHelper do Duel.Draw(tp,v,REASON_EFFECT) end",
+            "Duel.Draw(tp,Duel.GetChainInfo(0,0x800)%2+1,REASON_EFFECT)",
+            "Duel.Draw(tp,Duel.GetChainInfo(0,CHAININFO_TRIGGERING_ATTACK),REASON_EFFECT)"
+        })
+            Assert.IsFalse(Analyze(script.Replace("Duel.Draw(tp,1,REASON_EFFECT)", body)).CanCombineTriggers(info), body);
+
+        foreach (string setter in new[] { "SetCost", "SetTarget" })
+        {
+            var dependent = Analyze(script.Replace("e:SetOperation", $"e:{setter}(c42.check) e:SetOperation") +
+                @"
+function c42.check(e,tp,eg,ep,ev,re,r,rp,chk)
+ if chk==0 then return true end
+ e:SetLabel(ev)
+end");
+            Assert.IsFalse(dependent.CanCombineTriggers(Inspect(42, 1100, dependent.Effects.Single())), setter);
+        }
+    }
+
     [TestCase(79626, "recover:500 atk", "damage_self:500")]
     [TestCase(79627, "recover:500 deck", "damage_self:500")]
     [TestCase(79628, "recover:500 banish_field", "damage_self:500 search")]
@@ -237,7 +324,8 @@ end");
     // Inventory declarations independently of the analyzer so an unsupported
     // syntax still contributes to the denominator. Count each call site once,
     // including alternatives that might be disabled in a particular duel.
-    static IEnumerable<(string pattern, int[] slots)> OptionMenus(string lua, uint code)
+    static IEnumerable<(string pattern, int[] slots)> OptionMenus(string lua, uint code,
+        System.Action<uint, uint[]> verify = null)
     {
         lua = Regex.Replace(lua, @"--\[(=*)\[[\s\S]*?\]\1\]|--[^\n]*|'(?:\\.|[^'\\])*'|""(?:\\.|[^""\\])*""", " ");
         const string calls = @"\b(?:Duel\.SelectOption|(?:aux|Auxiliary)\.SelectFromOptions)\s*\(";
@@ -252,7 +340,7 @@ end");
                 if ((token == ')' || token == '}' || token == ']') && --depth == 0) break;
                 if (token == ',' && depth == 1) choices++;
             }
-            if (depth != 0) continue;
+            Assert.AreEqual(0, depth, "Unclosed option list on " + code);
             string args = lua.Substring(start, stop - start);
             string pattern = call.Value.StartsWith("Duel.") ? "direct" : "helper";
             MatchCollection ids = Regex.Matches(args, description);
@@ -262,11 +350,58 @@ end");
                 pattern = "packed";
                 string list = unpack.Groups[1].Value;
                 int scope = lua.LastIndexOf("function", call.Index, System.StringComparison.Ordinal);
-                if (scope < 0) continue;
+                Assert.GreaterOrEqual(scope, 0, "Missing packed option scope on " + code);
                 string prefix = lua.Substring(scope, call.Index - scope);
                 string assignment = @"\b" + list + @"\s*\[[^\]]+\]\s*=\s*";
                 choices = Regex.Matches(prefix, assignment).Count;
                 ids = Regex.Matches(prefix, assignment + description);
+            }
+            // The tooltip report below intentionally excludes some menus. The
+            // player-facing check must also render those, including singletons.
+            if (verify != null)
+            {
+                uint[] values;
+                if (code == 79849 && unpack.Success)
+                {
+                    var commands = new List<uint> { code * 16 };
+                    string era = File.ReadAllText(Path.Combine(Scripts("OcgScriptsEra"), "era.lua"));
+                    foreach (string group in new[] { "standard", "service" })
+                    {
+                        string pool = Regex.Match(era, @"M\." + group + @"\s*=\s*\{([^}]+)\}").Groups[1].Value;
+                        foreach (string id in pool.Split(',')) commands.Add(uint.Parse(id) * 16);
+                    }
+                    values = commands.ToArray();
+                }
+                else if (code == 83326048 && unpack.Success)
+                    values = Regex.Match(lua, @"local types=\{([^}]+)\}").Groups[1].Value.Split(',').Select(uint.Parse).ToArray();
+                else if (unpack.Success)
+                {
+                    var list = unpack.Groups[1].Value;
+                    int scope = lua.LastIndexOf("function", call.Index, System.StringComparison.Ordinal);
+                    string prefix = lua.Substring(scope, call.Index - scope);
+                    values = Regex.Matches(prefix, @"\b" + list + @"\s*\[[^\]]+\]\s*=\s*(?:" + description + @"|(\d+))")
+                        .Cast<Match>().Select(m => m.Groups[3].Success ? uint.Parse(m.Groups[3].Value)
+                            : code * 16 + uint.Parse(m.Groups[2].Value)).ToArray();
+                    Assert.AreEqual(choices, values.Length, "Unsupported packed options on " + code);
+                }
+                else if (pattern == "helper" && ids.Count == 0)
+                {
+                    values = Regex.Matches(args, @",\s*(\d+)\s*\}").Cast<Match>()
+                        .Select(m => uint.Parse(m.Groups[1].Value)).ToArray();
+                    Assert.AreEqual(choices, values.Length, "Unsupported numeric helper on " + code);
+                }
+                else
+                {
+                    string expanded = Regex.Replace(args, description, m =>
+                        ((m.Groups[1].Value == "id" ? code : uint.Parse(m.Groups[1].Value)) * 16 +
+                         uint.Parse(m.Groups[2].Value)).ToString());
+                    values = pattern == "helper"
+                        ? ids.Cast<Match>().Select(m => code * 16 + uint.Parse(m.Groups[2].Value)).ToArray()
+                        : expanded.Split(',').Skip(1).Select(uint.Parse).ToArray();
+                    Assert.AreEqual(choices, values.Length, "Unsupported option syntax on " + code);
+                }
+                Assert.IsNotEmpty(values, "Empty menu on " + code);
+                verify(code, values);
             }
             // Exclude single choices, system strings, mixed sources and lists
             // whose card or string slot is determined only at runtime.
@@ -280,6 +415,111 @@ end");
                 slots.Add(slot);
             }
             if (slots.Count == choices) yield return (pattern, slots.ToArray());
+        }
+    }
+
+    public static void VerifyOptionInventory(System.Action<uint, uint[]> verify)
+    {
+        var seen = new HashSet<uint>();
+        var cards = new HashSet<uint>();
+        int calls = 0;
+        foreach (string mod in new[] { "OcgScriptsEra", "OcgScripts" })
+        foreach (string file in Directory.EnumerateFiles(Scripts(mod), "c*.lua"))
+        {
+            if (!uint.TryParse(Path.GetFileNameWithoutExtension(file).Substring(1), out uint code) || !seen.Add(code)) continue;
+            string lua = File.ReadAllText(file);
+            if (lua.Contains("Era.Sugar") && lua.Contains("S.init(c,"))
+                verify(code, new[] { code * 16, code * 16 + 1 });
+            if (!lua.Contains("SelectOption") && !lua.Contains("SelectFromOptions")) continue;
+            OptionMenus(lua, code, (id, values) =>
+            {
+                ++calls;
+                cards.Add(id);
+                verify(id, values);
+            }).Count();
+        }
+        Assert.GreaterOrEqual(cards.Count, 188);
+        Assert.GreaterOrEqual(calls, 239);
+        UnityEngine.Debug.Log($"Verified option labels for {calls} calls on {cards.Count} card scripts");
+    }
+
+    [Test]
+    public static void CountLimitsAreScopedToOneCardName()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        OcgLibrary.InitializeDefault(Path.Combine(root, "Data"));
+        var codes = new SortedSet<uint>();
+        foreach (string mod in new[] { "OcgScriptsEra", "OcgScripts" })
+        {
+            string folder = Path.Combine(root, "Mods", mod);
+            foreach (string pack in Directory.GetDirectories(Path.Combine(folder, "Cards")))
+            foreach (string path in Directory.EnumerateFiles(pack, "*.json"))
+                OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(path));
+            foreach (string file in Directory.EnumerateFiles(Path.Combine(folder, mod), "c*.lua"))
+                if (uint.TryParse(Path.GetFileNameWithoutExtension(file).Substring(1), out uint code))
+                    codes.Add(code);
+        }
+
+        // Observe the numeric argument the core actually receives, including calls through era.lua.
+        // Debug.AddCard runs initial_effect without starting a turn or resolving any effects.
+        const string name = "check_count_limits.lua";
+        const string audit = @"
+local owner, conflicts, current = {}, {}, nil
+-- All 13 Mind Control commands share exactly one End Phase hand penalty.
+local penalties={}
+for _,id in ipairs({79840,79841,79842,79843,79844,79845,79846,79847,79848,79853,79854,79855,79857}) do
+    penalties[id]=true
+end
+local original = Effect.SetCountLimit
+function Effect.SetCountLimit(e,n,key,...)
+    if key==79840 then
+        assert(penalties[current] and n==1 and e:GetCode()==EVENT_PHASE+PHASE_END and e:GetRange()==LOCATION_HAND,
+            'Unexpected use of the Mind Control penalty by '..current)
+        penalties[current]=nil
+    elseif key and key~=0 and key~=EFFECT_COUNT_CODE_CHAIN and key & 0xfffffff ~= EFFECT_COUNT_CODE_SINGLE then
+        local previous=owner[key]
+        if previous and previous~=current then
+            conflicts[#conflicts+1]=key..' shared by '..previous..' and '..current
+        end
+        owner[key]=current
+    end
+    return original(e,n,key,...)
+end
+for _,id in ipairs(cards) do
+    current=id
+    assert(Debug.AddCard(id,0,0,LOCATION_DECK,0,POS_FACEDOWN),'Failed to initialize '..id)
+end
+Effect.SetCountLimit=original
+assert(next(penalties)==nil,'Missing Mind Control penalty for '..tostring(next(penalties)))
+assert(#conflicts==0,table.concat(conflicts,'; '))
+for _,id in ipairs({39547,39570,39630,39633,39634,39651,39652,39730,39771,39773,39774,
+                     59732,59773,59810,59811,79632,79775,79776,99578}) do
+    assert(owner[id+200000000]==id,'Missing independent limit for '..id)
+end
+for _,id in ipairs({39630,39634,39651,59669,59740}) do
+    assert(owner[id+201000000]==id,'Missing independent limit for '..id)
+end
+for _,id in ipairs({39751,39752,39871,59869,79875,79876,139547}) do
+    assert(owner[id]==id,'Missing helper or generated card limit for '..id)
+end";
+        var errors = new List<string>();
+        void Error(System.IntPtr _, string message) => errors.Add(message);
+        OcgLibrary.ScriptError += Error;
+        try
+        {
+            // A standalone script without a card row cannot be instantiated by the core.
+            var playable = codes.Where(code => OcgLibrary.TryGetCard(code, out _)).ToArray();
+            Assert.Greater(playable.Length, 2500, "Expected both ERA and standard OCG catalogs");
+            OcgLibrary.SetVirtualScript(name, "local cards={" + string.Join(",", playable) + "}\n" + audit);
+            using var duel = OcgDuel.Create(39570);
+            bool loaded = duel.LoadScript(name);
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            Assert.IsTrue(loaded, name);
+        }
+        finally
+        {
+            OcgLibrary.RemoveVirtualScript(name);
+            OcgLibrary.ScriptError -= Error;
         }
     }
 

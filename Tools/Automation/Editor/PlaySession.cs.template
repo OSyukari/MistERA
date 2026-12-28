@@ -244,6 +244,11 @@ namespace MistEraAutomation
                         break;
                     case "rightclick": UiProbe.Click(int.Parse(arg), right: true); break;
                     case "hover": UiProbe.Hover(int.Parse(arg)); break;
+                    case "settext":
+                        int sep = arg.IndexOf(':');
+                        if (sep <= 0) throw new ArgumentException("Expected id:text");
+                        UiProbe.SetText(int.Parse(arg.Substring(0, sep)), arg.Substring(sep + 1));
+                        break;
                     case "world":
                         output["world"] = JObject.FromObject(new LLM_WorldState(false));
                         break;

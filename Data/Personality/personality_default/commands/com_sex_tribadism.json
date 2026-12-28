@@ -276,13 +276,50 @@
                                                 "com_sex_tribadism_RestrainedSucc_2",
                                                 "com_sex_tribadism_RestrainedSucc_3"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_tribadism_FailCase_1",
+                                                "com_sex_tribadism_FailCase_2",
+                                                "com_sex_tribadism_FailCase_3"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_tribadism_SuccCase_1",
+                                                "com_sex_tribadism_SuccCase_2",
+                                                "com_sex_tribadism_SuccCase_3"
+                                            ]
                                         }
                                     ],
                                     "_comment": "受方 结果正面",
                                     "responses": [
-                                        "com_sex_tribadism_SuccCase_1",
-                                        "com_sex_tribadism_SuccCase_2",
-                                        "com_sex_tribadism_SuccCase_3"
+                                        "com_sex_tribadism_FailCase_1",
+                                        "com_sex_tribadism_FailCase_2",
+                                        "com_sex_tribadism_FailCase_3"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

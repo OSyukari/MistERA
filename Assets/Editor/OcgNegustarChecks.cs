@@ -42,7 +42,7 @@ local function st(id) return Debug.AddCard(id,0,0,LOCATION_SZONE,0,POS_FACEUP,tr
         {
             using var duel = OcgDuel.Create(59554);
             duel.EraSource = (key, owner, code) =>
-                (key == "defined_actor" || key == "pilica_stage8") && defined && code == 46986414 ? 1 : 0;
+                (key == "defined_actor" || (key == "pilica_stage8:0" && owner == 1)) && defined && code == 46986414 ? 1 : 0;
             Assert.IsTrue(duel.LoadScript(script), string.Join("\n", errors));
             duel.Start();
             var p = new OcgPrompt();

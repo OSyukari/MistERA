@@ -105,12 +105,49 @@
                                                 "pb_com_sex_oral_P_lick_24",
                                                 "pb_com_sex_oral_P_lick_25"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_lick_7",
+                                                "pb_com_sex_oral_P_lick_26",
+                                                "pb_com_sex_oral_P_lick_27"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_lick_5",
+                                                "pb_com_sex_oral_P_lick_32",
+                                                "pb_com_sex_oral_P_lick_33"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_P_lick_5",
-                                        "pb_com_sex_oral_P_lick_32",
-                                        "pb_com_sex_oral_P_lick_33"
+                                        "pb_com_sex_oral_P_lick_7",
+                                        "pb_com_sex_oral_P_lick_26",
+                                        "pb_com_sex_oral_P_lick_27"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

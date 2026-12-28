@@ -24,6 +24,7 @@ public sealed class DuelSession
     public int firstChoice;
     public readonly CardsDB[] decks = new CardsDB[2];
     public readonly List<CardsDB.CardInfo> duelCards = new List<CardsDB.CardInfo>();
+    public readonly List<CardsDB.CardInfo> opponentCards = new List<CardsDB.CardInfo>();
     public Page duelPage;
     public Character_Trainable duelPlayer;
     public EraDuelRoster duelRoster;
@@ -284,14 +285,18 @@ public sealed class DuelSession
                     return duelRoster?.HasDefinedActor(body) == true && EraDuelRoster.ExactGender(body) != "Male"
                         && body.Body?.HasBodyTag("anus") == true ? body.GetSkillLevel("skill_sensitivity_A") : -1;
                 }
-                if (key == "pilica_stage8")
-                    return EraDuelEvents.CanApplyPilicaStageEight(duelRoster?.Resolve(59554),
-                        duelRoster?.Resolve((int)code), duelRoster) ? 1 : 0;
+                if (key == "pilica_stage8:0" || key == "pilica_stage8:1" || key == "pilica_stage8")
+                {
+                    int sourceSeat = key == "pilica_stage8" ? -1 : host.CoreToSeat(key[key.Length - 1] - '0');
+                    return EraDuelEvents.CanApplyPilicaStageEight(duelRoster?.Resolve(59554, ownerSeat: sourceSeat),
+                        duelRoster?.Resolve((int)code, ownerSeat: ownerSeat), duelRoster) ? 1 : 0;
+                }
                 if (key == "defined_actor" || key == "sensitivity_a")
                 {
                     var actor = code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId
                         ? duelRoster?.ResolveDuelist(0) ?? duelPlayer
-                        : code == OcgDuelHost.DuelistAvatarSeat1 ? duelRoster?.ResolveDuelist(1) : duelRoster?.Resolve((int)code);
+                        : code == OcgDuelHost.DuelistAvatarSeat1 ? duelRoster?.ResolveDuelist(1) :
+                            duelRoster?.Resolve((int)code, ownerSeat: ownerSeat);
                     if (key == "sensitivity_a") return actor?.GetSkillLevel("skill_sensitivity_A") ?? 0;
                     return duelRoster?.HasDefinedActor(actor) == true ? 1 : 0;
                 }
@@ -319,24 +324,14 @@ public sealed class DuelSession
                 }
                 if (key == "pulsate_meshachrer_counter")
                 {
-                    var actor = code != 0 ? duelRoster?.Resolve((int)code) : null;
-                    if (actor == null && code != 0)
-                    {
-                        var card = scr_Menu_DuelCanvas.OcgCard(code);
-                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
-                    }
+                    var actor = ResolveCardIdentity((int)code, ownerSeat);
                     EraDuelEvents.PulsateMeshachrerProfile(actor, owner, out _, out _, out _, out bool gain);
                     return gain ? 1 : 0;
                 }
                 if (key == "spirit_seller_draw")
                 {
                     if (owner == null || code == 0) return 1;
-                    var actor = duelRoster?.Resolve((int)code);
-                    if (actor == null)
-                    {
-                        var card = scr_Menu_DuelCanvas.OcgCard(code);
-                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
-                    }
+                    var actor = ResolveCardIdentity((int)code, ownerSeat);
                     if (actor == null || actor == owner) return 1;
                     int perms = PermissionService.CountGrantedPermissions(actor, owner);
                     int obedience = 0;
@@ -372,12 +367,7 @@ public sealed class DuelSession
                 if (key == "argostars_bond" || key == "argostars_fallen")
                 {
                     if (owner == null || code == 0) return 0;
-                    var actor = duelRoster?.Resolve((int)code);
-                    if (actor == null)
-                    {
-                        var card = scr_Menu_DuelCanvas.OcgCard(code);
-                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
-                    }
+                    var actor = ResolveCardIdentity((int)code, ownerSeat);
                     if (actor == null || actor == owner) return 0;
                     int perms = PermissionService.CountGrantedPermissions(actor, owner);
                     var rel = actor.Relationships?.PeekRelationshipWith(owner);
@@ -415,6 +405,14 @@ public sealed class DuelSession
 
     private void OnOcgStageNotified(string text, int seat, int[] values)
     {
+        if (text == "player_counter")
+        {
+            if ((uint)seat > 1 || values == null || values.Length < 2 || values[0] <= 0 || values[1] != 0x1e08) return;
+            // A preceding sugar_drug action may still be waiting for the player to advance it.
+            waitingOcgEvents.Enqueue((text, seat, values, null));
+            PumpOcgEvents();
+            return;
+        }
         if (string.IsNullOrEmpty(text) || !text.StartsWith("duel:")) return;
         EraDuelTiming.Notified(text);
         // A chain can emit multiple events before the player advances the first log.
@@ -432,10 +430,25 @@ public sealed class DuelSession
             while (!runningOcgEvent && waitingOcgEvents.Count > 0)
             {
                 var ev = waitingOcgEvents.Dequeue();
-                DispatchOcgEvent(ev.text, ev.seat, ev.values, ev.cards);
+                if (ev.text == "player_counter") LogHappyCounter(ev.seat, ev.values[0]);
+                else DispatchOcgEvent(ev.text, ev.seat, ev.values, ev.cards);
             }
         }
         finally { pumpingOcgEvents = false; }
+    }
+
+    private void LogHappyCounter(int seat, int amount)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+        var name = duelRoster?.ResolveDuelist(seat)?.FirstName;
+        if (string.IsNullOrEmpty(name)) name = seat == 0 ? "P1" : "P2";
+        string line = string.Format(LocalizeDictionary.QueryThenParse("duel_Board_happy_gain"), name, amount);
+        // Event completion can run before the queued narration and AP report reach the log.
+        var update = scr_UpdateHandler.current;
+        if (campaign.CurrentViewMode != ViewMode.View_Logs) campaign.ChangeCurrentViewMode(ViewMode.View_Logs);
+        if (update.HasPendingEventCallbacks) update.AddEventCallback(() => campaign.AddLog(-1, line));
+        else campaign.AddLog(-1, line);
     }
 
     public bool TouchSuspended => EraDuelTouch.Active;
@@ -451,40 +464,41 @@ public sealed class DuelSession
     public bool CanTouch(int seat, byte location, int sequence)
     {
         if (!TouchReady) return false;
-        var records = ocgHost.TouchSnapshot(seat, location, sequence);
-        return records != null && records[2] > 0 && EraDuelTouch.CanStart(ResolveCardIdentity(records[1]));
+        var records = ocgHost.TouchSnapshot(seat, location, sequence, out int ownerSeat);
+        return records != null && records[2] > 0 &&
+            EraDuelTouch.CanStart(ResolveCardIdentity(records[1], ownerSeat));
     }
 
     public bool TryBeginTouch(int seat, byte location, int sequence, System.Action resume)
     {
         if (resume == null || !CanTouch(seat, location, sequence)) return false;
-        var shown = ocgHost.TouchSnapshot(seat, location, sequence);
-        var current = ocgHost.TouchSnapshot(seat, location, sequence, refresh: true);
-        if (current == null || current[2] != shown[2] || current[1] != shown[1]) return false;
-        var body = CardBody(current, 0);
+        var shown = ocgHost.TouchSnapshot(seat, location, sequence, out int shownOwner);
+        var current = ocgHost.TouchSnapshot(seat, location, sequence, out int currentOwner, refresh: true);
+        if (current == null || currentOwner != shownOwner || current[2] != shown[2] || current[1] != shown[1]) return false;
+        var body = CardBody(current, 0, currentOwner);
         return body != null && EraDuelTouch.TryStart(body, resume);
     }
 
-    Character_Trainable ResolveCardIdentity(int code)
+    Character_Trainable ResolveCardIdentity(int code, int ownerSeat = -1)
     {
         if (code == 0) return null;
         if (code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId) return duelRoster?.ResolveDuelist(0) ?? scr_System_CampaignManager.current?.Player;
         if (code == OcgDuelHost.DuelistAvatarSeat1) return duelRoster?.ResolveDuelist(1);
         if (duelRoster != null)
         {
-            var actor = duelRoster.Resolve(code);
-            if (actor != null || duelRoster.Isolated) return actor;
+            var actor = duelRoster.Resolve(code, ownerSeat: ownerSeat);
+            if (actor != null || duelRoster.Isolated || duelRoster.OwnerScoped) return actor;
         }
         var card = scr_Menu_DuelCanvas.OcgCard((uint)code);
         return card != null ? EraDuelActors.FindProjection(EraDuelActors.Identity(card)) : null;
     }
 
-    Character_Trainable CardBody(IReadOnlyList<int> records, int offset)
+    Character_Trainable CardBody(IReadOnlyList<int> records, int offset, int? touchOwner = null)
     {
         int code = records[offset + 1];
-        if (records[offset + 2] <= 0) return duelRoster?.UnnumberedActor(code, ResolveCardIdentity(code));
-        var identity = ResolveCardIdentity(code);
         int packed = records[offset + 3];
+        var identity = ResolveCardIdentity(code, touchOwner ?? ocgHost?.RecordOwner(packed) ?? -1);
+        if (records[offset + 2] <= 0) return duelRoster?.UnnumberedActor(code, identity);
         string gender = OcgEraCards.GenderName(packed & 255);
         List<string> providers = null;
         for (int j = offset + 5; j < records.Count && records[j] is -3 or -4; j += 5)
@@ -493,7 +507,7 @@ public sealed class DuelSession
             var provider = scr_Menu_DuelCanvas.OcgCard((uint)records[j + 1]);
             EraCardTags.Add(ref providers, records[j] == -3 ? provider?.eraEquipTargetTags : provider?.eraEquippedCardTags);
         }
-        return duelRoster.BodyActor(records[offset + 2], identity, gender, packed >> 8,
+        return duelRoster.BodyActor(records[offset + 2], identity, gender, (packed >> 8) & 0xffff,
             scr_Menu_DuelCanvas.OcgCard((uint)records[offset + 4]), providers);
     }
 
@@ -511,8 +525,8 @@ public sealed class DuelSession
         int counters = values != null && values.Length > 1 ? values[1] : 0;
         int targetCount = values != null && values.Length > 2 ? values[2] : 0;
 
-        Character_Trainable ResolveCardActor(int code) =>
-            duelRoster?.UnnumberedActor(code, ResolveCardIdentity(code));
+        Character_Trainable ResolveCardActor(int code, int originalSeat) =>
+            duelRoster?.UnnumberedActor(code, ResolveCardIdentity(code, originalSeat));
 
         // Read the event-time snapshot. The board can already have moved, reset or
         // concealed these cards by the time the core yields its messages.
@@ -521,6 +535,7 @@ public sealed class DuelSession
 
         Character_Trainable source = null;
         bool suppliedSource = false;
+        int effectOwner = -1;
         var targets = new List<Character_Trainable>();
         var females = new List<Character_Trainable>();
         var males = new List<Character_Trainable>();
@@ -531,6 +546,8 @@ public sealed class DuelSession
             {
                 int role = records[i];
                 if (role < -2) continue;
+                if (role >= 0 && effectOwner < 0 && (records[i + 1] == cardId || records[i + 4] == cardId))
+                    effectOwner = ocgHost.RecordOwner(records[i + 3]);
                 var actor = Participant(i);
                 if (role == 0) { source = actor; suppliedSource = true; }
                 else if (role > 0)
@@ -546,12 +563,14 @@ public sealed class DuelSession
                 }
             }
         }
-        if (!suppliedSource) source = ResolveCardActor(sourceCode);
+        if (!suppliedSource) source = ResolveCardActor(sourceCode, seat);
         if (values != null)
         {
             for (int i = suppliedTargets; i < targetCount && 3 + i * 2 + 1 < values.Length; i++)
             {
-                var t = ResolveCardActor(values[3 + i * 2 + 1]);
+                int coreOwner = values[3 + i * 2];
+                var t = ResolveCardActor(values[3 + i * 2 + 1],
+                    (uint)coreOwner <= 1 ? ocgEventHost.CoreToSeat(coreOwner) : -1);
                 if (t != null && !targets.Contains(t)) targets.Add(t);
             }
         }
@@ -559,11 +578,14 @@ public sealed class DuelSession
         {
             if ((uint)seat > 1 || duelRoster == null || source == null) return;
             targets.Clear();
-            duelRoster.AddLubellionSaints(ocgEventHost.InitialDeckCodes(seat), targets);
+            duelRoster.AddLubellionSaints(ocgEventHost.InitialDeckCodes(seat), targets, seat);
             if (targets.Count == 0) return;
         }
         var owner = seat >= 0 ? duelRoster?.DuelistBody(seat) : null;
         var opponent = seat >= 0 ? duelRoster?.DuelistBody(1 - seat) : null;
+        // A monster always supplies a target pair, even if its actor cannot be resolved.
+        if (trigger == "sugar_drug" && targetCount == 0 && opponent != null)
+            targets.Add(opponent);
         // Apply once on committed notifications, never during replay or hand testing.
         if (ocgEventHost?.Transient == false && counters > 0 &&
             ((cardId == 79875 && trigger == "relics") || (cardId == 99721 && (trigger == "master" || trigger == "unit"))))
@@ -605,7 +627,7 @@ public sealed class DuelSession
                 {
                     var mc = pl.MZone[i];
                     if (mc == null || mc.Code == 0) continue;
-                    var a = ResolveCardActor((int)mc.Code);
+                    var a = ResolveCardActor((int)mc.Code, ocgHost.CoreToSeat(mc.Owner));
                     if (a == null) continue;
                     string g = EraDuelRoster.ExactGender(a);
                     if ((g == "Female" || g == "Futanari") && !females.Contains(a)) females.Add(a);
@@ -639,6 +661,8 @@ public sealed class DuelSession
             ["duelCounters"] = new List<string> { counters.ToString(System.Globalization.CultureInfo.InvariantCulture) },
             ["duelCardName"] = new List<string> { DuelNames.Card(cardId == 0 ? sourceCode : cardId, (cardId == 0 ? sourceCode : cardId).ToString(System.Globalization.CultureInfo.InvariantCulture)) }
         };
+        if (cardId is 59781 or 59782 or 39903)
+            append["duelEffectOwner"] = new List<string> { (effectOwner < 0 ? seat : effectOwner).ToString() };
         if (targetCount >= 1 && values != null && values.Length > 4)
             append["duelTargetCardId"] = new List<string> { values[4].ToString(System.Globalization.CultureInfo.InvariantCulture) };
         // S1-B1/S1-B2. Use the event-time result from c79530 because the next monster may already have

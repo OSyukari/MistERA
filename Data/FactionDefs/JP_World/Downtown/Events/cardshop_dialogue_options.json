@@ -1,0 +1,76 @@
+{
+    "Events": {
+        "list": [{
+            "ID": "Opt_CardShop",
+            "trigger": "OnDialogue_Options",
+            "allowDuplicate": false,
+            "SelfValidator": {
+                "chara_conditions": [
+                    { "parameters": ["exists"] },
+                    { "parameters": ["isPlayer"] }
+                ]
+            },
+            "TargetValidators": [{
+                "refkeys": ["seller"],
+                "baseScope": "CurrentTarget",
+                "minTargetCount": 1,
+                "chara_conditions": [
+                    { "parameters": ["exists"] },
+                    { "parameters": ["excludePlayer"] },
+                    { "parameters": ["isConscious"] },
+                    { "parameters": ["canSellCardPacks"] }
+                ]
+            }],
+            "events": [
+                {
+                    "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                    "UISpec": { "portraitRefKey": "seller", "selfTags": ["focused"] },
+                    "question": "Opt_CardShop_question",
+                    "options": [
+                        {
+                            "option": "Opt_CardShop_yes",
+                            "isDefaultAccept": true,
+                            "Results": [{ "Type": "JumpToLabel", "arguments": ["", "browse"] }]
+                        },
+                        {
+                            "option": "Opt_CardShop_no",
+                            "isDefaultCancel": true,
+                            "Results": [{ "Type": "JumpToLabel", "arguments": ["", "cancel"] }]
+                        }
+                    ]
+                },
+                {
+                    "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                    "label": "browse",
+                    "UISpec": { "portraitRefKey": "seller", "selfTags": ["relaxed"] },
+                    "line": "Opt_CardShop_browse",
+                    "Results": [
+                        { "Type": "StartCardShopCallback", "arguments": ["self", "seller"] },
+                        { "Type": "EventEnd" }
+                    ],
+                    "isLast": true
+                },
+                {
+                    "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                    "label": "cancel",
+                    "UISpec": { "portraitRefKey": "seller", "selfTags": ["relaxed"] },
+                    "line": "Opt_CardShop_cancel",
+                    "Results": [{ "Type": "EventEnd" }],
+                    "isLast": true
+                }
+            ]
+        }]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Opt_CardShop": "卡片交易",
+                "Opt_CardShop_question": "「卡包和单卡每天换一批，还有预组卡组。要看看今天的货吗？」",
+                "Opt_CardShop_yes": "看看今天的卡片",
+                "Opt_CardShop_no": "先不看了",
+                "Opt_CardShop_browse": "「今天的货都在这儿。我们也收购单卡。」",
+                "Opt_CardShop_cancel": "「好，想看的时候随时叫我。」"
+            }
+        }
+    }
+}

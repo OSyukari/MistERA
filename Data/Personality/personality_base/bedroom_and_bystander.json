@@ -7,7 +7,34 @@
                 "Entry": {
                     "ID": "Bedroom_Knock_Accept",
                     "template": "response",
-                    "variants": [ { "responses": [ "kojo_base_bedroom_knock_accept" ] } ]
+                    "variants": [
+                        {
+                            "requirement": { "requireRelationshipTypes": [ "relationship_bully:B", "relationship_prisoner:B", "relationship_slave:B" ] },
+                            "extraSelfPortraitTags": [ "fear", "trembling" ],
+                            "_comment": "受害方｜被迫开门",
+                            "responses": [ "kojo_base_bedroom_knock_accept_fear" ]
+                        },
+                        {
+                            "requirement": { "requireSelfAttitudeKey": "Fear" },
+                            "extraSelfPortraitTags": [ "fear", "trembling" ],
+                            "_comment": "态度：恐惧｜战战兢兢开门",
+                            "responses": [ "kojo_base_bedroom_knock_accept_fear" ]
+                        },
+                        { "responses": [ "kojo_base_bedroom_knock_accept" ] }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "Bedroom_Knock_Accept_Fear",
+                    "template": "response",
+                    "variants": [
+                        {
+                            "extraSelfPortraitTags": [ "fear", "trembling" ],
+                            "responses": [ "kojo_base_bedroom_knock_accept_fear" ]
+                        }
+                    ]
                 }
             },
             {
@@ -72,6 +99,7 @@
         "Entries": {
             "zh-cn": {
                 "kojo_base_bedroom_knock_accept": "门内传来$self$的回应：\"请进吧，$target$。\"",
+                "kojo_base_bedroom_knock_accept_fear": "$self$战战兢兢地拉开门，低着头退到一旁：\"……请、请进，$target$……\"",
                 "kojo_base_bedroom_knock_decline": "$self$隔着门回绝道：\"现在不太方便，请回吧。\"",
                 "kojo_base_bedroom_knock_bathroom": "门内传来$self$急忙的应声：\"我现在不方便开门，请稍后再来吧！\"",
                 "kojo_base_bedroom_knock_sleeping": "门内一片安静，没有回应——$self$似乎正在休息。",
@@ -82,6 +110,7 @@
             },
             "en-us": {
                 "kojo_base_bedroom_knock_accept": "$self$ answers from inside. \"Come in, $target$.\"",
+                "kojo_base_bedroom_knock_accept_fear": "$self$ pulls the door open nervously and steps back with downcast eyes. \"...P-please come in, $target$...\"",
                 "kojo_base_bedroom_knock_decline": "$self$ declines through the door. \"Now isn't a good time. Please leave.\"",
                 "kojo_base_bedroom_knock_bathroom": "$self$ calls out hurriedly from inside. \"I'm busy right now—please come back later!\"",
                 "kojo_base_bedroom_knock_sleeping": "There is no answer from inside—$self$ seems to be asleep.",

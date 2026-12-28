@@ -17,6 +17,15 @@ namespace MistEra.Duels.Ocg
         // Reads the notify message at offset. Player is 2 (PLAYER_NONE) when the script gave none.
         public static string ReadNotify(byte[] b, int offset, out int player, List<int> values)
         {
+            string id = ReadWireNotify(b, offset, out player, values);
+            // The public card state is gender + status. Owner metadata belongs to the live host.
+            if (values != null && (id == "era:cards" || id == "era:cards+"))
+                for (int i = 3; i < values.Count; i += 5) values[i] &= 0xffffff;
+            return id;
+        }
+
+        internal static string ReadWireNotify(byte[] b, int offset, out int player, List<int> values)
+        {
             int o = offset + 1;
             player = b[o++];
             int len = b[o] | (b[o + 1] << 8);

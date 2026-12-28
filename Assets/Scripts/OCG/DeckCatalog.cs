@@ -207,11 +207,19 @@ namespace MistEra.Duels
             if (instance.overrides.def.HasValue && !CardOverrides.HasDefense(original) ||
                 (instance.overrides.level.HasValue || instance.overrides.tuner.HasValue) && !CardOverrides.HasLevel(original))
                 throw new JsonSerializationException("The base monster does not have that stat.");
+            var view = original.CreateView();
+            if (instance.merge != null)
+            {
+                int donor = instance.merge.secondaryId;
+                if (!modules.ContainsKey(donor)) throw new JsonSerializationException("Unavailable merge parent " + donor);
+                MonsterMerge.Apply(instance, original, catalog.GetDefinition(donor), view);
+            }
             int code = CustomCards.Register(instance);
             if (modules.ContainsKey(code)) throw new JsonSerializationException("Reserved card code " + code);
             if (views.TryGetValue(code, out var existing)) return existing;
-            var view = original.CreateView();
             view.id = code;
+            if (instance.merge != null)
+                MergeParents.Track(view, original, catalog.GetDefinition(instance.merge.secondaryId));
             if (instance.overrides.race != null) view.race = instance.overrides.race;
             if (instance.overrides.attribute != null) view.attribute = Enum.Parse<CardAttribute>(instance.overrides.attribute);
             instance.overrides.ApplyStats(view);
@@ -269,6 +277,7 @@ namespace MistEra.Duels
                     }
                     item.Remove("uuid");
                     item.Remove("overrides");
+                    item.Remove("merge");
                     item["id"] = code;
                     seen.Add(code, item);
                 }
@@ -276,6 +285,15 @@ namespace MistEra.Duels
         }
 #endif
         public int ResolveBaseId(int id) => catalog.ResolveBaseId(id);
+#if UNITY_5_3_OR_NEWER
+        internal int PlayablePackCard(int id)
+        {
+            int code = catalog.ResolveBaseId(id);
+            if (code == PlayerCardId || !modules.ContainsKey(code) || catalog.GetDefinition(code).type == "Token")
+                return 0;
+            return Ocg.OcgDuelHost.Supports((uint)code) ? code : 0;
+        }
+#endif
         public bool TryResolveAlternateArt(int id, out int baseId) => catalog.TryResolveAlternateArt(id, out baseId);
 
         internal static string OcgArtChoice(int print) => "ocg:" + print.ToString(CultureInfo.InvariantCulture);
@@ -615,7 +633,15 @@ namespace MistEra.Duels
             foreach (var pair in counts)
             {
                 if (PrintedId(pair.Key) != pair.Key)
-                    db.AddVariant(Definition(pair.Key).CreateView());
+                {
+                    var original = Definition(pair.Key);
+                    var copy = original.CreateView();
+#if UNITY_5_3_OR_NEWER
+                    if (MergeParents.TryGet(original, out var parents))
+                        MergeParents.Track(copy, parents.first, parents.second);
+#endif
+                    db.AddVariant(copy);
+                }
                 db.GetDefinition(pair.Key).copies = pair.Value.copies;
             }
             return db;

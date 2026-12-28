@@ -42,6 +42,8 @@ public static class BystanderReactionUtility
         var player = cm?.Player;
         if (player == null) return;
 
+        if (HasTag(com.comTags, "coercion")) return;
+
         bool isFlirtOrAffection = com.ID == ActionPackage_Social.COM_Tease
             || com.ID == ActionPackage_Social.COM_Compliment
             || HasTag(com.comTags, "touch")
@@ -57,6 +59,9 @@ public static class BystanderReactionUtility
 
         Character_Trainable targetNpc = FindPrimaryOtherNpc(ap, actors, cm);
         if (targetNpc == null) return;
+
+        // Require non-failed execution and non-negative target attitude before emitting warm banter or jealousy.
+        if (HasFailedOrDislikedOutcome(ap, targetNpc.RefID)) return;
 
         Character_Trainable bffCandidate = null;
 
@@ -146,6 +151,23 @@ public static class BystanderReactionUtility
             }
         }
         return null;
+    }
+
+    static bool HasFailedOrDislikedOutcome(ActionPackage ap, int targetNpcRef)
+    {
+        var eps = ap.ListEP;
+        if (eps == null || eps.Count == 0) return false;
+        for (int i = 0; i < eps.Count; i++)
+        {
+            var ep = eps[i];
+            if (ep == null) continue;
+            if (ep.Response == Memory_Response.Failure || ep.Response == Memory_Response.CriticalFailure)
+                return true;
+            var att = ep.GetActorAttitude(targetNpcRef);
+            if (att != Memory_Attitude.None && att <= Memory_Attitude.Dislike)
+                return true;
+        }
+        return false;
     }
 
     static bool HasTag(List<string> tags, string value)

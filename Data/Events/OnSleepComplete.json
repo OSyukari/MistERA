@@ -52,7 +52,7 @@
             {
                 "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                 "options": [
-                    { "option": "newcomers quietly react", "Results": [{ "Type": "GetKojoEntry", "arguments": ["awake_npcs", "sleeping_companions", "OnSleepComplete_JoinSleeper", "sleepJoinKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "join_text"] }] },
+                    { "option": "newcomers quietly react", "target_chara_conditions": { "awake_npcs": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "GetKojoEntry", "arguments": ["awake_npcs", "sleeping_companions", "OnSleepComplete_JoinSleeper", "sleepJoinKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "join_text"] }] },
                     { "option": "no reaction", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "kiss_gate"] }] }
                 ]
             },
@@ -79,7 +79,7 @@
             {
                 "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "lie_companions",
                 "options": [
-                    { "option": "companions to conscious self", "self_chara_conditions": [{ "parameters": ["isConscious"] }], "Results": [{ "Type": "GetKojoEntry", "arguments": ["npc_awake_companions", "self", "OnSleepComplete_LieDownTogether", "sleepLieCompanionsKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "lie_companions_text"] }] },
+                    { "option": "companions to conscious self", "self_chara_conditions": [{ "parameters": ["isConscious"] }], "target_chara_conditions": { "npc_awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "GetKojoEntry", "arguments": ["npc_awake_companions", "self", "OnSleepComplete_LieDownTogether", "sleepLieCompanionsKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "lie_companions_text"] }] },
                     { "option": "no reaction", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "kiss_gate"] }] }
                 ]
             },

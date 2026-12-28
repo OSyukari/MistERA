@@ -51,7 +51,7 @@ function s.stage(c,tp,trigger,count)
 		Era.Trigger(c,trigger,tc,count,paired and c or tc)
 		if count==3 and s.defined(tc) then Era.SetStatus(tc,ERA_FLAG_NAKED)
 		elseif count==5 and s.defined(tc) then Era.GrantTouch(tc)
-		elseif count==8 and Era.Get("pilica_stage8",Era.OriginOwner(tc),Era.OriginCode(tc))>0 then
+		elseif count==8 and Era.Get("pilica_stage8:"..Era.OriginOwner(c),Era.OriginOwner(tc),Era.OriginCode(tc))>0 then
 			Era.SetAroused(tc,c)
 		end
 	end

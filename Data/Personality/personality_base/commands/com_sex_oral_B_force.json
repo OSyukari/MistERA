@@ -94,12 +94,49 @@
                                                 "pb_com_sex_oral_B_force_14",
                                                 "pb_com_sex_oral_B_force_15"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_B_force_7",
+                                                "pb_com_sex_oral_B_force_20",
+                                                "pb_com_sex_oral_B_force_21"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_B_force_5",
+                                                "pb_com_sex_oral_B_force_30",
+                                                "pb_com_sex_oral_B_force_31"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_B_force_5",
-                                        "pb_com_sex_oral_B_force_30",
-                                        "pb_com_sex_oral_B_force_31"
+                                        "pb_com_sex_oral_B_force_7",
+                                        "pb_com_sex_oral_B_force_20",
+                                        "pb_com_sex_oral_B_force_21"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

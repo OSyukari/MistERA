@@ -950,7 +950,62 @@
                                         },
                                         {
                                             "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_Force_24",
+                                                "pb_com_sex_oral_P_Force_89",
+                                                "pb_com_sex_oral_P_Force_90"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
                                                 "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被强制口交 结果正面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_Force_24",
+                                                "pb_com_sex_oral_P_Force_89",
+                                                "pb_com_sex_oral_P_Force_90"
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "irrumatio",
+                                                        "blowjob",
+                                                        "forced",
+                                                        "love",
+                                                        "happy",
+                                                        "relaxed"
+                                                    ],
+                                                    "_comment": "受方｜有许可且好感以上（判定成功）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_Force_23",
+                                                        "pb_com_sex_oral_P_Force_53",
+                                                        "pb_com_sex_oral_P_Force_54"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
                                             },
                                             "extraSelfPortraitTags": [
                                                 "sex",
@@ -958,35 +1013,30 @@
                                                 "irrumatio",
                                                 "blowjob",
                                                 "forced",
-                                                "love",
+                                                "blush",
+                                                "shy",
+                                                "surprised",
                                                 "happy",
-                                                "relaxed"
+                                                "aroused"
                                             ],
-                                            "_comment": "2.1.3 ($self$) 被强制口交 结果正面 有允许 口上文",
+                                            "_comment": "受方｜正面/中立（判定成功）",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_23",
-                                                "pb_com_sex_oral_P_Force_53",
-                                                "pb_com_sex_oral_P_Force_54"
+                                                "pb_com_sex_oral_P_Force_12",
+                                                "pb_com_sex_oral_P_Force_41",
+                                                "pb_com_sex_oral_P_Force_42"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 被强制口交 结果正面 未允许 口上文",
                                     "extraSelfPortraitTags": [
-                                        "sex",
-                                        "receiver",
-                                        "irrumatio",
-                                        "blowjob",
-                                        "forced",
-                                        "blush",
-                                        "shy",
-                                        "surprised",
-                                        "happy",
-                                        "aroused"
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_12",
-                                        "pb_com_sex_oral_P_Force_41",
-                                        "pb_com_sex_oral_P_Force_42"
+                                        "pb_com_sex_oral_P_Force_24",
+                                        "pb_com_sex_oral_P_Force_89",
+                                        "pb_com_sex_oral_P_Force_90"
                                     ]
                                 },
                                 {

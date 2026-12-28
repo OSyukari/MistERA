@@ -405,12 +405,49 @@
                                                 "com_sex_legs_P_50",
                                                 "com_sex_legs_P_51"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_legs_P_61",
+                                                "com_sex_legs_P_62",
+                                                "com_sex_legs_P_63"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_legs_P_64",
+                                                "com_sex_legs_P_65",
+                                                "com_sex_legs_P_66"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_legs_P_64",
-                                        "com_sex_legs_P_65",
-                                        "com_sex_legs_P_66"
+                                        "com_sex_legs_P_61",
+                                        "com_sex_legs_P_62",
+                                        "com_sex_legs_P_63"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {
@@ -964,7 +1001,7 @@
                 "com_sex_legs_P_Begin_14": "绳索勒紧了手腕，$self$扭着腰想避开脚趾的撩拨，声音有些发抖：“别用脚趾戳……唔……”",
                 "com_sex_legs_P_Begin_15": "$self$被缚在原地被迫承受$target$双足的压迫，耳根迅速发红：“快拿开……用脚玩弄太羞耻了……”",
                 "com_sex_legs_P_Begin_16": "$self$任由$target$靠近，自己被$target$用脚掌抵住腿间的肉棒踩弄，呼吸微微一滞。",
-                "com_sex_legs_P_Begin_17": "$self$轻轻抿了抿唇，没有推开被$target$用脚掌抵住腿间的肉棒踩弄的$target$。",
+                "com_sex_legs_P_Begin_17": "$self$轻轻抿了抿唇，没有推开用脚掌抵住腿间的肉棒踩弄的$target$。",
                 "com_sex_legs_P_Begin_18": "感受到肉棒传来的触碰，$self$下意识地轻颤了一下，顺势迎合上去。",
                 "com_sex_legs_P_46": "动弹不得的$self$吃痛地闷哼，肉棒被$target$用力过猛的脚后跟磕得发疼：“嘶……轻点！你想踩断吗……”",
                 "com_sex_legs_P_47": "$self$咬紧牙关忍受着脚底粗糙的摩擦，恼火地挣动绳索：“一点技巧都没有……快把脚拿开！”",

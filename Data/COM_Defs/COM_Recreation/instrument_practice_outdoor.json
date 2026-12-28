@@ -30,8 +30,9 @@
                 "allowJoining": true,
                 "expEventConfig": {
                     "expEventIDs": ["exp_event_music_practice"],
+                    "expEventIDs_onFailure": ["exp_event_music_practice_fail"],
                     "triggerChance": 0.4,
-                    "allowOnFailure": true
+                    "allowOnFailure": false
                 },
                 "comTags": ["furniture", "recreation", "instrument_practice_outdoor"],
                 "_comment_roles": "The practicing doer pays the practice costs. A passerby may join as a listener (receiver variant) without practicing themselves.",

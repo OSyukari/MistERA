@@ -396,12 +396,49 @@
                                                 "pb_com_sex_breast_P_59",
                                                 "pb_com_sex_breast_P_60"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_breast_P_5",
+                                                "pb_com_sex_breast_P_51",
+                                                "pb_com_sex_breast_P_52"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_breast_P_7",
+                                                "pb_com_sex_breast_P_47",
+                                                "pb_com_sex_breast_P_48"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_P_7",
-                                        "pb_com_sex_breast_P_47",
-                                        "pb_com_sex_breast_P_48"
+                                        "pb_com_sex_breast_P_5",
+                                        "pb_com_sex_breast_P_51",
+                                        "pb_com_sex_breast_P_52"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

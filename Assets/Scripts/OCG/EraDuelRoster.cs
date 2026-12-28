@@ -51,6 +51,10 @@ namespace MistEra.Duels
     {
         [JsonProperty] private Dictionary<int, int> bindings = new Dictionary<int, int>();
         [JsonProperty] private Dictionary<int, int> automatic = new Dictionary<int, int>();
+        // Null in old matches whose single table served both decks. New matches keep
+        // the two owners separate even if one deck has no assigned actors.
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] private Dictionary<int, int> opponentAutomatic;
+        internal bool OwnerScoped => opponentAutomatic != null;
         [JsonProperty] private Dictionary<int, int> duelistCards = new Dictionary<int, int>();
         [JsonProperty] private HashSet<int> owned = new HashSet<int>();
         [JsonProperty] private Dictionary<int,int> practiceCopies;
@@ -85,13 +89,14 @@ namespace MistEra.Duels
                 bindings.Remove(card.id);
             }
             // Older saves used the card ID until its first source link was imported.
-            if (bindings.Count > 0 || automatic.Count > 0)
+            if (bindings.Count > 0 || automatic.Count > 0 || opponentAutomatic?.Count > 0)
             {
                 var slots = new HashSet<int>();
                 foreach (var group in index.Values)
                     if (group != null) slots.UnionWith(group);
                 MigrateSourceBindings(cards, slots, bindings);
                 MigrateSourceBindings(cards, slots, automatic);
+                if (OwnerScoped) MigrateSourceBindings(cards, slots, opponentAutomatic);
             }
             links = index;
         }
@@ -130,12 +135,12 @@ namespace MistEra.Duels
             return matches;
         }
 
-        internal void AddLubellionSaints(IEnumerable<int> startingDeck, List<Character_Trainable> targets)
+        internal void AddLubellionSaints(IEnumerable<int> startingDeck, List<Character_Trainable> targets, int ownerSeat = -1)
         {
             foreach (var (code, slot) in LubellionSlots(startingDeck))
             {
                 if (code == 0) continue;
-                var actor = UnnumberedActor(code, Resolve(code, slot));
+                var actor = UnnumberedActor(code, Resolve(code, slot, ownerSeat));
                 if (actor != null && !targets.Contains(actor)) targets.Add(actor);
             }
         }
@@ -214,6 +219,9 @@ namespace MistEra.Duels
         {
             if (automatic != null)
                 foreach (int id in automatic.Values)
+                    if (Find(id) is Character_Trainable actor) yield return actor;
+            if (opponentAutomatic != null)
+                foreach (int id in opponentAutomatic.Values)
                     if (Find(id) is Character_Trainable actor) yield return actor;
             if (bindings != null)
                 foreach (int id in bindings.Values)
@@ -330,7 +338,7 @@ namespace MistEra.Duels
         // Art always belongs to the original seat occupant.
         public PortraitManager ResolveDuelistPortrait(int player) => Find(DuelistId(player))?.PortraitManager;
 
-        public Character_Trainable Resolve(int originalCardId, int slot = 0)
+        public Character_Trainable Resolve(int originalCardId, int slot = 0, int ownerSeat = -1)
         {
             if (originalCardId == DeckCatalog.PlayerCardId && slot == 0) return ResolveDuelist(0);
             if (originalCardId == Ocg.OcgDuelHost.DuelistAvatarSeat0 && slot == 0) return ResolveDuelist(0);
@@ -338,7 +346,11 @@ namespace MistEra.Duels
             int key = Identity(originalCardId, slot);
             if (bindings.TryGetValue(key, out int manual) && Participant(manual) is Character_Trainable actor)
                 return actor;
-            return automatic.TryGetValue(key, out int id) ? Find(id) : null;
+            if (ownerSeat == 1 && OwnerScoped)
+                return opponentAutomatic.TryGetValue(key, out int other) ? Find(other) : null;
+            if (automatic.TryGetValue(key, out int id)) return Find(id);
+            // Only old callers that lack owner information may search either deck.
+            return ownerSeat == -1 && OwnerScoped && opponentAutomatic.TryGetValue(key, out id) ? Find(id) : null;
         }
 
         internal bool HasBindingTables => owned != null && automatic != null && bindings != null;
@@ -519,6 +531,12 @@ namespace MistEra.Duels
             foreach (int id in automatic.Values) if (!owned.Contains(id)) Copy(id);
             foreach (var pair in new List<KeyValuePair<int,int>>(automatic))
                 if (practiceCopies.TryGetValue(pair.Value, out int copy)) automatic[pair.Key] = copy;
+            if (OwnerScoped)
+                foreach (var pair in new List<KeyValuePair<int,int>>(opponentAutomatic))
+                {
+                    if (!owned.Contains(pair.Value)) Copy(pair.Value);
+                    if (practiceCopies.TryGetValue(pair.Value, out int copy)) opponentAutomatic[pair.Key] = copy;
+                }
         }
 
         // Campaign reference numbers can be recycled immediately after removal.
@@ -541,6 +559,7 @@ namespace MistEra.Duels
             RemoveMatches(bodies, refId);
             RemoveMatches(bindings, refId);
             RemoveMatches(automatic, refId);
+            RemoveMatches(opponentAutomatic, refId);
             duelistCards?.Remove(refId);
             if (practiceCopies != null) RemoveMatches(practiceCopies, refId);
         }
@@ -555,7 +574,7 @@ namespace MistEra.Duels
         }
 
         private IEnumerable<(CardsDB.CardInfo card, int key, Character_Trainable bound)> Assignments(
-            IEnumerable<CardsDB.CardInfo> cards)
+            IEnumerable<CardsDB.CardInfo> cards, int ownerSeat = -1)
         {
             var seen = new HashSet<int>();
             foreach (var card in cards)
@@ -567,7 +586,7 @@ namespace MistEra.Duels
                 {
                     int key = Identity(card.id, slot);
                     if (seen.Contains(key)) continue;
-                    var bound = Resolve(card.id, slot);
+                    var bound = Resolve(card.id, slot, ownerSeat);
                     // A source link can identify artwork without providing a character template.
                     // Leave the slot available for manual binding or a later, gendered card.
                     if (bound == null && card.CompatibleSourceLinks() != null &&
@@ -597,20 +616,36 @@ namespace MistEra.Duels
                 if (bound == null) PrepareActor(card, key, project, generate);
         }
 
-        // Give the loader a checkpoint after each complete assignment without
-        // imposing a frame delay or an extra iterator on synchronous callers.
-        internal IEnumerable<int> PrepareAssignments(IEnumerable<CardsDB.CardInfo> cards,
-            Func<int, Character_Trainable> project, Func<int, CardsDB.CardInfo, Character_Trainable> generate)
+        internal IEnumerable<(CardsDB.CardInfo card, string name, bool temporary)> PreviewDeck(
+            IEnumerable<CardsDB.CardInfo> cards, int seat, Character_Trainable owner, bool practice)
         {
-            foreach (var (card, key, bound) in Assignments(cards))
+            foreach (var (card, key, bound) in Assignments(cards, seat))
             {
-                if (bound == null) PrepareActor(card, key, project, generate);
+                var actor = bound ?? (practice ? null : EraDuelActors.Spirit(owner, key, false));
+                bool unlocked = !practice && EraDuelActors.Character(key) is string template &&
+                    owner?.ExistingCardCollection?.HasSpirit(template) == true;
+                yield return (card, actor?.FullName ?? EraDuelActors.TemporaryName(key, card),
+                    actor != null ? actor.isTemporaryActor : !unlocked);
+            }
+        }
+
+        // Give the loader a checkpoint after each complete assignment. Practice
+        // never requests or mutates any owner's unlocked characters.
+        internal IEnumerable<int> PrepareDeck(IEnumerable<CardsDB.CardInfo> cards, int seat, bool practice)
+        {
+            var owner = practice ? null : Find(DuelistId(seat));
+            opponentAutomatic ??= new Dictionary<int, int>();
+            var table = seat == 1 ? opponentAutomatic : automatic;
+            Character_Trainable Project(int key) => EraDuelActors.Spirit(owner, key, true);
+            foreach (var (card, key, bound) in Assignments(cards, seat))
+            {
+                if (bound == null) PrepareActor(card, key, Project, EraDuelActors.CreateTemporary, table);
                 yield return key;
             }
         }
 
         void PrepareActor(CardsDB.CardInfo card, int key, Func<int, Character_Trainable> project,
-            Func<int, CardsDB.CardInfo, Character_Trainable> generate)
+            Func<int, CardsDB.CardInfo, Character_Trainable> generate, Dictionary<int, int> table = null)
         {
             var actor = project(key);
             if (actor == null)
@@ -620,7 +655,7 @@ namespace MistEra.Duels
                     throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
                 owned.Add(actor.RefID);
             }
-            automatic.Add(key, actor.RefID);
+            (table ?? automatic).Add(key, actor.RefID);
         }
 
         internal void ResetBodies(Action<Character_Trainable> unregister)
@@ -643,6 +678,7 @@ namespace MistEra.Duels
             SetSeatTags();
             owned = new HashSet<int>();
             automatic?.Clear();
+            opponentAutomatic = null;
             practiceCopies = null;
             if (retiring == null) return;
             foreach (int id in retiring)
@@ -730,17 +766,17 @@ namespace MistEra.Duels
         }
 
         /// <summary>Capture exact gender strings (Female / Male / Futanari) once at setup.</summary>
-        public Dictionary<int, string> SnapshotGenderStrings()
+        public Dictionary<int, string> SnapshotGenderStrings(int ownerSeat = -1)
         {
             if (links == null) throw new InvalidOperationException("Configure the duel roster with the card catalog first.");
             var result = new Dictionary<int, string>();
-            if (bindings.Count == 0 && automatic.Count == 0) return result;
+            if (bindings.Count == 0 && automatic.Count == 0 && !OwnerScoped) return result;
             foreach (int id in links.Keys)
             {
                 int slots = Count(id);
                 for (int i = 0; i < slots; i++)
                 {
-                    var actor = Resolve(id, i);
+                    var actor = Resolve(id, i, ownerSeat);
                     if (actor == null) continue;
                     result.Add(id, ExactGender(actor));
                     break;
@@ -754,7 +790,7 @@ namespace MistEra.Duels
         {
             if (links == null) throw new InvalidOperationException("Configure the duel roster with the card catalog first.");
             var result = new Dictionary<int, string>();
-            if (bindings.Count == 0 && automatic.Count == 0) return result;
+            if (bindings.Count == 0 && automatic.Count == 0 && !OwnerScoped) return result;
             foreach (int id in links.Keys)
             {
                 int slots = Count(id);

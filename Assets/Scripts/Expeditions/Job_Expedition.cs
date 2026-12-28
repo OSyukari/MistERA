@@ -650,6 +650,7 @@ public class Job_Expedition : Job
 
         if (begin)
         {
+            hadMemberMIA = false;
             bool success = true;
             foreach (var i in this.FactionOwner.ManagedChara)
             {
@@ -689,7 +690,8 @@ public class Job_Expedition : Job
             if (this.actorRefID.Count < 1 && scr_System_CampaignManager.current.CharaInRoom(this.ParentRoom.RefID).Count < 1)
             {
                 this.status = ExpeditionStatus.returning;
-                this.AddResult(LocalizeDictionary.QueryThenParse("ui_management_expedition_jobInterruptMIA"), new List<string>(), new List<Character_Trainable>());
+                string interruptKey = hadMemberMIA ? "ui_management_expedition_jobInterruptMIA" : "ui_management_expedition_jobInterruptEmpty";
+                this.AddResult(LocalizeDictionary.QueryThenParse(interruptKey), new List<string>(), new List<Character_Trainable>());
                 this.NotifyEventFailure();
             }
         }
@@ -1079,6 +1081,9 @@ public class Job_Expedition : Job
     [JsonProperty] protected int expeditionRefID = -1;
 
     ExpeditionInstance _exp = null;
+    [JsonProperty] protected bool hadMemberMIA = false;
+
+    public void MarkMemberMIA() => hadMemberMIA = true;
 
     public override void RemoveActor(int charaRef)
     {
@@ -1139,6 +1144,7 @@ public class Job_Expedition : Job
         var previous = Expedition;
         if (previous != exp && previous != null) FactionOwner_Party?.MarkPreviousHiddenCastForRetirement();
         beginEventPending = false;
+        hadMemberMIA = false;
         // the previous expedition's room / inventory extras go before anything else (MIA -> MIA reuse, release, cleanup)
         UndoExpeditionAdditions();
         SnapshotPendingEventFeatures();

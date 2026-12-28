@@ -1,0 +1,248 @@
+{
+  "Cards": {
+    "modules": {
+      "ShaddollSupport": {
+        "order": 825,
+        "data": [
+          {
+            "id": 72989439,
+            "ocgId": 72989439,
+            "category": 2457604,
+            "alternateArt": [
+              72989440
+            ],
+            "name": "Black Luster Soldier - Envoy of the Beginning",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "BlackLusterSoldier",
+              "Chaos"
+            ],
+            "archetype": "BlackLusterSoldier",
+            "abilities": []
+          },
+          {
+            "id": 102380,
+            "ocgId": 102380,
+            "category": 4456448,
+            "alternateArt": [
+              102381,
+              102382
+            ],
+            "name": "Lava Golem",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "abilities": []
+          },
+          {
+            "id": 65192027,
+            "ocgId": 65192027,
+            "category": 2359303,
+            "name": "Dark Armed Dragon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 1000,
+            "level": 7,
+            "tags": [
+              "ArmedDragon"
+            ],
+            "archetype": "ArmedDragon",
+            "abilities": []
+          },
+          {
+            "id": 67696066,
+            "ocgId": 67696066,
+            "category": 4456448,
+            "name": "Performage Trick Clown",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Performage"
+            ],
+            "archetype": "Performage",
+            "abilities": []
+          },
+          {
+            "id": 28985331,
+            "ocgId": 28985331,
+            "category": 8,
+            "name": "Armageddon Knight",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1400,
+            "def": 1200,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 73176465,
+            "ocgId": 73176465,
+            "category": 262274,
+            "name": "Felis, Lightsworn Archer",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "LIGHT",
+            "atk": 1100,
+            "def": 2000,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "Lightsworn"
+            ],
+            "archetype": "Lightsworn",
+            "abilities": []
+          },
+          {
+            "id": 34710660,
+            "ocgId": 34710660,
+            "name": "Electromagnetic Turtle",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1800,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 41386308,
+            "ocgId": 41386308,
+            "category": 264,
+            "name": "Mathematician",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 1500,
+            "def": 500,
+            "level": 3,
+            "abilities": []
+          },
+          {
+            "id": 16404809,
+            "ocgId": 16404809,
+            "category": 520,
+            "name": "Kuribandit",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 700,
+            "level": 3,
+            "abilities": []
+          },
+          {
+            "id": 69764158,
+            "ocgId": 69764158,
+            "category": 3,
+            "name": "Peropero Cerperus",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 1800,
+            "level": 3,
+            "abilities": []
+          },
+          {
+            "id": 81788994,
+            "ocgId": 81788994,
+            "category": 67117056,
+            "name": "Curse of the Shadow Prison",
+            "type": "Spell Card",
+            "race": "Field",
+            "abilities": []
+          },
+          {
+            "id": 34959756,
+            "ocgId": 34959756,
+            "category": 2147753988,
+            "name": "Living Fossil",
+            "type": "Spell Card",
+            "race": "Equip",
+            "abilities": []
+          },
+          {
+            "id": 67169062,
+            "ocgId": 67169062,
+            "category": 1312,
+            "alternateArt": [
+              67169063
+            ],
+            "name": "Pot of Avarice",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 77505534,
+            "ocgId": 77505534,
+            "category": 2056,
+            "name": "Sinister Shadow Games",
+            "type": "Trap Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 74003290,
+            "ocgId": 74003290,
+            "category": 2147491844,
+            "name": "Lost Wind",
+            "type": "Trap Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 69452756,
+            "ocgId": 69452756,
+            "category": 1,
+            "name": "Unending Nightmare",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "abilities": []
+          },
+          {
+            "id": 81223446,
+            "ocgId": 81223446,
+            "category": 268697604,
+            "name": "Necro Fusion",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "PolymerizationFusion"
+            ],
+            "archetype": "PolymerizationFusion",
+            "abilities": []
+          },
+          {
+            "id": 73575650,
+            "ocgId": 73575650,
+            "category": 528,
+            "name": "Subterror Succession",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Subterror"
+            ],
+            "archetype": "Subterror",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

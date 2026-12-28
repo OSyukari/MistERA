@@ -1858,6 +1858,74 @@ public class CardDefinitionTests
         }
     }
 
+    sealed class PackRoll : System.Random
+    {
+        readonly int roll;
+        public PackRoll(int roll) => this.roll = roll;
+        public override int Next(int maxValue) => maxValue == 1000 ? roll : 0;
+    }
+
+    [Test]
+    public void CardPackRosterAndOdds()
+    {
+        var home = Directory.GetParent(Application.dataPath).FullName;
+        var dir = Path.Combine(home, "Mods", "OcgScripts", "Presets", "CardPacks");
+        var rules = JsonConvert.DeserializeObject<CardPacks.Definitions>(File.ReadAllText(Path.Combine(dir, "rules.json")));
+        var raw = new[] { "common", "rare", "super", "ultra", "ultimate", "secret", "prismaticsecret" };
+        var prints = raw.Select((r,i) => new CardPacks.Printing { id = r, cardId = i + 1, rarity = r }).ToArray();
+        var sample = new CardPacks.Product { id = "test", printings = prints };
+        var packs = new CardPacks(new[] { rules, new CardPacks.Definitions { products = new[] { sample } } });
+        var roster = new HashSet<int>();
+        CardPacks.Pool Current() => packs.Available("test", id => roster.Contains(id) ? id : 0);
+        var empty = Current();
+        Assert.IsFalse(empty.CanOpen);
+        Assert.Throws<System.InvalidOperationException>(() => empty.Open(new System.Random(1)));
+        roster.Add(3);
+        Assert.AreEqual(5, Current().Size);
+        Assert.IsTrue(Current().Chances().All(c => c.tier.id == "SR" && c.probability == 1));
+        Assert.IsTrue(Current().Open(new PackRoll(0)).All(p => p.CardId == 3), "No lower tier, use the lowest available.");
+        roster.Add(1);
+        Assert.AreEqual(0.70, Current().Chances().Single(c => c.count == 1 && c.tier.id == "N").probability, 0.00001);
+        Assert.AreEqual(1, Current().Open(new PackRoll(699))[4].CardId, "Rare can fall to Normal.");
+        Assert.AreEqual(3, Current().Open(new PackRoll(999))[4].CardId, "Skip missing tiers downward.");
+        roster.Add(2);
+        Assert.AreEqual(2, Current().Open(new PackRoll(699))[4].CardId, "Newly implemented card joins original pack.");
+        roster.UnionWith(Enumerable.Range(1, 7));
+        var full = Current();
+        int[] first = new int[7], last = new int[7];
+        for (int i = 0; i < 1000; i++)
+        {
+            var pulls = full.Open(new PackRoll(i));
+            Assert.AreEqual(5, pulls.Length);
+            Assert.IsTrue(pulls.Take(4).All(p => p.CardId == pulls[0].CardId));
+            first[pulls[0].CardId - 1]++;
+            last[pulls[4].CardId - 1]++;
+        }
+        CollectionAssert.AreEqual(new[] {750,220,30,0,0,0,0}, first);
+        CollectionAssert.AreEqual(new[] {0,700,200,70,20,9,1}, last);
+        CollectionAssert.AreEqual(new[] {2,5,10,20,35,50,100}, raw.Select(r => packs.Rarity(r).spiritPercent));
+        CollectionAssert.AreEqual(full.Open(new System.Random(42)), full.Open(new System.Random(42)));
+        var bad = new CardPacks.Definitions { products = new[] { sample } };
+        Assert.Throws<InvalidDataException>(() => new CardPacks(new[] { rules, bad, bad }));
+        rules.templates["standard"][0].weights["N"] = 0;
+        Assert.Throws<InvalidDataException>(() => new CardPacks(new[] { rules, bad }));
+
+        var installed = CardPacks.Load(new[] { dir });
+        var product = installed.Containing(26077387).Single(p => p.prefix == "DBDS-JP");
+        Assert.AreEqual(200, product.price);
+        Assert.AreEqual(300, installed.Products.Single(p => p.prefix == "SLF1-JP").price);
+        Assert.AreEqual(500, installed.Products.Single(p => p.prefix == "QCAC-JP").price);
+        var raye = product.printings.Where(p => p.number == "DBDS-JP029").ToArray();
+        CollectionAssert.AreEquivalent(new[] { "common", "commonparallel" }, raye.Select(p => p.rarity));
+        Assert.IsTrue(raye.All(p => p.cardId == 26077387));
+        Assert.AreEqual(2, installed.Available(product.id, id => id == 26077387 ? id : 0).PrintingCount);
+        OcgLibrary.InitializeDefault(Path.Combine(home, "Data"));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(home, "Mods", "OcgScripts", "Cards", "OCG", "SkyStriker.json")));
+        var available = installed.Available(product.id, DuelCatalog.Current);
+        Assert.GreaterOrEqual(available.PrintingCount, 2);
+        Assert.IsTrue(available.Open(new System.Random(11)).All(p => OcgDuelHost.Supports((uint)p.CardId)));
+    }
+
     [Test]
     public void CardCatalogRoundTripAndTargetSelection()
     {
@@ -1872,6 +1940,12 @@ public class CardDefinitionTests
         ArchetypeDeckChecks.CheckPresets();
         EraCatalogChecks.Run();
         EraActorChecks.Run();
+        CardPackRosterAndOdds();
+        CardShopChecks.Run();
+        CardWorkshopChecks.Run();
+        DeckOwnershipChecks.Run();
+        MonsterMergeChecks.Run(tournament);
+        CollectionIntegrationChecks.Run(tournament);
         var eraEvents = new EraEventChecks();
         eraEvents.UnboundInteractionDoesNotStartOrSignalCompletion();
         eraEvents.RemotePairIsScopedToActiveDuelRequest();

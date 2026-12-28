@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using MistEra.Duels;
 using UnityEngine;
@@ -154,8 +155,9 @@ public abstract partial class scr_Menu_DuelCanvas
     // Decks that cannot play under the current rules stay disabled with their status in the tooltip.
     private void BindPickerDeckRow(scr_SelectableText select, Transform delete, DuelDecks.Entry entry)
     {
-        bool playable = entry.Playable(duelRule, duelBan);
-        string hint = entry.loadError == null ? DeckTooltip(entry, status: DuelDeckStatus(entry)) : string.Format(DuelText("load_error"), entry.loadError);
+        string missing = MissingCopies(entry, duelSeat);
+        bool playable = entry.Playable(duelRule, duelBan) && missing == null;
+        string hint = entry.loadError == null ? DeckTooltip(entry, status: DuelDeckStatus(entry, missing)) : string.Format(DuelText("load_error"), entry.loadError);
         BindLibraryButton(select, BuilderText(playable ? "ready" : "draft", DeckRowName(entry), entry.main, entry.extra, entry.side),
             playable ? () => SelectLibraryDeck(entry, select) : (System.Action)null, hint);
         bool chosen = playable && entry.key == deckChoice[duelSeat];
@@ -164,7 +166,7 @@ public abstract partial class scr_Menu_DuelCanvas
         delete.gameObject.SetActive(false);
     }
 
-    private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck, bool blocked, bool random = false, bool online = false)
+    private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck, bool blocked, bool random = false, bool online = false, string missing = null)
     {
         var seat = SetupCanvas.Seat(seatIndex);
         void Section(RectTransform titleRow, string label)
@@ -176,8 +178,10 @@ public abstract partial class scr_Menu_DuelCanvas
         Section(seat.extraTitleRow, "extra");
         Section(seat.sideTitleRow, "side");
         if (deck != null)
-            foreach (var (card, reserve, art) in DeckPreviewCards(deck))
-                Tile(reserve ? seat.sideCards : card.recipe == null ? seat.mainCards : seat.extraCards, card, null, readArt: () => art);
+            foreach (var (card, reserve, art, inventory) in PreviewSlots(deck, seatIndex))
+                Tile(reserve ? seat.sideCards : card.recipe == null ? seat.mainCards : seat.extraCards, card, null,
+                    seatIndex == 0 && CanSideLocal ? () => PickLocalSwap(card.id, reserve) : null,
+                    readArt: () => art, inventory: inventory);
         TrimStrip(seat.mainCards);
         TrimStrip(seat.extraCards);
         TrimStrip(seat.sideCards);
@@ -190,7 +194,7 @@ public abstract partial class scr_Menu_DuelCanvas
         BindButton(seat.playerRow, seat.selectDeckButton,
             string.Format(DuelText("deck_button"), deck?.name ?? DuelText("unbound")),
             blocked || online ? null : (System.Action)PickManual,
-            blocked ? DuelText("ongoing") : deck == null ? null : DeckTooltip(deck, status: DuelDeckStatus(deck)),
+            blocked ? DuelText("ongoing") : deck == null ? null : DeckTooltip(deck, status: DuelDeckStatus(deck, missing)),
             toggled: seatIndex == 1 ? !random : (bool?)null);
         if (seatIndex == 1)
         {
@@ -204,11 +208,30 @@ public abstract partial class scr_Menu_DuelCanvas
         }
     }
 
-    private string DuelDeckStatus(DuelDecks.Entry deck)
+    private string MissingCopies(DuelDecks.Entry deck, int seat)
+    {
+        if (practice || seat != 0 || deck == null || deck.loadError != null) return null;
+        var catalog = DuelCatalog.Current;
+        List<string> lines = null;
+        foreach (var (id, count) in DeckOwnership.Missing(deck, catalog, duelPlayer?.CardCollection, practice, seat))
+        {
+            lines ??= new List<string>();
+            lines.Add(string.Format(DuelText("missing_count"), DuelNames.Card(catalog.Definition(id)), count));
+        }
+        return lines == null ? null : string.Format(DuelText("missing_cards"), string.Join(", ", lines));
+    }
+
+    // The deck picker also shows the current seat's status in its detail panel.
+    private string DuelDeckStatus(DuelDecks.Entry deck) => DuelDeckStatus(deck, MissingCopies(deck, duelSeat));
+
+    private string DuelDeckStatus(DuelDecks.Entry deck, string missing)
     {
         var issue = deck.IssueFor(duelRule);
-        if (issue != DuelDecks.DeckIssue.None || deck.MatchesBanlist(duelBan)) return DeckStatus(issue);
-        return string.Format(DuelText("ban_mismatch"), BanlistLabel(duelBan));
+        if (issue == DuelDecks.DeckIssue.None && deck.MatchesBanlist(duelBan))
+            return missing ?? DeckStatus(issue);
+        string status = issue != DuelDecks.DeckIssue.None ? DeckStatus(issue)
+            : string.Format(DuelText("ban_mismatch"), BanlistLabel(duelBan));
+        return missing == null ? status : status + "\n" + missing;
     }
 
     // Defer reading the entire library until the dropdown gets keyboard or pointer focus.
@@ -290,6 +313,16 @@ public abstract partial class scr_Menu_DuelCanvas
             opponentDropdown = settings.opponentSelect;
             opponentDropdown.onValueChanged.AddListener(index =>
             {
+                if (!closing && !practice && Session.onlineRandomOpponent && DuelScreen && duelPage == DuelPage.Setup)
+                {
+                    localEvent = index == 1 && ShopTournament.Staffed(scr_System_CampaignManager.current);
+                    choseEvent = true;
+                    outgoing = incoming = 0;
+                    confirmWithdrawal = false;
+                    LoadSetupConfig(false);
+                    RefreshSetupPage();
+                    return;
+                }
                 if (closing || !practice || !DuelScreen || duelPage != DuelPage.Setup) return;
                 if (index < 0 || index > practiceBots.Count || index == selectedBot + 1) return;
                 selectedBot = index - 1;
@@ -335,10 +368,12 @@ public abstract partial class scr_Menu_DuelCanvas
         string lockedOpponent = Session.onlineRandomOpponent ? DuelText("random_online_opponent")
             : opponent == null ? DuelText("opponent_unavailable")
             : string.Format(DuelText("actor"), opponent.FullName, opponent.RefID);
-        opponentDropdown.interactable = false;
+        bool available = Session.onlineRandomOpponent && !blocked && ShopTournament.Staffed(scr_System_CampaignManager.current);
+        opponentDropdown.interactable = available;
         opponentDropdown.ClearOptions();
         opponentDropdown.AddOptions(new List<string> { lockedOpponent });
-        opponentDropdown.SetValueWithoutNotify(0);
+        if (available) opponentDropdown.AddOptions(new List<string> { DuelText("local_event") });
+        opponentDropdown.SetValueWithoutNotify(available && localEvent ? 1 : 0);
     }
 
     private void DrawFirstTurn(bool practice, bool blocked)
@@ -354,37 +389,46 @@ public abstract partial class scr_Menu_DuelCanvas
 
     // Use the same selected identities for the tooltip and actual assignment.
     // Generated tokens and spells belong to the active archetypes, never the Side Deck.
-    private void CollectDuelCards(DuelDecks.Entry first, DuelDecks.Entry second)
+    private void CollectDuelCards(DuelDecks.Entry first, DuelDecks.Entry second, TournamentDecks.Entry raw = null)
     {
-        duelCards.Clear();
-        CardsDB.CardInfo trudea = null;
-        var seen = new HashSet<int>();
-        var active = new HashSet<int>();
-        var archetypes = new HashSet<string>();
-        foreach (var deck in new[] { first, second })
+        Collect(first, duelCards, null);
+        Collect(second, Session.opponentCards, raw);
+
+        void Collect(DuelDecks.Entry deck, List<CardsDB.CardInfo> cards, TournamentDecks.Entry imported)
         {
-            if (deck == null) continue;
-            active.Clear();
-            archetypes.Clear();
-            foreach (var (card, side, _) in DeckPreviewCards(deck))
+            cards.Clear();
+            if (deck == null && imported == null) return;
+            CardsDB.CardInfo trudea = null;
+            var seen = new HashSet<int>();
+            var active = new HashSet<int>();
+            var archetypes = new HashSet<string>();
+            if (imported != null)
             {
-                if (side) continue;
-                active.Add(card.id);
-                archetypes.Add(card.archetype);
+                foreach (uint code in imported.main.Concat(imported.extra ?? System.Array.Empty<uint>()))
+                {
+                    active.Add((int)code);
+                    if (OcgCard(code) is CardsDB.CardInfo card) archetypes.Add(card.archetype);
+                }
             }
-            // Preserve player-first catalog order when several cards share a character.
+            else
+                foreach (var (card, side, _) in DeckPreviewCards(deck))
+                {
+                    if (side) continue;
+                    active.Add(MergeParents.IsMerge(card.id) ? CustomCards.BaseId(card.id) : card.id);
+                    archetypes.Add(card.archetype);
+                }
+            // Deduplicate within each owner's deck, never across opposing seats.
             foreach (var card in DuelCatalog.Current.AllCards)
             {
                 if (card.id == 42493140) trudea = card;
                 bool generated = (card.type == "Token" && card.tags?.Contains("E.R.A") == true && archetypes.Contains(card.archetype)) ||
                     (card.id >= 79840 && card.id <= 79848 && archetypes.Contains("狂逝の機械"));
-                if ((active.Contains(card.id) || generated) && seen.Add(card.id)) duelCards.Add(card);
+                if ((active.Contains(card.id) || generated) && seen.Add(card.id)) cards.Add(card);
             }
+            // Legatia's 39903 scene also calls Trudea off deck.
+            if (seen.Contains(39903) && seen.Contains(15982593) && !seen.Contains(42493140) && trudea != null)
+                cards.Add(trudea);
         }
-        // Legatia's 39903 scene also calls Trudea by character number. Prepare
-        // her through the usual binding and practice-copy path, even off deck.
-        if (seen.Contains(39903) && seen.Contains(15982593) && !seen.Contains(42493140) && trudea != null)
-            duelCards.Add(trudea);
     }
 
     private string PracticeOpponentName => selectedBot < 0 ? DuelText("bot") : practiceBots[selectedBot].name;
@@ -402,7 +446,8 @@ public abstract partial class scr_Menu_DuelCanvas
         AddRow(setup.seat0.seatNameRow, duelPlayer.FullName);
         AddRow(setup.seat1.seatNameRow, onlineRandom ? DuelText("random_online_opponent")
             : practice ? PracticeOpponentName : opponent?.FullName ?? DuelText("opponent_unavailable"));
-        DrawSetupDeck(0, first, blocked);
+        string missing = MissingCopies(first, 0);
+        DrawSetupDeck(0, first, blocked, missing: missing);
         DrawSetupDeck(1, randomDeck ? null : second, blocked, randomDeck, onlineRandom);
         artwork.KeepSetupCards();
         artwork.Trim();
@@ -423,7 +468,12 @@ public abstract partial class scr_Menu_DuelCanvas
             hints.Add(DuelText("need_deck"));
             foreach (var deck in randomDeck ? new[] { first } : new[] { first, second })
                 if (deck != null && !deck.Playable(duelRule, duelBan))
-                    hints.Add(deck.name + " · " + DuelDeckStatus(deck));
+                    hints.Add(deck.name + " · " + DuelDeckStatus(deck, null));
+        }
+        if (missing != null)
+        {
+            hints.Add(missing);
+            ready = false;
         }
         if (!practice && !onlineRandom && opponent == null) hints.Add(DuelText("need_opponent"));
         if (randomDeck)
@@ -457,7 +507,8 @@ public abstract partial class scr_Menu_DuelCanvas
             CollectDuelCards(first, randomDeck ? null : second);
             var existing = new List<string>();
             var created = new List<string>();
-            foreach (var (card, name, temporary) in duelRoster.PreviewAssignments(duelCards))
+            foreach (var (card, name, temporary) in duelRoster.PreviewDeck(duelCards, 0, duelPlayer, practice)
+                         .Concat(duelRoster.PreviewDeck(Session.opponentCards, 1, opponent, practice)))
             {
                 string title = DuelNames.Card(card);
                 (temporary ? created : existing).Add(temporary && title == name ? name :
@@ -493,6 +544,18 @@ public abstract partial class scr_Menu_DuelCanvas
             setup.deckSelect.libraryPageRoot.gameObject.SetActive(false);
             var first = SelectedDeck(0);
             var second = SelectedDeck(1);
+            if (!choseEvent && !practice && !blocked && Session.onlineRandomOpponent)
+            {
+                choseEvent = true;
+                localEvent = LocalEntry != null && ShopTournament.Staffed(scr_System_CampaignManager.current);
+            }
+            if (localEvent && !practice && !blocked && Session.onlineRandomOpponent && ShopTournament.Staffed(scr_System_CampaignManager.current))
+            {
+                DrawLocalEvent(first);
+                if (duelPage == DuelPage.PickDeck) DrawDeckSelect();
+                return;
+            }
+            localEvent = false;
             bool onlineRandom = !practice && Session.onlineRandomOpponent;
             bool dark = (first?.hasEraCards == true && first.Playable(duelRule, duelBan)) ||
                         (!onlineRandom && !Session.randomDeck && second?.hasEraCards == true && second.Playable(duelRule, duelBan));
@@ -549,6 +612,14 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void EndDuel()
     {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign?.LocalTournament is { playing: true } local && ocgHost != null &&
+            campaign.ActiveOcgDuelHost == ocgHost && !ocgHost.Practice)
+        {
+            local.Resolve(ocgHost.Error != null || ocgHost.RestoreFailed ? -1 :
+                ocgHost.FirstWinner >= 0 ? ocgHost.FirstWinner : ocgHost.Finished ? ocgHost.Winner : 1);
+            local.Pay(campaign);
+        }
         exitAction = ocgHost?.Finished == true || ocgHost?.FirstWinner >= 0 ? "done" : "leave";
         // A test hand duel returns to the deck builder where it started.
         if (Session.DiscardTestDuel() && Session.builderResume != null && prefab_Builder != null)
@@ -570,7 +641,7 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     private System.Collections.IEnumerator PrepareDuel(DuelDecks.Entry first, DuelDecks.Entry second,
-        bool randomDeck, bool practice, bool dark)
+        bool randomDeck, bool practice, bool dark, ShopTournament local = null)
     {
         var campaign = scr_System_CampaignManager.current;
         if (campaign.ActiveOcgDuelHost != null) yield break;
@@ -584,7 +655,10 @@ public abstract partial class scr_Menu_DuelCanvas
         double deadline = Time.realtimeSinceStartupAsDouble + budget;
         scr_System_LoadingScreen.DuelStage("deck library");
         duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
-        if (first == null || !first.Playable(duelRule, duelBan) || SelectedDeck(0)?.json != first.json ||
+        bool ValidLocal() => local != null && campaign.LocalTournament == local &&
+            local.Ready(scr_System_Time.current.getAbsoluteDay(), player.RefID) && ShopTournament.Staffed(campaign) &&
+            local.current == first.json && !practice && randomDeck && duelRule == DuelDecks.Ruleset.MasterRule;
+        if (first == null || !first.Playable(duelRule, duelBan) || (local == null ? SelectedDeck(0)?.json != first.json : !ValidLocal()) ||
             (randomDeck ? !CanStartOcgDuelDeck(first) :
                 second == null || !second.Playable(duelRule, duelBan) || SelectedDeck(1)?.json != second.json))
         {
@@ -601,7 +675,8 @@ public abstract partial class scr_Menu_DuelCanvas
         }
 
         scr_System_LoadingScreen.DuelStage("opponent");
-        var tournament = randomDeck ? TournamentDecks.PickRandom(isSupported: MistEra.Duels.Ocg.OcgDuelHost.Supports) : null;
+        var tournament = local != null ? local.opponents[local.wins] :
+            randomDeck ? TournamentDecks.PickRandom(isSupported: MistEra.Duels.Ocg.OcgDuelHost.Supports) : null;
         if (randomDeck && tournament == null)
         {
             ShowDuelPage(DuelPage.Setup);
@@ -619,13 +694,14 @@ public abstract partial class scr_Menu_DuelCanvas
         var catalog = DuelCatalog.Current;
         catalog.ReadPlayableJson(first.MatchJson(duelRule));
         if (!randomDeck) catalog.ReadPlayableJson(second.MatchJson(duelRule));
-        if (!randomDeck && !CanStartOcgDuel(first, second))
+        if ((!practice && DeckOwnership.Missing(first, catalog, player.CardCollection, practice, 0).Any()) ||
+            (!randomDeck && !CanStartOcgDuel(first, second)))
         {
             ShowDuelPage(DuelPage.Setup);
             yield break;
         }
         scr_System_LoadingScreen.DuelStage("deck actors");
-        CollectDuelCards(first, randomDeck ? null : second);
+        CollectDuelCards(first, randomDeck ? null : second, tournament);
         roster.BindDuelist(0, duelPlayer.RefID);
         roster.BindDuelist(1, opponent?.RefID ?? -1);
         bool started = false;
@@ -638,7 +714,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 deadline = Time.realtimeSinceStartupAsDouble + budget;
             }
             scr_System_LoadingScreen.DuelStage("roster");
-            foreach (var key in roster.PrepareAssignments(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary))
+            foreach (var key in roster.PrepareDeck(duelCards, 0, practice)
+                         .Concat(roster.PrepareDeck(Session.opponentCards, 1, practice)))
             {
                 if (Time.realtimeSinceStartupAsDouble < deadline) continue;
                 yield return null;
@@ -668,7 +745,13 @@ public abstract partial class scr_Menu_DuelCanvas
                     scr_System_LoadingScreen.DuelStage("engine first step");
                     var host = work.GetAwaiter().GetResult();
                     claimed = true;
+                    if (local != null && (!ValidLocal() || DeckOwnership.Missing(first, catalog, player.CardCollection, false, 0).Any()))
+                    {
+                        host.Dispose();
+                        yield break;
+                    }
                     started = StartOcgHost(host);
+                    if (started && local != null) local.playing = true;
                 }
                 finally
                 {

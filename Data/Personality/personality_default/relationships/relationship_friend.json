@@ -136,11 +136,11 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "relationship_friend_propose_1": "$self$犹豫了一下，从口袋里拿出一块有些融化的糖果递过去。\"那个……这个给你。\"",
-                "relationship_friend_propose_2": "$self$看着$target$，似乎想说什么，最后只是指了指旁边的空位。\"如果不介意的话，要坐这里吗？\"",
-                "relationship_friend_propose_3": "$self$在路过时稍微放慢了脚步，简短地打了个招呼。\"我们要去同一个方向吗？\"",
-                "relationship_friend_propose_4": "$self$并没有直视$target$，只是将手中的资料多复印了一份放在桌角。\"顺手多弄了一份。\"",
-                "relationship_friend_propose_5": "$self$显得有些局促，清了清嗓子。\"那个……关于刚才的话题，我想听听你的看法。\"",
+                "relationship_friend_propose_1": "$self$犹豫了一下，轻轻清了清嗓子，眼神认真地看向$target$。\"那个……和你相处起来很自在，以后可以当朋友吗？\"",
+                "relationship_friend_propose_2": "$self$看着$target$，嘴角微微扬起一点弧度。\"感觉我们挺聊得来的……如果不介意的话，以后正式做个朋友吧。\"",
+                "relationship_friend_propose_3": "$self$放慢脚步走到$target$身旁，有些不好意思地笑了笑。\"平时总能说上话，不如干脆当朋友吧，怎么样？\"",
+                "relationship_friend_propose_4": "$self$略微移开视线，又很快看回$target$。\"我不太会说客套话……不过，我觉得我们算得上朋友了吧？\"",
+                "relationship_friend_propose_5": "$self$显得有些局促，却还是鼓起勇气开口。\"那个……和你待在一起挺轻松的，以后也能继续当朋友吗？\"",
                 "relationship_friend_propose_6": "$self$停下手中的动作，用余光瞥向$target$。\"以后……可以直接叫你的名字吗？\"",
                 "relationship_friend_propose_7": "$self$笑着凑近，甚至能感觉到呼吸扑面而来。\"喂，我们也算是共犯了吧？以后多多关照啦，朋友！\"",
                 "relationship_friend_propose_8": "$self$大大方方地把手搭在$target$的肩膀上拍了拍。\"既然这么合拍，那我们就正式结盟吧！\"",
@@ -198,11 +198,11 @@
                 "relationship_friend_break_12": "$self$看着曾经的合照，沉默许久后将其撕成了两半扔进垃圾桶。\"再见。\""
             },
             "en-us": {
-                "relationship_friend_propose_1": "$self$ hesitated, then took out a slightly melted candy from her pocket. \"Here... this is for you.\"",
-                "relationship_friend_propose_2": "$self$ looked at $target$, seeming to want to say something, but finally just pointed to the empty seat nearby. \"If you don't mind... would you like to sit here?\"",
-                "relationship_friend_propose_3": "$self$ slowed down slightly while passing by, offering a brief greeting. \"Are we heading in the same direction?\"",
-                "relationship_friend_propose_4": "$self$ didn't look directly at $target$, simply placing an extra copy of the document on the corner of the table. \"Just happened to make an extra one.\"",
-                "relationship_friend_propose_5": "$self$ seemed a bit awkward, clearing her throat. \"Um... about that topic just now, I'd like to hear your thoughts.\"",
+                "relationship_friend_propose_1": "$self$ hesitated, cleared her throat softly, and looked earnestly at $target$. \"Um... I feel really at ease around you. Could we be friends?\"",
+                "relationship_friend_propose_2": "$self$ looked at $target$ with a faint smile. \"I feel like we get along really well... If you don't mind, let's officially be friends.\"",
+                "relationship_friend_propose_3": "$self$ slowed down beside $target$ and gave a slightly shy smile. \"We always end up chatting—why don't we just become friends?\"",
+                "relationship_friend_propose_4": "$self$ glanced away for a moment, then looked back at $target$. \"I'm not great with formalities... but I'd like to call us friends, if that's alright.\"",
+                "relationship_friend_propose_5": "$self$ seemed a bit nervous, yet spoke up anyway. \"Um... it's always relaxing spending time with you. Can we be friends from now on?\"",
                 "relationship_friend_propose_6": "$self$ paused her work, glancing at $target$ from the corner of her eye. \"Can I... call you by your name from now on?\"",
                 "relationship_friend_propose_7": "$self$ smiled and leaned in close, her breath almost palpable. \"Hey, we're partners in crime now, right? Let's get along, friend!\"",
                 "relationship_friend_propose_8": "$self$ boldly placed her hand on $target$'s shoulder and patted it. \"Since we hit it off so well, let's make this alliance official!\"",

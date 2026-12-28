@@ -22,6 +22,9 @@ public abstract partial class scr_Menu_DuelCanvas
     private DuelDecks.Draft draft;
     private List<DuelDecks.Entry> library;
     private List<Card> cachedCatalog;
+    private enum OwnershipFilter { All, Owned, Unowned, Surplus }
+    private OwnershipFilter ownershipFilter;
+    private Dictionary<int, int> requiredCopies;
     private bool catalogDirty = true;
     private readonly List<Card> sampleHand = new List<Card>(5);
     private readonly System.Random handRandom = new System.Random();
@@ -439,17 +442,41 @@ public abstract partial class scr_Menu_DuelCanvas
         return cards;
     }
 
+    private DeckPrintings PlayerPrintings(int seat)
+    {
+        if (!DeckOwnership.Enabled || duelPlayer == null || seat != 0 || (!liveBuilder && practice)) return null;
+        var catalog = DuelCatalog.Current;
+        return new DeckPrintings(duelPlayer.CardCollection, catalog,
+            scr_System_CampaignManager.current.InstalledPacks(catalog));
+    }
+
+    // Keep engine order and explicit art intact. Only presentation allocates
+    // across the active strips first, then the Side Deck.
+    private IEnumerable<(Card card, bool side, string art, (bool missing, string tier) inventory)>
+        PreviewSlots(DuelDecks.Entry deck, int seat)
+    {
+        var printings = PlayerPrintings(seat);
+        var cards = DeckPreviewCards(deck);
+        for (int pass = 0; pass < 2; pass++)
+            foreach (var slot in cards)
+                if (slot.side == (pass == 1))
+                {
+                    var inventory = printings?.Next(slot.card) ?? default;
+                    yield return (slot.card, slot.side, string.IsNullOrEmpty(slot.art) ? printings?.Artwork : slot.art, inventory);
+                }
+    }
+
     private void DrawLibraryIcons(DuelDecks.Entry deck)
     {
         var lib = DeckSelect;
         ResetTileSteps();
         if (deck != null && deck.loadError == null)
         {
-            foreach (var (card, sideCard, art) in DeckPreviewCards(deck))
+            foreach (var (card, sideCard, art, inventory) in PreviewSlots(deck, liveBuilder ? 0 : duelSeat))
             {
                 var strip = sideCard ? lib.previewSideCards : card.recipe == null ? lib.previewMainCards : lib.previewExtraCards;
-                if (liveBuilder) DrawBuilderTile(strip, card, false, previewArt: art);
-                else Tile(strip, card, null, readArt: () => art);
+                if (liveBuilder) DrawBuilderTile(strip, card, false, previewArt: art, inventory: inventory);
+                else Tile(strip, card, null, readArt: () => art, inventory: inventory);
             }
         }
         TrimStrip(lib.previewMainCards);
@@ -470,7 +497,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             int id = signatures != null && slot < signatures.Count ? signatures[slot] : 0;
             var root = (slot == 0 ? left : slot == 1 ? middle : right).gameObject;
-            var card = id == 0 ? null : catalog.FirstOrDefault(c => c.id == id);
+            var card = id == 0 ? null : MergeParents.IsMerge(id) ? DuelCatalog.Current.Definition(id) : catalog.FirstOrDefault(c => c.id == id);
             if (!boardTiles.TryGetValue(root, out var entry))
             {
                 entry = new BoardTile {
@@ -568,7 +595,7 @@ public abstract partial class scr_Menu_DuelCanvas
         for (int slot = 0; slot < DuelDecks.MaxSignatures; slot++)
         {
             int id = deck.signatures != null && slot < deck.signatures.Count ? deck.signatures[slot] : 0;
-            var card = id == 0 ? null : catalog.AllCards.FirstOrDefault(c => c.id == id);
+            var card = id == 0 ? null : MergeParents.IsMerge(id) ? catalog.Definition(id) : catalog.AllCards.FirstOrDefault(c => c.id == id);
             SetBuilderLabel(inf.SignatureNameLabel(slot), card == null ? BuilderText("empty_slot") : DuelNames.Card(card), null);
             inf.ClearSignatureButton(slot).gameObject.SetActive(false);
         }
@@ -838,6 +865,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void BindDeleteCopy(Card card)
     {
+        if (MergeParents.IsMerge(card.id)) return;
         var side = BuilderCanvas.sidebarSection;
         var usage = CardConflicts.GetUsage(card.id);
         BindButton(side.cardCopyActions, side.deleteCopy, BuilderText("delete_copy"),
@@ -1098,7 +1126,7 @@ public abstract partial class scr_Menu_DuelCanvas
         for (int slot = 0; slot < DuelDecks.MaxSignatures; slot++)
         {
             int id = SignatureAt(slot);
-            var card = id == 0 ? null : catalog.AllCards.FirstOrDefault(c => c.id == id);
+            var card = id == 0 ? null : MergeParents.IsMerge(id) ? catalog.Definition(id) : catalog.AllCards.FirstOrDefault(c => c.id == id);
             string name = card == null ? BuilderText("empty_slot") : DuelNames.Card(card);
             string hint = card == null ? BuilderText("empty_slot_hint") : null;
             SetBuilderLabel(inf.SignatureNameLabel(slot), name, hint);
@@ -1208,6 +1236,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void DrawBuilderDeck()
     {
         var ed = BuilderCanvas.editorSection;
+        requiredCopies = DeckOwnership.Enabled ? DeckOwnership.Required(draft, DuelCatalog.Current) : null;
         long start = BuilderClock();
         if (selectedDeck != null)
             BindButton(ed.deckHeaderRow, ed.copyDeckButton, BuilderText(ReadOnlyDeck ? "copy" : "duplicate"),
@@ -1233,16 +1262,20 @@ public abstract partial class scr_Menu_DuelCanvas
         long tiles = BuilderClock();
         ResetTileSteps();
         int spells = 0, traps = 0;
-        foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c => draft.Count(c.id) > 0 || draft.SideCount(c.id) > 0)))
+        var printings = PlayerPrintings(0);
+        var ordered = SortBuilderCards(draft.DeckCards).ToList();
+        foreach (var card in ordered)
         {
             int count = draft.Count(card.id);
             if (card.type == "Spell Card") spells += count;
             if (card.type == "Trap Card") traps += count;
             for (int i = 0; i < count; ++i)
-                DrawBuilderTile(card.recipe == null ? ed.mainCards : ed.extraCards, card, !ReadOnlyDeck, i);
-            for (int i = 0; i < draft.SideCount(card.id); ++i)
-                DrawBuilderTile(ed.sideCards, card, !ReadOnlyDeck, i);
+                DrawBuilderTile(card.recipe == null ? ed.mainCards : ed.extraCards, card, !ReadOnlyDeck, i,
+                    inventory: printings?.Next(card) ?? default, printingArt: printings?.Artwork);
         }
+        foreach (var card in ordered)
+            for (int i = 0; i < draft.SideCount(card.id); ++i)
+                DrawBuilderTile(ed.sideCards, card, !ReadOnlyDeck, i, inventory: printings?.Next(card) ?? default, printingArt: printings?.Artwork);
         LogTileSteps("deck");
         BuilderLog("DrawBuilderDeck tiles", tiles, null, draft.Main + draft.Extra + draft.Side);
         SetBuilderLabel(ed.mainCountLabel, BuilderText("main", draft.Main),
@@ -1251,7 +1284,21 @@ public abstract partial class scr_Menu_DuelCanvas
         SetBuilderLabel(ed.extraCountLabel, BuilderText("extra", draft.Extra), null);
         SetBuilderLabel(ed.editorNoticeLabel, builderNotice ?? BuilderText(ReadOnlyDeck ? "preset_hint" : "controls"), null);
         SetBuilderLabel(ed.sideCountLabel, BuilderText("side", draft.Side), null);
-        SetBuilderLabel(ed.deckStatusLabel, DeckStatus(draft.Issue), null);
+        string status = DeckStatus(draft.Issue);
+        int missing = 0;
+        var collection = DeckOwnership.Enabled ? duelPlayer?.CardCollection : null;
+        if (collection != null)
+            foreach (var item in requiredCopies)
+                missing += Math.Max(0, item.Value - collection.Count(item.Key));
+        SetBuilderLabel(ed.deckStatusLabel, missing == 0 ? status : BuilderText("inventory_missing", missing, status),
+            collection == null ? null : BuilderText("inventory_counts_hint"));
+        if (!DeckOwnership.Enabled && duelPlayer != null)
+            BindButton(ed.inventoryRow, ed.craftMissingButton, BuilderText("inventory_craft_missing", 0),
+                null, BuilderText("inventory_paused"));
+        else if (collection != null)
+            BindButton(ed.inventoryRow, ed.craftMissingButton, BuilderText("inventory_craft_missing", missing),
+                missing > 0 ? () => OpenBuilderWorkshop(0, true) : (Callback)null,
+                BuilderText(missing > 0 ? "inventory_craft_hint" : "inventory_complete"));
         if (!ReadOnlyDeck && deckEdits.Count > 0)
             BindButton(ed.editorPageRoot, ed.undoEditButton, BuilderText("undo"), UndoDeckEdit, BuilderText("undo_hint"));
         else ed.undoEditButton.gameObject.SetActive(false);
@@ -1287,7 +1334,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         if (source == HandDrag) return value >= 0 && value < sampleHand.Count ? sampleHand[value] : null;
         if (source != PoolDrag && source != CategoryDrag) return null;
-        foreach (var card in DuelCatalog.Current.AllCards)
+        foreach (var card in draft.DeckCards)
             if (card.id == value) return card;
         return null;
     }
@@ -1407,7 +1454,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var pool = BuilderCanvas.testHandSection.handPoolContent;
         string query = handPickerFilter.Trim();
-        foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c => draft.MainCopies(c.id) > 0)))
+        foreach (var card in SortBuilderCards(draft.DeckCards.Where(c => draft.MainCopies(c.id) > 0)))
         {
             string name = DuelNames.Card(card);
             if (query.Length > 0 && name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0 &&
@@ -1458,7 +1505,8 @@ public abstract partial class scr_Menu_DuelCanvas
         duelRoster.BindDuelist(1, -1);
         try
         {
-            duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
+            foreach (var key in duelRoster.PrepareDeck(duelCards, 0, true)
+                         .Concat(duelRoster.PrepareDeck(Session.opponentCards, 1, true))) { }
             foreach (var actor in duelRoster.CardActors()) campaign.WakeInReserve(actor);
             if (TryStartOcgDuel(deck, deck, true, false, null, opening.ToArray(), sampleHand.Count))
             {
@@ -1487,7 +1535,7 @@ public abstract partial class scr_Menu_DuelCanvas
         bool entering = builderPage != BuilderPage.Hand;
         // Use a private random stream and a pool of copies, leaving campaign and duel RNG untouched.
         var pool = new List<Card>(draft.Main);
-        foreach (var card in DuelCatalog.Current.AllCards)
+        foreach (var card in draft.DeckCards)
             if (card.recipe == null)
                 for (int i = 0; i < draft.Count(card.id); ++i) pool.Add(card);
         sampleHand.Clear();
@@ -1580,6 +1628,7 @@ public abstract partial class scr_Menu_DuelCanvas
             selectedArt = default;
             bool samePreview = previewCard == relative && previewArtKey == null;
             selectedCard = relative;
+            if (builderPage == BuilderPage.Deck) BindCardWorkshop();
             Preview(relative);
             if (samePreview && sideChanged && builderPage == BuilderPage.Deck)
             {
@@ -1598,7 +1647,7 @@ public abstract partial class scr_Menu_DuelCanvas
         ClearRows(actions);
         bool editable = builderPage == BuilderPage.Deck && !ReadOnlyDeck;
         bool player = card.id == DeckCatalog.PlayerCardId;
-        bool canEdit = builderPage == BuilderPage.Deck && (player ? duelPlayer != null :
+        bool canEdit = builderPage == BuilderPage.Deck && !MergeParents.IsMerge(card.id) && (player ? duelPlayer != null :
             DuelDecks.Deckable(card) && card.type.EndsWith("Monster", StringComparison.Ordinal));
         actions.gameObject.SetActive(editable || canEdit);
         side.editCard.gameObject.SetActive(canEdit);
@@ -1650,7 +1699,7 @@ public abstract partial class scr_Menu_DuelCanvas
             string hint = assigned ? BuilderText("signature_slot_clear", label, name)
                 : previous == 0 ? BuilderText("signature_slot_set", label, name)
                 : BuilderText("signature_slot_replace", label, name,
-                    DuelNames.Card(DuelCatalog.Current.AllCards.First(c => c.id == previous)));
+                    DuelNames.Card(DuelCatalog.Current.Definition(previous)));
             BindButton(side.builderSwitch, buttons[slot], label, () => {
                 if (draft.ToggleSignature(card.id, slot, copy, sideCopy)) ShowBuilder(BuilderPage.Deck);
             }, hint, toggled: assigned);
@@ -1661,7 +1710,8 @@ public abstract partial class scr_Menu_DuelCanvas
     private (Card card, string key, Func<string> read, System.Action<string> write, int copy) selectedArt;
 
     // A copy is the n-th tile of its card in Main/Extra or Side. A preview copy carries a fixed art choice.
-    private void DrawBuilderTile(Transform parent, Card card, bool editable, int copy = -1, string previewArt = null)
+    private void DrawBuilderTile(Transform parent, Card card, bool editable, int copy = -1, string previewArt = null,
+        (bool missing, string tier) inventory = default, string printingArt = null)
     {
         var b = BuilderCanvas;
         bool catalog = parent == b.editorSection.customCatalog || parent == b.editorSection.regularCatalog;
@@ -1670,6 +1720,20 @@ public abstract partial class scr_Menu_DuelCanvas
             parent == b.librarySection.previewExtraCards || parent == b.librarySection.previewSideCards;
         bool browsingLibrary = builderPage == BuilderPage.Library;
         string label = DuelNames.Card(card);
+        // Tile renders the suffix in the card view's counter overlay, leaving the
+        // existing deck-limit badge and the card name independent of ownership.
+        if (DeckOwnership.Enabled && catalog && duelPlayer != null && builderPage == BuilderPage.Deck)
+        {
+            int id = DeckOwnership.CardId(card, DuelCatalog.Current);
+            if (id != 0)
+            {
+                int owned = duelPlayer.CardCollection.Count(id);
+                inventory = (owned == 0, null);
+                int required = requiredCopies != null && requiredCopies.TryGetValue(id, out int count) ? count : 0;
+                label += " " + (required == 0 ? BuilderText("inventory_owned_count", owned) :
+                    BuilderText(owned < required ? "inventory_short_count" : "inventory_deck_count", owned, required));
+            }
+        }
         var source = catalog ? DeckArea.Catalog : isSide ? DeckArea.Side : DeckArea.Active;
         int copies = catalog && draft != null ? draft.TotalCopies(card) : 0;
         bool sideCopy = source == DeckArea.Side;
@@ -1681,7 +1745,11 @@ public abstract partial class scr_Menu_DuelCanvas
         else if (!catalog && copy >= 0 && ownDraft != null)
         {
             artKey = parent.name + ":" + card.id + ":" + copy;
-            readArt = () => ownDraft.Art(card.id, copy, sideCopy);
+            readArt = () =>
+            {
+                var choice = ownDraft.Art(card.id, copy, sideCopy);
+                return string.IsNullOrEmpty(choice) ? printingArt : choice;
+            };
             // A preset is saved only after copying it, so its copies keep their art.
             if (editable) writeArt = choice => ownDraft.SetArt(card.id, copy, sideCopy, choice);
         }
@@ -1702,6 +1770,7 @@ public abstract partial class scr_Menu_DuelCanvas
             bool first = selectedCard == null;
             bool samePreview = previewCard == card && previewArtKey == artKey;
             selectedCard = card;
+            if (builderPage == BuilderPage.Deck) BindCardWorkshop();
             Preview(card, CardActor(card), null, -1, artKey, artKey == null ? null : readArt, writeArt);
             if (samePreview && sideChanged && builderPage == BuilderPage.Deck)
             {
@@ -1727,7 +1796,7 @@ public abstract partial class scr_Menu_DuelCanvas
         };
         Tile(parent, card, label, browsingLibrary ? null : (Callback)SelectCard, rightClick, null, drag, drop,
             deckCopies: copies, copiesMaxed: copies > 0 && copies >= draft.CopyLimit(card), readArt: readArt,
-            fixedArt: catalog);
+            fixedArt: catalog, inventory: inventory);
     }
 
     private enum DeckArea { Catalog, Active, Side }
@@ -1744,7 +1813,8 @@ public abstract partial class scr_Menu_DuelCanvas
         if (parts == null || parts.Length < 2 || !Enum.TryParse(parts[0], out DeckArea source) ||
             !int.TryParse(parts[1], out int id)) return;
         int copy = parts.Length > 2 && int.TryParse(parts[2], out int n) ? n : -1;
-        var card = DuelCatalog.Current.AllCards.FirstOrDefault(c => c.id == id);
+        var card = MergeParents.IsMerge(id) ? draft.DeckCards.FirstOrDefault(c => c.id == id) :
+            DuelCatalog.Current.AllCards.FirstOrDefault(c => c.id == id);
         if (card != null) ChangeDraft(card, source, destination, copy);
     }
 
@@ -1785,7 +1855,7 @@ public abstract partial class scr_Menu_DuelCanvas
         int inserted = to == DeckArea.Side ? draft.SideCount(card.id) - 1 : draft.Count(card.id) - 1;
         deckEdits.Push(() => {
             // A shared edit may have changed this variant's runtime code since the move.
-            if (CustomCards.TryGetInstance(card.id, out var old))
+            if (CustomCards.TryGetInstance(card.id, out var old) && old.merge == null)
             {
                 card = DuelCatalog.Current.AllCards.FirstOrDefault(c =>
                     CustomCards.TryGetInstance(c.id, out var current) && current.uuid == old.uuid &&
@@ -1820,15 +1890,76 @@ public abstract partial class scr_Menu_DuelCanvas
         label.SetExternalTooltip(hint);
     }
 
+    private bool MatchesOwnership(Card card, DeckCatalog catalog)
+    {
+        if (!DeckOwnership.Enabled || ownershipFilter == OwnershipFilter.All || duelPlayer == null) return true;
+        int id = DeckOwnership.CardId(card, catalog);
+        if (id == 0) return false;
+        int owned = duelPlayer.CardCollection.Count(id);
+        return ownershipFilter switch
+        {
+            OwnershipFilter.Owned => owned > 0,
+            OwnershipFilter.Unowned => owned == 0,
+            OwnershipFilter.Surplus => owned > 3,
+            _ => true
+        };
+    }
+
+    private void CycleOwnershipFilter()
+    {
+        CloseCardFilters();
+        ownershipFilter = ownershipFilter == OwnershipFilter.Surplus ? OwnershipFilter.All : ownershipFilter + 1;
+        RefreshFilteredCards();
+    }
+
+    private void BindCardWorkshop()
+    {
+        if (duelPlayer == null) return;
+        var ed = BuilderCanvas.editorSection;
+        if (!DeckOwnership.Enabled)
+        {
+            BindButton(ed.inventoryRow, ed.workshopButton, BuilderText("inventory_workshop", duelPlayer.CardCollection.Points),
+                null, BuilderText("inventory_paused"));
+            return;
+        }
+        int id = selectedCard == null ? 0 : DeckOwnership.CardId(selectedCard, DuelCatalog.Current);
+        string hint = id == 0 ? BuilderText("inventory_bulk_hint") :
+            BuilderText("inventory_workshop_hint", DuelNames.Card(selectedCard), duelPlayer.CardCollection.Count(id));
+        BindButton(ed.inventoryRow, ed.workshopButton, BuilderText("inventory_workshop", duelPlayer.CardCollection.Points),
+            () => OpenBuilderWorkshop(id, false), hint);
+    }
+
+    private void OpenBuilderWorkshop(int id, bool craftMissing)
+    {
+        if (!DeckOwnership.Enabled) return;
+        CloseCardFilters();
+        scr_System_CampaignManager.current.OpenCardWorkshop(id, draft, () =>
+        {
+            if (this == null || !liveBuilder || builderPage != BuilderPage.Deck) return;
+            catalogDirty = true;
+            Refresh();
+        }, library, craftMissing, ReadOnlyDeck ? null : card => ChangeDraft(card, DeckArea.Catalog, DeckArea.Active));
+    }
+
     private void DrawBuilderCatalog()
     {
         var ed = BuilderCanvas.editorSection;
         long start = BuilderClock();
         BindBuilderSearch();
+        ed.inventoryRow.gameObject.SetActive(duelPlayer != null);
+        if (duelPlayer != null)
+        {
+            if (!DeckOwnership.Enabled) ownershipFilter = OwnershipFilter.All;
+            BindButton(ed.inventoryRow, ed.ownershipFilterButton, BuilderText("inventory_filter_" + ownershipFilter),
+                DeckOwnership.Enabled ? CycleOwnershipFilter : (Callback)null,
+                BuilderText(DeckOwnership.Enabled ? "inventory_filter_hint" : "inventory_paused"));
+            BindCardWorkshop();
+        }
         SetBuilderLabel(ed.searchSummaryLabel, BuilderText("search_label"), BuilderText("search_hint"));
         BindButton(ed.editorPageRoot, ed.filtersButton, BuilderText("filters", conditions.Count),
             ToggleCardFilters, BuilderText("filters_hint"));
-        Callback clear = conditions.Count > 0 || relatedTo != null ? ClearCardFilters : (Callback)null;
+        Callback clear = conditions.Count > 0 || relatedTo != null || ownershipFilter != OwnershipFilter.All
+            ? ClearCardFilters : (Callback)null;
         BindButton(ed.editorPageRoot, ed.clearSearchButton, BuilderText("clear"), clear, BuilderText("reset"));
         BindBuilderClearQueryButton();
         bool resetScroll = catalogDirty || cachedCatalog == null;
@@ -1838,6 +1969,8 @@ public abstract partial class scr_Menu_DuelCanvas
             CancelBuilderTextSearch();
             var catalog = DuelCatalog.Current;
             cachedCatalog = FilteredCatalog(catalog, MatchesBuilderText, relatedTo, conditions);
+            if (ownershipFilter != OwnershipFilter.All)
+                cachedCatalog.RemoveAll(card => !MatchesOwnership(card, catalog));
             catalogDirty = false;
             BuilderLog("FilteredCatalog", step, "filters=" + conditions.Count, cachedCatalog.Count);
             if (!string.IsNullOrEmpty(builderSearch))

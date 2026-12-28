@@ -1,0 +1,57 @@
+{
+  "fallbackCraftTier": "SR",
+  "pricesByPrefix": {
+    "PAC1-JP": 500,
+    "RC02-JP": 500,
+    "RC03-JP": 500,
+    "RC04-JP": 500,
+    "SLF1-JP": 300,
+    "QCCU-JP": 500,
+    "QCCP-JP": 500,
+    "TRC1-JP": 500,
+    "PP10-JP": 300,
+    "PP11-JP": 300,
+    "PP13-JP": 300,
+    "PP14-JP": 300,
+    "PP15-JP": 300,
+    "PP16-JP": 300,
+    "PP17-JP": 300,
+    "PP18-JP": 300,
+    "PP19-JP": 300,
+    "PP12-JP": 300,
+    "PP20-JP": 300,
+    "P3-": 300,
+    "P4-": 300,
+    "P5-": 300,
+    "PP6-": 300,
+    "PP7-JP": 300,
+    "PP8-JP": 300,
+    "PP9-JP": 300,
+    "19PP-JP": 300,
+    "20PP-JP": 300,
+    "22PP-JP": 300,
+    "23PP-JP": 300,
+    "TDPP-JP": 500,
+    "24PP-JP": 300,
+    "VP23-JP": 500,
+    "VP24-JP": 500,
+    "QCAC-JP": 500,
+    "25PP-JP": 300,
+    "26PP-JP": 300
+  },
+  "tiers": [
+    {"id":"N",   "buy":50,    "sell":10,   "craft":50,   "dismantle":10,   "spiritPercent":2,   "rarities":["common","shortprint"]},
+    {"id":"R",   "buy":150,   "sell":30,   "craft":150,  "dismantle":30,   "spiritPercent":5,   "rarities":["rare","commonparallel","dtpc","millenium"]},
+    {"id":"SR",  "buy":500,   "sell":100,  "craft":500,  "dismantle":100,  "spiritPercent":10,  "rarities":["super","superparallel","gold"]},
+    {"id":"UR",  "buy":1500,  "sell":300,  "craft":1500, "dismantle":300,  "spiritPercent":20,  "rarities":["ultra","ultraparallel","kcultra","dtupr"]},
+    {"id":"UTR", "buy":3000,  "sell":600,  "craft":null, "dismantle":600,  "spiritPercent":35,  "rarities":["ultimate","collectors","premiumgold"]},
+    {"id":"SE",  "buy":5000,  "sell":1000, "craft":null, "dismantle":1000, "spiritPercent":50,  "rarities":["secret","secret-red","secretparallel","extrasecret","goldsecret"]},
+    {"id":"PSE", "buy":15000, "sell":3000, "craft":null, "dismantle":3000, "spiritPercent":100, "rarities":["prismaticsecret","20thsecret","25thsecret","10000secret","ghost"]}
+  ],
+  "templates": {
+    "standard": [
+      {"count":4, "weights":{"N":750,"R":220,"SR":30}},
+      {"count":1, "weights":{"R":700,"SR":200,"UR":70,"UTR":20,"SE":9,"PSE":1}}
+    ]
+  }
+}

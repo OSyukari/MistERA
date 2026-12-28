@@ -483,6 +483,79 @@
                     "ID": "com_furniture_playVideoGames_Interrupt",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb",
+                                    "relationship_friend",
+                                    "relationship_bff"
+                                ],
+                                "requireEPSuccess": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.0 关系：亲密/友好 有他人登场（恐惧/恶意优先）",
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "_comment": "2.2.3 态度：恐惧 有他人登场",
+                                    "responses": [
+                                        "com_furniture_playVideoGames_Interrupt_1",
+                                        "com_furniture_playVideoGames_Interrupt_2",
+                                        "com_furniture_playVideoGames_Interrupt_3",
+                                        "com_furniture_playVideoGames_Interrupt_4",
+                                        "com_furniture_playVideoGames_Interrupt_5",
+                                        "com_furniture_playVideoGames_Interrupt_6",
+                                        "com_furniture_playVideoGames_Interrupt_7",
+                                        "com_furniture_playVideoGames_Interrupt_8"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Badwill"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "disgusted",
+                                        "disappointed"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.2.2 态度：恶意 有他人登场",
+                                    "responses": [
+                                        "com_furniture_playVideoGames_Interrupt_9",
+                                        "com_furniture_playVideoGames_Interrupt_10",
+                                        "com_furniture_playVideoGames_Interrupt_11",
+                                        "com_furniture_playVideoGames_Interrupt_12",
+                                        "com_furniture_playVideoGames_Interrupt_13",
+                                        "com_furniture_playVideoGames_Interrupt_14",
+                                        "com_furniture_playVideoGames_Interrupt_15",
+                                        "com_furniture_playVideoGames_Interrupt_16"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_playVideoGames_Interrupt_17",
+                                "com_furniture_playVideoGames_Interrupt_18",
+                                "com_furniture_playVideoGames_Interrupt_19",
+                                "com_furniture_playVideoGames_Interrupt_20",
+                                "com_furniture_playVideoGames_Interrupt_21",
+                                "com_furniture_playVideoGames_Interrupt_22",
+                                "com_furniture_playVideoGames_Interrupt_23",
+                                "com_furniture_playVideoGames_Interrupt_24"
+                            ]
+                        },
+                        {
                             "extraSelfPortraitTags": [
                                 "fear",
                                 "trembling"
@@ -615,13 +688,13 @@
                 "com_furniture_playVideoGames_Begin_20": "$self$眨了眨眼，有些意外：\"邀请我吗？好吧，那就试一试。\"",
                 "com_furniture_playVideoGames_Begin_21": "$self$有些手足无措地坐下：\"虽然不太懂规则，但既然你都这么说了。\"",
                 "com_furniture_playVideoGames_Begin_22": "$self$好奇地看着屏幕：\"这个看起来好复杂，不过既然你教我，那我就玩两把。\"",
-                "com_furniture_playVideoGames_Begin_23": "$self$抓了抓头发：\"本来打算睡了……好吧，就陪你一小会儿。\"",
+                "com_furniture_playVideoGames_Begin_23": "$self$抓了抓头发：\"本来打算歇一会儿的……好吧，就陪你玩一小会儿。\"",
                 "com_furniture_playVideoGames_Begin_24": "$self$有些生疏地握着手柄：\"是按这个键吗？好像也没那么难？\"",
                 "com_furniture_playVideoGames_Begin_25": "$self$盘腿坐在地毯上，随手抓起手柄，按下电源键。",
                 "com_furniture_playVideoGames_Begin_26": "$self$戴上耳机，把杂音隔在外面，注意力很快就收回到屏幕里。",
                 "com_furniture_playVideoGames_Begin_27": "$self$伸了个懒腰，熟练地抓起手柄盘腿坐在了地毯上。\"好久没动真格的了，希望手没生。\"",
                 "com_furniture_playVideoGames_Begin_28": "$self$戴上耳机，隔绝了周围的声音，眼神瞬间变得犀利起来。",
-                "com_furniture_playVideoGames_Begin_29": "$self$打开主机电源，看着熟悉的登录界面，嘴角不自觉地上扬。\"今晚就把这一关通了。\"",
+                "com_furniture_playVideoGames_Begin_29": "$self$打开主机电源，看着熟悉的登录界面，嘴角不自觉地上扬。\"今天就把这一关通了。\"",
                 "com_furniture_playVideoGames_Begin_30": "$self$把零食和饮料摆在触手可及的地方，摆出了一副要打持久战的架势。",
                 "com_furniture_playVideoGames_Begin_31": "$self$深吸一口气，握紧了手柄，神情严肃得像是在进行某种仪式。",
                 "com_furniture_playVideoGames_Begin_32": "$self$快速浏览了一遍攻略，自信满满地点进了‘开始游戏’。",
@@ -646,7 +719,7 @@
                 "com_furniture_playVideoGames_19": "$self$兴奋地举起双手欢呼：\"YoooHooo！这个记录估计没人能破了吧！\"",
                 "com_furniture_playVideoGames_20": "$self$满眼崇拜地看着$target$：\"刚才最后那一下太帅了！我们简直是最佳拍档！\"",
                 "com_furniture_playVideoGames_21": "$self$心满意足地靠在沙发上，嘴角挂着笑意：\"终于过了，这种成就感真是无与伦比。\"",
-                "com_furniture_playVideoGames_22": "$self$开心地哼着胜利的小调，心情肉眼可见地变好了。\"今晚必须吃顿好的庆祝一下！\"",
+                "com_furniture_playVideoGames_22": "$self$开心地哼着胜利的小调，心情肉眼可见地变好了。\"待会儿必须吃顿好的庆祝一下！\"",
                 "com_furniture_playVideoGames_23": "$self$盯着通关画面，语气平平地接了一句：\"也就这样吧，比想象中无聊。\"",
                 "com_furniture_playVideoGames_24": "$self$揉了揉酸痛的手腕，叹了口气：\"为了这点奖励累成这样，真不值得。\"",
                 "com_furniture_playVideoGames_25": "$self$有些嫌弃地看着$target$：\"虽然赢了，但你刚才的操作真的很下饭。\"",
@@ -718,7 +791,7 @@
                 "com_furniture_playVideoGames_Ongoing_3": "$self$全神贯注地盯着屏幕，手指在按键上飞快舞动，发出清脆的声响。",
                 "com_furniture_playVideoGames_Ongoing_4": "$self$随着角色的动作左右摇晃着身体，嘴里念念有词：\"对……就是那里，躲开！\"",
                 "com_furniture_playVideoGames_Ongoing_5": "$self$眉头紧锁，额头上渗出了细密的汗珠，显然正处于关键时刻。",
-                "com_furniture_playVideoGames_Ongoing_6": "$self$完全沉浸在光影交错的世界里，连外面的天色变暗都没有察觉。",
+                "com_furniture_playVideoGames_Ongoing_6": "$self$完全沉浸在光影交错的世界里，连周围的时间流逝都没有察觉。",
                 "com_furniture_playVideoGames_Ongoing_7": "$self$偶尔会因为操作失误而发出懊恼的咂舌声，但视线从未离开过屏幕。",
                 "com_furniture_playVideoGames_Ongoing_8": "$self$保持着高度的专注，瞳孔中映射着游戏画面不断变换的色彩。",
                 "com_furniture_playVideoGames_Interrupt_1": "察觉到有人靠近，$self$猛地瑟缩了一下，手中的操作出现明显的失误，眼神惊慌地游移。",
@@ -756,7 +829,7 @@
                 "com_furniture_playVideoGames_Interrupt_33": "$self$只是淡淡瞥了一眼来人，随即又将注意力转回游戏中。\"有事吗？我现在有点忙。\"",
                 "com_furniture_playVideoGames_Interrupt_34": "$self$没有过多的反应，依旧维持着之前的姿势，仿佛周围的一切都与她无关。",
                 "com_furniture_playVideoGames_Interrupt_35": "$self$只是淡淡地点了点头算是打招呼，注意力很快又回到了屏幕上。",
-                "com_furniture_playVideoGames_Interrupt_36": "$self$随口问了一句：\"你也还没睡啊？\"",
+                "com_furniture_playVideoGames_Interrupt_36": "$self$随口问了一句：\"你也过来歇会儿啊？\"",
                 "com_furniture_playVideoGames_Interrupt_37": "$self$往旁边挪了挪，腾出一点空间，但没有说话。",
                 "com_furniture_playVideoGames_Interrupt_38": "$self$平静地说道：\"再等我五分钟，这局马上结束。\"",
                 "com_furniture_playVideoGames_Self_Success_1": "$self$靠回椅背长舒一口气，刚才那段操作顺得不行，总算过关了。",
@@ -792,13 +865,13 @@
                 "com_furniture_playVideoGames_Begin_20": "$self$ blinks, surprised: \"Inviting me? Okay, let's try it then.\"",
                 "com_furniture_playVideoGames_Begin_21": "$self$ sits down somewhat awkwardly: \"I don't really know the rules, but since you said so.\"",
                 "com_furniture_playVideoGames_Begin_22": "$self$ looks at the screen curiously: \"This looks complicated, but since you're teaching me, I'll play a few rounds.\"",
-                "com_furniture_playVideoGames_Begin_23": "$self$ scratches her hair: \"I was planning to sleep… alright, just for a little while.\"",
+                "com_furniture_playVideoGames_Begin_23": "$self$ scratches her hair: \"I was planning to take a break… alright, just for a little while.\"",
                 "com_furniture_playVideoGames_Begin_24": "$self$ holds the controller awkwardly: \"Is it this button? Doesn't seem that hard?\"",
                 "com_furniture_playVideoGames_Begin_25": "$self$ sits cross-legged on the carpet, casually grabs the controller, and presses the power button.",
                 "com_furniture_playVideoGames_Begin_26": "$self$ skillfully puts on the headset, tucks her long hair behind her ear, eyes instantly becoming sharp.",
                 "com_furniture_playVideoGames_Begin_27": "$self$ stretches, then skillfully grabs the controller and sits cross-legged on the carpet. \"Haven't played seriously in a while, hope I'm not rusty.\"",
                 "com_furniture_playVideoGames_Begin_28": "$self$ puts on headphones, blocking out surrounding sounds, gaze instantly sharpening.",
-                "com_furniture_playVideoGames_Begin_29": "$self$ turns on the console, smiling unconsciously at the familiar login screen. \"Gonna clear this level tonight.\"",
+                "com_furniture_playVideoGames_Begin_29": "$self$ turns on the console, smiling unconsciously at the familiar login screen. \"Gonna clear this level today.\"",
                 "com_furniture_playVideoGames_Begin_30": "$self$ arranges snacks and drinks within reach, posturing for a long battle.",
                 "com_furniture_playVideoGames_Begin_31": "$self$ takes a deep breath and grips the controller tight, looking serious as if performing a ritual.",
                 "com_furniture_playVideoGames_Begin_32": "$self$ quickly skims through a guide, then confidently clicks 'Start Game'.",
@@ -823,7 +896,7 @@
                 "com_furniture_playVideoGames_19": "$self$ raises both hands cheering: \"YoooHooo! No one's gonna beat this record!\"",
                 "com_furniture_playVideoGames_20": "$self$ looks at $target$ admiringly: \"That last move was so cool! We're the best partners!\"",
                 "com_furniture_playVideoGames_21": "$self$ leans back on the sofa satisfied, smiling: \"Finally beat it. This sense of achievement is unbeatable.\"",
-                "com_furniture_playVideoGames_22": "$self$ hums a victory tune happily, mood visibly improved. \"We have to eat something good tonight to celebrate!\"",
+                "com_furniture_playVideoGames_22": "$self$ hums a victory tune happily, mood visibly improved. \"We have to eat something good later to celebrate!\"",
                 "com_furniture_playVideoGames_23": "$self$ watches the ending animation expressionlessly, saying flatly: \"Just like that? More boring than I thought.\"",
                 "com_furniture_playVideoGames_24": "$self$ rubs her sore wrist and sighs: \"Not worth getting this tired for such a small reward.\"",
                 "com_furniture_playVideoGames_25": "$self$ looks at $target$ with distaste: \"We won, but your gameplay just now was really cringe.\"",
@@ -895,7 +968,7 @@
                 "com_furniture_playVideoGames_Ongoing_3": "$self$ stares intently at the screen, fingers tapping rapidly on the buttons, making crisp sounds.",
                 "com_furniture_playVideoGames_Ongoing_4": "$self$ sways left and right with the character's movements, muttering: \"Yes… right there, dodge!\"",
                 "com_furniture_playVideoGames_Ongoing_5": "$self$ frowns, fine sweat on her forehead, clearly at a critical moment.",
-                "com_furniture_playVideoGames_Ongoing_6": "$self$ is completely immersed in the world of light and shadow, unaware of the darkening sky outside.",
+                "com_furniture_playVideoGames_Ongoing_6": "$self$ is completely immersed in the world of light and shadow, losing all track of time.",
                 "com_furniture_playVideoGames_Ongoing_7": "$self$ occasionally clicks her tongue in frustration at mistakes, but eyes never leave the screen.",
                 "com_furniture_playVideoGames_Ongoing_8": "$self$ maintains high focus, pupils reflecting the constantly changing colors of the game screen.",
                 "com_furniture_playVideoGames_Interrupt_1": "Sensing someone approaching, $self$ flinches violently, makes a clear mistake, eyes darting in panic.",
@@ -933,7 +1006,7 @@
                 "com_furniture_playVideoGames_Interrupt_33": "$self$ glances briefly at the visitor, then returns attention to the game. \"Something up? I'm a bit busy.\"",
                 "com_furniture_playVideoGames_Interrupt_34": "$self$ doesn't react much, maintaining her posture as if everything around has nothing to do with her.",
                 "com_furniture_playVideoGames_Interrupt_35": "$self$ nods slightly as a greeting, attention quickly returning to the screen.",
-                "com_furniture_playVideoGames_Interrupt_36": "$self$ asks casually: \"You haven't slept either?\"",
+                "com_furniture_playVideoGames_Interrupt_36": "$self$ asks casually: \"Taking a breather here too?\"",
                 "com_furniture_playVideoGames_Interrupt_37": "$self$ moves over a bit to make space, but doesn't speak.",
                 "com_furniture_playVideoGames_Interrupt_38": "$self$ says calmly: \"Wait five minutes, round is almost over.\"",
                 "com_furniture_playVideoGames_Neutral_Success_1": "$self$ sets the controller back on the coffee table: \"That went smoothly enough. Let's wrap up for now.\"",

@@ -10,7 +10,7 @@
         "ed_79704_painting_capture_0": "$receiver.firstname$被拖入了魔兽肆虐的淫画之中！",
         "ed_79705_summon_0": "菲茵美特从绘有她赤裸淫荡姿态的画中一跃而出！",
         "ed_79705_repaint_0": "菲茵美特露出了施虐的笑容，开始改绘被囚禁在画里的$receiver.firstname$的姿态……",
-        "ed_79705_repaint_1": "……………\n…………\n……\n$receiver.firstname$被改绘成了奴隶衍生物！"
+        "ed_79705_repaint_1": "……………\n…………\n……\n$receiver.firstname$被改绘成了奴隶ERA衍生物！"
       },
       "en-us": {
         "ed_59710_paint_over_0": "A painting of $receiver.firstname$ is painted over the Composite Painting...!",

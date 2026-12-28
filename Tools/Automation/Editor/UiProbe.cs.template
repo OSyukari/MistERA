@@ -51,6 +51,8 @@ namespace MistEraAutomation
             if (button || hover) DescribeTooltip(node, tmp, button, hover);
             if (go.TryGetComponent<Toggle>(out var toggle)) node["toggled"] = toggle.isOn;
             if (go.TryGetComponent<Slider>(out var slider)) node["value"] = slider.value;
+            if (go.TryGetComponent<TMP_InputField>(out var tmpField) && !tmp) node["text"] = tmpField.text;
+            else if (go.TryGetComponent<InputField>(out var legacyField) && !(graphic is Text)) node["text"] = legacyField.text;
             if (go.TryGetComponent<Selectable>(out var control)) node["control"] = control.GetType().Name;
             bool click = ExecuteEvents.CanHandleEvent<IPointerClickHandler>(go);
             bool down = ExecuteEvents.CanHandleEvent<IPointerDownHandler>(go);
@@ -297,6 +299,31 @@ namespace MistEraAutomation
             if (!p.eligibleForClick || !Enabled(target) || !RoutesTo(target, p.pointerCurrentRaycast.gameObject, true) ||
                 !ExecuteEvents.Execute(p.pointerClick, p, ExecuteEvents.pointerClickHandler))
                 throw new InvalidOperationException("Pointer click did not reach the requested control");
+        }
+
+        public static void SetText(int id, string value)
+        {
+            var target = Resolve(id);
+            var tmpInput = target.GetComponent<TMP_InputField>();
+            var legacyInput = tmpInput ? null : target.GetComponent<InputField>();
+            if (!tmpInput && !legacyInput)
+                throw new InvalidOperationException("Control is not a TMP_InputField or InputField");
+            Click(id);
+            var system = EventSystem.current;
+            if (system.currentSelectedGameObject != target)
+                system.SetSelectedGameObject(target);
+            if (tmpInput)
+            {
+                tmpInput.ActivateInputField();
+                tmpInput.text = value ?? "";
+            }
+            else
+            {
+                legacyInput.ActivateInputField();
+                legacyInput.text = value ?? "";
+            }
+            system.SetSelectedGameObject(null);
+            Canvas.ForceUpdateCanvases();
         }
     }
 }

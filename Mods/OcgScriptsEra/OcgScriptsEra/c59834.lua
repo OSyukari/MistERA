@@ -112,7 +112,6 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	elseif sel==2 then
 		local g=Duel.GetFieldGroup(tp,0,LOCATION_EXTRA)
 		if #g==0 then return end
-		Duel.ConfirmCards(tp,g)
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 		local sg=g:FilterSelect(tp,Card.IsAbleToGrave,1,1,nil)
 		if #sg>0 then Duel.SendtoGrave(sg,REASON_EFFECT) end

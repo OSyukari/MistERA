@@ -112,7 +112,6 @@ function s.eqop(e,tp,eg,ep,ev,re,r,rp)
 	if not c:IsRelateToEffect(e) or c:IsFacedown() or Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
 	local g=Duel.GetFieldGroup(tp,0,LOCATION_DECK)
 	if #g==0 then return end
-	Duel.ConfirmCards(tp,g)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
 	local tc=g:FilterSelect(tp,s.eqfilter,1,1,nil):GetFirst()
 	Duel.ShuffleDeck(1-tp)

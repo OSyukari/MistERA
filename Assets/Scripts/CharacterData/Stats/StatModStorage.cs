@@ -140,7 +140,7 @@ public class StatModStorage
         float addmul_f = addmul == null || addmul.Count < 1 ? 0 : SumStatMods(addmul);
 
         var final = (setval_f + addval_f) * (setmul_f + addmul_f);
-        if (final != 0 && tooltips != null) tooltips.Add($"{key}: {setval_f}{addval_f.ToString("+0.##;-0.##")} * {setmul_f}{addmul_f.ToString("+0.##;-0.##")}");
+        if (final != 0 && tooltips != null) tooltips.Add($"{LocalizeDictionary.QueryThenParse(key)}: {setval_f}{addval_f.ToString("+0.##;-0.##")} * {setmul_f}{addmul_f.ToString("+0.##;-0.##")}");
         return final;
     }
     float CalcMods_Final(ref float value, Stat_Modifier setval, List<Stat_Modifier> addval, Stat_Modifier setmul, List<Stat_Modifier> addmul, List<string> tooltips)

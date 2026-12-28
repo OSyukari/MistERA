@@ -285,6 +285,85 @@
                     "ID": "com_furniture_watchVideo_Interrupt",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb",
+                                    "relationship_friend",
+                                    "relationship_bff"
+                                ],
+                                "requireEPSuccess": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.0 关系：亲密/友好 有他人登场（恐惧/恶意优先）",
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "_comment": "2.2.3 态度：恐惧 有他人登场",
+                                    "responses": [
+                                        "com_furniture_watchVideo_Interrupt_1",
+                                        "com_furniture_watchVideo_Interrupt_2",
+                                        "com_furniture_watchVideo_Interrupt_3",
+                                        "com_furniture_watchVideo_Interrupt_4",
+                                        "com_furniture_watchVideo_Interrupt_5",
+                                        "com_furniture_watchVideo_Interrupt_6",
+                                        "com_furniture_watchVideo_Interrupt_7",
+                                        "com_furniture_watchVideo_Interrupt_8",
+                                        "com_furniture_watchVideo_Interrupt_9",
+                                        "com_furniture_watchVideo_Interrupt_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Badwill"
+                                    },
+                                    "_comment": "2.2.2 态度：恶意 有他人登场",
+                                    "extraSelfPortraitTags": [
+                                        "disgusted",
+                                        "disappointed"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_furniture_watchVideo_Interrupt_11",
+                                        "com_furniture_watchVideo_Interrupt_12",
+                                        "com_furniture_watchVideo_Interrupt_13",
+                                        "com_furniture_watchVideo_Interrupt_14",
+                                        "com_furniture_watchVideo_Interrupt_15",
+                                        "com_furniture_watchVideo_Interrupt_16",
+                                        "com_furniture_watchVideo_Interrupt_17",
+                                        "com_furniture_watchVideo_Interrupt_18",
+                                        "com_furniture_watchVideo_Interrupt_19",
+                                        "com_furniture_watchVideo_Interrupt_20"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_watchVideo_Interrupt_21",
+                                "com_furniture_watchVideo_Interrupt_22",
+                                "com_furniture_watchVideo_Interrupt_23",
+                                "com_furniture_watchVideo_Interrupt_24",
+                                "com_furniture_watchVideo_Interrupt_25",
+                                "com_furniture_watchVideo_Interrupt_26",
+                                "com_furniture_watchVideo_Interrupt_27",
+                                "com_furniture_watchVideo_Interrupt_28",
+                                "com_furniture_watchVideo_Interrupt_29",
+                                "com_furniture_watchVideo_Interrupt_30"
+                            ]
+                        },
+                        {
                             "extraSelfPortraitTags": [
                                 "fear",
                                 "trembling"
@@ -609,7 +688,7 @@
                 "com_furniture_watchVideo_Begin_15": "$self$有些意外地眨眨眼：\"既然你都邀请了……那就陪你一会吧。\"",
                 "com_furniture_watchVideo_Begin_16": "$self$蜷缩在沙发的角落里，随手按下了遥控器的开关键。",
                 "com_furniture_watchVideo_Begin_17": "$self$找了个舒服的姿势躺好，视线聚焦在屏幕上跳动的画面。",
-                "com_furniture_watchVideo_Begin_18": "$self$有些无聊地切换着频道，最终停在了一个综艺节目上。",
+                "com_furniture_watchVideo_Begin_18": "$self$有些无聊地切换着频道，最终停在了一个节目上。",
                 "com_furniture_watchVideo_Begin_19": "$self$抱起抱枕，把下巴抵在上面，眼睛一眨不眨地盯着电视屏幕。",
                 "com_furniture_watchVideo_Begin_20": "$self$心不在焉地看着电视里播放的广告，似乎只是想让屋子里有点声音。",
                 "com_furniture_watchVideo_Begin_21": "$self$陷进柔软的沙发里，随手按下了遥控器的电源键，房间里顿时充满了电视节目的背景音。",
@@ -676,7 +755,7 @@
                 "com_furniture_watchVideo_Interrupt_27": "$self$往沙发旁边挪了挪，拍了拍身边的空位。\"要一起看吗？正好刚开始。\"",
                 "com_furniture_watchVideo_Interrupt_28": "$self$虽然还在看电视，但嘴角已经不自觉地上扬。\"你来了？稍微等我一下，这块马上演完了。\"",
                 "com_furniture_watchVideo_Interrupt_29": "$self$听到动静，转过头拍了拍身边的空位。\"快来，$target$，这一集刚好演到精彩的地方！\"",
-                "com_furniture_watchVideo_Interrupt_30": "$self$笑着把手里的零食递了过去。\"要一起看吗？这个综艺超好笑的。\"",
+                "com_furniture_watchVideo_Interrupt_30": "$self$笑着把手里的零食递了过去。\"要一起看吗？这个节目挺有意思的。\"",
                 "com_furniture_watchVideo_Interrupt_31": "$self$慵懒地换了个姿势，故意展露出曲线，眼神虽然看着电视，余光却在那粘腻地在$target$身上打转。\"嗯哼~这里的剧情好无聊啊，不如我们做点更有趣的事？\"",
                 "com_furniture_watchVideo_Interrupt_32": "$self$手指绕着衣角轻轻打转，嘴唇微张，发出含糊的轻哼声，完全不在意电视里演了什么。\"$target$，过来陪我坐会儿嘛。\"",
                 "com_furniture_watchVideo_Interrupt_33": "$self$双腿交叠了一下，脸颊泛起热意，视线虽然盯着屏幕，呼吸却变得有点急：\"你在那边看着我……让我怎么专心看下去啊……\"",
@@ -755,7 +834,7 @@
                 "com_furniture_watchVideo_Begin_15": "$self$ blinks somewhat unexpectedly: \"Since you invited me... I'll keep you company for a while.\"",
                 "com_furniture_watchVideo_Begin_16": "$self$ curls up in the corner of the sofa and casually presses the power button on the remote.",
                 "com_furniture_watchVideo_Begin_17": "$self$ finds a comfortable position to lie down, eyes focused on the flickering images on the screen.",
-                "com_furniture_watchVideo_Begin_18": "$self$ boredly flips through channels, finally stopping on a variety show.",
+                "com_furniture_watchVideo_Begin_18": "$self$ boredly flips through channels, finally stopping on a show.",
                 "com_furniture_watchVideo_Begin_19": "$self$ hugs a cushion, resting $self$'s chin on it, staring unblinkingly at the TV screen.",
                 "com_furniture_watchVideo_Begin_20": "$self$ watches the commercials absentmindedly, seemingly just wanting some background noise in the room.",
                 "com_furniture_watchVideo_Begin_21": "$self$ sinks into the soft sofa and casually hits the power button, filling the room with the background noise of a TV program.",
@@ -822,7 +901,7 @@
                 "com_furniture_watchVideo_Interrupt_27": "$self$ scoots over on the sofa, patting the empty space beside. \"Want to watch together? It just started.\"",
                 "com_furniture_watchVideo_Interrupt_28": "Although still watching TV, the corners of $self$'s mouth unconsciously turn up. \"You're here? Just wait a sec, this part is almost over.\"",
                 "com_furniture_watchVideo_Interrupt_29": "Hearing movement, $self$ turns and pats the empty seat beside. \"Come on, $target$, this episode just got to the good part!\"",
-                "com_furniture_watchVideo_Interrupt_30": "$self$ smiles and hands over the snacks in hand. \"Want to watch together? This variety show is super funny.\"",
+                "com_furniture_watchVideo_Interrupt_30": "$self$ smiles and hands over the snacks in hand. \"Want to watch together? This show is pretty interesting.\"",
                 "com_furniture_watchVideo_Interrupt_31": "$self$ lazily changes posture, deliberately showing off curves. Eyes watch the TV, but peripheral vision lingers cloyingly on $target$. \"Mm-hmm~ the plot here is so boring, why don't we do something more interesting?\"",
                 "com_furniture_watchVideo_Interrupt_32": "$self$ twirls hair with a finger, lips slightly parted, making ambiguous humming sounds, completely ignoring what's on TV. \"$target$, come sit with me for a bit~ sit close to me.\"",
                 "com_furniture_watchVideo_Interrupt_33": "$self$ crosses legs and rubs them together, cheeks flushing an unnatural red. Eyes stare at the screen, but breathing becomes rapid. \"With you watching me over there... how can I concentrate on the TV...\"",

@@ -164,6 +164,29 @@ public sealed class OcgHolsteinChecks : OcgConvertedCardFixture
     protected override string Module => "Holstein";
     const uint Source = 14558127;
 
+    [Test]
+    public void ConvertsEraTokenAndKeepsItsIdentity()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(root, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw", "EraDogmarra.json")));
+        var p = Run("EraGenderTable[179776]=1\n" + Add(79556, "HAND") + "local tk=" + Add(179776, "MZONE") + @"
+local direct=Effect.CreateEffect(tk)
+direct:SetType(EFFECT_TYPE_SINGLE)
+direct:SetCode(EFFECT_DIRECT_ATTACK)
+Era.RegisterTokenEffect(tk,direct)
+assert(tk:IsHasEffect(EFFECT_DIRECT_ATTACK) and not tk:IsStatus(STATUS_INITIALIZING))
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_CHAIN_END)
+e:SetOperation(function(e)
+    e:Reset()
+    assert(tk:GetOriginalCode()==179556 and not tk:IsHasEffect(EFFECT_DIRECT_ATTACK))
+end)
+Duel.RegisterEffect(e,0)
+", 79556).Players[0];
+        Assert.AreEqual(2, p.MZone.Count(tc => tc != null && tc.Code == 179556 && tc.CurrentCode == 179776));
+    }
+
     [TestCase(79556, 0, 1800), TestCase(79557, 3000, 1200), TestCase(79558, 0, 2400)]
     public void RewritesEveryCopyAndGeneratesExactlyOne(int spell, int attack, int defense)
     {

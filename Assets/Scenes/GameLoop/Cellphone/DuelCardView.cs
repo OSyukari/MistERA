@@ -51,6 +51,15 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] scr_HoverableText deckCount;
     [SerializeField] Color deckCountNormal, deckCountMaxed;
     [SerializeField] RectTransform inscriptions;
+    [Header("Collection")]
+    [SerializeField] CanvasGroup faceOpacity;
+    [SerializeField, Range(0, 1)] float ownedOpacity, missingOpacity;
+    [SerializeField] GameObject missingShade;
+    [SerializeField] GameObject rarityBadge;
+    [System.Serializable] struct Finish { public string tier; public Color tint; }
+    [SerializeField] Image foil;
+    [SerializeField] Finish[] finishes;
+    [SerializeField] scr_HoverableText rarityText;
     [Header("Large face labels")]
     [SerializeField] scr_HoverableText cardName;
     [SerializeField] scr_HoverableText cardGender;
@@ -103,6 +112,8 @@ public sealed class DuelCardView : MonoBehaviour
     string lastCounters = string.Empty;
     int lastDeckCopies = -1;
     bool lastCopiesMaxed;
+    bool inventoryInitialized, lastMissing;
+    string lastTier;
 
     static void EnsurePalette(prefab_DuelCardView source)
     {
@@ -361,6 +372,13 @@ public sealed class DuelCardView : MonoBehaviour
         portraitStill.gameObject.SetActive(true);
     }
 
+    internal void ShowPortraitFallback()
+    {
+        if (boundCard == null) return;
+        if (art.sprite == null && Artwork != null) art.sprite = Artwork.Face(boundCard, null);
+        SetPortrait(false);
+    }
+
     internal void SetPortrait(bool portrait)
     {
         if (fixedPortraitFrame) SetPortraitFrame(false);
@@ -516,6 +534,40 @@ public sealed class DuelCardView : MonoBehaviour
         {
             if (pendulumLeftScale != null) pendulumLeftScale.SetText(DuelFaceLabels.PendulumScale((int)info.LeftScale));
             if (pendulumRightScale != null) pendulumRightScale.SetText(DuelFaceLabels.PendulumScale((int)info.RightScale));
+        }
+    }
+
+    void Awake()
+    {
+        // Hidden strips can be populated before their first activation.
+        if (!inventoryInitialized) SetInventory(false, null);
+    }
+
+    // Apply to the entire face so late-loading artwork and portraits inherit
+    // the same opacity. The badge and shade never intercept tile input.
+    public void SetInventory(bool missing, string tier)
+    {
+        if (missing) tier = null;
+        if (inventoryInitialized && missing == lastMissing && tier == lastTier) return;
+        inventoryInitialized = true;
+        lastMissing = missing;
+        lastTier = tier;
+        faceOpacity.alpha = missing ? missingOpacity : ownedOpacity;
+        missingShade.SetActive(missing);
+        bool showTier = !string.IsNullOrEmpty(tier);
+        rarityBadge.SetActive(showTier);
+        if (foil != null)
+        {
+            bool visible = false;
+            if (showTier)
+                foreach (var finish in finishes)
+                    if (finish.tier == tier) { foil.color = finish.tint; visible = true; break; }
+            foil.gameObject.SetActive(visible);
+        }
+        if (showTier)
+        {
+            rarityText.gameObject.SetActive(true);
+            rarityText.SetText(tier);
         }
     }
 

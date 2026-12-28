@@ -411,12 +411,49 @@
                                                 "com_sex_P_V_outside_cowgirl_86",
                                                 "com_sex_P_V_outside_cowgirl_87"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_P_V_outside_cowgirl_103",
+                                                "com_sex_P_V_outside_cowgirl_104",
+                                                "com_sex_P_V_outside_cowgirl_105"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_P_V_outside_cowgirl_100",
+                                                "com_sex_P_V_outside_cowgirl_101",
+                                                "com_sex_P_V_outside_cowgirl_102"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_P_V_outside_cowgirl_100",
-                                        "com_sex_P_V_outside_cowgirl_101",
-                                        "com_sex_P_V_outside_cowgirl_102"
+                                        "com_sex_P_V_outside_cowgirl_103",
+                                        "com_sex_P_V_outside_cowgirl_104",
+                                        "com_sex_P_V_outside_cowgirl_105"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {
@@ -1126,7 +1163,7 @@
                 "com_sex_P_V_outside_cowgirl_Begin_23": "$self$合着眼皮没有任何反应，柔嫩的腿缝随着$target$的摆弄紧贴在粗硬的肉棒上。",
                 "com_sex_P_V_outside_cowgirl_Begin_24": "失去意识的$self$呼吸平缓，任由$target$托住自己的臀肉开始上下磨蹭。",
                 "com_sex_P_V_outside_cowgirl_Begin_25": "$self$任由$target$靠近，自己被$target$从下方顶着腿缝上下蹭弄，呼吸微微一滞。",
-                "com_sex_P_V_outside_cowgirl_Begin_26": "$self$轻轻抿了抿唇，没有推开被$target$从下方顶着腿缝上下蹭弄的$target$。",
+                "com_sex_P_V_outside_cowgirl_Begin_26": "$self$轻轻抿了抿唇，没有推开从下方顶着腿缝上下蹭弄的$target$。",
                 "com_sex_P_V_outside_cowgirl_Begin_27": "感受到腿心与阴蒂传来的触碰，$self$下意识地轻颤了一下，顺势迎合上去。",
                 "com_sex_P_V_outside_cowgirl_Ongoing_1": "$self$正跨坐在旁人身上用腿缝磨蹭着肉棒，余光瞥见站在旁边的$target$后顿时羞得满脸通红：“别、别盯着人家下面看啊……”",
                 "com_sex_P_V_outside_cowgirl_Ongoing_2": "股间传出黏腻的摩擦水声，$self$咬住下唇不敢看$target$，湿润的穴口却越来越烫：“呜……这么主动的样子都被你看见了……”",

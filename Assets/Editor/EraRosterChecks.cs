@@ -798,6 +798,60 @@ public sealed class EraRosterChecks
             Assert.IsTrue(practice.Owns(temporary.RefID));
             Assert.AreSame(second, actors[42]);
             Assert.AreSame(unrelated, actors[44]);
+
+            // Two owners can awaken the same template. The restored roster must
+            // resolve by original seat even after either card changes controller.
+            var dedicated = typeof(EraDuelActors).GetField("dedicated", BindingFlags.Static | BindingFlags.NonPublic);
+            var prior = dedicated.GetValue(null);
+            try
+            {
+                const string template = "era_duel_1880";
+                dedicated.SetValue(null, new Dictionary<int, string> { [1880] = template });
+                var home = Create(811, Humanoid_GenderAppearance.Female);
+                var away = Create(812, Humanoid_GenderAppearance.Male);
+                home.BaseID = away.BaseID = template;
+                void Awaken(Character_Trainable owner, Character_Trainable spirit)
+                {
+                    typeof(Character_Trainable).GetField("SpiritOwnerRef", fields).SetValue(spirit, owner.RefID);
+                    var data = new JObject {
+                        ["spirits"] = new JArray(template),
+                        ["spiritActors"] = new JObject { [template] = spirit.RefID }
+                    };
+                    JsonConvert.PopulateObject(data.ToString(), owner.CardCollection);
+                    var roundTrip = JsonConvert.DeserializeObject<CardCollection>(JsonConvert.SerializeObject(owner.CardCollection));
+                    typeof(Character_Trainable).GetField("cardCollection", fields).SetValue(owner, roundTrip);
+                }
+                Awaken(first, home);
+                Awaken(second, away);
+                var forms = new[] {
+                    new CardsDB.CardInfo { id = 39774, type = "Effect Monster", eraLinks = new[] { 1880 } },
+                    new CardsDB.CardInfo { id = 39775, type = "Effect Monster", eraLinks = new[] { 1880 } }
+                };
+                var mirrored = new EraDuelRoster();
+                mirrored.Configure(forms);
+                mirrored.BindDuelist(0, first.RefID);
+                mirrored.BindDuelist(1, second.RefID);
+                var prepare = typeof(EraDuelRoster).GetMethod("PrepareDeck", fields);
+                foreach (int seat in new[] { 0, 1 })
+                    CollectionAssert.AreEqual(new[] { 1880 },
+                        (IEnumerable<int>)prepare.Invoke(mirrored, new object[] { forms, seat, false }));
+                Assert.AreSame(home, mirrored.Resolve(39774, ownerSeat: 0));
+                Assert.AreSame(away, mirrored.Resolve(39774, ownerSeat: 1));
+                var resumed = JsonConvert.DeserializeObject<EraDuelRoster>(JsonConvert.SerializeObject(mirrored));
+                resumed.Configure(forms);
+                Assert.AreSame(home, resumed.Resolve(39775, ownerSeat: 0));
+                Assert.AreSame(away, resumed.Resolve(39775, ownerSeat: 1));
+                CollectionAssert.AreEquivalent(new[] { home, away }, resumed.CardActors());
+                resumed.Forget(away.RefID);
+                Assert.IsNull(resumed.Resolve(39774, ownerSeat: 1));
+                Assert.AreSame(home, resumed.Resolve(39774, ownerSeat: 0));
+                resumed.Bind(39775, first.RefID);
+                Assert.AreSame(first, resumed.Resolve(39774, ownerSeat: 1));
+                mirrored.Release(actor => Assert.Fail("A spirit was released as a temporary actor"));
+                Assert.IsNull(mirrored.Resolve(39774, ownerSeat: 0));
+                Assert.IsNull(mirrored.Resolve(39774, ownerSeat: 1));
+            }
+            finally { dedicated.SetValue(null, prior); }
         }
         finally
         {

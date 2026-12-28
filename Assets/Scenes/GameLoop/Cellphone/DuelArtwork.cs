@@ -923,9 +923,9 @@ namespace MistEra.Duels
             // thread only uploads them.
             if (!CardArtCache.IsWebP(path))
             {
-                var request = UnityWebRequestTexture.GetTexture(new Uri(path).AbsoluteUri, true);
-                request.SendWebRequest();
-                textureLoads.Add((path, request));
+                var request = CardArtCache.RequestTexture(path, false, out var error);
+                if (request != null) textureLoads.Add((path, request));
+                else readyQueue.Enqueue(new LoadedBytes(generation, key, null, error));
                 return;
             }
             int gen = generation;
@@ -1024,7 +1024,9 @@ namespace MistEra.Duels
                     skipped++;
                     continue;
                 }
-                pixelLoads.Add((miss.key, miss.path, CardArtCache.RequestPixels(miss.path)));
+                var request = CardArtCache.RequestTexture(miss.path, true, out var error);
+                if (request != null) pixelLoads.Add((miss.key, miss.path, request));
+                else readyQueue.Enqueue(new LoadedBytes(generation, miss.key, null, error));
             }
             for (int i = 0; i < pixelLoads.Count; i++)
             {
@@ -1041,7 +1043,7 @@ namespace MistEra.Duels
                     continue;
                 }
                 processed++;
-                var pixels = CardArtCache.TakePixels(request, path, out int width, out int height);
+                var pixels = CardArtCache.TakePixels(request, path, out int width, out int height, CardId(key));
                 if (pixels != null)
                 {
                     BuildThumbnail(generation, key, path, pixels, width, height);
@@ -1077,7 +1079,7 @@ namespace MistEra.Duels
                         if (texture != null)
                             sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.one * .5f);
                     }
-                    else Debug.LogWarning($"Card art {path}: {request.error}");
+                    else WarnLoad(path, request.error);
                     sprites[path] = sprite;
                 }
                 request.Dispose();
@@ -1102,7 +1104,7 @@ namespace MistEra.Duels
                 }
                 else if (item.error != null || item.bytes == null)
                 {
-                    if (item.error != null) Debug.LogWarning($"Card art {item.path}: {item.error}");
+                    if (item.error != null) WarnLoad(item.path, item.error);
                     sprite = null;
                     sprites[item.path] = null;
                 }
@@ -1117,6 +1119,10 @@ namespace MistEra.Duels
             }
             return processed;
         }
+
+        int CardId(string key) => pending.TryGetValue(key, out var callbacks) && callbacks.Count > 0 ? callbacks[0].id : 0;
+
+        void WarnLoad(string key, string error) => Debug.LogWarning($"Card art {key} (card {CardId(key)}): {error}");
 
         void FlushCallbacks(string path, Sprite sprite)
         {

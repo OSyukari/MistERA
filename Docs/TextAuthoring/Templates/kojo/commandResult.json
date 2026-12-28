@@ -31,6 +31,7 @@
     },
     {
       "id": "result", "label": "判定结果",
+      "when": ["d20"],
       "allowInside": ["speakerStatus"],
       "leaves": {
         "success": { "label": "判定成功", "requirement": { "requireEPSuccessGTE": "Success" } },
@@ -40,7 +41,7 @@
     }
   ],
 
-  "_comment_required": "Leaves every bound entry must have, by the facts of the commands using the key (pair / solo / d20). path = leaf ids, outer to inner (levels in between may be skipped). Each required leaf needs its own lines. D20 failure = the leaf's own lines below the success child (for interpersonal social/touch commands, add `relationship` children such as `intimate` and `friendly` after `success` so lovers/friends do not fall into stranger-toned scolding fallbacks).",
+  "_comment_required": "Leaves every bound entry must have, by the facts of the commands using the key (pair / solo / d20). path = leaf ids, outer to inner (levels in between may be skipped). Each required leaf needs its own lines. D20 failure = the leaf's own lines below the success child (for interpersonal social/touch commands, add `relationship` children such as `intimate` and `friendly` after `success` so lovers/friends do not fall into stranger-toned scolding fallbacks). For sex `receiver` `success` branches, gate warm/eager lines behind `attitude` (`requireSelfAttitudeGTE`: `Neutral`/`Like`) and add a `consent` (`requireSelfForced`: true) branch plus unwilling/reluctant fallback lines so forced or Dislike victims never play affectionate lines.",
   "required": [
     { "path": ["doer"], "when": ["pair"] },
     { "path": ["receiver"], "when": ["pair"] },

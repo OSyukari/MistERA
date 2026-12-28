@@ -276,13 +276,50 @@
                                                 "pb_com_sex_tribadism_12",
                                                 "pb_com_sex_tribadism_13"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_tribadism_8",
+                                                "pb_com_sex_tribadism_24",
+                                                "pb_com_sex_tribadism_25"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_tribadism_6",
+                                                "pb_com_sex_tribadism_22",
+                                                "pb_com_sex_tribadism_23"
+                                            ]
                                         }
                                     ],
                                     "_comment": "受方 结果正面",
                                     "responses": [
-                                        "pb_com_sex_tribadism_6",
-                                        "pb_com_sex_tribadism_22",
-                                        "pb_com_sex_tribadism_23"
+                                        "pb_com_sex_tribadism_8",
+                                        "pb_com_sex_tribadism_24",
+                                        "pb_com_sex_tribadism_25"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

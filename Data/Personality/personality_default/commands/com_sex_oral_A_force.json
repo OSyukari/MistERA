@@ -198,9 +198,9 @@
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "responses": [
-                                        "com_sex_oral_A_force_1",
-                                        "com_sex_oral_A_force_2",
-                                        "com_sex_oral_A_force_3"
+                                        "com_sex_oral_A_force_13",
+                                        "com_sex_oral_A_force_14",
+                                        "com_sex_oral_A_force_15"
                                     ],
                                     "variants": [
                                         {
@@ -214,7 +214,44 @@
                                                 "com_sex_oral_A_force_20",
                                                 "com_sex_oral_A_force_21"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_oral_A_force_13",
+                                                "com_sex_oral_A_force_14",
+                                                "com_sex_oral_A_force_15"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_oral_A_force_1",
+                                                "com_sex_oral_A_force_2",
+                                                "com_sex_oral_A_force_3"
+                                            ]
                                         }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

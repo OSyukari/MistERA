@@ -321,6 +321,11 @@ public class PortraitManager
     {
         _generatedAssetVersion = 0;
         _generatedAssetTemplateID = null;
+        ClearSelections();
+    }
+
+    void ClearSelections()
+    {
         _cache_NeutralPortrait = null;
         _cache_CombatPortrait = null;
         _cache_ActivityPortrait = null;
@@ -739,12 +744,7 @@ public class PortraitManager
 
     public void ClearHandlerCache()
     {
-        _cache_NeutralPortrait = null;
-        _cache_CombatPortrait = null;
-        _cache_ActivityPortrait = null;
-        _cache_CombatIcon = null;
-        _cache_ActivityIcon = null;
-        //tags_active.Clear();
+        ClearSelections();
         if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits && Owner != null && Owner.CurrentRoom == scr_System_CampaignManager.current.CurrentRoom) Debug.Log($"ClearHandlerCache on {Owner.FirstName}");
     }
 
@@ -1119,12 +1119,23 @@ public class PortraitManager
 
     internal void InvalidateEquipmentPortraits()
     {
-        if (!HasEquipmentSelectors(GlobalHandlerEntries)) return;
-        ResetGeneratedAssetHandlers();
-        tags_active = new List<string>();
-        tags_active_target = new List<string>();
+        var box = scr_System_CampaignManager.current?.CurrentTarget_Box;
+        // Layered portraits read equipment directly, independently of global entry gates.
+        // A wardrobe change can clear the manager caches before the displayed box refreshes.
+        if (!HasEquipmentSelectors(GlobalHandlerEntries)
+            && !(_cache_ActivityPortrait is CharaPortrait_ImageSprite)
+            && !(_cache_NeutralPortrait is CharaPortrait_ImageSprite)
+            && !(_cache_CombatPortrait is CharaPortrait_ImageSprite)
+            && !(_cache_ActivityIcon is CharaPortrait_ImageSprite)
+            && !(_cache_CombatIcon is CharaPortrait_ImageSprite)
+            && !(box != null && box.Portrait == this && box.currentHandler is CharaPortrait_ImageSprite)) return;
+        ClearSelections();
+        // A multi-slot change can invalidate repeatedly. Detach populated message lists
+        // without mutating the original line or allocating again for each slot.
+        if (tags_active == null || tags_active.Count != 0) tags_active = new List<string>();
+        if (tags_active_target == null || tags_active_target.Count != 0) tags_active_target = new List<string>();
         activityUsesMessageEquipment = false;
-        scr_System_CampaignManager.current?.CurrentTarget_Box?.QueueEquipmentRefresh(this);
+        box?.QueueEquipmentRefresh(this);
     }
 
     void AddGlobalEquipmentTags(List<string> tags, List<GlobalHandlerEntry> entries)

@@ -309,22 +309,22 @@ public abstract partial class scr_Menu_DuelCanvas
         if (card == null || card.id == 0 || duelRoster == null) return null;
         if (card.id < 0) return card.id >= -2 ? duelRoster.ResolveDuelist(-card.id - 1) : null;
         // Only characters that already exist. A defined character that does not is shown from its definition (Face).
-        return duelRoster.Resolve(card.id) ?? Projection(EraDuelActors.Identity(card));
+        return duelRoster.Resolve(card.id, ownerSeat: 0) ?? Projection(EraDuelActors.Identity(card));
     }
 
-    // FindProjection walks every campaign character, and tiles ask on every redraw. Characters are only created when
+    // Tiles ask on every redraw. Characters are only created when
     // a duel starts, which rebuilds the page, so the answer (null included) holds for the page.
     private readonly Dictionary<int, Character_Trainable> projections = new Dictionary<int, Character_Trainable>();
 
     private Character_Trainable Projection(int identity)
     {
         if (!projections.TryGetValue(identity, out var actor))
-            projections[identity] = actor = EraDuelActors.FindProjection(identity);
+            projections[identity] = actor = EraDuelActors.Spirit(duelPlayer, identity, false);
         return actor;
     }
 
     // The portrait a card can switch to: its actor's, else (outside duels) the owner-less preview of the
-    // character defined for it. Browsing cards never instantiates a character; a duel does (EraDuelActors.Resident).
+    // character defined for it. Browsing cards never instantiates a character.
     private readonly Dictionary<(Character_Trainable, Card, string), PortraitManager> cardFaces = new();
     private readonly List<MistEra.Duels.Ocg.OcgEffectInfo> portraitEffects = new();
     private PortraitManager Face(Card card, Character_Trainable actor, int slot = -1)
@@ -487,13 +487,6 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private static bool HasPortrait(PortraitManager face) => face != null && face.HasAnyPortrait;
 
-    private void Portrait(Transform parent, PortraitManager face)
-    {
-        if (!HasPortrait(face)) return;
-        var box = Instantiate(portraitPrefab, parent, false).GetComponent<scr_CharPortraitBox>();
-        BindPortrait(box, face);
-    }
-
     private static void BindPortrait(scr_CharPortraitBox box, PortraitManager face)
     {
         if (face.Owner == null || face.IsCardPreview)
@@ -518,13 +511,19 @@ public abstract partial class scr_Menu_DuelCanvas
     // Small card faces show the full character portrait, like the large view. Pooled tiles reuse their box.
     private void CardPortrait(DuelCardView view, PortraitManager face)
     {
-        if (!HasPortrait(face)) return;
+        if (!HasPortrait(face))
+        {
+            view.ShowPortraitFallback();
+            return;
+        }
         var art = view.Art.transform;
         var box = FindCardPortrait(art);
         if (box == null)
             box = Instantiate(portraitPrefab, art, false).GetComponent<scr_CharPortraitBox>();
+        box.cardView = view;
         box.gameObject.SetActive(true);
         BindPortrait(box, face);
+        box.RefreshCardPortrait();
     }
 
     // Still portrait file per portrait, kept for the page so a random fallback image stays the same.
@@ -559,7 +558,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             if (sprite == null)
             {
-                if (thumb) view.SetPortrait(false);
+                view.ShowPortraitFallback();
                 return;
             }
             var size = sprite.rect.size;
@@ -763,8 +762,7 @@ public abstract partial class scr_Menu_DuelCanvas
             var live = new List<string>();
             string cardType = MistEra.Duels.Ocg.OcgEraCards.CardTypeName(liveInfo.Type) ?? card.type;
             if (!string.IsNullOrEmpty(cardType) && cardType != "None")
-                live.Add(DuelFaceLabels.IsPersistentToken(card) && cardType == "Token"
-                    ? BuilderValue("EraToken") : DuelFaceLabels.TypeName(cardType));
+                live.Add(DuelFaceLabels.LiveTypeName(cardType, liveInfo.Type, card));
             bool isMonster = (liveInfo.Type & MistEra.Duels.Ocg.OcgEraCards.TypeMonster) != 0;
             if (isMonster)
             {
@@ -858,14 +856,16 @@ public abstract partial class scr_Menu_DuelCanvas
             if (EraDuelActors.HasResident(identity))
                 AddName(EraDuelActors.TemporaryName(identity, definition), EraDuelActors.Character(identity), null, identity);
         }
-        void AddCode(int code)
+        bool hasSlot = liveBoard && boardSnapshot != null && (uint)previewSlot < boardSnapshot.Length;
+        int seat = hasSlot ? boardSnapshot[previewSlot].ownerSeat ?? boardSnapshot[previewSlot].seat : 0;
+        void AddCode(int code, int ownerSeat)
         {
             if (code <= 0) return;
-            var actor = duelRoster?.Resolve(code);
+            var actor = duelRoster?.Resolve(code, ownerSeat: ownerSeat);
             if (actor != null) { AddActor(actor); return; }
             var def = DuelCatalog.Current?.Definition(code);
             int identity = def != null ? EraDuelActors.Identity(def) : code;
-            var projected = Projection(identity);
+            var projected = hasSlot ? null : Projection(identity);
             if (projected != null) AddActor(projected);
             else AddDefinition(identity, def ?? card);
         }
@@ -883,8 +883,8 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             if ((origin1 > 0 && origin1 != card.id) || origin2 > 0)
             {
-                AddCode(origin1 > 0 ? origin1 : card.id);
-                if (origin2 > 0) AddCode(origin2);
+                AddCode(origin1 > 0 ? origin1 : card.id, seat);
+                if (origin2 > 0) AddCode(origin2, hasSlot ? boardSnapshot[previewSlot].secondaryOwnerSeat ?? seat : seat);
                 if (shown.Count > 0) return;
             }
         }
@@ -893,7 +893,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             for (int i = 0; i < links.Length; i++)
             {
-                var actor = duelRoster?.Resolve(card.id, i) ?? Projection(links[i]);
+                var actor = duelRoster?.Resolve(card.id, i, seat) ?? (hasSlot ? null : Projection(links[i]));
                 if (actor != null) AddActor(actor);
                 else AddDefinition(links[i], card);
             }
@@ -1073,7 +1073,7 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 if (embedded) ShowSidebarPortrait(showActor);
                 else if (showActor && TemplatePortrait(previewActor)) TilePortrait(null, view, previewCard, previewActor);
-                else if (showActor) Portrait(view.Art.transform, Face(previewCard, previewActor, previewSlot));
+                else if (showActor) CardPortrait(view, Face(previewCard, previewActor, previewSlot));
             }
             else if (showActor) TilePortrait(null, view, previewCard, previewActor);
         }
@@ -1096,6 +1096,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 expectedView.SetMotion(showP ? null : artwork.Video(artCard, copyArt));
                 // SetArt replaced a template still, so show it again.
                 if (showP != showActor || (showP && (liveBuilder || TemplatePortrait(expectedActor)))) ShowSidebarPortrait(showP);
+                else if (showP && sidebarPortrait != null) sidebarPortrait.RefreshCardPortrait();
                 UpdateArtButtons(switchZone, artCard, copyArt, showP);
             });
         }
@@ -1114,9 +1115,11 @@ public abstract partial class scr_Menu_DuelCanvas
         if (sidebarPortrait == null)
             sidebarPortrait = liveBoard ? BoardCanvas.cardInfo.SidebarPortrait : BuilderCanvas.sidebarSection.SidebarPortrait;
         sidebarPortrait.deckPreview = liveBuilder ? sidebarView : null;
+        sidebarPortrait.cardView = sidebarView;
         sidebarPortrait.gameObject.SetActive(true);
         BindPortrait(sidebarPortrait, Face(previewCard, previewActor, previewSlot));
         if (liveBuilder) sidebarPortrait.RefreshDeckFrame(sidebarPortrait.currentHandler);
+        sidebarPortrait.RefreshCardPortrait();
     }
 
     private void HideArtButtons()
@@ -1289,7 +1292,7 @@ public abstract partial class scr_Menu_DuelCanvas
         System.Action<string> drop = null, Character_Trainable liveActor = null, string liveName = null,
         bool concealed = false, BoardTile preplaced = null, int deckCopies = 0, bool copiesMaxed = false,
         int boardSlot = -1, System.Func<string> readArt = null, bool fixedArt = false, bool isSample = false,
-        bool showSetFace = false)
+        bool showSetFace = false, (bool missing, string tier) inventory = default)
     {
         long mark = BuilderClock();
 #if DECK_PERF
@@ -1345,6 +1348,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             // A deck edit or banlist change can leave the card and artwork unchanged.
             entry.view?.SetDeckCopies(deckCopies, copiesMaxed);
+            if (!liveBoard) entry.view?.SetInventory(inventory.missing, inventory.tier);
 #if DECK_PERF
             tileReused++;
 #endif
@@ -1373,6 +1377,7 @@ public abstract partial class scr_Menu_DuelCanvas
             view.SetMotion(visible && !portrait && !asyncArt ? artwork.Video(artCard, art) : null);
             TileMark(ref mark, TileStep.Motion);
             view.SetDeckCopies(deckCopies, copiesMaxed);
+            if (!liveBoard) view.SetInventory(inventory.missing, inventory.tier);
             if (visible)
             {
                 view.BindFace(liveInfo);

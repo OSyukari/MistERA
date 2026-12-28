@@ -1749,12 +1749,21 @@ public class scr_panel_COMmanager : scr_Menu
     /// Hover-tooltip link of a command button: the command's tooltip key, or - when the command fills placeholders in it
     /// (generated item commands: $name$ = the item) - the filled text itself, which the hover shows as is.
     /// </summary>
-    static string ResolvedTooltipLink(COM com, string current)
+    static string ResolveTargetTokens(string text, ActionPackage package)
+    {
+        if (package == null || string.IsNullOrEmpty(text) || (!text.Contains("$target$") && !text.Contains("$targetname$")))
+            return text;
+        var t = (package.receiver != null && package.receiver.Count > 0) ? package.receiver[0]
+            : (package.doer != null && package.doer.Count > 0 ? package.doer[0] : null);
+        return t != null ? text.Replace("$target$", t.FirstName).Replace("$targetname$", t.FirstName) : text;
+    }
+
+    static string ResolvedTooltipLink(COM com, string current, ActionPackage package = null)
     {
         if (com == null) return current;
         string key = com.tooltipID;
         string text = LocalizeDictionary.QueryThenParse(key);
-        string resolved = com.Replace(text);
+        string resolved = ResolveTargetTokens(com.Replace(text), package);
         return resolved != text ? resolved : key;
     }
 
@@ -2052,7 +2061,7 @@ public class scr_panel_COMmanager : scr_Menu
                 && package.COMVariantID >= 0 && package.COMVariantID < package.targetCOM.variants.Count)
                 joinName = package.targetCOM.variants[package.COMVariantID].joinDisplayName;
 
-            text.linkText = ResolvedTooltipLink(package.targetCOM, text.linkText);
+            text.linkText = ResolvedTooltipLink(package.targetCOM, text.linkText, package);
             if (package.DoerRefs.Contains(0)) text.SetText(package.ButtonDisplayName);
             else if (!string.IsNullOrEmpty(joinName) && package.doer.Count > 0)
                 text.SetText(LocalizeDictionary.QueryThenParse(joinName).Replace("$target$", package.doer[0].FirstName));
@@ -2515,7 +2524,9 @@ public class scr_panel_COMmanager : scr_Menu
                     {
                         returnVal = false;
                         package.tooltip.RemoveAll(x => x == "" || x.Length < 1);
-                        tooltip += package.GetTooltips( LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_comInvalid")).Replace("$tooltips$", String.Join("\n", package.tooltip));
+                        tooltip += ResolveTargetTokens(
+                            package.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_comInvalid")).Replace("$tooltips$", String.Join("\n", package.tooltip)),
+                            package);
                     }
                     else if (com.GenerateAP != null && allowChildPanel && !HasValidGeneratedPackage())
                     {
@@ -2587,7 +2598,7 @@ public class scr_panel_COMmanager : scr_Menu
             }
 
             bool upgradeMenu = OpensUpgradePanel();
-            text.linkText = package is ActionPackage_ItemSex ? package.ButtonDisplayName : ResolvedTooltipLink(package.targetCOM, text.linkText);
+            text.linkText = package is ActionPackage_ItemSex ? package.ButtonDisplayName : ResolvedTooltipLink(package.targetCOM, text.linkText, package);
             // "+" marks every button opening a panel: an ongoing act's upgrades, or a folder (OnClickButton's child panel)
             text.SetText(upgradeMenu || OpensChildPanel() ? package.ButtonDisplayName + "+" : package.ButtonDisplayName);
 
@@ -2995,7 +3006,8 @@ public class scr_panel_COMmanager : scr_Menu
     public void LoadUpgradeCOMPanel(Job sourceJob, ActionPackage sourceAP)
     {
         ResetChildCOMPanel(sourceAP);
-        childCOMPanel.title.SetText($"{sourceJob.DisplayName}: {sourceAP.DisplayName}+");
+        bool hideJobName = sourceJob is Job_Furniture jf && jf.ParentInstance != null && jf.ParentInstance.noDisplay;
+        childCOMPanel.title.SetText(hideJobName ? $"{sourceAP.DisplayName}+" : $"{sourceJob.DisplayName}: {sourceAP.DisplayName}+");
         childCOMPanel.Active = true;
 
         AddChildCOMPanelButton(sourceJob, sourceAP.Copy(), "upgradeParent");
@@ -3019,7 +3031,9 @@ public class scr_panel_COMmanager : scr_Menu
     {
         ResetChildCOMPanel(sourceAP);
 
-        childCOMPanel.title.SetText($"{sourceJob.DisplayName}: {sourceAP.targetCOM.DisplayName(sourceAP.COMVariantID)}");
+        bool hideJobName = sourceJob is Job_Furniture jf && jf.ParentInstance != null && jf.ParentInstance.noDisplay;
+        string comName = sourceAP.targetCOM.DisplayName(sourceAP.COMVariantID);
+        childCOMPanel.title.SetText(hideJobName ? comName : $"{sourceJob.DisplayName}: {comName}");
         childCOMPanel.Active = true;
 
         bool debug = true;

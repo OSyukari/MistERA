@@ -46,7 +46,6 @@ function c39772.tdop(e,tp,eg,ep,ev,re,r,rp)
 	if ct>0 then
 		local exg=Duel.GetFieldGroup(tp,0,LOCATION_EXTRA)
 		if #exg>0 then
-			Duel.ConfirmCards(tp,exg)
 			local fem=exg:Filter(c39772.exfemfilter,nil)
 			if #fem>0 then
 				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)

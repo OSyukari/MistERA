@@ -42,6 +42,31 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     [SerializeField] private bool envelopeImages;
     // Only the deck editor sidebar supplies a card with a native portrait canvas.
     internal DuelCardView deckPreview;
+    internal DuelCardView cardView;
+    bool cardFallback;
+
+    // A neutral portrait may reuse the last draw without starting another coroutine.
+    // Recheck both on binding and on completion, including cached load failures.
+    internal void RefreshCardPortrait()
+    {
+        if (cardView == null || currentlyRunning != null || _pendingRedraw) return;
+        var slot = isShowingLandscape ? picture_landscape : picture;
+        bool image = currentHandler is PortraitManager.CharaPortrait_Image or PortraitManager.CharaPortrait_ImageSprite;
+        if (image && !isShowingWebp && !isShowingWebpLandscape &&
+            (slot == null || slot.sprite == null || slot.sprite == SpriteAsset.transparent ||
+             AssetsLoader.IsPlaceholder(slot.sprite.texture)))
+        {
+            if (slot != null) slot.sprite = SpriteAsset.transparent;
+            cardFallback = true;
+            cardView.ShowPortraitFallback();
+        }
+        else if (cardFallback)
+        {
+            cardFallback = false;
+            cardView.SetPortrait(true);
+            RefreshDeckFrame(currentHandler);
+        }
+    }
     protected Vector2 _pictureAnchorMin, _pictureAnchorMax;
     public scr_SpineLoader spineLoader;
     /// <summary>
@@ -738,6 +763,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         }
         _storedPortrait = "";
         currentlyRunning = null;
+        RefreshCardPortrait();
     }
 
     public PortraitManager.CharaPortrait currentHandler = null;

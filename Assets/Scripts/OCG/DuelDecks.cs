@@ -109,6 +109,11 @@ namespace MistEra.Duels
             public int side { get; }
             public DeckIssue issue { get; }
             readonly bool overCopyLimit;
+#if UNITY_5_3_OR_NEWER
+            // Keep deck contents independent of the active campaign. Picker rows and
+            // dismantle previews need these counts without parsing each deck again.
+            internal readonly (int id, int count)[] ownershipSlots = Array.Empty<(int, int)>();
+#endif
 
             public DeckIssue IssueFor(Ruleset rule)
             {
@@ -182,6 +187,9 @@ namespace MistEra.Duels
                 sideDetails = deck.GetSideBreakdown();
                 source = text;
                 json = deck.Json();
+#if UNITY_5_3_OR_NEWER
+                ownershipSlots = DeckOwnership.Slots(deck).ToArray();
+#endif
                 main = deck.Main;
                 extra = deck.Extra;
                 side = deck.Side;
@@ -897,8 +905,18 @@ namespace MistEra.Duels
             bool ExceedsLimit(Dictionary<int, (Card card, int count)> entries)
             {
                 foreach (var item in entries.Values)
+                {
+#if UNITY_5_3_OR_NEWER
+                    if (MergeParents.TryGet(item.card, out var pair))
+                    {
+                        if (MergedSlots() > 3 || TotalCopies(pair.first) > CopyLimit(pair.first) ||
+                            TotalCopies(pair.second) > CopyLimit(pair.second)) return true;
+                        continue;
+                    }
+#endif
                     if (TotalCopies(item.card) > CopyLimit(item.card))
                         return true;
+                }
                 return false;
             }
 
@@ -908,6 +926,13 @@ namespace MistEra.Duels
                 foreach (var item in entries.Values)
                 {
                     var other = item.card;
+#if UNITY_5_3_OR_NEWER
+                    if (MergeParents.TryGet(other, out var pair))
+                    {
+                        if (SameCard(card, pair.first) || SameCard(card, pair.second)) count += item.count;
+                        continue;
+                    }
+#endif
                     if (SameCard(card, other))
                         count += item.count;
                 }
@@ -919,7 +944,26 @@ namespace MistEra.Duels
             public int CopyLimit(Card card) => card.id == DeckCatalog.PlayerCardId ? 1 : card.deckLimits != null &&
                 card.deckLimits.TryGetValue(NormalizeBanlist(Banlist), out int limit) ? limit : 3;
 
-            public bool CanAdd(Card card) => Deckable(card) && Main + Extra + Side < int.MaxValue && TotalCopies(card) < CopyLimit(card);
+#if UNITY_5_3_OR_NEWER
+            int MergedSlots()
+            {
+                int count = 0;
+                foreach (var entry in slots.Values) if (MergeParents.IsMerge(entry.card.id)) count += entry.count;
+                foreach (var entry in sideSlots.Values) if (MergeParents.IsMerge(entry.card.id)) count += entry.count;
+                return count;
+            }
+#endif
+
+            public bool CanAdd(Card card)
+            {
+                if (!Deckable(card) || Main + Extra + Side >= int.MaxValue) return false;
+#if UNITY_5_3_OR_NEWER
+                if (MergeParents.TryGet(card, out var pair))
+                    return MergedSlots() < 3 && TotalCopies(pair.first) < CopyLimit(pair.first) &&
+                        TotalCopies(pair.second) < CopyLimit(pair.second);
+#endif
+                return TotalCopies(card) < CopyLimit(card);
+            }
 
             public bool AddSide(Card card)
             {

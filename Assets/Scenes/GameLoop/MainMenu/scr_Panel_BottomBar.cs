@@ -134,7 +134,7 @@ public class scr_Panel_BottomBar : scr_Menu
             this.parent = parent;
             this.targetVM = targetVM;
             this.text = text;
-            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_load_tooltip_cannotLoadduringUpdate");
+            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_bottomBar_tooltip_cannotUseDuringUpdate");
         }
 
         public override bool IsButtonValid()
@@ -199,12 +199,13 @@ public class scr_Panel_BottomBar : scr_Menu
         {
             this.parent = parent as scr_Panel_BottomBar;
             this.text = text;
-            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_load_tooltip_cannotLoadduringUpdate");
+            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_bottomBar_tooltip_cannotUseDuringUpdate");
         }
         int charaRefID;
 
         public override bool IsButtonValid()
         {
+            this.tooltip = "";
             if (LLMLocked(ref tooltip)) return false;
             if (scr_UpdateHandler.current.Lock)
             {
@@ -240,7 +241,7 @@ public class scr_Panel_BottomBar : scr_Menu
         public ButtonValidator_Movement(scr_Menu parent) : base(parent)
         {
             this.parent = parent as scr_Panel_BottomBar;
-            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_load_tooltip_cannotLoadduringUpdate");
+            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_bottomBar_tooltip_cannotUseDuringUpdate");
         }
 
         public override bool IsButtonValid()
@@ -287,13 +288,14 @@ public class scr_Panel_BottomBar : scr_Menu
         {
             this.parent = parent as scr_Panel_BottomBar;
             this.text = text;
-            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_quicksave_tooltip_cannotSaveduringUpdate");
+            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_bottomBar_tooltip_cannotUseDuringUpdate");
         }
 
         scr_SelectableText text;
 
         public override bool IsButtonValid()
         {
+            this.tooltip = "";
             if (LLMLocked(ref tooltip)) return false;
             if (scr_UpdateHandler.current.Lock)
             {
@@ -320,13 +322,14 @@ public class scr_Panel_BottomBar : scr_Menu
         {
             this.parent = parent as scr_Panel_BottomBar;
             this.text = text;
-            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_quicksave_tooltip_cannotSaveduringUpdate");
+            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_bottomBar_tooltip_cannotUseDuringUpdate");
         }
 
         scr_SelectableText text;
 
         public override bool IsButtonValid()
         {
+            this.tooltip = "";
             if (LLMLocked(ref tooltip)) return false;
             if (scr_UpdateHandler.current.Lock)
             {
@@ -339,7 +342,7 @@ public class scr_Panel_BottomBar : scr_Menu
             }
             else
             {
-                tooltip += "player is not manager of any faction.";
+                this.tooltip = "player is not manager of any faction.";
                 return false;
             }
         }
@@ -450,7 +453,7 @@ public class scr_Panel_BottomBar : scr_Menu
         {
             this.parent = parent as scr_Panel_BottomBar;
             this.text = text.GetComponent<scr_HoverableText>();
-            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_load_tooltip_cannotLoadduringUpdate");
+            errorTooltip1 = LocalizeDictionary.QueryThenParse("ui_bottomBar_tooltip_cannotUseDuringUpdate");
         }
 
         string errorTooltip1, errorTooltip2;

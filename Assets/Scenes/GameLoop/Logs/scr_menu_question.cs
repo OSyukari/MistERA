@@ -56,7 +56,11 @@ public class scr_menu_question : scr_Menu
         ValidateAll();
         scr_UpdateHandler.current.InvokeEventStatus(EventStatus.waiting, true);
 
-        if (defaultCancel != null && logs != null) logs.Observer_OnClick += OnClick;
+        if (defaultCancel != null && logs != null)
+        {
+            promptShownTime = Time.unscaledTime;
+            logs.Observer_OnClick += OnClick;
+        }
     }
 
     protected virtual void BuildOptions(EventInstance instance, Event.EventEntry.EventEntry_Question query)
@@ -127,10 +131,14 @@ public class scr_menu_question : scr_Menu
         if (this.defaultCancel != null && logs != null) logs.Observer_OnClick -= OnClick;
     }
 
+    private float promptShownTime = 0f;
+    private const float RightClickCancelGraceSeconds = 0.4f;
+
     protected void OnClick(PointerEventData pointer)
     {
         if (defaultCancel == null || logs == null) return;
         if (pointer.button != PointerEventData.InputButton.Right) return;
+        if (Time.unscaledTime - promptShownTime < RightClickCancelGraceSeconds) return;
         if (!defaultCancel.IsButtonValid()) return;
         Notify(defaultCancel.button.optionID);
     }
@@ -249,21 +257,32 @@ public class scr_menu_question : scr_Menu
             var tooltip2 = LocalizeDictionary.QueryThenParse(tooltip1, tooltip1);
             if (tooltip2 != tooltip1) this.tooltip += tooltip2;
 
+            string optionDetail = "";
             if (option.tooltip != "")
             {
-                if (instance.AppendStrings.ContainsKey(option.tooltip)) tooltip += (this.tooltip.Length > 0 ? "\n" : "") + String.Join("\n", instance.AppendStrings[option.tooltip]);
-                else tooltip += (this.tooltip.Length > 0 ? "\n" : "") + option.tooltip;
+                if (instance.AppendStrings.ContainsKey(option.tooltip)) optionDetail = String.Join("\n", instance.AppendStrings[option.tooltip]);
+                else optionDetail = option.tooltip;
             }
+
+            string disabledPrefix = "";
+            if (!string.IsNullOrEmpty(option.disabledReasonText)) disabledPrefix = option.disabledReasonText;
+            else if (!string.IsNullOrEmpty(option.disabledReasonKey)) disabledPrefix = LocalizeDictionary.QueryThenParse(option.disabledReasonKey);
+
+            if (!string.IsNullOrEmpty(disabledPrefix))
+            {
+                if (string.IsNullOrEmpty(optionDetail)) disabledPrefix = disabledPrefix.TrimEnd('：', ':');
+                this.tooltip += (this.tooltip.Length > 0 ? "\n" : "") + disabledPrefix;
+            }
+            if (!string.IsNullOrEmpty(optionDetail))
+                this.tooltip += (this.tooltip.Length > 0 ? "\n" : "") + optionDetail;
 
             // the packages this option runs: acceptance, DC and permission consequence, built now like a command button
             var apPreview = EventUtility.BuildAPPreviewTooltip(instance, option);
             if (apPreview.Length > 0) this.tooltip += (this.tooltip.Length > 0 ? "\n" : "") + apPreview;
 
             if (option.isDefaultCancel) this.tooltip += (this.tooltip.Length > 0 ? "\n":"") + LocalizeDictionary.QueryThenParse("event_isDefaultCancel_tooltip");
-            if (!string.IsNullOrEmpty(option.disabledReasonText)) this.tooltip += (this.tooltip.Length > 0 ? "\n" : "") + option.disabledReasonText;
-            else if (!string.IsNullOrEmpty(option.disabledReasonKey)) this.tooltip += (this.tooltip.Length > 0 ? "\n" : "") + LocalizeDictionary.QueryThenParse(option.disabledReasonKey);
             // authored reason for a fixed option whose conditions currently fail
-            else if (!string.IsNullOrEmpty(option.invalidTooltip) && !EventUtility.isValid(option, instance))
+            if (string.IsNullOrEmpty(disabledPrefix) && !string.IsNullOrEmpty(option.invalidTooltip) && !EventUtility.isValid(option, instance))
                 this.tooltip += (this.tooltip.Length > 0 ? "\n" : "") + LocalizeDictionary.QueryThenParse(option.invalidTooltip);
             this.tooltip = UtilityEX.ParseEventEntry(instance, this.tooltip);
         }

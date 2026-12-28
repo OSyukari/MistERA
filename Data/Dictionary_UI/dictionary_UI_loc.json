@@ -431,7 +431,7 @@
                 "menu_activity_invalid_refused": "$target$ has already refused this activity",
                 "menu_activity_invalid_ineligible": "$target$ does not meet the requirements for this activity",
                 "menu_activity_invalid_noFacility": "Venue lacks the required facility for this activity",
-                "menu_activity_invalid_noMedia": "No eligible media item available",
+                "menu_activity_invalid_noMedia": "No eligible media item in inventory (buy movie discs or games at downtown shops and store them in the faction inventory)",
                 "menu_activity_invalid_unpaidFee": "Unpaid activity fees at this venue",
 
                 "event_revealFaction": "[$faction_name$ is now accessible]",

@@ -1144,10 +1144,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Group_Begin",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Group_Begin_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Group_Begin_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Group_Begin_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1166,10 +1220,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Group_BathStart",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Group_BathStart_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Group_BathStart_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Group_BathStart_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1188,10 +1296,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Offer_Wash",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Offer_Wash_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Offer_Wash_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Offer_Wash_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1210,10 +1372,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Chat",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Chat_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Chat_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Chat_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1232,10 +1448,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Intimacy_Stage1",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage1_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage1_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage1_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1254,10 +1524,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Intimacy_Stage2",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage2_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage2_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage2_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1276,10 +1600,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Intimacy_Stage3",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage3_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage3_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage3_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1298,10 +1676,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Sex_After",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Sex_After_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Sex_After_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Sex_After_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1320,10 +1752,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Group_Bath",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Group_Bath_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Group_Bath_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Group_Bath_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1342,10 +1828,64 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Group_End",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫共浴",
+                            "responses": [
+                                "pb_Shower_Group_End_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢共浴",
+                            "responses": [
+                                "pb_Shower_Group_End_fear"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "displayType": "AlwaysDisplay",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒共浴",
+                            "responses": [
+                                "pb_Shower_Group_End_badwill"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -1666,9 +2206,50 @@
                 "pb_com_furniture_takeShower_JoinFailed_doer_2": "$self$摊了摊手，“地方不太够用，这回先算了吧。”",
                 "pb_com_furniture_takeShower_JoinFailed_fb_1": "“不好意思，这边这会儿加不进来了，下次再约。”$self$朝$target$说道。",
                 "pb_com_furniture_takeShower_JoinFailed_recv_1": "“不好意思$target$，现在不太适合再加人进来。”$self$沉声说道。",
-                "pb_com_furniture_takeShower_JoinFailed_recv_2": "$self$摇摇头示意抱歉，没让对方加入进来。"
+                "pb_com_furniture_takeShower_JoinFailed_recv_2": "$self$摇摇头示意抱歉，没让对方加入进来。",
+                "pb_Shower_Group_Begin_fear": "$self$紧绷着身子缩在花洒一侧，低着头不敢看$target$，声音发颤：\"……水、水温可以了……请不要离得太近……\"",
+                "pb_Shower_Group_Begin_badwill": "$self$皱着眉别过脸，刻意与$target$拉开距离，语气生硬：\"快点洗完出去吧，别磨蹭。\"",
+                "pb_Shower_Group_BathStart_fear": "$self$抱紧双臂慢慢滑进浴缸角落，水花轻响中肩膀仍在微微发抖：\"……只、只是泡一下就好吧……\"",
+                "pb_Shower_Group_BathStart_badwill": "$self$板着脸靠在浴缸另一端，垂下眼帘不看$target$：\"……你坐那边，别挤过来。\"",
+                "pb_Shower_Offer_Wash_fear": "$self$被触碰到的瞬间浑身一僵，紧咬着嘴唇小声颤道：\"……唔……我自己来就好……求你轻一点……\"",
+                "pb_Shower_Offer_Wash_badwill": "$self$皱紧眉头往后缩了半寸，语气充满戒备：\"不用你多事，我自己能洗。\"",
+                "pb_Shower_Chat_fear": "$self$听见$target$开口，肩头猛地一缩，低声应了几个模糊的音节：\"……嗯……是、是的……\"",
+                "pb_Shower_Chat_badwill": "$self$淡淡地瞥了$target$一眼，完全没有闲聊的兴致：\"……没什么好聊的，专心洗澡吧。\"",
+                "pb_Shower_Intimacy_Stage1_fear": "$self$感觉到$target$靠过来，呼吸瞬间急促起来，僵在原地不敢躲开：\"……别、别这样……求你了……\"",
+                "pb_Shower_Intimacy_Stage1_badwill": "$self$脸色一沉，伸手抵住$target$的动作：\"喂，别趁着洗澡动手动脚的。\"",
+                "pb_Shower_Intimacy_Stage2_fear": "$self$浑身轻颤着别过脸，眼角泛起一丝水光，声音细若游丝：\"……唔……不要再碰了……求你停下……\"",
+                "pb_Shower_Intimacy_Stage2_badwill": "$self$咬着牙偏开身子，语气满是厌烦与抗拒：\"够了吧？别得寸进尺。\"",
+                "pb_Shower_Intimacy_Stage3_fear": "$self$贴在湿滑的瓷砖墙上微微发抖，无力反抗地闭上双眼：\"……不要……至少别在这里……\"",
+                "pb_Shower_Intimacy_Stage3_badwill": "$self$死死盯着$target$，声音压得很低却满是怒意：\"……你真让人恶心，快放开。\"",
+                "pb_Shower_Sex_After_fear": "$self$顺着湿冷的墙面滑坐下来，双手抱紧膝盖低声啜泣着，连看都不敢看$target$一眼。",
+                "pb_Shower_Sex_After_badwill": "$self$一言不发地扯过毛巾裹紧身体，眼神冰冷得没有一丝温度：\"……满意了吗？快出去。\"",
+                "pb_Shower_Group_Bath_fear": "$self$把下巴埋进水面边缘，一动不动地盯着水波，只想等这段煎熬的时间尽快过去。",
+                "pb_Shower_Group_Bath_badwill": "$self$静静地靠在浴缸另一侧，眉头始终没有舒展开：\"……差不多该出去了吧。\"",
+                "pb_Shower_Group_End_fear": "$self$慌忙抓起毛巾裹住发抖的身子，低着头快步往门边退去：\"……洗、洗好了……我可以先出去了吗……\"",
+                "pb_Shower_Group_End_badwill": "$self$迅速擦干水珠套上衣物，连头也没回：\"终于结束了。别跟着我。\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_Shower_Group_Begin_fear": "$self$ tenses up and shrinks to the side of the spray, avoiding $target$'s eyes with a trembling voice. \"...T-the water is fine... please don't stand too close...\"",
+                "pb_Shower_Group_Begin_badwill": "$self$ frowns and turns away, keeping her distance from $target$ in a clipped tone. \"Let's just wash up and get out. Don't drag this out.\"",
+                "pb_Shower_Group_BathStart_fear": "$self$ hugs her arms tightly as she eases into the far corner of the tub, shoulders still trembling. \"...W-we're only soaking for a bit, right...\"",
+                "pb_Shower_Group_BathStart_badwill": "$self$ sits stiffly at the opposite end of the tub, eyes lowered away from $target$. \"...Stay on that side. Don't crowd me.\"",
+                "pb_Shower_Offer_Wash_fear": "$self$ goes rigid at the touch, biting her lip as her voice shakes. \"...Ngh... I can do it myself... please be gentle...\"",
+                "pb_Shower_Offer_Wash_badwill": "$self$ knits her brows and pulls back slightly, voice full of guard. \"I don't need your help. I can wash myself.\"",
+                "pb_Shower_Chat_fear": "$self$ flinches slightly at $target$'s voice, answering in a barely audible murmur. \"...Mhm... y-yes...\"",
+                "pb_Shower_Chat_badwill": "$self$ shoots $target$ a cold glance, clearly uninterested in making conversation. \"...There's nothing to talk about. Just finish washing.\"",
+                "pb_Shower_Intimacy_Stage1_fear": "$self$'s breathing catches as $target$ moves closer, frozen in place and afraid to pull away. \"...D-don't... please...\"",
+                "pb_Shower_Intimacy_Stage1_badwill": "$self$'s expression darkens as she pushes back against $target$. \"Hey—keep your hands to yourself.\"",
+                "pb_Shower_Intimacy_Stage2_fear": "$self$ shivers and turns her face away, eyes glistening as her voice drops to a whisper. \"...Ngh... please don't touch me anymore... stop...\"",
+                "pb_Shower_Intimacy_Stage2_badwill": "$self$ clenches her jaw and twists away, irritation and disgust sharp in her voice. \"That's enough. Don't push your luck.\"",
+                "pb_Shower_Intimacy_Stage3_fear": "$self$ presses trembling against the wet tile wall, squeezing her eyes shut without the strength to resist. \"...No... at least not here...\"",
+                "pb_Shower_Intimacy_Stage3_badwill": "$self$ glares at $target$, voice low and bitter. \"...You disgust me. Let go.\"",
+                "pb_Shower_Sex_After_fear": "$self$ slides down against the damp tile wall, hugging her knees in quiet, shaky sobs without daring to look at $target$.",
+                "pb_Shower_Sex_After_badwill": "$self$ grabs a towel in silence and wraps it tightly around herself, eyes ice-cold. \"...Satisfied? Get out.\"",
+                "pb_Shower_Group_Bath_fear": "$self$ sinks down to her chin at the edge of the tub, staring silently at the ripples and wishing it were over.",
+                "pb_Shower_Group_Bath_badwill": "$self$ leans silently on the far side of the tub, her brow never unknotting. \"...Isn't it about time we got out?\"",
+                "pb_Shower_Group_End_fear": "$self$ hurriedly snatches a towel around her trembling body, backing toward the door with eyes downcast. \"...I-I'm done... may I leave now...\"",
+                "pb_Shower_Group_End_badwill": "$self$ towels off quickly and pulls her clothes on without looking back. \"Finally over. Don't follow me.\""
+            }
         }
     }
 }

@@ -220,6 +220,9 @@ public:
 	static bool card_operation_sort(card* c1, card* c2);
 	static bool check_card_setcode(uint32_t code, uint32_t value);
 	bool is_extra_deck_monster() const { return !!(data.type & TYPES_EXTRA_DECK); }
+	// ERA monster tokens retain TYPE_TOKEN for card filters but move like real cards.
+	// Use printed data so temporary changes of type cannot change persistence.
+	bool is_vanishing_token() const { return (data.type & (TYPE_TOKEN | TYPE_ERA_TOKEN)) == TYPE_TOKEN; }
 
 	int32_t get_infos(uint8_t* buf, uint32_t query_flag, int32_t use_cache = TRUE);
 	uint32_t get_info_location() const;

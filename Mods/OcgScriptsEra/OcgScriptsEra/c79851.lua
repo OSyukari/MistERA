@@ -7,19 +7,18 @@ function s.initial_effect(c)
 		if Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP_DEFENSE)==0 then return end
 		for _,code in ipairs({EFFECT_CANNOT_BE_FUSION_MATERIAL,EFFECT_CANNOT_BE_SYNCHRO_MATERIAL,
 			EFFECT_CANNOT_BE_XYZ_MATERIAL,EFFECT_CANNOT_BE_LINK_MATERIAL,EFFECT_CANNOT_BE_RITUAL_MATERIAL}) do
-			local d=Effect.CreateEffect(c)
+			local d=Effect.CreateEffect(tc)
 			d:SetType(EFFECT_TYPE_SINGLE)
 			d:SetCode(code)
 			d:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
 			d:SetValue(1)
-			d:SetReset(RESET_EVENT+RESETS_STANDARD)
-			tc:RegisterEffect(d)
+			Era.RegisterTokenEffect(tc,d)
 		end
 		if not Duel.IsExistingMatchingCard(M.normal,tp,0,LOCATION_GRAVE,1,nil) or not Duel.SelectYesNo(tp,210) then return end
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SELECT)
 		local card=Duel.SelectMatchingCard(tp,M.normal,tp,0,LOCATION_GRAVE,1,1,nil):GetFirst()
 		if not card then return end
-		M.create(1-tp,LOCATION_DECK,2,card:GetOriginalCode())
+		M.create(1-tp,LOCATION_DECK,2,card:GetOriginalCode(),card)
 		Duel.Draw(1-tp,1,REASON_EFFECT)
 	end)
 	e:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_TOKEN)

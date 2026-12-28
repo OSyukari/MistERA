@@ -292,6 +292,28 @@ Debug.SetPlayerInfo(1,8000,0,0)
         Assert.IsTrue(events.Any(x => x.id == "duel:99760:torture_process" && x.recipient == 59761));
     }
 
+    [TestCase("MZONE")]
+    [TestCase("GRAVE")]
+    public void CaptureConvertsOpponentEraTokenBeforeReturningIt(string zone)
+    {
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(Mod, "Cards", "ERAOCG_nsfw", "EraDogmarra.json")));
+        var board = Run("EraGenderTable[179776]=1\n" + Add(99760, "SZONE") + Add(39762, "HAND")
+            + Add(179776, zone, 1), 99760);
+        Assert.AreEqual(39761u, board.Players[0].Hand.Single().Code);
+        Assert.IsNull(board.Players[1].MZone[0]);
+        Assert.IsTrue(events.Any(x => x.id == "duel:99760:torture_process" && x.recipient == 179776));
+    }
+
+    [Test]
+    public void ProcessBanishedEraToken()
+    {
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(Mod, "Cards", "ERAOCG_nsfw", "EraDogmarra.json")));
+        var board = Run("EraGenderTable[179776]=1\n" + Add(79760, "GRAVE") + Add(179776, "REMOVED", 1)
+            + Add(39762, "MZONE") + Add(39764, "DECK", 1), 79760, true);
+        Assert.AreEqual(39760u, board.Players[1].Removed.Single().Code);
+        Assert.IsTrue(events.Any(x => x.id == "duel:79760:torture_process" && x.recipient == 179776));
+    }
+
     [TestCase(59760u)]
     [TestCase(59761u)]
     public void AwakeXyzBattleDrainFramesTwoLinkedCellsAndSkipsUnlinked(uint code)

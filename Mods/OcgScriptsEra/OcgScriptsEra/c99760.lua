@@ -48,7 +48,7 @@ function s.summon(e,tp)
 	if #g>0 then Duel.SpecialSummon(g,0,tp,tp,true,false,POS_FACEUP) end
 end
 function s.victim(c,e)
-	return c:IsFaceup() and not c:IsType(TYPE_TOKEN) and Era.IsFemale(c)
+	return c:IsFaceup() and (not c:IsType(TYPE_TOKEN) or Era.IsEraMonsterToken(c)) and Era.IsFemale(c)
 		and not c:IsImmuneToEffect(e) and c:IsAbleToHand()
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)

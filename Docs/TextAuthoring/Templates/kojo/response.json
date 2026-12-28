@@ -40,6 +40,8 @@
     {
       "id": "attitude", "kind": "attitude", "label": "态度",
       "examples": [
+        { "label": "恐惧", "requirement": { "requireSelfAttitudeKey": "Fear" } },
+        { "label": "恶意", "requirement": { "requireSelfAttitudeKey": "Badwill" } },
         { "label": "爱", "requirement": { "requireSelfAttitudeGTE": "Love" } },
         { "label": "喜欢", "requirement": { "requireSelfAttitudeGTE": "Like" } }
       ]

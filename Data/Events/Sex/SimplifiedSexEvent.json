@@ -119,6 +119,7 @@
                 "includeCOMs": ["com_touch_hair", "com_touch_back"],
                 "commandRoute": "$alias$",
                 "template": {
+                  "hideIfInvalid": true,
                   "apPreviews": [{}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],
                   "apSuccessLabel": "shower_selected",
@@ -139,6 +140,7 @@
                 ],
                 "commandRoute": "$alias$",
                 "template": {
+                  "hideIfInvalid": true,
                   "apPreviews": [{"autoUndress": true}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],
                   "apSuccessLabel": "shower_selected",
@@ -157,6 +159,7 @@
                   }
                 ],
                 "template": {
+                  "hideIfInvalid": true,
                   "option": "question_commands_self",
                   "apPreviews": [{"autoUndress": true}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],

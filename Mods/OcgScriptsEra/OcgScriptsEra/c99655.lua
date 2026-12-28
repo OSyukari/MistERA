@@ -33,15 +33,15 @@ function c99655.activate(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 	local g=Duel.SelectMatchingCard(tp,c99655.tgfilter,tp,LOCATION_HAND+LOCATION_DECK+LOCATION_MZONE,0,1,1,nil)
 	local tc=g:GetFirst()
+	local origCode,origOwner,gender
+	if tc then origCode,origOwner,gender=Era.CopyIdentity(tc) end
 	if tc and Duel.SendtoGrave(tc,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_GRAVE) then
-		local origCode=Era.OriginCode(tc)
-		local origOwner=Era.OriginOwner(tc)
 		local defVal=math.max(0,tc:GetBaseDefense())
 		if Duel.GetLocationCount(tp,LOCATION_SZONE)>0 then
 			local hole=Duel.CreateToken(tp,199655)
 			if Duel.SSet(tp,hole)>0 then
 				res=1
-				Era.SetStoredCharacter(hole,c,origCode,origOwner)
+				Era.SetStoredCharacter(hole,c,origCode,origOwner,gender)
 				hole:RegisterFlagEffect(199655,0,EFFECT_FLAG_CANNOT_DISABLE,1,defVal)
 				local e1=Effect.CreateEffect(c)
 				e1:SetType(EFFECT_TYPE_SINGLE)

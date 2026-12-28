@@ -78,11 +78,13 @@ end
 function s.copy(e,tp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
 	local tc=Duel.SelectMatchingCard(tp,s.victim,tp,0,LOCATION_DECK+LOCATION_EXTRA,1,1,nil):GetFirst()
-	if not tc or Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)==0 or not tc:IsLocation(LOCATION_REMOVED) then return end
+	if not tc then return end
+	local origin,owner,gender=Era.CopyIdentity(tc)
+	if Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)==0 or not tc:IsLocation(LOCATION_REMOVED) then return end
 	Era.Trigger(e:GetHandler(),"seedbed_copy",tc,300,tc)
 	if not s.canSummon(tp) then return end
 	local token=Duel.CreateToken(1-tp,tokenId)
-	Era.SetStoredCharacter(token,token,Era.OriginCode(tc),Era.OriginOwner(tc))
+	Era.SetStoredCharacter(token,token,origin,owner,gender)
 	-- The changed name replaces the token's native set membership.
 	for _,code in ipairs({EFFECT_ADD_SETCODE,EFFECT_CANNOT_BE_FUSION_MATERIAL,EFFECT_CANNOT_BE_SYNCHRO_MATERIAL,
 			EFFECT_CANNOT_BE_XYZ_MATERIAL,EFFECT_CANNOT_BE_LINK_MATERIAL}) do
@@ -91,7 +93,7 @@ function s.copy(e,tp)
 		effect:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
 		effect:SetCode(code)
 		effect:SetValue(code==EFFECT_ADD_SETCODE and SET_SEEDBED or 1)
-		token:RegisterEffect(effect,true)
+		Era.RegisterTokenEffect(token,effect)
 	end
 	Duel.SpecialSummon(token,0,tp,1-tp,false,false,POS_FACEUP_DEFENSE)
 end

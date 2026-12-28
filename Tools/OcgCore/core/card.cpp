@@ -2318,7 +2318,7 @@ int32_t card::leave_field_redirect(uint32_t reason) {
 	effect_set es;
 	uint32_t redirect;
 	uint32_t redirects = 0;
-	if(data.type & TYPE_TOKEN)
+	if(is_vanishing_token())
 		return 0;
 	filter_effect(EFFECT_LEAVE_FIELD_REDIRECT, &es);
 	for(effect_set::size_type i = 0; i < es.size(); ++i) {
@@ -2350,7 +2350,7 @@ int32_t card::destination_redirect(uint8_t destination, uint32_t reason) {
 		return 0;
 	effect_set es;
 	uint32_t redirect;
-	if(data.type & TYPE_TOKEN)
+	if(is_vanishing_token())
 		return 0;
 	if(destination == LOCATION_HAND)
 		filter_effect(EFFECT_TO_HAND_REDIRECT, &es);
@@ -3239,7 +3239,7 @@ int32_t card::is_summonable_card() const {
 		return FALSE;
 	if (data.type & TYPES_EXTRA_DECK)
 		return FALSE;
-	return !(data.type & (TYPE_RITUAL | TYPE_SPSUMMON | TYPE_TOKEN));
+	return !(data.type & (TYPE_RITUAL | TYPE_SPSUMMON)) && !is_vanishing_token();
 }
 int32_t card::is_spsummonable_card() {
 	if(!(data.type & TYPE_MONSTER))
@@ -3597,7 +3597,7 @@ uint8_t card::get_spsummonable_position(effect* reason_effect, uint32_t sumtype,
 		bool poscheck = true;
 		if(!(positions[p] & sumpos))
 			continue;
-		if((data.type & (TYPE_TOKEN | TYPE_LINK)) && (positions[p] & POS_FACEDOWN))
+		if((is_vanishing_token() || (data.type & TYPE_LINK)) && (positions[p] & POS_FACEDOWN))
 			continue;
 		pduel->game_field->filter_player_effect(sumplayer, EFFECT_LIMIT_SPECIAL_SUMMON_POSITION, &eset);
 		for(effect_set::size_type i = 0; i < eset.size(); ++i) {
@@ -3768,7 +3768,7 @@ int32_t card::is_removeable(uint8_t playerid, uint8_t pos, uint32_t reason) {
 		return FALSE;
 	if(is_affected_by_effect(EFFECT_CANNOT_REMOVE))
 		return FALSE;
-	if((data.type & TYPE_TOKEN) && (pos & POS_FACEDOWN))
+	if(is_vanishing_token() && (pos & POS_FACEDOWN))
 		return FALSE;
 	return TRUE;
 }
@@ -3887,7 +3887,7 @@ int32_t card::is_capable_send_to_extra(uint8_t playerid) {
 int32_t card::is_capable_cost_to_grave(uint8_t playerid) {
 	uint32_t redirect = 0;
 	uint32_t dest = LOCATION_GRAVE;
-	if(data.type & TYPE_TOKEN)
+	if(is_vanishing_token())
 		return FALSE;
 	if((data.type & TYPE_PENDULUM) && (current.location & LOCATION_ONFIELD) && is_capable_send_to_extra(playerid))
 		return FALSE;
@@ -3916,7 +3916,7 @@ int32_t card::is_capable_cost_to_grave(uint8_t playerid) {
 int32_t card::is_capable_cost_to_hand(uint8_t playerid) {
 	uint32_t redirect = 0;
 	uint32_t dest = LOCATION_HAND;
-	if(data.type & (TYPE_TOKEN) || is_extra_deck_monster())
+	if(is_vanishing_token() || is_extra_deck_monster())
 		return FALSE;
 	if(current.location == LOCATION_HAND)
 		return FALSE;
@@ -3941,7 +3941,7 @@ int32_t card::is_capable_cost_to_hand(uint8_t playerid) {
 int32_t card::is_capable_cost_to_deck(uint8_t playerid) {
 	uint32_t redirect = 0;
 	uint32_t dest = LOCATION_DECK;
-	if(data.type & (TYPE_TOKEN) || is_extra_deck_monster())
+	if(is_vanishing_token() || is_extra_deck_monster())
 		return FALSE;
 	if(current.location == LOCATION_DECK)
 		return FALSE;
@@ -4046,7 +4046,7 @@ uint8_t card::get_cannot_change_position_by_effect_mask(effect* reason_effect, u
 	return mask;
 }
 int32_t card::is_capable_turn_set(uint8_t playerid) {
-	if((data.type & TYPE_TOKEN) || ((data.type & TYPE_LINK) && current.location != LOCATION_SZONE))
+	if(is_vanishing_token() || ((data.type & TYPE_LINK) && current.location != LOCATION_SZONE))
 		return FALSE;
 	if(is_position(POS_FACEDOWN))
 		return FALSE;
@@ -4106,7 +4106,7 @@ int32_t card::is_capable_be_effect_target(effect* reason_effect, uint8_t playeri
 	return TRUE;
 }
 int32_t card::is_capable_overlay(uint8_t playerid) {
-	if((data.type & TYPE_TOKEN) && current.location != LOCATION_OVERLAY)
+	if(is_vanishing_token() && current.location != LOCATION_OVERLAY)
 		return FALSE;
 	if(!(current.location & LOCATION_ONFIELD) && is_status(STATUS_FORBIDDEN))
 		return FALSE;
@@ -4174,7 +4174,7 @@ int32_t card::is_can_be_ritual_material(card* scard) {
 	return TRUE;
 }
 int32_t card::is_can_be_xyz_material(card* scard) {
-	if(data.type & TYPE_TOKEN)
+	if(is_vanishing_token())
 		return FALSE;
 	if(!(get_xyz_type() & TYPE_MONSTER))
 		return FALSE;

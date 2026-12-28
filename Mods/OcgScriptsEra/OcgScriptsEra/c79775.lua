@@ -15,7 +15,7 @@ function c79775.initial_effect(c)
 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
 	e2:SetCode(EVENT_PHASE+PHASE_END)
 	e2:SetRange(LOCATION_GRAVE)
-	e2:SetCountLimit(1,79775+100)
+	e2:SetCountLimit(1,79775+200000000)
 	e2:SetCondition(c79775.thcon)
 	e2:SetTarget(c79775.thtg)
 	e2:SetOperation(c79775.thop)
@@ -30,7 +30,7 @@ function c79775.ritfilter(c,e,tp,mg)
 	local lv=c:GetLevel()
 	if lv<=0 or lv%4~=0 then return false end
 	local need=lv//4
-	return mg:CheckSubGroup(c79775.mzcheck,need,need,tp)
+	return mg:Filter(Card.IsCanBeRitualMaterial,nil,c):CheckSubGroup(c79775.mzcheck,need,need,tp)
 end
 function c79775.mzcheck(g,tp)
 	return Duel.GetMZoneCount(tp,g)>0
@@ -50,6 +50,7 @@ function c79775.activate(e,tp,eg,ep,ev,re,r,rp)
 	local tc=tg:GetFirst()
 	if not tc then return end
 	local need=tc:GetLevel()//4
+	mg=mg:Filter(Card.IsCanBeRitualMaterial,nil,tc)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
 	local mat=mg:SelectSubGroup(tp,c79775.mzcheck,false,need,need,tp)
 	if not mat or #mat~=need then return end

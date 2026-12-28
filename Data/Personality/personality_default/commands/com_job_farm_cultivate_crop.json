@@ -265,6 +265,64 @@
                     "ID": "com_job_farm_cultivate_crop_Interrupt",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb",
+                                    "relationship_friend",
+                                    "relationship_bff"
+                                ],
+                                "requireEPSuccess": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.0 关系：亲密/友好 有他人登场（恐惧/恶意优先）",
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "_comment": "2.2.3 态度：恐惧 有他人登场",
+                                    "responses": [
+                                        "com_job_farm_cultivate_crop_Interrupt_1",
+                                        "com_job_farm_cultivate_crop_Interrupt_2",
+                                        "com_job_farm_cultivate_crop_Interrupt_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Badwill"
+                                    },
+                                    "_comment": "2.2.2 态度：恶意 有他人登场",
+                                    "extraSelfPortraitTags": [
+                                        "disgusted",
+                                        "disappointed"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "com_job_farm_cultivate_crop_Interrupt_4",
+                                        "com_job_farm_cultivate_crop_Interrupt_5",
+                                        "com_job_farm_cultivate_crop_Interrupt_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_job_farm_cultivate_crop_Interrupt_7",
+                                "com_job_farm_cultivate_crop_Interrupt_8",
+                                "com_job_farm_cultivate_crop_Interrupt_9"
+                            ]
+                        },
+                        {
                             "extraSelfPortraitTags": [
                                 "fear",
                                 "trembling"

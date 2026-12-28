@@ -78,7 +78,6 @@ function s.matop(e,tp,eg,ep,ev,re,r,rp)
 	else
 		local dg=Duel.GetMatchingGroup(s.tgfilter,tp,0,LOCATION_DECK,nil)
 		if #dg>0 then
-			Duel.ConfirmCards(tp,Duel.GetFieldGroup(tp,0,LOCATION_DECK))
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 			local sg=dg:Select(tp,1,1,nil)
 			local tc=sg:GetFirst()

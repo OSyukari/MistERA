@@ -171,7 +171,8 @@ public partial class EvaluationPackage
 
             // Preview the same individual grants the action would receive, without storing them.
             if (query.Error.Length == 0 && (Package?.PreviewPermissionGrants == PermissionGrantSource.Event
-                || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request && PermissionService.AcceptsRequest(self, holder, query))
+                || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request
+                    && (PermissionService.AcceptsRequest(self, holder, query) || PermissionService.AcceptsCoercedRequest(self, holder, query)))
                 || IsPendingAutoGrant(definition, self, holder)))
             {
                 definition.EvaluateActPermission(this, result, self, holder, query, true);
@@ -331,22 +332,34 @@ public partial class EvaluationPackage
         bool accepted = response >= Memory_Response.Accept || forceAccept >= Memory_Response.Accept;
         if (accepted)
         {
+            List<(int granter, int holder)> loggedWarmPairs = null;
             for (int i = 0; i < pendingWarmGrants.Count; i++)
             {
                 var missing = pendingWarmGrants[i];
                 var grantType = PermissionService.ResolveGrantType(missing.Query, PermissionGrantSource.Request);
                 if (!PermissionService.TryGrant(missing.Granter, missing.Holder, missing.Definition.ID, PermissionGrantSource.Request,
                     out var changed) || !changed) continue;
-                LogPermissionKojo(missing.Granter, missing.Holder, "Permission_WarmAtmosphere_Grant", grantType);
+                var pair = (missing.Granter.RefID, missing.Holder.RefID);
+                loggedWarmPairs ??= new List<(int, int)>(2);
+                if (!loggedWarmPairs.Contains(pair))
+                {
+                    loggedWarmPairs.Add(pair);
+                    LogPermissionKojo(missing.Granter, missing.Holder, "Permission_WarmAtmosphere_Grant", grantType);
+                }
                 if (!LogPermissionKojo(missing.Granter, missing.Holder, PermissionGrantedKojoID(missing.Definition.ID), grantType)
                     && Package.ResolveInEvent)
                     EventUtility.LogPermissionGrant(Package.SourceEvent, missing, grantType, permissionKojoTarget);
             }
+            List<(int granter, int holder)> loggedCoercedPairs = null;
             for (int i = 0; i < pendingCoercedGrants.Count; i++)
             {
                 var missing = pendingCoercedGrants[i];
                 if (!PermissionService.TryGrantCoerced(missing.Granter, missing.Holder, missing.Definition.ID, out var coercedChanged)
                     || !coercedChanged) continue;
+                var pair = (missing.Granter.RefID, missing.Holder.RefID);
+                loggedCoercedPairs ??= new List<(int, int)>(2);
+                if (loggedCoercedPairs.Contains(pair)) continue;
+                loggedCoercedPairs.Add(pair);
                 LogPermissionKojo(missing.Granter, missing.Holder, "Permission_Coerced_Grant", PermissionGrantType.Temporary);
                 missing.Granter.Relationships?.IncreaseRelationshipWith(missing.Holder.RefID, RelationshipScoreType.Badwill, 8f, null, silent: false);
                 if (missing.Granter.Memory != null)

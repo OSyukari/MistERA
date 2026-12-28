@@ -224,6 +224,9 @@ SET_PERFORMAPAL=0x9f --娱乐伙伴 (official OCG setcode)
 SET_NEKROZ=0xb4 --影灵衣 (official OCG setcode)
 SET_VOID=0xc5 --炼狱 (official OCG setcode)
 SET_PERFORMAGE=0xc6 --娱乐法师 (official OCG setcode)
+SET_ARMED_DRAGON=0x111 --武装龙 (official OCG setcode)
+SET_LIGHTSWORN=0x38 --光道 (official OCG setcode)
+SET_SUBTERROR=0xed --地中族 (official OCG setcode)
 SET_AROMA=0xc9 --芳香 (official OCG setcode)
 SET_PREDICTIONPRINCESS=0xcc --占术姬 (official OCG setcode)
 SET_CIPHER=0xe5 --光波 (official OCG setcode)
@@ -1172,12 +1175,13 @@ end
 -- Restore the represented actor after the old card effects have been cleared.
 function mia.convert(tc,code)
 	local original,owner=Era.OriginCode(tc),Era.OriginOwner(tc)
+	local copiedGender=tc:GetFlagEffectLabel(ERA_FLAG_COPIED_GENDER)
 	if not tc:ReconstructMIA(code) then return false end
-	Era.SetOrigin(tc,original,owner)
+	Era.SetOrigin(tc,original,owner,nil,copiedGender)
 	return true
 end
 function mia.convertible(tc)
-	return tc:IsFaceup() and not tc:IsType(TYPE_TOKEN) and not tc:IsCode(39760)
+	return tc:IsFaceup() and (not tc:IsType(TYPE_TOKEN) or Era.IsEraMonsterToken(tc)) and not tc:IsCode(39760)
 		and Era.IsFemale(tc)
 end
 function mia.process(c,id)
@@ -1473,24 +1477,24 @@ do
 				or not Duel.SelectYesNo(tp,aux.Stringid(179680,0)) then return end
 			local token=Duel.CreateToken(tp,179680)
 			if Duel.SpecialSummon(token,0,tp,tp,false,false,POS_FACEUP)==0 then return end
-			local def=Effect.CreateEffect(e:GetHandler())
+			local def=Effect.CreateEffect(token)
 			def:SetType(EFFECT_TYPE_SINGLE)
 			def:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
 			def:SetRange(LOCATION_MZONE)
 			def:SetCode(EFFECT_UPDATE_DEFENSE)
 			def:SetValue(function(e) return 300*S.player(1-e:GetHandlerPlayer()) end)
-			def:SetReset(RESET_EVENT+RESETS_STANDARD)
-			token:RegisterEffect(def)
-			local rep=Effect.CreateEffect(e:GetHandler())
+			Era.RegisterTokenEffect(token,def)
+			local rep=Effect.CreateEffect(token)
 			rep:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+			rep:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+			rep:SetRange(LOCATION_MZONE)
 			rep:SetCode(EFFECT_DESTROY_REPLACE)
 			rep:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
 				if chk==0 then return S.player(1-tp)>0 and token:IsReason(REASON_BATTLE+REASON_EFFECT) and not token:IsReason(REASON_REPLACE) end
 				return Duel.SelectYesNo(tp,aux.Stringid(179680,1))
 			end)
 			rep:SetOperation(function(_,tp) S.change(1-tp,-1) end)
-			rep:SetReset(RESET_EVENT+RESETS_STANDARD)
-			token:RegisterEffect(rep)
+			Era.RegisterTokenEffect(token,rep)
 		end
 	end
 	function S.extraSummon(e,tp)
@@ -1548,7 +1552,11 @@ do
 				if not tc:IsCanAddCounter(HAPPY,1) then return end
 				Era.Trigger(c,"sugar_drug",tc,tc:GetCounter(HAPPY)+1)
 				if not tc:AddCounter(HAPPY,1) then return end
-			else S.change(1-tp,1) end
+			else
+				-- No card target identifies the opposing duelist. Queue the cue before the gain.
+				Era.Trigger(c,"sugar_drug",nil,S.player(1-tp)+1,nil,tp)
+				S.change(1-tp,1)
+			end
 			Duel.Recover(1-tp,100*S.total(1-tp),REASON_EFFECT)
 			if Duel.SelectYesNo(tp,aux.Stringid(c:GetOriginalCode(),2)) then
 				if tc then monster(e,tp,tc) else player(e,tp,S.player(1-tp)) end
@@ -2366,10 +2374,24 @@ ERA_GENDER_FUTANARI=3
 
 --A gender change: single effect, value = ERA_GENDER_*; the newest one applies.
 EFFECT_ERA_GENDER=0xe0e0
+TYPE_ERA_TOKEN=0x20000000 -- Retains token identity and persists between zones.
+function Era.IsEraMonsterToken(c)
+	return (c:GetOriginalType() & TYPE_ERA_TOKEN)~=0
+end
+
+-- Normal tokens receive their printed effects from the summoner. They must
+-- survive zone changes but be removed when another form replaces the card.
+function Era.RegisterTokenEffect(token,e)
+	local initializing=token:IsStatus(STATUS_INITIALIZING)
+	token:SetStatus(STATUS_INITIALIZING,true)
+	token:RegisterEffect(e,true)
+	token:SetStatus(STATUS_INITIALIZING,initializing)
+end
 --The card a token or transformed monster stands for (its linked character): flag labels.
 ERA_FLAG_ORIGIN_CODE=0xe0e1
 ERA_FLAG_ART_HOST=0xe0f3 -- optional per-instance illustration group (QUERY_ERA_ART)
 ERA_FLAG_ORIGIN_OWNER=0xe0e2
+ERA_FLAG_COPIED_GENDER=0xe101
 ERA_FLAG_ORIGIN_CODE_2=0xe0f5
 ERA_FLAG_ORIGIN_OWNER_2=0xe0f6
 --Flag set on a monster when a specific material summon event fired (eraOCG2 MZ_言発).
@@ -2408,16 +2430,20 @@ function Era.OriginCodes(c)
 	if c2>0 and c2~=list[1] then list[2]=c2 end
 	return list
 end
-function Era.SetOrigin(c,code,owner,reset)
+function Era.SetOrigin(c,code,owner,reset,copiedGender)
 	local r=reset or 0
 	-- Replacing the stored identity also ends a prior Soul Exchange and clears any secondary slot.
 	c:ResetFlagEffect(ERA_FLAG_SOUL_SWAPPED)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER)
+	c:ResetFlagEffect(ERA_FLAG_COPIED_GENDER)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)
 	c:RegisterFlagEffect(ERA_FLAG_ORIGIN_CODE,r,EFFECT_FLAG_CANNOT_DISABLE,1,code)
 	c:RegisterFlagEffect(ERA_FLAG_ORIGIN_OWNER,r,EFFECT_FLAG_CANNOT_DISABLE,1,owner)
+	if copiedGender~=nil then
+		c:RegisterFlagEffect(ERA_FLAG_COPIED_GENDER,r,EFFECT_FLAG_CANNOT_DISABLE,1,copiedGender)
+	end
 end
 function Era.SetSecondaryOrigin(c,code,owner,reset)
 	local r=reset or 0
@@ -2434,8 +2460,8 @@ end
 
 ---Stores a character (code, owner) inside card c (e.g. Princess Goblin / Diabell Riders).
 ---Persists across zones (field, GY, Banished, Extra Deck) until overwritten by another call.
-function Era.SetStoredCharacter(c,source,code,owner)
-	Era.SetOrigin(c,code,owner)
+function Era.SetStoredCharacter(c,source,code,owner,copiedGender)
+	Era.SetOrigin(c,code,owner,nil,copiedGender)
 	c:ResetEffect(EFFECT_CHANGE_CODE,RESET_CODE)
 	local e=Effect.CreateEffect(source or c)
 	e:SetType(EFFECT_TYPE_SINGLE)
@@ -2669,7 +2695,11 @@ end
 
 ---Gender: linked character's gender at duel start (EraGenderTable, generated by the host), then card effects.
 function Era.BaseGender(c)
-	local g=EraGenderTable and EraGenderTable[Era.OriginCode(c)]
+	local copied=c:GetFlagEffectLabel(ERA_FLAG_COPIED_GENDER)
+	if copied~=nil then return copied end
+	local code=Era.OriginCode(c)
+	local g=EraOpponentGenderTable and Era.OriginOwner(c)~=EraMasterPlayer and EraOpponentGenderTable[code]
+	if not g then g=EraGenderTable and EraGenderTable[code] end
 	if g then return g end
 	if c:IsOriginalSetCard(SET_SLAVE) then return ERA_GENDER_FEMALE end
 	return ERA_GENDER_NONE
@@ -2686,6 +2716,17 @@ end
 function Era.IsFemale(c)
 	local g=Era.Gender(c)
 	return g==ERA_GENDER_FEMALE or g==ERA_GENDER_FUTANARI
+end
+
+-- Capture before moving the source. The snapshot becomes this copy's base
+-- gender, so later modifiers affect each physical instance independently.
+function Era.CopyIdentity(c)
+	return Era.OriginCode(c),Era.OriginOwner(c),Era.Gender(c)
+end
+function Era.CreateCardCopy(tp,code,origin,owner,gender)
+	local copy=Duel.CreateToken(tp,code)
+	if copy then Era.SetOrigin(copy,origin,owner,nil,gender) end
+	return copy
 end
 
 -- Card userdata is registered once per physical card. Field IDs, codes and owners
@@ -2833,7 +2874,10 @@ end
 
 local function recordCard(record,role,c,serial,code)
 	local printed=c:GetOriginalCode()
-	record(role,code or Era.OriginCode(c),serial,cardState(c),printed)
+	-- Keep five fields and the existing low 24 bits. A zero owner field denotes older records.
+	local owner=Era.OriginOwner(c)
+	local ownership=(owner==0 or owner==1) and ((owner+1)<<24) or 0
+	record(role,code or Era.OriginCode(c),serial,cardState(c)|ownership,printed)
 	-- Provider records immediately follow their recipient in both directions.
 	if c:GetEquipCount()>0 then
 		for ec in aux.Next(c:GetEquipGroup()) do
@@ -3043,11 +3087,9 @@ function Era.StealOwnership(tp,tc)
 	if not tc then return nil end
 	if tc:GetOwner()==tp then return tc end
 	local code=tc:GetOriginalCode()
-	local origCode=Era.OriginCode(tc)
-	local origOwner=Era.OriginOwner(tc)
+	local origCode,origOwner,gender=Era.CopyIdentity(tc)
 	if Duel.Remove(tc,POS_FACEDOWN,REASON_RULE)==0 then return nil end
-	local copy=Duel.CreateToken(tp,code)
-	Era.SetOrigin(copy,origCode,origOwner)
+	local copy=Era.CreateCardCopy(tp,code,origCode,origOwner,gender)
 	Era.NotifyObtainCard(tp,tc)
 	return copy
 end
@@ -3243,11 +3285,12 @@ do
 	M.standard={79840,79841,79842,79843,79844,79845,79846,79847,79848}
 	M.service={79853,79854,79855,79857}
 	M.cube={79843,79844,79845,79846,79847,79853,79854,79855,79857}
-	function M.create(p,loc,n,pool)
+	function M.create(p,loc,n,pool,source)
 		local g=Group.CreateGroup()
 		for i=1,n do
 			local code=type(pool)=="number" and pool or pool[Duel.GetRandomNumber(1,#pool)]
-			g:AddCard(Duel.CreateToken(p,code))
+			if source then g:AddCard(Era.CreateCardCopy(p,code,Era.CopyIdentity(source)))
+			else g:AddCard(Duel.CreateToken(p,code)) end
 		end
 		if #g==0 then return g end
 		if loc==LOCATION_HAND then Duel.SendtoHand(g,p,REASON_EFFECT)
@@ -3599,14 +3642,14 @@ function Era.SlaveTokenCode(tc)
 end
 function Era.TransformToSlave(tp,tc,reason_effect)
 	if not tc:IsLocation(LOCATION_MZONE) then return nil end
-	local code,owner=Era.OriginCode(tc),Era.OriginOwner(tc)
+	local code,owner,gender=Era.CopyIdentity(tc)
 	local zone=1<<tc:GetSequence()
 	if tc:GetControler()~=tp then zone=0x1f end
 	local token=Duel.CreateToken(tp,Era.SlaveTokenCode(tc))
 	if Duel.Remove(tc,POS_FACEDOWN,REASON_RULE)==0 then return nil end
 	if Duel.SpecialSummonStep(token,0,tp,tp,true,false,POS_FACEUP_DEFENSE,zone) then
 		Duel.SpecialSummonComplete()
-		Era.SetStoredCharacter(token,token,code,owner)
+		Era.SetStoredCharacter(token,token,code,owner,gender)
 		return token
 	end
 	Duel.SpecialSummonComplete()
@@ -5807,7 +5850,7 @@ local function form(c,id)
 	e:SetCondition(function() return (id==179559 or live()) and Era.IsAroused(c) and c:GetFlagEffect(99554)==0 and Duel.GetAttackTarget()~=nil end)
 end
 local function rewrite(p,src,id,all)
-	local code,owner=Era.OriginCode(src),Era.OriginOwner(src)
+	local code,owner,gender=Era.CopyIdentity(src)
 	local list={}
 	if all then
 		for t in aux.Next(Duel.GetMatchingGroup(Card.IsCode,p,D+H+M+S+G+(id==179559 and X or 0),0,nil,src:GetCode())) do
@@ -5818,7 +5861,10 @@ local function rewrite(p,src,id,all)
 	list[#list+1]=src
 	for _,t in ipairs(list) do
 		t:RegisterHolstein(id,p,src)
-		Era.SetStoredCharacter(t,t,code,owner)
+		-- The original keeps its own temporary modifiers and their normal expiry.
+		local snapshot=gender
+		if t==src then snapshot=t:GetFlagEffectLabel(ERA_FLAG_COPIED_GENDER) end
+		Era.SetStoredCharacter(t,t,code,owner,snapshot)
 		single(t,EFFECT_ADD_SETCODE,SET_HOLSTEIN,0)
 		setSize(t,({1,-1,2,2})[id-179555])
 		form(t,id)
@@ -5859,7 +5905,7 @@ function Era.Holstein(c,id)
 		end)
 	elseif id<80000 then
 		local zones=D+H+M+(id==79559 and X or 0)
-		local function ok(t) return female(t) and not cow(t) and not t:IsType(TYPE_TOKEN) end
+		local function ok(t) return female(t) and not cow(t) and (not t:IsType(TYPE_TOKEN) or Era.IsEraMonsterToken(t)) end
 		eff(c,T,nil,free,1,function(e,p) return has(p,zones,0,ok) end,function(e,p)
 			local src=pick(p,zones,0,ok)
 			if not src then return end

@@ -1156,11 +1156,22 @@ public static partial class RecreationUtility
             var f = c?.FactionManager;
             if (f == null) return 3;
 
-            foreach (var b in FindBookingConflicts(f, previewBooking))
-                if (!IsMovableVisit(b, nowAbs)) return c == player ? 1 : 2;
+            var conflicts = FindBookingConflicts(f, previewBooking);
+            foreach (var b in conflicts)
+                if (!IsMovableVisit(b, nowAbs) || IsProtectedBooking(b, nowAbs)) return c == player ? 1 : 2;
 
             if (c != player)
             {
+                foreach (var hosted in ConflictingHostedClaims(f, previewBooking))
+                    if (IsProtectedBooking(PreviewBooking(hosted), nowAbs)) return 2;
+
+                if (previewBooking.source != RecreationBookingSource.Event)
+                {
+                    bool mainTypeAllowed = f.WithoutRecreationBookings(conflicts, () =>
+                        DailyMainTypeAllows(f, previewBooking.day, activity, previewBooking.Session, previewBooking, previewBooking));
+                    if (!mainTypeAllowed) return 3;
+                }
+
                 var key = (c.RefID, previewBooking.day);
                 if (!npcDayContexts.TryGetValue(key, out var ctx))
                 {

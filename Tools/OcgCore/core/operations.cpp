@@ -4096,7 +4096,7 @@ int32_t field::send_to(uint16_t step, group * targets, effect * reason_effect, u
 		if(check_cb)
 			param->predirect = pcard->is_affected_by_effect(EFFECT_TO_GRAVE_REDIRECT_CB);
 		pcard->enable_field_effect(false);
-		if((pcard->data.type & TYPE_TOKEN) || !pcard->sendto_param.location) {
+		if(pcard->is_vanishing_token() || !pcard->sendto_param.location) {
 			pduel->write_buffer8(MSG_MOVE);
 			pduel->write_buffer32(pcard->data.code);
 			if(pcard->overlay_target) {
@@ -4279,7 +4279,7 @@ int32_t field::send_to(uint16_t step, group * targets, effect * reason_effect, u
 			}
 		}
 		for(auto& pcard : param->targets->container) {
-			if(pcard->current.location && !(pcard->data.type & TYPE_TOKEN))
+			if(pcard->current.location && !pcard->is_vanishing_token())
 				pcard->enable_field_effect(true);
 			uint8_t nloc = pcard->current.location;
 			if(nloc == LOCATION_HAND)
@@ -4288,7 +4288,7 @@ int32_t field::send_to(uint16_t step, group * targets, effect * reason_effect, u
 				pcard->reset(RESET_TODECK, RESET_EVENT);
 			if(nloc == LOCATION_GRAVE)
 				pcard->reset(RESET_TOGRAVE, RESET_EVENT);
-			if(nloc == LOCATION_REMOVED || ((pcard->data.type & TYPE_TOKEN) && pcard->sendto_param.location == LOCATION_REMOVED)) {
+			if(nloc == LOCATION_REMOVED || (pcard->is_vanishing_token() && pcard->sendto_param.location == LOCATION_REMOVED)) {
 				if(pcard->current.reason & REASON_TEMPORARY)
 					pcard->reset(RESET_TEMP_REMOVE, RESET_EVENT);
 				else

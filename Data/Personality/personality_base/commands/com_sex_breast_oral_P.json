@@ -635,12 +635,49 @@
                                                 "pb_com_sex_breast_oral_P_79",
                                                 "pb_com_sex_breast_oral_P_80"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_breast_oral_P_7",
+                                                "pb_com_sex_breast_oral_P_53",
+                                                "pb_com_sex_breast_oral_P_54"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "pb_com_sex_breast_oral_P_9",
+                                                "pb_com_sex_breast_oral_P_95",
+                                                "pb_com_sex_breast_oral_P_96"
+                                            ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_9",
-                                        "pb_com_sex_breast_oral_P_95",
-                                        "pb_com_sex_breast_oral_P_96"
+                                        "pb_com_sex_breast_oral_P_7",
+                                        "pb_com_sex_breast_oral_P_53",
+                                        "pb_com_sex_breast_oral_P_54"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

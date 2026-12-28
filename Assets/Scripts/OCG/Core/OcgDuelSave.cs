@@ -52,6 +52,8 @@ namespace MistEra.Duels.Ocg
         public uint[][] topCards;           // optional cards stacked on top of each seat's shuffled deck
         public bool dark;
         public Dictionary<int, int> genders;    // card code -> gender at duel start (OcgDuelHost.Genders)
+        public Dictionary<int, int> opponentGenders;
+        public Dictionary<int, string> characterBaseIds;
         public int[] duelistCodes;              // duelist card/avatar code per seat (0 = dummy)
         public OcgLibrary.CardRow[] duelistRows;
         public bool[] duelistHasPenis;

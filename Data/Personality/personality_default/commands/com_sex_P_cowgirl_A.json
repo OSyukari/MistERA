@@ -759,9 +759,9 @@
                                     },
                                     "_comment": "受方 判定成功",
                                     "responses": [
-                                        "com_sex_P_cowgirl_A_ReceiverSucc_1",
-                                        "com_sex_P_cowgirl_A_ReceiverSucc_2",
-                                        "com_sex_P_cowgirl_A_ReceiverSucc_3"
+                                        "com_sex_P_cowgirl_A_89",
+                                        "com_sex_P_cowgirl_A_90",
+                                        "com_sex_P_cowgirl_A_91"
                                     ],
                                     "variants": [
                                         {
@@ -776,7 +776,44 @@
                                                 "com_sex_P_cowgirl_A_RestrainedSucc_2",
                                                 "com_sex_P_cowgirl_A_RestrainedSucc_3"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfForced": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "disgusted",
+                                                "teary"
+                                            ],
+                                            "_comment": "受方｜被强迫（判定成功）",
+                                            "responses": [
+                                                "com_sex_P_cowgirl_A_89",
+                                                "com_sex_P_cowgirl_A_90",
+                                                "com_sex_P_cowgirl_A_91"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Neutral"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "blush",
+                                                "shy",
+                                                "aroused"
+                                            ],
+                                            "_comment": "受方｜正面/中立（判定成功）",
+                                            "responses": [
+                                                "com_sex_P_cowgirl_A_ReceiverSucc_1",
+                                                "com_sex_P_cowgirl_A_ReceiverSucc_2",
+                                                "com_sex_P_cowgirl_A_ReceiverSucc_3"
+                                            ]
                                         }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "disgusted",
+                                        "teary"
                                     ]
                                 },
                                 {

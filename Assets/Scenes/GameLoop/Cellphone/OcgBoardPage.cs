@@ -304,7 +304,9 @@ public abstract partial class scr_Menu_DuelCanvas
         string secondModule, string opponentName, uint[] openingHand, int openingSize,
         string firstDeckJson = null, string secondDeckJson = null)
     {
-        var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
+        var linkedGenders = duelRoster?.SnapshotGenderStrings(0);
+        var opponentGenders = duelRoster?.OwnerScoped == true
+            ? OcgDuelHost.GenderTable(allCodes, duelRoster.SnapshotGenderStrings(1)) : null;
         var linkedBaseIds = duelRoster != null ? duelRoster.SnapshotCharacterBaseIds() : null;
         var genders = OcgDuelHost.GenderTable(allCodes, linkedGenders);
         ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis, out var mcStats);
@@ -322,7 +324,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 genders: genders, dark: dark, duelistCodes: duelistCodes,
                 startHands: openingHand != null ? new[] { openingSize, 5 } : null,
                 topCards: openingHand != null ? new[] { openingHand, null } : null,
-                duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats, characterBaseIds: linkedBaseIds)
+                duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats, characterBaseIds: linkedBaseIds,
+                opponentGenders: opponentGenders)
             {
                 ResponseMode = OcgResponseMode.Auto,
                 Practice = practice, Transient = openingHand != null, OpponentRefId = opponentId,
@@ -673,8 +676,14 @@ public abstract partial class scr_Menu_DuelCanvas
         if (info == null) return false;
         var meta = ocgSlotMeta[slot];
         hints = ocgHost.GetCardHints(meta.seat, meta.location, meta.sequence);
+        if (ocgHost.TryCopiedGender(meta.seat, meta.location, meta.sequence, out int copiedGender))
+        {
+            liveGender = OcgEraCards.GenderName(copiedGender);
+            return true;
+        }
         int genderId = boardSnapshot[slot].actorId > 0 ? boardSnapshot[slot].actorId : (int)info.Code;
-        if (ocgHost.Genders != null && ocgHost.Genders.TryGetValue(genderId, out int g))
+        var genderTable = boardSnapshot[slot].ownerSeat == 1 ? ocgHost.OpponentGenders ?? ocgHost.Genders : ocgHost.Genders;
+        if (genderTable != null && genderTable.TryGetValue(genderId, out int g))
             liveGender = OcgEraCards.GenderName(g);
         if (string.IsNullOrEmpty(liveGender))
             liveGender = boardSnapshot[slot].card.eraGender;
@@ -697,8 +706,8 @@ public abstract partial class scr_Menu_DuelCanvas
         if (id == OcgDuelHost.DuelistAvatarSeat1) return duelRoster?.ResolveDuelist(1);
         if (duelRoster != null)
         {
-            var actor = duelRoster.Resolve(id);
-            if (actor != null) return actor;
+            var actor = duelRoster.Resolve(id, ownerSeat: item.ownerSeat ?? item.seat);
+            if (actor != null || duelRoster.OwnerScoped) return actor;
         }
         return CardActor(OcgCard((uint)id) ?? item.card);
     }
@@ -743,7 +752,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
         void Add(int seat, CardZone zone, int column, OcgCardInfo c, byte location, int sequence, int order)
         {
-            var item = new BoardCard { zone = zone, seat = seat, column = column, attachedTo = -1, equippedTo = -1, order = order };
+            var item = new BoardCard { zone = zone, seat = seat, column = column, attachedTo = -1, equippedTo = -1,
+                order = order, ownerSeat = zone == CardZone.Deck ? seat : host.CoreToSeat(c.Owner) };
             bool field = zone == CardZone.Monster || zone == CardZone.BackRow;
             bool own = seat == OcgViewer;
             item.set = (field || zone == CardZone.Banished) && !c.FaceUp;
@@ -759,6 +769,13 @@ public abstract partial class scr_Menu_DuelCanvas
                 _ => c.FaceUp || own,
             };
             if (known) Reveal(ref item, c, zone == CardZone.Monster && c.FaceUp);
+            var owners = c.Overlay.Count > 0 || (known && c.ArtOrigin != 0)
+                ? host.RepresentedOwners(seat, location, sequence, c.Overlay.Count) : null;
+            if (owners != null)
+            {
+                if (owners[0] >= 0) item.ownerSeat = owners[0];
+                if (owners[1] >= 0) item.secondaryOwnerSeat = owners[1];
+            }
             int slot = list.Count;
             ocgSlots[key] = slot;
             list.Add(item);
@@ -768,6 +785,7 @@ public abstract partial class scr_Menu_DuelCanvas
             for (int k = 0; k < c.Overlay.Count; k++)
             {
                 var material = new BoardCard { zone = CardZone.Attached, seat = seat, attachedTo = slot, equippedTo = -1, order = k };
+                if (owners != null && owners.Length > k + 2 && owners[k + 2] >= 0) material.ownerSeat = owners[k + 2];
                 var mc = OcgCard(c.Overlay[k]);
                 if (mc != null) { material.card = mc; material.name = DuelNames.Card(mc); material.actorId = mc.id; }
                 ocgSlots[OcgKey(seat, location, sequence, k)] = list.Count;
@@ -888,6 +906,84 @@ public abstract partial class scr_Menu_DuelCanvas
         return string.IsNullOrWhiteSpace(text) || text.Contains("%ls") || text.Contains("%d") ? null : text;
     }
 
+    // A menu keeps its original slot order even if the Lua script suppresses
+    // unavailable actions. The core always expects the dense index in Values.
+    private static string OcgMenuText(uint code, List<uint> values, out string[] labels, out int[] ordinals)
+    {
+        labels = null;
+        ordinals = null;
+        if (code == 0 || values.Count == 0) return null;
+        int first = 15;
+        foreach (uint value in values) first = System.Math.Min(first, (int)(value & 15));
+        for (int slot = first; slot >= 0; --slot)
+        {
+            string key = "duel_Board_menu_" + code + "_" + slot;
+            if (!LocalizeDictionary.HasKey(key)) continue;
+            // Question|slot=action|slot=action ... in printed order.
+            var parts = LocalizeDictionary.QueryThenParse(key).Split('|');
+            var names = new string[values.Count];
+            var numbers = new int[values.Count];
+            for (int j = 1; j < parts.Length; ++j)
+            {
+                int separator = parts[j].IndexOf('=');
+                if (separator <= 0 || separator == parts[j].Length - 1 ||
+                    !uint.TryParse(parts[j].Substring(0, separator), out uint index)) continue;
+                int i = values.IndexOf(code * 16 + index);
+                if (i < 0) continue;
+                names[i] = parts[j].Substring(separator + 1);
+                numbers[i] = j;
+            }
+            if (System.Array.IndexOf(names, null) >= 0) continue;
+            labels = names;
+            ordinals = numbers;
+            return parts[0];
+        }
+        return null;
+    }
+
+    // The core can also ask for a summon procedure without a Lua SelectOption.
+    // Only interpret an anonymous alternative alongside its standard procedure.
+    private static string OcgSummonMenu(List<uint> values, out string[] labels)
+    {
+        labels = null;
+        if (values.Count < 2) return null;
+        bool extra = false;
+        var actions = new string[values.Count];
+        for (int i = 0; i < values.Count; ++i)
+        {
+            uint value = values[i];
+            string key;
+            if (value is 1 or 1164 or 1165 or 1166)
+                key = "option_procedure_" + value;
+            else if (value == 0 && values.Count == 2 && values.Contains(1166))
+                key = "option_procedure_facedown";
+            else if (value == 0 && values.Count == 2 && (values.Contains(1164) || values.Contains(1165)))
+                key = "option_procedure_tribute";
+            else
+            {
+                string suffix = (value >> 4) + "_" + (value & 15);
+                key = "option_proc_" + suffix;
+                if (!LocalizeDictionary.HasKey("duel_Board_" + key))
+                {
+                    key = "option_extra_" + suffix;
+                    if (!LocalizeDictionary.HasKey("duel_Board_" + key)) return null;
+                    extra = true;
+                }
+            }
+            actions[i] = CoreLabel(key);
+        }
+        labels = actions;
+        return CoreLabel(extra ? "option_extra_summon" : "option_procedure");
+    }
+
+    private static uint OcgMenuOwner(OcgPrompt p)
+    {
+        uint code = p.Values.Count > 0 ? p.Values[0] >> 4 : 0;
+        foreach (uint value in p.Values)
+            if (value < 10000 || value >> 4 != code) return 0;
+        return code;
+    }
+
     // SELECT_OPTION carries string IDs, not a card reference. A target callback can
     // ask before its chain link exists, while an older link is still on the board.
     private string OcgOptionQuestion(OcgDuelHost host, OcgPrompt p,
@@ -899,12 +995,12 @@ public abstract partial class scr_Menu_DuelCanvas
         slot = -1;
         var pending = OcgPendingEffect(host.Log);
         var chain = host.Board.Chain;
-        uint code = p.Values.Count > 0 ? p.Values[0] >> 4 : 0;
-        foreach (uint value in p.Values)
-            if (value < 10000 || value >> 4 != code) { code = 0; break; }
+        uint code = OcgMenuOwner(p);
 
         int operationLine = 0;
         string effectName = null;
+        bool destination = p.Values.Count == 2 && p.Values.Contains(1190) && p.Values.Contains(1152);
+        string question = destination ? CoreLabel("option_destination") : null;
         if (pending.Kind == OcgMsg.ChainSolving && pending.Link > 0 && pending.Link <= chain.Count &&
             chain[pending.Link - 1].Code == pending.Code &&
             (code == 0 || code == OcgLibrary.BaseId((int)pending.Code)))
@@ -912,6 +1008,16 @@ public abstract partial class scr_Menu_DuelCanvas
             source = OcgCard(pending.Code);
             slot = OcgHandlerSlot(host, chain[pending.Link - 1]);
             context = string.Format(CoreLabel("resolving"), "P" + (pending.Seat + 1), OcgCardName(pending.Code));
+            // These two effects ask the same question, but only Lacrima targets.
+            // Do not infer an effect number from the script's string index.
+            if (destination && (pending.Code == 39775 || pending.Code == 46640168))
+            {
+                context = string.Format(CoreLabel("resolving_first"), "P" + (pending.Seat + 1), OcgCardName(pending.Code));
+                bool grave = pending.Code == 39775;
+                uint subject = grave ? host.OptionGraveCode : OcgSingleChainTarget(host.Log, pending);
+                if (subject != 0)
+                    question = string.Format(CoreLabel(grave ? "option_grave" : "option_target"), OcgCardName(subject));
+            }
             if (OcgInspection.Chain(host, pending.Link - 1, out var effect, OcgViewer))
             {
                 (effectName, tip) = DescribeEffect(effect);
@@ -919,16 +1025,71 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         else if (code != 0 && (source = OcgCard(code)) != null)
-            context = OcgCardName(code);
+            context = DuelNames.Card(source);
+
+        return OcgOptionChoices(p, pending, choices, ref tip, question, effectName, operationLine);
+    }
+
+    private static string OcgOptionChoices(OcgPrompt p, OcgLogEntry pending,
+        List<(string label, OcgReply reply, string tip)> choices, ref string tip,
+        string question, string effectName, int operationLine)
+    {
+        uint code = OcgMenuOwner(p);
+        bool systemChoices = p.Values.Exists(value => value < 10000);
+        // These menus select a source pile before a single shared SendtoGrave.
+        // Dogmatikamatrix omits empty piles, so the first reply can mean either side.
+        uint ownExtra = code switch
+        {
+            35569555 => code * 16 + 3,
+            14220547 or 60921537 => code * 16 + 1,
+            _ => 0
+        };
+        if (ownExtra != 0 && p.Values.TrueForAll(v => v == ownExtra || v == ownExtra + 1))
+        {
+            for (int i = 0; i < p.Values.Count; ++i)
+            {
+                string pile = CoreLabel(p.Values[i] == ownExtra ? "option_own_extra" : "option_opponent_extra");
+                string number = string.Format(CoreLabel("option_n"), i + 1);
+                choices.Add((string.Format(CoreLabel("option_action"), number, pile), p.Choose(i), null));
+            }
+            return CoreLabel("option_extra_to_grave");
+        }
 
         var analysis = OcgScriptAnalysis.Analyze(OcgLibrary.CardScript(code));
-        var numbers = analysis.OptionNumbers(code, p.Values, operationLine);
+        string menu = OcgMenuText(code, p.Values, out var names, out var numbers);
+        if (menu == null) menu = OcgSummonMenu(p.Values, out names);
+        numbers ??= analysis.OptionNumbers(code, p.Values, operationLine);
+        question ??= names != null && p.Values.Count == 1
+            ? string.Format(CoreLabel("option_only"), names[0]) : menu;
+        bool mindController = p.Values.Contains(79849u * 16) && p.Values.Count > 1;
+        bool pendulum = p.Values.Contains(1163) || p.Values.Contains(58083496u * 16 + 2) ||
+            p.Values.Contains(93481594u * 16 + 5);
+        bool response = pending.Kind == OcgMsg.ChainSolving && pending.Code is 27170599 or 86937530 &&
+            p.Values.Count > 0 && p.Values.TrueForAll(v => v == 1213 || v == 1214);
+        if (mindController) question = CoreLabel("option_commands");
+        else if (pendulum) question = CoreLabel("option_pendulum");
+        else if (response)
+            question = p.Values.Count == 1
+                ? string.Format(CoreLabel("option_only"), CoreLabel("option_response_" + pending.Code + "_" + p.Values[0]))
+                : CoreLabel("option_response_" + pending.Code);
+        else if (p.Values.Count > 0 && p.Values.TrueForAll(v => v is 1057 or 1056 or 1063 or 1073 or 1074))
+            question = CoreLabel("option_monster_type");
+        else if (p.Values.Exists(v => v is 1190 or 1191 or 1192 or 1152 or 1153))
+            question ??= CoreLabel("option_card_action");
         OcgScriptAnalysis.Summary owner = null;
         var alternatives = new List<string>();
         for (int i = 0; i < p.Values.Count; i++)
         {
             uint value = p.Values[i];
-            string label = OcgChoiceText(value) ?? string.Format(CoreLabel("option_n"), numbers?[i] ?? i + 1);
+            string text;
+            if (mindController)
+                text = value == 79849u * 16 ? CoreLabel("option_random_commands")
+                    : DuelNames.Card((int)(value >> 4), null) ?? OcgCardName(value >> 4);
+            else if (response)
+                text = CoreLabel("option_response_" + pending.Code + "_" + value);
+            else text = names?[i] ?? OcgChoiceText(value);
+            string number = string.Format(CoreLabel("option_n"), numbers?[i] ?? i + 1);
+            string label = text == null ? number : string.Format(CoreLabel("option_action"), number, text);
             var match = analysis.FindOption(code, value, out var operations, operationLine);
             if (i == 0) owner = match;
             else if (owner != match) owner = null;
@@ -936,11 +1097,29 @@ public abstract partial class scr_Menu_DuelCanvas
             if (operations != null && operations.Length > 0)
             {
                 string actions = EffectTokens(operations);
+                if (text == null)
+                {
+                    // Include enough of a shared opening sequence to distinguish the branches.
+                    int limit = 1;
+                    foreach (uint other in p.Values)
+                    {
+                        if (other == value) continue;
+                        analysis.FindOption(code, other, out var sibling, operationLine);
+                        if (sibling == null) continue;
+                        int shared = 0;
+                        while (shared < operations.Length && shared < sibling.Length &&
+                               operations[shared] == sibling[shared]) ++shared;
+                        limit = System.Math.Max(limit, shared + 1);
+                    }
+                    label = string.Format(CoreLabel("option_action"), number, EffectTokens(operations, limit));
+                }
                 alternatives.Add(actions);
                 branch = label + "\n" + StatusText("possible", actions) + "\n" + StatusText("generated");
             }
             choices.Add((label, p.Choose(i), branch));
         }
+        if (question != null) return question;
+        if (systemChoices) return CoreLabel("choose_option");
         if (owner != null && alternatives.Count == p.Values.Count)
         {
             string options = string.Join(CoreLabel("option_or"), alternatives);
@@ -951,6 +1130,22 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         return string.IsNullOrEmpty(effectName) ? CoreLabel("choose_option") :
             effectName + " · " + CoreLabel("choose_option");
+    }
+
+    private static uint OcgSingleChainTarget(List<OcgLogEntry> log, OcgLogEntry pending)
+    {
+        if (pending.Group <= 0) return 0;
+        uint code = 0;
+        for (int i = pending.Group - 1; i < log.Count; ++i)
+        {
+            var entry = log[i];
+            if (entry.Group != pending.Group || entry.Link != pending.Link) continue;
+            if (entry.Kind == OcgMsg.ChainSolving) break;
+            if (entry.Kind != OcgMsg.BecomeTarget) continue;
+            if (code != 0 || entry.Code == 0) return 0;
+            code = entry.Code;
+        }
+        return code;
     }
 
     private void BindOcgChoices(initScript_DuelDecisionPanel decision,
@@ -1137,6 +1332,43 @@ public abstract partial class scr_Menu_DuelCanvas
         slot = OcgSlot(host, new OcgCardRef { Code = top.Code, Controller = top.Controller, Location = top.Location, Sequence = top.Sequence });
     }
 
+    private static void AddChainCommands(OcgPrompt prompt, System.Func<int, OcgEffectInfo> inspect,
+        System.Action<int, OcgReply> add)
+    {
+        // Keep the first original reply index, even when other effects are interleaved.
+        // Most prompts have no repeated source, so only inspect plausible duplicates.
+        var options = prompt.Activatable;
+        for (int i = 0; i < options.Count; i++)
+        {
+            var option = options[i];
+            var card = option.Card;
+            if (option.Forced && option.DescKind == 0 && card.Code != 0)
+            {
+                bool duplicate = false;
+                OcgEffectInfo effect = default;
+                for (int j = 0; j < i; j++)
+                {
+                    var prior = options[j];
+                    var source = prior.Card;
+                    if (!prior.Forced || prior.DescKind != option.DescKind || prior.Description != option.Description ||
+                        source.Code != card.Code || source.Controller != card.Controller || source.Location != card.Location ||
+                        source.Sequence != card.Sequence || source.Position != card.Position) continue;
+                    if (effect.Id == 0)
+                    {
+                        effect = inspect(i);
+                        if (effect.Id == 0 || effect.Source != card.Code || effect.Description != option.Description ||
+                            !OcgScriptAnalysis.Analyze(OcgLibrary.CardScript(effect.Script)).CanCombineTriggers(effect)) break;
+                    }
+                    if (inspect(j).Id != effect.Id) continue;
+                    duplicate = true;
+                    break;
+                }
+                if (duplicate) continue;
+            }
+            add(i, prompt.Chain(i));
+        }
+    }
+
     private string OcgResponseTitle(OcgDuelHost host, int stage, out string context, out string tip,
         out int slot, out Card card)
     {
@@ -1144,6 +1376,7 @@ public abstract partial class scr_Menu_DuelCanvas
         slot = -1;
         card = null;
         var chain = host.Board.Chain;
+        bool mandatory = host.Prompt.Activatable.Exists(a => a.Forced);
         if (chain.Count > 0)
         {
             var top = chain[chain.Count - 1];
@@ -1151,7 +1384,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (card != null) slot = OcgHandlerSlot(host, top);
             if (chain.Count > 1) tip = OcgChainTip(host, false);
             context = OcgChainLinkLine(host, chain.Count - 1);
-            return CoreLabel("ask_chain");
+            return CoreLabel(mandatory ? "mandatory_chain" : "ask_chain");
         }
         var last = host.Log.Count == 0 ? default : host.Log[host.Log.Count - 1];
         uint timing = host.Prompt.HintTiming | host.Prompt.OpponentHintTiming;
@@ -1162,7 +1395,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (card != null && ocgSlots.TryGetValue(OcgKey(to.Controller, to.Location, to.Sequence), out int exact))
                 slot = exact;
             context = OcgLogLine(last);
-            return CoreLabel("ask_response");
+            return CoreLabel(mandatory ? "mandatory_chain" : "ask_response");
         }
         string window = OcgTimingKey(timing, host.DamageStepHint);
         if (window == "attack" && host.AttackReplay && host.AttackLogIndex >= 0) window = "replay";
@@ -1184,7 +1417,7 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         context = "P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) + " · " + detail;
-        return CoreLabel("ask_timing");
+        return CoreLabel(mandatory ? "mandatory_chain" : "ask_timing");
     }
 
     private static string OcgAttackTiming(string window, string attacker, OcgCardRef target)
@@ -1343,6 +1576,41 @@ public abstract partial class scr_Menu_DuelCanvas
         }
     }
 
+
+    private void Decorate(GameObject tile, string frame, string icon, bool playable, bool eligible,
+        int number, bool dim, string iconLabel = null, int side = 0, bool defending = false,
+        int? stat = null, CardZone zone = CardZone.None, bool thumbnail = false, bool activates = false)
+    {
+        var entry = boardTiles[tile];
+        bool opponent = side == 1;
+        entry.ShowStat(stat, defending, opponent);
+        if (zone != CardZone.None && (frame == "Monster" || frame == "Spell")) entry.SetZoneOwner(frame, opponent);
+        foreach (string child in tileDecorations) entry.Visible(child, child == frame || child == icon);
+        entry.highlight.SetCommandOutline(entry.view, zone, playable && !eligible && number == 0, activates);
+        foreach (string marker in tileOutlines)
+        {
+            bool show = !thumbnail && (marker == "Target" ? eligible && number == 0 : marker == "Chosen" && number > 0);
+            entry.Visible(marker, show && !opponent);
+            entry.Visible("Opponent" + marker, show && opponent);
+        }
+        entry.Visible("Badge", number > 0);
+        entry.Visible("Dim", dim);
+        if (entry.number != number && number > 0)
+            entry.parts["Badge"].transform.Find("Number").GetComponent<scr_HoverableText>().SetText(number.ToString());
+        entry.number = number;
+        if (iconLabel != null)
+        {
+            bool newlyVisible = !entry.parts["Caption"].activeSelf;
+            entry.Visible("Caption", true);
+            if (newlyVisible || entry.iconLabel != iconLabel)
+                entry.parts["Caption"].GetComponent<scr_HoverableText>().SetText(iconLabel);
+            entry.Visible("Full", false);
+        }
+        entry.iconLabel = iconLabel;
+        entry.Visible("CaptionBar", entry.parts["Caption"].activeSelf);
+        entry.OrientCard(zone, side, defending);
+    }
+
     private void DrawOcgBoard(bool popupOnly)
     {
         var host = ocgHost;
@@ -1438,8 +1706,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     break;
                 case OcgPromptKind.SelectChain:
                     responding = true;
-                    for (int i = 0; i < p.Activatable.Count; i++)
-                        Activation(i, p.Chain(i));
+                    AddChainCommands(p, i => OcgInspection.Prompt(host, i, out var entry, OcgViewer) ? entry : default, Activation);
                     break;
                 case OcgPromptKind.SelectCard:
                 case OcgPromptKind.SelectTribute:
@@ -1684,41 +1951,6 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             else DrawBoard();
         }
-
-        void Decorate(GameObject tile, string frame, string icon, bool playable, bool eligible,
-            int number, bool dim, string iconLabel = null, int side = 0, bool defending = false,
-            int? stat = null, CardZone zone = CardZone.None, bool thumbnail = false, bool activates = false)
-        {
-            var entry = boardTiles[tile];
-            bool opponent = side == 1;
-            entry.ShowStat(stat, defending, opponent);
-            if (zone != CardZone.None && (frame == "Monster" || frame == "Spell")) entry.SetZoneOwner(frame, opponent);
-            foreach (string child in tileDecorations) entry.Visible(child, child == frame || child == icon);
-            entry.highlight.SetCommandOutline(entry.view, zone, playable && !eligible && number == 0, activates);
-            foreach (string marker in tileOutlines)
-            {
-                bool show = !thumbnail && (marker == "Target" ? eligible && number == 0 : marker == "Chosen" && number > 0);
-                entry.Visible(marker, show && !opponent);
-                entry.Visible("Opponent" + marker, show && opponent);
-            }
-            entry.Visible("Badge", number > 0);
-            entry.Visible("Dim", dim);
-            if (entry.number != number && number > 0)
-                entry.parts["Badge"].transform.Find("Number").GetComponent<scr_HoverableText>().SetText(number.ToString());
-            entry.number = number;
-            if (iconLabel != null)
-            {
-                bool newlyVisible = !entry.parts["Caption"].activeSelf;
-                entry.Visible("Caption", true);
-                if (newlyVisible || entry.iconLabel != iconLabel)
-                    entry.parts["Caption"].GetComponent<scr_HoverableText>().SetText(iconLabel);
-                entry.Visible("Full", false);
-            }
-            entry.iconLabel = iconLabel;
-            entry.Visible("CaptionBar", entry.parts["Caption"].activeSelf);
-            entry.OrientCard(zone, side, defending);
-        }
-
         var board = BoardCanvas;
         void CardTile(Transform row, int slot, string frame = null, OcgPlace? destination = null, int handIndex = -1)
         {
@@ -1990,8 +2222,6 @@ public abstract partial class scr_Menu_DuelCanvas
         pickerPopup.ShowFolder(folder || overPile, !folderFolded);
         // Each window owns its card list.
         var sectionHost = body ? decision.choicesContent : pickerPopup.choicesContent;
-        bool forced = false;
-        if (responding) foreach (var a in p.Activatable) forced |= a.Forced;
         decisionCancel = null;
         if (hasDecision)
         {
@@ -2000,7 +2230,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (decisionWindow == BoardWindow.Responses)
             {
                 title = OcgResponseTitle(host, stage, out questionContext, out questionTip, out questionSlot, out questionSource);
-                if (!forced)
+                if (!p.Activatable.Exists(a => a.Forced))
                 {
                     BindButton(row, decision.passButton, BoardLabel("Pass"), () => SendOcgReply(p.Pass()), Caption("pass hint"));
                     decisionCancel = () => SendOcgReply(p.Pass());

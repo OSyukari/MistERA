@@ -177,6 +177,7 @@ public abstract partial class scr_Menu_DuelCanvas
         if (result == null || !string.IsNullOrEmpty(result.Error)) return new List<Hint>();
 
         var cardMap = new Dictionary<int, Card>();
+        foreach (var c in deck.DeckCards) cardMap[c.id] = c;
         foreach (var c in DuelCatalog.Current.AllCards)
             if (!cardMap.ContainsKey(c.id)) cardMap[c.id] = c;
 
@@ -462,7 +463,8 @@ public abstract partial class scr_Menu_DuelCanvas
         var plan = hint.lab.opponentTurn;
         var cards = DuelCatalog.Current.AllCards;
         Card ProjectedCard(int? id) => id == DuelState.CalculatorTargetId ? AnyOpeningCard :
-            id == null || id == 0 ? null : cards.FirstOrDefault(c => c.id == id);
+            id == null || id == 0 ? null : MergeParents.IsMerge(id.Value)
+                ? DuelCatalog.Current.Definition(id.Value) : cards.FirstOrDefault(c => c.id == id);
         void Line(string title, Card source = null) =>
             OperationLine(result, result.steps, title, source, null);
 

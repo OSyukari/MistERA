@@ -139,7 +139,7 @@ function c39907.negcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
 	local g=Duel.SelectMatchingCard(tp,c39907.rmfem,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,1,nil)
 	local rc=g:GetFirst()
-	e:SetLabel(Era.OriginCode(rc),Era.OriginOwner(rc))
+	e:SetLabel(Era.CopyIdentity(rc))
 	Duel.Remove(rc,POS_FACEUP,REASON_COST)
 end
 function c39907.negtg(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -154,7 +154,7 @@ function c39907.negtg(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c39907.negop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	local rcode,rowner=e:GetLabel()
+	local rcode,rowner,gender=e:GetLabel()
 	if Duel.NegateActivation(ev) then
 		if re:GetHandler():IsRelateToEffect(re) then
 			Duel.Remove(eg,POS_FACEUP,REASON_EFFECT)
@@ -163,7 +163,7 @@ function c39907.negop(e,tp,eg,ep,ev,re,r,rp)
 			local tk=Duel.CreateToken(tp,139907)
 			if tk and Duel.SpecialSummon(tk,0,tp,tp,false,false,POS_FACEUP)>0 then
 				if rcode and rcode>0 then
-					Era.SetStoredCharacter(tk,c,rcode,rowner)
+					Era.SetStoredCharacter(tk,c,rcode,rowner,gender)
 				end
 				Era.Trigger(c,"guard",tk,0,c)
 			end

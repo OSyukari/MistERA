@@ -236,6 +236,58 @@
                     "ID": "com_job_farm_maintain_Interrupt",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb",
+                                    "relationship_friend",
+                                    "relationship_bff"
+                                ],
+                                "requireEPSuccess": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.0 关系：亲密/友好 有他人登场（恐惧/恶意优先）",
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "_comment": "2.2.3 态度：恐惧 有他人登场",
+                                    "responses": [
+                                        "pb_com_job_farm_maintain_Interrupt_1"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Badwill"
+                                    },
+                                    "_comment": "2.2.2 态度：恶意 有他人登场",
+                                    "extraSelfPortraitTags": [
+                                        "disgusted",
+                                        "disappointed"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_job_farm_maintain_Interrupt_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_job_farm_maintain_Interrupt_3"
+                            ]
+                        },
+                        {
                             "extraSelfPortraitTags": [
                                 "fear",
                                 "trembling"
@@ -320,7 +372,7 @@
                                 {
                                     "requireSelfOnly": true,
                                     "requirement": {
-                                        "requireEPSuccessGTE": "Success"
+                                        "requireSelfAttitudeGTE": "Neutral"
                                     },
                                     "responses": [
                                         "pb_com_job_farm_maintain_5"
@@ -333,39 +385,34 @@
                         },
                         {
                             "requirement": {
-                                "requireEPSuccessGTE": "Success"
+                                "requireSelfAttitudeGTE": "Like"
                             },
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "requireSelfAttitudeGTE": "Like"
-                                    },
-                                    "extraSelfPortraitTags": [
-                                        "happy",
-                                        "excited",
-                                        "surprised",
-                                        "intrigued",
-                                        "relaxed"
-                                    ],
-                                    "_comment": "2.5.3 成功（正面反馈）行动结束结果",
-                                    "responses": [
-                                        "pb_com_job_farm_maintain_7"
-                                    ]
-                                },
-                                {
-                                    "requirement": {
-                                        "requireSelfAttitudeGTE": "Neutral"
-                                    },
-                                    "extraSelfPortraitTags": [
-                                        "relaxed"
-                                    ],
-                                    "_comment": "2.5.3b 成功（中立反馈）行动结束结果",
-                                    "responses": [
-                                        "pb_com_job_farm_maintain_10"
-                                    ]
-                                }
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised",
+                                "intrigued",
+                                "relaxed"
                             ],
-                            "_comment": "2.5.4 成功（负面反馈）行动结束结果",
+                            "_comment": "2.5.3 接受（正面反馈）行动结束结果",
+                            "responses": [
+                                "pb_com_job_farm_maintain_7"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeGTE": "Neutral"
+                            },
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
+                            "_comment": "2.5.3b 接受（中立反馈）行动结束结果",
+                            "responses": [
+                                "pb_com_job_farm_maintain_10"
+                            ]
+                        },
+                        {
+                            "_comment": "2.5.4 接受（负面反馈）行动结束结果",
                             "extraSelfPortraitTags": [
                                 "frustrated",
                                 "pouting",
@@ -379,43 +426,10 @@
                             ],
                             "responses": [
                                 "pb_com_job_farm_maintain_6"
-                            ]
-                        },
-                        {
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "requireSelfAttitudeGTE": "Like"
-                                    },
-                                    "extraSelfPortraitTags": [
-                                        "happy",
-                                        "excited",
-                                        "surprised",
-                                        "intrigued",
-                                        "relaxed"
-                                    ],
-                                    "_comment": "2.5.1 失败但正面反馈",
-                                    "responses": [
-                                        "pb_com_job_farm_maintain_9"
-                                    ]
-                                }
-                            ],
-                            "_comment": "2.5.2 失败且负面反馈",
-                            "extraSelfPortraitTags": [
-                                "frustrated",
-                                "pouting",
-                                "complaining",
-                                "glare",
-                                "teary",
-                                "doubt",
-                                "bored",
-                                "annoyed",
-                                "disappointed"
-                            ],
-                            "responses": [
-                                "pb_com_job_farm_maintain_8"
                             ],
                             "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "allowRecording": true
                             }
                         }
