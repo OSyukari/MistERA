@@ -146,7 +146,7 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush0","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act0"]}]},
 
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
-            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"doer"}],"apSilent":true,"apSuccessLabel":"line1_pick","apFailureLabel":"line1_pick"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"owner"}],"apSilent":true,"apSuccessLabel":"line1_pick","apFailureLabel":"line1_pick"},
             {"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"autoUndress":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line1_pick","apFailureLabel":"line1_pick"},
             {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1_pick"]}]}
           ]},

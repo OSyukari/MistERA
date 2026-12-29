@@ -986,6 +986,7 @@ public class Event : I_SerializationCallbackReceiver
         public class Executor
         {   // handle a single result
             [JsonIgnore] internal bool stopAtFirstClimax;
+            [JsonIgnore] internal bool allowLimitWithoutClimax;
             [JsonIgnore] internal float birthVolume;
             [JsonIgnore] internal string birthObjectName;
             [JsonIgnore] internal List<string> injectedDoerTags;

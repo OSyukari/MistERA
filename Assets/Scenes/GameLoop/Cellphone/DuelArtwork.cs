@@ -1156,7 +1156,7 @@ namespace MistEra.Duels
             return Sprite.Create(texture, new Rect(0, 0, width, height), Vector2.one * .5f);
         }
 
-        // The image files a card can show on a face: its OCG prints and ERA variants. For the boot thumbnail pass
+        // The image files a card can show on a face: its OCG prints and ERA variants. For the import thumbnail pass
         // (CardArtCache.BuildCoroutine). Character stills are not included; their thumbnails are built on first draw.
         public void AddArtFiles(CardsDB.CardInfo card, HashSet<string> files)
         {

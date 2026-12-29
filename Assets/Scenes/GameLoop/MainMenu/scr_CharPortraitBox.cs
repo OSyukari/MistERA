@@ -177,28 +177,75 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     internal void QueueEquipmentRefresh(PortraitManager changedPortrait)
     {
-        if (portrait != changedPortrait || !isActiveAndEnabled
-            || campaignManager.CurrentViewMode != ViewMode.View_Room) return;
+        if (portrait != changedPortrait) return;
+        if (campaignManager.CurrentViewMode != ViewMode.View_Room)
+        {
+            LogEquipmentRefresh("skipped outside room", changedPortrait);
+            return;
+        }
 
         equipmentRefreshPortrait = changedPortrait;
+        if (!isActiveAndEnabled)
+        {
+            LogEquipmentRefresh("deferred while hidden", changedPortrait);
+            return;
+        }
         if (equipmentRefresh == null) equipmentRefresh = StartCoroutine(RefreshEquipmentAfterChanges());
+    }
+
+    void LogEquipmentRefresh(string reason, PortraitManager source)
+    {
+        if (scr_System_CentralControl.current?.LogPrefs.DLog_Portraits == true)
+            Debug.Log($"Portrait equipment refresh {reason} actor={source.Owner?.RefID} view={campaignManager.CurrentViewMode} displayed=[{currentPortrait}]");
     }
 
     IEnumerator RefreshEquipmentAfterChanges()
     {
         // Outfit changes can update several equipment slots before the final outfit is ready.
         yield return null;
+        equipmentRefresh = null;
+        ApplyEquipmentRefresh();
+    }
+
+    bool ApplyEquipmentRefresh()
+    {
         var changedPortrait = equipmentRefreshPortrait;
         equipmentRefreshPortrait = null;
-        equipmentRefresh = null;
-        if (portrait == changedPortrait && campaignManager.CurrentViewMode == ViewMode.View_Room)
-            CheckCharaChange(changedPortrait);
+        if (changedPortrait == null) return false;
+        if (portrait != changedPortrait || campaignManager.CurrentViewMode != ViewMode.View_Room)
+        {
+            LogEquipmentRefresh("discarded after target or view change", changedPortrait);
+            return false;
+        }
+        LogEquipmentRefresh("applying", changedPortrait);
+        CheckCharaChange(changedPortrait);
+        return true;
     }
 
     private bool _pendingRedraw;
+    int pendingRoomTarget = -1;
+    bool pendingRoomForce;
 
     private void OnEnable()
     {
+        if (pendingRoomTarget >= 0)
+        {
+            int id = pendingRoomTarget;
+            pendingRoomTarget = -1;
+            if (campaignManager.CurrentViewMode == ViewMode.View_Room)
+            {
+                if (equipmentRefreshPortrait != null) LogEquipmentRefresh("superseded by room target", equipmentRefreshPortrait);
+                equipmentRefreshPortrait = null;
+                _pendingRedraw = false;
+                ReadCurrentChar(id, pendingRoomForce);
+                return;
+            }
+        }
+        if (ApplyEquipmentRefresh())
+        {
+            _pendingRedraw = false;
+            return;
+        }
         if (!_pendingRedraw || portrait == null) return;
         _pendingRedraw = false;
         if (isCombatBox || isDuelBox)
@@ -227,7 +274,9 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     {
         if (equipmentRefresh != null) StopCoroutine(equipmentRefresh);
         equipmentRefresh = null;
-        equipmentRefreshPortrait = null;
+        // Preserve the requested owner until re-enable. The next draw still
+        // checks the bound target and view before replacing a message portrait.
+        if (equipmentRefreshPortrait != null) LogEquipmentRefresh("interrupted", equipmentRefreshPortrait);
         if (currentlyRunning != null)
         {
             _pendingRedraw = true;
@@ -248,8 +297,16 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     {
         //Debug.Log("ReadCurrentChar");
         if (id == -1) return;
-        else if (!this.gameObject.activeInHierarchy) return;
-        else if (this.isCurrentTargetBox && scr_System_CampaignManager.current.CurrentViewMode != ViewMode.View_Room) return;
+        if (isCurrentTargetBox && campaignManager.CurrentViewMode != ViewMode.View_Room) return;
+        if (!gameObject.activeInHierarchy)
+        {
+            if (isCurrentTargetBox && !isBannerBox)
+            {
+                pendingRoomTarget = id;
+                pendingRoomForce = foceUpdate;
+            }
+            return;
+        }
         //else if (scr_System_CampaignManager.current.CurrentViewMode == ViewMode.View_Logs) return;
 
         if (foceUpdate)
@@ -753,6 +810,8 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     public void NotifyEndDraw()
     {
+        if (isCurrentTargetBox && scr_System_CentralControl.current?.LogPrefs.DLog_Portraits == true)
+            Debug.Log($"Portrait displayed actor={portrait?.Owner?.RefID} handler={currentHandler?.GetType().Name} path=[{currentPortrait}]");
         // Landscape handlers bypass UpdateAnchor but share the same mirrored parent.
         if ((isCombatBox || isDuelBox) && isShowingLandscape && currentHandler != null) ApplyPortraitFlip(currentHandler);
         if (_storedPortrait != "" && currentPortrait != _storedPortrait)

@@ -1878,7 +1878,7 @@
       },
       {
         "ID": "EraDuel_39820_zin_act_other",
-        "_comment": "JP 39820_BlaMaG.ERB L222-226 (DOT_ZIN_ACT CASEELSE genderless E.R.A monster). Narration-only 2 seduction lines; no gender branch matches in JP so no EROTIC_MOVE.",
+        "_comment": "JP 39820_BlaMaG.ERB L222-226 (DOT_ZIN_ACT CASEELSE genderless E.R.A monster). Narration-only 2 seduction lines; no gender branch matches in JP so no EROTIC_MOVE. doer (duelSource) is optional (minTargetCount 0) because genderless E.R.A monsters have no Character_Trainable actor in EraDuelRoster; branches to ed_dz_act_lure_2_other when duelSource is empty.",
         "_comment_eraocg": "39820_BlaMaG.ERB L222-226",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
@@ -1910,7 +1910,7 @@
             "extraScopeArguments": [
               "duelSource"
             ],
-            "minTargetCount": 1,
+            "minTargetCount": 0,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
@@ -1935,12 +1935,54 @@
             "UISpec": {
               "portraitRefKey": "victim"
             },
-            "nextEntryLabel": "lure2"
+            "nextEntryLabel": "check_doer"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "check_doer",
+            "options": [
+              {
+                "option": "has doer",
+                "target_chara_conditions": {
+                  "doer": []
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "lure2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "no doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "lure2_generic"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "lure2",
             "line": "ed_dz_act_lure_2",
+            "UISpec": {
+              "portraitRefKey": "victim"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "lure2_generic",
+            "line": "ed_dz_act_lure_2_other",
             "UISpec": {
               "portraitRefKey": "victim"
             },

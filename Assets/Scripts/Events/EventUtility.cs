@@ -33,6 +33,12 @@ public class EventLineSnapshot
         snap.tooltip = string.IsNullOrEmpty(rawTooltip) ? "" : UtilityEX.ParseEventEntry(owner, rawTooltip);
         if (portraitRefKey != null && owner.Targets.TryGetValue(portraitRefKey, out var targets) && targets != null)
             snap.portraitTargets = new List<Character_Trainable>(targets);
+        if (!string.IsNullOrEmpty(portraitRefKey))
+        {
+            var subject = portraitRefKey == "self" ? owner.Self
+                : snap.portraitTargets != null && snap.portraitTargets.Count > 0 ? snap.portraitTargets[0] : null;
+            if (subject != null) owner.CurrentNarrativeSubject = subject;
+        }
         return snap;
     }
 }
@@ -3192,6 +3198,7 @@ public static class EventUtility
                 bool anyOk = false;
                 List<string> subFailures = null;
                 int subRepeat = Math.Max(repeat, pkg.minRepeatPerSubCommand);
+                if (pkg.requireDoerClimax) subRepeat = Math.Max(subRepeat, 60);
                 string subReqClimax = untilClimax ? config.requiredClimax : (pkg.requireDoerClimax ? config.doer : null);
                 bool subUntilClimax = !string.IsNullOrEmpty(subReqClimax);
                 int segmentCount = option.apSegmentLines?.Length ?? 0;
@@ -3218,6 +3225,7 @@ public static class EventUtility
                             : Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
                         arguments = new List<string> { config.doer, config.receiver, subId, subRepeat.ToString() },
                         stopAtFirstClimax = !subUntilClimax,
+                        allowLimitWithoutClimax = pkg.requireDoerClimax,
                         birthVolume = config.volume,
                         birthObjectName = resolvedObjName,
                         injectedDoerTags = config.doerTags,
@@ -3966,6 +3974,7 @@ public static class EventUtility
                 }
             }
             if (!untilClimax) { succeeded = true; return true; }
+            if (exec.allowLimitWithoutClimax && completedIterations > 0) { succeeded = true; return true; }
             return Fail("iteration limit reached before required climax", true);
         }
         finally

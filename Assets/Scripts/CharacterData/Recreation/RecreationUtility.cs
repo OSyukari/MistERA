@@ -517,20 +517,39 @@ public static partial class RecreationUtility
     static List<Span> PlannedExpeditionWindows(Character_Factions f, int nowAbs)
     {
         var result = new List<Span>();
-        var party = f?.CurrentParty;
-        var job = party?.Job;
-        if (party == null || job == null || !party.isPlayerFaction || job.Expedition == null || !job.ExpeditionActive) return result;
-        if (job.status == Job_Expedition.ExpeditionStatus.active || job.status == Job_Expedition.ExpeditionStatus.resting
-            || job.status == Job_Expedition.ExpeditionStatus.returning) return result;
-        int startHour = job.startHour >= 0 ? job.startHour : party.FinalStartHour;
-        int length = party.FinalDuration;
-        if (length <= 0 || length >= 999) length = UnknownExpeditionHours;
-        int today = scr_System_Time.current.getAbsoluteDay();
-        for (int d = today; d <= today + 1; d++)
+        if (f == null) return result;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return result;
+
+        var seenParties = new HashSet<Manageable_Party>();
+        void CollectParty(Manageable_Party party)
         {
-            int s = RecreationBooking.AbsoluteHour(d, startHour);
-            bool gatheringNow = job.status == Job_Expedition.ExpeditionStatus.gathering && s <= nowAbs && nowAbs < s + length;
-            if (s >= nowAbs || gatheringNow) result.Add(new Span(s, s + length, party.ID));
+            if (party == null || !seenParties.Add(party)) return;
+            var job = party.Job;
+            if (job == null || !party.isPlayerFaction || job.Expedition == null || !job.ExpeditionActive) return;
+            if (job.status == Job_Expedition.ExpeditionStatus.active || job.status == Job_Expedition.ExpeditionStatus.resting
+                || job.status == Job_Expedition.ExpeditionStatus.returning) return;
+            int startHour = job.startHour >= 0 ? job.startHour : party.FinalStartHour;
+            int length = party.FinalDuration;
+            if (length <= 0 || length >= 999) length = UnknownExpeditionHours;
+            int today = scr_System_Time.current.getAbsoluteDay();
+            for (int d = today; d <= today + 1; d++)
+            {
+                int s = RecreationBooking.AbsoluteHour(d, startHour);
+                bool gatheringNow = job.status == Job_Expedition.ExpeditionStatus.gathering && s <= nowAbs && nowAbs < s + length;
+                if (s >= nowAbs || gatheringNow) result.Add(new Span(s, s + length, party.ID));
+            }
+        }
+
+        if (f.CurrentParty != null) CollectParty(f.CurrentParty);
+        var tracked = f.TrackedPartyRef;
+        if (tracked != null)
+        {
+            for (int i = 0; i < tracked.Count; i++)
+            {
+                var job = campaign.FindJobInstanceByID(tracked[i]) as Job_Expedition;
+                if (job?.FactionOwner_Party != null) CollectParty(job.FactionOwner_Party);
+            }
         }
         return result;
     }
@@ -2628,6 +2647,61 @@ public static partial class RecreationUtility
         if (sleeping == null || sleeping.duration < 0) return;   // no running timer to cut
 
         int wake = MinutesUntilSessionWake(c);
+        if (wake == int.MaxValue) return;
+        wake = Math.Max(1, wake);
+        if (wake >= sleeping.duration) return;
+
+        c.ScheduledSleepMissingMinutes += sleeping.duration - wake;
+        sleeping.duration = wake;
+    }
+
+    /// <summary>
+    /// Minutes from now until c has to be up for their next queued or gathering player expedition (1-hour wake-up
+    /// buffer before startHour; 0 if already gathering or within the buffer). int.MaxValue when none is planned.
+    /// </summary>
+    public static int MinutesUntilExpeditionWake(Character_Trainable c)
+    {
+        var tracked = c?.FactionManager?.TrackedPartyRef;
+        if (tracked == null || tracked.Count == 0) return int.MaxValue;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return int.MaxValue;
+
+        var now = scr_System_Time.current.getCurrentTime();
+        int nowAbs = NowAbs();
+        int nowMinutes = nowAbs * 60 + now.Minute;
+        int today = scr_System_Time.current.getAbsoluteDay();
+        int result = int.MaxValue;
+
+        for (int i = 0; i < tracked.Count; i++)
+        {
+            var job = campaign.FindJobInstanceByID(tracked[i]) as Job_Expedition;
+            if (job == null || job.Expedition == null || !job.ExpeditionActive) continue;
+            var party = job.FactionOwner_Party;
+            if (party == null || !party.isPlayerFaction) continue;
+            if (job.status == Job_Expedition.ExpeditionStatus.gathering) return 0;
+            if (job.status != Job_Expedition.ExpeditionStatus.queued) continue;
+
+            int startHour = job.startHour >= 0 ? job.startHour : party.FinalStartHour;
+            int startAbs = RecreationBooking.AbsoluteHour(today, startHour);
+            if (startAbs * 60 <= nowMinutes) startAbs += 24;
+            int untilStart = startAbs * 60 - nowMinutes;
+            if (untilStart <= 0 || untilStart > SessionWakeLookaheadMinutes) continue;
+            result = Math.Min(result, untilStart - 60);
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// If c is already asleep past MinutesUntilExpeditionWake, trims the active sleep timer so c wakes up in time
+    /// for departure (missing minutes recorded on ScheduledSleepMissingMinutes). Respects SleepUntilRested.
+    /// </summary>
+    public static void WakeForExpeditions(Character_Trainable c)
+    {
+        if (c == null || !c.isSleeping || c.SleepUntilRested) return;
+        var sleeping = c.Stats.GetStatusByStringMatch(StatsUtility.Status_Sleeping);
+        if (sleeping == null || sleeping.duration < 0) return;
+
+        int wake = MinutesUntilExpeditionWake(c);
         if (wake == int.MaxValue) return;
         wake = Math.Max(1, wake);
         if (wake >= sleeping.duration) return;

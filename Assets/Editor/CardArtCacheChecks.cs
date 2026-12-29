@@ -151,7 +151,7 @@ public sealed class CardArtCacheChecks
     }
 
     [Test]
-    public void StartupChecksFreshnessWithoutCleaningUnusedFiles()
+    public void ImportChecksFreshnessWithoutCleaningUnusedFiles()
     {
         string folder = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "CardCacheTest-" + Guid.NewGuid().ToString("N"));
         var fields = Array.ConvertAll(new[] { "initialized", "gameRoot", "root", "legacyRoot", "draining" },
@@ -161,12 +161,12 @@ public sealed class CardArtCacheChecks
         string unused = Path.Combine(folder, "unused.texcache");
         bool NeedsBuild()
         {
-            var boot = (IEnumerator)Cache.GetMethod("BuildCoroutine").Invoke(null,
+            var scan = (IEnumerator)Cache.GetMethod("BuildCoroutine").Invoke(null,
                 new object[] { new[] { source }, null, null });
-            Assert.True(boot.MoveNext());
-            var wait = (IEnumerator)boot.Current;
+            Assert.True(scan.MoveNext());
+            var wait = (IEnumerator)scan.Current;
             while (wait.MoveNext()) System.Threading.Thread.Sleep(1);
-            return boot.MoveNext(); // Only stale sources yield BuildMissing.
+            return scan.MoveNext(); // Only stale sources yield BuildMissing.
         }
         try
         {
@@ -178,11 +178,19 @@ public sealed class CardArtCacheChecks
             fields[4].SetValue(null, null);
             File.WriteAllBytes(unused, Array.Empty<byte>());
             File.WriteAllBytes(source, new byte[1]);
-            Cache.GetMethod("Write", Static).Invoke(null, new object[] { source, new byte[4], 1, 1 });
+            byte[] Read() => (byte[])Cache.GetMethod("Read").Invoke(null, new object[] { source, 0, 0 });
+            byte[] Build(byte value) => (byte[])Cache.GetMethod("Build").Invoke(null,
+                new object[] { source, new byte[] { value, 0, 0, 255 }, 1, 1, 0, 0 });
+            Assert.IsNull(Read());
+            Assert.True(NeedsBuild());
+            CollectionAssert.AreEqual(Build(1), Read());
             Assert.False(NeedsBuild());
             Assert.True(File.Exists(unused));
             File.WriteAllBytes(source, new byte[2]);
+            Assert.IsNull(Read());
             Assert.True(NeedsBuild());
+            CollectionAssert.AreEqual(Build(2), Read());
+            Assert.False(NeedsBuild());
             Assert.True(File.Exists(unused));
             Cache.GetMethod("Cleanup", Static).Invoke(null, new object[] { null });
             Assert.False(File.Exists(unused));
@@ -195,7 +203,7 @@ public sealed class CardArtCacheChecks
     }
 
     [Test]
-    public void StartupBuildReleasesLoadingWhileWorkerDrains()
+    public void ImportBuildReturnsWhileWorkerDrains()
     {
         var draining = Cache.GetField("draining", Static);
         var original = draining.GetValue(null);
@@ -234,7 +242,7 @@ public sealed class CardArtCacheChecks
     }
 
     [Test]
-    public void StartupScanHandlesStallsProgressAndFailure()
+    public void ImportScanHandlesStallsProgressAndFailure()
     {
         var draining = Cache.GetField("draining", Static);
         var root = Cache.GetField("root", Static);

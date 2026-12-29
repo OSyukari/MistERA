@@ -15,12 +15,14 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_oral_B","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_oral_B","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["rape"],"receiverTags":["raped"],"comTags":["forced"]}],"apSilent":true,"apSuccessLabel":"line_b","apFailureLabel":"line_b"}
+            {"option":"execute com_sex_oral_B","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_oral_B","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["rape"],"receiverTags":["raped"],"comTags":["forced"]}],"apSilent":true,"apSuccessLabel":"line_b","apFailureLabel":"line_b"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_b"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_b","line":"ed_ss_59660_bf_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"start"},"nextEntryLabel":"flush_b"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_b","line":"","nextEntryLabel":"act_k","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":15,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":15,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59660_bf_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
@@ -42,7 +44,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59660_bfd_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59660_bfd_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
@@ -64,7 +67,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59660_bo_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59660_bo_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
@@ -86,12 +90,14 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_oral_V","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_oral_V","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["rape"],"receiverTags":["raped"],"comTags":["forced"]}],"apSilent":true,"apSuccessLabel":"line_v","apFailureLabel":"line_v"}
+            {"option":"execute com_sex_oral_V","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"victim","com":"com_sex_oral_V","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","doerTags":["rape"],"receiverTags":["raped"],"comTags":["forced"]}],"apSilent":true,"apSuccessLabel":"line_v","apFailureLabel":"line_v"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_v"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_v","line":"ed_ss_59661_bf_1","UISpec":{"portraitRefKey":"victim","portraitFromAP":"start"},"nextEntryLabel":"flush_v"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_v","line":"","nextEntryLabel":"act_k","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59661_bf_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
@@ -113,7 +119,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59661_bfd_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":12,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59661_bfd_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
@@ -135,7 +142,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_59661_bo_1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act_k"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apKojoMode":"MilestonesOnly","apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"requester":"none"}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_59661_bo_2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},
@@ -172,7 +180,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_ss_79597_lure_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"act_k"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act_k","options":[
-            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"permissions":"skip","requester":"none","receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"}
+            {"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_kiss_tongue","ignoreRequireExisting":true,"repeat":9,"forceAccept":true,"permissions":"skip","requester":"none","receiverTags":["hypnotised"]}],"apSilent":true,"apSuccessLabel":"line_k","apFailureLabel":"line_k"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line_k"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_k","line":"ed_ss_79597_lure_2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act_k"},"nextEntryLabel":"flush_k"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_k","line":"","nextEntryLabel":"line_end","Results":[{"Type":"FlushAPReport","arguments":["act_k"]}]},

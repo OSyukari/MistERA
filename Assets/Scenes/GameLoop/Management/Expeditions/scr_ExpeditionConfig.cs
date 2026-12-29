@@ -8,6 +8,7 @@ public class scr_ExpeditionConfig : MonoBehaviour
     public TMP_InputField CooldownTime;
     public scr_HoverableText Duration;
     public scr_SelectableText toggle_Recurring, toggle_NightCamp;
+    public scr_SelectableText btn_StartTimeMinus, btn_StartTimePlus, btn_DepartNow;
 
 
 }

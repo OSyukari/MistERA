@@ -974,7 +974,7 @@ public abstract partial class ActionPackage
         InvalidateComTags();
     }
 
-    [JsonIgnore] public bool isForced { get { return this.extraCOMTags.Contains("forced"); } }
+    [JsonIgnore] public bool isForced { get { return this.extraCOMTags.Contains("forced") || (EventInjectedCOMTags != null && EventInjectedCOMTags.Contains("forced")); } }
     /// <summary>
     /// True when this forced retry (isForced) was triggered because the doer refused the master's order,
     /// rather than the receiver refusing. Pressure bonuses, fear/trust effects, etc. target the doer instead of the receiver.
@@ -4782,7 +4782,7 @@ public abstract partial class ActionPackage
     MissingPermission FindPermissionDemand(out EvaluationPackage demandEP)
     {
         demandEP = null;
-        if (demandAnswered || isForced || job == null || ListEP == null) return null;
+        if (demandAnswered || isForced || ForceAccept || job == null || ListEP == null) return null;
         foreach (var ep in ListEP)
         {
             if (ep == null || ep.Response < Memory_Response.Accept) continue;

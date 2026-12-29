@@ -44,12 +44,19 @@ function s.initial_effect(c)
 	e3:SetCondition(s.ctcon)
 	e3:SetOperation(s.ctop)
 	c:RegisterEffect(e3)
+	local e3b=Effect.CreateEffect(c)
+	e3b:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e3b:SetCode(EVENT_CHAIN_SOLVED)
+	e3b:SetRange(LOCATION_FZONE)
+	e3b:SetOperation(s.raiseop)
+	c:RegisterEffect(e3b)
 	--④ HOPT: When Voltage Counters reach 10: you can send this card to GY; Set 1 Argostars Spell or Trap Monster from Deck/GY/banished
 	local e4=Effect.CreateEffect(c)
 	e4:SetDescription(aux.Stringid(id,1))
 	e4:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
 	e4:SetProperty(EFFECT_FLAG_DELAY)
 	e4:SetCode(EVENT_CUSTOM+id)
+	e4:SetRange(LOCATION_FZONE)
 	e4:SetCountLimit(1,id+100)
 	e4:SetCondition(s.setcon)
 	e4:SetCost(s.setcost)
@@ -104,8 +111,19 @@ function s.ctop(e,tp,eg,ep,ev,re,r,rp)
 	if c:GetCounter(COUNTER_VOLTAGE)<10 then
 		c:AddCounter(COUNTER_VOLTAGE,1)
 		if c:GetCounter(COUNTER_VOLTAGE)>=10 then
-			Duel.RaiseSingleEvent(c,EVENT_CUSTOM+id,re,r,rp,ep,ev)
+			if Duel.GetCurrentChain()>0 then
+				c:RegisterFlagEffect(id,RESET_EVENT+RESETS_STANDARD+RESET_CHAIN,0,1)
+			else
+				Duel.RaiseSingleEvent(c,EVENT_CUSTOM+id,e,0,tp,tp,0)
+			end
 		end
+	end
+end
+function s.raiseop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	if c:GetFlagEffect(id)~=0 then
+		c:ResetFlagEffect(id)
+		Duel.RaiseSingleEvent(c,EVENT_CUSTOM+id,e,0,tp,tp,0)
 	end
 end
 

@@ -62,9 +62,9 @@ function s.reactop(e,tp,eg,ep,ev,re,r,rp)
 	for seq=0,4 do
 		local tc=Duel.GetFieldCard(tp,LOCATION_SZONE,seq)
 		if tc and tc:IsFaceup() then
-			if tc:IsCode(59645,36326160,9205573) then
+			if tc:IsCode(59645,36326160,9205573,59663) then
 				Era.Trigger(c,"channel_kisikil",tc,100)
-			elseif tc:IsCode(59646,73810864,36609518) then
+			elseif tc:IsCode(59646,73810864,36609518,59664) then
 				Era.Trigger(c,"channel_lilla",tc,100)
 			elseif Era.IsFemale(tc) then
 				Era.Trigger(c,"channel_captive",tc,100)

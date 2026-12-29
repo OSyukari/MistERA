@@ -145,9 +145,36 @@ public static class FactionUtility
             var job = scr_System_CampaignManager.current.FindJobInstanceByID(partyref) as Job_Expedition;
             if (job == null) continue;
             if (job.status != Job_Expedition.ExpeditionStatus.queued && job.status != Job_Expedition.ExpeditionStatus.gathering) continue;
-            if (job.startHour != hour) continue;
+            if (job.status == Job_Expedition.ExpeditionStatus.queued && job.startHour != hour) continue;
             schedule = Job_PartyGathering;
             return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// True if hour falls within the planned [startHour, startHour + FinalDuration) window of any queued/gathering
+    /// player expedition this character is rostered in. Used by Character_Factions.BuildFreeRun so PlaceSleep never
+    /// places sleep inside a multi-hour expedition window (while leaving 24h+ overnight expeditions to camp sleep).
+    /// </summary>
+    public static bool IsHourBlockedByQueuedExpedition(Character_Trainable c, int hour)
+    {
+        var tracked = c?.FactionManager?.TrackedPartyRef;
+        if (tracked == null || tracked.Count == 0) return false;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return false;
+
+        for (int i = 0; i < tracked.Count; i++)
+        {
+            var job = campaign.FindJobInstanceByID(tracked[i]) as Job_Expedition;
+            if (job == null || job.Expedition == null) continue;
+            if (job.status != Job_Expedition.ExpeditionStatus.queued && job.status != Job_Expedition.ExpeditionStatus.gathering) continue;
+            var party = job.FactionOwner_Party;
+            if (party == null || !party.isPlayerFaction) continue;
+            int start = job.startHour >= 0 ? job.startHour : party.FinalStartHour;
+            int dur = party.FinalDuration;
+            if (dur <= 0 || dur >= 24) dur = 1;
+            if (((hour - start) % 24 + 24) % 24 < dur) return true;
         }
         return false;
     }

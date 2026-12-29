@@ -55,7 +55,7 @@
             {"option":"execute com_sex_oral_kiss","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"master","com":"com_sex_oral_kiss","repeat":12,"forceAccept":true,"autoUndress":true}],"apSuccessLabel":"calm","apFailureLabel":"calm"},
             {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","calm"]}]}
           ]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"calm","line":"ed_79500_act_10","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed","Results":[{"Type":"MindAlterCalmAndReduceBadwill","arguments":["receiver","master"]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"calm","line":"ed_79500_act_10","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed","Results":[{"Type":"MindAlterCalmAndReduceBadwill","arguments":["receiver","master","50"]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","isLast":true,"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}]}
         ]
       },
@@ -99,7 +99,7 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open3","line":"ed_79500_cap_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open4"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open4","line":"ed_79500_cap_4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"assault"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"assault","options":[
-            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"taunt","apFailureLabel":"taunt","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"master","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"taunt","apFailureLabel":"taunt","apKojoMode":"MilestonesOnly"},
             {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","taunt"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"taunt","line":"ed_79500_cap_taunt","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"assault"},"nextEntryLabel":"flush1"},
@@ -183,7 +183,7 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79504_rit_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open2"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open2","line":"ed_79504_rit_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"assault"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"assault","options":[
-            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"doer","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"taunt","apFailureLabel":"taunt","apKojoMode":"MilestonesOnly"},
+            {"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":15,"forceAccept":true,"autoUndress":true,"requiredClimax":"master","comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"taunt","apFailureLabel":"taunt","apKojoMode":"MilestonesOnly"},
             {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","taunt"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"taunt","line":"ed_79504_rit_taunt","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"assault"},"nextEntryLabel":"flush1"},

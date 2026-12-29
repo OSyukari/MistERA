@@ -132,7 +132,7 @@ function c59650.damop(e,tp,eg,ep,ev,re,r,rp)
 	local d=Duel.GetAttackTarget()
 	if a and a:GetAttack()>0 then
 		Duel.Damage(1-tp,a:GetAttack(),REASON_BATTLE)
-		if d then Era.Trigger(e:GetHandler(),"attack",d,0,a) end
+		if d and Era.FemaleFilter(d) and Era.HasPenis(a) then Era.Trigger(e:GetHandler(),"attack",d,0,a) end
 	end
 end
 function c59650.ctrlfem(c)

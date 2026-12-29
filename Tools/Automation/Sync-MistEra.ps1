@@ -1,7 +1,7 @@
 #requires -Version 7.2
 # The caller holds the same exclusive lock until its Unity process has exited.
 [CmdletBinding()]
-param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore, [switch]$DuelPortraits, [switch]$DuelPortraitLibrary, [Parameter(Mandatory)][ValidateSet("Worker01","Worker02","Worker03")][string]$Worker)
+param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore, [switch]$DuelPortraits, [switch]$DuelPortraitLibrary, [switch]$HikariPortraits, [Parameter(Mandatory)][ValidateSet("Worker01","Worker02","Worker03")][string]$Worker)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
@@ -36,6 +36,7 @@ function Get-SourceFiles([string]$Relative) {
             Get-SourceFiles $key
         } elseif (($key -like 'Data\*' -and $entry.Extension -in '.json','.png','.webp','.jpg','.jpeg') -or
                   ($DuelPortraitLibrary -and $key -like 'Mods\Assetpacks\*' -and $entry.Extension -in '.png','.webp','.jpg','.jpeg') -or
+                  ($HikariPortraits -and $key -like 'Mods\Risu_xlsksh3\Assetpacks\inoue_hikari\*' -and $entry.Extension -in '.png','.webp','.jpg','.jpeg') -or
                   ($key -like 'Mods\OcgScripts\*' -and $entry.Extension -in '.json','.lua','.ydk') -or
                   ($key -like 'Mods\OcgScriptsEra\*' -and $entry.Extension -in '.json','.lua','.ydk') -or
                   ($key -like 'FontAssets\*' -and $entry.Extension -in '.ttf','.otf','.json') -or
@@ -117,7 +118,16 @@ $inputs = [Collections.Generic.SortedDictionary[string,string]]::new([StringComp
 $changed = [Collections.Generic.List[string]]::new()
 $stale = [Collections.Generic.List[string]]::new()
 $files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets','Mods\OcgScripts','Mods\OcgScriptsEra' | Where-Object { Test-Path -LiteralPath "$source\$_" } | ForEach-Object { Get-SourceFiles $_ })
-if ($DuelPortraitLibrary) {
+if ($HikariPortraits) {
+    foreach ($relative in 'Mods','Mods\Assetpacks','Mods\Risu_xlsksh3','Mods\Risu_xlsksh3\About','Mods\Risu_xlsksh3\Assetpacks') {
+        Assert-PlainPath "$source\$relative"
+    }
+    foreach ($relative in 'Mods\Assetpacks\Image_Generation_Config.json','Mods\Risu_xlsksh3\About\About.json') {
+        Assert-PlainPath "$source\$relative"
+        $files += $relative
+    }
+    $files += @(Get-SourceFiles 'Mods\Risu_xlsksh3\Assetpacks\inoue_hikari')
+} elseif ($DuelPortraitLibrary) {
     # Exercise the real portrait rules and both address spaces used by the generated variants.
     Assert-PlainPath "$source\Mods"
     Assert-PlainPath "$source\Mods\Assetpacks"

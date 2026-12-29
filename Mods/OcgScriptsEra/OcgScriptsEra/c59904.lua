@@ -110,7 +110,7 @@ function s.epop(e,tp,eg,ep,ev,re,r,rp)
 		for tc in aux.Next(slaves) do
 			if Era.IsMale(tc) and not Era.IsFemale(tc) then
 				Era.Trigger(c,"ep_service_male",tc,0,c,tp)
-			else
+			elseif Era.IsFemale(tc) then
 				Era.Trigger(c,"ep_service",tc,0,c,tp)
 			end
 			c:AddCounter(COUNTER_FAITH,1)

@@ -142,6 +142,37 @@ public static class PortraitGlobalChecks
             probe.Expect(dressed, snapshot, target);
             probe.Expect(standing, self, target);
             CollectionAssert.AreEqual(new[] { "sex", "doer", "standing" }, self);
+
+            // Reuse the generated folder but select it by outfit identity, as Hikari does.
+            var entry = template.useGlobalHandler[0];
+            entry.equip = null;
+            entry.outfitTags = new List<string> { "clothing_yukata" };
+            Set(actor, "Portrait", probe);
+            Set(actor.Body, "owner", actor);
+            var torso = actor.Body.Body[0];
+            Set(torso, "owner", actor);
+            var garment = campaign.FindItemInstanceByID(101);
+            Set(garment, "_tagsCache", new List<string> { "clothing_yukata" });
+            Set(garment, "_equippable", new ItemComponent_Equippable
+            {
+                CompTemplate = new ItemComponentTemplate
+                {
+                    comp_Equippable = new ItemComponentTemplate_Equippable
+                    {
+                        equipLayer = BodyEquipLayer.Inner,
+                        equipSlot = new List<BodyPartEquipSlot> { BodyPartEquipSlot.Torso, BodyPartEquipSlot.Lower }
+                    }
+                }
+            });
+            void RefreshSlots() => typeof(BodyPart_Instance).GetMethod("ClearEquipCache", Hidden).Invoke(torso, null);
+            RefreshSlots();
+            probe.Expect(standing, self, target);
+            slots["Inner||Torso"] = slots["Inner||Lower"] = 101;
+            RefreshSlots();
+            probe.Expect(dressed, self, target);
+            slots.Clear();
+            RefreshSlots();
+            probe.Expect(standing, self, target);
         }
         finally
         {

@@ -38,7 +38,10 @@ function c79652.activate(e,tp,eg,ep,ev,re,r,rp)
 			sc:CompleteProcedure()
 			Era.AddXyzMaterial(sc,tp,1)
 			Era.SetStoredCharacter(sc,e:GetHandler(),fcode,fowner)
-			Era.Trigger(e:GetHandler(),"crown",tc,0,Era.GoblinDoer(tp,e:GetHandler()))
+			local doer=Era.GoblinDoer(tp,e:GetHandler())
+			if doer and Era.HasPenis(doer) then
+				Era.Trigger(e:GetHandler(),"crown",tc,0,doer)
+			end
 		end
 	end
 end

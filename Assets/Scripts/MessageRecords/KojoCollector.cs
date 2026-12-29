@@ -346,7 +346,7 @@ public class KojoCollector : I_ResultStorage, I_Records
         {
             Debug.LogError("error loadrel null");
             return;
-        }else if (this.Owner != null && this.Owner != rel.Owner)
+        }else if (this.Owner != null && this.Owner != rel.Owner && this.Owner.SocialIdentity != rel.Owner)
         {
             Debug.LogError("ERROR LOADREL WRONG REL OWNER");
             return;

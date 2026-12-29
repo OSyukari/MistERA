@@ -174,7 +174,7 @@ public class Job_Expedition : Job
         {
             if (this.status == ExpeditionStatus.returning)
             {
-                if (canReturn) LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_resolving");
+                if (canReturn) return LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_resolving");
                 else return LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_requireManualresolve");
             }
             if (isActive) return LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_abort");
@@ -583,6 +583,7 @@ public class Job_Expedition : Job
         }
         bool begin = false;
         bool departed = false;
+        var prevStatus = status;
         if (!ExpeditionActive || Expedition == null)
         {
             status = ExpeditionStatus.inactive;
@@ -593,25 +594,64 @@ public class Job_Expedition : Job
             status = ExpeditionStatus.queued;
             statusTooltip = "party expedition queued";
         }
+        if (prevStatus != status && (status == ExpeditionStatus.queued || status == ExpeditionStatus.inactive))
+        {
+            RefreshMemberSchedules();
+        }
 
         if (status != ExpeditionStatus.inactive)
         {
-            if (currentHour == startHour)
+            if (status == ExpeditionStatus.gathering)
             {
-                if (status == ExpeditionStatus.queued && FactionOwner_Party.TryStartExpedition())
+                if (gatheringMinutesLeft > 0 && tickPackage) gatheringMinutesLeft--;
+                bool timedOut = gatheringMinutesLeft >= 0 ? gatheringMinutesLeft <= 0 : currentHour != startHour;
+                if (timedOut)
                 {
-                    AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_start"), new List<string>(), new List<int>());
-                    properExitRefs.Clear();
-                    status = ExpeditionStatus.gathering;
-                    statusTooltip = "gathering expedition members";
-                    begin = true;
+                    var missingDetails = new List<string>();
+                    var missingRefs = new List<int>();
+                    foreach (var c in FactionOwner.ManagedChara)
+                    {
+                        if (c == null) continue;
+                        bool notAtCamp = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID) != this.FactionOwner_Party.MainExit;
+                        if (!notAtCamp && !ShouldRest(c)) continue;
+                        string reason = GetMusterBlockerReason(c, true);
+                        missingRefs.Add(c.RefID);
+                        if (!string.IsNullOrEmpty(reason))
+                            missingDetails.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_member_blocked")
+                                .Replace("$name$", c.FirstName)
+                                .Replace("$reason$", reason));
+                        else
+                            missingDetails.Add(c.FirstName);
+                    }
+
+                    status = ExpeditionStatus.queued;
+                    gatheringMinutesLeft = -1;
+                    statusTooltip = "gathering expedition members failed, retry tomorrow";
+                    string detailText = String.Join("、", missingDetails);
+                    string subLogText = missingDetails.Count > 0
+                        ? LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_cancel_missing_detail").Replace("$details$", detailText)
+                        : LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_cancel_missing");
+                    var entry = AddResult(subLogText, new List<string>(), missingRefs);
+                    if (missingDetails.Count > 0)
+                    {
+                        entry.Tooltips.AddRange(missingDetails);
+                        if (OwnsLogEntry(entry)) SyncLogMemory(entry);
+                    }
+                    PostPlayerExpeditionLog(
+                        LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_musterFailed")
+                            .Replace("$party$", FactionOwner_Party.FactionDisplayName)
+                            .Replace("$expName$", ExpeditionName)
+                            .Replace("$details$", detailText));
                 }
             }
-            else if (status == ExpeditionStatus.gathering)
+            else if (currentHour == startHour && status == ExpeditionStatus.queued && FactionOwner_Party.TryStartExpedition())
             {
-                status = ExpeditionStatus.queued;
-                statusTooltip = "gathering expedition members failed, retry tomorrow";
-                AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_cancel_missing"), new List<string>(), new List<int> {  });
+                AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_start"), new List<string>(), new List<int>());
+                properExitRefs.Clear();
+                status = ExpeditionStatus.gathering;
+                gatheringMinutesLeft = 60;
+                statusTooltip = "gathering expedition members";
+                begin = true;
             }
         }
 
@@ -627,9 +667,16 @@ public class Job_Expedition : Job
             {
 
                 status = ExpeditionStatus.active;
+                gatheringMinutesLeft = -1;
                 departed = true;
+                waitingResolveNotified = false;
                 AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_start_final"), new List<string>(), new List<int>());
                 StartCooldown();
+                var departedNames = new List<string>();
+                foreach (var c in FactionOwner_Party.ManagedChara_Displayables)
+                {
+                    if (c != null && !c.isTemporaryActor) departedNames.Add(c.FirstName);
+                }
                 foreach (var cref in this.actorRefID)
                 {
                     var c = scr_System_CampaignManager.current.FindInstanceByID(cref);
@@ -644,6 +691,11 @@ public class Job_Expedition : Job
                     entry.disableRoomName = true;
                     entry.RefreshCache();
                 }
+                PostPlayerExpeditionLog(
+                    LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_departed")
+                        .Replace("$party$", FactionOwner_Party.FactionDisplayName)
+                        .Replace("$expName$", ExpeditionName)
+                        .Replace("$names$", departedNames.Count > 0 ? String.Join("、", departedNames) : FactionOwner_Party.FactionDisplayName));
             }
         }
 
@@ -700,6 +752,14 @@ public class Job_Expedition : Job
 
         if (this.status == ExpeditionStatus.returning)
         {
+            if (hasUnresolvedResult && !waitingResolveNotified)
+            {
+                waitingResolveNotified = true;
+                PostPlayerExpeditionLog(
+                    LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_waitingResolve")
+                        .Replace("$party$", FactionOwner_Party.FactionDisplayName)
+                        .Replace("$expName$", ExpeditionName));
+            }
             for(var i = packages_previous.Count - 1; i >= 0; i--)
             {
                 var p = packages_previous[i];
@@ -730,7 +790,9 @@ public class Job_Expedition : Job
 
                 if (remaining.Count < 1)
                 {
+                    string concludedExpName = ExpeditionName;
                     properExitRefs.Clear();
+                    waitingResolveNotified = false;
                     this.ExpeditionActive = FactionOwner_Party.IsRecurring;
                     this.status = this.ExpeditionActive ? ExpeditionStatus.queued : ExpeditionStatus.inactive;
                     this.statusTooltip = "expedition concluded";
@@ -739,14 +801,28 @@ public class Job_Expedition : Job
                     FactionOwner_Party.Inventory.Dump(FactionOwner_Party.OwnerFaction.Inventory, obtained);
                     result.Tooltips.Add($"obtained {String.Join(", ", obtained)}");
                     if (OwnsLogEntry(result)) SyncLogMemory(result);
+                    string returnLog = obtained.Count > 0
+                        ? LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_returned")
+                            .Replace("$party$", FactionOwner_Party.FactionDisplayName)
+                            .Replace("$expName$", concludedExpName)
+                            .Replace("$items$", String.Join("、", obtained))
+                        : LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_returned_empty")
+                            .Replace("$party$", FactionOwner_Party.FactionDisplayName)
+                            .Replace("$expName$", concludedExpName);
+                    PostPlayerExpeditionLog(returnLog);
                     FactionOwner_Party.ExpeditionEnd();
                     ReleaseCompletedExpedition();
+                    RefreshMemberSchedules();
                 }
                 else
                 {
                     Debug.Log($"Actor remain [{String.Join("|", remaining)}]");
                 }
             }
+        }
+        else if (waitingResolveNotified)
+        {
+            waitingResolveNotified = false;
         }
     }
 
@@ -1082,8 +1158,108 @@ public class Job_Expedition : Job
 
     ExpeditionInstance _exp = null;
     [JsonProperty] protected bool hadMemberMIA = false;
+    [JsonProperty] protected bool waitingResolveNotified = false;
+    [JsonProperty] protected int gatheringMinutesLeft = -1;
 
     public void MarkMemberMIA() => hadMemberMIA = true;
+
+    internal void RefreshMemberSchedules()
+    {
+        var party = FactionOwner_Party;
+        if (party == null || !party.isPlayerFaction) return;
+        var msg = new List<string>();
+        foreach (var c in party.ManagedChara)
+        {
+            if (c == null || c.isTemporaryActor) continue;
+            c.FactionManager?.UpdateSchedule(ref msg);
+            if (status == ExpeditionStatus.queued || status == ExpeditionStatus.gathering)
+                RecreationUtility.WakeForExpeditions(c);
+        }
+    }
+
+    internal void PostPlayerExpeditionLog(string message)
+    {
+        if (string.IsNullOrEmpty(message) || FactionOwner_Party == null || !FactionOwner_Party.isPlayerFaction) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null || campaign.Player == null) return;
+        var desc = new DescriptionCollector(message, VisibilityLevel.Global);
+        campaign.AddLog(desc, campaign.Player, false);
+    }
+
+    public string GetMusterBlockerReason(Character_Trainable c, bool checkCampRoom)
+    {
+        if (c == null) return "";
+        var party = FactionOwner_Party;
+        if (c.FactionManager?.CurrentActiveParty != null && c.FactionManager.CurrentActiveParty != party)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_occupied");
+        if (!c.canFight && party != null && party.GetTeamComp(c.RefID) != Manageable_Party.PartyComposition.none)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_cannotFight");
+        if (c.requireBedRest)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_bedRest");
+        if (c.isSleeping || c.shouldSleep)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_sleeping");
+        if (!c.canAct || !c.canMove)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_cannotAct");
+        if (c.Stats?.HP != null && c.Stats.HP.Value < 1)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_lowHP");
+        if (party != null && party.PrioritizeResting && c.Stats?.HP != null && c.Stats.HP.ValuePercentile < 1.0)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_hpNotFull");
+        if (c.Stats != null && c.Stats.hasStatusTag(StatsUtility.Stat_Tag_NeedRest))
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_needRest");
+        if (c.Stats != null && c.Stats.hasStatusEXTag(StatsUtility.Stat_Tag_ConsReduced))
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_consReduced");
+        if (c.Stats?.Stamina != null && c.Stats.Stamina.ValuePercentile < 0.5)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_lowStamina");
+        if (c.Stats?.Energy != null && c.Stats.Energy.ValuePercentile < 0.5)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_lowEnergy");
+
+        if (checkCampRoom && party != null && scr_System_CampaignManager.current?.Map?.FindRoomByChara(c.RefID) != party.MainExit)
+        {
+            if (c.CurrentJob == this)
+                return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_enRoute");
+            if (c.CurrentJob != null)
+            {
+                string jobDesc = c.CurrentJob.GetJobDescription(c.RefID);
+                if (!string.IsNullOrWhiteSpace(jobDesc))
+                    return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_busyJob").Replace("$job$", jobDesc);
+                return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_busy");
+            }
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_notAtCamp");
+        }
+        return "";
+    }
+
+    public string GetMemberReadinessTooltip(Character_Trainable c)
+    {
+        if (c == null) return "";
+        var lines = new List<string>();
+        string blocker = GetMusterBlockerReason(c, false);
+        if (string.IsNullOrEmpty(blocker))
+            lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_ready"));
+        else
+            lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_blocked").Replace("$reason$", blocker));
+
+        if (c.Stats != null)
+        {
+            int hp = c.Stats.HP != null ? (int)Math.Round(c.Stats.HP.Value) : 0;
+            int maxHp = c.Stats.HP != null ? (int)Math.Round(c.Stats.HP.MaxValue) : 0;
+            int stPct = c.Stats.Stamina != null ? (int)Math.Round(c.Stats.Stamina.ValuePercentile * 100.0) : 0;
+            int enPct = c.Stats.Energy != null ? (int)Math.Round(c.Stats.Energy.ValuePercentile * 100.0) : 0;
+            lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_stats")
+                .Replace("$hp$", hp.ToString())
+                .Replace("$maxHp$", maxHp.ToString())
+                .Replace("$st$", stPct.ToString())
+                .Replace("$en$", enPct.ToString()));
+        }
+
+        if (c.CurrentJob != null)
+        {
+            string jobDesc = c.CurrentJob.GetJobDescription(c.RefID);
+            if (!string.IsNullOrWhiteSpace(jobDesc))
+                lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_current").Replace("$job$", jobDesc));
+        }
+        return String.Join("\n", lines);
+    }
 
     public override void RemoveActor(int charaRef)
     {
@@ -1145,6 +1321,8 @@ public class Job_Expedition : Job
         if (previous != exp && previous != null) FactionOwner_Party?.MarkPreviousHiddenCastForRetirement();
         beginEventPending = false;
         hadMemberMIA = false;
+        waitingResolveNotified = false;
+        gatheringMinutesLeft = -1;
         // the previous expedition's room / inventory extras go before anything else (MIA -> MIA reuse, release, cleanup)
         UndoExpeditionAdditions();
         SnapshotPendingEventFeatures();

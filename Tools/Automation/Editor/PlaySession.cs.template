@@ -159,6 +159,7 @@ namespace MistEraAutomation
                 ["event"] = u != null && u.EventHandler.Active,
                 ["pending"] = u != null && u.NpcPhasePending,
                 ["target"] = c == null ? -1 : c.CurrentTargetRef,
+                ["portrait"] = c == null || c.CurrentTarget_Box == null ? null : c.CurrentTarget_Box.currentPortrait,
                 ["errors"] = errors
             };
         }
@@ -266,6 +267,7 @@ namespace MistEraAutomation
                         output["actions"] = JObject.FromObject(state.LoadedPossibleInteractions);
                         break;
                     case "capture": Fixture.Capture(arg); break;
+                    case "portraitfixture": Fixture.Capture(arg, true); break;
                     case "statsetup": Fixture.PrepareStats(arg); break;
                     case "encountersetup": Fixture.PrepareEncounter(arg); break;
                     case "npcfixtures": Fixture.CaptureNpcCases(arg); break;

@@ -42,7 +42,8 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_nl","line":"ed_sg_79900_oth_nl","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"r_oth_nh","line":"ed_sg_79900_oth_nh","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
-            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body1","apFailureLabel":"body1"}
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body1","apFailureLabel":"body1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","body1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body1","line":"ed_sg_79900_body1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"body2"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"body2","line":"ed_sg_79900_body2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"act"},"nextEntryLabel":"body3"},
@@ -55,7 +56,8 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_dmg","line":"ed_sg_79900_close_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_oth","line":"ed_sg_79900_close_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"short_act","options":[
-            {"option":"execute com_sex_P_cowgirl short","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"short_line","apFailureLabel":"short_line"}
+            {"option":"execute com_sex_P_cowgirl short","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"short_line","apFailureLabel":"short_line"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","short_line"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_line","line":"ed_sg_79900_short","UISpec":{"portraitRefKey":"doer","portraitFromAP":"short_act"},"nextEntryLabel":"short_flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["short_act"]}]},
@@ -80,7 +82,8 @@
             {"option":"full","Results":[{"Type":"JumpToLabel","arguments":["","act"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
-            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body_branch","apFailureLabel":"body_branch"}
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body_branch","apFailureLabel":"body_branch"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","body_branch"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body_branch","options":[
             {"option":"dmg_love_low","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]},{"parameters":["appendStringEquals","sgLove","1"]},{"parameters":["appendStringEquals","sgDesire","low"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b_dmg_ll"]}]},
@@ -104,7 +107,8 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_dmg","line":"ed_sg_79901_close_dmg","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"close_oth","line":"ed_sg_79901_close_oth","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"short_act","options":[
-            {"option":"execute com_sex_P_cowgirl short","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"short_line","apFailureLabel":"short_line"}
+            {"option":"execute com_sex_P_cowgirl short","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"short_line","apFailureLabel":"short_line"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","short_line"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_line","line":"ed_sg_79901_short","UISpec":{"portraitRefKey":"doer","portraitFromAP":"short_act"},"nextEntryLabel":"short_flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"short_flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["short_act"]}]},
@@ -124,7 +128,8 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_breast_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"}
+            {"option":"execute com_sex_breast_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","body"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body","options":[
             {"option":"3_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","3"]},{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p3_dmg"]}]},
@@ -157,7 +162,8 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_oral_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"}
+            {"option":"execute com_sex_oral_P","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","body"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body","options":[
             {"option":"4_dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgCountTier","4"]},{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","b4_dmg"]}]},
@@ -190,7 +196,8 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"}
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"body","apFailureLabel":"body"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","body"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"body","options":[
             {"option":"dmg","self_chara_conditions":[{"parameters":["appendStringEquals","sgIsDmg","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","k_dmg"]}]},
@@ -255,7 +262,8 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_eraduel_clit_self","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"}
+            {"option":"execute com_sex_eraduel_clit_self","apSegmentLines":["",""],"apPreviews":[{"doer":"owner","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line","line":"ed_sg_99625_pheromone","UISpec":{"portraitRefKey":"owner","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
@@ -295,7 +303,8 @@
         ],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[
-            {"option":"execute com_sex_eraduel_clit_self","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"}
+            {"option":"execute com_sex_eraduel_clit_self","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"owner","receiver":"none","com":"com_sex_eraduel_clit_self","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"line","apFailureLabel":"line"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line","line":"ed_sg_99626_end","UISpec":{"portraitRefKey":"owner","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["start"]}]},
@@ -318,7 +327,8 @@
             {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
             {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
             {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
-            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","l_cowgirl"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_dmg_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_dmg_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
@@ -344,7 +354,8 @@
             {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
             {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
             {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
-            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","l_cowgirl"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_oth_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_oth_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
@@ -370,7 +381,8 @@
             {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
             {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
             {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
-            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","l_cowgirl"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_oth_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_oth_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
@@ -396,7 +408,8 @@
             {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
             {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
             {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
-            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","l_cowgirl"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_oth_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_oth_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
@@ -422,7 +435,8 @@
             {"option":"hand","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","0"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_hand","apFailureLabel":"l_hand"},
             {"option":"oral","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","1"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_oral_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_oral","apFailureLabel":"l_oral"},
             {"option":"breast","self_chara_conditions":[{"parameters":["appendStringEquals","sgPriceAct","2"]}],"apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_breast_P","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_breast","apFailureLabel":"l_breast"},
-            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"}
+            {"option":"cowgirl","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":6,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"l_cowgirl","apFailureLabel":"l_cowgirl"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","l_cowgirl"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_hand","line":"ed_sg_price_dmg_0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"l_oral","line":"ed_sg_price_dmg_1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"start"},"nextEntryLabel":"flush"},
@@ -446,7 +460,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_sg_59854_open","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"act"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act","options":[
-            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"pos1","apFailureLabel":"pos1"}
+            {"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"owner","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"autoUndress":true,"permissions":"skip","requester":"none"}],"apSilent":true,"apKojoMode":"MilestonesOnly","apSuccessLabel":"pos1","apFailureLabel":"pos1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","pos1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pos1","options":[
             {"option":"p0","self_chara_conditions":[{"parameters":["appendStringEquals","sgMagiaPos1","0"]}],"Results":[{"Type":"JumpToLabel","arguments":["","p1_0"]}]},

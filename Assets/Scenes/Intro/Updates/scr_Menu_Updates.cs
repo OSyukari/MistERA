@@ -96,7 +96,7 @@ public class scr_Menu_Updates : scr_Menu
     volatile int importDone, importTotal;
     string importStatus;
 
-    bool IsImportRunning => importTask != null || masterDuelPlanTask != null || masterDuelSession != null;
+    bool IsImportRunning => importingKind != null;
 
     // one-click update lists, recomputed only when the catalog/receipts change while idle
     readonly List<ModPackage> allUpdates = new List<ModPackage>();
@@ -300,7 +300,7 @@ public class scr_Menu_Updates : scr_Menu
 
         bool cancellable = service.IsBusy && !service.BlocksGameplay;
         labels[Exit] = Text(cancellable ? "cancel_exit" : "exit");
-        reasons[Exit] = (service.IsBusy && service.BlocksGameplay) || importTask != null ? Text("tooltip_close_busy") : null;
+        reasons[Exit] = (service.IsBusy && service.BlocksGameplay) || IsImportRunning ? Text("tooltip_close_busy") : null;
         tooltips[Exit] = null;
 
         int pending = ModManagerPrefs.PendingCount();
@@ -791,10 +791,41 @@ public class scr_Menu_Updates : scr_Menu
 
     void FinishImportResult(DuelArtImporter.ImportResult res)
     {
-        string kind = importingKind;
         masterDuelSession = null;
         masterDuelPlanTask = null;
         importTask = null;
+        if (res != null && res.Success)
+        {
+            // Even a reimport that skipped every file should repair missing or stale thumbnails.
+            EnsureAssetPackRegistered(res.DestinationPath);
+            StartCoroutine(CacheImportedArt(res));
+        }
+        else ShowImportResult(res);
+    }
+
+    System.Collections.IEnumerator CacheImportedArt(DuelArtImporter.ImportResult res)
+    {
+        try
+        {
+            yield return CardArtCache.RefreshCatalog(ReportImportProgress);
+        }
+        finally
+        {
+            ShowImportResult(res);
+        }
+    }
+
+    void ReportImportProgress(int done, int total)
+    {
+        importDone = done;
+        importTotal = total;
+        dirty = true;
+    }
+
+    void ShowImportResult(DuelArtImporter.ImportResult res)
+    {
+        dirty = true;
+        string kind = importingKind;
         importingRow = null;
         importingKind = null;
         importingSource = null;
@@ -813,7 +844,6 @@ public class scr_Menu_Updates : scr_Menu
                         actions[a].count = res.TotalFilesInDestination;
                 }
             }
-            EnsureAssetPackRegistered(res.DestinationPath);
             importStatus = Text("status_import_done")
                 .Replace("$n$", res.ImportedCount.ToString())
                 .Replace("$skipped$", res.SkippedCount.ToString())

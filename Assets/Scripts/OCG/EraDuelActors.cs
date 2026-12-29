@@ -91,6 +91,17 @@ namespace MistEra.Duels
         // Character baseID standing for an identity, else null.
         public static string Character(int identity) => Dedicated(identity);
 
+        /// <summary>
+        /// True when the actor was instantiated from a dedicated character template (e.g. Ecclesia, Fleurdelis, Raye, Roze)
+        /// rather than a generic racial template (e.g. era_duel_human_Female).
+        /// </summary>
+        public static bool IsDedicatedCharacter(Character_Trainable actor)
+        {
+            if (actor == null || characterCards == null) return false;
+            return (!string.IsNullOrEmpty(actor.BaseID) && characterCards.ContainsKey(actor.BaseID))
+                || (!string.IsNullOrEmpty(actor.baseTemplateID) && characterCards.ContainsKey(actor.baseTemplateID));
+        }
+
         private static string Dedicated(int identity) =>
             dedicated != null && dedicated.TryGetValue(identity, out var id) ? id : null;
 

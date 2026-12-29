@@ -2174,7 +2174,9 @@ public class Character_Factions
         {
             int absHour = (startHour + r) % 24;
             int daysLookahead = startDayOffset + (startHour + r) / 24;
-            if (CurrentJobScheduleFaction(absHour, daysLookahead, false) != null || (extraSchedule != null && extraSchedule.Contains(absHour))) counter = 0;
+            if (CurrentJobScheduleFaction(absHour, daysLookahead, false) != null
+                || FactionUtility.IsHourBlockedByQueuedExpedition(Owner, absHour)
+                || (extraSchedule != null && extraSchedule.Contains(absHour))) counter = 0;
             else
             {
                 counter++;

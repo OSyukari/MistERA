@@ -1874,6 +1874,20 @@ public partial class EvaluationPackage : I_ResultStorage
     /// <summary>
     /// Logs kojo automatically
     /// </summary>
+    bool CanSpeakKojo(Character_Trainable speaker)
+    {
+        if (speaker == null) return false;
+        bool isPlayer = (speaker.SocialIdentity ?? speaker).RefID == 0;
+        if (!isPlayer) return true;
+        // Outside duels, Player (RefID 0) does not emit NPC command Kojo.
+        if (speaker.RefID == 0) return false;
+        // In a duel event, a Player duel copy emits Kojo if and only if the event's
+        // narrative subject is the Player (e.g. a card targeting the Player).
+        // When the narrative subject is an NPC, keep Kojo consistent with that NPC.
+        var subject = p?.SourceEvent?.ResolveNarrativeSubject();
+        return subject != null && (subject.SocialIdentity ?? subject).RefID == 0;
+    }
+
     public List<KojoCollector> LogMessage_Kojo(MessageCollect m = null, Character_Relationship injectRel = null)
     {
         using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Kojo);
@@ -1883,7 +1897,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
         KojoCollector s3 = null, s4 = null;
 
-        if (Doer != null && Doer.RefID != 0)
+        if (CanSpeakKojo(Doer))
         {
             if (response == Memory_Response.Refuse && refusalCausedByDoer)
             {
@@ -1915,7 +1929,7 @@ public partial class EvaluationPackage : I_ResultStorage
                 }
             }
         }
-        if (Receiver != null && Receiver.RefID != 0 && !(response == Memory_Response.Refuse && refusalCausedByDoer))
+        if (CanSpeakKojo(Receiver) && !(response == Memory_Response.Refuse && refusalCausedByDoer))
         {
             var refusalContext = response == Memory_Response.Refuse && !RefusalCausedByDoer && Receiver != Doer
                 ? ResponseEntry.RefusalContext.ReceiverDeclined : ResponseEntry.RefusalContext.None;
@@ -1972,7 +1986,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
         var returnval = false;
 
-        if (Doer != null && Doer.RefID != 0 && Doer != injectChara && !reactedRefs.Contains(Doer.RefID))
+        if (CanSpeakKojo(Doer) && Doer != injectChara && !reactedRefs.Contains(Doer.RefID))
         {
             //var rel = Doer.Relationships.FindRelationshipWith(injectChara);
             //else if (Receiver != null && Receiver != Doer) rel = Doer.Relationships.FindRelationshipWith(Receiver);
@@ -1985,7 +1999,7 @@ public partial class EvaluationPackage : I_ResultStorage
             returnval = true;
             if (injectChara != scr_System_CampaignManager.current.Player) reactedRefs.Add(Doer.RefID);
         }
-        if (Receiver != null && Receiver.RefID != 0 && Receiver != injectChara && !reactedRefs.Contains(Receiver.RefID))
+        if (CanSpeakKojo(Receiver) && Receiver != injectChara && !reactedRefs.Contains(Receiver.RefID))
         {
             if (returnval && scr_System_CampaignManager.current.shortenLogsPrint)
             {
@@ -2008,7 +2022,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
         if (returnval && !Package.actorRefs.Contains(scr_System_CampaignManager.current.Player.RefID))
         {   // if contains playerref, then player join event already printed _joined kojo
-            if (Doer != null && Doer.RefID != 0 && Doer != injectChara)
+            if (CanSpeakKojo(Doer) && Doer != injectChara)
             {
                 var kol = new KojoCollector(injectChara, targetCOM.ID, joinerSuffix);
                 kol.LoadEP(this, Doer);
@@ -2022,7 +2036,7 @@ public partial class EvaluationPackage : I_ResultStorage
                 //var mm = injectChara.Relationships.GetKOJOMessage_Suffix(targetCOM.tooltipID, "_Joined", Doer, m);
                 //if (mm != null) m.messages_before.Add(mm.message);
             }
-            else if (Receiver != null && Receiver.RefID != 0 && Receiver != injectChara && Receiver != Doer)
+            else if (CanSpeakKojo(Receiver) && Receiver != injectChara && Receiver != Doer)
             {
                // Character_Relationship rel = injectChara.Relationships.FindRelationshipWith(Receiver);
                // injectChara.Relationships.GetKOJOMessage_Suffix("_Joined", rightAlign, this, m, rel);
@@ -2049,7 +2063,7 @@ public partial class EvaluationPackage : I_ResultStorage
         List<KojoCollector> results = new List<KojoCollector>();
         if (Doer.isTimeStopped) return results;
 
-        if (Doer != null && Doer.RefID != 0)
+        if (CanSpeakKojo(Doer))
         {
             if (injectChara != null && Doer != injectChara)
             {
@@ -2078,7 +2092,7 @@ public partial class EvaluationPackage : I_ResultStorage
             }
 
         }
-        if (Receiver != null && Receiver.RefID != 0)
+        if (CanSpeakKojo(Receiver))
         {
             if (injectChara != null && Receiver != injectChara) 
             {
@@ -2111,7 +2125,7 @@ public partial class EvaluationPackage : I_ResultStorage
         List<KojoCollector> results = new List<KojoCollector>();
         if (Doer.isTimeStopped) return results;
 
-        if (Doer != null && Doer.RefID != 0)
+        if (CanSpeakKojo(Doer))
         {
             /*
             Character_Relationship rel = null;
@@ -2143,7 +2157,7 @@ public partial class EvaluationPackage : I_ResultStorage
                 if (message != null) results.Add(message);
             }
         }
-        if (Receiver != null && Receiver.RefID != 0)
+        if (CanSpeakKojo(Receiver))
         {
             /*
             Character_Relationship rel = null;
@@ -2193,7 +2207,7 @@ public partial class EvaluationPackage : I_ResultStorage
         if (m == null) m = this.job.m;
         var results = new List<KojoCollector>();
 
-        if (Doer != null && Doer.RefID != 0 && Doer.ClimaxedThisRound)
+        if (CanSpeakKojo(Doer) && Doer.ClimaxedThisRound)
         {
             var kol = new KojoCollector(Doer, this.targetCOM.ID, "_Climax");
             kol.LoadEP(this, this.Receiver != null ? this.Receiver : this.Doer);
@@ -2203,7 +2217,7 @@ public partial class EvaluationPackage : I_ResultStorage
             if (msg != null) results.Add(msg);
             //Doer.Relationships.GetKOJOMessage_Climax(true, this, m);
         }
-        if (Receiver != null && Receiver.RefID != 0 && Receiver.ClimaxedThisRound)
+        if (CanSpeakKojo(Receiver) && Receiver.ClimaxedThisRound)
         {
             var kol = new KojoCollector(Receiver, this.targetCOM.ID, "_Climax");
             kol.LoadEP(this, this.Doer != null ? this.Doer : this.Receiver);
@@ -2275,7 +2289,7 @@ public partial class EvaluationPackage : I_ResultStorage
         var responses = new List<KojoCollector>();
         if (targetCOM == null || Response < Memory_Response.Accept) return responses;
 
-        if (Doer != null && RelationshipManager.CanQueryKojo(Doer) &&
+        if (CanSpeakKojo(Doer) && RelationshipManager.CanQueryKojo(Doer) &&
             (p.MachinePossession ? p.MachineVoice : Doer.Relationships.Personality)?.HasCommandKojo(targetCOM, VariantID, "_After") == true)
         {
             var kol = new KojoCollector(Doer, targetCOM.ID, "_After");
@@ -2283,7 +2297,7 @@ public partial class EvaluationPackage : I_ResultStorage
             var msg = Doer.Relationships.GetKOJOMessage_Suffix(kol, m);
             if (msg != null) responses.Add(msg);
         }
-        if (Receiver != null && Receiver != Doer && RelationshipManager.CanQueryKojo(Receiver) &&
+        if (CanSpeakKojo(Receiver) && Receiver != Doer && RelationshipManager.CanQueryKojo(Receiver) &&
             Receiver.Relationships.Personality.HasCommandKojo(targetCOM, VariantID, "_After"))
         {
             var kol = new KojoCollector(Receiver, targetCOM.ID, "_After");

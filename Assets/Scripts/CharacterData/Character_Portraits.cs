@@ -1046,6 +1046,8 @@ public class PortraitManager
                 _cache_ActivityIcon = null;
             }
         }
+        if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits)
+            Debug.Log($"Portrait selection actor={Owner?.RefID} messageEquipment={activityUsesMessageEquipment} handler={_cache_ActivityPortrait?.GetType().Name} selected=[{_cache_ActivityPortrait_path}] displayed=[{box.currentPortrait}]");
         if (box.currentHandler != _cache_ActivityPortrait || box.currentPortrait != _cache_ActivityPortrait_path)
         {
             if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits) Debug.Log($"{Owner?.CallName} DrawActivityPortrait Tags [{String.Join(" ", tags_active)}] with path {_cache_ActivityPortrait_path}, is same? {box.currentHandler == _cache_ActivityPortrait}");
@@ -1161,6 +1163,8 @@ public class PortraitManager
                 ? Array.Exists(cardOutfit, entry.outfitTags.Contains)
                 : Owner.MatchesPortraitOutfit(entry, entries))) continue;
             tags.Add(entry.EquipmentKey(i));
+            if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits)
+                Debug.Log($"Portrait equipment match actor={Owner.RefID} folder=[{entry.path}]");
         }
     }
 

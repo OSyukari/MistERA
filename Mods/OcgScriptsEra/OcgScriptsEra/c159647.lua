@@ -70,5 +70,6 @@ function s.millop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.ConfirmCards(1-tp,sg)
 		end
 	end
+	Era.NotifyCards(tp,e:GetHandler(),nil,59647)
 	Stage.Notify("duel:59647:destroy_close",tp,59647,0,0)
 end

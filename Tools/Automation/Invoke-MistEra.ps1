@@ -31,6 +31,7 @@ param(
     [switch]$CardArtCache,
     [switch]$DuelPortraits,
     [switch]$DuelPortraitLibrary,
+    [switch]$HikariPortraits,
     [switch]$Indecenturion,
     [switch]$IndecenturionNarration,
     [switch]$PowerPatron,
@@ -77,6 +78,7 @@ param(
     [switch]$DuelLiveCardDisplay,
     [switch]$MatEvents,
     [switch]$EraPendulum,
+    [switch]$EraEventAudit,
     [switch]$SocialReactionP1,
     [switch]$SocialReactionP2,
     [switch]$SocialReactionP3,
@@ -85,6 +87,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if ($Benchmark -and $Action -ne 'Session') { throw 'Benchmark requires Session' }
+if ($HikariPortraits -and ($Action -ne 'Session' -or $DuelPortraitLibrary -or $DuelPortraits)) { throw 'Hikari portraits require a separate Session' }
 if (($DuelPortraits -or $DuelPortraitLibrary) -and $Action -ne 'Session') { throw 'Duel portrait fixtures require Session' }
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
 $root = 'E:\UnityProjects\MistEra_workspace'
@@ -100,6 +103,11 @@ if ($PortraitHandlers) {
         'PortraitHandlerTests.LayeredComposites'
         'PortraitHandlerTests.MessageSwitchAndReopen'
         'PortraitHandlerTests.EquipmentQueuesLayerRefresh'
+        'PortraitHandlerTests.RoomAfterEquipmentSnapshot'
+        'PortraitHandlerTests.EquipmentWhileVisible'
+        'PortraitHandlerTests.EquipmentWhileHidden'
+        'PortraitHandlerTests.EquipmentRefreshInterrupted'
+        'PortraitHandlerTests.HiddenTargetChangeSupersedesEquipmentRefresh'
     )
     $testName = $portraitTests[0]
 }
@@ -183,9 +191,9 @@ if ($EraCountLimits) {
 }
 if ($DuelLoading -or $CardArtCache) {
     $loadingTests = @(
-        'CardArtCacheChecks.StartupScanHandlesStallsProgressAndFailure'
-        'CardArtCacheChecks.StartupBuildReleasesLoadingWhileWorkerDrains'
-        'CardArtCacheChecks.StartupChecksFreshnessWithoutCleaningUnusedFiles'
+        'CardArtCacheChecks.ImportScanHandlesStallsProgressAndFailure'
+        'CardArtCacheChecks.ImportBuildReturnsWhileWorkerDrains'
+        'CardArtCacheChecks.ImportChecksFreshnessWithoutCleaningUnusedFiles'
         'CardArtCacheChecks.DeckRefreshSurvivesUnresolvedPortraitAndMissingImage'
         'CardArtCacheChecks.MissingDuelPortraitRestoresCardFaceOnBothCopiesAndReopen'
     )
@@ -223,6 +231,7 @@ if ($EraTokens) {
     $tokenFilter = '^Ocg(Trinity|DogmatikaBranded|EraGeneric|MIA|Holstein|WombPrison|MindControl|SkyStriker|Goblin|EvilTwin|SugarRush|Phallicism)Checks\..+$'
 }
 if ($BlueArchive) { $testName = 'OcgBlueArchiveChecks.PresetDuels' }
+if ($EraEventAudit) { $testName = 'EraAudit_AliveLiveWinChecks.Alive_NarrationOnly_All8Events_Succeed' }
 if ($DuelArtImporter) { $testName = 'OcgModAndImporterChecks.DuelArtImporterMultiSourceAndMasterDuel' }
 if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
 if ($DuelSexRequests) { $testName = 'EraEventChecks.DuelSexRequestsIgnoreCoverageAndForceAcceptance' }
@@ -406,6 +415,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($EraPendulum) { $exact = $pendulumFilter }
         if ($Anusphere -or $DuelTouch) { $exact = $anusphereFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
+        if ($EraEventAudit) { $exact = '^EraAudit_.+Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
     } else {
         $method = if ($Step -eq 'Timeout') { 'Compile' } else { $Step }
@@ -579,6 +589,12 @@ function Invoke-EditorStep([string]$Step) {
                     }
                 }
             }
+            if ($EraEventAudit) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (EraAudit_.+Checks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 1) { throw 'Incomplete EraEventAudit discovery' }
+            }
             if ($testName -ceq 'OcgArgostarsChecks') {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (OcgArgostarsChecks\..+)$') { $Matches[1] }
@@ -707,7 +723,7 @@ try {
     $failure = $null
     try {
         Assert-EditorIdle
-        $summary = & $sync -Worker $worker -RunnerLock $lease.Lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $EraTokens -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents -or $EraPendulum) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary
+        $summary = & $sync -Worker $worker -RunnerLock $lease.Lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $EraTokens -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch -or $MatEvents -or $EraPendulum) -DuelPortraits:$DuelPortraits -DuelPortraitLibrary:$DuelPortraitLibrary -HikariPortraits:$HikariPortraits
         $snapshot = $summary.Snapshot
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary

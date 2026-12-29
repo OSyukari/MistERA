@@ -32,6 +32,11 @@ function c79894.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local g3=Duel.SelectMatchingCard(tp,Card.IsAbleToGraveAsCost,tp,0,LOCATION_MZONE,1,1,nil)
 	g1:Merge(g2)
 	g1:Merge(g3)
+	-- Preserve any stored host from the tributed MadMachine (or opponent monster) before sending to GY.
+	local mc=g2:GetFirst()
+	local oc=g3:GetFirst()
+	local stored=(mc and Era.MachineHost(mc)) or (oc and Era.MachineHost(oc)) or nil
+	e:SetLabelObject(stored)
 	Duel.SendtoGrave(g1,REASON_COST)
 end
 function c79894.spfilter(c,e,tp)
@@ -56,6 +61,8 @@ function c79894.activate(e,tp,eg,ep,ev,re,r,rp)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,true,false,POS_FACEUP)>0 then
 		tc:CompleteProcedure()
+		local stored=e:GetLabelObject()
+		if stored then Era.MachineIntake(tc,stored) end
 		local host=Era.MachineHost(tc)
 		if host then Era.Trigger(c,"call",host,0,tc) end
 	end

@@ -4727,6 +4727,14 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             sleepHour = Math.Min(sleepHour, Math.Max(1, sessionWake));
         }
 
+        // up in time for a queued/gathering player expedition: 1-hour wake-up buffer before departure
+        int expeditionWake = RecreationUtility.MinutesUntilExpeditionWake(this);
+        if (expeditionWake != int.MaxValue)
+        {
+            allowsSleep = allowsSleep && expeditionWake > 0;
+            sleepHour = Math.Min(sleepHour, Math.Max(1, expeditionWake));
+        }
+
         // Player only: while a forceSleep status (e.g. postpartum/post-op recovery) is active, sleep straight
         // through its remaining duration instead of being capped at the usual sleep need. NPCs don't need
         // this - their sleep node keeps re-sleeping them while shouldSleep stays true.

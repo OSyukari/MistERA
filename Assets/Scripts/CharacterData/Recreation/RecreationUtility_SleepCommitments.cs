@@ -107,18 +107,31 @@ public static partial class RecreationUtility
                 break;
             }
         }
-        else if (party != null)
+        else
         {
             var windows = PlannedExpeditionWindows(f, nowAbs);
             for (int i = 0; i < windows.Count; i++)
             {
                 int ready = windows[i].start * 60 - WakeUpBufferHours(from, windows[i].venue) * 60;
                 if (ready >= untilMinute) continue;
+                string partyName = party != null && party.ID == windows[i].venue ? party.FactionDisplayName : "";
+                if (string.IsNullOrEmpty(partyName) && f.TrackedPartyRef != null)
+                {
+                    for (int t = 0; t < f.TrackedPartyRef.Count; t++)
+                    {
+                        var job = scr_System_CampaignManager.current?.FindJobInstanceByID(f.TrackedPartyRef[t]) as Job_Expedition;
+                        if (job?.FactionOwner_Party != null && job.FactionOwner_Party.ID == windows[i].venue)
+                        {
+                            partyName = job.FactionOwner_Party.FactionDisplayName;
+                            break;
+                        }
+                    }
+                }
                 into.Add(new SleepCommitment()
                 {
                     readyMinute = ready,
                     line = LocalizeDictionary.QueryThenParse("ui_sleepChoice_commitment_expedition")
-                        .Replace("$party$", party.FactionDisplayName).Replace("$start$", DescribeStart(windows[i].start)),
+                        .Replace("$party$", partyName).Replace("$start$", DescribeStart(windows[i].start)),
                 });
             }
         }

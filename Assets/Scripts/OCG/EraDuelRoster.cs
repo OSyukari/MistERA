@@ -364,6 +364,7 @@ namespace MistEra.Duels
             var identity = actor?.SocialIdentity;
             if (identity == null) return false;
             if (!identity.isTemporaryActor) return true;
+            if (EraDuelActors.IsDedicatedCharacter(identity)) return true;
             if (practiceCopies != null)
                 foreach (var pair in practiceCopies)
                     if (pair.Value == identity.RefID)
@@ -580,7 +581,8 @@ namespace MistEra.Duels
             foreach (var card in cards)
             {
                 if (card.id == DeckCatalog.PlayerCardId) continue;
-                if (card.type != "Token" && card.type?.Contains("Monster") != true) continue;
+                bool isMonsterOrToken = card.type == "Token" || card.type?.Contains("Monster") == true;
+                if (!isMonsterOrToken && string.IsNullOrEmpty(card.eraGender)) continue;
                 if (string.IsNullOrEmpty(card.eraGender) && Links(card.id) == null) continue;
                 for (int slot = 0; slot < Count(card.id); slot++)
                 {
@@ -759,9 +761,14 @@ namespace MistEra.Duels
         public static string ExactGender(Character_Trainable actor)
         {
             if (actor == null) return null;
-            bool femaleApp = actor.Appearance == Humanoid_GenderAppearance.Female;
-            bool hasPenis = actor.Body != null && actor.Body.HasBodyTag("penis");
-            if (femaleApp && hasPenis) return "Futanari";
+            if (actor.Body != null)
+            {
+                bool hasPenis = actor.Body.HasBodyTag("penis");
+                bool hasVagina = actor.Body.HasBodyTag("vagina");
+                if (hasPenis && hasVagina) return "Futanari";
+                if (hasVagina) return "Female";
+                if (hasPenis) return "Male";
+            }
             return actor.isFemale ? "Female" : "Male";
         }
 

@@ -593,4 +593,123 @@ Debug.ReloadFieldEnd()";
         Assert.IsEmpty(scriptErrors, string.Join("\n", scriptErrors));
         host.Dispose();
     }
+
+    [Test]
+    public static void HEroineStage_TenVoltageCounters_SetsTrapAndFiresTrain()
+    {
+        string lua = GenderHeader + @"
+Debug.SetAIName('Argostars')
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI, 5)
+Debug.SetPlayerInfo(0, 8000, 0, 0)
+Debug.SetPlayerInfo(1, 8000, 0, 0)
+local stage=Debug.AddCard(79545, 0, 0, LOCATION_SZONE, 5, POS_FACEUP)
+Debug.PreAddCounter(stage, COUNTER_VOLTAGE, 9)
+Debug.AddCard(79546, 0, 0, LOCATION_HAND, 0, POS_FACEUP)
+Debug.AddCard(99578, 0, 0, LOCATION_DECK, 0, POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+
+        bool actTimeout = false, stageTriggered = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!actTimeout)
+                {
+                    int act = FindAct(p, 79546);
+                    if (act >= 0) { actTimeout = true; return p.Activate(act); }
+                }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.EffectYesNo && p.Card.Code == 79545)
+            {
+                stageTriggered = true;
+                return p.Yes();
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int act = FindAct(p, 79545);
+                if (act >= 0) { stageTriggered = true; return p.Chain(act); }
+                return p.Pass();
+            }
+            if (p.Kind == OcgPromptKind.YesNo) return p.No(); // decline 79546 optional banish
+            return DefaultSelect(p);
+        });
+
+        Assert.IsTrue(actTimeout, "79546 should activate to trigger 10th Voltage Counter on 79545");
+        Assert.IsTrue(stageTriggered, "79545 ④ should trigger when reaching 10 Voltage Counters");
+        Assert.IsTrue(HasHit(hits, "duel:79545:train", out _), "79545 ④ should fire duel:79545:train");
+        Assert.IsNotNull(FindSZone(board.Players[0], 99578), "79545 ④ should Set 99578 in S/T Zone");
+    }
+
+    [Test]
+    public static void ArgostarsContinuousTraps_PrepareInRoster_AndPassTrainEligibility()
+    {
+        Init();
+        var trapCards = new[]
+        {
+            new CardsDB.CardInfo { id = 99578, name = "E.R.ARG☆S-Fierce Parthe", type = "Trap Card", race = "Continuous", eraGender = "Female", eraCharacter = "era_duel_1684", eraLinks = new[] { 1684 } },
+            new CardsDB.CardInfo { id = 99579, name = "E.R.ARG☆S-Glorious Adra", type = "Trap Card", race = "Continuous", eraGender = "Female", eraCharacter = "era_duel_1680", eraLinks = new[] { 1680 } },
+            new CardsDB.CardInfo { id = 65889305, name = "Argostars - Lightning Tydeu", type = "Trap Card", race = "Continuous", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 91284003, name = "Argostars - Swift Capane", type = "Trap Card", race = "Continuous", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 38379052, name = "Argostars - Slayer Eteo", type = "Trap Card", race = "Continuous", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 24224830, name = "Called by the Grave", type = "Spell Card", race = "Quick-Play", eraCharacter = "era_duel_1263" }
+        };
+
+        var prevCampaign = scr_System_CampaignManager.current;
+        var host = new UnityEngine.GameObject("ArgostarsRosterTestHost");
+        var created = new List<Character_Trainable>();
+        var byRef = new Dictionary<int, Character_Trainable>();
+        try
+        {
+            const System.Reflection.BindingFlags fields = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var campaign = host.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields).SetValue(campaign, byRef);
+            scr_System_CampaignManager.current = campaign;
+
+            int nextRef = 100;
+            Character_Trainable MakeActor(bool temporary)
+            {
+                int id = nextRef++;
+                var actor = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+                typeof(Character_Trainable).GetField("referenceID", fields).SetValue(actor, id);
+                actor.isTemporaryActor = temporary;
+                byRef[id] = actor;
+                created.Add(actor);
+                return actor;
+            }
+
+            var owner = MakeActor(temporary: false);
+            var roster = new EraDuelRoster();
+            roster.Configure(trapCards);
+            roster.BindDuelist(0, owner.RefID);
+            roster.Prepare(trapCards, _ => null, (_, __) => MakeActor(temporary: true));
+
+            Assert.IsNull(roster.Resolve(24224830), "Genderless Spell with eraCharacter only must not be assigned in roster");
+
+            var eligibleMethod = typeof(EraDuelEvents).GetMethod("Eligible", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(eligibleMethod, "EraDuelEvents.Eligible should exist");
+
+            foreach (int trapId in new[] { 99578, 99579, 65889305, 91284003, 38379052 })
+            {
+                var athlete = roster.Resolve(trapId);
+                Assert.IsNotNull(athlete, $"Argostars Continuous Trap {trapId} must be assigned in EraDuelRoster");
+                var scopes = new Dictionary<string, List<Character_Trainable>>
+                {
+                    ["duelOwner"] = new List<Character_Trainable> { owner },
+                    ["duelTargets"] = new List<Character_Trainable> { athlete }
+                };
+                foreach (int sourceCard in new[] { 59596, 79545, 79546 })
+                {
+                    bool ok = (bool)eligibleMethod.Invoke(null, new object[] { sourceCard, "train", scopes, roster });
+                    Assert.IsTrue(ok, $"EraDuelEvents.Eligible should accept ({sourceCard}, train) for trap {trapId}");
+                }
+            }
+        }
+        finally
+        {
+            scr_System_CampaignManager.current = prevCampaign;
+            UnityEngine.Object.DestroyImmediate(host);
+            foreach (var actor in created) UnityEngine.Object.DestroyImmediate(actor);
+        }
+    }
 }

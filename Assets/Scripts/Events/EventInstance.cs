@@ -357,6 +357,29 @@ public class EventInstance
     /// </summary>
     public Dictionary<string, List<string>> AppendStrings = new Dictionary<string, List<string>>();
     [JsonIgnore] internal HashSet<string> usedKojoKeys;
+    [NonSerialized, JsonIgnore] internal Character_Trainable CurrentNarrativeSubject;
+
+    /// <summary>
+    /// Resolves the active narrative subject of this event (updated from UISpec.PortraitRefKey on each line,
+    /// falling back to the first declared PortraitRefKey in the event definition before the first line runs).
+    /// </summary>
+    internal Character_Trainable ResolveNarrativeSubject()
+    {
+        if (CurrentNarrativeSubject != null) return CurrentNarrativeSubject;
+        var entries = currentEvent?.events;
+        if (entries != null)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                string key = entries[i]?.UISpec?.PortraitRefKey;
+                if (string.IsNullOrEmpty(key)) continue;
+                if (key == "self") return Self;
+                if (Targets != null && Targets.TryGetValue(key, out var list) && list != null && list.Count > 0 && list[0] != null)
+                    return list[0];
+            }
+        }
+        return null;
+    }
 
     // Header checks, snapshots and redisplay can parse one entry several times.
     // Keep only the authored choices stable. Actor names and other tokens still resolve normally.

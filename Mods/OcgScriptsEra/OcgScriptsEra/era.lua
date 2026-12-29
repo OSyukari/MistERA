@@ -6016,13 +6016,14 @@ local function pay(n)
 end
 local function model(c,t)
 	local code,owner=Era.OriginCode(t),Era.OriginOwner(t)
+	local keep=std-RESET_TOFIELD
 	Era.SetStoredCharacter(c,c,code,owner)
-	single(c,EFFECT_ADD_SETCODE,SET_KAIKAN_MAIDEN,std)
-	Era.SetGender(c,c,ERA_GENDER_FEMALE,std)
+	single(c,EFFECT_ADD_SETCODE,SET_KAIKAN_MAIDEN,keep)
+	Era.SetGender(c,c,ERA_GENDER_FEMALE,keep)
 	if c:GetOriginalCode()==59770 then
-		single(c,EFFECT_SET_BASE_ATTACK,math.max(2000,t:GetTextAttack()+500),std)
-		single(c,EFFECT_SET_BASE_DEFENSE,math.max(2000,t:GetTextDefense()+500),std)
-	else single(c,EFFECT_ADD_SETCODE,SET_KAIKANJU,std) end
+		single(c,EFFECT_SET_BASE_ATTACK,math.max(2000,t:GetTextAttack()+500),keep)
+		single(c,EFFECT_SET_BASE_DEFENSE,math.max(2000,t:GetTextDefense()+500),keep)
+	else single(c,EFFECT_ADD_SETCODE,SET_KAIKANJU,keep) end
 end
 local function boss(c,id)
 	local synch=id==59770

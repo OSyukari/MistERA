@@ -11,7 +11,7 @@ namespace MistEra.Duels
     // Card art thumbnails for card faces drawn small (tiles): each image downscaled to fit ThumbSize, with its mip chain,
     // stored as raw RGBA32 in <game folder>/TexCache/Cards/<path hash>.texcache. Reading one skips the source
     // decode. Every image format goes through the same cache; only the decoder differs (libwebp on a worker for WebP,
-    // UnityWebRequestTexture for everything else). The boot pass builds a thumbnail for every OCG and ERA card image, and a
+    // UnityWebRequestTexture for everything else). Import refreshes OCG and ERA thumbnails, and a
     // draw that misses (such as a character still shown as card art) builds the same file. A thumbnail is rebuilt when its source's size or write time
     // changes. Nothing is ever written next to the sources (a linked MDPro3 install stays untouched). When the game folder
     // is not writable, nothing is cached and thumbnails are built in memory as they are drawn.
@@ -24,7 +24,7 @@ namespace MistEra.Duels
         static string root; // null when the game folder is not writable
         static readonly object cleanupGate = new object();
         // A filesystem call cannot be interrupted safely. Keep on-demand thumbnails in memory
-        // until an abandoned boot pass has actually stopped touching the cache.
+        // until an abandoned import pass has actually stopped touching the cache.
         static volatile Task draining;
         static bool DiskAvailable => root != null && draining?.IsCompleted != false;
         const int IdleSeconds = 30;
@@ -438,7 +438,32 @@ namespace MistEra.Duels
             }
         }
 
-        // Boot: makes sure every source has a current thumbnail. Current ones are only header-checked, on a worker.
+        public static IEnumerator RefreshCatalog(Action<int, int> progress)
+        {
+            var cards = DuelCatalog.Current?.AllCards;
+            if (cards == null || cards.Count == 0) yield break;
+            var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            float lastYield = Time.realtimeSinceStartup;
+            using (var artwork = new DuelArtwork())
+            {
+                for (int i = 0; i < cards.Count; i++)
+                {
+                    try { artwork.AddArtFiles(cards[i], files); }
+                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                    {
+                        Debug.LogWarning($"Card art discovery interrupted: {ex.Message}. Continuing with on-demand thumbnails.");
+                        yield break;
+                    }
+                    if (Time.realtimeSinceStartup - lastYield < 0.05f) continue;
+                    progress(i + 1, cards.Count);
+                    yield return null;
+                    lastYield = Time.realtimeSinceStartup;
+                }
+            }
+            yield return BuildCoroutine(files, (_, done, total) => progress(done, total), progress);
+        }
+
+        // Import: makes sure every source has a current thumbnail. Current ones are only header-checked, on a worker.
         // WebP builds entirely on workers; other formats decode on Unity's worker, and only their pixel copy runs here.
         // Only inspect catalog sources here. Link changes trigger background cleanup of unused thumbnails.
         public static IEnumerator BuildCoroutine(ICollection<string> sources, Action<string, int, int> onCheck, Action<int, int> onProgress)

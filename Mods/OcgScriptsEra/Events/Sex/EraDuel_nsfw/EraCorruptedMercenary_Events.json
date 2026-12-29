@@ -15,7 +15,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
-            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+            {"option":"execute com_sex_P_missionary","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39620_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
@@ -36,7 +37,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
-            {"option":"execute com_sex_finger_caress_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_A","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+            {"option":"execute com_sex_finger_caress_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_A","repeat":12,"forceAccept":true,"autoUndress":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39621_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
@@ -56,7 +58,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
-            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+            {"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39622_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
@@ -76,7 +79,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
-            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+            {"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":12,"forceAccept":true,"autoUndress":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39623_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},
@@ -97,7 +101,8 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"act1"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"act1","options":[
-            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","repeat":12,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"}
+            {"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B_force","repeat":12,"forceAccept":true,"autoUndress":true,"ignoreRequireExisting":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSilent":true,"apSuccessLabel":"line1","apFailureLabel":"line1"},
+            {"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","line1"]}]}
           ]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line1","line":"ed_cm_39624_ep","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"act1"},"nextEntryLabel":"flush1"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush1","line":"","nextEntryLabel":"completed","Results":[{"Type":"FlushAPReport","arguments":["act1"]}]},

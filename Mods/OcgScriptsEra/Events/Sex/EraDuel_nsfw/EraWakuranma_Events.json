@@ -2625,7 +2625,7 @@
       },
       {
         "ID": "EraDuel_40074_trap_f",
-        "_comment": "JP 40074_惑乱魔プティカ.ERB @SEXTEXT_40074_2_1 female branch. Source EROTIC_MOVE 丸飲み -> retains com_eraduel_vore_sacrifice stub (Option 0) + com_sex_eraduel_full_caress fallback (Option 1, 2 segs, repeat 6).",
+        "_comment": "JP 40074_惑乱魔プティカ.ERB @SEXTEXT_40074_2_1 female branch. Source EROTIC_MOVE 丸飲み -> com_sex_eraduel_vore_sacrifice (Option 0, 2 segs, repeat 6) + com_sex_eraduel_full_caress fallback (Option 1). apSilent=true on start so portraitFromAP and FlushAPReport('start') bind to the executed AP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2689,15 +2689,10 @@
                     ]
                   }
                 ],
+                "apSilent": true,
                 "apSuccessLabel": "body",
-                "apFailureLabel": "fallback"
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "fallback",
-            "options": [
+                "apFailureLabel": "body"
+              },
               {
                 "option": "fallback com_sex_eraduel_full_caress",
                 "apSegmentLines": [
@@ -2745,7 +2740,7 @@
             "line": "ed_wk_40074_tf",
             "UISpec": {
               "portraitRefKey": "target",
-              "portraitFromAP": "fallback"
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "flush"
           },
@@ -2758,7 +2753,7 @@
               {
                 "Type": "FlushAPReport",
                 "arguments": [
-                  "fallback"
+                  "start"
                 ]
               }
             ]
@@ -2786,7 +2781,7 @@
       },
       {
         "ID": "EraDuel_40074_trap_m",
-        "_comment": "JP 40074_惑乱魔プティカ.ERB @SEXTEXT_40074_2_1 male/futa branch. Source EROTIC_MOVE 丸飲み -> retains com_eraduel_vore_sacrifice stub (Option 0) + com_sex_eraduel_full_caress fallback (Option 1, 2 segs, repeat 6).",
+        "_comment": "JP 40074_惑乱魔プティカ.ERB @SEXTEXT_40074_2_1 male/futa branch. Source EROTIC_MOVE 丸飲み -> com_sex_eraduel_vore_sacrifice (Option 0, 2 segs, repeat 6) + com_sex_eraduel_full_caress fallback (Option 1). apSilent=true on start so portraitFromAP and FlushAPReport('start') bind to the executed AP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2850,15 +2845,10 @@
                     ]
                   }
                 ],
+                "apSilent": true,
                 "apSuccessLabel": "body",
-                "apFailureLabel": "fallback"
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "fallback",
-            "options": [
+                "apFailureLabel": "body"
+              },
               {
                 "option": "fallback com_sex_eraduel_full_caress",
                 "apSegmentLines": [
@@ -2906,7 +2896,7 @@
             "line": "ed_wk_40074_tm",
             "UISpec": {
               "portraitRefKey": "target",
-              "portraitFromAP": "fallback"
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "flush"
           },
@@ -2919,7 +2909,7 @@
               {
                 "Type": "FlushAPReport",
                 "arguments": [
-                  "fallback"
+                  "start"
                 ]
               }
             ]
@@ -9623,7 +9613,7 @@
       },
       {
         "ID": "EraDuel_99072_capture",
-        "_comment": "JP 99072_淫涂的蜜穴.ERB @SEXTEXT_99072_1_1 (intensity 100 -> 2 segs, repeat 6). Source EROTIC_MOVE 丸飲み -> retains com_eraduel_vore_sacrifice stub (Option 0) + com_sex_eraduel_full_caress fallback (Option 1). apKojoMode MilestonesOnly for authored Wakuranma whispers.",
+        "_comment": "JP 99072_淫涂的蜜穴.ERB @SEXTEXT_99072_1_1 (intensity 100 -> 2 segs, repeat 6). Source EROTIC_MOVE 丸飲み -> com_sex_eraduel_vore_sacrifice (Option 0) + com_sex_eraduel_full_caress fallback (Option 1). apSilent=true on start and apKojoMode MilestonesOnly for authored Wakuranma whispers.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -9687,15 +9677,11 @@
                     ]
                   }
                 ],
+                "apSilent": true,
                 "apSuccessLabel": "body",
-                "apFailureLabel": "fallback"
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "fallback",
-            "options": [
+                "apFailureLabel": "body",
+                "apKojoMode": "MilestonesOnly"
+              },
               {
                 "option": "fallback com_sex_eraduel_full_caress",
                 "apSegmentLines": [
@@ -9744,7 +9730,7 @@
             "line": "ed_wk_99072_cap",
             "UISpec": {
               "portraitRefKey": "target",
-              "portraitFromAP": "fallback"
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "flush"
           },
@@ -9757,7 +9743,7 @@
               {
                 "Type": "FlushAPReport",
                 "arguments": [
-                  "fallback"
+                  "start"
                 ]
               }
             ]

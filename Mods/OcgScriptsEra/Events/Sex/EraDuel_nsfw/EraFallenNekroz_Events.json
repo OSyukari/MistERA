@@ -760,7 +760,7 @@
             "options": [
               {
                 "option": "high",
-                "Conditions": [
+                "self_chara_conditions": [
                   {
                     "parameters": [
                       "appendStringEquals",
@@ -781,7 +781,7 @@
               },
               {
                 "option": "mid",
-                "Conditions": [
+                "self_chara_conditions": [
                   {
                     "parameters": [
                       "appendStringEquals",
@@ -1134,7 +1134,7 @@
             "options": [
               {
                 "option": "master",
-                "Conditions": [
+                "self_chara_conditions": [
                   {
                     "parameters": [
                       "appendStringEquals",

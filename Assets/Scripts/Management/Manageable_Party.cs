@@ -424,13 +424,36 @@ public class Manageable_Party : I_IsJobGiver
             this.Job.ExpeditionResults.Clear();
             this._recurringTicked = true;
 
-            foreach(var c in this.ManagedChara)
+            var cannotFightNames = new List<string>();
+            var cannotFightCharas = new List<Character_Trainable>();
+            foreach (var c in this.ManagedChara)
             {
                 if (this.charaPartyComposition.ContainsKey(c.RefID) && !c.canFight)
                 {
-                    this.Job.AddResult("failed to start expedition due to chara cannot fight", new List<string>(), new List<Character_Trainable>() { c });
-                    return false;
+                    cannotFightNames.Add(c.FirstName);
+                    cannotFightCharas.Add(c);
                 }
+            }
+            if (cannotFightCharas.Count > 0)
+            {
+                string reason = LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_cannotFight");
+                var details = new List<string>();
+                foreach (var name in cannotFightNames)
+                    details.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_member_blocked")
+                        .Replace("$name$", name)
+                        .Replace("$reason$", reason));
+                string detailText = String.Join("、", details);
+                this.Job.AddResult(
+                    LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_cancel_cannotFight")
+                        .Replace("$names$", String.Join("、", cannotFightNames)),
+                    new List<string>(),
+                    cannotFightCharas);
+                this.Job.PostPlayerExpeditionLog(
+                    LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_musterFailed")
+                        .Replace("$party$", this.FactionDisplayName)
+                        .Replace("$expName$", this.Job.ExpeditionName)
+                        .Replace("$details$", detailText));
+                return false;
             }
 
             Job.RemainingMinutes = Job.Expedition.Base.DurationHour > 0 ? Job.Expedition.Base.DurationHour * 60 : -1;
@@ -553,7 +576,7 @@ public class Manageable_Party : I_IsJobGiver
         bool canAct = true;
         foreach(var i in this.ManagedChara)
         {
-            if (!i.canAct)
+            if (!i.canAct && !i.isSleeping)
             {
                 canAct = false;
                 ttips.Add(LocalizeDictionary.QueryThenParse("ui_management_partyAvailability_cannotAct").Replace("$name$", i.FirstName));
@@ -686,6 +709,8 @@ public class Manageable_Party : I_IsJobGiver
         // waiting for the next hourly tick. See FactionUtility.TryGetPartyGatheringOverride.
         var scheduleRefreshMsg = new List<string>();
         c.FactionManager.UpdateSchedule(ref scheduleRefreshMsg);
+        if (isPlayerFaction && Job != null && (Job.status == Job_Expedition.ExpeditionStatus.queued || Job.status == Job_Expedition.ExpeditionStatus.gathering))
+            RecreationUtility.WakeForExpeditions(c);
     }
 
     // ---------------- party wardrobe ---------------- //
@@ -1143,6 +1168,11 @@ public class Manageable_Party : I_IsJobGiver
         OwnerFaction = owner;
         this.ID = id;
         DisplayName = "new party";
+        if (owner != null && owner.isPlayerFaction && scr_System_Time.current != null)
+        {
+            var now = scr_System_Time.current.getCurrentTime();
+            StartHour = now.Minute < 30 ? now.Hour : (now.Hour + 1) % 24;
+        }
         this._job = new Job_Expedition(this);
         this.innerJobRef = scr_System_CampaignManager.current.Register(this._job);
 

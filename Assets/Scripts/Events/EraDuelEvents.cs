@@ -306,10 +306,18 @@ public static class EraDuelEvents
     static bool GoblinLowPride(Character_Trainable receiver) =>
         receiver?.SocialIdentity?.Relationships?.CurrentPride <= PrideLevel.Low;
 
+    static bool IsDefined(Character_Trainable actor, MistEra.Duels.EraDuelRoster roster)
+    {
+        if (actor == null) return false;
+        if (roster != null) return roster.HasDefinedActor(actor);
+        var identity = actor.SocialIdentity;
+        return identity != null && (!identity.isTemporaryActor || MistEra.Duels.EraDuelActors.IsDedicatedCharacter(identity));
+    }
+
     internal static bool CanApplyPilicaStageEight(Character_Trainable source, Character_Trainable recipient,
         MistEra.Duels.EraDuelRoster roster)
     {
-        bool Defined(Character_Trainable actor) => roster?.HasDefinedActor(actor) ?? !actor.SocialIdentity.isTemporaryActor;
+        bool Defined(Character_Trainable actor) => IsDefined(actor, roster);
         return source != null && recipient != null && source.SocialIdentity != recipient.SocialIdentity &&
             (Defined(source) || Defined(recipient)) && recipient.Body?.HasBodyTag("anus") == true &&
             source.Body?.HasBodyTag("arm") == true;
@@ -328,7 +336,7 @@ public static class EraDuelEvents
         bool Defined(string key)
         {
             if (!scopes.TryGetValue(key, out var actors) || actors == null || actors.Count != 1) return false;
-            return roster != null ? roster.HasDefinedActor(actors[0]) : actors[0]?.SocialIdentity?.isTemporaryActor == false;
+            return IsDefined(actors[0], roster);
         }
         Character_Trainable Single(string key) => scopes.TryGetValue(key, out var actors) && actors?.Count == 1 ? actors[0] : null;
         bool Pair(string a, string b)
@@ -422,7 +430,11 @@ public static class EraDuelEvents
             return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner") && Has("duelTargets", "vagina");
         }
         if (card is (>= 39721 and <= 39725) or 59720)
+        {
+            if (card == 39725 && trigger == "endPhase")
+                return Defined("duelOpponent") && Has("duelOpponent", "vagina");
             return trigger == "attack_monster" ? Defined("duelTargets") : Defined("duelOpponent");
+        }
         if (card is >= 39620 and <= 39624)
         {
             return card switch
@@ -787,9 +799,9 @@ public static class EraDuelEvents
                 return Pair("duelTargets", "duelSource") && HasPenis("duelSource")
                     && Has("duelTargets", "breast") && Has("duelTargets", "arm");
             if (card == 59652 && trigger == "attach")
-                return Pair("duelTargets", "duelSource") && HasPenis("duelSource");
+                return Pair("duelTargets", "duelSource") && HasPenis("duelSource") && Has("duelTargets", "vagina");
             if (card == 79651 && trigger == "den")
-                return Pair("duelSource", "duelOpponent") && HasPenis("duelSource");
+                return Pair("duelSource", "duelOpponent") && HasPenis("duelSource") && Has("duelOpponent", "vagina");
             if ((card == 39652 && trigger is "train" or "reaction")
                 || (card == 59650 && trigger is "summon" or "stench")
                 || (card == 59652 && trigger == "birth")
@@ -799,7 +811,12 @@ public static class EraDuelEvents
                 return Defined("duelTargets");
             if (card == 39653 && trigger == "stop")
                 return Defined("duelTargets");
-            return Pair("duelSource", "duelTargets") && HasPenis("duelSource");
+            return Pair("duelSource", "duelTargets") && HasPenis("duelSource")
+                && (card == 39650 && trigger == "weaken"
+                    ? Has("duelTargets", "mouth")
+                    : (card is 59650 or 59652 && trigger is "equip" or "attack" or "boost")
+                        ? Has("duelTargets", "vagina")
+                        : (Has("duelTargets", "vagina") || Has("duelTargets", "anus")));
         }
         if (card is 39770 or 39771 or 39772 or 39774 or 39775 or 39776 or 59774 or 59775 or 79775 or 79777 or 99770 or 99771)
         {
@@ -1570,7 +1587,7 @@ public static class EraDuelEvents
         values["rogueBust"] = new List<string> { bust };
         bool hasPenis = owner?.Body?.HasBodyTag("penis") == true;
         bool pair = owner != null && owner.SocialIdentity != host.SocialIdentity;
-        bool solo = roster != null ? roster.HasDefinedActor(host) : host.SocialIdentity?.isTemporaryActor == false;
+        bool solo = IsDefined(host, roster);
         string oral = hasPenis ? "oral" : "lick";
         if (trigger == "capture") return hasPenis ? "penetrate" : "caress";
         if (trigger == "feast")
@@ -1628,7 +1645,7 @@ public static class EraDuelEvents
         if (!scopes.TryGetValue("duelTargets", out var targets) || targets == null || targets.Count == 0 || targets[0] == null)
             return;
         var host = targets[0];
-        bool solo = roster != null ? roster.HasDefinedActor(host) : host.SocialIdentity?.isTemporaryActor == false;
+        bool solo = IsDefined(host, roster);
         values["plantHostDefined"] = new List<string> { solo ? "1" : "0" };
         if (trigger is "transform" or "battle")
         {
@@ -1700,7 +1717,7 @@ public static class EraDuelEvents
         bool pair = hasOwner && hasSrc && owners[0].SocialIdentity != srcs[0].SocialIdentity;
         bool hasPenis = hasOwner && owners[0].Body?.HasBodyTag("penis") == true;
         if (!hasSrc) return false;
-        bool Defined(Character_Trainable actor) => roster?.HasDefinedActor(actor) ?? actor.SocialIdentity?.isTemporaryActor == false;
+        bool Defined(Character_Trainable actor) => IsDefined(actor, roster);
         bool solo = Defined(srcs[0]) && srcs[0].Body?.HasBodyTag("vagina") == true && srcs[0].Body.HasBodyTag("arm");
         bool mouth = srcs[0].Body?.HasBodyTag("mouth") == true;
         bool hand = pair && hasPenis && srcs[0].Body?.HasBodyTag("arm") == true;
@@ -3015,8 +3032,7 @@ public static class EraDuelEvents
             {
                 var target = duelScopes["duelTargets"][0];
                 var source = duelScopes.TryGetValue("duelSource", out var orcs) && orcs.Count == 1 ? orcs[0] : null;
-                bool Defined(Character_Trainable c) => c != null && (roster != null
-                    ? roster.HasDefinedActor(c) : c.SocialIdentity?.isTemporaryActor == false);
+                bool Defined(Character_Trainable c) => IsDefined(c, roster);
                 bool solo = Defined(target);
                 var actions = OrcActions(card, triggers[0], source, target, solo || Defined(source), solo);
                 // Only 39920's destruction subtracts directed resistance. Battle
@@ -3213,10 +3229,10 @@ public static class EraDuelEvents
             if ((card is 39726 or 79748) && triggers[0] == "activate")
             {
                 bool s1 = duelScopes.TryGetValue("duelTargets", out var pt) && pt?.Count == 1
-                    && (roster != null ? roster.HasDefinedActor(pt[0]) : pt[0]?.SocialIdentity?.isTemporaryActor == false);
+                    && IsDefined(pt[0], roster);
                 var po = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1 ? owners[0] : null;
                 var pj = pt?.Count == 1 ? pt[0] : null;
-                bool poDef = po != null && (roster != null ? roster.HasDefinedActor(po) : po.SocialIdentity?.isTemporaryActor == false);
+                bool poDef = IsDefined(po, roster);
                 bool s2 = po != null && pj != null && po.SocialIdentity != pj.SocialIdentity && (s1 || poDef)
                     && po.Body?.HasBodyTag("penis") == true && pj.Body?.HasBodyTag("vagina") == true;
                 appendStrings["pinzhenStage1"] = new List<string> { s1 ? "1" : "0" };
@@ -3780,7 +3796,7 @@ public static class EraDuelEvents
             {
                 if (!best.AppendStrings.ContainsKey("mcResolved")) { done?.Invoke(); return; }
                 bool climaxed = commandUser.Body.ClimaxOccurrenceCount > before;
-                bool solo = roster != null ? roster.HasDefinedActor(commandUser) : !commandUser.SocialIdentity.isTemporaryActor;
+                bool solo = IsDefined(commandUser, roster);
                 var partner = duelScopes.TryGetValue("duelOpponent", out var opponents) && opponents.Count == 1 ? opponents[0] : null;
                 bool paired = partner != null && partner.SocialIdentity != commandUser.SocialIdentity &&
                     partner.Body?.HasBodyTag("penis") == true;

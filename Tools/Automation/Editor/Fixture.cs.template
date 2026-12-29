@@ -206,20 +206,71 @@ namespace MistEraAutomation
         }
 
         // Setup only. A fixture is immutable after publication, including on retries.
-        public static string Capture(string id)
+        public static string Capture(string id, bool portraitFixture = false)
         {
             if (statCase) throw new InvalidOperationException("Synthetic stat cases cannot be saved");
             string path = Source(id);
             if (!Ready) throw new InvalidOperationException("Campaign has not settled");
             if (File.Exists(path)) throw new IOException("Fixture already exists");
             string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            var save = new SaveFile(true);
+            string json = portraitFixture ? PortraitSetup(save, id) :
+                JsonConvert.SerializeObject(save, Formatting.Indented, UtilityEX.SerializerSettings);
             using (var output = new StreamWriter(File.Open(temp, FileMode.CreateNew, FileAccess.Write)))
-                output.Write(JsonConvert.SerializeObject(new SaveFile(true), Formatting.Indented, UtilityEX.SerializerSettings));
+                output.Write(json);
             var check = UtilityEX.ReadSaveHolder(new FileInfo(temp)).InnerFile;
             if (check == null || check.Campaign == null || check.Time == null)
                 throw new InvalidDataException("Incomplete fixture");
             File.Move(temp, path);
             return path;
+        }
+
+        // Change only a serialized copy. Clothing commands and NPC schedule ticks
+        // must run after loading it through a fresh worker session.
+        static string PortraitSetup(SaveFile save, string id)
+        {
+            if (!id.StartsWith("Hikari", StringComparison.Ordinal) || save.Campaign.Characters[0].FirstName != "John")
+                throw new InvalidOperationException("Use Hikari*, HikariNpc* or HikariSleep* with a fresh John Doe campaign");
+            var data = JObject.FromObject(save, JsonSerializer.Create(UtilityEX.SerializerSettings));
+            var campaign = data["Campaign"];
+            var player = campaign["Characters"]["0"];
+            const string template = "risu_xlsksh3_Inoue_Hikari";
+            player["Portrait"] = new JObject { ["portraitBaseIDOverride"] = template };
+            player["Appearance"] = 1;
+            int item = (int)campaign["refIDCounter"];
+            campaign["refIDCounter"] = item + 1;
+            ((JObject)campaign["Items"]).Add(item.ToString(), new JObject {
+                ["parentID"] = "clothing_jp_charx_hikari_yukata", ["count"] = 1,
+                ["referenceID"] = item, ["compInstances"] = new JArray()
+            });
+            ((JArray)player["Inventory"]["contentRefs"]).Add(item);
+            if (id.StartsWith("HikariSleep", StringComparison.Ordinal))
+            {
+                data["Time"]["currentDate"] = ((DateTime)data["Time"]["currentDate"]).Date.AddDays(1).AddHours(6).AddMinutes(54);
+                player["timeSinceLastSleep"] = 16;
+            }
+            if (id.StartsWith("HikariNpc", StringComparison.Ordinal))
+            {
+                var npc = System.Linq.Enumerable.Single(campaign.SelectTokens("Characters.*"),
+                    a => (string)a["baseID"] == "Campaign1_Char_Hanako");
+                npc["Portrait"] = new JObject { ["portraitBaseIDOverride"] = template };
+                var outfits = (JArray)npc["wardrobe"]["outfits"];
+                foreach (var key in new[] { "#home", "#default" })
+                    outfits.Add(new JObject { ["key"] = key, ["overrideInner"] = true, ["limitToLocaleFaction"] = false,
+                        ["pieces"] = new JArray(new JObject { ["baseID"] = "clothing_jp_charx_hikari_yukata" }) });
+                var map = campaign["Map"];
+                int room = (int)map["charaRoomRef"][npc["referenceID"].ToString()];
+                int old = (int)campaign["CurrentRoomRef"];
+                foreach (var r in map.SelectTokens("floors.*.rooms[*]"))
+                {
+                    var occupants = (JArray)r["roomCharaRefs"];
+                    if ((int)r["refID"] == old) System.Linq.Enumerable.Single(occupants, x => (int)x == 0).Remove();
+                    if ((int)r["refID"] == room) occupants.Add(0);
+                }
+                campaign["CurrentRoomRef"] = room;
+                map["charaRoomRef"]["0"] = room;
+            }
+            return data.ToString(Formatting.Indented);
         }
 
         static SaveFileHolder Copy(string id, bool browser)
@@ -306,6 +357,8 @@ namespace MistEraAutomation
                 manager == null || !manager.ColdLoad)
                 throw new InvalidOperationException("Start a fresh session and wait for the Intro scene");
             var holder = Copy(id, false);
+            if (id.StartsWith("Hikari", StringComparison.Ordinal))
+                scr_System_CentralControl.current.LogPrefs.DLog_Portraits = true;
             loadedStart = id == "start01";
             // Fresh 07:00 John Doe campaign captured through New Game for the command question checks.
             loadedCommandStart = id == "startQC20261222" &&

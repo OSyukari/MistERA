@@ -529,6 +529,12 @@ this.tooltip = $"RoomJobs:{(parent.currentParty == null ? "null" : String.Join("
         if (double.TryParse(ExpeditionConfig.StartTime.text, out var value))
         {
             canvas.currentParty.StartHour = TimeSpan.FromHours(value % 24).Hours;
+            if (canvas.currentParty.Job != null && canvas.currentParty.Job.ExpeditionActive
+                && canvas.currentParty.Job.status == Job_Expedition.ExpeditionStatus.queued)
+            {
+                canvas.currentParty.Job.startHour = canvas.currentParty.FinalStartHour;
+                canvas.currentParty.Job.RefreshMemberSchedules();
+            }
         }
     }
     public void OnSelect_StartTime()
@@ -641,6 +647,74 @@ this.tooltip = $"RoomJobs:{(parent.currentParty == null ? "null" : String.Join("
                 parent.currentParty.Job.UpdateStatus(-1,-1,false);
                 parent.LoadParty(parent.currentParty);// (charaRefID);
             }
+        }
+    }
+
+    public class ButtonValidator_AdjustStartHour : ButtonValidator, I_ButtonClickable
+    {
+        new scr_Canvas_Management parent;
+        scr_SelectableText text;
+        int delta;
+        public ButtonValidator_AdjustStartHour(scr_Canvas_Management parent, scr_SelectableText text, int delta) : base(parent)
+        {
+            this.parent = parent;
+            this.text = text;
+            this.delta = delta;
+        }
+
+        public override bool IsButtonValid()
+        {
+            if (!text.gameObject.activeInHierarchy || parent.currentParty == null) return false;
+            var p = parent.currentParty;
+            if (!p.isPlayerFaction || p.isActive) return false;
+            var exp = p.Job?.Expedition;
+            if (exp != null && exp.Base.HasStartHour) return false;
+            return true;
+        }
+
+        public void OnClickButton()
+        {
+            var p = parent.currentParty;
+            if (p == null) return;
+            p.StartHour = ((p.StartHour + delta) % 24 + 24) % 24;
+            if (p.Job != null && p.Job.ExpeditionActive && p.Job.status == Job_Expedition.ExpeditionStatus.queued)
+            {
+                p.Job.startHour = p.FinalStartHour;
+                p.Job.RefreshMemberSchedules();
+            }
+            parent.Script_Expeditions.OnEndEdit_StartTime();
+            parent.LoadParty(p);
+        }
+    }
+
+    public class ButtonValidator_DepartNow : ButtonValidator, I_ButtonClickable
+    {
+        new scr_Canvas_Management parent;
+        scr_SelectableText text;
+        public ButtonValidator_DepartNow(scr_Canvas_Management parent, scr_SelectableText text) : base(parent)
+        {
+            this.parent = parent;
+            this.text = text;
+        }
+
+        public override bool IsButtonValid()
+        {
+            if (!text.gameObject.activeInHierarchy || parent.currentParty == null) return false;
+            var p = parent.currentParty;
+            if (!p.isPlayerFaction || p.isActive) return false;
+            var exp = p.Job?.Expedition;
+            if (exp != null && exp.Base.HasStartHour) return false;
+            return p.CanStartExpedition;
+        }
+
+        public void OnClickButton()
+        {
+            var p = parent.currentParty;
+            if (p == null || p.Job == null) return;
+            p.StartHour = scr_System_Time.current.getCurrentTime().Hour;
+            p.Job.ExpeditionActive = true;
+            p.Job.UpdateStatus(-1, -1, false);
+            parent.LoadParty(p, false, true);
         }
     }
 

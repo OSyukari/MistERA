@@ -442,12 +442,18 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
                     button.Initialize(this, new initScript_Expeditions.ButtonValidator_EditCamp(this, button)); break;
                 case 48:
                     button.Initialize(this, new initScript_Expeditions.ButtonValidator_PrioritizeResting(this, button)); break;
+                case 49:
+                    button.Initialize(this, new initScript_Expeditions.ButtonValidator_AdjustStartHour(this, button, -1)); break;
                 case 50: // edit room furniture
                     button.Initialize(this, new initscript_roomEdit.Button_EditFurniture(this)); break;
                 case 51: // toggle room ownership edit mode on
                     button.Initialize(this, new initscript_roomEdit.Button_ToggleOwnerEditOn(this)); break;
                 case 52: // toggle room ownership edit mode off
                     button.Initialize(this, new initscript_roomEdit.Button_ToggleOwnerEditOff(this)); break;
+                case 53:
+                    button.Initialize(this, new initScript_Expeditions.ButtonValidator_AdjustStartHour(this, button, 1)); break;
+                case 54:
+                    button.Initialize(this, new initScript_Expeditions.ButtonValidator_DepartNow(this, button)); break;
                 case 9999: // exit
                     button.Initialize(this, button_alwaysValid); break;
                 default:
@@ -2042,11 +2048,21 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
         public override bool IsButtonValid()
         {
             //if (text == null) Debug.LogError("text null");
+            this.tooltip = "";
             if (!text.gameObject.activeInHierarchy) return false;
             if (parent.currentParty == null) return false;
             if (!parent.currentParty.isPlayerFaction) return false;
             if (parent.currentParty.ManagedRefs.Contains(c.RefID)) isJoin = false;
             else isJoin = true;
+
+            string blocker = parent.currentParty.Job != null ? parent.currentParty.Job.GetMusterBlockerReason(c, false) : "";
+            string label = string.IsNullOrEmpty(blocker)
+                ? c.FirstName
+                : LocalizeDictionary.QueryThenParse("ui_management_expedition_member_blocked")
+                    .Replace("$name$", c.FirstName)
+                    .Replace("$reason$", blocker);
+            text.SetText(label);
+            this.tooltip = parent.currentParty.Job != null ? parent.currentParty.Job.GetMemberReadinessTooltip(c) : "";
 
             text.Toggle(true, !isJoin);
 

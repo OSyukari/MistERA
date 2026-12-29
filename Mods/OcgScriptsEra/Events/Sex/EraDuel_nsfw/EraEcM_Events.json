@@ -226,7 +226,7 @@
             "options": [
               {
                 "option": "high_exposure",
-                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmExposureHigh", "1" ] } ] },
+                "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmExposureHigh", "1" ] } ],
                 "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "line_high" ] } ]
               },
               {
@@ -244,7 +244,7 @@
               {
                 "option": "execute com_sex_eraduel_expose",
                 "apSegmentLines": [ "", "" ],
-                "apPreviews": [ { "doer": "girl", "receiver": "none", "com": "com_sex_eraduel_expose", "repeat": 6, "forceAccept": true, "autoUndress": false, "permissions": "skip" } ],
+                "apPreviews": [ { "doer": "girl", "receiver": "none", "com": "com_sex_eraduel_expose", "repeat": 6, "forceAccept": true, "autoUndress": false, "permissions": "skip", "requester": "none" } ],
                 "apSuccessLabel": "completed",
                 "apFailureLabel": "completed",
                 "_comment_eraocg": "79723_EcMプリパレーション.ERB L192 | EROTIC_MOVE(\"晒しもの\", 調教対象, -1, 100)"
@@ -355,17 +355,17 @@
             "options": [
               {
                 "option": "cowgirl",
-                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "cowgirl" ] } ] },
+                "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "cowgirl" ] } ],
                 "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_cowgirl" ] } ]
               },
               {
                 "option": "paizuri",
-                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "paizuri" ] } ] },
+                "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "paizuri" ] } ],
                 "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_paizuri" ] } ]
               },
               {
                 "option": "blowjob",
-                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "blowjob" ] } ] },
+                "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "blowjob" ] } ],
                 "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_blowjob" ] } ]
               },
               {

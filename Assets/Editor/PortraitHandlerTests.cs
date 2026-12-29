@@ -113,6 +113,109 @@ public sealed class PortraitHandlerTests
         CollectionAssert.AreEqual(new[] { "partner" }, first.tags_active_target);
     }
 
+    enum RefreshCase { ReturnFromLogs, Visible, Hidden, Interrupted }
+
+    [Test]
+    public void RoomAfterEquipmentSnapshot() => CheckRoomRefresh(RefreshCase.ReturnFromLogs);
+
+    [Test]
+    public void EquipmentWhileVisible() => CheckRoomRefresh(RefreshCase.Visible);
+
+    [Test]
+    public void EquipmentWhileHidden() => CheckRoomRefresh(RefreshCase.Hidden);
+
+    [Test]
+    public void EquipmentRefreshInterrupted() => CheckRoomRefresh(RefreshCase.Interrupted);
+
+    void CheckRoomRefresh(RefreshCase scenario)
+    {
+        CreateRoom();
+        box.transform.SetParent(null);
+        var manager = new PortraitManager();
+        var old = AddLayer(manager, "previous.png");
+        old.RequireSelfContextKeys.Add("previous");
+        var live = AddLayer(manager, "live.png");
+        var line = new Line { SelfPortraitTag = { "portrait_equipment_snapshot", "previous" } };
+        var campaign = scr_System_CampaignManager.current;
+        var mode = Field(campaign, "viewMode");
+        mode.SetValue(campaign, ViewMode.View_Logs);
+        Field(box, "portrait").SetValue(box, manager);
+        manager.DrawPortrait(box, line);
+        Assert.AreSame(old, box.currentHandler);
+        var previousPath = box.currentPortrait;
+        Assert.IsNotEmpty(previousPath);
+        // EditMode has run the recording layer but has not resumed its wrapper.
+        // Complete the draw just as the image renderer does after assigning its sprite.
+        box.NotifyEndDraw();
+        Assert.IsNull(box.currentlyRunning);
+        mode.SetValue(campaign, ViewMode.View_Room);
+        // EditMode does not dispatch enable/disable callbacks. Model a completed
+        // previous draw, then hide before invalidation or before the next frame.
+        void Hide()
+        {
+            box.gameObject.SetActive(false);
+            typeof(scr_CharPortraitBox).GetMethod("OnDisable", Private).Invoke(box, null);
+        }
+        if (scenario == RefreshCase.Hidden) Hide();
+        if (scenario != RefreshCase.ReturnFromLogs)
+        {
+            typeof(PortraitManager).GetMethod("InvalidateEquipmentPortraits", Private).Invoke(manager, null);
+            Assert.IsEmpty(manager.tags_active);
+            if (scenario == RefreshCase.Visible)
+            {
+                Assert.AreSame(manager, Field(box, "equipmentRefreshPortrait").GetValue(box));
+                var refresh = (System.Collections.IEnumerator)typeof(scr_CharPortraitBox)
+                    .GetMethod("RefreshEquipmentAfterChanges", Private).Invoke(box, null);
+                Assert.IsTrue(refresh.MoveNext());
+                Assert.AreSame(old, box.currentHandler);
+                Assert.IsFalse(refresh.MoveNext());
+            }
+            else
+            {
+                if (scenario == RefreshCase.Interrupted)
+                {
+                    Assert.AreSame(manager, Field(box, "equipmentRefreshPortrait").GetValue(box));
+                    Hide();
+                }
+                box.gameObject.SetActive(true);
+                typeof(scr_CharPortraitBox).GetMethod("OnEnable", Private).Invoke(box, null);
+            }
+        }
+        else manager.DrawPortrait(box);
+        Assert.AreSame(live, box.currentHandler, "Room retained the old message handler");
+        Assert.AreNotEqual(previousPath, box.currentPortrait);
+        CollectionAssert.Contains(line.SelfPortraitTag, "previous");
+    }
+
+    [Test]
+    public void HiddenTargetChangeSupersedesEquipmentRefresh()
+    {
+        CreateRoom();
+        var first = new PortraitManager();
+        AddLayer(first, "first.png");
+        box.transform.SetParent(null);
+        box.InitializePreview(first);
+        box.NotifyEndDraw();
+        box.gameObject.SetActive(false);
+        typeof(scr_CharPortraitBox).GetMethod("OnDisable", Private).Invoke(box, null);
+        typeof(PortraitManager).GetMethod("InvalidateEquipmentPortraits", Private).Invoke(first, null);
+        var actor = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            var next = new PortraitManager();
+            var expected = AddLayer(next, "next.png");
+            Field(actor, "Portrait").SetValue(actor, next);
+            var campaign = scr_System_CampaignManager.current;
+            Field(campaign, "Index_referenceID").SetValue(campaign, new Dictionary<int, Character_Trainable> { [7] = actor });
+            typeof(scr_CharPortraitBox).GetMethod("ReadCurrentChar", Private).Invoke(box, new object[] { 7, true });
+            box.gameObject.SetActive(true);
+            typeof(scr_CharPortraitBox).GetMethod("OnEnable", Private).Invoke(box, null);
+            Assert.AreSame(expected, box.currentHandler);
+            Assert.IsNull(Field(box, "equipmentRefreshPortrait").GetValue(box));
+        }
+        finally { Object.DestroyImmediate(actor); }
+    }
+
     [Test]
     public void EquipmentQueuesLayerRefresh()
     {

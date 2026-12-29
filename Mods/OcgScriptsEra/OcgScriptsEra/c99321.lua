@@ -54,7 +54,7 @@ function s.slop(e,tp,eg,ep,ev,re,r,rp)
 		tc:RegisterFlagEffect(ERA_FLAG_PHA_SLAVE,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET,0,1)
 		if Era.IsMale(tc) and not Era.IsFemale(tc) then
 			Era.Trigger(c,"baptism_male",tc,0,c,tp)
-		else
+		elseif Era.IsFemale(tc) then
 			Era.Trigger(c,"baptism",tc,0,c,tp)
 		end
 		local sg=Duel.GetMatchingGroup(s.sendfilter,tp,LOCATION_ONFIELD,0,c)

@@ -132,6 +132,9 @@ function c39910.fusop(e,tp,eg,ep,ev,re,r,rp)
 			local fop=ce:GetOperation()
 			fop(ce,e,tp,tc,mat2)
 		end
-		tc:CompleteProcedure()
+		if tc:IsLocation(LOCATION_MZONE) and tc:IsFaceup() then
+			tc:CompleteProcedure()
+			Era.MachineFusionIntake(tc)
+		end
 	end
 end
