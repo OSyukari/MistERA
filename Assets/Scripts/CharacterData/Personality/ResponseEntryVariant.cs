@@ -7,6 +7,48 @@ public partial class ResponseEntry
 {
     public enum RefusalContext { None, ReceiverDeclined, DeclinedOrder }
 
+    /// <summary>
+    /// Permission filter for kojo variants. Default Unchecked (legacy false/omitted) does not filter.
+    /// Any requires any permission (Granted or Coerced, i.e., not None). Legacy JSON true maps to Granted.
+    /// </summary>
+    public enum PermissionRequirement
+    {
+        Unchecked,
+        None,
+        Coerced,
+        Granted,
+        Any
+    }
+
+    public sealed class PermissionRequirementConverter : JsonConverter<PermissionRequirement>
+    {
+        public override PermissionRequirement ReadJson(JsonReader reader, Type objectType, PermissionRequirement existingValue, bool hasExistingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Boolean)
+                return (bool)reader.Value ? PermissionRequirement.Granted : PermissionRequirement.Unchecked;
+            if (reader.TokenType == JsonToken.String)
+            {
+                string s = ((string)reader.Value)?.Trim();
+                if (string.IsNullOrEmpty(s)) return PermissionRequirement.Unchecked;
+                if (string.Equals(s, "true", StringComparison.OrdinalIgnoreCase)) return PermissionRequirement.Granted;
+                if (string.Equals(s, "false", StringComparison.OrdinalIgnoreCase)) return PermissionRequirement.Unchecked;
+                if (Enum.TryParse(s, true, out PermissionRequirement parsed)) return parsed;
+                return PermissionRequirement.Unchecked;
+            }
+            if (reader.TokenType == JsonToken.Integer)
+            {
+                int v = Convert.ToInt32(reader.Value);
+                if (Enum.IsDefined(typeof(PermissionRequirement), v)) return (PermissionRequirement)v;
+            }
+            return PermissionRequirement.Unchecked;
+        }
+
+        public override void WriteJson(JsonWriter writer, PermissionRequirement value, JsonSerializer serializer)
+        {
+            writer.WriteValue(value.ToString());
+        }
+    }
+
     public enum ResponseDisplayType
     {
         Hidden,// no display
@@ -427,7 +469,8 @@ public partial class ResponseEntry
             public Memory_Response requireEPSuccessLTE = Memory_Response.None;
             public Memory_Attitude requireSelfAttitudeGTE = Memory_Attitude.None;
             public AP_Status requireAPStatus = AP_Status.none;
-            public bool requirePermission = false;
+            [JsonConverter(typeof(PermissionRequirementConverter))]
+            public PermissionRequirement requirePermission = PermissionRequirement.Unchecked;
             public string requireInCooldownID = "";
             public string requireNotInCooldownID = "";
             public List<string> selfTags = new List<string>();
@@ -509,10 +552,23 @@ public partial class ResponseEntry
                         if (scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents_validations) Debug.Log($"validation failed, requireEPSuccess, refused? {!ep.requestAccepted}, refuse? {ep.Response < Memory_Response.Accept}");
                         return false;
                     }
-                    if (requirePermission && !ep.HasPermission)
+                    if (requirePermission != PermissionRequirement.Unchecked)
                     {
-                        if (scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents_validations) Debug.Log($"validation failed, requirePermission, hasnopermission? {!ep.HasPermission}");
-                        return false;
+                        var permState = EvaluationPackage.ResolvePermissionState(ep, self, target);
+                        bool permOk = requirePermission switch
+                        {
+                            PermissionRequirement.None => permState == EPPermissionState.None,
+                            PermissionRequirement.Coerced => permState == EPPermissionState.Coerced,
+                            PermissionRequirement.Granted => permState == EPPermissionState.Granted,
+                            PermissionRequirement.Any => permState != EPPermissionState.None,
+                            _ => true
+                        };
+                        if (!permOk)
+                        {
+                            if (scr_System_CentralControl.current?.LogPrefs != null && scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents_validations)
+                                Debug.Log($"validation failed, requirePermission {requirePermission}, actual {permState}");
+                            return false;
+                        }
                     }
 
                     if (requireEPSuccessGTE != Memory_Response.None && ep.Response < requireEPSuccessGTE)

@@ -11,10 +11,18 @@ public enum ParticipantType {
     observer
 }
 
+public enum EPPermissionState
+{
+    None,
+    Coerced,
+    Granted
+}
+
 public interface I_ResultStorage
 {
     public bool requestAccepted { get; }
     public bool HasPermission { get; }
+    public bool HasCoercedPermission { get; }
     public bool isForced { get; }
     public Memory_Response Response { get; }
     public Memory_Attitude GetActorAttitude(int refid);
@@ -41,6 +49,26 @@ public partial class EvaluationPackage : I_ResultStorage
         {
             return this.hasPermission;
         }
+    }
+    [JsonIgnore]
+    public bool HasCoercedPermission
+    {
+        get
+        {
+            return this.hasCoercedPermission;
+        }
+    }
+    public static EPPermissionState ResolvePermissionState(I_ResultStorage ep, Character_Trainable self, Character_Trainable target)
+    {
+        if (ep == null || !ep.HasPermission) return EPPermissionState.None;
+        if (ep.isForced || ep.HasCoercedPermission) return EPPermissionState.Coerced;
+        if (self != null && target != null && self.Relationships != null && self.Relationships.HasIntimidatedPressure(target))
+        {
+            string attID = self.Relationships.GetCurrentAttitude()?.ID;
+            if (attID == "character_attitude_afraid" || attID == "character_attitude_terrified")
+                return EPPermissionState.Coerced;
+        }
+        return EPPermissionState.Granted;
     }
     [JsonIgnore]
     public bool isForced
@@ -508,6 +536,9 @@ public partial class EvaluationPackage : I_ResultStorage
         doerHasPermission = true;
         receiverHasPermission = true;
         hasPermission = true;
+        doerHasCoercedPermission = false;
+        receiverHasCoercedPermission = false;
+        hasCoercedPermission = false;
         CalculateRequestRate();
         CalculateResponseRate();
         ApplyForcedPermissionRapeTags();
@@ -520,6 +551,9 @@ public partial class EvaluationPackage : I_ResultStorage
     public bool hasPermission = true;
     bool doerHasPermission = true;
     bool receiverHasPermission = true;
+    public bool hasCoercedPermission = false;
+    bool doerHasCoercedPermission = false;
+    bool receiverHasCoercedPermission = false;
     public int RecentRefusalPenalty = 0;
 
     void ApplyPackageInjectedTags()
@@ -896,6 +930,8 @@ public partial class EvaluationPackage : I_ResultStorage
 
             receiverHasPermission = m2.hasPermission;
             hasPermission = doerHasPermission && receiverHasPermission;
+            receiverHasCoercedPermission = m2.hasCoercedPermission;
+            hasCoercedPermission = doerHasCoercedPermission || receiverHasCoercedPermission;
 
             attitudeRate_neg_receiver = Math.Min(m1.attitudeRate_neg, m2.attitudeRate_neg);
             attitudeRate_pos_receiver = Math.Min(m1.attitudeRate_pos, m2.attitudeRate_pos);
@@ -909,6 +945,8 @@ public partial class EvaluationPackage : I_ResultStorage
             responseRateFloor = 0;
             receiverHasPermission = true;
             hasPermission = doerHasPermission;
+            receiverHasCoercedPermission = false;
+            hasCoercedPermission = doerHasCoercedPermission;
         }
     }
 
@@ -941,12 +979,15 @@ public partial class EvaluationPackage : I_ResultStorage
             {
                 doerHasPermission = true;
                 hasPermission = true;
+                doerHasCoercedPermission = false;
+                hasCoercedPermission = false;
             }
             else if (!p.SkipPermissions)
             {
                 var perm = new Modifiers();
                 ApplyPermissionRules(perm, true, Doer, Receiver);
                 doerHasPermission = perm.hasPermission;
+                doerHasCoercedPermission = perm.hasCoercedPermission;
             }
             return;
         }
@@ -960,6 +1001,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // (e.g. masturbation) every time, whether or not a Master was involved.
         Modifiers m2 = Receiver != null ? CalculateWillingness(true, Doer, Receiver, isThreat) : null;
         doerHasPermission = m2 == null ? true : m2.hasPermission;
+        doerHasCoercedPermission = m2 != null && m2.hasCoercedPermission;
 
         if (m2 == null)
         {

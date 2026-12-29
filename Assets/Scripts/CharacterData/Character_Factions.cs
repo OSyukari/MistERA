@@ -251,7 +251,7 @@ public class Character_Factions
                     Owner.Stats.AddOrModStatus(v.statusDebuffID, 1441, 1441);
                     var debuff = Owner.Stats.FindStatusByExactID(v.statusDebuffID);
                     home.DailyReport.AddManageReport(LocalizeDictionary.QueryThenParse("ui_management_overview_daily_debuff")
-                        .Replace("$resource$", LocalizeDictionary.QueryThenParse(v.consumeItemByTag))
+                        .Replace("$resource$", LocalizeDictionary.QueryThenParse("tag_" + v.consumeItemByTag, LocalizeDictionary.QueryThenParse(v.consumeItemByTag)))
                         .Replace("$name$", Owner.FirstName)
                         .Replace("$status$", debuff != null ? debuff.SeverityDisplayName : v.statusDebuffID), true);
                 }

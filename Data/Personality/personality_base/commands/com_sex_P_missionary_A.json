@@ -98,6 +98,21 @@
                                         "pb_com_sex_P_missionary_A_Climax_15",
                                         "pb_com_sex_P_missionary_A_Climax_16"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 高潮 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_missionary_A_Climax_Coerced_1_1",
+                                        "pb_com_sex_P_missionary_A_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -318,6 +333,21 @@
                                                         "pb_com_sex_P_missionary_A_Begin_17",
                                                         "pb_com_sex_P_missionary_A_Begin_18"
                                                     ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 开始正面位A 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_missionary_A_Begin_Coerced_3_1",
+                                                        "pb_com_sex_P_missionary_A_Begin_Coerced_4_2"
+                                                    ]
                                                 }
                                             ],
                                             "responses": [
@@ -344,6 +374,21 @@
                                                 "pb_com_sex_P_missionary_A_Begin_11",
                                                 "pb_com_sex_P_missionary_A_Begin_47",
                                                 "pb_com_sex_P_missionary_A_Begin_48"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "初体验 开始正面位A 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_missionary_A_Begin_Coerced_5_1",
+                                                "pb_com_sex_P_missionary_A_Begin_Coerced_6_2"
                                             ]
                                         },
                                         {
@@ -403,6 +448,21 @@
                                         "pb_com_sex_P_missionary_A_Begin_13",
                                         "pb_com_sex_P_missionary_A_Begin_19",
                                         "pb_com_sex_P_missionary_A_Begin_20"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 ($self$) 开始正面位A 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_missionary_A_Begin_Coerced_7_1",
+                                        "pb_com_sex_P_missionary_A_Begin_Coerced_8_2"
                                     ]
                                 },
                                 {
@@ -777,6 +837,21 @@
                                                                 "pb_com_sex_P_missionary_A_45",
                                                                 "pb_com_sex_P_missionary_A_46"
                                                             ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 正面位A 有允许｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_missionary_A_Coerced_9_1",
+                                                                "pb_com_sex_P_missionary_A_Coerced_10_2"
+                                                            ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
@@ -803,6 +878,21 @@
                                                         "pb_com_sex_P_missionary_A_17",
                                                         "pb_com_sex_P_missionary_A_101",
                                                         "pb_com_sex_P_missionary_A_102"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 正面位A 有允许（还在适应）｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_missionary_A_Coerced_11_1",
+                                                        "pb_com_sex_P_missionary_A_Coerced_12_2"
                                                     ]
                                                 },
                                                 {
@@ -879,6 +969,21 @@
                                                         },
                                                         {
                                                             "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "2.1.5｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_missionary_A_Coerced_13_1",
+                                                                "pb_com_sex_P_missionary_A_Coerced_14_2"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "requirement": {
                                                                 "requireSelfAttitudeGTE": "Like"
                                                             },
                                                             "extraSelfPortraitTags": [
@@ -939,6 +1044,21 @@
                                                 "pb_com_sex_P_missionary_A_23",
                                                 "pb_com_sex_P_missionary_A_89",
                                                 "pb_com_sex_P_missionary_A_90"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 正面位A 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_missionary_A_Coerced_15_1",
+                                                "pb_com_sex_P_missionary_A_Coerced_16_2"
                                             ]
                                         }
                                     ],
@@ -1035,6 +1155,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_missionary_A_Coerced_17_1",
+                                                        "pb_com_sex_P_missionary_A_Coerced_18_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -1109,6 +1244,21 @@
                                                         "pb_com_sex_P_missionary_A_93",
                                                         "pb_com_sex_P_missionary_A_94"
                                                     ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 正面位A 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_missionary_A_Coerced_19_1",
+                                                        "pb_com_sex_P_missionary_A_Coerced_20_2"
+                                                    ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
@@ -1135,6 +1285,21 @@
                                                 "pb_com_sex_P_missionary_A_34",
                                                 "pb_com_sex_P_missionary_A_67",
                                                 "pb_com_sex_P_missionary_A_68"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "初体验 正面位A 有允许（还在适应）｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_missionary_A_Coerced_21_1",
+                                                "pb_com_sex_P_missionary_A_Coerced_22_2"
                                             ]
                                         },
                                         {
@@ -1193,6 +1358,21 @@
                                         "pb_com_sex_P_missionary_A_36",
                                         "pb_com_sex_P_missionary_A_91",
                                         "pb_com_sex_P_missionary_A_92"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.4 ($self$) 正面位A 结果负面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_missionary_A_Coerced_23_1",
+                                        "pb_com_sex_P_missionary_A_Coerced_24_2"
                                     ]
                                 }
                             ],
@@ -1299,6 +1479,23 @@
                                                 "pb_com_sex_P_missionary_A_Refuse_18",
                                                 "pb_com_sex_P_missionary_A_Refuse_19"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的指令失败拒绝口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_missionary_A_Refuse_Coerced_25_1",
+                                                "pb_com_sex_P_missionary_A_Refuse_Coerced_26_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的指令失败拒绝口上文 无允许",
@@ -1329,6 +1526,23 @@
                                         "pb_com_sex_P_missionary_A_Refuse_14",
                                         "pb_com_sex_P_missionary_A_Refuse_15"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_missionary_A_Refuse_Coerced_27_1",
+                                        "pb_com_sex_P_missionary_A_Refuse_Coerced_28_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1632,9 +1846,66 @@
                 "pb_com_sex_P_missionary_A_105": "$self$手指抠着床面，在酸痛和陌生的快意之间有些无所适从：“唔……后面怎么会有这种感觉……”",
                 "pb_com_sex_P_missionary_A_106": "“别一直盯着我看……真丢人。”$self$耳尖通红地缩了缩脖子，身体却比刚才配合了不少。",
                 "pb_com_sex_P_missionary_A_107": "$self$咬着嘴唇克制不住地发抖，束缚让他在每次撞击下只能被动仰面承受。",
-                "pb_com_sex_P_missionary_A_108": "“呃、啊……不行，动不了还被你这样弄……”$self$脸颊泛红，呼吸越来越乱，后穴渐渐开始迎合起来。"
+                "pb_com_sex_P_missionary_A_108": "“呃、啊……不行，动不了还被你这样弄……”$self$脸颊泛红，呼吸越来越乱，后穴渐渐开始迎合起来。",
+                "pb_com_sex_P_missionary_A_Climax_Coerced_1_1": "$self$浑身剧烈一颤，咬紧嘴唇不肯发出声音，眼角却滑下屈辱的泪水：\"……唔……不要……\"",
+                "pb_com_sex_P_missionary_A_Climax_Coerced_2_2": "$self$在失控的颤栗中无力地瘫软下来，偏过脸死死闭着眼不敢看$target$。",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_3_1": "$self$疼得浑身一颤，眼泪瞬间涌了上来，却只敢抓紧床单不敢推开：\"……好痛……第一次竟然……唔……\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_4_2": "$self$脸色惨白地咬住嘴唇，压抑着哭腔：\"……拜托、轻一点……这是我的第一次……\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_5_1": "$self$疼得浑身一颤，眼泪瞬间涌了上来，却只敢抓紧床单不敢推开：\"……好痛……第一次竟然……唔……\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_6_2": "$self$脸色惨白地咬住嘴唇，压抑着哭腔：\"……拜托、轻一点……这是我的第一次……\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_7_1": "$self$脸色发白地咬紧嘴唇，声音发抖：\"……后面、后面真的不行……唔……请轻一点……\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_8_2": "$self$紧绷着身体不敢违抗，压抑着呜咽：\"……好痛……拜托别再用力了……\"",
+                "pb_com_sex_P_missionary_A_Coerced_9_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_10_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_11_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_12_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_13_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_14_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_15_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_16_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_17_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_18_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_19_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_20_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_21_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_missionary_A_Coerced_22_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_missionary_A_Coerced_23_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "pb_com_sex_P_missionary_A_Coerced_24_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_25_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_26_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_27_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_28_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_P_missionary_A_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
+                "pb_com_sex_P_missionary_A_Climax_Coerced_2_2": "$self$ goes limp after the involuntary shudder, turning away with eyes squeezed shut.",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_3_1": "$self$ shudders in sharp pain, tears spilling over as they grip the sheets: \"...It hurts... not my first time like this... ngh...\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_4_2": "$self$ goes pale and bites their lip, choking back a sob: \"...Please, be gentle... it's my first time...\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_5_1": "$self$ shudders in sharp pain, tears spilling over as they grip the sheets: \"...It hurts... not my first time like this... ngh...\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_6_2": "$self$ goes pale and bites their lip, choking back a sob: \"...Please, be gentle... it's my first time...\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_7_1": "$self$ pales and bites their lip, voice shaking: \"...N-not there... ngh... please go slow...\"",
+                "pb_com_sex_P_missionary_A_Begin_Coerced_8_2": "$self$ tenses up, unable to resist and stifling a whimper: \"...It hurts... please don't push harder...\"",
+                "pb_com_sex_P_missionary_A_Coerced_9_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_10_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_11_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_12_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_13_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_14_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_15_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_16_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_17_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_18_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_19_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_20_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_21_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_missionary_A_Coerced_22_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_missionary_A_Coerced_23_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "pb_com_sex_P_missionary_A_Coerced_24_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_25_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_26_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_27_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_P_missionary_A_Refuse_Coerced_28_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

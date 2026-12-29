@@ -270,4 +270,107 @@ public class SocialReactionP3Tests
 
         Assert.AreEqual(3f, Job_Activity.KeptPromiseTrust, 0.001f);
     }
+
+    sealed class StubResultStorage : I_ResultStorage
+    {
+        public bool requestAccepted { get; set; } = true;
+        public bool HasPermission { get; set; }
+        public bool HasCoercedPermission { get; set; }
+        public bool isForced { get; set; }
+        public Memory_Response Response { get; set; } = Memory_Response.Accept;
+        public Memory_Attitude Attitude { get; set; } = Memory_Attitude.Neutral;
+        public Memory_Attitude GetActorAttitude(int refid) => Attitude;
+        public int VariantID { get; set; } = 0;
+        public AP_Status APStatus { get; set; } = AP_Status.none;
+        public bool isRecording { get; set; } = false;
+    }
+
+    [Test]
+    public void PT45_PermissionRequirementEnumAndCoercedRoutingValid()
+    {
+        // 1. Backward-compatible JSON deserialization (bool + enum string)
+        var reqOmitted = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{}");
+        var reqFalse = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{\"requirePermission\":false}");
+        var reqTrue = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{\"requirePermission\":true}");
+        var reqNone = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{\"requirePermission\":\"None\"}");
+        var reqCoerced = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{\"requirePermission\":\"Coerced\"}");
+        var reqGranted = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{\"requirePermission\":\"Granted\"}");
+        var reqAny = Newtonsoft.Json.JsonConvert.DeserializeObject<ResponseEntry.Variant.Requirement>("{\"requirePermission\":\"Any\"}");
+
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.Unchecked, reqOmitted.requirePermission);
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.Unchecked, reqFalse.requirePermission);
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.Granted, reqTrue.requirePermission);
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.None, reqNone.requirePermission);
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.Coerced, reqCoerced.requirePermission);
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.Granted, reqGranted.requirePermission);
+        Assert.AreEqual(ResponseEntry.PermissionRequirement.Any, reqAny.requirePermission);
+
+        // 2. PermissionQueryResult coerced-only vs voluntary bitflags
+        var sourcesProp = typeof(PermissionQueryResult).GetProperty("Sources");
+        var coercedOnly = new PermissionQueryResult();
+        sourcesProp.SetValue(coercedOnly, PermissionEffectiveSource.CoercedGrant);
+        Assert.IsTrue(coercedOnly.HasPermission);
+        Assert.IsTrue(coercedOnly.IsCoercedOnly);
+        Assert.IsFalse(coercedOnly.HasVoluntaryPermission);
+
+        var voluntary = new PermissionQueryResult();
+        sourcesProp.SetValue(voluntary, PermissionEffectiveSource.TemporaryGrant);
+        Assert.IsTrue(voluntary.HasPermission);
+        Assert.IsFalse(voluntary.IsCoercedOnly);
+        Assert.IsTrue(voluntary.HasVoluntaryPermission);
+
+        // 3. ResolvePermissionState across None / Coerced / Granted
+        var epNone = new StubResultStorage { HasPermission = false, HasCoercedPermission = false };
+        var epCoerced = new StubResultStorage { HasPermission = true, HasCoercedPermission = true };
+        var epForced = new StubResultStorage { HasPermission = true, isForced = true };
+        var epGranted = new StubResultStorage { HasPermission = true, HasCoercedPermission = false };
+
+        Assert.AreEqual(EPPermissionState.None, EvaluationPackage.ResolvePermissionState(epNone, null, null));
+        Assert.AreEqual(EPPermissionState.Coerced, EvaluationPackage.ResolvePermissionState(epCoerced, null, null));
+        Assert.AreEqual(EPPermissionState.Coerced, EvaluationPackage.ResolvePermissionState(epForced, null, null));
+        Assert.AreEqual(EPPermissionState.Granted, EvaluationPackage.ResolvePermissionState(epGranted, null, null));
+
+        // 4. Requirement.Validate matrix (disable action checks so null actors pass)
+        bool Check(ResponseEntry.PermissionRequirement filter, I_ResultStorage ep)
+        {
+            var r = new ResponseEntry.Variant.Requirement
+            {
+                requirePermission = filter,
+                requireSelfAction = false,
+                requireTargetAction = false
+            };
+            return r.Validate(null, null, new List<string>(), new List<string>(), ep, null, out _);
+        }
+
+        // Unchecked matches all
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Unchecked, epNone));
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Unchecked, epCoerced));
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Unchecked, epGranted));
+
+        // None matches only None
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.None, epNone));
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.None, epCoerced));
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.None, epGranted));
+
+        // Coerced matches only Coerced
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.Coerced, epNone));
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Coerced, epCoerced));
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.Coerced, epGranted));
+
+        // Granted (legacy true) matches only Granted (never Coerced)
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.Granted, epNone));
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.Granted, epCoerced));
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Granted, epGranted));
+
+        // Any matches Coerced or Granted (not None)
+        Assert.IsFalse(Check(ResponseEntry.PermissionRequirement.Any, epNone));
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Any, epCoerced));
+        Assert.IsTrue(Check(ResponseEntry.PermissionRequirement.Any, epGranted));
+
+        // 5. Shower event uses hasVoluntaryPermission and neutral assisted wash narration
+        var showerText = File.ReadAllText(Path.Combine(ProjectRoot, "Data/Events/COM_Triggers/OnShowerDeflate.json"));
+        JObject.Parse(showerText);
+        StringAssert.Contains("hasVoluntaryPermission", showerText);
+        StringAssert.DoesNotContain("柔声说着让$doer.firstname$放松", showerText);
+    }
 }

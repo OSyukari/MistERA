@@ -37,6 +37,7 @@ public partial class EvaluationPackage
         public Dictionary<int, Dictionary<string, int>> modifiers_parent = new Dictionary<int, Dictionary<string, int>>();
         public bool initialized = false;
         public bool hasPermission = true;
+        public bool hasCoercedPermission = false;
         public int bonus = 0;
         /// <summary> acceptance rate floor (%) from a held COM.PermissionBonus.minRate - roll outcomes 0/100 are not affected </summary>
         public int minRate = 0;
@@ -81,6 +82,7 @@ public partial class EvaluationPackage
                 newmod.modifiers_parent.Add(entry.Key, new Dictionary<string, int>(entry.Value));
             newmod.initialized = initialized;
             newmod.hasPermission = hasPermission;
+            newmod.hasCoercedPermission = hasCoercedPermission;
             newmod.bonus = bonus;
             newmod.minRate = minRate;
             newmod.DCMod = DCMod;

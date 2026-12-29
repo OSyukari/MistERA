@@ -199,6 +199,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.3.1 结果正面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_interaction_initiateSex_Coerced_1_1",
+                                        "com_interaction_initiateSex_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfForced": true
                                     },
                                     "extraSelfPortraitTags": [
@@ -326,6 +341,23 @@
                                         "com_interaction_initiateSex_Fail_Allow_5",
                                         "com_interaction_initiateSex_Fail_Allow_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.3.2 指令失败拒绝 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_interaction_initiateSex_Refuse_Coerced_3_1",
+                                        "com_interaction_initiateSex_Refuse_Coerced_4_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -773,7 +805,11 @@
                 "com_interaction_initiateSex_Interrupt_4": "“呀——！$target$你怎么突然进来了！”刚被推倒衣衫还没拢好，$self$慌忙抓起被角往身上拉。",
                 "com_interaction_initiateSex_Interrupt_5": "对上门口$target$的视线，$self$羞耻得整张脸通红，急忙摆手：“出去、快出去！”",
                 "com_interaction_initiateSex_Interrupt_6": "“唔……不是你看到的那样！”$self$并拢双腿把头埋进臂弯，声音又急又乱。",
-                "com_interaction_initiateSex_Interrupt_7": "$self$听见动静动作一顿，有些窘迫地转过头看向门口。"
+                "com_interaction_initiateSex_Interrupt_7": "$self$听见动静动作一顿，有些窘迫地转过头看向门口。",
+                "com_interaction_initiateSex_Coerced_1_1": "$self$浑身僵硬地倒在身下，脸色发白地低下头：\"……我、我不会反抗的……请不要太过分……\"",
+                "com_interaction_initiateSex_Coerced_2_2": "$self$攥紧衣角，声音细弱而发颤：\"……既然你这么坚持……我照做就是了……\"",
+                "com_interaction_initiateSex_Refuse_Coerced_3_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
             "en-us": {
                 "com_interaction_initiateSex_Doer_1": "$self$ sets aside what she was doing and turns toward $target$, lowering her voice.",
@@ -828,7 +864,11 @@
                 "com_interaction_initiateSex_Success_Unexpected_3": "$self$'s voice shakes with nerves, but she finally closes her eyes and lets it happen.\n\n\"If it's you, $target$... maybe... I don't hate it.\"",
                 "com_interaction_initiateSex_Success_Unexpected_4": "$self$ freezes entirely, eyes wide.\n\nStiff with surprise, she still doesn't push the approaching $target$ away—without even noticing her own legs have gone weak.",
                 "com_interaction_initiateSex_Success_Unexpected_5": "$self$'s face flames red; she clutches her hem at a loss, her voice so thin it's barely audible.\n\n\"Here...? But...\"",
-                "com_interaction_initiateSex_Success_Unexpected_6": "$self$ looks around in panic, and once she's sure no one's there, half-resists, half-relaxes her tense thighs.\n\n\"J-just this once...\""
+                "com_interaction_initiateSex_Success_Unexpected_6": "$self$ looks around in panic, and once she's sure no one's there, half-resists, half-relaxes her tense thighs.\n\n\"J-just this once...\"",
+                "com_interaction_initiateSex_Coerced_1_1": "$self$ falls back stiffly, pale and averting their gaze: \"...I-I won't fight back... just please don't go too far...\"",
+                "com_interaction_initiateSex_Coerced_2_2": "$self$ clutches their clothes, voice small and trembling: \"...If you insist... I'll do as you say...\"",
+                "com_interaction_initiateSex_Refuse_Coerced_3_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
             }
         }
     }

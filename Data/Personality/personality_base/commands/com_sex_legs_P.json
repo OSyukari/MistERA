@@ -98,6 +98,21 @@
                                         "pb_com_sex_legs_P_Climax_15",
                                         "pb_com_sex_legs_P_Climax_16"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 攻方 足交 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_legs_P_Climax_Coerced_1_1",
+                                        "pb_com_sex_legs_P_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -252,6 +267,21 @@
                                         "pb_com_sex_legs_P_Begin_7",
                                         "pb_com_sex_legs_P_Begin_9",
                                         "pb_com_sex_legs_P_Begin_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始足交 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_legs_P_Begin_Coerced_3_1",
+                                        "pb_com_sex_legs_P_Begin_Coerced_4_2"
                                     ]
                                 },
                                 {
@@ -530,6 +560,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 足交 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_legs_P_Coerced_5_1",
+                                                        "pb_com_sex_legs_P_Coerced_6_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -580,6 +625,21 @@
                                                 "pb_com_sex_legs_P_15",
                                                 "pb_com_sex_legs_P_23",
                                                 "pb_com_sex_legs_P_24"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 足交 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_legs_P_Coerced_7_1",
+                                                "pb_com_sex_legs_P_Coerced_8_2"
                                             ]
                                         }
                                     ],
@@ -643,6 +703,21 @@
                                                 "pb_com_sex_legs_P_53",
                                                 "pb_com_sex_legs_P_54"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 足交 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_legs_P_Coerced_9_1",
+                                                "pb_com_sex_legs_P_Coerced_10_2"
+                                            ]
                                         }
                                     ]
                                 },
@@ -673,6 +748,21 @@
                                                 "pb_com_sex_legs_P_19",
                                                 "pb_com_sex_legs_P_51",
                                                 "pb_com_sex_legs_P_52"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 足交 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_legs_P_Coerced_11_1",
+                                                "pb_com_sex_legs_P_Coerced_12_2"
                                             ]
                                         },
                                         {
@@ -790,6 +880,23 @@
                                                 "pb_com_sex_legs_P_Refuse_18",
                                                 "pb_com_sex_legs_P_Refuse_19"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 足交 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_legs_P_Refuse_Coerced_13_1",
+                                                "pb_com_sex_legs_P_Refuse_Coerced_14_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 足交 口上文 无允许",
@@ -820,6 +927,23 @@
                                         "pb_com_sex_legs_P_Refuse_16",
                                         "pb_com_sex_legs_P_Refuse_17"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 足交 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_legs_P_Refuse_Coerced_15_1",
+                                        "pb_com_sex_legs_P_Refuse_Coerced_16_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1050,9 +1174,42 @@
                 "pb_com_sex_legs_P_Climax_17": "时间仍未恢复流动，$self$眼神空茫地望着前方，身体在无声中达到了顶峰。",
                 "pb_com_sex_legs_P_Climax_18": "连一声喘息都没能发出，$self$维持着原本的姿势，任由高潮的余震在静止的躯体里散开。",
                 "pb_com_sex_legs_P_59": "\"我都说我不会用脚弄了，还非要我这么做……\" $self$低着头小声嘀咕，语气里满是委屈和厌烦。",
-                "pb_com_sex_legs_P_60": "$self$紧抿着嘴不说话，只把脚胡乱往你腿间蹭了两下，满脸写着不情愿。"
+                "pb_com_sex_legs_P_60": "$self$紧抿着嘴不说话，只把脚胡乱往你腿间蹭了两下，满脸写着不情愿。",
+                "pb_com_sex_legs_P_Climax_Coerced_1_1": "$self$身体猛地绷紧，脸色泛白地低下头，声音发虚：\"……唔……明明不想这样的……\"",
+                "pb_com_sex_legs_P_Climax_Coerced_2_2": "$self$急促地喘息着不敢抬头，满脸都是挥之不去的屈辱与无措。",
+                "pb_com_sex_legs_P_Begin_Coerced_3_1": "$self$低着头并拢双腿，声音发抖：\"……用腿、用腿的话……我照做……\"",
+                "pb_com_sex_legs_P_Begin_Coerced_4_2": "$self$脸色僵硬地避开视线，迫于胁迫配合着$target$的要求。",
+                "pb_com_sex_legs_P_Coerced_5_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_legs_P_Coerced_6_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_legs_P_Coerced_7_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_legs_P_Coerced_8_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_legs_P_Coerced_9_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
+                "pb_com_sex_legs_P_Coerced_10_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
+                "pb_com_sex_legs_P_Coerced_11_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_legs_P_Coerced_12_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_legs_P_Refuse_Coerced_13_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_legs_P_Refuse_Coerced_14_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_com_sex_legs_P_Refuse_Coerced_15_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_legs_P_Refuse_Coerced_16_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_legs_P_Climax_Coerced_1_1": "$self$ goes taut and lowers their pale face, voice weak: \"...Ngh... I didn't want this...\"",
+                "pb_com_sex_legs_P_Climax_Coerced_2_2": "$self$ pants unevenly without looking up, overwhelmed by lingering humiliation.",
+                "pb_com_sex_legs_P_Begin_Coerced_3_1": "$self$ lowers their gaze and presses their thighs together, shaking: \"...With my legs... I'll do as you say...\"",
+                "pb_com_sex_legs_P_Begin_Coerced_4_2": "$self$ avoids $target$'s eyes with a stiff expression, complying under pressure.",
+                "pb_com_sex_legs_P_Coerced_5_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_legs_P_Coerced_6_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_legs_P_Coerced_7_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_legs_P_Coerced_8_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_legs_P_Coerced_9_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
+                "pb_com_sex_legs_P_Coerced_10_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
+                "pb_com_sex_legs_P_Coerced_11_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_legs_P_Coerced_12_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_legs_P_Refuse_Coerced_13_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_legs_P_Refuse_Coerced_14_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_com_sex_legs_P_Refuse_Coerced_15_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_legs_P_Refuse_Coerced_16_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

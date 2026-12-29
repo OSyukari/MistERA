@@ -185,6 +185,19 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方｜被胁迫允许共浴",
+                                    "responses": [
+                                        "kojo_shower_accept_receiver_coerced"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireRelationshipTypes": [
                                             "relationship_marriage"
                                         ]
@@ -239,6 +252,20 @@
                                 "requireTargetAction": false
                             },
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "requireTargetAction": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "施方｜被胁迫允许共浴",
+                                    "responses": [
+                                        "kojo_shower_accept_helper_coerced"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requireRelationshipTypes": [
@@ -304,10 +331,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_Undress",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_undress_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -359,6 +407,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_undress_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_undress_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -394,10 +478,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_BeginWash",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_beginwash_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -449,6 +554,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_beginwash_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_beginwash_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -461,10 +602,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_HelperBegin",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_helperbegin_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -516,6 +678,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_helperbegin_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_helperbegin_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -551,10 +749,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_Expel",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_expel_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -606,6 +825,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_expel_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_expel_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -618,10 +873,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_HelperExpel",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_helperexpel_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -673,6 +949,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_helperexpel_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_helperexpel_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -708,10 +1020,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_Rinse",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_rinse_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -763,6 +1096,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_rinse_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_rinse_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -775,10 +1144,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_HelperRinse",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_helperrinse_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -830,6 +1220,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_helperrinse_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_helperrinse_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -865,10 +1291,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_End",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_end_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -920,6 +1367,42 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_end_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_end_badwill"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
                                 "requireEPSuccess": false
                             },
                             "responses": [
@@ -932,10 +1415,31 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "template": "none",
-                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "template": "interaction",
                     "ID": "Shower_Assisted_HelperEnd",
                     "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_bully:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_slave:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "受害方｜被迫协助清洗",
+                            "responses": [
+                                "kojo_shower_helperend_fear"
+                            ]
+                        },
                         {
                             "hideWhenNotFocused": false,
                             "displayType": "AlwaysDisplay",
@@ -979,6 +1483,42 @@
                             },
                             "responses": [
                                 "pb_Shower_Assisted_HelperEnd_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "_comment": "态度：恐惧｜战战兢兢协助清洗",
+                            "responses": [
+                                "kojo_shower_helperend_fear"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "annoyed"
+                            ],
+                            "_comment": "态度：恶意｜冷淡抗拒协助清洗",
+                            "responses": [
+                                "kojo_shower_helperend_badwill"
                             ]
                         },
                         {
@@ -2226,7 +2766,27 @@
                 "pb_Shower_Group_Bath_fear": "$self$把下巴埋进水面边缘，一动不动地盯着水波，只想等这段煎熬的时间尽快过去。",
                 "pb_Shower_Group_Bath_badwill": "$self$静静地靠在浴缸另一侧，眉头始终没有舒展开：\"……差不多该出去了吧。\"",
                 "pb_Shower_Group_End_fear": "$self$慌忙抓起毛巾裹住发抖的身子，低着头快步往门边退去：\"……洗、洗好了……我可以先出去了吗……\"",
-                "pb_Shower_Group_End_badwill": "$self$迅速擦干水珠套上衣物，连头也没回：\"终于结束了。别跟着我。\""
+                "pb_Shower_Group_End_badwill": "$self$迅速擦干水珠套上衣物，连头也没回：\"终于结束了。别跟着我。\"",
+                "kojo_shower_undress_fear": "$self$双手发颤地解开衣扣，低着头不敢看$target$：\"……脱、脱好了……请不要太粗暴……\"",
+                "kojo_shower_undress_badwill": "$self$冷着脸背过身解开衣服，声音生硬：\"……别盯着看。\"",
+                "kojo_shower_beginwash_fear": "$self$在水雾中僵硬地缩了缩肩，小声颤道：\"……好、好吧……请快一点洗完……\"",
+                "kojo_shower_beginwash_badwill": "$self$紧绷着身体避开$target$的视线：\"……快点洗完吧，别做多余的事。\"",
+                "kojo_shower_helperbegin_fear": "$self$攥紧沾满泡沫的浴巾，手指微微发抖：\"……我、我照做就是了……请别生气……\"",
+                "kojo_shower_helperbegin_badwill": "$self$面无表情地拿起浴巾，语气冷淡：\"……站好，快点洗完。\"",
+                "kojo_shower_expel_fear": "$self$咬紧下唇忍住呜咽，浑身发抖：\"……唔……拜托，轻、轻一点……\"",
+                "kojo_shower_expel_badwill": "$self$别过脸咬紧牙关，声音透着厌恶：\"……快点弄完。\"",
+                "kojo_shower_helperexpel_fear": "$self$脸色发白地低下头，颤声道：\"……这、这样可以了吗……\"",
+                "kojo_shower_helperexpel_badwill": "$self$冷冷移开视线，敷衍地应了一声：\"……好了。\"",
+                "kojo_shower_rinse_fear": "$self$抱紧双臂躲在水流下，低声道：\"……冲、冲干净了吗……我可以出去了吗……\"",
+                "kojo_shower_rinse_badwill": "$self$迅速冲掉身上的泡沫，冷声道：\"……够了，我自己来。\"",
+                "kojo_shower_helperrinse_fear": "$self$小心翼翼地调好水流，低着头不敢抬头：\"……已、已经冲干净了……\"",
+                "kojo_shower_helperrinse_badwill": "$self$默默冲净泡沫后立刻退开半步：\"……洗好了。\"",
+                "kojo_shower_end_fear": "$self$抓起浴巾紧紧裹住身子，声音发虚：\"……终、终于结束了……\"",
+                "kojo_shower_end_badwill": "$self$一把扯过浴巾披在身上，冷着脸不再说话。",
+                "kojo_shower_helperend_fear": "$self$把浴巾递过去，战战兢兢地退到墙边：\"……请、请擦干身子吧……\"",
+                "kojo_shower_helperend_badwill": "$self$把浴巾放在一旁，冷淡道：\"……擦干吧。\"",
+                "kojo_shower_accept_receiver_coerced": "$self$脸色发白地低下头，颤声道：\"……好、好吧……一起洗就是了……请别生气……\"",
+                "kojo_shower_accept_helper_coerced": "$self$不敢违抗$target$，攥紧衣角小声道：\"……我、我明白了……我进去就是了……\""
             },
             "en-us": {
                 "pb_Shower_Group_Begin_fear": "$self$ tenses up and shrinks to the side of the spray, avoiding $target$'s eyes with a trembling voice. \"...T-the water is fine... please don't stand too close...\"",
@@ -2248,7 +2808,27 @@
                 "pb_Shower_Group_Bath_fear": "$self$ sinks down to her chin at the edge of the tub, staring silently at the ripples and wishing it were over.",
                 "pb_Shower_Group_Bath_badwill": "$self$ leans silently on the far side of the tub, her brow never unknotting. \"...Isn't it about time we got out?\"",
                 "pb_Shower_Group_End_fear": "$self$ hurriedly snatches a towel around her trembling body, backing toward the door with eyes downcast. \"...I-I'm done... may I leave now...\"",
-                "pb_Shower_Group_End_badwill": "$self$ towels off quickly and pulls her clothes on without looking back. \"Finally over. Don't follow me.\""
+                "pb_Shower_Group_End_badwill": "$self$ towels off quickly and pulls her clothes on without looking back. \"Finally over. Don't follow me.\"",
+                "kojo_shower_undress_fear": "$self$'s fingers tremble as they undo their clothes, eyes fixed on the floor: \"...I've taken them off... please don't be rough...\"",
+                "kojo_shower_undress_badwill": "$self$ turns away coldly to undress, voice flat: \"...Don't stare.\"",
+                "kojo_shower_beginwash_fear": "$self$ tenses under the warm spray, voice trembling: \"...A-alright... please just finish quickly...\"",
+                "kojo_shower_beginwash_badwill": "$self$ stiffens and avoids $target$'s gaze: \"...Just get this over with and keep your hands to yourself.\"",
+                "kojo_shower_helperbegin_fear": "$self$ grips the soapy towel with trembling hands: \"...I-I'll do as you say... please don't get angry...\"",
+                "kojo_shower_helperbegin_badwill": "$self$ picks up the towel with a cold expression: \"...Hold still so we can finish this.\"",
+                "kojo_shower_expel_fear": "$self$ bites their lip to hold back a sob, shivering: \"...Ngh... please, be gentle...\"",
+                "kojo_shower_expel_badwill": "$self$ turns their face away through gritted teeth: \"...Just get it done.\"",
+                "kojo_shower_helperexpel_fear": "$self$ looks down pale-faced, voice shaking: \"...I-is this enough...?\"",
+                "kojo_shower_helperexpel_badwill": "$self$ looks away coldly, answering curtly: \"...Done.\"",
+                "kojo_shower_rinse_fear": "$self$ hugs their arms beneath the spray, murmuring: \"...Is it rinsed off... can I leave now...?\"",
+                "kojo_shower_rinse_badwill": "$self$ rinses the soap off quickly, voice icy: \"...That's enough. I'll do the rest myself.\"",
+                "kojo_shower_helperrinse_fear": "$self$ carefully adjusts the spray, keeping their head down: \"...I-it's all rinsed off...\"",
+                "kojo_shower_helperrinse_badwill": "$self$ rinses the soap away in silence and steps back: \"...It's clean.\"",
+                "kojo_shower_end_fear": "$self$ clutches a towel tightly around themselves, voice weak: \"...I-it's finally over...\"",
+                "kojo_shower_end_badwill": "$self$ snatches a towel around themselves and falls coldly silent.",
+                "kojo_shower_helperend_fear": "$self$ hands over the towel and backs timidly toward the wall: \"...P-please dry off...\"",
+                "kojo_shower_helperend_badwill": "$self$ sets the towel aside curtly: \"...Dry off.\"",
+                "kojo_shower_accept_receiver_coerced": "$self$ pales and lowers their gaze, trembling: \"...A-alright... I'll shower with you... please don't get angry...\"",
+                "kojo_shower_accept_helper_coerced": "$self$ dares not refuse $target$, clutching their hem: \"...I-I understand... I'll go in...\""
             }
         }
     }

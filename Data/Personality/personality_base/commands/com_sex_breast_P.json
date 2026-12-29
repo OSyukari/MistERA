@@ -97,6 +97,21 @@
                                         "pb_com_sex_breast_P_Climax_17",
                                         "pb_com_sex_breast_P_Climax_18"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 攻方 乳交 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_breast_P_Climax_Coerced_1_1",
+                                        "pb_com_sex_breast_P_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -247,6 +262,21 @@
                                         "pb_com_sex_breast_P_Begin_7",
                                         "pb_com_sex_breast_P_Begin_21",
                                         "pb_com_sex_breast_P_Begin_22"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始乳交 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_breast_P_Begin_Coerced_3_1",
+                                        "pb_com_sex_breast_P_Begin_Coerced_4_2"
                                     ]
                                 },
                                 {
@@ -520,6 +550,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 乳交 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_breast_P_Coerced_5_1",
+                                                        "pb_com_sex_breast_P_Coerced_6_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -567,6 +612,21 @@
                                                 "pb_com_sex_breast_P_15",
                                                 "pb_com_sex_breast_P_35",
                                                 "pb_com_sex_breast_P_36"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 乳交 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_breast_P_Coerced_7_1",
+                                                "pb_com_sex_breast_P_Coerced_8_2"
                                             ]
                                         }
                                     ],
@@ -627,6 +687,21 @@
                                                 "pb_com_sex_breast_P_57",
                                                 "pb_com_sex_breast_P_58"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 乳交 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_breast_P_Coerced_9_1",
+                                                "pb_com_sex_breast_P_Coerced_10_2"
+                                            ]
                                         }
                                     ]
                                 },
@@ -656,6 +731,21 @@
                                                 "pb_com_sex_breast_P_19",
                                                 "pb_com_sex_breast_P_37",
                                                 "pb_com_sex_breast_P_38"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 乳交 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_breast_P_Coerced_11_1",
+                                                "pb_com_sex_breast_P_Coerced_12_2"
                                             ]
                                         },
                                         {
@@ -771,6 +861,23 @@
                                                 "pb_com_sex_breast_P_Refuse_14",
                                                 "pb_com_sex_breast_P_Refuse_15"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 乳交 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_breast_P_Refuse_Coerced_13_1",
+                                                "pb_com_sex_breast_P_Refuse_Coerced_14_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 乳交 口上文 无允许",
@@ -801,6 +908,23 @@
                                         "pb_com_sex_breast_P_Refuse_10",
                                         "pb_com_sex_breast_P_Refuse_11"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 乳交 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_breast_P_Refuse_Coerced_15_1",
+                                        "pb_com_sex_breast_P_Refuse_Coerced_16_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1031,9 +1155,42 @@
                 "pb_com_sex_breast_P_59": "$self$想躲却被束缚卡住，只能仰起脖子低喘，龟头在乳沟里越来越烫。",
                 "pb_com_sex_breast_P_60": "“哈啊……别一直那样上下挤……”$self$被绑着无处可躲，声音软得不像话。",
                 "pb_com_sex_breast_P_Begin_23": "$self$咬紧牙关忍着委屈，声音发颤：“别催我……我在夹了……”",
-                "pb_com_sex_breast_P_Begin_24": "胸前的热意让$self$阵阵发怵，只能低着头机械地上下摩擦。"
+                "pb_com_sex_breast_P_Begin_24": "胸前的热意让$self$阵阵发怵，只能低着头机械地上下摩擦。",
+                "pb_com_sex_breast_P_Climax_Coerced_1_1": "$self$身体猛地绷紧，脸色泛白地低下头，声音发虚：\"……唔……明明不想这样的……\"",
+                "pb_com_sex_breast_P_Climax_Coerced_2_2": "$self$急促地喘息着不敢抬头，满脸都是挥之不去的屈辱与无措。",
+                "pb_com_sex_breast_P_Begin_Coerced_3_1": "$self$羞耻地咬着唇，双手发颤地拢起胸口贴向$target$：\"……这、这样可以了吗……\"",
+                "pb_com_sex_breast_P_Begin_Coerced_4_2": "$self$别过脸不敢看$target$，顺从地用胸口夹住开始上下起伏。",
+                "pb_com_sex_breast_P_Coerced_5_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_breast_P_Coerced_6_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_breast_P_Coerced_7_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_breast_P_Coerced_8_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_breast_P_Coerced_9_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
+                "pb_com_sex_breast_P_Coerced_10_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
+                "pb_com_sex_breast_P_Coerced_11_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_breast_P_Coerced_12_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_breast_P_Refuse_Coerced_13_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_breast_P_Refuse_Coerced_14_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_com_sex_breast_P_Refuse_Coerced_15_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_breast_P_Refuse_Coerced_16_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_breast_P_Climax_Coerced_1_1": "$self$ goes taut and lowers their pale face, voice weak: \"...Ngh... I didn't want this...\"",
+                "pb_com_sex_breast_P_Climax_Coerced_2_2": "$self$ pants unevenly without looking up, overwhelmed by lingering humiliation.",
+                "pb_com_sex_breast_P_Begin_Coerced_3_1": "$self$ bites their lip in humiliation, trembling as they press their chest around $target$: \"...I-is this what you want...?\"",
+                "pb_com_sex_breast_P_Begin_Coerced_4_2": "$self$ turns their face away from $target$, stiffly complying with their chest.",
+                "pb_com_sex_breast_P_Coerced_5_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_breast_P_Coerced_6_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_breast_P_Coerced_7_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_breast_P_Coerced_8_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_breast_P_Coerced_9_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
+                "pb_com_sex_breast_P_Coerced_10_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
+                "pb_com_sex_breast_P_Coerced_11_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_breast_P_Coerced_12_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_breast_P_Refuse_Coerced_13_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_breast_P_Refuse_Coerced_14_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_com_sex_breast_P_Refuse_Coerced_15_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_breast_P_Refuse_Coerced_16_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

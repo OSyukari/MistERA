@@ -103,6 +103,21 @@
                                         "com_sex_finger_insert_A_Climax_6",
                                         "com_sex_finger_insert_A_Climax_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 受方 被A指入 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Climax_Coerced_1_1",
+                                        "com_sex_finger_insert_A_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -156,6 +171,22 @@
                                             "requireSelfNotMaster": true
                                         }
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.5.1 独自A指入自慰 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Climax_Coerced_3_1",
+                                        "com_sex_finger_insert_A_Climax_Coerced_4_2"
+                                    ],
+                                    "requireSelfOnly": true
                                 },
                                 {
                                     "requireSelfOnly": true,
@@ -353,6 +384,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被A指入 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Begin_Coerced_5_1",
+                                        "com_sex_finger_insert_A_Begin_Coerced_6_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "extraSelfPortraitTags": [
@@ -414,6 +460,22 @@
                                                 "com_sex_finger_insert_A_Begin_Self_M_1",
                                                 "com_sex_finger_insert_A_Begin_Self_M_2"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.5.3 开始独自A指入自慰 有允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Begin_Coerced_7_1",
+                                                "com_sex_finger_insert_A_Begin_Coerced_8_2"
+                                            ],
+                                            "requireSelfOnly": true
                                         }
                                     ]
                                 },
@@ -427,6 +489,22 @@
                                         "com_sex_finger_insert_A_Begin_Self_1",
                                         "com_sex_finger_insert_A_Begin_Self_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.5.3 开始独自A指入自慰 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Begin_Coerced_9_1",
+                                        "com_sex_finger_insert_A_Begin_Coerced_10_2"
+                                    ],
+                                    "requireSelfOnly": true
                                 }
                             ]
                         },
@@ -645,6 +723,22 @@
                                                         "com_sex_finger_insert_A_Self_M_9",
                                                         "com_sex_finger_insert_A_Self_M_10"
                                                     ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.5.9 独自A指入自慰 结果正面 有允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）｜被胁迫允许",
+                                                    "responses": [
+                                                        "com_sex_finger_insert_A_Coerced_11_1",
+                                                        "com_sex_finger_insert_A_Coerced_12_2"
+                                                    ],
+                                                    "requireSelfOnly": true
                                                 }
                                             ]
                                         },
@@ -658,6 +752,22 @@
                                                 "com_sex_finger_insert_A_Self_M_13",
                                                 "com_sex_finger_insert_A_Self_M_14"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.5.11 独自A指入自慰 尝试但结果负面 有允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Coerced_13_1",
+                                                "com_sex_finger_insert_A_Coerced_14_2"
+                                            ],
+                                            "requireSelfOnly": true
                                         }
                                     ],
                                     "responses": [
@@ -687,6 +797,22 @@
                                                 "com_sex_finger_insert_A_Self_9",
                                                 "com_sex_finger_insert_A_Self_10"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.5.9 独自A指入自慰 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Coerced_15_1",
+                                                "com_sex_finger_insert_A_Coerced_16_2"
+                                            ],
+                                            "requireSelfOnly": true
                                         }
                                     ]
                                 },
@@ -700,6 +826,22 @@
                                         "com_sex_finger_insert_A_Self_13",
                                         "com_sex_finger_insert_A_Self_14"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.5.11 独自A指入自慰 尝试但结果负面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Coerced_17_1",
+                                        "com_sex_finger_insert_A_Coerced_18_2"
+                                    ],
+                                    "requireSelfOnly": true
                                 }
                             ],
                             "responses": [
@@ -778,6 +920,21 @@
                                                         "com_sex_finger_insert_A_46",
                                                         "com_sex_finger_insert_A_47",
                                                         "com_sex_finger_insert_A_48"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 被A指入 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "com_sex_finger_insert_A_Coerced_19_1",
+                                                        "com_sex_finger_insert_A_Coerced_20_2"
                                                     ]
                                                 },
                                                 {
@@ -861,6 +1018,21 @@
                                                 "com_sex_finger_insert_A_65",
                                                 "com_sex_finger_insert_A_66"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被A指入 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Coerced_21_1",
+                                                "com_sex_finger_insert_A_Coerced_22_2"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 被A指入 结果正面 未允许 口上文",
@@ -939,6 +1111,21 @@
                                                 "com_sex_finger_insert_A_77",
                                                 "com_sex_finger_insert_A_78"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被A指入 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Coerced_23_1",
+                                                "com_sex_finger_insert_A_Coerced_24_2"
+                                            ]
                                         }
                                     ]
                                 },
@@ -974,6 +1161,21 @@
                                                 "com_sex_finger_insert_A_46",
                                                 "com_sex_finger_insert_A_47",
                                                 "com_sex_finger_insert_A_48"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 被A指入 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Coerced_25_1",
+                                                "com_sex_finger_insert_A_Coerced_26_2"
                                             ]
                                         },
                                         {
@@ -1121,6 +1323,23 @@
                                                 "com_sex_finger_insert_A_17",
                                                 "com_sex_finger_insert_A_18"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被A指入 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_finger_insert_A_Refuse_Coerced_27_1",
+                                                "com_sex_finger_insert_A_Refuse_Coerced_28_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被A指入 口上文 无允许",
@@ -1157,6 +1376,23 @@
                                         "com_sex_finger_insert_A_29",
                                         "com_sex_finger_insert_A_30"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被A指入 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Refuse_Coerced_29_1",
+                                        "com_sex_finger_insert_A_Refuse_Coerced_30_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1228,6 +1464,24 @@
                                         "com_sex_finger_insert_A_Self_5",
                                         "com_sex_finger_insert_A_Self_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.5.7 拒绝独自A指入自慰的指令 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_finger_insert_A_Refuse_Coerced_31_1",
+                                        "com_sex_finger_insert_A_Refuse_Coerced_32_2"
+                                    ],
+                                    "requireSelfOnly": true,
+                                    "useActiveTags": false
                                 }
                             ],
                             "responses": [
@@ -1539,7 +1793,39 @@
                 "com_sex_finger_insert_A_Refuse_3": "$self$往后退了半步，直接回绝了$target$：“你自己来吧，别指使我。”",
                 "com_sex_finger_insert_A_Refuse_4": "“抱歉，$target$，这个吩咐我没法照办。”",
                 "com_sex_finger_insert_A_Refuse_5": "$self$收回手，挑了挑眉：“随你咯，我也不是非碰不可。”",
-                "com_sex_finger_insert_A_Refuse_6": "“这么抗拒啊，那就算了。”"
+                "com_sex_finger_insert_A_Refuse_6": "“这么抗拒啊，那就算了。”",
+                "com_sex_finger_insert_A_Climax_Coerced_1_1": "$self$浑身剧烈一颤，咬紧嘴唇不肯发出声音，眼角却滑下屈辱的泪水：\"……唔……不要……\"",
+                "com_sex_finger_insert_A_Climax_Coerced_2_2": "$self$在失控的颤栗中无力地瘫软下来，偏过脸死死闭着眼不敢看$target$。",
+                "com_sex_finger_insert_A_Climax_Coerced_3_1": "$self$在$target$的注视下浑身一颤，羞耻地捂住脸：\"……唔……别看了……\"",
+                "com_sex_finger_insert_A_Climax_Coerced_4_2": "$self$咬紧下唇压住喘息，满脸屈辱地低下头去。",
+                "com_sex_finger_insert_A_Begin_Coerced_5_1": "$self$咬紧下唇忍住退缩的冲动，小声颤道：\"……唔、手指……请轻一点……\"",
+                "com_sex_finger_insert_A_Begin_Coerced_6_2": "$self$攥紧双拳闭上眼，顺从地承受着$target$探入的动作。",
+                "com_sex_finger_insert_A_Begin_Coerced_7_1": "$self$在$target$的视线逼迫下脸色发白，双手发颤地照做起来：\"……这、这样够了吗……\"",
+                "com_sex_finger_insert_A_Begin_Coerced_8_2": "$self$咬紧下唇不敢违抗，满脸屈辱地按要求自己动了起来。",
+                "com_sex_finger_insert_A_Begin_Coerced_9_1": "$self$在$target$的视线逼迫下脸色发白，双手发颤地照做起来：\"……这、这样够了吗……\"",
+                "com_sex_finger_insert_A_Begin_Coerced_10_2": "$self$咬紧下唇不敢违抗，满脸屈辱地按要求自己动了起来。",
+                "com_sex_finger_insert_A_Coerced_11_1": "$self$脸色涨红却不敢停手，声音带着屈辱的颤意：\"……这、这样可以了吧……\"",
+                "com_sex_finger_insert_A_Coerced_12_2": "$self$咬着唇避开$target$的视线，被迫按要求继续着动作。",
+                "com_sex_finger_insert_A_Coerced_13_1": "$self$僵硬地停在半途，低着头不敢看$target$：\"……对、对不起……我做不好……\"",
+                "com_sex_finger_insert_A_Coerced_14_2": "$self$脸色发白地咬着唇，紧张得手指都在打颤。",
+                "com_sex_finger_insert_A_Coerced_15_1": "$self$脸色涨红却不敢停手，声音带着屈辱的颤意：\"……这、这样可以了吧……\"",
+                "com_sex_finger_insert_A_Coerced_16_2": "$self$咬着唇避开$target$的视线，被迫按要求继续着动作。",
+                "com_sex_finger_insert_A_Coerced_17_1": "$self$僵硬地停在半途，低着头不敢看$target$：\"……对、对不起……我做不好……\"",
+                "com_sex_finger_insert_A_Coerced_18_2": "$self$脸色发白地咬着唇，紧张得手指都在打颤。",
+                "com_sex_finger_insert_A_Coerced_19_1": "$self$紧闭着眼偏过头去，声音发颤：\"……唔……拜托，快点结束吧……\"",
+                "com_sex_finger_insert_A_Coerced_20_2": "$self$攥紧手指强忍着身体发抖，只能沉默地承受着$target$的摆布。",
+                "com_sex_finger_insert_A_Coerced_21_1": "$self$紧闭着眼偏过头去，声音发颤：\"……唔……拜托，快点结束吧……\"",
+                "com_sex_finger_insert_A_Coerced_22_2": "$self$攥紧手指强忍着身体发抖，只能沉默地承受着$target$的摆布。",
+                "com_sex_finger_insert_A_Coerced_23_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "com_sex_finger_insert_A_Coerced_24_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "com_sex_finger_insert_A_Coerced_25_1": "$self$紧闭着眼偏过头去，声音发颤：\"……唔……拜托，快点结束吧……\"",
+                "com_sex_finger_insert_A_Coerced_26_2": "$self$攥紧手指强忍着身体发抖，只能沉默地承受着$target$的摆布。",
+                "com_sex_finger_insert_A_Refuse_Coerced_27_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_28_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_29_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_30_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_31_1": "$self$僵在原地摇了摇头，声音发颤：\"……在、在你面前……这个真的不行……\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_32_2": "$self$低下头死死攥住衣角，勉强挤出一句拒绝：\"……请不要再逼我了……\""
             },
             "en-us": {
                 "com_sex_finger_insert_A_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",
@@ -1547,7 +1833,39 @@
                 "com_sex_finger_insert_A_Climax_sleeping_1": "Fast asleep, $self$'s body suddenly tenses as she shudders through a climax with a soft, muffled gasp, her brow furrowing without waking.",
                 "com_sex_finger_insert_A_Climax_sleeping_2": "$self$ lets out a quiet whimper in her sleep as her body trembles involuntarily through orgasm before going limp again.",
                 "com_sex_finger_insert_A_Climax_unconscious_1": "Unconscious, $self$ gives no conscious response as her body instinctively arches and shudders through a climax.",
-                "com_sex_finger_insert_A_Climax_unconscious_2": "Eyes shut in unconsciousness, $self$ lies unresponsive while her trembling body betrays the peak washing over her."
+                "com_sex_finger_insert_A_Climax_unconscious_2": "Eyes shut in unconsciousness, $self$ lies unresponsive while her trembling body betrays the peak washing over her.",
+                "com_sex_finger_insert_A_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
+                "com_sex_finger_insert_A_Climax_Coerced_2_2": "$self$ goes limp after the involuntary shudder, turning away with eyes squeezed shut.",
+                "com_sex_finger_insert_A_Climax_Coerced_3_1": "$self$ shudders under $target$'s gaze and hides their face in shame: \"...Ngh... stop looking...\"",
+                "com_sex_finger_insert_A_Climax_Coerced_4_2": "$self$ bites their lip to stifle a gasp, hanging their head in humiliation.",
+                "com_sex_finger_insert_A_Begin_Coerced_5_1": "$self$ bites their lip to keep from pulling back, whispering shakily: \"...Ngh, your fingers... please be gentle...\"",
+                "com_sex_finger_insert_A_Begin_Coerced_6_2": "$self$ clenches their fists and shuts their eyes, enduring $target$'s intrusion in silence.",
+                "com_sex_finger_insert_A_Begin_Coerced_7_1": "$self$ pales under $target$'s stare, obeying with trembling hands: \"...I-is this enough...?\"",
+                "com_sex_finger_insert_A_Begin_Coerced_8_2": "$self$ bites their lip, unable to refuse, complying in silent humiliation.",
+                "com_sex_finger_insert_A_Begin_Coerced_9_1": "$self$ pales under $target$'s stare, obeying with trembling hands: \"...I-is this enough...?\"",
+                "com_sex_finger_insert_A_Begin_Coerced_10_2": "$self$ bites their lip, unable to refuse, complying in silent humiliation.",
+                "com_sex_finger_insert_A_Coerced_11_1": "$self$ flushes in humiliation yet dares not stop, voice shaking: \"...I-is this enough now...?\"",
+                "com_sex_finger_insert_A_Coerced_12_2": "$self$ bites their lip and avoids $target$'s gaze, forced to keep going.",
+                "com_sex_finger_insert_A_Coerced_13_1": "$self$ freezes mid-motion, unable to meet $target$'s eyes: \"...S-sorry... I can't do it right...\"",
+                "com_sex_finger_insert_A_Coerced_14_2": "$self$ pales and bites their lip, fingers trembling from nerves.",
+                "com_sex_finger_insert_A_Coerced_15_1": "$self$ flushes in humiliation yet dares not stop, voice shaking: \"...I-is this enough now...?\"",
+                "com_sex_finger_insert_A_Coerced_16_2": "$self$ bites their lip and avoids $target$'s gaze, forced to keep going.",
+                "com_sex_finger_insert_A_Coerced_17_1": "$self$ freezes mid-motion, unable to meet $target$'s eyes: \"...S-sorry... I can't do it right...\"",
+                "com_sex_finger_insert_A_Coerced_18_2": "$self$ pales and bites their lip, fingers trembling from nerves.",
+                "com_sex_finger_insert_A_Coerced_19_1": "$self$ shuts their eyes and turns away, voice trembling: \"...Ngh... please let this end soon...\"",
+                "com_sex_finger_insert_A_Coerced_20_2": "$self$ clenches their fingers against the trembling, enduring $target$ in silence.",
+                "com_sex_finger_insert_A_Coerced_21_1": "$self$ shuts their eyes and turns away, voice trembling: \"...Ngh... please let this end soon...\"",
+                "com_sex_finger_insert_A_Coerced_22_2": "$self$ clenches their fingers against the trembling, enduring $target$ in silence.",
+                "com_sex_finger_insert_A_Coerced_23_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "com_sex_finger_insert_A_Coerced_24_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "com_sex_finger_insert_A_Coerced_25_1": "$self$ shuts their eyes and turns away, voice trembling: \"...Ngh... please let this end soon...\"",
+                "com_sex_finger_insert_A_Coerced_26_2": "$self$ clenches their fingers against the trembling, enduring $target$ in silence.",
+                "com_sex_finger_insert_A_Refuse_Coerced_27_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_28_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_29_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_30_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_31_1": "$self$ freezes and shakes their head, voice trembling: \"...I-in front of you... I really can't...\"",
+                "com_sex_finger_insert_A_Refuse_Coerced_32_2": "$self$ grips their clothes tightly and forces out a quiet refusal: \"...Please don't make me do this...\""
             }
         }
     }

@@ -104,6 +104,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被抚摸肩部 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_shoulders_Begin_Coerced_1_1",
+                                        "com_touch_shoulders_Begin_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "extraSelfPortraitTags": [
@@ -316,6 +331,21 @@
                                                 "com_touch_shoulders_I_3",
                                                 "com_touch_shoulders_I_4"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被抚摸肩部 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_shoulders_Coerced_3_1",
+                                                "com_touch_shoulders_Coerced_4_2"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 被抚摸肩部 结果正面 未允许 口上文",
@@ -367,6 +397,21 @@
                                                 "com_touch_shoulders_K_2",
                                                 "com_touch_shoulders_K_3",
                                                 "com_touch_shoulders_K_4"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被抚摸肩部 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_shoulders_Coerced_5_1",
+                                                "com_touch_shoulders_Coerced_6_2"
                                             ]
                                         }
                                     ],
@@ -537,6 +582,23 @@
                                         "com_touch_shoulders_F_3",
                                         "com_touch_shoulders_F_4"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被抚摸肩部 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_shoulders_Refuse_Coerced_7_1",
+                                        "com_touch_shoulders_Refuse_Coerced_8_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -770,7 +832,15 @@
                 "com_touch_shoulders_Receiver_Fail_Intimate_3": "$self$红着脸拍拍$target$的手背：“先停一下啦，这里被你按得有点酸麻了。”",
                 "com_touch_shoulders_Receiver_Fail_Friendly_1": "$self$倒吸一口凉气，连忙扭开肩膀：“疼疼疼！你这是捏肩还是拆骨头啊！”",
                 "com_touch_shoulders_Receiver_Fail_Friendly_2": "$self$抖了抖肩膀躲开：“哇，手也太冰了吧，别突然搭我肩上啦。”",
-                "com_touch_shoulders_Receiver_Fail_Friendly_3": "$self$揉了揉肩膀没好气地笑笑：“行了，你的按摩技术有待提高，先饶了我吧。”"
+                "com_touch_shoulders_Receiver_Fail_Friendly_3": "$self$揉了揉肩膀没好气地笑笑：“行了，你的按摩技术有待提高，先饶了我吧。”",
+                "com_touch_shoulders_Begin_Coerced_1_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_touch_shoulders_Begin_Coerced_2_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_touch_shoulders_Coerced_3_1": "$self$被$target$碰到时下意识缩了一下，却不敢躲开：\"……唔……请、请别乱摸……\"",
+                "com_touch_shoulders_Coerced_4_2": "$self$僵着身子别过视线，只能顺从地忍耐着$target$的触碰。",
+                "com_touch_shoulders_Coerced_5_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "com_touch_shoulders_Coerced_6_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "com_touch_shoulders_Refuse_Coerced_7_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_touch_shoulders_Refuse_Coerced_8_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
             "en-us": {
                 "com_touch_shoulders_Begin_A_1": "$self$ naturally leans closer to $target$, dipping her shoulder slightly to meet their hand.",
@@ -844,7 +914,15 @@
                 "com_touch_shoulders_L_3": "$self$ growls through gritted teeth, voice suppressed with anger. \"Let go! Now!\"",
                 "com_touch_shoulders_L_4": "$self$ glares ahead with reddened eyes, feeling deeply offended. \"What is this? Workplace bullying?\"",
                 "com_touch_shoulders_L_5": "$self$ trembles violently, unable to bear the mental torture any longer. \"Please... stop touching me...\"",
-                "com_touch_shoulders_L_6": "$self$ shakes her shoulder with all her might, trying to get rid of that disgusting hand."
+                "com_touch_shoulders_L_6": "$self$ shakes her shoulder with all her might, trying to get rid of that disgusting hand.",
+                "com_touch_shoulders_Begin_Coerced_1_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_touch_shoulders_Begin_Coerced_2_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_touch_shoulders_Coerced_3_1": "$self$ flinches instinctively at $target$'s touch, too afraid to pull back: \"...Ngh... p-please don't...\"",
+                "com_touch_shoulders_Coerced_4_2": "$self$ stiffens and looks away, silently enduring $target$'s hand.",
+                "com_touch_shoulders_Coerced_5_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "com_touch_shoulders_Coerced_6_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "com_touch_shoulders_Refuse_Coerced_7_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_touch_shoulders_Refuse_Coerced_8_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
             }
         }
     }

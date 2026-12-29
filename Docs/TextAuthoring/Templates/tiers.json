@@ -3,7 +3,8 @@
   "relationship": {
     "required": false,
     "tiers": [
-      { "id": "permission", "label": "有允许", "match": { "requirePermission": true } },
+      { "id": "permission", "label": "有允许", "match": { "requirePermission": "Granted" } },
+      { "id": "coerced",    "label": "被胁迫允许", "match": { "requirePermission": "Coerced" } },
       { "id": "like",       "label": "态度 ≥ Like", "match": { "requireSelfAttitudeGTE": "Like" } },
       { "id": "master",     "label": "主人在场", "match": { "requireMaster": true } },
       { "id": "base",       "label": "兜底", "match": {} }

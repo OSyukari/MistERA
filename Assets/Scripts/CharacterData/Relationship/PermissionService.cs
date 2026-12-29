@@ -14,7 +14,9 @@ public enum PermissionEffectiveSource
     VoluntaryService = 64,
     /// <summary>The granter's own body skill meets the definition's skillBypass (e.g. anal sensitivity 3+). A context
     /// source like pride: never stored as a grant, and it does not replace the act's own acceptance check.</summary>
-    SkillBypass = 128
+    SkillBypass = 128,
+    /// <summary>Today-only temporary grant obtained via coercion (PermissionGrantSource.Coerced).</summary>
+    CoercedGrant = 256
 }
 
 public sealed class PermissionRelationshipSource
@@ -44,6 +46,8 @@ public sealed class PermissionQueryResult
     public IReadOnlyList<PermissionRelationshipSource> Relationships { get; internal set; } = new PermissionRelationshipSource[0];
     public IReadOnlyList<PermissionGrant> Grants { get; internal set; } = new PermissionGrant[0];
     public bool HasPermission { get { return Sources != PermissionEffectiveSource.None; } }
+    public bool IsCoercedOnly { get { return Sources == PermissionEffectiveSource.CoercedGrant; } }
+    public bool HasVoluntaryPermission { get { return (Sources & ~PermissionEffectiveSource.CoercedGrant) != PermissionEffectiveSource.None; } }
     public bool MeetsRelationshipRequirements { get { return Error.Length == 0 && MissingRelationshipTags.Count == 0; } }
 }
 
@@ -214,7 +218,9 @@ public static class PermissionService
                 if (grant.type == PermissionGrantType.Normal && missing.Count == 0)
                     result.Sources |= PermissionEffectiveSource.NormalGrant;
                 else if (grant.type == PermissionGrantType.Temporary)
-                    result.Sources |= PermissionEffectiveSource.TemporaryGrant;
+                    result.Sources |= grant.source == PermissionGrantSource.Coerced
+                        ? PermissionEffectiveSource.CoercedGrant
+                        : PermissionEffectiveSource.TemporaryGrant;
             }
         }
 
@@ -340,7 +346,7 @@ public static class PermissionService
         var now = scr_System_Time.current.getCurrentTime();
         if (now == default(DateTime)) return false;
         if (!scr_System_CampaignManager.current.PermissionGrants.TryStore(query.Definition,
-            granter.RefID, holder.RefID, PermissionGrantType.Temporary, PermissionGrantSource.Request, now,
+            granter.RefID, holder.RefID, PermissionGrantType.Temporary, PermissionGrantSource.Coerced, now,
             () => IsLivePair(granter, holder), out changed)) return false;
         if (changed)
         {

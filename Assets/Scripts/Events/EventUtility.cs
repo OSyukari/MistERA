@@ -6932,9 +6932,10 @@ public static class EventUtility
                         bool wantPlayer = mode == "player";
                         foreach (var c in sourceList) if (c != null && (c == player) == wantPlayer && !matched.Contains(c)) matched.Add(c);
                     }
-                    else if (mode == "hasPermission" && exec.arguments.Count >= 5)
+                    else if ((mode == "hasPermission" || mode == "hasVoluntaryPermission") && exec.arguments.Count >= 5)
                     {
                         string permID = exec.arguments[3];
+                        bool voluntaryOnly = mode == "hasVoluntaryPermission";
                         if (TryResolveExecTargets(owner, exec.arguments[4], out var holders) && holders != null && holders.Count > 0)
                         {
                             var holder = holders.Find(h => h != null);
@@ -6943,7 +6944,18 @@ public static class EventUtility
                                 foreach (var c in sourceList)
                                 {
                                     if (c == null || c == holder) continue;
-                                    if (PermissionService.Query(c, holder, permID).HasPermission && !matched.Contains(c))
+                                    var query = PermissionService.Query(c, holder, permID);
+                                    bool ok = voluntaryOnly ? query.HasVoluntaryPermission : query.HasPermission;
+                                    if (ok && voluntaryOnly && c.Relationships != null)
+                                    {
+                                        if (c.Relationships.HasIntimidatedPressure(holder)) ok = false;
+                                        else
+                                        {
+                                            string attID = c.Relationships.GetCurrentAttitude()?.ID;
+                                            if (attID == "character_attitude_afraid" || attID == "character_attitude_terrified") ok = false;
+                                        }
+                                    }
+                                    if (ok && !matched.Contains(c))
                                         matched.Add(c);
                                 }
                             }

@@ -14,6 +14,22 @@ public static class ExpeditionUtility
         if (expedition != null) appendStrings[FeatureKeywordsKey] = new List<string>(expedition.FeatureKeywords);
     }
 
+    public static string FormatFeatureKeywords(IList<string> keywords)
+    {
+        if (keywords == null || keywords.Count == 0) return "";
+        List<string> visible = null;
+        for (int i = 0; i < keywords.Count; i++)
+        {
+            string kw = keywords[i];
+            if (string.IsNullOrWhiteSpace(kw)) continue;
+            string localized = LocalizeDictionary.QueryThenParse("exp_feature_" + kw, kw);
+            if (string.IsNullOrWhiteSpace(localized)) continue;
+            if (visible == null) visible = new List<string>(keywords.Count);
+            if (!visible.Contains(localized)) visible.Add(localized);
+        }
+        return visible == null || visible.Count == 0 ? "" : string.Join(" ", visible);
+    }
+
     public static void InjectJobRef(Dictionary<string, List<string>> appendStrings, Job_Expedition job)
     {
         if (job != null) appendStrings[JobRefKey] = new List<string>() { job.RefID.ToString() };

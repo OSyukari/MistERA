@@ -177,6 +177,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.3.1 结果正面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_Coerced_1_1",
+                                        "pb_com_interaction_initiateSex_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfForced": true
                                     },
                                     "extraSelfPortraitTags": [
@@ -288,6 +303,23 @@
                                     "responses": [
                                         "pb_com_interaction_initiateSex_Refuse_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.3.2 指令失败拒绝 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_Refuse_Coerced_3_1",
+                                        "pb_com_interaction_initiateSex_Refuse_Coerced_4_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -600,9 +632,18 @@
                 "pb_com_interaction_initiateSex_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
                 "pb_com_interaction_initiateSex_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
                 "pb_com_interaction_initiateSex_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
-                "pb_com_interaction_initiateSex_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+                "pb_com_interaction_initiateSex_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。",
+                "pb_com_interaction_initiateSex_Coerced_1_1": "$self$浑身僵硬地倒在身下，脸色发白地低下头：\"……我、我不会反抗的……请不要太过分……\"",
+                "pb_com_interaction_initiateSex_Coerced_2_2": "$self$攥紧衣角，声音细弱而发颤：\"……既然你这么坚持……我照做就是了……\"",
+                "pb_com_interaction_initiateSex_Refuse_Coerced_3_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_interaction_initiateSex_Coerced_1_1": "$self$ falls back stiffly, pale and averting their gaze: \"...I-I won't fight back... just please don't go too far...\"",
+                "pb_com_interaction_initiateSex_Coerced_2_2": "$self$ clutches their clothes, voice small and trembling: \"...If you insist... I'll do as you say...\"",
+                "pb_com_interaction_initiateSex_Refuse_Coerced_3_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

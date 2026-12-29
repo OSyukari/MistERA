@@ -4073,7 +4073,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             {
                 returnValue = false;
                 DailyReport.AddManageReport(LocalizeDictionary.QueryThenParse("ui_management_overview_daily_failure")
-                        .Replace("$name$", LocalizeDictionary.QueryThenParse(kvp.Key)) ,true);
+                        .Replace("$name$", LocalizeDictionary.QueryThenParse("tag_" + kvp.Key, LocalizeDictionary.QueryThenParse(kvp.Key))) ,true);
                // if (debug != null) debug.Add("insufficient resource " + kvp.Key);
             }
             if (extraConsume.Count > 0) scr_System_CampaignManager.current.Recycler.AddItem(extraConsume);
@@ -4103,7 +4103,10 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             for (int i = 0; i < DailyCharaMaintenance.Count; i++)
             {
                 if (DailyCharaMaintenance[i].Item2 < 0)
-                    failedNeeds.Add(LocalizeDictionary.QueryThenParse(DailyCharaMaintenance[i].Item1));
+                {
+                    string needTag = DailyCharaMaintenance[i].Item1;
+                    failedNeeds.Add(LocalizeDictionary.QueryThenParse("tag_" + needTag, LocalizeDictionary.QueryThenParse(needTag)));
+                }
             }
             if (failedNeeds.Count > 0)
             {
@@ -4198,7 +4201,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             if (!affected.Contains(f.chara)) affected.Add(f.chara);
             foreach (var tag in f.failedTags)
             {
-                var needName = LocalizeDictionary.QueryThenParse(tag);
+                var needName = LocalizeDictionary.QueryThenParse("tag_" + tag, LocalizeDictionary.QueryThenParse(tag));
                 if (!needs.Contains(needName)) needs.Add(needName);
             }
             if (f.trustManagers != null && f.trustChange != 0)

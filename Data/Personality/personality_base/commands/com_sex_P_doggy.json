@@ -98,6 +98,21 @@
                                         "pb_com_sex_P_doggy_Climax_9",
                                         "pb_com_sex_P_doggy_Climax_10"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 受方 被后背位V 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Climax_Coerced_1_1",
+                                        "pb_com_sex_P_doggy_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -251,6 +266,21 @@
                                         "pb_com_sex_P_doggy_Begin_6",
                                         "pb_com_sex_P_doggy_Begin_12",
                                         "pb_com_sex_P_doggy_Begin_13"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被后背位V 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_Coerced_3_1",
+                                        "pb_com_sex_P_doggy_Begin_Coerced_4_2"
                                     ]
                                 },
                                 {
@@ -554,6 +584,21 @@
                                                         },
                                                         {
                                                             "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 被后背位V 有允许 口上文｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_doggy_Coerced_5_1",
+                                                                "pb_com_sex_P_doggy_Coerced_6_2"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "requirement": {
                                                                 "requireSelfAttitudeGTE": "Like"
                                                             },
                                                             "extraSelfPortraitTags": [
@@ -611,6 +656,21 @@
                                                 "pb_com_sex_P_doggy_15",
                                                 "pb_com_sex_P_doggy_50",
                                                 "pb_com_sex_P_doggy_51"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被后背位V 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_Coerced_7_1",
+                                                "pb_com_sex_P_doggy_Coerced_8_2"
                                             ]
                                         }
                                     ],
@@ -705,6 +765,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 被后背位V 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_Coerced_9_1",
+                                                        "pb_com_sex_P_doggy_Coerced_10_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -764,6 +839,21 @@
                                         "pb_com_sex_P_doggy_23",
                                         "pb_com_sex_P_doggy_46",
                                         "pb_com_sex_P_doggy_47"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.4 ($self$) 被后背位V 结果负面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Coerced_11_1",
+                                        "pb_com_sex_P_doggy_Coerced_12_2"
                                     ]
                                 }
                             ],
@@ -868,6 +958,23 @@
                                                 "pb_com_sex_P_doggy_Refuse_18",
                                                 "pb_com_sex_P_doggy_Refuse_19"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被后背位V 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_Refuse_Coerced_13_1",
+                                                "pb_com_sex_P_doggy_Refuse_Coerced_14_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被后背位V 口上文 无允许",
@@ -898,6 +1005,23 @@
                                         "pb_com_sex_P_doggy_Refuse_14",
                                         "pb_com_sex_P_doggy_Refuse_15"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被后背位V 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Refuse_Coerced_15_1",
+                                        "pb_com_sex_P_doggy_Refuse_Coerced_16_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1141,9 +1265,42 @@
                 "pb_com_sex_P_doggy_66": "$target$的小穴热得烫人，$self$仰头喘了口气，顺着这个配合劲儿越顶越深。",
                 "pb_com_sex_P_doggy_67": "交合处不断响起清脆的水声，$self$低哼一声：“很顺手嘛，继续。”",
                 "pb_com_sex_P_doggy_68": "绳索捆着手臂，$self$没法撑稳身子，只能被撞得一晃一晃地往床头滑。",
-                "pb_com_sex_P_doggy_69": "每次顶入都偏了位置，$self$咬着牙闷哼一声，完全没法专心享受。"
+                "pb_com_sex_P_doggy_69": "每次顶入都偏了位置，$self$咬着牙闷哼一声，完全没法专心享受。",
+                "pb_com_sex_P_doggy_Climax_Coerced_1_1": "$self$浑身剧烈一颤，咬紧嘴唇不肯发出声音，眼角却滑下屈辱的泪水：\"……唔……不要……\"",
+                "pb_com_sex_P_doggy_Climax_Coerced_2_2": "$self$在失控的颤栗中无力地瘫软下来，偏过脸死死闭着眼不敢看$target$。",
+                "pb_com_sex_P_doggy_Begin_Coerced_3_1": "$self$僵硬地躺着不敢动弹，眼角泛红地偏过头去：\"……唔……拜托，轻、轻一点……\"",
+                "pb_com_sex_P_doggy_Begin_Coerced_4_2": "$self$攥紧身下的床单，浑身发颤却不敢推开$target$：\"……快、快点结束吧……\"",
+                "pb_com_sex_P_doggy_Coerced_5_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：\"……唔……别、别再这么用力了……\"",
+                "pb_com_sex_P_doggy_Coerced_6_2": "$self$死死攥着床单偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pb_com_sex_P_doggy_Coerced_7_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：\"……唔……别、别再这么用力了……\"",
+                "pb_com_sex_P_doggy_Coerced_8_2": "$self$死死攥着床单偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pb_com_sex_P_doggy_Coerced_9_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：\"……唔……别、别再这么用力了……\"",
+                "pb_com_sex_P_doggy_Coerced_10_2": "$self$死死攥着床单偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pb_com_sex_P_doggy_Coerced_11_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "pb_com_sex_P_doggy_Coerced_12_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "pb_com_sex_P_doggy_Refuse_Coerced_13_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_P_doggy_Refuse_Coerced_14_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_com_sex_P_doggy_Refuse_Coerced_15_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_P_doggy_Refuse_Coerced_16_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_P_doggy_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
+                "pb_com_sex_P_doggy_Climax_Coerced_2_2": "$self$ goes limp after the involuntary shudder, turning away with eyes squeezed shut.",
+                "pb_com_sex_P_doggy_Begin_Coerced_3_1": "$self$ lies stiff and motionless, turning away with reddened eyes: \"...Ngh... please, be gentle...\"",
+                "pb_com_sex_P_doggy_Begin_Coerced_4_2": "$self$ clutches the sheets beneath them, trembling too hard to push $target$ away: \"...Please, just get it over with...\"",
+                "pb_com_sex_P_doggy_Coerced_5_1": "$self$ bites their lip through the shivers, eyes watering: \"...Ngh... p-please don't push so hard...\"",
+                "pb_com_sex_P_doggy_Coerced_6_2": "$self$ grips the sheets and turns away, stifling every whimper in their throat.",
+                "pb_com_sex_P_doggy_Coerced_7_1": "$self$ bites their lip through the shivers, eyes watering: \"...Ngh... p-please don't push so hard...\"",
+                "pb_com_sex_P_doggy_Coerced_8_2": "$self$ grips the sheets and turns away, stifling every whimper in their throat.",
+                "pb_com_sex_P_doggy_Coerced_9_1": "$self$ bites their lip through the shivers, eyes watering: \"...Ngh... p-please don't push so hard...\"",
+                "pb_com_sex_P_doggy_Coerced_10_2": "$self$ grips the sheets and turns away, stifling every whimper in their throat.",
+                "pb_com_sex_P_doggy_Coerced_11_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "pb_com_sex_P_doggy_Coerced_12_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "pb_com_sex_P_doggy_Refuse_Coerced_13_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_P_doggy_Refuse_Coerced_14_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_com_sex_P_doggy_Refuse_Coerced_15_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_P_doggy_Refuse_Coerced_16_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

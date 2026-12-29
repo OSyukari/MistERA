@@ -109,6 +109,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被摸头 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_head_Begin_Coerced_1_1",
+                                        "com_touch_head_Begin_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "_comment": "2.2.1 开始被摸头 未允许 好意 口上文",
@@ -141,6 +156,22 @@
                                         "com_touch_head_Begin_Doer_Permission_1",
                                         "com_touch_head_Begin_Doer_Permission_2",
                                         "com_touch_head_Begin_Doer_Permission_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireTargetAction": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "开始摸头 施方 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_head_Begin_Coerced_3_1",
+                                        "com_touch_head_Begin_Coerced_4_2"
                                     ]
                                 },
                                 {
@@ -323,6 +354,21 @@
                                                 "com_touch_head_I_3",
                                                 "com_touch_head_I_4"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被摸头 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_head_Coerced_5_1",
+                                                "com_touch_head_Coerced_6_2"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 被摸头 结果正面 未允许 口上文",
@@ -374,6 +420,21 @@
                                                 "com_touch_head_K_2",
                                                 "com_touch_head_K_3",
                                                 "com_touch_head_K_4"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被摸头 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_head_Coerced_7_1",
+                                                "com_touch_head_Coerced_8_2"
                                             ]
                                         }
                                     ],
@@ -560,6 +621,23 @@
                                         "com_touch_head_F_3",
                                         "com_touch_head_F_4"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被摸头 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_head_Refuse_Coerced_9_1",
+                                        "com_touch_head_Refuse_Coerced_10_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -819,7 +897,17 @@
                 "com_touch_head_Receiver_Fail_Intimate_3": "$self$无奈地笑笑：“头发都乱啦，笨蛋，快帮我理顺。”",
                 "com_touch_head_Receiver_Fail_Friendly_1": "$self$撇了撇嘴躲开那只手：“喂喂，把我当小狗摸呢？头发都要乱了。”",
                 "com_touch_head_Receiver_Fail_Friendly_2": "$self$拍开$target$的手，没好气地笑笑：“行啦，摸够了没有？别老拍我脑袋。”",
-                "com_touch_head_Receiver_Fail_Friendly_3": "$self$皱眉理了理头发：“手这么重，拍得我脑瓜嗡嗡的，下次轻点啊。”"
+                "com_touch_head_Receiver_Fail_Friendly_3": "$self$皱眉理了理头发：“手这么重，拍得我脑瓜嗡嗡的，下次轻点啊。”",
+                "com_touch_head_Begin_Coerced_1_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_touch_head_Begin_Coerced_2_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_touch_head_Begin_Coerced_3_1": "$self$攥紧手心，不敢违抗$target$的命令：\"……好、好吧……我照做就是了……\"",
+                "com_touch_head_Begin_Coerced_4_2": "$self$神色紧绷地低下头，战战兢兢地按$target$的意思动了起来。",
+                "com_touch_head_Coerced_5_1": "$self$被$target$碰到时下意识缩了一下，却不敢躲开：\"……唔……请、请别乱摸……\"",
+                "com_touch_head_Coerced_6_2": "$self$僵着身子别过视线，只能顺从地忍耐着$target$的触碰。",
+                "com_touch_head_Coerced_7_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "com_touch_head_Coerced_8_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "com_touch_head_Refuse_Coerced_9_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_touch_head_Refuse_Coerced_10_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
             "en-us": {
                 "com_touch_head_Begin_Doer_Permission_1": "$self$ smiles and rests a hand on $target$'s head, gently smoothing their hair with her palm.",
@@ -879,7 +967,17 @@
                 "com_touch_head_L_1": "$self$'s eyes are overflowing with disgust, her body tense like a drawn bow: \"How long are you going to touch me? Are you a pervert?\"",
                 "com_touch_head_L_2": "$self$ takes a deep breath, suppressing her anger as she pushes $target$'s hand away: \"Is this your method of workplace harassment?\"",
                 "com_touch_head_L_3": "$self$ sneers, her eyes full of disdain: \"Done touching? If you're done, get lost.\"",
-                "com_touch_head_L_4": "$self$ says nothing, just staring dead at $target$ with eyes that look at trash, until the other party feels uncomfortable and stops."
+                "com_touch_head_L_4": "$self$ says nothing, just staring dead at $target$ with eyes that look at trash, until the other party feels uncomfortable and stops.",
+                "com_touch_head_Begin_Coerced_1_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_touch_head_Begin_Coerced_2_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_touch_head_Begin_Coerced_3_1": "$self$ clenches their fists, unable to defy $target$'s order: \"...A-alright... I'll do as you say...\"",
+                "com_touch_head_Begin_Coerced_4_2": "$self$ keeps their head down, tensely obeying $target$'s demand.",
+                "com_touch_head_Coerced_5_1": "$self$ flinches instinctively at $target$'s touch, too afraid to pull back: \"...Ngh... p-please don't...\"",
+                "com_touch_head_Coerced_6_2": "$self$ stiffens and looks away, silently enduring $target$'s hand.",
+                "com_touch_head_Coerced_7_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "com_touch_head_Coerced_8_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "com_touch_head_Refuse_Coerced_9_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_touch_head_Refuse_Coerced_10_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
             }
         }
     }

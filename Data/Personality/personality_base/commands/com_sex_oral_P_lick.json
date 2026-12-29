@@ -259,6 +259,23 @@
                                         "pb_com_sex_oral_P_lick_36",
                                         "pb_com_sex_oral_P_lick_37"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireSelfAction": false,
+                                        "requireTargetAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "攻方 舔肉棒 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Coerced_1_1",
+                                        "pb_com_sex_oral_P_lick_Coerced_2_2"
+                                    ]
                                 }
                             ]
                         }
@@ -616,9 +633,14 @@
                 "pb_com_sex_oral_P_lick_Begin_15": "在停住的时间里，$self$保持着原本的站姿一动不动，对身下发生的事毫无知觉。",
                 "pb_com_sex_oral_P_lick_Begin_16": "$self$的胸口没有起伏，连睫毛都没颤一下，只有肉棒在静止的空气里被舔弄。",
                 "pb_com_sex_oral_P_lick_Begin_17": "$self$呼吸平稳地睡着，下身传来的湿滑触感让他小幅度地动了动胯，却没醒过来。",
-                "pb_com_sex_oral_P_lick_Begin_18": "睡梦中的$self$偏过头蹭了蹭枕面，喉咙里漏出半声含混的鼻音。"
+                "pb_com_sex_oral_P_lick_Begin_18": "睡梦中的$self$偏过头蹭了蹭枕面，喉咙里漏出半声含混的鼻音。",
+                "pb_com_sex_oral_P_lick_Coerced_1_1": "$self$眼角泛红地垂着视线，迫于压力勉强配合着吞吐的节奏。",
+                "pb_com_sex_oral_P_lick_Coerced_2_2": "$self$不敢停下动作，只能强忍着不适顺从地继续用嘴侍奉。"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_oral_P_lick_Coerced_1_1": "$self$ keeps their reddened eyes lowered, forcing themselves to keep pace under pressure.",
+                "pb_com_sex_oral_P_lick_Coerced_2_2": "$self$ dares not stop, enduring the discomfort as they reluctantly continue."
+            }
         }
     }
 }

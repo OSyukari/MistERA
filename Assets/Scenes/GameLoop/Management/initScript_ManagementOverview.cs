@@ -62,9 +62,46 @@ public class initScript_ManagementOverview : MonoBehaviour
         var report = m.DailyReport;
         if (!report.initialized) report.Initialize();
 
-        if (report.manageError) report_managementResult.SetText(report.msg_manageFailure);
-        else report_managementResult.SetText(report.msg_manageSuccess);
-        report_managementResult.SetExternalTooltip(String.Join("\n", report.manageLogs));
+        var liveShortages = new List<string>();
+        foreach (KeyValuePair<string, int> kvp in m.GetAvailableMaintenanceCost())
+        {
+            if (kvp.Value >= 0) continue;
+            int required = -kvp.Value;
+            int available = m.Inventory != null ? m.Inventory.GetItemCountByTag(kvp.Key) : 0;
+            if (available < required)
+            {
+                string resName = LocalizeDictionary.QueryThenParse("tag_" + kvp.Key, LocalizeDictionary.QueryThenParse(kvp.Key));
+                liveShortages.Add(LocalizeDictionary.QueryThenParse("msg_manageLiveShortage_entry")
+                    .Replace("$resource$", resName)
+                    .Replace("$stock$", available.ToString())
+                    .Replace("$need$", required.ToString()));
+            }
+        }
+
+        if (report.manageError)
+        {
+            report_managementResult.SetText(report.msg_manageFailure);
+        }
+        else if (liveShortages.Count > 0)
+        {
+            string shortageText = LocalizeDictionary.QueryThenParse("msg_manageLiveShortage")
+                .Replace("$details$", String.Join(" | ", liveShortages));
+            report_managementResult.SetText(Utility.WrapTextColor(shortageText, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color));
+        }
+        else
+        {
+            report_managementResult.SetText(report.msg_manageSuccess);
+        }
+
+        string manageTooltip = String.Join("\n", report.manageLogs);
+        if (liveShortages.Count > 0)
+        {
+            string liveLine = Utility.WrapTextColor(
+                LocalizeDictionary.QueryThenParse("msg_manageLiveShortage").Replace("$details$", String.Join(" | ", liveShortages)),
+                scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
+            manageTooltip = string.IsNullOrEmpty(manageTooltip) ? liveLine : liveLine + "\n" + manageTooltip;
+        }
+        report_managementResult.SetExternalTooltip(manageTooltip);
 
         if (report.tradeError) report_tradeResults.SetText(report.msg_tradeFailure);
         else report_tradeResults.SetText(report.msg_tradeSuccess);

@@ -56,11 +56,14 @@
     },
     {
       "id": "consent", "kind": "consent", "label": "同意",
-      "_comment_alias": "firstexp_consent / firstexp_nonconsent come from the same hasPermission (EvaluationPackage.GetFirstExperienceKojo).",
+      "_comment_alias": "firstexp_consent / firstexp_nonconsent come from the same hasPermission (EvaluationPackage.GetFirstExperienceKojo). requirePermission is PermissionRequirement: Unchecked (default/false = no filter), None (unpermitted), Coerced (coerced/intimidated compliance), Granted (true = voluntary consent), Any (Granted or Coerced).",
       "aliasSelfTags": ["firstexp_consent", "firstexp_nonconsent"],
       "examples": [
         { "label": "被强迫", "requirement": { "requireSelfForced": true } },
-        { "label": "对方有许可", "requirement": { "requirePermission": true } }
+        { "label": "被胁迫允许", "requirement": { "requirePermission": "Coerced" } },
+        { "label": "对方有许可（自愿）", "requirement": { "requirePermission": "Granted" } },
+        { "label": "无许可", "requirement": { "requirePermission": "None" } },
+        { "label": "任意许可（含胁迫）", "requirement": { "requirePermission": "Any" } }
       ]
     },
     {

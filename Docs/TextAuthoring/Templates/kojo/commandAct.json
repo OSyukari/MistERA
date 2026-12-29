@@ -30,7 +30,7 @@
     }
   ],
 
-  "_comment_required": "fallback: the role branch must be a fallback for that role with these fields. A doer whose receiver can't act (asleep, time-stopped …) fails a default doer branch (requireTargetAction true) and would fall through to the shared fallback, written from the receiver's side.",
+  "_comment_required": "fallback: the role branch must be a fallback for that role with these fields. A doer whose receiver can't act (asleep, time-stopped …) fails a default doer branch (requireTargetAction true) and would fall through to the shared fallback, written from the receiver's side. On consent-gated acts, include a `requirePermission: \"Coerced\"` branch alongside `requirePermission: \"Granted\"` (legacy `true`) so coerced victims get reluctant/trembling entry narration.",
   "required": [
     { "path": ["doer"], "when": ["pair"] },
     { "path": ["receiver"], "when": ["pair"] },

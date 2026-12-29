@@ -1367,7 +1367,7 @@
                                         "arguments": [
                                             "active_receivers",
                                             "wash_helpers",
-                                            "hasPermission",
+                                            "hasVoluntaryPermission",
                                             "permission_intimacy_medium",
                                             "doer"
                                         ]
@@ -6398,7 +6398,7 @@
                 "shower_help_wash_permission_granted": "$picked.firstname$答应让$doer.firstname$替自己清洗：%%permission_intimacy_medium_displayName%%$permission_grant_type$。",
                 "shower_help_wash_permission_refused": "$picked.firstname$摇了摇头，把浴巾攥在自己手里，并不想让$doer.firstname$替自己清洗。",
                 "shower_help_wash_question": "温热的泡沫在$picked.firstname$光洁的肌肤上滑动。要帮对方清洗哪里？",
-                "shower_recv_wash_begin": "$picked.firstname$接过花洒与浴巾贴近$doer.firstname$，柔声说着让$doer.firstname$放松，开始替$doer.firstname$擦洗身体。",
+                "shower_recv_wash_begin": "$picked.firstname$接过花洒与浴巾走到$doer.firstname$身旁，开始替$doer.firstname$擦洗身体。",
                 "shower_recv_wash_question": "$picked.firstname$沾满泡沫的手正停在身侧。要让对方清洗哪里？",
                 "shower_intimacy_limit_question": "浴室里的热气仿佛更浓了，两人之间的距离已经贴得极近。接下来要？",
                 "shower_opt_wash_head": "清洗头发与头部",

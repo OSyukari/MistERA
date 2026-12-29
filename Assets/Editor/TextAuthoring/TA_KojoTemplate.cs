@@ -755,7 +755,7 @@ public static class TA_KojoTemplate
                 // with a tag list only those tags (gender, actor keywords) - other target tags (first experience's body
                 // parts: mouth, penis …) are customization; without one any non-status, non-relationship tag
                 case "target": hit = !string.IsNullOrEmpty(r.targetBaseID) || (a.tags.Count > 0 ? Any(r.targetTags, a.tags) : HasIdentityTag(tpl, r.targetTags)); break;
-                case "consent": hit = r.requirePermission || r.requireSelfForced; break;
+                case "consent": hit = r.requirePermission != ResponseEntry.PermissionRequirement.Unchecked || r.requireSelfForced; break;
                 case "relationship": hit = (r.requireRelationshipTypes != null && r.requireRelationshipTypes.Count > 0) || HasPrefix(r.targetTags, "relationship_"); break;
                 case "attitude": hit = r.requireSelfAttitudeGTE != Memory_Attitude.None || !string.IsNullOrEmpty(r.requireSelfAttitudeKey); break;
             }

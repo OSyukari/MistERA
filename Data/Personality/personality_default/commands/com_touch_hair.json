@@ -104,6 +104,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被抚摸头发 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_hair_Begin_Coerced_1_1",
+                                        "com_touch_hair_Begin_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "extraSelfPortraitTags": [
@@ -316,6 +331,21 @@
                                                 "com_touch_hair_succ_allow_3",
                                                 "com_touch_hair_succ_allow_4"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被抚摸头发 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_hair_Coerced_3_1",
+                                                "com_touch_hair_Coerced_4_2"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 被抚摸头发 结果正面 未允许 口上文",
@@ -367,6 +397,21 @@
                                                 "com_touch_hair_succ_neg_allow_2",
                                                 "com_touch_hair_succ_neg_allow_3",
                                                 "com_touch_hair_succ_neg_allow_4"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被抚摸头发 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_hair_Coerced_5_1",
+                                                "com_touch_hair_Coerced_6_2"
                                             ]
                                         }
                                     ],
@@ -537,6 +582,23 @@
                                         "com_touch_hair_fail_allow_3",
                                         "com_touch_hair_fail_allow_4"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被抚摸头发 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_hair_Refuse_Coerced_7_1",
+                                        "com_touch_hair_Refuse_Coerced_8_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -747,7 +809,15 @@
                 "com_touch_hair_Receiver_Fail_Intimate_3": "$self$无奈地整理着鬓角，轻哼一声：“摸头可以，但别乱揉嘛，笨蛋。”",
                 "com_touch_hair_Receiver_Fail_Friendly_1": "$self$连忙低头躲开，抓了抓乱掉的刘海：“喂！发型都被你揉塌了，赔我！”",
                 "com_touch_hair_Receiver_Fail_Friendly_2": "$self$拍开$target$的手，没好气地说：“别把我当小孩子乱揉头发啊，会打结的！”",
-                "com_touch_hair_Receiver_Fail_Friendly_3": "$self$皱眉理了理头发：“扯到头皮了啦，你这手劲也太不温柔了吧。”"
+                "com_touch_hair_Receiver_Fail_Friendly_3": "$self$皱眉理了理头发：“扯到头皮了啦，你这手劲也太不温柔了吧。”",
+                "com_touch_hair_Begin_Coerced_1_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_touch_hair_Begin_Coerced_2_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_touch_hair_Coerced_3_1": "$self$被$target$碰到时下意识缩了一下，却不敢躲开：\"……唔……请、请别乱摸……\"",
+                "com_touch_hair_Coerced_4_2": "$self$僵着身子别过视线，只能顺从地忍耐着$target$的触碰。",
+                "com_touch_hair_Coerced_5_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "com_touch_hair_Coerced_6_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "com_touch_hair_Refuse_Coerced_7_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_touch_hair_Refuse_Coerced_8_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
             "en-us": {
                 "com_touch_hair_Begin_1": "$self$ naturally leans her head into $target$'s palm as if accustomed to it, letting out a comfortable hum.",
@@ -798,7 +868,15 @@
                 "com_touch_hair_succ_neg_noallow_1": "$self$ pushes $target$ away, unable to take it anymore, her chest heaving. \"Enough! How long do you plan to humiliate me!\"",
                 "com_touch_hair_succ_neg_noallow_2": "$self$ turns pale and trembles violently as if touched by filth. \"Don't touch me... please, stop touching me...\"",
                 "com_touch_hair_succ_neg_noallow_3": "$self$ turns and walks away coldly, eyes overflowing with disgust. \"Disgusting.\"",
-                "com_touch_hair_succ_neg_noallow_4": "$self$ crouches down holding her head, her voice filled with tears and extreme anger. \"Go away! I said don't touch me!\""
+                "com_touch_hair_succ_neg_noallow_4": "$self$ crouches down holding her head, her voice filled with tears and extreme anger. \"Go away! I said don't touch me!\"",
+                "com_touch_hair_Begin_Coerced_1_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_touch_hair_Begin_Coerced_2_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_touch_hair_Coerced_3_1": "$self$ flinches instinctively at $target$'s touch, too afraid to pull back: \"...Ngh... p-please don't...\"",
+                "com_touch_hair_Coerced_4_2": "$self$ stiffens and looks away, silently enduring $target$'s hand.",
+                "com_touch_hair_Coerced_5_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "com_touch_hair_Coerced_6_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "com_touch_hair_Refuse_Coerced_7_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_touch_hair_Refuse_Coerced_8_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
             }
         }
     }

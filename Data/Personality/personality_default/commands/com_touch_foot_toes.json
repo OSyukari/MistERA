@@ -103,6 +103,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被撫摸脚趾 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_foot_toes_Begin_Coerced_1_1",
+                                        "com_touch_foot_toes_Begin_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "extraSelfPortraitTags": [
@@ -308,6 +323,21 @@
                                                 "com_touch_foot_toes_SuccPerm_02",
                                                 "com_touch_foot_toes_SuccPerm_03"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被撫摸脚趾 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_foot_toes_Coerced_3_1",
+                                                "com_touch_foot_toes_Coerced_4_2"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 被撫摸脚趾 结果正面 未允许 口上文",
@@ -357,6 +387,21 @@
                                                 "com_touch_foot_toes_BadPerm_01",
                                                 "com_touch_foot_toes_BadPerm_02",
                                                 "com_touch_foot_toes_BadPerm_03"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被撫摸脚趾 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_touch_foot_toes_Coerced_5_1",
+                                                "com_touch_foot_toes_Coerced_6_2"
                                             ]
                                         }
                                     ],
@@ -524,6 +569,23 @@
                                         "com_touch_foot_toes_FailPerm_02",
                                         "com_touch_foot_toes_FailPerm_03"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被撫摸脚趾 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_touch_foot_toes_Refuse_Coerced_7_1",
+                                        "com_touch_foot_toes_Refuse_Coerced_8_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -719,7 +781,15 @@
                 "com_touch_foot_toes_Receiver_Fail_Intimate_3": "$self$轻轻踢了$target$一下：“捏得有点重啦，再乱碰我可真要踢人了哦。”",
                 "com_touch_foot_toes_Receiver_Fail_Friendly_1": "$self$触电般缩回脚，又笑又气：“喂喂！别碰我脚啊，超怕痒的，小心我条件反射踢到你！”",
                 "com_touch_foot_toes_Receiver_Fail_Friendly_2": "$self$红着耳尖把脚藏到一边：“你这什么怪癖好呀，快住手，怪别扭的！”",
-                "com_touch_foot_toes_Receiver_Fail_Friendly_3": "$self$没好气地摆摆手：“行了行了，别乱捏我脚趾，痒死人了！”"
+                "com_touch_foot_toes_Receiver_Fail_Friendly_3": "$self$没好气地摆摆手：“行了行了，别乱捏我脚趾，痒死人了！”",
+                "com_touch_foot_toes_Begin_Coerced_1_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_touch_foot_toes_Begin_Coerced_2_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_touch_foot_toes_Coerced_3_1": "$self$被$target$碰到时下意识缩了一下，却不敢躲开：\"……唔……请、请别乱摸……\"",
+                "com_touch_foot_toes_Coerced_4_2": "$self$僵着身子别过视线，只能顺从地忍耐着$target$的触碰。",
+                "com_touch_foot_toes_Coerced_5_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "com_touch_foot_toes_Coerced_6_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "com_touch_foot_toes_Refuse_Coerced_7_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_touch_foot_toes_Refuse_Coerced_8_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
             "en-us": {
                 "com_touch_foot_toes_Begin_01": "$self$ felt ticklish and couldn't help shrinking her foot back, but immediately extended it again with a doting smile. \"Seriously, do you like this place that much?\"",
@@ -757,7 +827,15 @@
                 "com_touch_foot_toes_BadPerm_03": "$self$ tapped $target$'s shoulder annoyedly with her foot. \"So boring... I'm going to sleep, let me go.\"",
                 "com_touch_foot_toes_BadNoPerm_01": "$self$ finally snapped, screaming hysterically and kicking wildly. \"Let go! You pervert! Crazy!!\"",
                 "com_touch_foot_toes_BadNoPerm_02": "$self$'s fear turned into pure hatred, staring deathly at $target$. \"I will absolutely... never forgive you...\"",
-                "com_touch_foot_toes_BadNoPerm_03": "$self$ retched from extreme disgust, face pale. \"Touched enough? I want to vomit... Get lost!\""
+                "com_touch_foot_toes_BadNoPerm_03": "$self$ retched from extreme disgust, face pale. \"Touched enough? I want to vomit... Get lost!\"",
+                "com_touch_foot_toes_Begin_Coerced_1_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_touch_foot_toes_Begin_Coerced_2_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_touch_foot_toes_Coerced_3_1": "$self$ flinches instinctively at $target$'s touch, too afraid to pull back: \"...Ngh... p-please don't...\"",
+                "com_touch_foot_toes_Coerced_4_2": "$self$ stiffens and looks away, silently enduring $target$'s hand.",
+                "com_touch_foot_toes_Coerced_5_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "com_touch_foot_toes_Coerced_6_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "com_touch_foot_toes_Refuse_Coerced_7_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_touch_foot_toes_Refuse_Coerced_8_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
             }
         }
     }

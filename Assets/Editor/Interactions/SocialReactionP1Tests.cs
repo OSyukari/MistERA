@@ -67,6 +67,11 @@ public class SocialReactionP1Tests
         "com_job_production_cooking"
     };
 
+    static readonly HashSet<string> NonD20NeutralCommands = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "com_job_farm_maintain"
+    };
+
     [TestCase("personality_default")]
     [TestCase("personality_base")]
     public void P1_1_FixedKojoCommandsHaveNeutralSuccessTierAndValidKeys(string personalityId)
@@ -84,7 +89,9 @@ public class SocialReactionP1Tests
                 .FirstOrDefault(e => (string)e["ID"] == cmd);
             Assert.IsNotNull(entry, $"Entry {cmd} missing in {path}");
 
+            bool isNonD20 = NonD20NeutralCommands.Contains(cmd);
             int successBlocksChecked = 0;
+            int neutralBlocksChecked = 0;
             void Walk(JObject node)
             {
                 if (node == null) return;
@@ -96,11 +103,19 @@ public class SocialReactionP1Tests
                         Assert.IsTrue(zhDict.ContainsKey(key), $"Dangling kojo key '{key}' in {personalityId}/{cmd}");
                     }
                 }
-                if ((string)node["requirement"]?["requireEPSuccessGTE"] == "Success" && node["variants"] is JArray sv)
+                if ((string)node["requirement"]?["requireSelfAttitudeGTE"] == "Neutral")
                 {
-                    successBlocksChecked++;
-                    bool hasNeutral = sv.OfType<JObject>().Any(c => (string)c["requirement"]?["requireSelfAttitudeGTE"] == "Neutral");
-                    Assert.IsTrue(hasNeutral, $"{personalityId}/{cmd} Success block missing Neutral tier");
+                    neutralBlocksChecked++;
+                }
+                if ((string)node["requirement"]?["requireEPSuccessGTE"] == "Success")
+                {
+                    Assert.IsFalse(isNonD20, $"Non-D20 command {personalityId}/{cmd} must not gate on unreachable requireEPSuccessGTE: Success");
+                    if (node["variants"] is JArray sv)
+                    {
+                        successBlocksChecked++;
+                        bool hasNeutral = sv.OfType<JObject>().Any(c => (string)c["requirement"]?["requireSelfAttitudeGTE"] == "Neutral");
+                        Assert.IsTrue(hasNeutral, $"{personalityId}/{cmd} Success block missing Neutral tier");
+                    }
                 }
                 if (node["variants"] is JArray children)
                 {
@@ -109,7 +124,10 @@ public class SocialReactionP1Tests
             }
 
             Walk(entry);
-            Assert.Greater(successBlocksChecked, 0, $"Expected at least one Success block in {personalityId}/{cmd}");
+            if (isNonD20)
+                Assert.Greater(neutralBlocksChecked, 0, $"Expected at least one direct Neutral tier in non-D20 {personalityId}/{cmd}");
+            else
+                Assert.Greater(successBlocksChecked, 0, $"Expected at least one Success block in {personalityId}/{cmd}");
         }
     }
 

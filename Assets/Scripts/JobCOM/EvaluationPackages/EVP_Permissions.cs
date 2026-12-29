@@ -150,6 +150,7 @@ public partial class EvaluationPackage
             var query = PermissionService.Query(self.SocialIdentity, holder.SocialIdentity, definition.ID);
             if (query.Error.Length == 0 && query.HasPermission)
             {
+                if (query.IsCoercedOnly) result.hasCoercedPermission = true;
                 definition.EvaluateActPermission(this, result, self, holder, query, true);
                 continue;
             }
@@ -170,13 +171,20 @@ public partial class EvaluationPackage
             }
 
             // Preview the same individual grants the action would receive, without storing them.
-            if (query.Error.Length == 0 && (Package?.PreviewPermissionGrants == PermissionGrantSource.Event
-                || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request
-                    && (PermissionService.AcceptsRequest(self, holder, query) || PermissionService.AcceptsCoercedRequest(self, holder, query)))
-                || IsPendingAutoGrant(definition, self, holder)))
+            if (query.Error.Length == 0)
             {
-                definition.EvaluateActPermission(this, result, self, holder, query, true);
-                continue;
+                bool previewEvent = Package?.PreviewPermissionGrants == PermissionGrantSource.Event;
+                bool previewRequestVoluntary = Package?.PreviewPermissionGrants == PermissionGrantSource.Request
+                    && PermissionService.AcceptsRequest(self, holder, query);
+                bool previewRequestCoerced = !previewRequestVoluntary
+                    && Package?.PreviewPermissionGrants == PermissionGrantSource.Request
+                    && PermissionService.AcceptsCoercedRequest(self, holder, query);
+                if (previewEvent || previewRequestVoluntary || previewRequestCoerced || IsPendingAutoGrant(definition, self, holder))
+                {
+                    if (previewRequestCoerced) result.hasCoercedPermission = true;
+                    definition.EvaluateActPermission(this, result, self, holder, query, true);
+                    continue;
+                }
             }
 
             // Custom validator skipped this permission (e.g. co-owned assigned bed): skip penalty and auto-request.

@@ -99,6 +99,21 @@
                                         "pb_com_sex_oral_P_balls_Climax_15",
                                         "pb_com_sex_oral_P_balls_Climax_16"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 攻方 舔睾丸 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Climax_Coerced_1_1",
+                                        "pb_com_sex_oral_P_balls_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -327,6 +342,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始舔睾丸 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_Coerced_3_1",
+                                        "pb_com_sex_oral_P_balls_Begin_Coerced_4_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "extraSelfPortraitTags": [
@@ -389,6 +419,21 @@
                                                         "love"
                                                     ],
                                                     "_comment": "初体验 玩家专用 开始舔睾丸 有允许"
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 开始舔睾丸 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_Begin_Coerced_5_1",
+                                                        "pb_com_sex_oral_P_balls_Begin_Coerced_6_2"
+                                                    ]
                                                 }
                                             ]
                                         },
@@ -409,6 +454,21 @@
                                                 "pb_com_sex_oral_P_balls_Begin_15",
                                                 "pb_com_sex_oral_P_balls_Begin_23",
                                                 "pb_com_sex_oral_P_balls_Begin_24"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "初体验 开始舔睾丸 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Begin_Coerced_7_1",
+                                                "pb_com_sex_oral_P_balls_Begin_Coerced_8_2"
                                             ]
                                         },
                                         {
@@ -801,6 +861,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 舔睾丸 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_Coerced_9_1",
+                                                        "pb_com_sex_oral_P_balls_Coerced_10_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -858,6 +933,21 @@
                                         },
                                         {
                                             "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 舔睾丸 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Coerced_11_1",
+                                                "pb_com_sex_oral_P_balls_Coerced_12_2"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
                                                 "selfTags": [
                                                     "firstexp_M"
                                                 ]
@@ -887,6 +977,21 @@
                                                                 "pb_com_sex_oral_P_balls_37",
                                                                 "pb_com_sex_oral_P_balls_38"
                                                             ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 舔睾丸 有允许｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_P_balls_Coerced_13_1",
+                                                                "pb_com_sex_oral_P_balls_Coerced_14_2"
+                                                            ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
@@ -913,6 +1018,21 @@
                                                         "pb_com_sex_oral_P_balls_23",
                                                         "pb_com_sex_oral_P_balls_61",
                                                         "pb_com_sex_oral_P_balls_62"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 舔睾丸 有允许（还不熟练）｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_Coerced_15_1",
+                                                        "pb_com_sex_oral_P_balls_Coerced_16_2"
                                                     ]
                                                 },
                                                 {
@@ -1019,6 +1139,21 @@
                                         },
                                         {
                                             "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 舔睾丸 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Coerced_17_1",
+                                                "pb_com_sex_oral_P_balls_Coerced_18_2"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
                                                 "selfTags": [
                                                     "firstexp_M"
                                                 ]
@@ -1048,6 +1183,21 @@
                                                                 "pb_com_sex_oral_P_balls_77",
                                                                 "pb_com_sex_oral_P_balls_78"
                                                             ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 舔睾丸 有允许｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_P_balls_Coerced_19_1",
+                                                                "pb_com_sex_oral_P_balls_Coerced_20_2"
+                                                            ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
@@ -1074,6 +1224,21 @@
                                                         "pb_com_sex_oral_P_balls_30",
                                                         "pb_com_sex_oral_P_balls_59",
                                                         "pb_com_sex_oral_P_balls_60"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 舔睾丸 有允许（还不熟练）｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_Coerced_21_1",
+                                                        "pb_com_sex_oral_P_balls_Coerced_22_2"
                                                     ]
                                                 },
                                                 {
@@ -1143,6 +1308,21 @@
                                                 "pb_com_sex_oral_P_balls_33",
                                                 "pb_com_sex_oral_P_balls_39",
                                                 "pb_com_sex_oral_P_balls_40"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 舔睾丸 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Coerced_23_1",
+                                                "pb_com_sex_oral_P_balls_Coerced_24_2"
                                             ]
                                         },
                                         {
@@ -1266,6 +1446,23 @@
                                                 "pb_com_sex_oral_P_balls_Refuse_12",
                                                 "pb_com_sex_oral_P_balls_Refuse_13"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 舔睾丸 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Refuse_Coerced_25_1",
+                                                "pb_com_sex_oral_P_balls_Refuse_Coerced_26_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 舔睾丸 口上文 无允许",
@@ -1296,6 +1493,23 @@
                                         "pb_com_sex_oral_P_balls_Refuse_14",
                                         "pb_com_sex_oral_P_balls_Refuse_15"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 舔睾丸 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Refuse_Coerced_27_1",
+                                        "pb_com_sex_oral_P_balls_Refuse_Coerced_28_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1592,9 +1806,66 @@
                 "pb_com_sex_oral_P_balls_Climax_17": "$self$仰起脖子闷哼一声，腿根剧烈地抖了几下，喘着粗气缓了好一会儿才松开手。",
                 "pb_com_sex_oral_P_balls_Climax_18": "高潮冲上来的瞬间$self$闭紧了眼，手指攥紧了身旁的布料，任由精液涌出。",
                 "pb_com_sex_oral_P_balls_101": "$self$被那股生涩却卖力的劲头弄得心头一热，声音发哑：\"慢点舔，太痒了。\"",
-                "pb_com_sex_oral_P_balls_102": "感受着$target$笨拙地含住揉弄，$self$喘了口气低头看去：\"你学得也太快了。\""
+                "pb_com_sex_oral_P_balls_102": "感受着$target$笨拙地含住揉弄，$self$喘了口气低头看去：\"你学得也太快了。\"",
+                "pb_com_sex_oral_P_balls_Climax_Coerced_1_1": "$self$身体猛地绷紧，脸色泛白地低下头，声音发虚：\"……唔……明明不想这样的……\"",
+                "pb_com_sex_oral_P_balls_Climax_Coerced_2_2": "$self$急促地喘息着不敢抬头，满脸都是挥之不去的屈辱与无措。",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_3_1": "$self$脸色泛白地低下头，声音细若蚊呐：\"……用、用嘴就可以了吧……我照做……\"",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_4_2": "$self$不敢违抗$target$的注视，紧闭双眼缓缓含了上去。",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_5_1": "$self$僵硬得几乎喘不过气，声音带着哭腔：\"……我、我还是第一次……请别逼我……\"",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_6_2": "$self$眼眶发红地低下头，迫于压力颤抖着迈出第一步。",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_7_1": "$self$僵硬得几乎喘不过气，声音带着哭腔：\"……我、我还是第一次……请别逼我……\"",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_8_2": "$self$眼眶发红地低下头，迫于压力颤抖着迈出第一步。",
+                "pb_com_sex_oral_P_balls_Coerced_9_1": "$self$眼角泛红地垂着视线，迫于压力勉强配合着吞吐的节奏。",
+                "pb_com_sex_oral_P_balls_Coerced_10_2": "$self$不敢停下动作，只能强忍着不适顺从地继续用嘴侍奉。",
+                "pb_com_sex_oral_P_balls_Coerced_11_1": "$self$眼角泛红地垂着视线，迫于压力勉强配合着吞吐的节奏。",
+                "pb_com_sex_oral_P_balls_Coerced_12_2": "$self$不敢停下动作，只能强忍着不适顺从地继续用嘴侍奉。",
+                "pb_com_sex_oral_P_balls_Coerced_13_1": "$self$眼角泛红地垂着视线，迫于压力勉强配合着吞吐的节奏。",
+                "pb_com_sex_oral_P_balls_Coerced_14_2": "$self$不敢停下动作，只能强忍着不适顺从地继续用嘴侍奉。",
+                "pb_com_sex_oral_P_balls_Coerced_15_1": "$self$眼角泛红地垂着视线，迫于压力勉强配合着吞吐的节奏。",
+                "pb_com_sex_oral_P_balls_Coerced_16_2": "$self$不敢停下动作，只能强忍着不适顺从地继续用嘴侍奉。",
+                "pb_com_sex_oral_P_balls_Coerced_17_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
+                "pb_com_sex_oral_P_balls_Coerced_18_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
+                "pb_com_sex_oral_P_balls_Coerced_19_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
+                "pb_com_sex_oral_P_balls_Coerced_20_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
+                "pb_com_sex_oral_P_balls_Coerced_21_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
+                "pb_com_sex_oral_P_balls_Coerced_22_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
+                "pb_com_sex_oral_P_balls_Coerced_23_1": "$self$眼角泛红地垂着视线，迫于压力勉强配合着吞吐的节奏。",
+                "pb_com_sex_oral_P_balls_Coerced_24_2": "$self$不敢停下动作，只能强忍着不适顺从地继续用嘴侍奉。",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_25_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_26_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_27_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_28_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_oral_P_balls_Climax_Coerced_1_1": "$self$ goes taut and lowers their pale face, voice weak: \"...Ngh... I didn't want this...\"",
+                "pb_com_sex_oral_P_balls_Climax_Coerced_2_2": "$self$ pants unevenly without looking up, overwhelmed by lingering humiliation.",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_3_1": "$self$ pales and lowers their head, voice barely a whisper: \"...With my mouth is enough, right...? I'll do it...\"",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_4_2": "$self$ dares not defy $target$'s gaze, shutting their eyes tight as they slowly take them in.",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_5_1": "$self$ goes rigid, voice breaking with tears: \"...I-it's my first time... please don't force me...\"",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_6_2": "$self$ lowers their reddened eyes, trembling as pressure forces them through their first time.",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_7_1": "$self$ goes rigid, voice breaking with tears: \"...I-it's my first time... please don't force me...\"",
+                "pb_com_sex_oral_P_balls_Begin_Coerced_8_2": "$self$ lowers their reddened eyes, trembling as pressure forces them through their first time.",
+                "pb_com_sex_oral_P_balls_Coerced_9_1": "$self$ keeps their reddened eyes lowered, forcing themselves to keep pace under pressure.",
+                "pb_com_sex_oral_P_balls_Coerced_10_2": "$self$ dares not stop, enduring the discomfort as they reluctantly continue.",
+                "pb_com_sex_oral_P_balls_Coerced_11_1": "$self$ keeps their reddened eyes lowered, forcing themselves to keep pace under pressure.",
+                "pb_com_sex_oral_P_balls_Coerced_12_2": "$self$ dares not stop, enduring the discomfort as they reluctantly continue.",
+                "pb_com_sex_oral_P_balls_Coerced_13_1": "$self$ keeps their reddened eyes lowered, forcing themselves to keep pace under pressure.",
+                "pb_com_sex_oral_P_balls_Coerced_14_2": "$self$ dares not stop, enduring the discomfort as they reluctantly continue.",
+                "pb_com_sex_oral_P_balls_Coerced_15_1": "$self$ keeps their reddened eyes lowered, forcing themselves to keep pace under pressure.",
+                "pb_com_sex_oral_P_balls_Coerced_16_2": "$self$ dares not stop, enduring the discomfort as they reluctantly continue.",
+                "pb_com_sex_oral_P_balls_Coerced_17_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
+                "pb_com_sex_oral_P_balls_Coerced_18_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
+                "pb_com_sex_oral_P_balls_Coerced_19_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
+                "pb_com_sex_oral_P_balls_Coerced_20_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
+                "pb_com_sex_oral_P_balls_Coerced_21_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
+                "pb_com_sex_oral_P_balls_Coerced_22_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
+                "pb_com_sex_oral_P_balls_Coerced_23_1": "$self$ keeps their reddened eyes lowered, forcing themselves to keep pace under pressure.",
+                "pb_com_sex_oral_P_balls_Coerced_24_2": "$self$ dares not stop, enduring the discomfort as they reluctantly continue.",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_25_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_26_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_27_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_oral_P_balls_Refuse_Coerced_28_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

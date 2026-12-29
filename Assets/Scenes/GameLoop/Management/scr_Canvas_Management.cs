@@ -1950,14 +1950,13 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
         string tempdisable = "temporarily disabled";
         public override bool IsButtonValid()
         {
-
-            var mainExit = parent.CurrentFaction.MainExit;
-            this.tooltip = "current faction main exit: " + (mainExit == null ? "null" : ((mainExit.parentFloor == null ? "nullFloor" : mainExit.parentFloor.displayName) +" "+ parent.CurrentFaction.MainExit.DisplayName));
+            this.tooltip = LocalizeDictionary.QueryThenParse("ui_management_connectedFactions_edit_tooltip", "");
 
             if (parent.canvas_AddLink == null) return false;
             if (scr_System_CampaignManager.current.Factions.Count < 2)
             {
-                this.tooltip += "\n\nNo faction can be added";
+                string noneMsg = LocalizeDictionary.QueryThenParse("ui_management_connectedFactions_noneAvailable", "No faction can be added");
+                this.tooltip = string.IsNullOrEmpty(this.tooltip) ? noneMsg : this.tooltip + "\n\n" + noneMsg;
                 return false;
             }
             return true;
@@ -2132,8 +2131,8 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
 
         public void OnClickButton()
         {
-            parent.CurrentFaction.CreateParty();
-            parent.Script_Expeditions.Initialize(parent, parent.CurrentFaction);
+            var newParty = parent.CurrentFaction.CreateParty();
+            parent.Script_Expeditions.Initialize(parent, parent.CurrentFaction, selectParty: newParty);
         }
     }
 

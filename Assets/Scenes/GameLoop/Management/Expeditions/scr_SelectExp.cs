@@ -36,8 +36,15 @@ public class scr_SelectExp : MonoBehaviour
 
         expDuration.gameObject.SetActive(true);
         expDuration.SetText(duration.Replace("$time$",$"{exp.Base.DurationHour}")+(exp.Base.HasStartHour ? $"\n{force.Replace("$time$", time.AddHours(exp.Base.ForceStartHour).ToShortTimeString())}" : ""));
-        expFeatures.gameObject.SetActive(true);
-        expFeatures.SetText($"{feature.Replace("$list$", String.Join(" ", exp.FeatureKeywords))}");
+        string formattedFeatures = ExpeditionUtility.FormatFeatureKeywords(exp.FeatureKeywords);
+        bool showFeatures = !string.IsNullOrEmpty(formattedFeatures) || scr_System_CampaignManager.current.DebugMode;
+        expFeatures.gameObject.SetActive(showFeatures);
+        if (showFeatures)
+        {
+            expFeatures.SetText(string.IsNullOrEmpty(formattedFeatures)
+                ? feature.Replace("$list$", LocalizeDictionary.QueryThenParse("none"))
+                : feature.Replace("$list$", formattedFeatures));
+        }
 
         if (scr_System_CampaignManager.current.DebugMode)
         {

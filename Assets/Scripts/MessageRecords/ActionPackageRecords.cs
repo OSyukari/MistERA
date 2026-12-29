@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -279,6 +279,8 @@ public class ActionPackageRecords
         public string Description_Ongoing = "";
 
         public bool hasPermission = true;
+        public bool hasCoercedPermission = false;
+        [JsonIgnore] public bool HasCoercedPermission { get { return hasCoercedPermission; } }
         public bool isStrongP = true;
         public bool isPlayerInvolved = false;
         public bool requestAccepted = true;
@@ -311,6 +313,7 @@ public class ActionPackageRecords
             if (ep.Master != null) this.Master = new ActorRecord(ep.Master);
 
             hasPermission = ep.hasPermission;
+            hasCoercedPermission = ep.hasCoercedPermission;
             isStrongP = ep.isStrongP;
 
             DoerTargetTag = new List<string>(ep.DoerTargetTag);

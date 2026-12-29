@@ -102,6 +102,15 @@ public class KojoCollector : I_ResultStorage, I_Records
             return this.hasPermission;
         }
     }
+    [JsonProperty] public bool hasCoercedPermission = false;
+    [JsonIgnore]
+    public bool HasCoercedPermission
+    {
+        get
+        {
+            return this.hasCoercedPermission;
+        }
+    }
     [JsonIgnore]
     public bool isForced
     {
@@ -476,6 +485,7 @@ public class KojoCollector : I_ResultStorage, I_Records
         }
 
         IsForced = ep.isForced;
+        hasCoercedPermission = ep.HasCoercedPermission;
 
         isPlayerInvolved = isPlayerInvolved || ep.isPlayerInvolved;
         isRequestAccepted = ep.requestAccepted;
@@ -553,6 +563,7 @@ public class KojoCollector : I_ResultStorage, I_Records
         }
 
         IsForced = ep.isForced;
+        hasCoercedPermission = ep.HasCoercedPermission;
 
         // first experience happening in this interaction (firstexp_[class] / firstexp_partner_[class]) - added to a copy,
         // selfTags above is the EP's own cached tag list

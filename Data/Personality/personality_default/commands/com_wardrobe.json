@@ -112,6 +112,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "接受 被脱外衣 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_outer_Begin_Coerced_1_1",
+                                        "com_undress_outer_Begin_Coerced_2_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfForced": true
                                     },
                                     "extraSelfPortraitTags": [
@@ -296,6 +311,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "完成 被脱外衣 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_outer_After_Coerced_3_1",
+                                        "com_undress_outer_After_Coerced_4_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfForced": true
                                     },
                                     "extraSelfPortraitTags": [
@@ -454,6 +484,23 @@
                                         "com_undress_outer_F_2",
                                         "com_undress_outer_F_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "拒绝 被脱外衣 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_outer_Refuse_Coerced_5_1",
+                                        "com_undress_outer_Refuse_Coerced_6_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -626,6 +673,21 @@
                                         "com_undress_inner_Begin_A_1",
                                         "com_undress_inner_Begin_A_2",
                                         "com_undress_inner_Begin_A_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "接受 被脱衣物 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_inner_Begin_Coerced_7_1",
+                                        "com_undress_inner_Begin_Coerced_8_2"
                                     ]
                                 },
                                 {
@@ -818,6 +880,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "完成 被脱衣物 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_inner_After_Coerced_9_1",
+                                        "com_undress_inner_After_Coerced_10_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfForced": true
                                     },
                                     "extraSelfPortraitTags": [
@@ -979,6 +1056,23 @@
                                         "com_undress_inner_F_2",
                                         "com_undress_inner_F_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "拒绝 被脱衣物 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_inner_Refuse_Coerced_11_1",
+                                        "com_undress_inner_Refuse_Coerced_12_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1151,6 +1245,21 @@
                                         "com_undress_skin_Begin_A_1",
                                         "com_undress_skin_Begin_A_2",
                                         "com_undress_skin_Begin_A_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "接受 被脱贴身衣物 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_skin_Begin_Coerced_13_1",
+                                        "com_undress_skin_Begin_Coerced_14_2"
                                     ]
                                 },
                                 {
@@ -1344,6 +1453,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "完成 被脱贴身衣物 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_skin_After_Coerced_15_1",
+                                        "com_undress_skin_After_Coerced_16_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfForced": true
                                     },
                                     "extraSelfPortraitTags": [
@@ -1505,6 +1629,23 @@
                                         "com_undress_skin_F_2",
                                         "com_undress_skin_F_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "拒绝 被脱贴身衣物 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "com_undress_skin_Refuse_Coerced_17_1",
+                                        "com_undress_skin_Refuse_Coerced_18_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1977,6 +2118,21 @@
                             ]
                         },
                         {
+                            "requirement": {
+                                "requirePermission": "Coerced"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling",
+                                "forced"
+                            ],
+                            "_comment": "被穿衣 有允许｜被胁迫允许",
+                            "responses": [
+                                "com_redress_Begin_Coerced_19_1",
+                                "com_redress_Begin_Coerced_20_2"
+                            ]
+                        },
+                        {
                             "extraSelfPortraitTags": [
                                 "surprised",
                                 "troubled",
@@ -2055,6 +2211,21 @@
                                 "com_redress_I_1",
                                 "com_redress_I_2",
                                 "com_redress_I_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requirePermission": "Coerced"
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling",
+                                "forced"
+                            ],
+                            "_comment": "穿好 有允许｜被胁迫允许",
+                            "responses": [
+                                "com_redress_After_Coerced_21_1",
+                                "com_redress_After_Coerced_22_2"
                             ]
                         },
                         {
@@ -6267,7 +6438,29 @@
                 "com_redress_inner_Begin_21": "“别乱动，肩带我顺手给你理平。”",
                 "com_undress_all_Refuse_18": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。",
                 "com_redress_inner_Join_Refused_6": "\"成，不打扰你们了。\"",
-                "com_redress_outer_Refuse_18": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。"
+                "com_redress_outer_Refuse_18": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。",
+                "com_undress_outer_Begin_Coerced_1_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_undress_outer_Begin_Coerced_2_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_undress_outer_After_Coerced_3_1": "$self$手指发抖地解开衣物，低着头不敢看$target$：\"……脱、脱好了……请别一直盯着看……\"",
+                "com_undress_outer_After_Coerced_4_2": "$self$咬着唇压下屈辱，顺从地按$target$的要求脱了下来。",
+                "com_undress_outer_Refuse_Coerced_5_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_undress_outer_Refuse_Coerced_6_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "com_undress_inner_Begin_Coerced_7_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_undress_inner_Begin_Coerced_8_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_undress_inner_After_Coerced_9_1": "$self$手指发抖地解开衣物，低着头不敢看$target$：\"……脱、脱好了……请别一直盯着看……\"",
+                "com_undress_inner_After_Coerced_10_2": "$self$咬着唇压下屈辱，顺从地按$target$的要求脱了下来。",
+                "com_undress_inner_Refuse_Coerced_11_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_undress_inner_Refuse_Coerced_12_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "com_undress_skin_Begin_Coerced_13_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_undress_skin_Begin_Coerced_14_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_undress_skin_After_Coerced_15_1": "$self$手指发抖地解开衣物，低着头不敢看$target$：\"……脱、脱好了……请别一直盯着看……\"",
+                "com_undress_skin_After_Coerced_16_2": "$self$咬着唇压下屈辱，顺从地按$target$的要求脱了下来。",
+                "com_undress_skin_Refuse_Coerced_17_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_undress_skin_Refuse_Coerced_18_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "com_redress_Begin_Coerced_19_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_redress_Begin_Coerced_20_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_redress_After_Coerced_21_1": "$self$手指发抖地解开衣物，低着头不敢看$target$：\"……脱、脱好了……请别一直盯着看……\"",
+                "com_redress_After_Coerced_22_2": "$self$咬着唇压下屈辱，顺从地按$target$的要求脱了下来。"
             },
             "en-us": {
                 "com_undress_outer_Begin_15": "$self$ starts unbuttoning her jacket. \"It's a bit warm. I'll take this off first.\"",
@@ -6397,7 +6590,29 @@
                 "com_redress_Begin_sleeping_1": "Fast asleep, $self$ breathes steadily and only shifts slightly as $target$ puts her clothes back on.",
                 "com_redress_Begin_sleeping_2": "Lost in sleep, $self$ remains limp and unaware while $target$ dresses her.",
                 "com_redress_Begin_unconscious_1": "Unconscious and limp, $self$ does not stir as $target$ puts her clothes back on.",
-                "com_redress_Begin_unconscious_2": "Out cold, $self$ shows no reaction while $target$ tidies and redresses her."
+                "com_redress_Begin_unconscious_2": "Out cold, $self$ shows no reaction while $target$ tidies and redresses her.",
+                "com_undress_outer_Begin_Coerced_1_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_undress_outer_Begin_Coerced_2_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_undress_outer_After_Coerced_3_1": "$self$ undoes their clothes with shaking fingers, eyes on the floor: \"...I-I've taken it off... please stop staring...\"",
+                "com_undress_outer_After_Coerced_4_2": "$self$ bites their lip against the humiliation and complies with $target$'s demand to undress.",
+                "com_undress_outer_Refuse_Coerced_5_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_undress_outer_Refuse_Coerced_6_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "com_undress_inner_Begin_Coerced_7_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_undress_inner_Begin_Coerced_8_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_undress_inner_After_Coerced_9_1": "$self$ undoes their clothes with shaking fingers, eyes on the floor: \"...I-I've taken it off... please stop staring...\"",
+                "com_undress_inner_After_Coerced_10_2": "$self$ bites their lip against the humiliation and complies with $target$'s demand to undress.",
+                "com_undress_inner_Refuse_Coerced_11_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_undress_inner_Refuse_Coerced_12_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "com_undress_skin_Begin_Coerced_13_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_undress_skin_Begin_Coerced_14_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_undress_skin_After_Coerced_15_1": "$self$ undoes their clothes with shaking fingers, eyes on the floor: \"...I-I've taken it off... please stop staring...\"",
+                "com_undress_skin_After_Coerced_16_2": "$self$ bites their lip against the humiliation and complies with $target$'s demand to undress.",
+                "com_undress_skin_Refuse_Coerced_17_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_undress_skin_Refuse_Coerced_18_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "com_redress_Begin_Coerced_19_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_redress_Begin_Coerced_20_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_redress_After_Coerced_21_1": "$self$ undoes their clothes with shaking fingers, eyes on the floor: \"...I-I've taken it off... please stop staring...\"",
+                "com_redress_After_Coerced_22_2": "$self$ bites their lip against the humiliation and complies with $target$'s demand to undress."
             }
         }
     }

@@ -61,7 +61,7 @@ public class initScript_Expeditions : MonoBehaviour
         else return "no valid expedition target";
     }
 
-    public void Initialize(scr_Canvas_Management canvas, Manageable m, bool loadPrev = false)
+    public void Initialize(scr_Canvas_Management canvas, Manageable m, bool loadPrev = false, Manageable_Party selectParty = null)
     {
         this.canvas = canvas;
         bool forceReinit = initialized;
@@ -70,7 +70,7 @@ public class initScript_Expeditions : MonoBehaviour
         Utility.DestroyAllChildrenFrom(teamList, 2);
         Utility.DestroyAllChildrenFrom(miaList, 2);
 
-        Manageable_Party first = loadPrev ? previous : null;
+        Manageable_Party first = selectParty ?? (loadPrev ? previous : null);
         foreach (var party in m.SubFactions)
         {
             if (first == null) first = party;
@@ -134,7 +134,7 @@ public class initScript_Expeditions : MonoBehaviour
             script.SelfRect.SetParent(this.List_AllExpeditions, false);
             if (script.partyMembers == null) Debug.LogError($"members text null");
             if (exp.FeatureKeywords == null) Debug.LogError($"FeatureKeywords null");
-            script.partyMembers.SetText(String.Join(" ", exp.FeatureKeywords));
+            script.partyMembers.SetText(ExpeditionUtility.FormatFeatureKeywords(exp.FeatureKeywords));
             canvas.MakeButton_Expedition(exp, script.PartyButton, script);
             temporaryExpIDs.Add(script.PartyButton.optionID);
         }

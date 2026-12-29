@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
-/// <summary>Initiated: the act's requester's own side, granted when the act runs (EvaluationPackage.GrantRequesterPermissions).</summary>
-public enum PermissionGrantSource { Request, Event, Preset, Initiated }
+/// <summary>Initiated: the act's requester's own side, granted when the act runs (EvaluationPackage.GrantRequesterPermissions). Coerced: today-only temporary grant obtained under intimidated pressure.</summary>
+public enum PermissionGrantSource { Request, Event, Preset, Initiated, Coerced }
 
 [JsonObject(MemberSerialization.OptIn)]
 public sealed class PermissionGrant

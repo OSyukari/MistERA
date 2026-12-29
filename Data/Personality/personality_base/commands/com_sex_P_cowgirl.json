@@ -98,6 +98,21 @@
                                         "pb_com_sex_P_cowgirl_Climax_15",
                                         "pb_com_sex_P_cowgirl_Climax_16"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 受方 骑乘位V 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_Climax_Coerced_1_1",
+                                        "pb_com_sex_P_cowgirl_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -293,6 +308,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方 开始骑乘位V 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_Begin_Coerced_3_1",
+                                        "pb_com_sex_P_cowgirl_Begin_Coerced_4_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireSelfAttitudeGTE": "Like"
                                     },
                                     "extraSelfPortraitTags": [
@@ -341,6 +371,21 @@
                                         "pb_com_sex_P_cowgirl_Begin_10",
                                         "pb_com_sex_P_cowgirl_Begin_32",
                                         "pb_com_sex_P_cowgirl_Begin_33"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始骑乘位V 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_Begin_Coerced_5_1",
+                                        "pb_com_sex_P_cowgirl_Begin_Coerced_6_2"
                                     ]
                                 },
                                 {
@@ -672,6 +717,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位V 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_Coerced_7_1",
+                                                        "pb_com_sex_P_cowgirl_Coerced_8_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -761,6 +821,21 @@
                                                         },
                                                         {
                                                             "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位V 有允许 口上文｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_cowgirl_Coerced_9_1",
+                                                                "pb_com_sex_P_cowgirl_Coerced_10_2"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "requirement": {
                                                                 "requireSelfAttitudeGTE": "Like"
                                                             },
                                                             "extraSelfPortraitTags": [
@@ -819,6 +894,21 @@
                                                 "pb_com_sex_P_cowgirl_54",
                                                 "pb_com_sex_P_cowgirl_55"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 骑乘位V 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_Coerced_11_1",
+                                                "pb_com_sex_P_cowgirl_Coerced_12_2"
+                                            ]
                                         }
                                     ],
                                     "_comment": "2.2.5 ($self$) 骑乘位V 结果正面 未允许 口上文",
@@ -874,6 +964,21 @@
                                         "pb_com_sex_P_cowgirl_25",
                                         "pb_com_sex_P_cowgirl_36",
                                         "pb_com_sex_P_cowgirl_37"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.4 ($self$) 骑乘位V 结果负面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_Coerced_13_1",
+                                        "pb_com_sex_P_cowgirl_Coerced_14_2"
                                     ]
                                 }
                             ],
@@ -1013,6 +1118,23 @@
                                                 "pb_com_sex_P_cowgirl_Refuse_22",
                                                 "pb_com_sex_P_cowgirl_Refuse_23"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccess": false,
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 骑乘位V 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_Refuse_Coerced_15_1",
+                                                "pb_com_sex_P_cowgirl_Refuse_Coerced_16_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 骑乘位V 口上文 无允许",
@@ -1043,6 +1165,23 @@
                                         "pb_com_sex_P_cowgirl_Refuse_14",
                                         "pb_com_sex_P_cowgirl_Refuse_15"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 骑乘位V 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_Refuse_Coerced_17_1",
+                                        "pb_com_sex_P_cowgirl_Refuse_Coerced_18_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1310,9 +1449,46 @@
                 "pb_com_sex_P_cowgirl_70": "绳索捆着手臂，$self$没法扶住$target$的腰，只能看着对方动作生涩地晃来晃去。",
                 "pb_com_sex_P_cowgirl_71": "每次落下都偏了位置，$self$咬着牙闷哼一声，完全没法专心享受。",
                 "pb_com_sex_P_cowgirl_Climax_17": "滚烫的精液冲进$target$体内，$self$的眼神却空洞如初，脸上没有任何神色变化。",
-                "pb_com_sex_P_cowgirl_Climax_18": "连高潮的痉挛都被冻结在原地，$self$安静地仰躺着，任由射精的余韵在静止中流逝。"
+                "pb_com_sex_P_cowgirl_Climax_18": "连高潮的痉挛都被冻结在原地，$self$安静地仰躺着，任由射精的余韵在静止中流逝。",
+                "pb_com_sex_P_cowgirl_Climax_Coerced_1_1": "$self$身体猛地绷紧，脸色泛白地低下头，声音发虚：\"……唔……明明不想这样的……\"",
+                "pb_com_sex_P_cowgirl_Climax_Coerced_2_2": "$self$急促地喘息着不敢抬头，满脸都是挥之不去的屈辱与无措。",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_3_1": "$self$僵硬地躺着不敢动弹，眼角泛红地偏过头去：\"……唔……拜托，轻、轻一点……\"",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_4_2": "$self$攥紧身下的床单，浑身发颤却不敢推开$target$：\"……快、快点结束吧……\"",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_5_1": "$self$神色紧张地不敢违抗$target$，僵硬地配合着贴近：\"……我、我照你说的做……\"",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_6_2": "$self$咬着唇低下头，迫于压力顺从地开始动作。",
+                "pb_com_sex_P_cowgirl_Coerced_7_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_P_cowgirl_Coerced_8_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_P_cowgirl_Coerced_9_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_P_cowgirl_Coerced_10_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_P_cowgirl_Coerced_11_1": "$self$紧绷着神情不敢抬头，只是顺从地照$target$的意思继续动作。",
+                "pb_com_sex_P_cowgirl_Coerced_12_2": "$self$咬着唇压下抗拒，生怕惹恼$target$，勉强维持着手上的动作。",
+                "pb_com_sex_P_cowgirl_Coerced_13_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
+                "pb_com_sex_P_cowgirl_Coerced_14_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_15_1": "$self$颤抖着往后退了半步，声音发虚：\"……对、对不起……这个我实在做不到……\"",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_16_2": "$self$紧攥着衣角不敢抬头，小声恳求道：\"……拜托……饶了我这一回吧……\"",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_17_1": "$self$颤抖着往后退了半步，声音发虚：\"……对、对不起……这个我实在做不到……\"",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_18_2": "$self$紧攥着衣角不敢抬头，小声恳求道：\"……拜托……饶了我这一回吧……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_P_cowgirl_Climax_Coerced_1_1": "$self$ goes taut and lowers their pale face, voice weak: \"...Ngh... I didn't want this...\"",
+                "pb_com_sex_P_cowgirl_Climax_Coerced_2_2": "$self$ pants unevenly without looking up, overwhelmed by lingering humiliation.",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_3_1": "$self$ lies stiff and motionless, turning away with reddened eyes: \"...Ngh... please, be gentle...\"",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_4_2": "$self$ clutches the sheets beneath them, trembling too hard to push $target$ away: \"...Please, just get it over with...\"",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_5_1": "$self$ dares not defy $target$, moving stiffly to comply: \"...I-I'll do what you said...\"",
+                "pb_com_sex_P_cowgirl_Begin_Coerced_6_2": "$self$ bites their lip and looks down, reluctantly moving under pressure.",
+                "pb_com_sex_P_cowgirl_Coerced_7_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_P_cowgirl_Coerced_8_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_P_cowgirl_Coerced_9_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_P_cowgirl_Coerced_10_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_P_cowgirl_Coerced_11_1": "$self$ keeps their expression tight and eyes down, mechanically following $target$'s orders.",
+                "pb_com_sex_P_cowgirl_Coerced_12_2": "$self$ bites back their reluctance, afraid to anger $target$ as they force themselves to keep going.",
+                "pb_com_sex_P_cowgirl_Coerced_13_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
+                "pb_com_sex_P_cowgirl_Coerced_14_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_15_1": "$self$ takes a shaky half-step back, voice faint: \"...S-sorry... I really can't do this...\"",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_16_2": "$self$ clutches their clothes without looking up, pleading softly: \"...Please... spare me this one...\"",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_17_1": "$self$ takes a shaky half-step back, voice faint: \"...S-sorry... I really can't do this...\"",
+                "pb_com_sex_P_cowgirl_Refuse_Coerced_18_2": "$self$ clutches their clothes without looking up, pleading softly: \"...Please... spare me this one...\""
+            }
         }
     }
 }

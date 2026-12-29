@@ -41,6 +41,21 @@
                                         "pb_com_sex_P_doggy_A_force_Climax_11",
                                         "pb_com_sex_P_doggy_A_force_Climax_12"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方 com_sex_P_doggy_A_force 高潮 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_A_force_Climax_Coerced_1_1",
+                                        "pb_com_sex_P_doggy_A_force_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -268,6 +283,21 @@
                                                         "pb_com_sex_P_doggy_A_force_Begin_27",
                                                         "pb_com_sex_P_doggy_A_force_Begin_28"
                                                     ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_A_force_Begin_Coerced_3_1",
+                                                        "pb_com_sex_P_doggy_A_force_Begin_Coerced_4_2"
+                                                    ]
                                                 }
                                             ],
                                             "extraSelfPortraitTags": [
@@ -305,6 +335,21 @@
                                                 "pb_com_sex_P_doggy_A_force_Begin_11",
                                                 "pb_com_sex_P_doggy_A_force_Begin_43",
                                                 "pb_com_sex_P_doggy_A_force_Begin_44"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "初体验 开始 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_A_force_Begin_Coerced_5_1",
+                                                "pb_com_sex_P_doggy_A_force_Begin_Coerced_6_2"
                                             ]
                                         },
                                         {
@@ -364,6 +409,21 @@
                                         "pb_com_sex_P_doggy_A_force_Begin_13",
                                         "pb_com_sex_P_doggy_A_force_Begin_35",
                                         "pb_com_sex_P_doggy_A_force_Begin_36"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "开始 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_A_force_Begin_Coerced_7_1",
+                                        "pb_com_sex_P_doggy_A_force_Begin_Coerced_8_2"
                                     ]
                                 },
                                 {
@@ -635,6 +695,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "玩家专用 刚睡醒 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_A_force_Coerced_9_1",
+                                                        "pb_com_sex_P_doggy_A_force_Coerced_10_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -727,6 +802,21 @@
                                                                 "pb_com_sex_P_doggy_A_force_74",
                                                                 "pb_com_sex_P_doggy_A_force_75"
                                                             ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 有允许｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_doggy_A_force_Coerced_11_1",
+                                                                "pb_com_sex_P_doggy_A_force_Coerced_12_2"
+                                                            ]
                                                         }
                                                     ],
                                                     "extraSelfPortraitTags": [
@@ -762,6 +852,21 @@
                                                         "pb_com_sex_P_doggy_A_force_16",
                                                         "pb_com_sex_P_doggy_A_force_40",
                                                         "pb_com_sex_P_doggy_A_force_41"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_A_force_Coerced_13_1",
+                                                        "pb_com_sex_P_doggy_A_force_Coerced_14_2"
                                                     ]
                                                 },
                                                 {
@@ -819,6 +924,21 @@
                                                 "pb_com_sex_P_doggy_A_force_18",
                                                 "pb_com_sex_P_doggy_A_force_62",
                                                 "pb_com_sex_P_doggy_A_force_63"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "结果正面 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_A_force_Coerced_15_1",
+                                                "pb_com_sex_P_doggy_A_force_Coerced_16_2"
                                             ]
                                         }
                                     ],
@@ -889,6 +1009,21 @@
                                                                 "pb_com_sex_P_doggy_A_force_58",
                                                                 "pb_com_sex_P_doggy_A_force_59"
                                                             ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 有允许｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_doggy_A_force_Coerced_17_1",
+                                                                "pb_com_sex_P_doggy_A_force_Coerced_18_2"
+                                                            ]
                                                         }
                                                     ],
                                                     "extraSelfPortraitTags": [
@@ -924,6 +1059,21 @@
                                                         "pb_com_sex_P_doggy_A_force_24",
                                                         "pb_com_sex_P_doggy_A_force_76",
                                                         "pb_com_sex_P_doggy_A_force_77"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_A_force_Coerced_19_1",
+                                                        "pb_com_sex_P_doggy_A_force_Coerced_20_2"
                                                     ]
                                                 },
                                                 {
@@ -982,6 +1132,21 @@
                                                 "pb_com_sex_P_doggy_A_force_26",
                                                 "pb_com_sex_P_doggy_A_force_42",
                                                 "pb_com_sex_P_doggy_A_force_43"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "结果负面 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_A_force_Coerced_21_1",
+                                                "pb_com_sex_P_doggy_A_force_Coerced_22_2"
                                             ]
                                         }
                                     ],
@@ -1144,6 +1309,23 @@
                                         "pb_com_sex_P_doggy_A_force_Refuse_12",
                                         "pb_com_sex_P_doggy_A_force_Refuse_13"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "拒绝 有允许｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_A_force_Refuse_Coerced_23_1",
+                                        "pb_com_sex_P_doggy_A_force_Refuse_Coerced_24_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ],
                             "responses": [
@@ -1393,9 +1575,58 @@
                 "pb_com_sex_P_doggy_A_force_Refuse_14": "$self$眼神里透出明显的反感：“少开玩笑了，这种事我绝不答应。”",
                 "pb_com_sex_P_doggy_A_force_Refuse_15": "“离我远点，别打这种主意。”$self$沉下脸后退半步，语气强硬地回绝道。",
                 "pb_com_sex_P_doggy_A_force_86": "$self$低头喘了口气，动作显得有些生硬：“你里面绷得太紧了，稍微松一松。”",
-                "pb_com_sex_P_doggy_A_force_87": "“唔……”结肠深处的阻力让$self$动作顿了顿，只能放慢速度往外退了一点。"
+                "pb_com_sex_P_doggy_A_force_87": "“唔……”结肠深处的阻力让$self$动作顿了顿，只能放慢速度往外退了一点。",
+                "pb_com_sex_P_doggy_A_force_Climax_Coerced_1_1": "$self$浑身剧烈一颤，咬紧嘴唇不肯发出声音，眼角却滑下屈辱的泪水：\"……唔……不要……\"",
+                "pb_com_sex_P_doggy_A_force_Climax_Coerced_2_2": "$self$在失控的颤栗中无力地瘫软下来，偏过脸死死闭着眼不敢看$target$。",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_3_1": "$self$疼得浑身一颤，眼泪瞬间涌了上来，却只敢抓紧床单不敢推开：\"……好痛……第一次竟然……唔……\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_4_2": "$self$脸色惨白地咬住嘴唇，压抑着哭腔：\"……拜托、轻一点……这是我的第一次……\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_5_1": "$self$疼得浑身一颤，眼泪瞬间涌了上来，却只敢抓紧床单不敢推开：\"……好痛……第一次竟然……唔……\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_6_2": "$self$脸色惨白地咬住嘴唇，压抑着哭腔：\"……拜托、轻一点……这是我的第一次……\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_7_1": "$self$脸色发白地咬紧嘴唇，声音发抖：\"……后面、后面真的不行……唔……请轻一点……\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_8_2": "$self$紧绷着身体不敢违抗，压抑着呜咽：\"……好痛……拜托别再用力了……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_9_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_10_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_doggy_A_force_Coerced_11_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_12_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_doggy_A_force_Coerced_13_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_14_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_doggy_A_force_Coerced_15_1": "$self$疼得指尖发白，喘息断断续续：\"……唔啊……后面受不了……快停下……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_16_2": "$self$浑身紧绷地咬住唇瓣，强忍着后庭的异物感与屈辱。",
+                "pb_com_sex_P_doggy_A_force_Coerced_17_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_18_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "pb_com_sex_P_doggy_A_force_Coerced_19_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_20_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "pb_com_sex_P_doggy_A_force_Coerced_21_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_22_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "pb_com_sex_P_doggy_A_force_Refuse_Coerced_23_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_P_doggy_A_force_Refuse_Coerced_24_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_P_doggy_A_force_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
+                "pb_com_sex_P_doggy_A_force_Climax_Coerced_2_2": "$self$ goes limp after the involuntary shudder, turning away with eyes squeezed shut.",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_3_1": "$self$ shudders in sharp pain, tears spilling over as they grip the sheets: \"...It hurts... not my first time like this... ngh...\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_4_2": "$self$ goes pale and bites their lip, choking back a sob: \"...Please, be gentle... it's my first time...\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_5_1": "$self$ shudders in sharp pain, tears spilling over as they grip the sheets: \"...It hurts... not my first time like this... ngh...\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_6_2": "$self$ goes pale and bites their lip, choking back a sob: \"...Please, be gentle... it's my first time...\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_7_1": "$self$ pales and bites their lip, voice shaking: \"...N-not there... ngh... please go slow...\"",
+                "pb_com_sex_P_doggy_A_force_Begin_Coerced_8_2": "$self$ tenses up, unable to resist and stifling a whimper: \"...It hurts... please don't push harder...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_9_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_10_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_doggy_A_force_Coerced_11_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_12_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_doggy_A_force_Coerced_13_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_14_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_doggy_A_force_Coerced_15_1": "$self$ grips tight until their knuckles turn white, gasping: \"...Ngh... I can't take it there... please stop...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_16_2": "$self$ bites their lip hard, enduring the painful intrusion in tense humiliation.",
+                "pb_com_sex_P_doggy_A_force_Coerced_17_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_18_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "pb_com_sex_P_doggy_A_force_Coerced_19_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_20_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "pb_com_sex_P_doggy_A_force_Coerced_21_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "pb_com_sex_P_doggy_A_force_Coerced_22_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "pb_com_sex_P_doggy_A_force_Refuse_Coerced_23_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_P_doggy_A_force_Refuse_Coerced_24_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

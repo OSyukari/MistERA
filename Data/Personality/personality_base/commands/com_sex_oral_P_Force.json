@@ -100,6 +100,21 @@
                                         "pb_com_sex_oral_P_Force_Climax_13",
                                         "pb_com_sex_oral_P_Force_Climax_14"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 受方 被强制口交 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_Force_Climax_Coerced_1_1",
+                                        "pb_com_sex_oral_P_Force_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -325,6 +340,21 @@
                                                         "pb_com_sex_oral_P_Force_Begin_27",
                                                         "pb_com_sex_oral_P_Force_Begin_28"
                                                     ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 开始被强制口交 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_Force_Begin_Coerced_3_1",
+                                                        "pb_com_sex_oral_P_Force_Begin_Coerced_4_2"
+                                                    ]
                                                 }
                                             ],
                                             "responses": [
@@ -352,6 +382,21 @@
                                                 "pb_com_sex_oral_P_Force_Begin_11",
                                                 "pb_com_sex_oral_P_Force_Begin_33",
                                                 "pb_com_sex_oral_P_Force_Begin_34"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "初体验 开始被强制口交 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_Force_Begin_Coerced_5_1",
+                                                "pb_com_sex_oral_P_Force_Begin_Coerced_6_2"
                                             ]
                                         },
                                         {
@@ -413,6 +458,21 @@
                                         "pb_com_sex_oral_P_Force_Begin_13",
                                         "pb_com_sex_oral_P_Force_Begin_29",
                                         "pb_com_sex_oral_P_Force_Begin_30"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被强制口交 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_Force_Begin_Coerced_7_1",
+                                        "pb_com_sex_oral_P_Force_Begin_Coerced_8_2"
                                     ]
                                 },
                                 {
@@ -798,6 +858,21 @@
                                                                 "pb_com_sex_oral_P_Force_85",
                                                                 "pb_com_sex_oral_P_Force_86"
                                                             ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 被强制口交 有允许｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_P_Force_Coerced_9_1",
+                                                                "pb_com_sex_oral_P_Force_Coerced_10_2"
+                                                            ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
@@ -825,6 +900,21 @@
                                                         "pb_com_sex_oral_P_Force_17",
                                                         "pb_com_sex_oral_P_Force_43",
                                                         "pb_com_sex_oral_P_Force_44"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 被强制口交 有允许（还不习惯）｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_Force_Coerced_11_1",
+                                                        "pb_com_sex_oral_P_Force_Coerced_12_2"
                                                     ]
                                                 },
                                                 {
@@ -900,6 +990,21 @@
                                                                 "pb_com_sex_oral_P_Force_21",
                                                                 "pb_com_sex_oral_P_Force_73",
                                                                 "pb_com_sex_oral_P_Force_74"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": "Coerced"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "fear",
+                                                                "trembling",
+                                                                "forced"
+                                                            ],
+                                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 被强制口交 有允许 口上文｜被胁迫允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_P_Force_Coerced_13_1",
+                                                                "pb_com_sex_oral_P_Force_Coerced_14_2"
                                                             ]
                                                         },
                                                         {
@@ -1001,6 +1106,21 @@
                                                         "pb_com_sex_oral_P_Force_54"
                                                     ]
                                                 }
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被强制口交 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_Force_Coerced_15_1",
+                                                "pb_com_sex_oral_P_Force_Coerced_16_2"
                                             ]
                                         },
                                         {
@@ -1115,6 +1235,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 被强制口交 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_Force_Coerced_17_1",
+                                                        "pb_com_sex_oral_P_Force_Coerced_18_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -1192,6 +1327,21 @@
                                                         "pb_com_sex_oral_P_Force_65",
                                                         "pb_com_sex_oral_P_Force_66"
                                                     ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 被强制口交 有允许｜被胁迫允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_Force_Coerced_19_1",
+                                                        "pb_com_sex_oral_P_Force_Coerced_20_2"
+                                                    ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
@@ -1219,6 +1369,21 @@
                                                 "pb_com_sex_oral_P_Force_34",
                                                 "pb_com_sex_oral_P_Force_57",
                                                 "pb_com_sex_oral_P_Force_58"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "初体验 被强制口交 有允许（还不习惯）｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_Force_Coerced_21_1",
+                                                "pb_com_sex_oral_P_Force_Coerced_22_2"
                                             ]
                                         },
                                         {
@@ -1280,6 +1445,21 @@
                                         "pb_com_sex_oral_P_Force_36",
                                         "pb_com_sex_oral_P_Force_55",
                                         "pb_com_sex_oral_P_Force_56"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.4 ($self$) 被强制口交 结果负面 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_Force_Coerced_23_1",
+                                        "pb_com_sex_oral_P_Force_Coerced_24_2"
                                     ]
                                 }
                             ],
@@ -1387,6 +1567,23 @@
                                                 "pb_com_sex_oral_P_Force_Refuse_12",
                                                 "pb_com_sex_oral_P_Force_Refuse_13"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被强制口交 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_Force_Refuse_Coerced_25_1",
+                                                "pb_com_sex_oral_P_Force_Refuse_Coerced_26_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被强制口交 口上文 无允许",
@@ -1417,6 +1614,23 @@
                                         "pb_com_sex_oral_P_Force_Refuse_8",
                                         "pb_com_sex_oral_P_Force_Refuse_9"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被强制口交 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_Force_Refuse_Coerced_27_1",
+                                        "pb_com_sex_oral_P_Force_Refuse_Coerced_28_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -1720,9 +1934,66 @@
                 "pb_com_sex_oral_P_Force_105": "\"嗯……咽得不错。\"$self$垂眼看着$target$满是水光的嘴角，嘴角泛起几分满意的笑意。",
                 "pb_com_sex_oral_P_Force_106": "感受到肉棒每一下都撞进柔软的喉咙深处，$self$喘息越来越重，腰部节奏越发急促。",
                 "pb_com_sex_oral_P_Force_107": "喉咙痛得像是要裂开，$self$却挣脱不开，只能在泪眼模糊里默默数着时间。",
-                "pb_com_sex_oral_P_Force_108": "听着头顶满意的喘息，$self$眼神黯淡地垂下头，任由$target$抓着自己的头发发泄。"
+                "pb_com_sex_oral_P_Force_108": "听着头顶满意的喘息，$self$眼神黯淡地垂下头，任由$target$抓着自己的头发发泄。",
+                "pb_com_sex_oral_P_Force_Climax_Coerced_1_1": "$self$浑身剧烈一颤，咬紧嘴唇不肯发出声音，眼角却滑下屈辱的泪水：\"……唔……不要……\"",
+                "pb_com_sex_oral_P_Force_Climax_Coerced_2_2": "$self$在失控的颤栗中无力地瘫软下来，偏过脸死死闭着眼不敢看$target$。",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_3_1": "$self$疼得浑身一颤，眼泪瞬间涌了上来，却只敢抓紧床单不敢推开：\"……好痛……第一次竟然……唔……\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_4_2": "$self$脸色惨白地咬住嘴唇，压抑着哭腔：\"……拜托、轻一点……这是我的第一次……\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_5_1": "$self$疼得浑身一颤，眼泪瞬间涌了上来，却只敢抓紧床单不敢推开：\"……好痛……第一次竟然……唔……\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_6_2": "$self$脸色惨白地咬住嘴唇，压抑着哭腔：\"……拜托、轻一点……这是我的第一次……\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_7_1": "$self$被迫张开嘴，眼里泛着泪光颤声道：\"……唔……请、请别压太深……\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_8_2": "$self$双手无力地抵在$target$腿侧，顺从地含了进去，喉间发出压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_9_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_10_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_11_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_12_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_13_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_14_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_15_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_16_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_17_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_18_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_19_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_20_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_21_1": "$self$被顶得眼眶发红，顺着动作勉强吞咽着，喉间满是压抑的呜咽。",
+                "pb_com_sex_oral_P_Force_Coerced_22_2": "$self$双手发颤地扶住$target$的腿，不敢抗拒，只能低头承受着。",
+                "pb_com_sex_oral_P_Force_Coerced_23_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "pb_com_sex_oral_P_Force_Coerced_24_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_25_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_26_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_27_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_28_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
-            "en-us": {}
+            "en-us": {
+                "pb_com_sex_oral_P_Force_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
+                "pb_com_sex_oral_P_Force_Climax_Coerced_2_2": "$self$ goes limp after the involuntary shudder, turning away with eyes squeezed shut.",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_3_1": "$self$ shudders in sharp pain, tears spilling over as they grip the sheets: \"...It hurts... not my first time like this... ngh...\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_4_2": "$self$ goes pale and bites their lip, choking back a sob: \"...Please, be gentle... it's my first time...\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_5_1": "$self$ shudders in sharp pain, tears spilling over as they grip the sheets: \"...It hurts... not my first time like this... ngh...\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_6_2": "$self$ goes pale and bites their lip, choking back a sob: \"...Please, be gentle... it's my first time...\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_7_1": "$self$ is forced open, eyes glistening with tears: \"...Ngh... p-please don't push too deep...\"",
+                "pb_com_sex_oral_P_Force_Begin_Coerced_8_2": "$self$ rests trembling hands against $target$'s knees, taking them in with a stifled whimper.",
+                "pb_com_sex_oral_P_Force_Coerced_9_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_10_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_11_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_12_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_13_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_14_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_15_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_16_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_17_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_18_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_19_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_20_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_21_1": "$self$'s eyes redden as they struggle to keep up, stifling choked whimpers in their throat.",
+                "pb_com_sex_oral_P_Force_Coerced_22_2": "$self$ braces trembling hands against $target$'s thighs, unable to resist as they endure it.",
+                "pb_com_sex_oral_P_Force_Coerced_23_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "pb_com_sex_oral_P_Force_Coerced_24_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_25_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_26_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_27_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "pb_com_sex_oral_P_Force_Refuse_Coerced_28_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

@@ -1167,7 +1167,18 @@ public class Manageable_Party : I_IsJobGiver
     {
         OwnerFaction = owner;
         this.ID = id;
-        DisplayName = "new party";
+        int partyNum = (owner != null ? owner.SubFactions.Count : 0) + 1;
+        string nameTemplate = LocalizeDictionary.QueryThenParse("ui_management_expeditions_defaultPartyName", "Expedition Team $num$");
+        string candidate = nameTemplate.Replace("$num$", partyNum.ToString());
+        if (owner != null)
+        {
+            while (owner.SubFactions.Exists(p => p != null && p.FactionDisplayName == candidate))
+            {
+                partyNum++;
+                candidate = nameTemplate.Replace("$num$", partyNum.ToString());
+            }
+        }
+        DisplayName = candidate;
         if (owner != null && owner.isPlayerFaction && scr_System_Time.current != null)
         {
             var now = scr_System_Time.current.getCurrentTime();

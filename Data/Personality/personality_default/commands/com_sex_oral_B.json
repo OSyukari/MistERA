@@ -98,6 +98,21 @@
                                         "com_sex_oral_B_Climax_3",
                                         "com_sex_oral_B_Climax_4"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.4.1 受方 被舔乳头 高潮 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_oral_B_Climax_Coerced_1_1",
+                                        "com_sex_oral_B_Climax_Coerced_2_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -228,6 +243,21 @@
                                         "com_sex_oral_B_Begin_1",
                                         "com_sex_oral_B_Begin_2",
                                         "com_sex_oral_B_Begin_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.1 开始被舔乳头 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_oral_B_Begin_Coerced_3_1",
+                                        "com_sex_oral_B_Begin_Coerced_4_2"
                                     ]
                                 },
                                 {
@@ -404,6 +434,21 @@
                                                 },
                                                 {
                                                     "requirement": {
+                                                        "requirePermission": "Coerced"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "fear",
+                                                        "trembling",
+                                                        "forced"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 被舔乳头 有允许 口上文｜被胁迫允许",
+                                                    "responses": [
+                                                        "com_sex_oral_B_Coerced_5_1",
+                                                        "com_sex_oral_B_Coerced_6_2"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
                                                         "requireSelfAttitudeGTE": "Like"
                                                     },
                                                     "extraSelfPortraitTags": [
@@ -455,6 +500,21 @@
                                                 "com_sex_oral_B_26",
                                                 "com_sex_oral_B_27"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被舔乳头 结果正面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_oral_B_Coerced_7_1",
+                                                "com_sex_oral_B_Coerced_8_2"
+                                            ]
                                         }
                                     ],
                                     "responses": [
@@ -502,6 +562,21 @@
                                                 "com_sex_oral_B_32",
                                                 "com_sex_oral_B_33"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被舔乳头 结果负面 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_oral_B_Coerced_9_1",
+                                                "com_sex_oral_B_Coerced_10_2"
+                                            ]
                                         }
                                     ],
                                     "responses": [
@@ -540,6 +615,21 @@
                                                 "com_sex_oral_B_19",
                                                 "com_sex_oral_B_20",
                                                 "com_sex_oral_B_45"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 被舔乳头 有允许 口上文｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_oral_B_Coerced_11_1",
+                                                "com_sex_oral_B_Coerced_12_2"
                                             ]
                                         },
                                         {
@@ -703,6 +793,23 @@
                                                 "com_sex_oral_B_8",
                                                 "com_sex_oral_B_38"
                                             ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": "Coerced",
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "fear",
+                                                "trembling",
+                                                "forced"
+                                            ],
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被舔乳头 口上文 有允许｜被胁迫允许",
+                                            "responses": [
+                                                "com_sex_oral_B_Refuse_Coerced_13_1",
+                                                "com_sex_oral_B_Refuse_Coerced_14_2"
+                                            ],
+                                            "useActiveTags": false
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被舔乳头 口上文 无允许",
@@ -733,6 +840,23 @@
                                         "com_sex_oral_B_12",
                                         "com_sex_oral_B_13"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "2.1.2 指令失败拒绝 被舔乳头 有允许 口上文｜被胁迫允许",
+                                    "responses": [
+                                        "com_sex_oral_B_Refuse_Coerced_15_1",
+                                        "com_sex_oral_B_Refuse_Coerced_16_2"
+                                    ],
+                                    "useActiveTags": false
                                 },
                                 {
                                     "requirement": {
@@ -968,7 +1092,23 @@
                 "com_sex_oral_B_71": "“呼……一吸你就往我嘴里挺，很舒服吧？”$self$舔了舔唇角。",
                 "com_sex_oral_B_72": "“皮肤暖乎乎的，味道也不错。”$self$笑了一声。",
                 "com_sex_oral_B_Climax_unconscious_3": "毫无知觉的$self$喉间溢出一声微弱的气音，躯体在高潮的余波中微微抽搐，依旧没有清醒。",
-                "com_sex_oral_B_Climax_sleeping_3": "睡梦里的$self$喘息陡然急促了一瞬，胸口随着高潮的余韵轻轻起伏，眼皮却依旧沉沉合着。"
+                "com_sex_oral_B_Climax_sleeping_3": "睡梦里的$self$喘息陡然急促了一瞬，胸口随着高潮的余韵轻轻起伏，眼皮却依旧沉沉合着。",
+                "com_sex_oral_B_Climax_Coerced_1_1": "$self$浑身剧烈一颤，咬紧嘴唇不肯发出声音，眼角却滑下屈辱的泪水：\"……唔……不要……\"",
+                "com_sex_oral_B_Climax_Coerced_2_2": "$self$在失控的颤栗中无力地瘫软下来，偏过脸死死闭着眼不敢看$target$。",
+                "com_sex_oral_B_Begin_Coerced_3_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
+                "com_sex_oral_B_Begin_Coerced_4_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
+                "com_sex_oral_B_Coerced_5_1": "$self$紧闭着眼偏过头去，声音发颤：\"……唔……拜托，快点结束吧……\"",
+                "com_sex_oral_B_Coerced_6_2": "$self$攥紧手指强忍着身体发抖，只能沉默地承受着$target$的摆布。",
+                "com_sex_oral_B_Coerced_7_1": "$self$紧闭着眼偏过头去，声音发颤：\"……唔……拜托，快点结束吧……\"",
+                "com_sex_oral_B_Coerced_8_2": "$self$攥紧手指强忍着身体发抖，只能沉默地承受着$target$的摆布。",
+                "com_sex_oral_B_Coerced_9_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
+                "com_sex_oral_B_Coerced_10_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
+                "com_sex_oral_B_Coerced_11_1": "$self$紧闭着眼偏过头去，声音发颤：\"……唔……拜托，快点结束吧……\"",
+                "com_sex_oral_B_Coerced_12_2": "$self$攥紧手指强忍着身体发抖，只能沉默地承受着$target$的摆布。",
+                "com_sex_oral_B_Refuse_Coerced_13_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_sex_oral_B_Refuse_Coerced_14_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "com_sex_oral_B_Refuse_Coerced_15_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
+                "com_sex_oral_B_Refuse_Coerced_16_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
             },
             "en-us": {
                 "com_sex_oral_B_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",
@@ -976,7 +1116,23 @@
                 "com_sex_oral_B_Climax_sleeping_1": "Fast asleep, $self$'s body suddenly tenses as she shudders through a climax with a soft, muffled gasp, her brow furrowing without waking.",
                 "com_sex_oral_B_Climax_sleeping_2": "$self$ lets out a quiet whimper in her sleep as her body trembles involuntarily through orgasm before going limp again.",
                 "com_sex_oral_B_Climax_unconscious_1": "Unconscious, $self$ gives no conscious response as her body instinctively arches and shudders through a climax.",
-                "com_sex_oral_B_Climax_unconscious_2": "Eyes shut in unconsciousness, $self$ lies unresponsive while her trembling body betrays the peak washing over her."
+                "com_sex_oral_B_Climax_unconscious_2": "Eyes shut in unconsciousness, $self$ lies unresponsive while her trembling body betrays the peak washing over her.",
+                "com_sex_oral_B_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
+                "com_sex_oral_B_Climax_Coerced_2_2": "$self$ goes limp after the involuntary shudder, turning away with eyes squeezed shut.",
+                "com_sex_oral_B_Begin_Coerced_3_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
+                "com_sex_oral_B_Begin_Coerced_4_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
+                "com_sex_oral_B_Coerced_5_1": "$self$ shuts their eyes and turns away, voice trembling: \"...Ngh... please let this end soon...\"",
+                "com_sex_oral_B_Coerced_6_2": "$self$ clenches their fingers against the trembling, enduring $target$ in silence.",
+                "com_sex_oral_B_Coerced_7_1": "$self$ shuts their eyes and turns away, voice trembling: \"...Ngh... please let this end soon...\"",
+                "com_sex_oral_B_Coerced_8_2": "$self$ clenches their fingers against the trembling, enduring $target$ in silence.",
+                "com_sex_oral_B_Coerced_9_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
+                "com_sex_oral_B_Coerced_10_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
+                "com_sex_oral_B_Coerced_11_1": "$self$ shuts their eyes and turns away, voice trembling: \"...Ngh... please let this end soon...\"",
+                "com_sex_oral_B_Coerced_12_2": "$self$ clenches their fingers against the trembling, enduring $target$ in silence.",
+                "com_sex_oral_B_Refuse_Coerced_13_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_sex_oral_B_Refuse_Coerced_14_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "com_sex_oral_B_Refuse_Coerced_15_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
+                "com_sex_oral_B_Refuse_Coerced_16_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
             }
         }
     }

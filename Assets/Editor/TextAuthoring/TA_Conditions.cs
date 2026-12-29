@@ -154,7 +154,13 @@ public static class TA_Conditions
                 if (r.requireEPSuccessLTE != Memory_Response.None) parts.Add($"结果 ≤ {Response(r.requireEPSuccessLTE)}");
                 if (!r.requireEPFailure && !r.requireEPSuccess) parts.Add("不论是否接受");
             }
-            if (r.requirePermission) parts.Add("有允许");
+            switch (r.requirePermission)
+            {
+                case ResponseEntry.PermissionRequirement.Granted: parts.Add("有允许"); break;
+                case ResponseEntry.PermissionRequirement.Coerced: parts.Add("被胁迫允许"); break;
+                case ResponseEntry.PermissionRequirement.None: parts.Add("无允许"); break;
+                case ResponseEntry.PermissionRequirement.Any: parts.Add("任意允许"); break;
+            }
             if (r.requireSelfAttitudeGTE != Memory_Attitude.None) parts.Add($"态度 ≥ {r.requireSelfAttitudeGTE}");
             if (!string.IsNullOrEmpty(r.requireSelfAttitudeKey)) parts.Add($"态度 = {r.requireSelfAttitudeKey}");
             if (r.selfTags != null && r.selfTags.Count > 0) parts.Add("自身状态 " + string.Join("/", r.selfTags));
