@@ -89,6 +89,21 @@
                                         "com_sex_oral_A_force_Begin_8",
                                         "com_sex_oral_A_force_Begin_9"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_Begin_receiver_1",
+                                        "pd_coerced_com_sex_oral_A_force_Begin_receiver_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -110,10 +125,27 @@
                                 "com_sex_oral_A_force_Begin_16",
                                 "com_sex_oral_A_force_Begin_17",
                                 "com_sex_oral_A_force_Begin_18"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_Begin_doer_1",
+                                        "pd_coerced_com_sex_oral_A_force_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -289,6 +321,21 @@
                                         "com_sex_oral_A_force_11",
                                         "com_sex_oral_A_force_12"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_receiver_1",
+                                        "pd_coerced_com_sex_oral_A_force_receiver_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -323,11 +370,26 @@
                                         "com_sex_oral_A_force_32",
                                         "com_sex_oral_A_force_33"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_doer_1",
+                                        "pd_coerced_com_sex_oral_A_force_doer_2"
+                                    ]
                                 }
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -370,6 +432,23 @@
                                         "com_sex_oral_A_force_Refuse_2",
                                         "com_sex_oral_A_force_Refuse_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_Refuse_receiver_1",
+                                        "pd_coerced_com_sex_oral_A_force_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ],
                             "responses": [
@@ -392,10 +471,29 @@
                                 "com_sex_oral_A_force_Refuse_11",
                                 "com_sex_oral_A_force_Refuse_12",
                                 "com_sex_oral_A_force_Refuse_13"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_Refuse_doer_1",
+                                        "pd_coerced_com_sex_oral_A_force_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -462,6 +560,23 @@
                                 "com_sex_oral_A_force_Climax_1",
                                 "com_sex_oral_A_force_Climax_2",
                                 "com_sex_oral_A_force_Climax_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_Climax_receiver_1",
+                                        "pd_coerced_com_sex_oral_A_force_Climax_receiver_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -474,10 +589,27 @@
                                 "com_sex_oral_A_force_Climax_7",
                                 "com_sex_oral_A_force_Climax_8",
                                 "com_sex_oral_A_force_Climax_9"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_A_force_Climax_doer_1",
+                                        "pd_coerced_com_sex_oral_A_force_Climax_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             }
         ]
@@ -568,7 +700,41 @@
                 "com_sex_oral_A_force_32": "“呼……舌尖刚往深处顶你就抖成这样了。”$self$朝$target$偏了下头。",
                 "com_sex_oral_A_force_33": "“都湿透了呢，后面被舔成这样也挺舒服的吧？”",
                 "com_sex_oral_A_force_Climax_8": "“里面还挺软的。”$self$看了眼$target$的反应。",
-                "com_sex_oral_A_force_Climax_9": "“嗯，先到这儿。”$self$顺手理了理唇边。"
+                "com_sex_oral_A_force_Climax_9": "“嗯，先到这儿。”$self$顺手理了理唇边。",
+                "pd_coerced_com_sex_oral_A_force_Begin_receiver_1": "$self$攥紧身下的床单，浑身发颤却不敢推开$target$：“……快、快点结束吧……”",
+                "pd_coerced_com_sex_oral_A_force_Begin_receiver_2": "$self$脸色煞白地闭上眼，僵硬地承受着$target$压过来的动作，不敢反抗。",
+                "pd_coerced_com_sex_oral_A_force_Begin_doer_1": "$self$脸色发白地低下头，不敢违抗，只能颤抖着按要求开始动作：“……别生气，我照做就是了……”",
+                "pd_coerced_com_sex_oral_A_force_Begin_doer_2": "$self$咬紧下唇压抑着恐惧，僵硬地凑近$target$，机械地照指令服侍起来。",
+                "pd_coerced_com_sex_oral_A_force_receiver_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：“……唔……别、别再这么用力了……”",
+                "pd_coerced_com_sex_oral_A_force_receiver_2": "$self$死死攥紧手指偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pd_coerced_com_sex_oral_A_force_doer_1": "$self$低着头不敢看$target$，机械地继续手上的动作：“……这、这样可以了吗……”",
+                "pd_coerced_com_sex_oral_A_force_doer_2": "$self$脸色发白地咬着下唇，强忍着屈辱与颤抖维持着节奏，生怕惹恼对方。",
+                "pd_coerced_com_sex_oral_A_force_Refuse_receiver_1": "$self$脸色煞白地往后缩，声音发颤：“……我已经照做那么多了……这个真的不行……”",
+                "pd_coerced_com_sex_oral_A_force_Refuse_receiver_2": "$self$死死攥紧手指摇着头，眼里满是恐惧：“……求你了……饶了我这一回吧……”",
+                "pd_coerced_com_sex_oral_A_force_Refuse_doer_1": "$self$浑身发抖地停下动作，脸色发白地低声求饶：“……对不起，我真的做不到了……”",
+                "pd_coerced_com_sex_oral_A_force_Refuse_doer_2": "$self$低着头不敢看$target$，声音带着哭腔：“……求你了……别再逼我了……”",
+                "pd_coerced_com_sex_oral_A_force_Climax_receiver_1": "$self$浑身不受控制地抽搐，泪水滑落脸颊，声音破碎：“……不要……停下来……唔……”",
+                "pd_coerced_com_sex_oral_A_force_Climax_receiver_2": "$self$死死攥紧手指，在被迫到来的高潮里满脸屈辱与无助地颤抖着。",
+                "pd_coerced_com_sex_oral_A_force_Climax_doer_1": "$self$呼吸骤然失控，脸色涨红又发白，强咬着嘴唇不让羞耻的呜咽泄出来。",
+                "pd_coerced_com_sex_oral_A_force_Climax_doer_2": "$self$浑身微微痉挛着停顿了一瞬，眼里满是慌乱与屈辱，却仍不敢抬头看$target$。"
+            },
+            "en-us": {
+                "pd_coerced_com_sex_oral_A_force_Begin_receiver_1": "$self$ grips the sheet beneath them, trembling yet afraid to push $target$ away: \"...P-please finish quickly...\"",
+                "pd_coerced_com_sex_oral_A_force_Begin_receiver_2": "$self$ squeezes their eyes shut pale-faced, enduring $target$'s advance rigidly without resisting.",
+                "pd_coerced_com_sex_oral_A_force_Begin_doer_1": "$self$ lowers their pale face, daring not disobey as they begin trembling: \"...Don't be angry, I'll do it...\"",
+                "pd_coerced_com_sex_oral_A_force_Begin_doer_2": "$self$ bites their lip to hold back fear, leaning in stiffly to obey mechanically.",
+                "pd_coerced_com_sex_oral_A_force_receiver_1": "$self$ bites their lip against the trembling, eyes welling up: \"...Ngh... d-don't be so rough...\"",
+                "pd_coerced_com_sex_oral_A_force_receiver_2": "$self$ clenches their fingers and turns their face away, choking back a whimper.",
+                "pd_coerced_com_sex_oral_A_force_doer_1": "$self$ keeps their eyes down away from $target$, moving mechanically: \"...I-is this alright...?\"",
+                "pd_coerced_com_sex_oral_A_force_doer_2": "$self$ bites their lip pale-faced, enduring the humiliation and shaking lest they provoke anger.",
+                "pd_coerced_com_sex_oral_A_force_Refuse_receiver_1": "$self$ shrinks back pale-faced, voice shaking: \"...I've already gone along with so much... please, not this...\"",
+                "pd_coerced_com_sex_oral_A_force_Refuse_receiver_2": "$self$ clenches their fingers and shakes their head in fear: \"...Please... spare me this time...\"",
+                "pd_coerced_com_sex_oral_A_force_Refuse_doer_1": "$self$ stops trembling, pleading pale-faced in a whisper: \"...I'm sorry, I really can't do any more...\"",
+                "pd_coerced_com_sex_oral_A_force_Refuse_doer_2": "$self$ keeps their head down away from $target$, voice cracking: \"...Please... don't push me any further...\"",
+                "pd_coerced_com_sex_oral_A_force_Climax_receiver_1": "$self$ shudders uncontrollably as tears slip down their cheeks, voice breaking: \"...No... stop... ngh...\"",
+                "pd_coerced_com_sex_oral_A_force_Climax_receiver_2": "$self$ clenches their fingers tight, trembling in humiliation and helplessness through the forced climax.",
+                "pd_coerced_com_sex_oral_A_force_Climax_doer_1": "$self$'s breathing breaks completely, flushing then paling as they bite their lip to trap a humiliated whimper.",
+                "pd_coerced_com_sex_oral_A_force_Climax_doer_2": "$self$ freezes for a shuddering moment, eyes full of panic and shame, still afraid to look at $target$."
             }
         }
     }

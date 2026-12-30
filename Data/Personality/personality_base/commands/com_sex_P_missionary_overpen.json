@@ -19,6 +19,23 @@
                                 "pb_com_sex_P_missionary_overpen_Climax_1",
                                 "pb_com_sex_P_missionary_overpen_Climax_9",
                                 "pb_com_sex_P_missionary_overpen_Climax_10"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_P_missionary_overpen_Climax_doer_1",
+                                        "pb_coerced_com_sex_P_missionary_overpen_Climax_doer_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -84,7 +101,7 @@
                             ]
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             },
             {
@@ -277,6 +294,21 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_P_missionary_overpen_Begin_doer_1",
+                                        "pb_coerced_com_sex_P_missionary_overpen_Begin_doer_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "firstexp_partner_V"
                                         ]
@@ -309,7 +341,7 @@
                             ]
                         }
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "templateExtras": [
                         "firstexpPartnerV"
                     ]
@@ -674,6 +706,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_P_missionary_overpen_doer_1",
+                                        "pb_coerced_com_sex_P_missionary_overpen_doer_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "firstexp_partner_V"
                                         ]
@@ -707,7 +754,7 @@
                             }
                         }
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "templateExtras": [
                         "firstexpPartnerV"
                     ]
@@ -821,10 +868,29 @@
                                 "pb_com_sex_P_missionary_overpen_Refuse_5",
                                 "pb_com_sex_P_missionary_overpen_Refuse_12",
                                 "pb_com_sex_P_missionary_overpen_Refuse_13"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_P_missionary_overpen_Refuse_doer_1",
+                                        "pb_coerced_com_sex_P_missionary_overpen_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -1006,7 +1072,15 @@
                 "pb_com_sex_P_missionary_overpen_Coerced_9_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
                 "pb_com_sex_P_missionary_overpen_Coerced_10_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
                 "pb_com_sex_P_missionary_overpen_Refuse_Coerced_11_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
-                "pb_com_sex_P_missionary_overpen_Refuse_Coerced_12_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
+                "pb_com_sex_P_missionary_overpen_Refuse_Coerced_12_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_coerced_com_sex_P_missionary_overpen_Climax_doer_1": "$self$呼吸骤然失控，脸色涨红又发白，强咬着嘴唇不让羞耻的呜咽泄出来。",
+                "pb_coerced_com_sex_P_missionary_overpen_Climax_doer_2": "$self$浑身微微痉挛着停顿了一瞬，眼里满是慌乱与屈辱，却仍不敢抬头看$target$。",
+                "pb_coerced_com_sex_P_missionary_overpen_Begin_doer_1": "$self$脸色发白地低下头，不敢违抗，只能颤抖着按要求开始动作：“……别生气，我照做就是了……”",
+                "pb_coerced_com_sex_P_missionary_overpen_Begin_doer_2": "$self$咬紧下唇压抑着恐惧，僵硬地凑近$target$，机械地照指令服侍起来。",
+                "pb_coerced_com_sex_P_missionary_overpen_doer_1": "$self$低着头不敢看$target$，机械地继续手上的动作：“……这、这样可以了吗……”",
+                "pb_coerced_com_sex_P_missionary_overpen_doer_2": "$self$脸色发白地咬着下唇，强忍着屈辱与颤抖维持着节奏，生怕惹恼对方。",
+                "pb_coerced_com_sex_P_missionary_overpen_Refuse_doer_1": "$self$浑身发抖地停下动作，脸色发白地低声求饶：“……对不起，我真的做不到了……”",
+                "pb_coerced_com_sex_P_missionary_overpen_Refuse_doer_2": "$self$低着头不敢看$target$，声音带着哭腔：“……求你了……别再逼我了……”"
             },
             "en-us": {
                 "pb_com_sex_P_missionary_overpen_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
@@ -1020,7 +1094,15 @@
                 "pb_com_sex_P_missionary_overpen_Coerced_9_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
                 "pb_com_sex_P_missionary_overpen_Coerced_10_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
                 "pb_com_sex_P_missionary_overpen_Refuse_Coerced_11_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
-                "pb_com_sex_P_missionary_overpen_Refuse_Coerced_12_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+                "pb_com_sex_P_missionary_overpen_Refuse_Coerced_12_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_coerced_com_sex_P_missionary_overpen_Climax_doer_1": "$self$'s breathing breaks completely, flushing then paling as they bite their lip to trap a humiliated whimper.",
+                "pb_coerced_com_sex_P_missionary_overpen_Climax_doer_2": "$self$ freezes for a shuddering moment, eyes full of panic and shame, still afraid to look at $target$.",
+                "pb_coerced_com_sex_P_missionary_overpen_Begin_doer_1": "$self$ lowers their pale face, daring not disobey as they begin trembling: \"...Don't be angry, I'll do it...\"",
+                "pb_coerced_com_sex_P_missionary_overpen_Begin_doer_2": "$self$ bites their lip to hold back fear, leaning in stiffly to obey mechanically.",
+                "pb_coerced_com_sex_P_missionary_overpen_doer_1": "$self$ keeps their eyes down away from $target$, moving mechanically: \"...I-is this alright...?\"",
+                "pb_coerced_com_sex_P_missionary_overpen_doer_2": "$self$ bites their lip pale-faced, enduring the humiliation and shaking lest they provoke anger.",
+                "pb_coerced_com_sex_P_missionary_overpen_Refuse_doer_1": "$self$ stops trembling, pleading pale-faced in a whisper: \"...I'm sorry, I really can't do any more...\"",
+                "pb_coerced_com_sex_P_missionary_overpen_Refuse_doer_2": "$self$ keeps their head down away from $target$, voice cracking: \"...Please... don't push me any further...\""
             }
         }
     }

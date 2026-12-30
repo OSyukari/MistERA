@@ -8,7 +8,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -23,6 +23,21 @@
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
                                         "pb_com_condom_byTarget_hand_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_condom_byTarget_hand_Begin_receiver_1",
+                                        "pb_coerced_com_condom_byTarget_hand_Begin_receiver_2"
                                     ]
                                 }
                             ],
@@ -41,6 +56,23 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "pb_com_condom_byTarget_hand_Begin_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_condom_byTarget_hand_Begin_doer_1",
+                                        "pb_coerced_com_condom_byTarget_hand_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -53,7 +85,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -102,6 +134,21 @@
                                             ]
                                         }
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_condom_byTarget_hand_receiver_1",
+                                        "pb_coerced_com_condom_byTarget_hand_receiver_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -129,6 +176,21 @@
                                     "responses": [
                                         "pb_com_condom_byTarget_hand_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_condom_byTarget_hand_doer_1",
+                                        "pb_coerced_com_condom_byTarget_hand_doer_2"
+                                    ]
                                 }
                             ]
                         }
@@ -142,7 +204,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -164,6 +226,25 @@
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "responses": [
                                 "pb_com_condom_byTarget_hand_Refuse_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_condom_byTarget_hand_Refuse_receiver_1",
+                                        "pb_coerced_com_condom_byTarget_hand_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -175,6 +256,25 @@
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
                                 "pb_com_condom_byTarget_hand_Refuse_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_condom_byTarget_hand_Refuse_doer_1",
+                                        "pb_coerced_com_condom_byTarget_hand_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ]
@@ -446,9 +546,34 @@
                 "pb_com_condom_byTarget_hand_Joined_1": "(unimplemented)",
                 "pb_com_condom_byTarget_hand_Joined_2": "(unimplemented)",
                 "pb_com_condom_byTarget_hand_Join_Refused_1": "(unimplemented)",
-                "pb_com_condom_byTarget_hand_Join_Refused_2": "(unimplemented)"
+                "pb_com_condom_byTarget_hand_Join_Refused_2": "(unimplemented)",
+                "pb_coerced_com_condom_byTarget_hand_Begin_receiver_1": "$self$浑身紧绷地别过脸，声音发颤：“……好、好的，你弄吧……请轻一点……”",
+                "pb_coerced_com_condom_byTarget_hand_Begin_receiver_2": "$self$脸色发白地僵在原地，不敢反抗，只能低着头听凭$target$摆弄。",
+                "pb_coerced_com_condom_byTarget_hand_Begin_doer_1": "$self$手指发抖地捏着避孕套，低着头不敢看$target$：“……我、我这就照做，请别生气……”",
+                "pb_coerced_com_condom_byTarget_hand_Begin_doer_2": "$self$咬紧下唇压住颤抖，僵硬地凑近$target$，勉强照命令动手。",
+                "pb_coerced_com_condom_byTarget_hand_receiver_1": "$self$攥紧手指不敢抬头，小声颤道：“……弄、弄好了吗……”",
+                "pb_coerced_com_condom_byTarget_hand_receiver_2": "$self$脸色苍白地偏过头去，身体依旧绷得笔直。",
+                "pb_coerced_com_condom_byTarget_hand_doer_1": "$self$战战兢兢地收手，低着头小声确认：“……这、这样可以了吗……”",
+                "pb_coerced_com_condom_byTarget_hand_doer_2": "$self$脸色发白地垂下眼，手指还在微微发颤，不敢多说一句。",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_receiver_1": "$self$脸色发白地往后缩了缩，声音发颤：“……求你了，别逼我做这个……”",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_receiver_2": "$self$咬紧嘴唇摇着头，眼里满是恐惧：“……我真的受不了了……”",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_doer_1": "$self$手抖得拿不稳，低着头小声求饶：“……对不起，我真的做不到……”",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_doer_2": "$self$脸色煞白地退开半步，声音发紧：“……求你别逼我碰那里……”"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_coerced_com_condom_byTarget_hand_Begin_receiver_1": "$self$ tenses up and turns their face away, voice shaking: \"...A-alright, go ahead... please be gentle...\"",
+                "pb_coerced_com_condom_byTarget_hand_Begin_receiver_2": "$self$ freezes pale-faced without resisting, head bowed as $target$ handles them.",
+                "pb_coerced_com_condom_byTarget_hand_Begin_doer_1": "$self$ holds the condom with trembling fingers, eyes downcast: \"...I-I'll do it right away, please don't get angry...\"",
+                "pb_coerced_com_condom_byTarget_hand_Begin_doer_2": "$self$ bites their lip to steady their shaking, leaning in stiffly to obey.",
+                "pb_coerced_com_condom_byTarget_hand_receiver_1": "$self$ clenches their fingers without looking up, murmuring shakily: \"...I-is it on now...?\"",
+                "pb_coerced_com_condom_byTarget_hand_receiver_2": "$self$ turns their pale face aside, body still locked rigid.",
+                "pb_coerced_com_condom_byTarget_hand_doer_1": "$self$ pulls back nervously, asking in a tiny voice: \"...I-is this alright...?\"",
+                "pb_coerced_com_condom_byTarget_hand_doer_2": "$self$ lowers their pale face, fingers still trembling slightly in silence.",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_receiver_1": "$self$ shrinks back pale-faced, voice shaking: \"...Please, don't force me to do this...\"",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_receiver_2": "$self$ bites their lip and shakes their head in fear: \"...I really can't take any more...\"",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_doer_1": "$self$'s hands shake too hard to hold steady, pleading softly: \"...I'm sorry, I really can't do it...\"",
+                "pb_coerced_com_condom_byTarget_hand_Refuse_doer_2": "$self$ backs off half a step pale-faced, voice tight: \"...Please don't make me touch there...\""
+            }
         }
     }
 }

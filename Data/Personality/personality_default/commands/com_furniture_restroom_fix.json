@@ -32,7 +32,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_furniture_restroom_fix",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -48,6 +48,21 @@
                                         "com_furniture_restroom_fix_1",
                                         "com_furniture_restroom_fix_2",
                                         "com_furniture_restroom_fix_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_restroom_fix_receiver_1",
+                                        "pd_coerced_com_furniture_restroom_fix_receiver_2"
                                     ]
                                 }
                             ],
@@ -93,6 +108,21 @@
                                         "com_furniture_restroom_fix_10",
                                         "com_furniture_restroom_fix_11",
                                         "com_furniture_restroom_fix_12"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_restroom_fix_doer_1",
+                                        "pd_coerced_com_furniture_restroom_fix_doer_2"
                                     ]
                                 }
                             ]
@@ -199,7 +229,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_furniture_restroom_fix_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -238,6 +268,25 @@
                                 "com_furniture_restroom_fix_Refuse_6",
                                 "com_furniture_restroom_fix_Refuse_Fallback_2",
                                 "com_furniture_restroom_fix_Refuse_Fallback_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_restroom_fix_Refuse_receiver_1",
+                                        "pd_coerced_com_furniture_restroom_fix_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -251,6 +300,25 @@
                                 "com_furniture_restroom_fix_Refuse_7",
                                 "com_furniture_restroom_fix_Refuse_9",
                                 "com_furniture_restroom_fix_Refuse_10"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_restroom_fix_Refuse_doer_1",
+                                        "pd_coerced_com_furniture_restroom_fix_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -304,7 +372,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_furniture_restroom_fix_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -320,6 +388,21 @@
                                         "com_furniture_restroom_fix_Begin_1",
                                         "com_furniture_restroom_fix_Begin_2",
                                         "com_furniture_restroom_fix_Begin_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_restroom_fix_Begin_receiver_1",
+                                        "pd_coerced_com_furniture_restroom_fix_Begin_receiver_2"
                                     ]
                                 }
                             ],
@@ -352,6 +435,23 @@
                                 "com_furniture_restroom_fix_Begin_8",
                                 "com_furniture_restroom_fix_Begin_9",
                                 "com_furniture_restroom_fix_Begin_10"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_restroom_fix_Begin_doer_1",
+                                        "pd_coerced_com_furniture_restroom_fix_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -559,7 +659,33 @@
                 "com_furniture_restroom_fix_Join_Refused_Fallback_3": "\"没事，反正也不急，你慢慢理。\"",
                 "com_furniture_restroom_fix_Tryjoin_Fallback_3": "\"我这边领子也歪了，能挤过来照一下吗？\"",
                 "com_furniture_restroom_fix_Ongoing_9": "“这边总算顺下来了……”$self$一边抚平衣褶一边偏头看了一眼。",
-                "com_furniture_restroom_fix_Ongoing_10": "$self$对着镜子抿了下嘴角，专心把身上的褶皱抻平。"
+                "com_furniture_restroom_fix_Ongoing_10": "$self$对着镜子抿了下嘴角，专心把身上的褶皱抻平。",
+                "pd_coerced_com_furniture_restroom_fix_receiver_1": "$self$低着头迅速退开半步，声音细弱：“……这、这样可以了吗……”",
+                "pd_coerced_com_furniture_restroom_fix_receiver_2": "$self$脸色发白地避开$target$的视线，安静地缩在一旁不敢作声。",
+                "pd_coerced_com_furniture_restroom_fix_doer_1": "$self$小心翼翼地停下手，低着头不敢抬头：“……已、已经弄好了……”",
+                "pd_coerced_com_furniture_restroom_fix_doer_2": "$self$僵硬地收回手，避开$target$的目光退开了半步。",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_receiver_1": "$self$往后退了半步，声音发颤：“……求你了，让我自己来吧……”",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_receiver_2": "$self$脸色发白地摇了摇头，低声恳求：“……别勉强我了……”",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_doer_1": "$self$攥紧手指低着头，颤声道：“……对不起，我现在真的做不到……”",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_doer_2": "$self$脸色发紧地退开一步，不敢看$target$：“……求你别逼我……”",
+                "pd_coerced_com_furniture_restroom_fix_Begin_receiver_1": "$self$脸色发白地低下头，不敢违逆$target$：“……好、好的，我配合就是了……请别生气……”",
+                "pd_coerced_com_furniture_restroom_fix_Begin_receiver_2": "$self$紧绷着肩膀缩了缩身子，僵硬地听凭$target$安排。",
+                "pd_coerced_com_furniture_restroom_fix_Begin_doer_1": "$self$手指微微发颤，低着头小声应道：“……我、我这就替你弄好，请别发火……”",
+                "pd_coerced_com_furniture_restroom_fix_Begin_doer_2": "$self$不敢抬头与$target$对视，僵硬地按要求动起手来。"
+            },
+            "en-us": {
+                "pd_coerced_com_furniture_restroom_fix_receiver_1": "$self$ quickly steps back half a pace with eyes down, voice small: \"...I-is this alright...?\"",
+                "pd_coerced_com_furniture_restroom_fix_receiver_2": "$self$ avoids $target$'s gaze pale-faced, staying quiet off to the side.",
+                "pd_coerced_com_furniture_restroom_fix_doer_1": "$self$ carefully stops and keeps their head bowed: \"...I-it's all done...\"",
+                "pd_coerced_com_furniture_restroom_fix_doer_2": "$self$ stiffly withdraws their hands and steps back half a pace, avoiding $target$'s eyes.",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_receiver_1": "$self$ steps back half a pace, voice trembling: \"...Please, let me do it myself...\"",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_receiver_2": "$self$ shakes their head pale-faced, pleading softly: \"...Please don't force me...\"",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_doer_1": "$self$ clenches their fingers with head down, voice shaking: \"...I'm sorry, I really can't right now...\"",
+                "pd_coerced_com_furniture_restroom_fix_Refuse_doer_2": "$self$ steps back with a tense face, avoiding $target$'s gaze: \"...Please don't push me...\"",
+                "pd_coerced_com_furniture_restroom_fix_Begin_receiver_1": "$self$ lowers their pale face, not daring to refuse $target$: \"...A-alright, I'll cooperate... please don't get angry...\"",
+                "pd_coerced_com_furniture_restroom_fix_Begin_receiver_2": "$self$ hunches their tense shoulders, stiffly letting $target$ take the lead.",
+                "pd_coerced_com_furniture_restroom_fix_Begin_doer_1": "$self$'s fingers tremble slightly as they answer softly: \"...I-I'll take care of it right away, please don't be mad...\"",
+                "pd_coerced_com_furniture_restroom_fix_Begin_doer_2": "$self$ dares not meet $target$'s eyes, moving stiffly to obey."
             }
         }
     }

@@ -59,6 +59,25 @@
                                 "kojo_shower_refuse_self",
                                 "kojo_shower_refuse_self_1",
                                 "kojo_shower_refuse_self_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_takeShower_Refuse_doer_1",
+                                        "pd_coerced_com_furniture_takeShower_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -132,6 +151,23 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_furniture_takeShower_Refuse_receiver_1",
+                                        "pd_coerced_com_furniture_takeShower_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
+                                },
+                                {
+                                    "requirement": {
                                         "requireEPSuccess": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
@@ -183,7 +219,7 @@
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -347,7 +383,7 @@
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -1601,6 +1637,62 @@
                                         "com_furniture_takeShower_1",
                                         "com_furniture_takeShower_2",
                                         "com_furniture_takeShower_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（被胁迫） → 对方 ｜ 结束",
+                                    "responses": [
+                                        "kojo_shower_result_receiver_fear"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_bully:B",
+                                            "relationship_prisoner:B",
+                                            "relationship_slave:B"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（受害方） → 对方 ｜ 结束",
+                                    "responses": [
+                                        "kojo_shower_result_receiver_fear"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（恐惧） → 对方 ｜ 结束",
+                                    "responses": [
+                                        "kojo_shower_result_receiver_fear"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Badwill"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "disgusted",
+                                        "annoyed"
+                                    ],
+                                    "_comment": "受方（恶意） → 对方 ｜ 结束",
+                                    "responses": [
+                                        "kojo_shower_result_receiver_badwill"
                                     ]
                                 }
                             ],
@@ -2947,7 +3039,13 @@
                 "kojo_shower_helperend_fear": "$self$把浴巾递过去，战战兢兢地退到墙边：\"……请、请擦干身子吧……\"",
                 "kojo_shower_helperend_badwill": "$self$把浴巾放在一旁，冷淡道：\"……擦干吧。\"",
                 "kojo_shower_accept_receiver_coerced": "$self$脸色发白地低下头，颤声道：\"……好、好吧……一起洗就是了……请别生气……\"",
-                "kojo_shower_accept_helper_coerced": "$self$不敢违抗$target$，攥紧衣角小声道：\"……我、我明白了……我进去就是了……\""
+                "kojo_shower_accept_helper_coerced": "$self$不敢违抗$target$，攥紧衣角小声道：\"……我、我明白了……我进去就是了……\"",
+                "kojo_shower_result_receiver_fear": "$self$裹紧毛巾，低着头安静地退到一旁，不敢再与$target$对视。",
+                "kojo_shower_result_receiver_badwill": "$self$一言不发地擦干水珠，冷着脸拉开了与$target$的距离。",
+                "pd_coerced_com_furniture_takeShower_Refuse_receiver_1": "$self$往后退了半步，声音发颤：“……求你了，让我自己来吧……”",
+                "pd_coerced_com_furniture_takeShower_Refuse_receiver_2": "$self$脸色发白地摇了摇头，低声恳求：“……别勉强我了……”",
+                "pd_coerced_com_furniture_takeShower_Refuse_doer_1": "$self$攥紧手指低着头，颤声道：“……对不起，我现在真的做不到……”",
+                "pd_coerced_com_furniture_takeShower_Refuse_doer_2": "$self$脸色发紧地退开一步，不敢看$target$：“……求你别逼我……”"
             },
             "en-us": {
                 "kojo_shower_accept_self": "$self$ agrees. \"Yes, I'll go take a shower.\"",
@@ -3058,7 +3156,13 @@
                 "kojo_shower_helperend_fear": "$self$ hands over the towel and backs timidly toward the wall: \"...P-please dry off...\"",
                 "kojo_shower_helperend_badwill": "$self$ sets the towel aside curtly: \"...Dry off.\"",
                 "kojo_shower_accept_receiver_coerced": "$self$ pales and lowers their gaze, trembling: \"...A-alright... I'll shower with you... please don't get angry...\"",
-                "kojo_shower_accept_helper_coerced": "$self$ dares not refuse $target$, clutching their hem: \"...I-I understand... I'll go in...\""
+                "kojo_shower_accept_helper_coerced": "$self$ dares not refuse $target$, clutching their hem: \"...I-I understand... I'll go in...\"",
+                "kojo_shower_result_receiver_fear": "$self$ pulls the towel tighter around themselves and quietly steps aside with eyes downcast, avoiding $target$'s gaze.",
+                "kojo_shower_result_receiver_badwill": "$self$ towels off in silence and puts cold distance between themselves and $target$.",
+                "pd_coerced_com_furniture_takeShower_Refuse_receiver_1": "$self$ steps back half a pace, voice trembling: \"...Please, let me do it myself...\"",
+                "pd_coerced_com_furniture_takeShower_Refuse_receiver_2": "$self$ shakes their head pale-faced, pleading softly: \"...Please don't force me...\"",
+                "pd_coerced_com_furniture_takeShower_Refuse_doer_1": "$self$ clenches their fingers with head down, voice shaking: \"...I'm sorry, I really can't right now...\"",
+                "pd_coerced_com_furniture_takeShower_Refuse_doer_2": "$self$ steps back with a tense face, avoiding $target$'s gaze: \"...Please don't push me...\""
             }
         }
     }

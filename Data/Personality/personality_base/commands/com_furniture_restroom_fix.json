@@ -28,7 +28,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_furniture_restroom_fix",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -42,6 +42,21 @@
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
                                         "pb_com_furniture_restroom_fix_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_furniture_restroom_fix_receiver_1",
+                                        "pb_coerced_com_furniture_restroom_fix_receiver_2"
                                     ]
                                 }
                             ],
@@ -79,6 +94,21 @@
                                     "_comment": "自己（单人） → 玩家 ｜ 接受",
                                     "responses": [
                                         "pb_com_furniture_restroom_fix_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_furniture_restroom_fix_doer_1",
+                                        "pb_coerced_com_furniture_restroom_fix_doer_2"
                                     ]
                                 }
                             ]
@@ -173,7 +203,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_furniture_restroom_fix_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -206,6 +236,25 @@
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "responses": [
                                 "pb_com_furniture_restroom_fix_Refuse_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_furniture_restroom_fix_Refuse_receiver_1",
+                                        "pb_coerced_com_furniture_restroom_fix_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -217,6 +266,25 @@
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
                                 "pb_com_furniture_restroom_fix_Refuse_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_furniture_restroom_fix_Refuse_doer_1",
+                                        "pb_coerced_com_furniture_restroom_fix_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -266,7 +334,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_furniture_restroom_fix_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -280,6 +348,21 @@
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
                                         "pb_com_furniture_restroom_fix_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_furniture_restroom_fix_Begin_receiver_1",
+                                        "pb_coerced_com_furniture_restroom_fix_Begin_receiver_2"
                                     ]
                                 }
                             ],
@@ -308,6 +391,23 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "pb_com_furniture_restroom_fix_Begin_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_furniture_restroom_fix_Begin_doer_1",
+                                        "pb_coerced_com_furniture_restroom_fix_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -432,9 +532,34 @@
                 "pb_com_furniture_restroom_fix_Join_Refused_1": "(unimplemented)",
                 "pb_com_furniture_restroom_fix_Join_Refused_2": "(unimplemented)",
                 "pb_com_furniture_restroom_fix_Tryjoin_1": "(unimplemented)",
-                "pb_com_furniture_restroom_fix_Tryjoin_2": "(unimplemented)"
+                "pb_com_furniture_restroom_fix_Tryjoin_2": "(unimplemented)",
+                "pb_coerced_com_furniture_restroom_fix_receiver_1": "$self$低着头迅速退开半步，声音细弱：“……这、这样可以了吗……”",
+                "pb_coerced_com_furniture_restroom_fix_receiver_2": "$self$脸色发白地避开$target$的视线，安静地缩在一旁不敢作声。",
+                "pb_coerced_com_furniture_restroom_fix_doer_1": "$self$小心翼翼地停下手，低着头不敢抬头：“……已、已经弄好了……”",
+                "pb_coerced_com_furniture_restroom_fix_doer_2": "$self$僵硬地收回手，避开$target$的目光退开了半步。",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_receiver_1": "$self$往后退了半步，声音发颤：“……求你了，让我自己来吧……”",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_receiver_2": "$self$脸色发白地摇了摇头，低声恳求：“……别勉强我了……”",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_doer_1": "$self$攥紧手指低着头，颤声道：“……对不起，我现在真的做不到……”",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_doer_2": "$self$脸色发紧地退开一步，不敢看$target$：“……求你别逼我……”",
+                "pb_coerced_com_furniture_restroom_fix_Begin_receiver_1": "$self$脸色发白地低下头，不敢违逆$target$：“……好、好的，我配合就是了……请别生气……”",
+                "pb_coerced_com_furniture_restroom_fix_Begin_receiver_2": "$self$紧绷着肩膀缩了缩身子，僵硬地听凭$target$安排。",
+                "pb_coerced_com_furniture_restroom_fix_Begin_doer_1": "$self$手指微微发颤，低着头小声应道：“……我、我这就替你弄好，请别发火……”",
+                "pb_coerced_com_furniture_restroom_fix_Begin_doer_2": "$self$不敢抬头与$target$对视，僵硬地按要求动起手来。"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_coerced_com_furniture_restroom_fix_receiver_1": "$self$ quickly steps back half a pace with eyes down, voice small: \"...I-is this alright...?\"",
+                "pb_coerced_com_furniture_restroom_fix_receiver_2": "$self$ avoids $target$'s gaze pale-faced, staying quiet off to the side.",
+                "pb_coerced_com_furniture_restroom_fix_doer_1": "$self$ carefully stops and keeps their head bowed: \"...I-it's all done...\"",
+                "pb_coerced_com_furniture_restroom_fix_doer_2": "$self$ stiffly withdraws their hands and steps back half a pace, avoiding $target$'s eyes.",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_receiver_1": "$self$ steps back half a pace, voice trembling: \"...Please, let me do it myself...\"",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_receiver_2": "$self$ shakes their head pale-faced, pleading softly: \"...Please don't force me...\"",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_doer_1": "$self$ clenches their fingers with head down, voice shaking: \"...I'm sorry, I really can't right now...\"",
+                "pb_coerced_com_furniture_restroom_fix_Refuse_doer_2": "$self$ steps back with a tense face, avoiding $target$'s gaze: \"...Please don't push me...\"",
+                "pb_coerced_com_furniture_restroom_fix_Begin_receiver_1": "$self$ lowers their pale face, not daring to refuse $target$: \"...A-alright, I'll cooperate... please don't get angry...\"",
+                "pb_coerced_com_furniture_restroom_fix_Begin_receiver_2": "$self$ hunches their tense shoulders, stiffly letting $target$ take the lead.",
+                "pb_coerced_com_furniture_restroom_fix_Begin_doer_1": "$self$'s fingers tremble slightly as they answer softly: \"...I-I'll take care of it right away, please don't be mad...\"",
+                "pb_coerced_com_furniture_restroom_fix_Begin_doer_2": "$self$ dares not meet $target$'s eyes, moving stiffly to obey."
+            }
         }
     }
 }

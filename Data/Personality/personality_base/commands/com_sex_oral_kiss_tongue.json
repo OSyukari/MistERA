@@ -174,6 +174,21 @@
                                         "pb_com_sex_oral_kiss_tongue_21",
                                         "pb_com_sex_oral_kiss_tongue_22"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_oral_kiss_tongue_receiver_1",
+                                        "pb_coerced_com_sex_oral_kiss_tongue_receiver_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -198,7 +213,7 @@
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -289,6 +304,21 @@
                                         "pb_com_sex_oral_kiss_tongue_Begin_7",
                                         "pb_com_sex_oral_kiss_tongue_Begin_8"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_oral_kiss_tongue_Begin_receiver_1",
+                                        "pb_coerced_com_sex_oral_kiss_tongue_Begin_receiver_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -309,7 +339,7 @@
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -369,6 +399,23 @@
                                 "pb_com_sex_oral_kiss_tongue_Climax_1",
                                 "pb_com_sex_oral_kiss_tongue_Climax_5",
                                 "pb_com_sex_oral_kiss_tongue_Climax_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_oral_kiss_tongue_Climax_receiver_1",
+                                        "pb_coerced_com_sex_oral_kiss_tongue_Climax_receiver_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -383,7 +430,7 @@
                             ]
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             },
             {
@@ -417,6 +464,23 @@
                                         "pb_com_sex_oral_kiss_tongue_Refuse_6",
                                         "pb_com_sex_oral_kiss_tongue_Refuse_7"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_oral_kiss_tongue_Refuse_receiver_1",
+                                        "pb_coerced_com_sex_oral_kiss_tongue_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ]
                         },
@@ -432,7 +496,7 @@
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             }
         ]
@@ -511,9 +575,26 @@
                 "pb_com_sex_oral_kiss_tongue_Ongoing_8": "唇舌被搅得发出响亮的水声，$self$羞耻地偏过视线，不敢看旁边的你。",
                 "pb_com_sex_oral_kiss_tongue_Ongoing_9": "“唔……”$self$含糊呜咽了一声，朝你的方向伸了伸手，又无力地垂下去。",
                 "pb_com_sex_oral_kiss_tongue_Begin_17": "“唔嗯……”$self$呼吸一下子滚烫起来，舌尖试探着轻轻碰了回去。",
-                "pb_com_sex_oral_kiss_tongue_Begin_18": "$self$闭上眼仰起头，鼻息急促地喷在你脸上，喉间发出细微的吞咽声。"
+                "pb_com_sex_oral_kiss_tongue_Begin_18": "$self$闭上眼仰起头，鼻息急促地喷在你脸上，喉间发出细微的吞咽声。",
+                "pb_coerced_com_sex_oral_kiss_tongue_receiver_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：“……唔……别、别再这么用力了……”",
+                "pb_coerced_com_sex_oral_kiss_tongue_receiver_2": "$self$死死攥紧手指偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pb_coerced_com_sex_oral_kiss_tongue_Begin_receiver_1": "$self$攥紧身下的床单，浑身发颤却不敢推开$target$：“……快、快点结束吧……”",
+                "pb_coerced_com_sex_oral_kiss_tongue_Begin_receiver_2": "$self$脸色煞白地闭上眼，僵硬地承受着$target$压过来的动作，不敢反抗。",
+                "pb_coerced_com_sex_oral_kiss_tongue_Climax_receiver_1": "$self$浑身不受控制地抽搐，泪水滑落脸颊，声音破碎：“……不要……停下来……唔……”",
+                "pb_coerced_com_sex_oral_kiss_tongue_Climax_receiver_2": "$self$死死攥紧手指，在被迫到来的高潮里满脸屈辱与无助地颤抖着。",
+                "pb_coerced_com_sex_oral_kiss_tongue_Refuse_receiver_1": "$self$脸色煞白地往后缩，声音发颤：“……我已经照做那么多了……这个真的不行……”",
+                "pb_coerced_com_sex_oral_kiss_tongue_Refuse_receiver_2": "$self$死死攥紧手指摇着头，眼里满是恐惧：“……求你了……饶了我这一回吧……”"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_coerced_com_sex_oral_kiss_tongue_receiver_1": "$self$ bites their lip against the trembling, eyes welling up: \"...Ngh... d-don't be so rough...\"",
+                "pb_coerced_com_sex_oral_kiss_tongue_receiver_2": "$self$ clenches their fingers and turns their face away, choking back a whimper.",
+                "pb_coerced_com_sex_oral_kiss_tongue_Begin_receiver_1": "$self$ grips the sheet beneath them, trembling yet afraid to push $target$ away: \"...P-please finish quickly...\"",
+                "pb_coerced_com_sex_oral_kiss_tongue_Begin_receiver_2": "$self$ squeezes their eyes shut pale-faced, enduring $target$'s advance rigidly without resisting.",
+                "pb_coerced_com_sex_oral_kiss_tongue_Climax_receiver_1": "$self$ shudders uncontrollably as tears slip down their cheeks, voice breaking: \"...No... stop... ngh...\"",
+                "pb_coerced_com_sex_oral_kiss_tongue_Climax_receiver_2": "$self$ clenches their fingers tight, trembling in humiliation and helplessness through the forced climax.",
+                "pb_coerced_com_sex_oral_kiss_tongue_Refuse_receiver_1": "$self$ shrinks back pale-faced, voice shaking: \"...I've already gone along with so much... please, not this...\"",
+                "pb_coerced_com_sex_oral_kiss_tongue_Refuse_receiver_2": "$self$ clenches their fingers and shakes their head in fear: \"...Please... spare me this time...\""
+            }
         }
     }
 }

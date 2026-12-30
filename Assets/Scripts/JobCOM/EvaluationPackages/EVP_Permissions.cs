@@ -340,6 +340,7 @@ public partial class EvaluationPackage
         bool accepted = response >= Memory_Response.Accept || forceAccept >= Memory_Response.Accept;
         if (accepted)
         {
+            bool grantedAny = false;
             List<(int granter, int holder)> loggedWarmPairs = null;
             for (int i = 0; i < pendingWarmGrants.Count; i++)
             {
@@ -347,6 +348,8 @@ public partial class EvaluationPackage
                 var grantType = PermissionService.ResolveGrantType(missing.Query, PermissionGrantSource.Request);
                 if (!PermissionService.TryGrant(missing.Granter, missing.Holder, missing.Definition.ID, PermissionGrantSource.Request,
                     out var changed) || !changed) continue;
+                grantedAny = true;
+                missingPermissions.RemoveAll(x => x.Definition == missing.Definition && x.Granter == missing.Granter && x.Holder == missing.Holder);
                 var pair = (missing.Granter.RefID, missing.Holder.RefID);
                 loggedWarmPairs ??= new List<(int, int)>(2);
                 if (!loggedWarmPairs.Contains(pair))
@@ -364,6 +367,11 @@ public partial class EvaluationPackage
                 var missing = pendingCoercedGrants[i];
                 if (!PermissionService.TryGrantCoerced(missing.Granter, missing.Holder, missing.Definition.ID, out var coercedChanged)
                     || !coercedChanged) continue;
+                grantedAny = true;
+                missingPermissions.RemoveAll(x => x.Definition == missing.Definition && x.Granter == missing.Granter && x.Holder == missing.Holder);
+                if (missing.Granter == Doer) doerHasCoercedPermission = true;
+                if (missing.Granter == Receiver) receiverHasCoercedPermission = true;
+                hasCoercedPermission = true;
                 var pair = (missing.Granter.RefID, missing.Holder.RefID);
                 loggedCoercedPairs ??= new List<(int, int)>(2);
                 if (loggedCoercedPairs.Contains(pair)) continue;
@@ -383,6 +391,15 @@ public partial class EvaluationPackage
                     mem.AddMoodletScore(-1f, -1f, 0f);
                     missing.Granter.Memory.AddEntry(mem, new List<string> { "forbidMerge", "coerced" });
                 }
+            }
+            if (grantedAny)
+            {
+                if (!doerHasPermission && !missingPermissions.Exists(x => x.Definition != null && x.Definition.legacyConsent && x.Granter == Doer))
+                    doerHasPermission = true;
+                if (!receiverHasPermission && !missingPermissions.Exists(x => x.Definition != null && x.Definition.legacyConsent && x.Granter == Receiver))
+                    receiverHasPermission = true;
+                hasPermission = doerHasPermission && receiverHasPermission;
+                hasCoercedPermission = hasCoercedPermission || doerHasCoercedPermission || receiverHasCoercedPermission;
             }
         }
         pendingWarmGrants.Clear();

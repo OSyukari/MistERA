@@ -8,7 +8,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -89,7 +89,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -233,7 +233,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireSelfOnly": true,
@@ -270,7 +270,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandClimax",
+                    "template": "commandClimax_coerced",
                     "variants": [
                         {
                             "requirement": {

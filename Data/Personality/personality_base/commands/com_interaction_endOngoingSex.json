@@ -6,7 +6,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_interaction_endOngoingSex_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -139,6 +139,21 @@
                                         "pb_com_interaction_endOngoingSex_Begin_restrained_1",
                                         "pb_com_interaction_endOngoingSex_Begin_restrained_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_endOngoingSex_Begin_receiver_1",
+                                        "pb_coerced_com_interaction_endOngoingSex_Begin_receiver_2"
+                                    ]
                                 }
                             ]
                         },
@@ -151,6 +166,23 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "pb_com_interaction_endOngoingSex_Begin_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_endOngoingSex_Begin_doer_1",
+                                        "pb_coerced_com_interaction_endOngoingSex_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -206,9 +238,18 @@
                 "pb_com_interaction_endOngoingSex_Begin_fainted_recv_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
                 "pb_com_interaction_endOngoingSex_Begin_fainted_recv_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
                 "pb_com_interaction_endOngoingSex_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
-                "pb_com_interaction_endOngoingSex_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。"
+                "pb_com_interaction_endOngoingSex_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_receiver_1": "见$target$停下动作，$self$紧绷的身体微不可察地松了一丝，却仍不敢抬头：“……终、终于结束了吗……”",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_receiver_2": "$self$低着头小口喘息，借着$target$抽身的空隙悄悄往后缩了半寸。",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_doer_1": "$self$如蒙大赦般停下手上的动作，低着头往后退开半步，声音发虚：“……可、可以停下来了吗……”",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_doer_2": "$self$浑身发软地收回手，脸色发白地避开$target$的视线。"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_coerced_com_interaction_endOngoingSex_Begin_receiver_1": "As $target$ stops, a sliver of tension leaves $self$'s rigid frame, though they still dare not look up: \"...I-is it finally over...?\"",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_receiver_2": "$self$ draws shallow breaths with eyes downcast, edging back a fraction as $target$ pulls away.",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_doer_1": "$self$ halts as if granted a reprieve, backing off half a step with eyes downcast: \"...C-can I stop now...?\"",
+                "pb_coerced_com_interaction_endOngoingSex_Begin_doer_2": "$self$ pulls back with weakened limbs, pale and avoiding $target$'s gaze."
+            }
         }
     }
 }

@@ -5,7 +5,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_partyDisband",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -91,6 +91,57 @@
                                         "com_interaction_partyDisband_Result_Woken_2",
                                         "com_interaction_partyDisband_Result_Woken_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_interaction_partyDisband_receiver_1",
+                                        "pd_coerced_com_interaction_partyDisband_receiver_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_bully:B",
+                                            "relationship_prisoner:B",
+                                            "relationship_slave:B"
+                                        ],
+                                        "requireSelfAction": false,
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（受害方） → 对方 ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyDisband_Result_Receiver_Fear_1",
+                                        "com_interaction_partyDisband_Result_Receiver_Fear_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "requireSelfAction": false,
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（恐惧） → 对方 ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyDisband_Result_Receiver_Fear_1",
+                                        "com_interaction_partyDisband_Result_Receiver_Fear_2"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
@@ -124,7 +175,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_partyDisband_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -197,7 +248,59 @@
                         },
                         {
                             "requireSelfReceiver": true,
-                            "variants": [],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_interaction_partyDisband_Begin_receiver_1",
+                                        "pd_coerced_com_interaction_partyDisband_Begin_receiver_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_bully:B",
+                                            "relationship_prisoner:B",
+                                            "relationship_slave:B"
+                                        ],
+                                        "requireSelfAction": false,
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（受害方） → 对方 ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyDisband_Begin_Receiver_Fear_1",
+                                        "com_interaction_partyDisband_Begin_Receiver_Fear_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "requireSelfAction": false,
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（恐惧） → 对方 ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyDisband_Begin_Receiver_Fear_1",
+                                        "com_interaction_partyDisband_Begin_Receiver_Fear_2"
+                                    ]
+                                }
+                            ],
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                             "responses": [
                                 "com_interaction_partyDisband_Begin_Receiver_1",
@@ -229,7 +332,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_partyDisband_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -263,6 +366,23 @@
                                         "com_interaction_partyDisband_Refuse_Woken_2",
                                         "com_interaction_partyDisband_Refuse_Woken_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_interaction_partyDisband_Refuse_receiver_1",
+                                        "pd_coerced_com_interaction_partyDisband_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ],
                             "responses": [
@@ -581,7 +701,29 @@
                 "com_interaction_partyDisband_Join_Refused_Fallback_2": "$self$摆了摆手，退回原处：“那我先走一步。”",
                 "com_interaction_partyDisband_Join_Refused_Fallback_3": "“没事，正好我也还有别的事。”",
                 "com_interaction_partyDisband_Tryjoin_Fallback_2": "$self$走过来顺口问了一句：“刚好路过，还一起走不？”",
-                "com_interaction_partyDisband_Tryjoin_Fallback_3": "“正要分开啊，我也来凑一句。”"
+                "com_interaction_partyDisband_Tryjoin_Fallback_3": "“正要分开啊，我也来凑一句。”",
+                "com_interaction_partyDisband_Begin_Receiver_Fear_1": "$self$听到可以离开，紧绷的肩头微不可察地一松，低着头小声应道：“……是，那我先走了。”",
+                "com_interaction_partyDisband_Begin_Receiver_Fear_2": "$self$不敢多看$target$一眼，急忙低下头应了一声：“……好、好的，我这就离开。”",
+                "com_interaction_partyDisband_Result_Receiver_Fear_1": "$self$避开$target$的视线，几乎是迫不及待地快步转身走远了。",
+                "com_interaction_partyDisband_Result_Receiver_Fear_2": "$self$僵硬地点了下头，低着眉眼迅速拉开了与$target$的距离。",
+                "pd_coerced_com_interaction_partyDisband_receiver_1": "$self$避开$target$的视线，几乎是迫不及待地快步转身走远了。",
+                "pd_coerced_com_interaction_partyDisband_receiver_2": "$self$僵硬地点了下头，低着眉眼迅速拉开了与$target$的距离。",
+                "pd_coerced_com_interaction_partyDisband_Begin_receiver_1": "$self$听到可以离开，紧绷的肩头微不可察地一松，低着头小声应道：“……是，那我先走了。”",
+                "pd_coerced_com_interaction_partyDisband_Begin_receiver_2": "$self$不敢多看$target$一眼，急忙低下头应了一声：“……好、好的，我这就离开。”",
+                "pd_coerced_com_interaction_partyDisband_Refuse_receiver_1": "$self$紧张地僵在原地，低声嗫嚅：“……我、我还不敢随便走开……”",
+                "pd_coerced_com_interaction_partyDisband_Refuse_receiver_2": "$self$攥紧手指不敢抬头，声音发颤：“……你真的准我走了吗……”"
+            },
+            "en-us": {
+                "com_interaction_partyDisband_Begin_Receiver_Fear_1": "Hearing they are dismissed, $self$'s tense shoulders ease a fraction as they answer softly with eyes downcast: \"...Yes, I'll go now.\"",
+                "com_interaction_partyDisband_Begin_Receiver_Fear_2": "Not daring to meet $target$'s gaze, $self$ quickly lowers their head: \"...A-alright, I'll leave right away.\"",
+                "com_interaction_partyDisband_Result_Receiver_Fear_1": "Avoiding $target$'s eyes, $self$ turns and hurries away without looking back.",
+                "com_interaction_partyDisband_Result_Receiver_Fear_2": "$self$ gives a stiff nod and quickly puts distance between themselves and $target$, gaze fixed on the floor.",
+                "pd_coerced_com_interaction_partyDisband_receiver_1": "Avoiding $target$'s eyes, $self$ turns and hurries away without looking back.",
+                "pd_coerced_com_interaction_partyDisband_receiver_2": "$self$ gives a stiff nod and quickly puts distance between themselves and $target$, gaze fixed on the floor.",
+                "pd_coerced_com_interaction_partyDisband_Begin_receiver_1": "Hearing they are dismissed, $self$'s tense shoulders ease a fraction as they answer softly: \"...Yes, I'll go now.\"",
+                "pd_coerced_com_interaction_partyDisband_Begin_receiver_2": "Not daring to meet $target$'s gaze, $self$ quickly lowers their head: \"...A-alright, I'll leave right away.\"",
+                "pd_coerced_com_interaction_partyDisband_Refuse_receiver_1": "$self$ freezes nervously in place, murmuring: \"...I-I don't dare leave yet...\"",
+                "pd_coerced_com_interaction_partyDisband_Refuse_receiver_2": "$self$ clenches their fingers without looking up, voice shaking: \"...Are you really letting me go...?\""
             }
         }
     }

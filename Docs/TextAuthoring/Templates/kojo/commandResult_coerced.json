@@ -1,0 +1,93 @@
+{
+  "_comment": "Coerced-capable command result kojo `<COM>` / `<COM>_After`: same structure as `commandResult`, plus a required coerced/forced/fear receiver branch on pair commands.",
+  "id": "commandResult_coerced",
+  "label": "指令结果口上（含胁迫）",
+  "inner": "interaction",
+  "beforeLevels": ["speakerStatus"],
+  "bindCommand": [],
+
+  "fallback": {
+    "label": "兜底（接受，任何状态）",
+    "requirement": { "requireSelfAction": false, "requireTargetAction": false }
+  },
+
+  "levels": [
+    {
+      "id": "role", "label": "说话者角色",
+      "leaves": {
+        "doer": { "label": "施方", "variant": { "requireSelfDoer": true } },
+        "receiver": { "label": "受方", "variant": { "requireSelfReceiver": true } },
+        "self": { "label": "独自（对象是自己）", "variant": { "requireSelfOnly": true } }
+      }
+    },
+    {
+      "id": "ordered", "label": "下令者",
+      "leaves": {
+        "ordered": { "label": "被第三方下令", "variant": { "requireSelfNotMaster": true } },
+        "own": { "label": "自己发起", "variant": { "requireSelfMaster": true } },
+        "hasMaster": { "label": "有下令者", "variant": { "requireMaster": true } }
+      }
+    },
+    {
+      "id": "result", "label": "判定结果",
+      "when": ["d20"],
+      "allowInside": ["speakerStatus"],
+      "leaves": {
+        "success": { "label": "判定成功", "requirement": { "requireEPSuccessGTE": "Success" } },
+        "critical": { "label": "大成功", "requirement": { "requireEPSuccessGTE": "CriticalSuccess" } },
+        "failure": { "label": "判定失败", "requirement": { "requireEPSuccessLTE": "Failure" } }
+      }
+    }
+  ],
+
+  "required": [
+    { "path": ["doer"], "when": ["pair"] },
+    { "path": ["receiver"], "when": ["pair"] },
+    { "path": ["self"], "when": ["solo"] },
+    { "path": ["doer", "success"], "when": ["pair", "d20"] },
+    { "path": ["receiver", "success"], "when": ["pair", "d20"] },
+    { "path": ["self", "success"], "when": ["solo", "d20"] },
+    { "path": ["doer"], "when": ["pair", "receiverUnaware"], "fallback": { "requireTargetAction": false }, "label": "施方兜底（受方无法行动时也成立）" },
+    {
+      "path": ["receiver"],
+      "when": ["pair", "receiverCanBeNPC"],
+      "requireAny": [
+        { "requirePermission": "Coerced" }
+      ],
+      "label": "受方 › 被胁迫"
+    },
+    {
+      "path": ["doer"],
+      "when": ["pair", "doerCanBeNPC"],
+      "requireAny": [
+        { "requirePermission": "Coerced" }
+      ],
+      "label": "施方 › 被胁迫"
+    },
+    {
+      "path": [],
+      "when": ["mutual"],
+      "requireAny": [
+        { "requirePermission": "Coerced" }
+      ],
+      "label": "互惠 › 被胁迫"
+    }
+  ],
+
+  "misplaced": [
+    { "requirement": { "requireEPFailure": true }, "label": "拒绝分支", "moveTo": "_Refuse" }
+  ],
+
+  "extras": {
+    "firstexpV": { "label": "本次失去阴道初次", "requirement": { "selfTags": ["firstexp_V"] } },
+    "firstexpA": { "label": "本次失去肛门初次", "requirement": { "selfTags": ["firstexp_A"] } },
+    "firstexpM": { "label": "本次失去口初次", "requirement": { "selfTags": ["firstexp_M"] } },
+    "firstexpW": { "label": "本次子宫初次", "requirement": { "selfTags": ["firstexp_W"] } },
+    "firstexpC": { "label": "本次阴茎初次", "requirement": { "selfTags": ["firstexp_C"] } },
+    "firstexpPartnerV": { "label": "对方本次失去阴道初次", "requirement": { "selfTags": ["firstexp_partner_V"] } },
+    "firstexpPartnerA": { "label": "对方本次失去肛门初次", "requirement": { "selfTags": ["firstexp_partner_A"] } },
+    "firstexpPartnerM": { "label": "对方本次失去口初次", "requirement": { "selfTags": ["firstexp_partner_M"] } },
+    "firstexpPartnerW": { "label": "对方本次子宫初次", "requirement": { "selfTags": ["firstexp_partner_W"] } },
+    "firstexpPartnerC": { "label": "对方本次阴茎初次", "requirement": { "selfTags": ["firstexp_partner_C"] } }
+  }
+}

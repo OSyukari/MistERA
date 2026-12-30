@@ -19,6 +19,23 @@
                                 "com_sex_oral_P_Force_deep_Climax_Doer_1",
                                 "com_sex_oral_P_Force_deep_Climax_Doer_2",
                                 "com_sex_oral_P_Force_deep_Climax_Doer_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_P_Force_deep_Climax_doer_1",
+                                        "pd_coerced_com_sex_oral_P_Force_deep_Climax_doer_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -91,7 +108,7 @@
                             ]
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             },
             {
@@ -493,6 +510,21 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_P_Force_deep_Begin_doer_1",
+                                        "pd_coerced_com_sex_oral_P_Force_deep_Begin_doer_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "firstexp_partner_M"
                                         ]
@@ -529,7 +561,7 @@
                             ]
                         }
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "templateExtras": [
                         "firstexpM",
                         "firstexpPartnerM"
@@ -1253,6 +1285,21 @@
                                 },
                                 {
                                     "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_P_Force_deep_doer_1",
+                                        "pd_coerced_com_sex_oral_P_Force_deep_doer_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "selfTags": [
                                             "firstexp_partner_M"
                                         ]
@@ -1290,7 +1337,7 @@
                             }
                         }
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "templateExtras": [
                         "firstexpM",
                         "firstexpPartnerM"
@@ -1408,10 +1455,29 @@
                                 "com_sex_oral_P_Force_deep_Refuse_2",
                                 "com_sex_oral_P_Force_deep_Refuse_5",
                                 "com_sex_oral_P_Force_deep_Refuse_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_oral_P_Force_deep_Refuse_doer_1",
+                                        "pd_coerced_com_sex_oral_P_Force_deep_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -1473,7 +1539,7 @@
                 "com_sex_oral_P_Force_deep_Climax_Doer_3": "$self$埋在$target$紧窄的喉道里一阵剧烈搏动，舒爽地长出一口气：\"唔……嗓子眼吸得真紧，全都喂给你了。\"",
                 "com_sex_oral_P_Force_deep_Climax_Perm_1": "$self$眼泪被直接顶了出来，咽喉却主动放松迎合着深喉抽插，在剧烈的颤抖中迎来了高潮：\"唔……嗯！好深……去了……！\"",
                 "com_sex_oral_P_Force_deep_Climax_Perm_2": "$self$的眼泪和津液混着往下淌，喉道被顶得发酸，身子却在窒息般的快感中抽搐着登上了顶峰：\"呜……连喉咙底都被填满了……去了……！\"",
-                "com_sex_oral_P_Force_deep_Climax_Perm_3": "$self$喉咙深处发出咕啾的水声，双手抓紧$target$的衣角，整个人瘫软着颤抖：\"嗯啊……！脑子……一片空白了……！\"",
+                "com_sex_oral_P_Force_deep_Climax_Perm_3": "$self$喉咙深处发出咕啾的水声，双手抓紧$target$的手臂，整个人瘫软着颤抖：\"嗯啊……！脑子……一片空白了……！\"",
                 "com_sex_oral_P_Force_deep_Climax_Recv_1": "$self$拼命想挣脱，却被按住头深顶到喉底，身子违背心意剧烈哆嗦着迎来了高潮：\"呜……不……为什么偏偏在这时候……！\"",
                 "com_sex_oral_P_Force_deep_Climax_Recv_2": "$self$满脸屈辱的泪水，腰腿却不听使唤地一阵阵抽紧，在窒息般的深喉顶弄中到了顶峰：\"呜……好丢人……别看我……！\"",
                 "com_sex_oral_P_Force_deep_Climax_Recv_3": "$self$喉咙里漏出破碎的呜咽，在$target$的按压下不受控地哆嗦着迎来了高潮：\"啊……不行了……快停下……！\"",
@@ -1508,7 +1574,7 @@
                 "com_sex_oral_P_Force_deep_Begin_FE_Player_2": "\"轻点……我是第一次……会吐出来的……\" $self$红着眼眶，喉咙颤抖着包裹住顶进来的前端。",
                 "com_sex_oral_P_Force_deep_Begin_FE_Player_3": "$self$被直接顶进喉咙，眼角瞬间泛起泪花，扶着$target$的膝盖小声呜咽：\"唔……太深了，我还没用嘴做过……\"",
                 "com_sex_oral_P_Force_deep_Begin_FE_Perm_1": "\"呜……我是第一次……别一下顶到底……\" $self$含混地哀求着，眼泪顺着脸颊往下淌。",
-                "com_sex_oral_P_Force_deep_Begin_FE_Perm_2": "\"第一次做这种事……喉咙要坏掉了……\" $self$干呕着，手指紧紧攥住自己的衣角。",
+                "com_sex_oral_P_Force_deep_Begin_FE_Perm_2": "\"第一次做这种事……喉咙要坏掉了……\" $self$干呕着，手指紧紧攥成拳头。",
                 "com_sex_oral_P_Force_deep_Begin_FE_Perm_3": "$self$被迫仰起脖子把整根吞进咽喉，呛出的泪水糊湿了眼睫：\"唔……太深了，喘不上气……\"",
                 "com_sex_oral_P_Force_deep_Begin_FE_Like_1": "\"第一次……就要被你捅到喉咙里吗……\" $self$含着哭腔被按下去，肩膀直发抖。",
                 "com_sex_oral_P_Force_deep_Begin_FE_Like_2": "\"呜……我是第一次……别顶那么深……\" 径直抵到喉底的异物感让$self$剧烈干呕，眼泪糊了满脸。",
@@ -1524,7 +1590,7 @@
                 "com_sex_oral_P_Force_deep_Begin_Like_3": "头顶传来的压力让$self$无处可退，她眼角沁出泪花，含混地从鼻间哼道：\"……我含住就是了，别按那么狠。\"",
                 "com_sex_oral_P_Force_deep_Begin_Hostile_1": "$self$发着抖被按住后脑，喉咙被直接捅开，眼泪在眼眶里打转却不敢合拢牙齿：\"呜呜……不要这么深……求你……\"",
                 "com_sex_oral_P_Force_deep_Begin_Hostile_2": "$self$闭紧双眼，被顶到喉底的窒息感逼出两行泪水，屈辱地任由摆布：\"咳、唔……我听话……\"",
-                "com_sex_oral_P_Force_deep_Begin_Hostile_3": "$self$发出恐惧的哽咽，双手攥紧衣角，在力气差距下放弃了挣扎，被迫吞到最深处：\"别弄疼我……我做……\"",
+                "com_sex_oral_P_Force_deep_Begin_Hostile_3": "$self$发出恐惧的哽咽，双手攥紧手指，在力气差距下放弃了挣扎，被迫吞到最深处：\"别弄疼我……我做……\"",
                 "com_sex_oral_P_Force_deep_Begin_AwakeCase_1": "咽喉在一瞬间被径直顶开，$self$眼角沁出泪花，鼻尖贴上$target$的腹股沟发出一声闷哼：\"唔……一下就到最里面了……\"",
                 "com_sex_oral_P_Force_deep_Begin_AwakeCase_2": "$self$扶住$target$的双腿稳住身子，仰起脖子努力放松喉道，把整根吞了进去：\"嗯……慢一点，我用鼻子换气……\"",
                 "com_sex_oral_P_Force_deep_Begin_AwakeCase_3": "喉底被严严实实地堵满，$self$喉头上下滑动着包裹住侵入的前端，从鼻腔里逸出湿热的喘息。",
@@ -1578,7 +1644,7 @@
                 "com_sex_oral_P_Force_deep_Fail_3": "$self$因为持续的干呕而肩膀剧烈抽动，空洞地盯着地面：\"……快从我喉咙里拿出去。\"",
                 "com_sex_oral_P_Force_deep_FailCase_1": "咽喉被反复顶撞得一阵阵发紧，$self$推着$target$的大腿干呕出声，眼泪顺着脸颊滑落：\"咳、呜……太深了，喘不上气……\"",
                 "com_sex_oral_P_Force_deep_FailCase_2": "$self$趁着抽退的间隙偏过头急促喘息，捂着发酸的脖子皱起眉：\"唔……别按那么重，嗓子疼得受不了了。\"",
-                "com_sex_oral_P_Force_deep_FailCase_3": "来不及吞咽的津液顺着下巴淌湿了衣领，$self$被呛得满脸通红，委屈地往后缩了缩：\"够了……再这样顶真的会吐出来……\"",
+                "com_sex_oral_P_Force_deep_FailCase_3": "来不及吞咽的津液顺着下巴滑落胸前，$self$被呛得满脸通红，委屈地往后缩了缩：\"够了……再这样顶真的会吐出来……\"",
                 "com_sex_oral_P_Force_deep_FE_Timestop_1": "初次被贯通的喉咙深处还含着异物，定格的$self$没有任何反应。",
                 "com_sex_oral_P_Force_deep_FE_Timestop_2": "唾液顺着初次被撑到极限的唇角悬在半空，$self$静止的眼眸里映不出半分波澜。",
                 "com_sex_oral_P_Force_deep_FE_Timestop_3": "$self$在停滞的时间里维持着被深喉顶开的口型，对这场初体验毫无知觉。",
@@ -1635,7 +1701,7 @@
                 "com_sex_oral_P_Force_deep_Climax_3": "压抑的呜咽从堵满的喉道里挤出，$self$呼吸骤乱，在$target$的动作中一阵阵抽紧迎来了高潮：\"嗯……！受不了了……！\"",
                 "com_sex_oral_P_Force_deep_Ongoing_2": "喉咙被整根顶住的$self$抬眼对上旁观的$target$，嘴里说不出话，只能难堪地把脸侧开些许。",
                 "com_sex_oral_P_Force_deep_Ongoing_3": "$self$下巴挂着来不及吞咽的涎水，听到一旁$target$的动静后耳根一热，喉间溢出一声含混的呜咽。",
-                "com_sex_oral_P_Force_deep_Ongoing_4": "在$target$的注视下被动吞吐着，$self$指尖抓紧了身侧的衣角，呼吸又乱了几分。",
+                "com_sex_oral_P_Force_deep_Ongoing_4": "在$target$的注视下被动吞吐着，$self$指尖紧紧攥成拳，呼吸又乱了几分。",
                 "com_sex_oral_P_Force_deep_Ongoing_5": "嘴里传来的黏腻水声不断，$self$没有理会站在一旁的$target$，自顾自地继续挺腰往喉咙深处送。",
                 "com_sex_oral_P_Force_deep_Ongoing_6": "$self$注意到$target$的视线，手上的动作反而稳稳压下几分：\"想看就站近点看吧。\"",
                 "com_sex_oral_P_Force_deep_Refuse_3": "$self$站着没动，直接回绝了$target$：\"别拿我当工具使唤，换个人吧。\"",
@@ -1668,7 +1734,15 @@
                 "com_sex_oral_P_Force_deep_Coerced_21_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
                 "com_sex_oral_P_Force_deep_Coerced_22_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
                 "com_sex_oral_P_Force_deep_Refuse_Coerced_23_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
-                "com_sex_oral_P_Force_deep_Refuse_Coerced_24_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
+                "com_sex_oral_P_Force_deep_Refuse_Coerced_24_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pd_coerced_com_sex_oral_P_Force_deep_Climax_doer_1": "$self$呼吸骤然失控，脸色涨红又发白，强咬着嘴唇不让羞耻的呜咽泄出来。",
+                "pd_coerced_com_sex_oral_P_Force_deep_Climax_doer_2": "$self$浑身微微痉挛着停顿了一瞬，眼里满是慌乱与屈辱，却仍不敢抬头看$target$。",
+                "pd_coerced_com_sex_oral_P_Force_deep_Begin_doer_1": "$self$脸色发白地低下头，不敢违抗，只能颤抖着按要求开始动作：“……别生气，我照做就是了……”",
+                "pd_coerced_com_sex_oral_P_Force_deep_Begin_doer_2": "$self$咬紧下唇压抑着恐惧，僵硬地凑近$target$，机械地照指令服侍起来。",
+                "pd_coerced_com_sex_oral_P_Force_deep_doer_1": "$self$低着头不敢看$target$，机械地继续手上的动作：“……这、这样可以了吗……”",
+                "pd_coerced_com_sex_oral_P_Force_deep_doer_2": "$self$脸色发白地咬着下唇，强忍着屈辱与颤抖维持着节奏，生怕惹恼对方。",
+                "pd_coerced_com_sex_oral_P_Force_deep_Refuse_doer_1": "$self$浑身发抖地停下动作，脸色发白地低声求饶：“……对不起，我真的做不到了……”",
+                "pd_coerced_com_sex_oral_P_Force_deep_Refuse_doer_2": "$self$低着头不敢看$target$，声音带着哭腔：“……求你了……别再逼我了……”"
             },
             "en-us": {
                 "com_sex_oral_P_Force_deep_Climax_Coerced_1_1": "$self$ shudders violently, biting their lip to stay quiet as humiliated tears slip free: \"...Ngh... no...\"",
@@ -1694,7 +1768,15 @@
                 "com_sex_oral_P_Force_deep_Coerced_21_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
                 "com_sex_oral_P_Force_deep_Coerced_22_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
                 "com_sex_oral_P_Force_deep_Refuse_Coerced_23_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
-                "com_sex_oral_P_Force_deep_Refuse_Coerced_24_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+                "com_sex_oral_P_Force_deep_Refuse_Coerced_24_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pd_coerced_com_sex_oral_P_Force_deep_Climax_doer_1": "$self$'s breathing breaks completely, flushing then paling as they bite their lip to trap a humiliated whimper.",
+                "pd_coerced_com_sex_oral_P_Force_deep_Climax_doer_2": "$self$ freezes for a shuddering moment, eyes full of panic and shame, still afraid to look at $target$.",
+                "pd_coerced_com_sex_oral_P_Force_deep_Begin_doer_1": "$self$ lowers their pale face, daring not disobey as they begin trembling: \"...Don't be angry, I'll do it...\"",
+                "pd_coerced_com_sex_oral_P_Force_deep_Begin_doer_2": "$self$ bites their lip to hold back fear, leaning in stiffly to obey mechanically.",
+                "pd_coerced_com_sex_oral_P_Force_deep_doer_1": "$self$ keeps their eyes down away from $target$, moving mechanically: \"...I-is this alright...?\"",
+                "pd_coerced_com_sex_oral_P_Force_deep_doer_2": "$self$ bites their lip pale-faced, enduring the humiliation and shaking lest they provoke anger.",
+                "pd_coerced_com_sex_oral_P_Force_deep_Refuse_doer_1": "$self$ stops trembling, pleading pale-faced in a whisper: \"...I'm sorry, I really can't do any more...\"",
+                "pd_coerced_com_sex_oral_P_Force_deep_Refuse_doer_2": "$self$ keeps their head down away from $target$, voice cracking: \"...Please... don't push me any further...\""
             }
         }
     }

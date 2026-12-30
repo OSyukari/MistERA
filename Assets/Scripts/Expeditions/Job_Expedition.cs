@@ -613,7 +613,7 @@ public class Job_Expedition : Job
                     {
                         if (c == null) continue;
                         bool notAtCamp = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID) != this.FactionOwner_Party.MainExit;
-                        if (!notAtCamp && !ShouldRest(c)) continue;
+                        if (!notAtCamp && !ShouldRest(c) && !c.isSleeping && c.canFight) continue;
                         string reason = GetMusterBlockerReason(c, true);
                         missingRefs.Add(c.RefID);
                         if (!string.IsNullOrEmpty(reason))
@@ -644,7 +644,9 @@ public class Job_Expedition : Job
                             .Replace("$details$", detailText));
                 }
             }
-            else if (currentHour == startHour && status == ExpeditionStatus.queued && FactionOwner_Party.TryStartExpedition())
+            else if (currentHour == startHour && status == ExpeditionStatus.queued
+                && scr_System_Time.current?.TimeStopStrict != true
+                && FactionOwner_Party.TryStartExpedition())
             {
                 AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_start"), new List<string>(), new List<int>());
                 properExitRefs.Clear();
@@ -661,7 +663,7 @@ public class Job_Expedition : Job
             foreach(var c in FactionOwner.ManagedChara)
             {
                 if (scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID) != this.FactionOwner_Party.MainExit) wait = true;
-                else if (ShouldRest(c)) wait = true;
+                else if (ShouldRest(c) || c.isSleeping || !c.canFight) wait = true;
             }
             if (!wait)
             {
@@ -713,6 +715,10 @@ public class Job_Expedition : Job
             {
                 foreach (var i in this.FactionOwner.ManagedChara) i.FactionManager.RemoveFromParty(this.FactionOwner);
                 status = ExpeditionStatus.queued;
+            }
+            else if (status == ExpeditionStatus.gathering)
+            {
+                RefreshMemberSchedules();
             }
         }
         else if (this.status == ExpeditionStatus.active || this.status == ExpeditionStatus.resting)
@@ -1352,7 +1358,7 @@ public class Job_Expedition : Job
     {
         if (c == null) return "";
         var party = FactionOwner_Party;
-        if (!c.canFight && party != null && party.GetTeamComp(c.RefID) != Manageable_Party.PartyComposition.none)
+        if (!Manageable_Party.CanFightWhenAwake(c) && party != null && party.GetTeamComp(c.RefID) != Manageable_Party.PartyComposition.none)
             return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_cannotFight");
         if (c.requireBedRest)
             return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_bedRest");
@@ -1908,8 +1914,8 @@ public class Job_Expedition : Job
     public bool ShouldRest(Character_Trainable c)
     {
         if (this.status == ExpeditionStatus.returning) return false;
-        if (FactionOwner_Party.PrioritizeResting && c.Stats.HP.ValuePercentile < 1.0) return true;
-        return c.Stats.HP.Value < 1 || c.shouldRest;
+        if (FactionOwner_Party.PrioritizeResting && c.Stats?.HP != null && c.Stats.HP.ValuePercentile < 1.0) return true;
+        return (c.Stats?.HP != null && c.Stats.HP.Value < 1) || c.shouldRest;
     }
 
 

@@ -5,7 +5,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_interaction_partyInvite",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -15,7 +15,24 @@
                             ],
                             "requirement": {
                                 "allowRecording": true
-                            }
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_partyInvite_receiver_1",
+                                        "pb_coerced_com_interaction_partyInvite_receiver_2"
+                                    ]
+                                }
+                            ]
                         },
                         {
                             "requireSelfDoer": true,
@@ -34,7 +51,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_interaction_partyInvite_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -44,7 +61,24 @@
                             ],
                             "requirement": {
                                 "allowRecording": true
-                            }
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_partyInvite_Begin_receiver_1",
+                                        "pb_coerced_com_interaction_partyInvite_Begin_receiver_2"
+                                    ]
+                                }
+                            ]
                         },
                         {
                             "requireSelfDoer": true,
@@ -63,7 +97,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_interaction_partyInvite_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -85,6 +119,25 @@
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "responses": [
                                 "pb_com_interaction_partyInvite_Refuse_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_partyInvite_Refuse_receiver_1",
+                                        "pb_coerced_com_interaction_partyInvite_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -297,9 +350,22 @@
                 "pb_com_interaction_partyInvite_Join_1": "(unimplemented)",
                 "pb_com_interaction_partyInvite_Join_2": "(unimplemented)",
                 "pb_com_interaction_partyInvite_JoinFailed_1": "(unimplemented)",
-                "pb_com_interaction_partyInvite_JoinFailed_2": "(unimplemented)"
+                "pb_com_interaction_partyInvite_JoinFailed_2": "(unimplemented)",
+                "pb_coerced_com_interaction_partyInvite_receiver_1": "$self$垂着眼，僵硬地跟在$target$身后半步远的位置，大气都不敢出。",
+                "pb_coerced_com_interaction_partyInvite_receiver_2": "$self$攥紧手指，低着头僵硬地挪步跟在了$target$身后。",
+                "pb_coerced_com_interaction_partyInvite_Begin_receiver_1": "$self$肩膀微微一颤，不敢抬头看$target$：“……好、好的，我跟你走。”",
+                "pb_coerced_com_interaction_partyInvite_Begin_receiver_2": "$self$脸色发紧，小声应道：“……别生气，我现在就跟你走。”",
+                "pb_coerced_com_interaction_partyInvite_Refuse_receiver_1": "$self$往后退了半步，声音发颤：“对、对不起……我现在真的没法跟你走……”",
+                "pb_coerced_com_interaction_partyInvite_Refuse_receiver_2": "$self$攥紧手指，眼神慌乱地躲开$target$：“求你了……让我一个人待一会儿吧……”"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_coerced_com_interaction_partyInvite_receiver_1": "$self$ keeps their eyes down and follows half a step behind $target$, stiff and barely daring to breathe.",
+                "pb_coerced_com_interaction_partyInvite_receiver_2": "$self$ clenches their fingers and stiffly falls into step behind $target$ with their head down.",
+                "pb_coerced_com_interaction_partyInvite_Begin_receiver_1": "$self$'s shoulders tremble slightly as they keep their gaze low: \"...O-okay, I'll go with you.\"",
+                "pb_coerced_com_interaction_partyInvite_Begin_receiver_2": "$self$'s face tensed as they answered quietly: \"...Please don't be mad, I'm coming.\"",
+                "pb_coerced_com_interaction_partyInvite_Refuse_receiver_1": "$self$ steps back, voice shaking: \"I-I'm sorry... I really can't go with you right now...\"",
+                "pb_coerced_com_interaction_partyInvite_Refuse_receiver_2": "$self$ clenches their fingers, eyes darting away from $target$: \"Please... just let me be alone for a bit...\""
+            }
         }
     }
 }

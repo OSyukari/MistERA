@@ -77,7 +77,24 @@
                             ],
                             "requirement": {
                                 "requireTargetAction": false
-                            }
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_finger_caress_A_Climax_doer_1",
+                                        "pd_coerced_com_sex_finger_caress_A_Climax_doer_2"
+                                    ]
+                                }
+                            ]
                         },
                         {
                             "requireSelfReceiver": true,
@@ -193,7 +210,7 @@
                             ]
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             },
             {
@@ -320,6 +337,23 @@
                                 "com_sex_finger_caress_A_Begin_17",
                                 "com_sex_finger_caress_A_Begin_20",
                                 "com_sex_finger_caress_A_Begin_21"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_finger_caress_A_Begin_doer_1",
+                                        "pd_coerced_com_sex_finger_caress_A_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -499,7 +533,7 @@
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -653,6 +687,21 @@
                                         "com_sex_finger_caress_A_44",
                                         "com_sex_finger_caress_A_69",
                                         "com_sex_finger_caress_A_70"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_finger_caress_A_doer_1",
+                                        "pd_coerced_com_sex_finger_caress_A_doer_2"
                                     ]
                                 }
                             ],
@@ -1169,7 +1218,7 @@
                             }
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -1353,6 +1402,25 @@
                                 "com_sex_finger_caress_A_Refuse_2",
                                 "com_sex_finger_caress_A_Refuse_3",
                                 "com_sex_finger_caress_A_Refuse_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_finger_caress_A_Refuse_doer_1",
+                                        "pd_coerced_com_sex_finger_caress_A_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -1402,7 +1470,7 @@
                             "_comment": "2.5.8 拒绝独自A自慰的指令 无允许 口上文"
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -1690,7 +1758,15 @@
                 "com_sex_finger_caress_A_Refuse_Coerced_29_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
                 "com_sex_finger_caress_A_Refuse_Coerced_30_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
                 "com_sex_finger_caress_A_Refuse_Coerced_31_1": "$self$僵在原地摇了摇头，声音发颤：\"……在、在你面前……这个真的不行……\"",
-                "com_sex_finger_caress_A_Refuse_Coerced_32_2": "$self$低下头死死攥住衣角，勉强挤出一句拒绝：\"……请不要再逼我了……\""
+                "com_sex_finger_caress_A_Refuse_Coerced_32_2": "$self$低下头死死攥紧手指，勉强挤出一句拒绝：\"……请不要再逼我了……\"",
+                "pd_coerced_com_sex_finger_caress_A_Climax_doer_1": "$self$呼吸骤然失控，脸色涨红又发白，强咬着嘴唇不让羞耻的呜咽泄出来。",
+                "pd_coerced_com_sex_finger_caress_A_Climax_doer_2": "$self$浑身微微痉挛着停顿了一瞬，眼里满是慌乱与屈辱，却仍不敢抬头看$target$。",
+                "pd_coerced_com_sex_finger_caress_A_Begin_doer_1": "$self$脸色发白地低下头，不敢违抗，只能颤抖着按要求开始动作：“……别生气，我照做就是了……”",
+                "pd_coerced_com_sex_finger_caress_A_Begin_doer_2": "$self$咬紧下唇压抑着恐惧，僵硬地凑近$target$，机械地照指令服侍起来。",
+                "pd_coerced_com_sex_finger_caress_A_doer_1": "$self$低着头不敢看$target$，机械地继续手上的动作：“……这、这样可以了吗……”",
+                "pd_coerced_com_sex_finger_caress_A_doer_2": "$self$脸色发白地咬着下唇，强忍着屈辱与颤抖维持着节奏，生怕惹恼对方。",
+                "pd_coerced_com_sex_finger_caress_A_Refuse_doer_1": "$self$浑身发抖地停下动作，脸色发白地低声求饶：“……对不起，我真的做不到了……”",
+                "pd_coerced_com_sex_finger_caress_A_Refuse_doer_2": "$self$低着头不敢看$target$，声音带着哭腔：“……求你了……别再逼我了……”"
             },
             "en-us": {
                 "com_sex_finger_caress_A_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",
@@ -1730,7 +1806,15 @@
                 "com_sex_finger_caress_A_Refuse_Coerced_29_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
                 "com_sex_finger_caress_A_Refuse_Coerced_30_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
                 "com_sex_finger_caress_A_Refuse_Coerced_31_1": "$self$ freezes and shakes their head, voice trembling: \"...I-in front of you... I really can't...\"",
-                "com_sex_finger_caress_A_Refuse_Coerced_32_2": "$self$ grips their clothes tightly and forces out a quiet refusal: \"...Please don't make me do this...\""
+                "com_sex_finger_caress_A_Refuse_Coerced_32_2": "$self$ grips their clothes tightly and forces out a quiet refusal: \"...Please don't make me do this...\"",
+                "pd_coerced_com_sex_finger_caress_A_Climax_doer_1": "$self$'s breathing breaks completely, flushing then paling as they bite their lip to trap a humiliated whimper.",
+                "pd_coerced_com_sex_finger_caress_A_Climax_doer_2": "$self$ freezes for a shuddering moment, eyes full of panic and shame, still afraid to look at $target$.",
+                "pd_coerced_com_sex_finger_caress_A_Begin_doer_1": "$self$ lowers their pale face, daring not disobey as they begin trembling: \"...Don't be angry, I'll do it...\"",
+                "pd_coerced_com_sex_finger_caress_A_Begin_doer_2": "$self$ bites their lip to hold back fear, leaning in stiffly to obey mechanically.",
+                "pd_coerced_com_sex_finger_caress_A_doer_1": "$self$ keeps their eyes down away from $target$, moving mechanically: \"...I-is this alright...?\"",
+                "pd_coerced_com_sex_finger_caress_A_doer_2": "$self$ bites their lip pale-faced, enduring the humiliation and shaking lest they provoke anger.",
+                "pd_coerced_com_sex_finger_caress_A_Refuse_doer_1": "$self$ stops trembling, pleading pale-faced in a whisper: \"...I'm sorry, I really can't do any more...\"",
+                "pd_coerced_com_sex_finger_caress_A_Refuse_doer_2": "$self$ keeps their head down away from $target$, voice cracking: \"...Please... don't push me any further...\""
             }
         }
     }

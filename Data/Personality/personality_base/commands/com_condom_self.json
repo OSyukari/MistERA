@@ -8,7 +8,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -38,7 +38,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requireSelfOnly": true,
@@ -75,7 +75,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requirement": {

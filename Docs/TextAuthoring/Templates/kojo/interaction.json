@@ -83,7 +83,9 @@
       "examples": [
         { "label": "爱", "requirement": { "requireSelfAttitudeGTE": "Love" } },
         { "label": "喜欢", "requirement": { "requireSelfAttitudeGTE": "Like" } },
-        { "label": "中立", "requirement": { "requireSelfAttitudeGTE": "Neutral" } }
+        { "label": "中立", "requirement": { "requireSelfAttitudeGTE": "Neutral" } },
+        { "label": "恐惧", "requirement": { "requireSelfAttitudeKey": "Fear" } },
+        { "label": "恶意/厌恶", "requirement": { "requireSelfAttitudeKey": "Badwill" } }
       ]
     }
   ],

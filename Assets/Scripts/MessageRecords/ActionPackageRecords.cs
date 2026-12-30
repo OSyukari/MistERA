@@ -280,6 +280,8 @@ public class ActionPackageRecords
 
         public bool hasPermission = true;
         public bool hasCoercedPermission = false;
+        public bool doerHasCoercedPermission = false;
+        public bool receiverHasCoercedPermission = false;
         [JsonIgnore] public bool HasCoercedPermission { get { return hasCoercedPermission; } }
         public bool isStrongP = true;
         public bool isPlayerInvolved = false;
@@ -314,6 +316,8 @@ public class ActionPackageRecords
 
             hasPermission = ep.hasPermission;
             hasCoercedPermission = ep.hasCoercedPermission;
+            doerHasCoercedPermission = ep.DoerHasCoercedPermission;
+            receiverHasCoercedPermission = ep.ReceiverHasCoercedPermission;
             isStrongP = ep.isStrongP;
 
             DoerTargetTag = new List<string>(ep.DoerTargetTag);

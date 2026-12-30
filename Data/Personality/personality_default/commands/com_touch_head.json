@@ -210,7 +210,7 @@
                             }
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -539,6 +539,21 @@
                                         "com_touch_head_Doer_Success_2",
                                         "com_touch_head_Doer_Success_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_touch_head_doer_1",
+                                        "pd_coerced_com_touch_head_doer_2"
+                                    ]
                                 }
                             ],
                             "_comment": "摸头结果 施方 已接受但未达正面结果",
@@ -549,7 +564,7 @@
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -682,10 +697,29 @@
                                 "com_touch_head_Refuse_2",
                                 "com_touch_head_Refuse_5",
                                 "com_touch_head_Refuse_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_touch_head_Refuse_doer_1",
+                                        "pd_coerced_com_touch_head_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -907,7 +941,11 @@
                 "com_touch_head_Coerced_7_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
                 "com_touch_head_Coerced_8_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
                 "com_touch_head_Refuse_Coerced_9_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
-                "com_touch_head_Refuse_Coerced_10_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
+                "com_touch_head_Refuse_Coerced_10_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pd_coerced_com_touch_head_doer_1": "$self$动作僵硬而迟疑，低声确认：“……这、这样可以了吗……请别发火……”",
+                "pd_coerced_com_touch_head_doer_2": "$self$脸色苍白地收回些许动作，眼神始终躲闪着不敢看$target$。",
+                "pd_coerced_com_touch_head_Refuse_doer_1": "$self$手抖着停了下来，低着头小声恳求：“……对不起，我真的不敢……”",
+                "pd_coerced_com_touch_head_Refuse_doer_2": "$self$脸色煞白地退开半步：“……求你别逼我做这个……”"
             },
             "en-us": {
                 "com_touch_head_Begin_Doer_Permission_1": "$self$ smiles and rests a hand on $target$'s head, gently smoothing their hair with her palm.",
@@ -977,7 +1015,11 @@
                 "com_touch_head_Coerced_7_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
                 "com_touch_head_Coerced_8_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
                 "com_touch_head_Refuse_Coerced_9_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
-                "com_touch_head_Refuse_Coerced_10_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+                "com_touch_head_Refuse_Coerced_10_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pd_coerced_com_touch_head_doer_1": "$self$'s movements stay stiff and hesitant as they ask quietly: \"...I-is this enough... please don't be mad...\"",
+                "pd_coerced_com_touch_head_doer_2": "$self$ pulls back slightly pale-faced, eyes darting away from $target$.",
+                "pd_coerced_com_touch_head_Refuse_doer_1": "$self$ stops with shaking hands, pleading with head bowed: \"...I'm sorry, I really can't...\"",
+                "pd_coerced_com_touch_head_Refuse_doer_2": "$self$ steps back pale-faced: \"...Please don't force me to do this...\""
             }
         }
     }

@@ -610,7 +610,14 @@ public class TA_KojoIndex : TA_DocBuilderBase
         if (com.HasAutoDC) ck.d20 = true;
         else if (com.baseD20Check > 0) ck.eventD20 = true;
         if (com.comTags.Contains("sex") || com.comTags.Contains("allowedDuringSex")) ck.orderable = true;
-        if (req == null) return;
+        if (req == null)
+        {
+            ck.doerCanBeNPC = true;
+            ck.receiverCanBeNPC = true;
+            return;
+        }
+        if (req.req_Doers == null || req.req_Doers.allowNPC) ck.doerCanBeNPC = true;
+        if (req.req_Receivers == null || req.req_Receivers.allowNPC) ck.receiverCanBeNPC = true;
         bool du = CanBeUnaware(req.req_Doers, "doer");
         if (du) ck.doerUnaware = true;
         // the receiver side exists only with a distinct or equivalent partner that isn't folded into the doers
@@ -652,7 +659,8 @@ public class TA_KojoIndex : TA_DocBuilderBase
             if (!bases.TryGetValue(key.Substring(0, key.Length - s.Length), out var b)) continue;
             return new TA_KojoTemplate.CommandKey { baseKey = b.baseKey, suffix = s, pair = b.pair, solo = b.solo, d20 = b.d20, eventD20 = b.eventD20,
                 mutual = b.mutual, allDoers = b.allDoers, participants = b.participants,
-                doerUnaware = b.doerUnaware, receiverUnaware = b.receiverUnaware, orderable = b.orderable };
+                doerUnaware = b.doerUnaware, receiverUnaware = b.receiverUnaware,
+                doerCanBeNPC = b.doerCanBeNPC, receiverCanBeNPC = b.receiverCanBeNPC, orderable = b.orderable };
         }
         return null;
     }
@@ -678,7 +686,8 @@ public class TA_KojoIndex : TA_DocBuilderBase
                     baseKey = targetKey, suffix = ck.suffix,
                     pair = ck.pair, solo = ck.solo, d20 = ck.d20, eventD20 = ck.eventD20,
                     mutual = ck.mutual, allDoers = ck.allDoers, participants = ck.participants,
-                    doerUnaware = ck.doerUnaware, receiverUnaware = ck.receiverUnaware, orderable = ck.orderable
+                    doerUnaware = ck.doerUnaware, receiverUnaware = ck.receiverUnaware,
+                    doerCanBeNPC = ck.doerCanBeNPC, receiverCanBeNPC = ck.receiverCanBeNPC, orderable = ck.orderable
                 };
             }
             else
@@ -691,6 +700,8 @@ public class TA_KojoIndex : TA_DocBuilderBase
                 merged.allDoers &= ck.allDoers;
                 merged.doerUnaware |= ck.doerUnaware;
                 merged.receiverUnaware |= ck.receiverUnaware;
+                merged.doerCanBeNPC |= ck.doerCanBeNPC;
+                merged.receiverCanBeNPC |= ck.receiverCanBeNPC;
                 merged.orderable |= ck.orderable;
                 if (ck.suffix != merged.suffix) merged.suffix = "";
             }

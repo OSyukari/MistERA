@@ -6,7 +6,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_endOngoingSex_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -148,6 +148,66 @@
                                         "pd_com_interaction_endOngoingSex_Begin_restrained_2",
                                         "pd_com_interaction_endOngoingSex_Begin_restrained_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（被胁迫） ｜ 结束",
+                                    "responses": [
+                                        "com_interaction_endOngoingSex_Begin_Coerced_1",
+                                        "com_interaction_endOngoingSex_Begin_Coerced_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（强迫） ｜ 结束",
+                                    "responses": [
+                                        "com_interaction_endOngoingSex_Begin_Coerced_1",
+                                        "com_interaction_endOngoingSex_Begin_Coerced_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_bully:B",
+                                            "relationship_prisoner:B",
+                                            "relationship_slave:B"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（受害方） ｜ 结束",
+                                    "responses": [
+                                        "com_interaction_endOngoingSex_Begin_Coerced_1",
+                                        "com_interaction_endOngoingSex_Begin_Coerced_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling"
+                                    ],
+                                    "_comment": "受方（恐惧） ｜ 结束",
+                                    "responses": [
+                                        "com_interaction_endOngoingSex_Begin_Coerced_1",
+                                        "com_interaction_endOngoingSex_Begin_Coerced_2"
+                                    ]
                                 }
                             ]
                         },
@@ -162,6 +222,23 @@
                                 "com_interaction_endOngoingSex_Begin_2",
                                 "com_interaction_endOngoingSex_Begin_6",
                                 "com_interaction_endOngoingSex_Begin_7"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_interaction_endOngoingSex_Begin_doer_1",
+                                        "pd_coerced_com_interaction_endOngoingSex_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -221,7 +298,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_endOngoingSex_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -244,6 +321,23 @@
                                         "com_interaction_endOngoingSex_Refuse_3",
                                         "com_interaction_endOngoingSex_Refuse_4"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_interaction_endOngoingSex_Refuse_receiver_1",
+                                        "pd_coerced_com_interaction_endOngoingSex_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ]
                         },
@@ -257,6 +351,25 @@
                                 "com_interaction_endOngoingSex_Refuse_5",
                                 "com_interaction_endOngoingSex_Refuse_6",
                                 "com_interaction_endOngoingSex_Refuse_7"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_interaction_endOngoingSex_Refuse_doer_1",
+                                        "pd_coerced_com_interaction_endOngoingSex_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -356,7 +469,9 @@
                 "SexScene_EndSummary_Kojo_sore_8": "$self$在睡梦里无意识地并拢双腿，想缓解腿根和腰间传来的酸乏。\n\n沉沉的疲惫让她根本不想睁眼确认，翻了个身又睡了过去。",
                 "SexScene_EndSummary_Kojo_sore_9": "$self$含糊地哼了一声，把发酸的双腿微微蜷起，在睡意里找了个更省力的姿势。",
                 "com_interaction_endOngoingSex_Begin_4": "$self$呼出一口长气，顺着$target$停下来的动作慢慢松开紧绷的腰肢。",
-                "com_interaction_endOngoingSex_Begin_5": "“慢点退出来……里面还胀着呢。”$self$红着脸按住小腹，声音带着刚欢爱完的哑意。",
+                "com_interaction_endOngoingSex_Begin_5": "“呼……先缓一会儿吧。”$self$红着脸轻喘，声音带着刚亲热完的微哑。",
+                "com_interaction_endOngoingSex_Begin_Coerced_1": "见$target$停下动作，$self$紧绷的身体微不可察地松了一丝，却仍不敢抬头：“……终、终于结束了吗……”",
+                "com_interaction_endOngoingSex_Begin_Coerced_2": "$self$低着头小口喘息，借着$target$抽身的空隙悄悄往后缩了半寸。",
                 "SexScene_EndSummary_Kojo_forcedAftermathClimax_1": "$self$绝望地看着$target$，自己却还得面对这满身的狼藉。\n\n留在她体内的东西太多了，多到她根本合不拢腿，稍微动动就有温热的精液从红肿的小穴里涌出来。\n\n浊白顺着大腿往下淌，时刻提醒着她刚才被当成泄欲工具用了个彻底。",
                 "SexScene_EndSummary_Kojo_forcedAftermathClimax_2": "$self$伸手想去擦大腿，可那源源不断的浊白还是从高潮后发软的穴口往外溢。\n\n她边擦边反胃，全身上下都散着股洗不掉的腥气，怎么擦也擦不干净。",
                 "SexScene_EndSummary_Kojo_forcedAftermathClimax_3": "$self$无力地合上双腿，可撑开过度的穴口根本关不住里面的精液。\n\n浓稠的白浊混着高潮时的淫水一滴滴落下来，把腿根弄得黏腻不堪，她却连抬手的力气都没剩多少。",
@@ -376,7 +491,7 @@
                 "SexScene_EndSummary_Kojo_contentNonpenetrative_4": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从腿间溢出来的精液。",
                 "SexScene_EndSummary_Kojo_contentNonpenetrative_5": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，浑然不知自己腿间已被弄得一团糟，只在梦里轻轻皱了皱眉。",
                 "SexScene_EndSummary_Kojo_contentNonpenetrative_6": "$self$在睡梦里无意识地并拢双腿，腿根沾着的浓稠白浊被挤得四处蔓延，她含糊地哼了一声却没醒来。",
-                "com_interaction_endOngoingSex_Consensual_Pain_3": "$self$疼得脸色发白，抓紧衣角喘着气：\"……算了，今天到此为止，你别再碰我了。\"",
+                "com_interaction_endOngoingSex_Consensual_Pain_3": "$self$疼得脸色发白，扶着一旁喘着气：\"……算了，今天到此为止，你别再碰我了。\"",
                 "com_interaction_endOngoingSex_Masturbation_Unsatisfied_3": "$self$停下手，发麻的阴蒂还在一跳一跳地渴求着刺激，可手腕已经累了，只能带着满身躁意干躺着。",
                 "SexScene_EndSummary_Kojo_unsatisfied_1": "$self$夹着腿坐在原地，看着腿间慢慢滑出的精液，忍不住抱怨：\"……你自己倒是射痛快了，我里面还空着难受呢。\"",
                 "SexScene_EndSummary_Kojo_unsatisfied_2": "$self$擦掉腿根溢出的浊白，撇了撇嘴看着$target$：\"射了这么多就想溜？我可还没够呢。\"",
@@ -515,7 +630,13 @@
                 "com_interaction_endOngoingSex_Refuse_5": "“咦？你还不肯停吗……？”$self$被$target$缠住，有些无奈地笑了笑，“行吧，那就再陪你一会儿。”",
                 "com_interaction_endOngoingSex_Refuse_6": "$self$本来都准备抽身了，见$target$这样舍不得，只好叹了口气重新凑近：“真拿你没办法。”",
                 "com_interaction_endOngoingSex_Refuse_7": "“好啦好啦，知道你还没尽兴。”$self$揉了揉$target$的肩膀，顺从地留了下来。",
-                "com_interaction_endOngoingSex_Refuse_8": "$self$似乎还没打算就此结束，依旧缠着不肯松手。"
+                "com_interaction_endOngoingSex_Refuse_8": "$self$似乎还没打算就此结束，依旧缠着不肯松手。",
+                "pd_coerced_com_interaction_endOngoingSex_Begin_doer_1": "$self$如蒙大赦般停下手上的动作，低着头往后退开半步，声音发虚：“……可、可以停下来了吗……”",
+                "pd_coerced_com_interaction_endOngoingSex_Begin_doer_2": "$self$浑身发软地收回手，脸色发白地避开$target$的视线。",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_receiver_1": "$self$僵在原地不敢动弹，小声颤道：“……我还不敢随便乱动……”",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_receiver_2": "$self$低着头小口喘息，生怕惹恼对方而不敢先开口结束。",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_doer_1": "$self$手指发颤地停在半空，不敢确认是否真的可以结束：“……别生气，我还没停……”",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_doer_2": "$self$紧张地看了一眼四周，低着头不敢擅自抽身。"
             },
             "en-us": {
                 "com_interaction_endOngoingSex_Sleeping_Semen_1": "As $self$ turns over, warm sticky fluid slides from her crotch, trailing down her inner thigh onto the sheet.\n\nShe shifts her legs restlessly in her sleep, mumbling something unintelligible, unaware it's semen leaking from her pussy.\n\nHer used, softened pussy won't close, and more of the cloudy white keeps seeping out.",
@@ -554,7 +675,16 @@
                 "com_interaction_endOngoingSex_NoConsent_Satisfied_1": "$self$ flusteredly fixes her rumpled collar, her face still flushed.\n\nKnowing it's wrong, the immoral thrill still got her to the peak.\n\nShe doesn't dare meet $target$'s eyes, only mumbling \"forget what just happened.\"",
                 "com_interaction_endOngoingSex_NoConsent_Satisfied_2": "$self$ leans against the door, panting hard, trying to calm her racing heart.\n\nThis crossing of the line was unexpectedly compatible, leaving her both regretful in the afterglow and secretly hoping for the next mistake.\n\nHer thighs are still wet, proof that it all really happened.",
                 "com_interaction_endOngoingSex_NoConsent_Desire_1": "$self$ buttons up fast, her face returning to its usual coldness.\n\nSince it was just an impulsive slip and she didn't get off, there's no need to dwell.\n\nShe smooths her skirt, brushing the whole thing off, pretending the naked girl just now wasn't her. \"Don't bring this up again.\"",
-                "com_interaction_endOngoingSex_NoConsent_Desire_2": "$self$ awkwardly avoids $target$'s gaze, an indescribable awkwardness in the air.\n\nSince neither got what they wanted, this ridiculous farce should end here.\n\nShe grabs her bag and leaves without looking back."
+                "com_interaction_endOngoingSex_NoConsent_Desire_2": "$self$ awkwardly avoids $target$'s gaze, an indescribable awkwardness in the air.\n\nSince neither got what they wanted, this ridiculous farce should end here.\n\nShe grabs her bag and leaves without looking back.",
+                "com_interaction_endOngoingSex_Begin_5": "\"Hah... let me catch my breath for a second.\" $self$ pants softly with a blush, their voice still slightly hoarse.",
+                "com_interaction_endOngoingSex_Begin_Coerced_1": "As $target$ stops, a sliver of tension leaves $self$'s rigid frame, though they still dare not look up: \"...I-is it finally over...?\"",
+                "com_interaction_endOngoingSex_Begin_Coerced_2": "$self$ draws shallow breaths with eyes downcast, edging back a fraction as $target$ pulls away.",
+                "pd_coerced_com_interaction_endOngoingSex_Begin_doer_1": "$self$ halts as if granted a reprieve, backing off half a step with eyes downcast: \"...C-can I stop now...?\"",
+                "pd_coerced_com_interaction_endOngoingSex_Begin_doer_2": "$self$ pulls back with weakened limbs, pale and avoiding $target$'s gaze.",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_receiver_1": "$self$ stays frozen in place, murmuring shakily: \"...I don't dare move yet...\"",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_receiver_2": "$self$ breathes shallowly with head bowed, afraid to speak first lest it provoke anger.",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_doer_1": "$self$'s trembling hands hover mid-air, unsure if it is safe to stop: \"...Don't be mad, I haven't stopped...\"",
+                "pd_coerced_com_interaction_endOngoingSex_Refuse_doer_2": "$self$ glances nervously aside, not daring to pull away on their own."
             }
         }
     }

@@ -940,7 +940,8 @@
                     "furniture",
                     "shower",
                     "privacy",
-                    "permission_intimacy_medium"
+                    "permission_intimacy_medium",
+                    "eventHandledComplete"
                 ],
                 "requirements": {
                     "requirement": {

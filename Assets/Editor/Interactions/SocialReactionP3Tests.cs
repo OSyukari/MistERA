@@ -373,4 +373,205 @@ public class SocialReactionP3Tests
         StringAssert.Contains("hasVoluntaryPermission", showerText);
         StringAssert.DoesNotContain("柔声说着让$doer.firstname$放松", showerText);
     }
+
+    [Test]
+    public void PT51_CoercedPermissionPropagationAndEdgeCasesValid()
+    {
+        // 1. ResolvePermissionState returns Coerced whenever HasCoercedPermission is true,
+        //    even if another legacyConsent permission left HasPermission false.
+        var epCoercedOnlyFlag = new StubResultStorage { HasPermission = false, HasCoercedPermission = true };
+        Assert.AreEqual(EPPermissionState.Coerced, EvaluationPackage.ResolvePermissionState(epCoercedOnlyFlag, null, null));
+
+        // 2. KojoCollector.Copy preserves hasCoercedPermission
+        var prevTime = scr_System_Time.current;
+        var host = new GameObject("PT51TimeHost");
+        var actor = CreateActor(1);
+        try
+        {
+            scr_System_Time.current = host.AddComponent<scr_System_Time>();
+            var kol = new KojoCollector(actor, "pt51_test");
+            Seed(kol, "_owner", actor);
+            kol.hasPermission = true;
+            kol.hasCoercedPermission = true;
+            var copy = kol.Copy();
+            Assert.IsTrue(copy.HasPermission);
+            Assert.IsTrue(copy.HasCoercedPermission);
+        }
+        finally
+        {
+            scr_System_Time.current = prevTime;
+            UnityEngine.Object.DestroyImmediate(host);
+            UnityEngine.Object.DestroyImmediate(actor);
+        }
+
+        // 3. Shower soak narration is neutral; takeShower commandResult has coerced/fear variants in both personalities
+        var showerEventText = File.ReadAllText(Path.Combine(ProjectRoot, "Data/Events/COM_Triggers/OnShowerDeflate.json"));
+        JObject.Parse(showerEventText);
+        StringAssert.DoesNotContain("舒舒服服地享受着蒸腾的热气与片刻宁静", showerEventText);
+        var showerLocText = File.ReadAllText(Path.Combine(ProjectRoot, "Data/Events/COM_Triggers/OnShowerDeflate_loc.json"));
+        JObject.Parse(showerLocText);
+        StringAssert.DoesNotContain("soaking quietly in the soothing steam", showerLocText);
+
+        var defaultShower = JObject.Parse(File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_default/commands/com_furniture_takeShower.json")));
+        var baseShower = JObject.Parse(File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_base/commands/com_furniture_takeShower.json")));
+        StringAssert.Contains("kojo_shower_result_receiver_fear", defaultShower.ToString());
+        StringAssert.Contains("pb_kojo_shower_result_receiver_fear", baseShower.ToString());
+        // No duplicate dictionary key collision between personality_default and personality_base
+        var defaultZh = (JObject)defaultShower["Dictionary"]["Entries"]["zh-cn"];
+        var baseZh = (JObject)baseShower["Dictionary"]["Entries"]["zh-cn"];
+        Assert.IsFalse(baseZh.ContainsKey("kojo_shower_result_receiver_fear"));
+        Assert.IsTrue(defaultZh.ContainsKey("kojo_shower_result_receiver_fear"));
+        Assert.IsTrue(baseZh.ContainsKey("pb_kojo_shower_result_receiver_fear"));
+
+        // 4. initiateSex: _Begin coerced variants exist & clothing-dependent hem-grabbing removed
+        var initSexText = File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_default/commands/com_interaction_initiateSex.json"));
+        JObject.Parse(initSexText);
+        StringAssert.Contains("com_interaction_initiateSex_Begin_Coerced_1", initSexText);
+        StringAssert.DoesNotContain("揪着衣角", initSexText);
+        StringAssert.DoesNotContain("攥紧衣角", initSexText);
+
+        // 5. endOngoingSex: _Begin coerced variants exist & penetration-only line removed from unconditional _Begin pool
+        var endSexText = File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_default/commands/com_interaction_endOngoingSex.json"));
+        JObject.Parse(endSexText);
+        StringAssert.Contains("com_interaction_endOngoingSex_Begin_Coerced_1", endSexText);
+        StringAssert.DoesNotContain("慢点退出来……里面还胀着呢", endSexText);
+
+        // 6. partyDisband: fear/victim variants exist for both Begin and Result
+        var disbandText = File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_default/commands/com_interaction_partyDisband.json"));
+        JObject.Parse(disbandText);
+        StringAssert.Contains("com_interaction_partyDisband_Begin_Receiver_Fear_1", disbandText);
+        StringAssert.Contains("com_interaction_partyDisband_Result_Receiver_Fear_1", disbandText);
+
+        // 7. partyInvite: Result_Receiver_Fear_2 no longer repeats spoken compliance quote
+        var inviteJson = JObject.Parse(File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_default/commands/com_interaction_partyInvite.json")));
+        var inviteResFear2 = (string)inviteJson["Dictionary"]["Entries"]["zh-cn"]["com_interaction_partyInvite_Result_Receiver_Fear_2"];
+        Assert.IsFalse(string.IsNullOrEmpty(inviteResFear2));
+        StringAssert.DoesNotContain("别、别发火", inviteResFear2);
+    }
+
+    [Test]
+    public void PT51_SpeakerScopedCoercionAllThreeMasterScenarios()
+    {
+        var actor1 = CreateActor(1);
+        var actor2 = CreateActor(2);
+        var actor3 = CreateActor(3);
+        try
+        {
+            EvaluationPackage MakeEP(Character_Trainable doer, Character_Trainable receiver, Character_Trainable master,
+                bool doerCoerced, bool receiverCoerced, bool hasPerm = true)
+            {
+                var ep = (EvaluationPackage)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(EvaluationPackage));
+                Seed(ep, "doerCache", doer);
+                Seed(ep, "doerRef", doer.RefID);
+                Seed(ep, "receiverCache", receiver);
+                Seed(ep, "receiverRef", receiver.RefID);
+                var pkg = (ActionPackage_Interaction)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(ActionPackage_Interaction));
+                Seed(pkg, "extraCOMTags", new List<string>());
+                if (master != null)
+                {
+                    Seed(pkg, "master_cached", master);
+                    Seed(pkg, "masterRef", master.RefID);
+                }
+                else
+                {
+                    Seed(pkg, "masterRef", -1);
+                }
+                Seed(ep, "p", pkg);
+                ep.hasPermission = hasPerm;
+                Seed(ep, "doerHasCoercedPermission", doerCoerced);
+                Seed(ep, "receiverHasCoercedPermission", receiverCoerced);
+                ep.hasCoercedPermission = doerCoerced || receiverCoerced;
+                return ep;
+            }
+
+            // 1. Master Doer -> Coerced Receiver: Master Doer is Granted (never Coerced), Receiver is Coerced
+            var ep1 = MakeEP(actor1, actor2, actor1, doerCoerced: false, receiverCoerced: true);
+            Assert.IsFalse(ep1.HasCoercedPermissionFor(actor1));
+            Assert.IsTrue(ep1.HasCoercedPermissionFor(actor2));
+            Assert.AreEqual(EPPermissionState.Granted, EvaluationPackage.ResolvePermissionState(ep1, actor1, actor2));
+            Assert.AreEqual(EPPermissionState.Coerced, EvaluationPackage.ResolvePermissionState(ep1, actor2, actor1));
+
+            // 2. Coerced Doer -> Master Receiver: Doer is Coerced, Master Receiver is Granted (never Coerced)
+            var ep2 = MakeEP(actor1, actor2, actor2, doerCoerced: true, receiverCoerced: false);
+            Assert.IsTrue(ep2.HasCoercedPermissionFor(actor1));
+            Assert.IsFalse(ep2.HasCoercedPermissionFor(actor2));
+            Assert.AreEqual(EPPermissionState.Coerced, EvaluationPackage.ResolvePermissionState(ep2, actor1, actor2));
+            Assert.AreEqual(EPPermissionState.Granted, EvaluationPackage.ResolvePermissionState(ep2, actor2, actor1));
+
+            // 3. 3rd-Party Master -> Coerced Doer + Willing Receiver: only Doer is Coerced, Receiver stays Granted
+            var ep3 = MakeEP(actor1, actor2, actor3, doerCoerced: true, receiverCoerced: false);
+            Assert.IsTrue(ep3.HasCoercedPermissionFor(actor1));
+            Assert.IsFalse(ep3.HasCoercedPermissionFor(actor2));
+            Assert.IsFalse(ep3.HasCoercedPermissionFor(actor3));
+            Assert.AreEqual(EPPermissionState.Coerced, EvaluationPackage.ResolvePermissionState(ep3, actor1, actor2));
+            Assert.AreEqual(EPPermissionState.Granted, EvaluationPackage.ResolvePermissionState(ep3, actor2, actor1));
+            Assert.AreEqual(EPPermissionState.Granted, EvaluationPackage.ResolvePermissionState(ep3, actor3, actor1));
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(actor1);
+            UnityEngine.Object.DestroyImmediate(actor2);
+            UnityEngine.Object.DestroyImmediate(actor3);
+        }
+    }
+
+    [Test]
+    public void PT51_KojoTemplateCoercedCheckFlagsMissingCondomEntry()
+    {
+        // 1. Verify NormaliseRequirement preserves requirePermission: "Coerced"
+        var normMethod = typeof(TA_KojoTemplate).GetMethod("NormaliseRequirement", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(normMethod, "NormaliseRequirement not found");
+        var norm = (JObject)normMethod.Invoke(null, new object[] { JObject.Parse("{\"requirePermission\":\"Coerced\"}") });
+        Assert.AreEqual(1, norm.Properties().Count(), "Normalised requireAny lost property: " + norm);
+        Assert.AreEqual("Coerced", norm["requirePermission"]?.ToString(), "Normalised value mismatch: " + norm);
+
+        // 2. Verify AddFacts sets doerCanBeNPC and receiverCanBeNPC on a standard pair COM
+        var com = new COM();
+        com.ID = "com_test_pair";
+        com.kojoParticipants = KojoParticipants.PairDistinct;
+        com.requirements = new COM_Requirements();
+        var ck = new TA_KojoTemplate.CommandKey { baseKey = "com_test_pair" };
+        var addFacts = typeof(TA_KojoIndex).GetMethod("AddFacts", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(addFacts, "AddFacts not found");
+        addFacts.Invoke(null, new object[] { ck, com, null });
+        Assert.IsTrue(ck.pair, "ck.pair should be true");
+        Assert.IsTrue(ck.doerCanBeNPC, "ck.doerCanBeNPC should be true");
+        Assert.IsTrue(ck.receiverCanBeNPC, "ck.receiverCanBeNPC should be true");
+
+        // 2b. Verify CommandKeyOf preserves doerCanBeNPC / receiverCanBeNPC when cloning for suffixes
+        var cmdKeyOf = typeof(TA_KojoIndex).GetMethod("CommandKeyOf", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(cmdKeyOf, "CommandKeyOf not found");
+        var bases = new Dictionary<string, TA_KojoTemplate.CommandKey> { ["com_test_pair"] = ck };
+        var cloned = (TA_KojoTemplate.CommandKey)cmdKeyOf.Invoke(null, new object[] { "com_test_pair_Begin", bases });
+        Assert.IsNotNull(cloned);
+        Assert.IsTrue(cloned.doerCanBeNPC, "CommandKeyOf dropped doerCanBeNPC");
+        Assert.IsTrue(cloned.receiverCanBeNPC, "CommandKeyOf dropped receiverCanBeNPC");
+
+        // 3. Verify HasMatchingBranch distinguishes missing vs present Coerced variants
+        var hasMatch = typeof(TA_KojoTemplate).GetMethod("HasMatchingBranch", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(hasMatch, "HasMatchingBranch not found");
+        var dummyTpl = new TA_KojoTemplate.Template { id = "commandResult_coerced" };
+        var reqAny = new List<JObject> { norm };
+        var missingVar = new ResponseEntry.Variant
+        {
+            requireSelfReceiver = true,
+            responses = new List<string> { "dummy_line" },
+            requirement = new ResponseEntry.Variant.Requirement()
+        };
+        Assert.IsFalse((bool)hasMatch.Invoke(null, new object[] { dummyTpl, missingVar, reqAny }),
+            "Variant without requirePermission: Coerced must NOT match");
+
+        // 4. Verify the now-fixed com_condom_byTarget_hand has Coerced branches on both receiver and doer
+        var raw = JObject.Parse(File.ReadAllText(Path.Combine(ProjectRoot, "Data/Personality/personality_default/commands/com_condom_byTarget_hand.json")));
+        var entryJson = ((JArray)raw["Character_Personalities"]["looselist"]).OfType<JObject>()
+            .Select(x => (JObject)x["Entry"])
+            .First(e => (string)e["ID"] == "com_condom_byTarget_hand");
+        var entry = entryJson.ToObject<ResponseEntry>();
+        var receiverNode = entry.variants.First(v => v.requireSelfReceiver);
+        var doerNode = entry.variants.First(v => v.requireSelfDoer);
+        Assert.IsTrue((bool)hasMatch.Invoke(null, new object[] { dummyTpl, receiverNode, reqAny }),
+            "Fixed com_condom_byTarget_hand receiver must match requirePermission: Coerced");
+        Assert.IsTrue((bool)hasMatch.Invoke(null, new object[] { dummyTpl, doerNode, reqAny }),
+            "Fixed com_condom_byTarget_hand doer must match requirePermission: Coerced");
+    }
 }

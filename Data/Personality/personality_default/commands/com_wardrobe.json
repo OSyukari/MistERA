@@ -178,10 +178,27 @@
                             ],
                             "responses": [
                                 "com_undress_outer_Begin_16"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_outer_Begin_doer_1",
+                                        "pd_coerced_com_undress_outer_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -400,11 +417,26 @@
                                         "com_undress_outer_P_2",
                                         "com_undress_outer_P_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_outer_After_doer_1",
+                                        "pd_coerced_com_undress_outer_After_doer_2"
+                                    ]
                                 }
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -545,6 +577,25 @@
                             ],
                             "responses": [
                                 "com_undress_outer_Refuse_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_outer_Refuse_doer_1",
+                                        "pd_coerced_com_undress_outer_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -563,7 +614,7 @@
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -745,10 +796,27 @@
                             ],
                             "responses": [
                                 "com_undress_inner_Begin_16"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_inner_Begin_doer_1",
+                                        "pd_coerced_com_undress_inner_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -969,11 +1037,26 @@
                                         "com_undress_inner_P_2",
                                         "com_undress_inner_P_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_inner_After_doer_1",
+                                        "pd_coerced_com_undress_inner_After_doer_2"
+                                    ]
                                 }
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -1117,6 +1200,25 @@
                             ],
                             "responses": [
                                 "com_undress_inner_Refuse_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_inner_Refuse_doer_1",
+                                        "pd_coerced_com_undress_inner_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -1135,7 +1237,7 @@
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -1317,10 +1419,27 @@
                             ],
                             "responses": [
                                 "com_undress_skin_Begin_16"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_skin_Begin_doer_1",
+                                        "pd_coerced_com_undress_skin_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -1542,11 +1661,26 @@
                                         "com_undress_skin_P_2",
                                         "com_undress_skin_P_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_skin_After_doer_1",
+                                        "pd_coerced_com_undress_skin_After_doer_2"
+                                    ]
                                 }
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -1690,6 +1824,25 @@
                             ],
                             "responses": [
                                 "com_undress_skin_Refuse_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_skin_Refuse_doer_1",
+                                        "pd_coerced_com_undress_skin_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -1708,7 +1861,7 @@
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -1718,7 +1871,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -1804,6 +1957,21 @@
                                         "com_undress_all_Begin_5",
                                         "com_undress_all_Begin_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_all_Begin_receiver_1",
+                                        "pd_coerced_com_undress_all_Begin_receiver_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -1842,6 +2010,23 @@
                                 "com_undress_all_Begin_19",
                                 "com_undress_all_Begin_20",
                                 "com_undress_all_Begin_21"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_all_Begin_doer_1",
+                                        "pd_coerced_com_undress_all_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -1855,7 +2040,7 @@
                     "tags": [
                         "nsfw"
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -1970,6 +2155,21 @@
                                         "com_undress_all_23",
                                         "com_undress_all_24"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_all_After_receiver_1",
+                                        "pd_coerced_com_undress_all_After_receiver_2"
+                                    ]
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -2032,6 +2232,21 @@
                                         "com_undress_all_19",
                                         "com_undress_all_20",
                                         "com_undress_all_21"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_all_After_doer_1",
+                                        "pd_coerced_com_undress_all_After_doer_2"
                                     ]
                                 }
                             ]
@@ -3851,7 +4066,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_undress_all_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -3900,6 +4115,23 @@
                                         "com_undress_all_Refuse_5",
                                         "com_undress_all_Refuse_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_all_Refuse_receiver_1",
+                                        "pd_coerced_com_undress_all_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ],
                             "responses": [
@@ -3921,6 +4153,25 @@
                                 "com_undress_all_Refuse_14",
                                 "com_undress_all_Refuse_16",
                                 "com_undress_all_Refuse_17"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_undress_all_Refuse_doer_1",
+                                        "pd_coerced_com_undress_all_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         },
                         {
@@ -6460,7 +6711,37 @@
                 "com_redress_Begin_Coerced_19_1": "$self$僵硬地缩了缩肩，不敢推开$target$：\"……唔……请、请快一点结束……\"",
                 "com_redress_Begin_Coerced_20_2": "$self$别过脸咬住下唇，浑身紧绷地承受着$target$的动作。",
                 "com_redress_After_Coerced_21_1": "$self$手指发抖地解开衣物，低着头不敢看$target$：\"……脱、脱好了……请别一直盯着看……\"",
-                "com_redress_After_Coerced_22_2": "$self$咬着唇压下屈辱，顺从地按$target$的要求脱了下来。"
+                "com_redress_After_Coerced_22_2": "$self$咬着唇压下屈辱，顺从地按$target$的要求脱了下来。",
+                "pd_coerced_com_undress_outer_Begin_doer_1": "$self$手指发颤地伸向$target$，低着头小声道：“……我、我这就照做，请别发火……”",
+                "pd_coerced_com_undress_outer_Begin_doer_2": "$self$脸色僵硬地低下头，不敢违抗命令，只得颤抖着动手替$target$宽衣。",
+                "pd_coerced_com_undress_outer_After_doer_1": "$self$做完后立刻收回发抖的手，低着头退开半步：“……脱、脱好了……”",
+                "pd_coerced_com_undress_outer_After_doer_2": "$self$避开$target$的视线，僵硬地垂下双手，大气都不敢出。",
+                "pd_coerced_com_undress_outer_Refuse_doer_1": "$self$颤抖着收回手，脸色发白地低声求饶：“……对不起，我真的不敢动手……”",
+                "pd_coerced_com_undress_outer_Refuse_doer_2": "$self$低着头微微发抖，声音细若游丝：“……别逼我做这个……”",
+                "pd_coerced_com_undress_inner_Begin_doer_1": "$self$手指发颤地伸向$target$，低着头小声道：“……我、我这就照做，请别发火……”",
+                "pd_coerced_com_undress_inner_Begin_doer_2": "$self$脸色僵硬地低下头，不敢违抗命令，只得颤抖着动手替$target$宽衣。",
+                "pd_coerced_com_undress_inner_After_doer_1": "$self$做完后立刻收回发抖的手，低着头退开半步：“……脱、脱好了……”",
+                "pd_coerced_com_undress_inner_After_doer_2": "$self$避开$target$的视线，僵硬地垂下双手，大气都不敢出。",
+                "pd_coerced_com_undress_inner_Refuse_doer_1": "$self$颤抖着收回手，脸色发白地低声求饶：“……对不起，我真的不敢动手……”",
+                "pd_coerced_com_undress_inner_Refuse_doer_2": "$self$低着头微微发抖，声音细若游丝：“……别逼我做这个……”",
+                "pd_coerced_com_undress_skin_Begin_doer_1": "$self$手指发颤地伸向$target$，低着头小声道：“……我、我这就照做，请别发火……”",
+                "pd_coerced_com_undress_skin_Begin_doer_2": "$self$脸色僵硬地低下头，不敢违抗命令，只得颤抖着动手替$target$宽衣。",
+                "pd_coerced_com_undress_skin_After_doer_1": "$self$做完后立刻收回发抖的手，低着头退开半步：“……脱、脱好了……”",
+                "pd_coerced_com_undress_skin_After_doer_2": "$self$避开$target$的视线，僵硬地垂下双手，大气都不敢出。",
+                "pd_coerced_com_undress_skin_Refuse_doer_1": "$self$颤抖着收回手，脸色发白地低声求饶：“……对不起，我真的不敢动手……”",
+                "pd_coerced_com_undress_skin_Refuse_doer_2": "$self$低着头微微发抖，声音细若游丝：“……别逼我做这个……”",
+                "pd_coerced_com_undress_all_Begin_receiver_1": "$self$脸色发白，双手微微发抖却不敢躲开：“……好、好的，别生气，我配合就是了……”",
+                "pd_coerced_com_undress_all_Begin_receiver_2": "$self$咬紧下唇别过脸，浑身紧绷地任由$target$动手。",
+                "pd_coerced_com_undress_all_Begin_doer_1": "$self$手指发颤地伸向$target$，低着头小声道：“……我、我这就照做，请别发火……”",
+                "pd_coerced_com_undress_all_Begin_doer_2": "$self$脸色僵硬地低下头，不敢违抗命令，只得颤抖着动手替$target$宽衣。",
+                "pd_coerced_com_undress_all_After_receiver_1": "$self$双臂发颤地护在身前，低着头不敢看$target$：“……已、已经照你说的脱了……”",
+                "pd_coerced_com_undress_all_After_receiver_2": "$self$脸色发白地缩了缩肩，僵硬地站在原地不敢作声。",
+                "pd_coerced_com_undress_all_After_doer_1": "$self$做完后立刻收回发抖的手，低着头退开半步：“……脱、脱好了……”",
+                "pd_coerced_com_undress_all_After_doer_2": "$self$避开$target$的视线，僵硬地垂下双手，大气都不敢出。",
+                "pd_coerced_com_undress_all_Refuse_receiver_1": "$self$浑身发颤地护住身体往后缩，声音带着哭腔：“……求你了，别在这里脱……”",
+                "pd_coerced_com_undress_all_Refuse_receiver_2": "$self$脸色煞白地摇着头，低声恳求：“……拜托，至少留一点吧……”",
+                "pd_coerced_com_undress_all_Refuse_doer_1": "$self$颤抖着收回手，脸色发白地低声求饶：“……对不起，我真的不敢动手……”",
+                "pd_coerced_com_undress_all_Refuse_doer_2": "$self$低着头微微发抖，声音细若游丝：“……别逼我做这个……”"
             },
             "en-us": {
                 "com_undress_outer_Begin_15": "$self$ starts unbuttoning her jacket. \"It's a bit warm. I'll take this off first.\"",
@@ -6612,7 +6893,37 @@
                 "com_redress_Begin_Coerced_19_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
                 "com_redress_Begin_Coerced_20_2": "$self$ turns away and bites their lip, enduring $target$ with a rigid body.",
                 "com_redress_After_Coerced_21_1": "$self$ undoes their clothes with shaking fingers, eyes on the floor: \"...I-I've taken it off... please stop staring...\"",
-                "com_redress_After_Coerced_22_2": "$self$ bites their lip against the humiliation and complies with $target$'s demand to undress."
+                "com_redress_After_Coerced_22_2": "$self$ bites their lip against the humiliation and complies with $target$'s demand to undress.",
+                "pd_coerced_com_undress_outer_Begin_doer_1": "$self$ reaches toward $target$ with shaking fingers, eyes down: \"...I-I'll do it right now, please don't get mad...\"",
+                "pd_coerced_com_undress_outer_Begin_doer_2": "$self$ lowers their pale face, daring not disobey as they stiffly begin undressing $target$.",
+                "pd_coerced_com_undress_outer_After_doer_1": "$self$ quickly pulls their trembling hands back and steps away half a pace: \"...I-it's done...\"",
+                "pd_coerced_com_undress_outer_After_doer_2": "$self$ averts their gaze from $target$ and drops their hands stiffly, barely daring to breathe.",
+                "pd_coerced_com_undress_outer_Refuse_doer_1": "$self$ pulls back their trembling hands, pleading pale-faced: \"...I'm sorry, I really can't bring myself to do it...\"",
+                "pd_coerced_com_undress_outer_Refuse_doer_2": "$self$ trembles with head bowed, voice barely audible: \"...Please don't make me do this...\"",
+                "pd_coerced_com_undress_inner_Begin_doer_1": "$self$ reaches toward $target$ with shaking fingers, eyes down: \"...I-I'll do it right now, please don't get mad...\"",
+                "pd_coerced_com_undress_inner_Begin_doer_2": "$self$ lowers their pale face, daring not disobey as they stiffly begin undressing $target$.",
+                "pd_coerced_com_undress_inner_After_doer_1": "$self$ quickly pulls their trembling hands back and steps away half a pace: \"...I-it's done...\"",
+                "pd_coerced_com_undress_inner_After_doer_2": "$self$ averts their gaze from $target$ and drops their hands stiffly, barely daring to breathe.",
+                "pd_coerced_com_undress_inner_Refuse_doer_1": "$self$ pulls back their trembling hands, pleading pale-faced: \"...I'm sorry, I really can't bring myself to do it...\"",
+                "pd_coerced_com_undress_inner_Refuse_doer_2": "$self$ trembles with head bowed, voice barely audible: \"...Please don't make me do this...\"",
+                "pd_coerced_com_undress_skin_Begin_doer_1": "$self$ reaches toward $target$ with shaking fingers, eyes down: \"...I-I'll do it right now, please don't get mad...\"",
+                "pd_coerced_com_undress_skin_Begin_doer_2": "$self$ lowers their pale face, daring not disobey as they stiffly begin undressing $target$.",
+                "pd_coerced_com_undress_skin_After_doer_1": "$self$ quickly pulls their trembling hands back and steps away half a pace: \"...I-it's done...\"",
+                "pd_coerced_com_undress_skin_After_doer_2": "$self$ averts their gaze from $target$ and drops their hands stiffly, barely daring to breathe.",
+                "pd_coerced_com_undress_skin_Refuse_doer_1": "$self$ pulls back their trembling hands, pleading pale-faced: \"...I'm sorry, I really can't bring myself to do it...\"",
+                "pd_coerced_com_undress_skin_Refuse_doer_2": "$self$ trembles with head bowed, voice barely audible: \"...Please don't make me do this...\"",
+                "pd_coerced_com_undress_all_Begin_receiver_1": "$self$ turns pale, hands trembling yet not daring to pull away: \"...A-alright, don't get angry, I'll cooperate...\"",
+                "pd_coerced_com_undress_all_Begin_receiver_2": "$self$ bites their lip and turns away, body rigid as they let $target$ proceed.",
+                "pd_coerced_com_undress_all_Begin_doer_1": "$self$ reaches toward $target$ with shaking fingers, eyes down: \"...I-I'll do it right now, please don't get mad...\"",
+                "pd_coerced_com_undress_all_Begin_doer_2": "$self$ lowers their pale face, daring not disobey as they stiffly begin undressing $target$.",
+                "pd_coerced_com_undress_all_After_receiver_1": "$self$ trembles with arms drawn close, eyes fixed on the floor: \"...I-I've taken them off like you said...\"",
+                "pd_coerced_com_undress_all_After_receiver_2": "$self$ hunches their pale shoulders, standing stiff and silent.",
+                "pd_coerced_com_undress_all_After_doer_1": "$self$ quickly pulls their trembling hands back and steps away half a pace: \"...I-it's done...\"",
+                "pd_coerced_com_undress_all_After_doer_2": "$self$ averts their gaze from $target$ and drops their hands stiffly, barely daring to breathe.",
+                "pd_coerced_com_undress_all_Refuse_receiver_1": "$self$ shrinks back trembling, voice cracking: \"...Please, not here...\"",
+                "pd_coerced_com_undress_all_Refuse_receiver_2": "$self$ shakes their head pale-faced, pleading softly: \"...Please, at least leave something on...\"",
+                "pd_coerced_com_undress_all_Refuse_doer_1": "$self$ pulls back their trembling hands, pleading pale-faced: \"...I'm sorry, I really can't bring myself to do it...\"",
+                "pd_coerced_com_undress_all_Refuse_doer_2": "$self$ trembles with head bowed, voice barely audible: \"...Please don't make me do this...\""
             }
         }
     }

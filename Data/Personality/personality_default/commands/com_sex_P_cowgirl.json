@@ -77,7 +77,24 @@
                             ],
                             "requirement": {
                                 "requireSelfAction": false
-                            }
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_P_cowgirl_Climax_receiver_1",
+                                        "pd_coerced_com_sex_P_cowgirl_Climax_receiver_2"
+                                    ]
+                                }
+                            ]
                         },
                         {
                             "requireSelfDoer": true,
@@ -132,7 +149,7 @@
                             }
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             },
             {
@@ -607,7 +624,7 @@
                             ]
                         }
                     ],
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "templateExtras": [
                         "firstexpV",
                         "firstexpPartnerV"
@@ -915,6 +932,21 @@
                                         "com_sex_P_cowgirl_Woken_1",
                                         "com_sex_P_cowgirl_Woken_2",
                                         "com_sex_P_cowgirl_Woken_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_P_cowgirl_receiver_1",
+                                        "pd_coerced_com_sex_P_cowgirl_receiver_2"
                                     ]
                                 }
                             ],
@@ -1499,7 +1531,7 @@
                             ]
                         }
                     ],
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "templateExtras": [
                         "firstexpV",
                         "firstexpPartnerV"
@@ -1553,6 +1585,23 @@
                                         "com_sex_P_cowgirl_Refuse_5",
                                         "com_sex_P_cowgirl_Refuse_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_sex_P_cowgirl_Refuse_receiver_1",
+                                        "pd_coerced_com_sex_P_cowgirl_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ],
                             "extraSelfPortraitTags": [
@@ -1730,7 +1779,7 @@
                             "useActiveTags": false
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -2060,9 +2109,15 @@
                 "com_sex_P_cowgirl_Coerced_25_1": "$self$慌乱地停顿了一下，声音发虚：\"……对、对不起……我没做好……请别生气……\"",
                 "com_sex_P_cowgirl_Coerced_26_2": "$self$手忙脚乱地低下头，害怕惹恼$target$，连忙笨拙地补救。",
                 "com_sex_P_cowgirl_Refuse_Coerced_27_1": "$self$颤抖着往后退了半步，声音发虚：\"……对、对不起……这个我实在做不到……\"",
-                "com_sex_P_cowgirl_Refuse_Coerced_28_2": "$self$紧攥着衣角不敢抬头，小声恳求道：\"……拜托……饶了我这一回吧……\"",
+                "com_sex_P_cowgirl_Refuse_Coerced_28_2": "$self$紧攥着手指不敢抬头，小声恳求道：\"……拜托……饶了我这一回吧……\"",
                 "com_sex_P_cowgirl_Refuse_Coerced_29_1": "$self$颤抖着往后退了半步，声音发虚：\"……对、对不起……这个我实在做不到……\"",
-                "com_sex_P_cowgirl_Refuse_Coerced_30_2": "$self$紧攥着衣角不敢抬头，小声恳求道：\"……拜托……饶了我这一回吧……\""
+                "com_sex_P_cowgirl_Refuse_Coerced_30_2": "$self$紧攥着手指不敢抬头，小声恳求道：\"……拜托……饶了我这一回吧……\"",
+                "pd_coerced_com_sex_P_cowgirl_Climax_receiver_1": "$self$浑身不受控制地抽搐，泪水滑落脸颊，声音破碎：“……不要……停下来……唔……”",
+                "pd_coerced_com_sex_P_cowgirl_Climax_receiver_2": "$self$死死攥紧手指，在被迫到来的高潮里满脸屈辱与无助地颤抖着。",
+                "pd_coerced_com_sex_P_cowgirl_receiver_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：“……唔……别、别再这么用力了……”",
+                "pd_coerced_com_sex_P_cowgirl_receiver_2": "$self$死死攥紧手指偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pd_coerced_com_sex_P_cowgirl_Refuse_receiver_1": "$self$脸色煞白地往后缩，声音发颤：“……我已经照做那么多了……这个真的不行……”",
+                "pd_coerced_com_sex_P_cowgirl_Refuse_receiver_2": "$self$死死攥紧手指摇着头，眼里满是恐惧：“……求你了……饶了我这一回吧……”"
             },
             "en-us": {
                 "com_sex_P_cowgirl_Climax_1": "$self$'s hips jerk to a halt, her whole body going rigid, then trembling violently.\n\n\"Ah—! Cumming...! Haa...!\"\n\nShe sits on him twitching nonstop, her pussy clamping the cock death-tight, slick running down where they join, her legs too weak to stay clamped.",
@@ -2141,9 +2196,15 @@
                 "com_sex_P_cowgirl_Coerced_25_1": "$self$ falters in panic, voice thin: \"...S-sorry... I messed up... please don't be angry...\"",
                 "com_sex_P_cowgirl_Coerced_26_2": "$self$ drops their gaze in fear of angering $target$, fumbling awkwardly to recover.",
                 "com_sex_P_cowgirl_Refuse_Coerced_27_1": "$self$ takes a shaky half-step back, voice faint: \"...S-sorry... I really can't do this...\"",
-                "com_sex_P_cowgirl_Refuse_Coerced_28_2": "$self$ clutches their clothes without looking up, pleading softly: \"...Please... spare me this one...\"",
+                "com_sex_P_cowgirl_Refuse_Coerced_28_2": "$self$ clenches their fingers without looking up, pleading softly: \"...Please... spare me this one...\"",
                 "com_sex_P_cowgirl_Refuse_Coerced_29_1": "$self$ takes a shaky half-step back, voice faint: \"...S-sorry... I really can't do this...\"",
-                "com_sex_P_cowgirl_Refuse_Coerced_30_2": "$self$ clutches their clothes without looking up, pleading softly: \"...Please... spare me this one...\""
+                "com_sex_P_cowgirl_Refuse_Coerced_30_2": "$self$ clenches their fingers without looking up, pleading softly: \"...Please... spare me this one...\"",
+                "pd_coerced_com_sex_P_cowgirl_Climax_receiver_1": "$self$ shudders uncontrollably as tears slip down their cheeks, voice breaking: \"...No... stop... ngh...\"",
+                "pd_coerced_com_sex_P_cowgirl_Climax_receiver_2": "$self$ clenches their fingers tight, trembling in humiliation and helplessness through the forced climax.",
+                "pd_coerced_com_sex_P_cowgirl_receiver_1": "$self$ bites their lip against the trembling, eyes welling up: \"...Ngh... d-don't be so rough...\"",
+                "pd_coerced_com_sex_P_cowgirl_receiver_2": "$self$ clenches their fingers and turns their face away, choking back a whimper.",
+                "pd_coerced_com_sex_P_cowgirl_Refuse_receiver_1": "$self$ shrinks back pale-faced, voice shaking: \"...I've already gone along with so much... please, not this...\"",
+                "pd_coerced_com_sex_P_cowgirl_Refuse_receiver_2": "$self$ clenches their fingers and shakes their head in fear: \"...Please... spare me this time...\""
             }
         }
     }

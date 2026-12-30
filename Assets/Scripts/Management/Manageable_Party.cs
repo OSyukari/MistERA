@@ -412,6 +412,13 @@ public class Manageable_Party : I_IsJobGiver
         if (runBeginEvent) ExpeditionUtility.StartBeginEvent(Job);
     }
 
+    internal static bool CanFightWhenAwake(Character_Trainable c)
+    {
+        if (c == null) return false;
+        if (c.canFight) return true;
+        return c.isSleeping && !c.isTimeStopped && (c.Stats?.HP == null || c.Stats.HP.Value > 0);
+    }
+
     /// <summary>
     /// 
     /// </summary>
@@ -428,7 +435,7 @@ public class Manageable_Party : I_IsJobGiver
             var cannotFightCharas = new List<Character_Trainable>();
             foreach (var c in this.ManagedChara)
             {
-                if (this.charaPartyComposition.ContainsKey(c.RefID) && !c.canFight)
+                if (this.charaPartyComposition.ContainsKey(c.RefID) && !CanFightWhenAwake(c))
                 {
                     cannotFightNames.Add(c.FirstName);
                     cannotFightCharas.Add(c);
@@ -576,7 +583,7 @@ public class Manageable_Party : I_IsJobGiver
         bool canAct = true;
         foreach(var i in this.ManagedChara)
         {
-            if (!i.canAct && !i.isSleeping)
+            if (i.Stats != null && i.Stats.isConsciousnessUnconscious && !i.isSleeping)
             {
                 canAct = false;
                 ttips.Add(LocalizeDictionary.QueryThenParse("ui_management_partyAvailability_cannotAct").Replace("$name$", i.FirstName));

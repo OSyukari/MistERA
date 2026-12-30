@@ -6466,7 +6466,7 @@
                 "shower_opt_let_npcs_expel": "让她们各自自行处理",
                 "shower_player_expel_question": "$doer.firstname$体内也还积存着浊液。要怎么处理？",
                 "shower_opt_let_npc_help_expel": "让$firstname$帮忙扒开排出",
-                "shower_group_bath_soak": "清洗彻底完成后，大家一起泡进温热的浴池，舒舒服服地享受着蒸腾的热气与片刻宁静。",
+                "shower_group_bath_soak": "清洗完成后，众人陆续泡进温热的浴池，水汽在封闭的浴室里缓缓升腾。",
                 "shower_group_end": "水汽渐渐散去，众人先后起身关掉花洒，结束了这次共浴。",
                 "shower_passive_begin": "$doer.firstname$看着毫无反应、一动不动的$current_passive.firstname$，将其衣物卸下，准备亲自替对方清洗身体。",
                 "shower_passive_wash_question": "温水流过毫无防备的$current_passive.firstname$的肌肤。要清洗哪里？",

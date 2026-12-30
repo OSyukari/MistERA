@@ -79,6 +79,8 @@ public static class TA_KojoTemplate
         /// these requirement fields - the role's speaker lands there in every state the `when` facts allow.
         /// </summary>
         public JObject fallback;
+        /// <summary>Optional requirement alternatives: at least one enabled branch at or under the path must have own lines and match one of these normalized requirements.</summary>
+        public List<JObject> requireAny = new List<JObject>();
         /// <summary>Optional name in findings (default: the path's leaf labels).</summary>
         public string label;
     }
@@ -155,6 +157,8 @@ public static class TA_KojoTemplate
         /// requireSelfAction / requireTargetAction false (a state the command never allows needs no field).
         /// </summary>
         public bool doerUnaware, receiverUnaware;
+        /// <summary>Whether an NPC can take each side (CharaReq.allowNPC); player-only sides never speak kojo.</summary>
+        public bool doerCanBeNPC, receiverCanBeNPC;
         /// <summary>The player can order the command (TA_CommandCases.CaseFacts.orderable: comTag sex / allowedDuringSex).</summary>
         public bool orderable;
 
@@ -252,6 +256,9 @@ public static class TA_KojoTemplate
                         if (rq[k]["path"] is JArray rp) for (int g = 0; g < rp.Count; g++) r.path.Add((string)rp[g]);
                         if (rq[k]["when"] is JArray rw) for (int g = 0; g < rw.Count; g++) r.when.Add((string)rw[g]);
                         r.fallback = rq[k]["fallback"] as JObject;
+                        if (rq[k]["requireAny"] is JArray ra)
+                            for (int g = 0; g < ra.Count; g++)
+                                if (ra[g] is JObject rao) r.requireAny.Add(NormaliseRequirement(rao));
                         r.label = (string)rq[k]["label"];
                         t.required.Add(r);
                     }
@@ -841,7 +848,7 @@ public static class TA_KojoTemplate
             var r = c.tpl.required[i];
             bool applies = true;
             for (int k = 0; k < r.when.Count && applies; k++) applies = Fact(c.tpl, c.cmd, r.when[k]);
-            if (!applies || r.path.Count == 0) continue;
+            if (!applies || (r.path.Count == 0 && r.requireAny.Count == 0)) continue;
             // an override speaks for one side only: a path for the other side doesn't apply, its own side's role leaf
             // is the entry itself
             int start = 0;
@@ -870,9 +877,14 @@ public static class TA_KojoTemplate
                 RequiredFallback(c, top, leaves, role == c.cmd.side && start == 1 ? null : role, r, label);
                 continue;
             }
+            if (r.requireAny.Count > 0)
+            {
+                RequiredAnyBranch(c, top, leaves, r, label);
+                continue;
+            }
             if (FindPath(c.tpl, top, leaves, 0)) continue;
             // Shipped refusal entries can still satisfy the legacy receiver requirement by role.
-            if (c.tpl.id == "commandRefuse" && r.path.Count == 1 && r.path[0] == "receiver"
+            if (r.path.Count == 1 && r.path[0] == "receiver" && FindLeaf(c.tpl, "receiverDeclined") != null
                 && FindPath(c.tpl, top, new List<Leaf> { FindLeaf(c.tpl, "receiverDeclined") }, 0)) continue;
             c.into.Add(Finding("templateRequiredLeaf", c.provider, c.entryID, null, "template", c.tpl.id,
                 "leaf", label, "when", string.Join("、", r.when)));
@@ -933,6 +945,66 @@ public static class TA_KojoTemplate
         }
     }
 
+    static void RequiredAnyBranch(Ctx c, List<ResponseEntry.Variant> top, List<Leaf> leaves, Required r, string label)
+    {
+        var roots = new List<ResponseEntry.Variant>();
+        if (leaves.Count == 0)
+        {
+            for (int i = 0; i < top.Count; i++) if (top[i] != null && !top[i].disabled) roots.Add(top[i]);
+        }
+        else
+        {
+            CollectPathNodes(c.tpl, top, leaves, 0, roots);
+            if (r.path.Count == 1 && r.path[0] == "receiver")
+            {
+                var declLeaf = FindLeaf(c.tpl, "receiverDeclined");
+                if (declLeaf != null) CollectPathNodes(c.tpl, top, new List<Leaf> { declLeaf }, 0, roots);
+            }
+        }
+        for (int i = 0; i < roots.Count; i++)
+            if (HasMatchingBranch(c.tpl, roots[i], r.requireAny)) return;
+        c.into.Add(Finding("templateRequiredLeaf", c.provider, c.entryID, null, "template", c.tpl.id,
+            "leaf", label, "when", string.Join("、", r.when)));
+    }
+
+    static void CollectPathNodes(Template tpl, List<ResponseEntry.Variant> list, List<Leaf> leaves, int idx, List<ResponseEntry.Variant> found)
+    {
+        if (list == null) return;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var v = list[i];
+            if (v == null || v.disabled || MatchMisplaced(tpl, v) != null) continue;
+            var axes = Classify(tpl, v);
+            if (axes.Count == 0 || tpl.axes[axes[0]].kind != "ep") continue;
+            if (LeafMatches(leaves[idx], v))
+            {
+                if (idx == leaves.Count - 1) found.Add(v);
+                else CollectPathNodes(tpl, v.variants, leaves, idx + 1, found);
+            }
+            else CollectPathNodes(tpl, v.variants, leaves, idx, found);
+        }
+    }
+
+    static bool HasMatchingBranch(Template tpl, ResponseEntry.Variant node, List<JObject> requireAny)
+    {
+        if (node == null || node.disabled || MatchMisplaced(tpl, node) != null) return false;
+        if (HasOwnLines(node))
+        {
+            var cur = Req(node);
+            for (int k = 0; k < requireAny.Count; k++)
+            {
+                bool ok = true;
+                foreach (var p in requireAny[k].Properties())
+                    if (!JToken.DeepEquals(cur[p.Name], p.Value)) { ok = false; break; }
+                if (ok) return true;
+            }
+        }
+        if (node.variants != null)
+            for (int i = 0; i < node.variants.Count; i++)
+                if (HasMatchingBranch(tpl, node.variants[i], requireAny)) return true;
+        return false;
+    }
+
     /// <summary>A `when` fact of the key's commands (TA_KojoIndex.AddFacts); unknown names never hold.</summary>
     static bool Fact(Template tpl, CommandKey cmd, string w)
     {
@@ -945,6 +1017,8 @@ public static class TA_KojoTemplate
             case "allDoers": return cmd.allDoers;
             case "doerUnaware": return cmd.doerUnaware;
             case "receiverUnaware": return cmd.receiverUnaware;
+            case "doerCanBeNPC": return cmd.doerCanBeNPC;
+            case "receiverCanBeNPC": return cmd.receiverCanBeNPC;
             case "orderable": return cmd.orderable;
         }
         warnings.Add($"{tpl.id} required: unknown fact {w}");

@@ -547,4 +547,152 @@ public class ExpeditionMemberBadgeTests
             StringAssert.DoesNotContain("$keyword$", expRate);
         }
     }
+
+    private static void SetupSameHourExpeditionEnv(TestHarness h, Manageable_Party party)
+    {
+        var dict = (Dictionary<string, string>)typeof(LocalizeDictionary)
+            .GetField("_cacheResult", BindingFlags.Static | BindingFlags.NonPublic)
+            .GetValue(null);
+        dict["ui_management_expedition_reason_cannotFight"] = "无法战斗";
+        dict["ui_management_expeditionJob_start"] = "准备出发";
+        dict["ui_management_expeditionJob_cancel_cannotFight"] = "$names$无法战斗";
+        dict["ui_management_expedition_mainLog_musterFailed"] = "【远征延后 - $party$】$expName$（$details$）";
+
+        scr_System_Time.current.LoadSerializable(new scr_System_Time_Serializable
+        {
+            startDate = new DateTime(1980, 8, 1, 7, 0, 0),
+            currentDate = new DateTime(1980, 8, 4, 7, 0, 0),
+        });
+
+        var mapPlans = scr_System_Serializer.current.MasterList.MapPlans;
+        var memberTypes = (Dictionary<string, MemberType>)mapPlans.GetType()
+            .GetField("ID_Dictionary_MemberType", AllInstance)
+            .GetValue(mapPlans);
+        memberTypes[FactionUtility.MemberTypeID_Member] = new MemberType { ID = FactionUtility.MemberTypeID_Member };
+        memberTypes[FactionUtility.MemberTypeID_None] = new MemberType { ID = FactionUtility.MemberTypeID_None };
+
+        var expBase = new Expedition { ExpeditionID = "test_exp", DurationHour = 4 };
+        typeof(ExpeditionInstance).GetField("_base", NonPublicInstance).SetValue(party.Job.Expedition, expBase);
+        party.StartHour = 7;
+    }
+
+    private static void RosterMemberInOwnerFaction(TestHarness h, Manageable_Party party, Character_Trainable c)
+    {
+        h.RosterMember(party, c);
+        var schedulesField = typeof(Manageable).GetField("charaSchedules", AllInstance);
+        var schedules = schedulesField?.GetValue(party.OwnerFaction) as Dictionary<int, Manageable.Job_Schedule>;
+        if (schedules == null)
+        {
+            schedules = new Dictionary<int, Manageable.Job_Schedule>();
+            schedulesField?.SetValue(party.OwnerFaction, schedules);
+        }
+        if (!schedules.ContainsKey(c.RefID)) schedules[c.RefID] = new Manageable.Job_Schedule();
+        typeof(Manageable).GetField("managedChara", NonPublicInstance)?.SetValue(party.OwnerFaction, null);
+    }
+
+    [Test]
+    public void SameHourArmingWhileMemberAsleepEntersGatheringAndTrimsSleep()
+    {
+        using (var h = new TestHarness())
+        {
+            // Starts in CampRoom (which is party.MainExit) to also verify gathering waits while she is asleep.
+            var hanako = h.CreateCharacter(1, "花子", sleeping: true, unconscious: true);
+            var sleepStatus = hanako.Stats.GetStatusByStringMatch(StatsUtility.Status_Sleeping);
+            sleepStatus.duration = 120;
+
+            var party = h.CreateParty(201, "party_2", "远征队 2", h.PlayerFaction, Job_Expedition.ExpeditionStatus.inactive);
+            SetupSameHourExpeditionEnv(h, party);
+            RosterMemberInOwnerFaction(h, party, hanako);
+
+            party.Job.ExpeditionActive = true;
+            party.Job.UpdateStatus(-1, -1, false);
+
+            Assert.AreEqual(Job_Expedition.ExpeditionStatus.gathering, party.Job.status,
+                "Same-hour arming with a healthy sleeping member should enter gathering instead of failing on cannotFight");
+            Assert.AreEqual(1, sleepStatus.duration,
+                "WakeForExpeditions should trim active sleep duration to 1 minute so the member wakes on the next tick");
+            Assert.AreEqual(119, hanako.ScheduledSleepMissingMinutes);
+        }
+    }
+
+    [Test]
+    public void SameHourArmingRespectsSleepUntilRestedAndReportsSleepingBlocker()
+    {
+        using (var h = new TestHarness())
+        {
+            var momoka = h.CreateCharacter(2, "桃香", sleeping: true, unconscious: true);
+            var sleepStatus = momoka.Stats.GetStatusByStringMatch(StatsUtility.Status_Sleeping);
+            sleepStatus.duration = 120;
+            momoka.SleepUntilRested = true;
+
+            var party = h.CreateParty(202, "party_2", "远征队 2", h.PlayerFaction, Job_Expedition.ExpeditionStatus.inactive);
+            SetupSameHourExpeditionEnv(h, party);
+            RosterMemberInOwnerFaction(h, party, momoka);
+
+            party.Job.ExpeditionActive = true;
+            party.Job.UpdateStatus(-1, -1, false);
+
+            Assert.AreEqual(Job_Expedition.ExpeditionStatus.gathering, party.Job.status);
+            Assert.AreEqual(120, sleepStatus.duration, "SleepUntilRested must not be trimmed");
+            Assert.AreEqual("正在睡眠", party.Job.GetMusterBlockerReason(momoka, true),
+                "Sleeping member should report 正在睡眠 rather than 无法战斗");
+        }
+    }
+
+    [Test]
+    public void NonSleepUnconsciousMemberStillFailsTryStartExpeditionAsCannotFight()
+    {
+        using (var h = new TestHarness())
+        {
+            var ako = h.CreateCharacter(3, "亚子", sleeping: false, unconscious: true);
+            var party = h.CreateParty(203, "party_1", "远征队 1", h.PlayerFaction, Job_Expedition.ExpeditionStatus.inactive);
+            SetupSameHourExpeditionEnv(h, party);
+            RosterMemberInOwnerFaction(h, party, ako);
+
+            party.Job.ExpeditionActive = true;
+            party.Job.UpdateStatus(-1, -1, false);
+
+            Assert.AreEqual(Job_Expedition.ExpeditionStatus.queued, party.Job.status,
+                "Non-sleep unconscious member must still fail TryStartExpedition");
+            Assert.AreEqual("无法战斗", party.Job.GetMusterBlockerReason(ako, true));
+        }
+    }
+
+    [Test]
+    public void SameHourArmingDuringTimestopStaysQueuedUntilTimeResumes()
+    {
+        using (var h = new TestHarness())
+        {
+            var hanako = h.CreateCharacter(4, "花子", sleeping: true, unconscious: true);
+            var sleepStatus = hanako.Stats.GetStatusByStringMatch(StatsUtility.Status_Sleeping);
+            sleepStatus.duration = 120;
+            var ayane = h.CreateCharacter(5, "绫音", sleeping: false, unconscious: false);
+
+            var party = h.CreateParty(204, "party_2", "远征队 2", h.PlayerFaction, Job_Expedition.ExpeditionStatus.inactive);
+            SetupSameHourExpeditionEnv(h, party);
+            RosterMemberInOwnerFaction(h, party, hanako);
+            RosterMemberInOwnerFaction(h, party, ayane);
+
+            scr_System_Time.current.timeStop = TimestopState.timestop;
+
+            Assert.AreEqual(PartyAvailability.Inactive, party.Availability,
+                "Both awake and sleeping members should remain queueable during timestop");
+
+            party.Job.ExpeditionActive = true;
+            party.Job.UpdateStatus(-1, -1, false);
+
+            Assert.AreEqual(Job_Expedition.ExpeditionStatus.queued, party.Job.status,
+                "Arming during timestop must stay queued without firing TryStartExpedition");
+            Assert.AreEqual(120, sleepStatus.duration,
+                "Sleep duration must not be trimmed while time is stopped");
+
+            scr_System_Time.current.timeStop = TimestopState.normal;
+            party.Job.UpdateStatus(-1, -1, false);
+
+            Assert.AreEqual(Job_Expedition.ExpeditionStatus.gathering, party.Job.status,
+                "Resuming time should immediately transition the queued same-hour party into gathering");
+            Assert.AreEqual(1, sleepStatus.duration,
+                "Resuming time should trim sleeping duration to 1 minute for gathering");
+        }
+    }
 }

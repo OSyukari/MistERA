@@ -58,16 +58,54 @@ public partial class EvaluationPackage : I_ResultStorage
             return this.hasCoercedPermission;
         }
     }
+    [JsonIgnore] public bool DoerHasCoercedPermission => doerHasCoercedPermission;
+    [JsonIgnore] public bool ReceiverHasCoercedPermission => receiverHasCoercedPermission;
+    [JsonIgnore] public Character_Trainable EffectiveMaster => Master ?? Doer;
+
+    /// <summary>
+    /// Speaker-scoped coerced permission flag: the effective master (Master ?? Doer) is never coerced;
+    /// non-master Doer uses doerHasCoercedPermission; non-master Receiver uses receiverHasCoercedPermission.
+    /// </summary>
+    public bool HasCoercedPermissionFor(Character_Trainable speaker)
+    {
+        if (speaker == null) return hasCoercedPermission;
+        var effMaster = EffectiveMaster;
+        if (effMaster != null && speaker == effMaster) return false;
+        if (speaker == Doer) return doerHasCoercedPermission;
+        if (speaker == Receiver) return receiverHasCoercedPermission;
+        return false;
+    }
+
+    static bool IsIntimidatedAfraidOf(Character_Trainable self, Character_Trainable pressureSource)
+    {
+        if (self == null || pressureSource == null || self == pressureSource || self.Relationships == null) return false;
+        if (!self.Relationships.HasIntimidatedPressure(pressureSource)) return false;
+        string attID = self.Relationships.GetCurrentAttitude()?.ID;
+        return attID == "character_attitude_afraid" || attID == "character_attitude_terrified";
+    }
+
     public static EPPermissionState ResolvePermissionState(I_ResultStorage ep, Character_Trainable self, Character_Trainable target)
     {
-        if (ep == null || !ep.HasPermission) return EPPermissionState.None;
-        if (ep.isForced || ep.HasCoercedPermission) return EPPermissionState.Coerced;
-        if (self != null && target != null && self.Relationships != null && self.Relationships.HasIntimidatedPressure(target))
-        {
-            string attID = self.Relationships.GetCurrentAttitude()?.ID;
-            if (attID == "character_attitude_afraid" || attID == "character_attitude_terrified")
-                return EPPermissionState.Coerced;
-        }
+        if (ep == null) return EPPermissionState.None;
+
+        Character_Trainable effMaster = null;
+        if (ep is EvaluationPackage rawEp) effMaster = rawEp.EffectiveMaster;
+        else if (ep is KojoCollector kol) effMaster = kol.ResolveEffectiveMaster();
+
+        bool selfIsMaster = self != null && effMaster != null && self == effMaster;
+        if (selfIsMaster)
+            return ep.HasPermission ? EPPermissionState.Granted : EPPermissionState.None;
+
+        bool speakerCoerced = ep is EvaluationPackage evalPkg && self != null
+            ? evalPkg.HasCoercedPermissionFor(self)
+            : ep.HasCoercedPermission;
+        if (speakerCoerced) return EPPermissionState.Coerced;
+
+        if (self != null && (IsIntimidatedAfraidOf(self, target) || IsIntimidatedAfraidOf(self, effMaster)))
+            return EPPermissionState.Coerced;
+
+        if (!ep.HasPermission) return EPPermissionState.None;
+        if (ep.isForced) return EPPermissionState.Coerced;
         return EPPermissionState.Granted;
     }
     [JsonIgnore]
@@ -930,7 +968,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
             receiverHasPermission = m2.hasPermission;
             hasPermission = doerHasPermission && receiverHasPermission;
-            receiverHasCoercedPermission = m2.hasCoercedPermission;
+            receiverHasCoercedPermission = m1.hasCoercedPermission || m2.hasCoercedPermission;
             hasCoercedPermission = doerHasCoercedPermission || receiverHasCoercedPermission;
 
             attitudeRate_neg_receiver = Math.Min(m1.attitudeRate_neg, m2.attitudeRate_neg);
@@ -1001,7 +1039,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // (e.g. masturbation) every time, whether or not a Master was involved.
         Modifiers m2 = Receiver != null ? CalculateWillingness(true, Doer, Receiver, isThreat) : null;
         doerHasPermission = m2 == null ? true : m2.hasPermission;
-        doerHasCoercedPermission = m2 != null && m2.hasCoercedPermission;
+        doerHasCoercedPermission = m1.hasCoercedPermission || (m2 != null && m2.hasCoercedPermission);
 
         if (m2 == null)
         {

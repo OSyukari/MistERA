@@ -157,10 +157,27 @@
                                 "pb_com_touch_fingers_Begin_10",
                                 "pb_com_touch_fingers_Begin_19",
                                 "pb_com_touch_fingers_Begin_20"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_touch_fingers_Begin_doer_1",
+                                        "pb_coerced_com_touch_fingers_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -457,11 +474,26 @@
                                         "pb_com_touch_fingers_33",
                                         "pb_com_touch_fingers_34"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_touch_fingers_doer_1",
+                                        "pb_coerced_com_touch_fingers_doer_2"
+                                    ]
                                 }
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -587,10 +619,29 @@
                                 "pb_com_touch_fingers_Refuse_5",
                                 "pb_com_touch_fingers_Refuse_6",
                                 "pb_com_touch_fingers_Refuse_7"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_touch_fingers_Refuse_doer_1",
+                                        "pb_coerced_com_touch_fingers_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
@@ -751,7 +802,13 @@
                 "pb_com_touch_fingers_Coerced_5_1": "$self$疼得缩了一下，眼里泛着泪光却不敢推开：\"……唔……好痛……别这样……\"",
                 "pb_com_touch_fingers_Coerced_6_2": "$self$僵硬地咬紧牙关，闷哼一声偏过头去，浑身都在发抖。",
                 "pb_com_touch_fingers_Refuse_Coerced_7_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
-                "pb_com_touch_fingers_Refuse_Coerced_8_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
+                "pb_com_touch_fingers_Refuse_Coerced_8_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_coerced_com_touch_fingers_Begin_doer_1": "$self$脸色发白，不敢违抗命令，只得颤抖着凑近$target$：“……我、我照做就是了……”",
+                "pb_coerced_com_touch_fingers_Begin_doer_2": "$self$低着头压住心里的恐惧，僵硬地按要求伸出手去。",
+                "pb_coerced_com_touch_fingers_doer_1": "$self$动作僵硬而迟疑，低声确认：“……这、这样可以了吗……请别发火……”",
+                "pb_coerced_com_touch_fingers_doer_2": "$self$脸色苍白地收回些许动作，眼神始终躲闪着不敢看$target$。",
+                "pb_coerced_com_touch_fingers_Refuse_doer_1": "$self$手抖着停了下来，低着头小声恳求：“……对不起，我真的不敢……”",
+                "pb_coerced_com_touch_fingers_Refuse_doer_2": "$self$脸色煞白地退开半步：“……求你别逼我做这个……”"
             },
             "en-us": {
                 "pb_com_touch_fingers_Begin_Coerced_1_1": "$self$ tenses up and dares not push $target$ away: \"...Ngh... p-please finish quickly...\"",
@@ -761,7 +818,13 @@
                 "pb_com_touch_fingers_Coerced_5_1": "$self$ winces in pain, eyes watering yet too afraid to push back: \"...Ngh... that hurts... please...\"",
                 "pb_com_touch_fingers_Coerced_6_2": "$self$ clenches their teeth with a muffled groan, turning away as their whole body shakes.",
                 "pb_com_touch_fingers_Refuse_Coerced_7_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
-                "pb_com_touch_fingers_Refuse_Coerced_8_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+                "pb_com_touch_fingers_Refuse_Coerced_8_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_coerced_com_touch_fingers_Begin_doer_1": "Pale and unable to refuse, $self$ leans toward $target$ trembling: \"...I-I'll do as you say...\"",
+                "pb_coerced_com_touch_fingers_Begin_doer_2": "$self$ keeps their head down to hide their fear, reaching out stiffly as ordered.",
+                "pb_coerced_com_touch_fingers_doer_1": "$self$'s movements stay stiff and hesitant as they ask quietly: \"...I-is this enough... please don't be mad...\"",
+                "pb_coerced_com_touch_fingers_doer_2": "$self$ pulls back slightly pale-faced, eyes darting away from $target$.",
+                "pb_coerced_com_touch_fingers_Refuse_doer_1": "$self$ stops with shaking hands, pleading with head bowed: \"...I'm sorry, I really can't...\"",
+                "pb_coerced_com_touch_fingers_Refuse_doer_2": "$self$ steps back pale-faced: \"...Please don't force me to do this...\""
             }
         }
     }

@@ -5,7 +5,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_device_insert_V_onTarget_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -115,6 +115,21 @@
                                         "pd_com_device_insert_V_onTarget_Begin_restrained_1",
                                         "pd_com_device_insert_V_onTarget_Begin_restrained_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_Begin_receiver_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_Begin_receiver_2"
+                                    ]
                                 }
                             ]
                         },
@@ -132,6 +147,23 @@
                             "responses": [
                                 "pd_com_device_insert_V_onTarget_Begin_doer_1",
                                 "pd_com_device_insert_V_onTarget_Begin_doer_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_Begin_doer_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -141,7 +173,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_device_insert_V_onTarget",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -267,6 +299,21 @@
                                         "pd_com_device_insert_V_onTarget_woken_1",
                                         "pd_com_device_insert_V_onTarget_woken_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_receiver_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_receiver_2"
+                                    ]
                                 }
                             ]
                         },
@@ -284,6 +331,23 @@
                             "responses": [
                                 "pd_com_device_insert_V_onTarget_doer_1",
                                 "pd_com_device_insert_V_onTarget_doer_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_doer_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -293,7 +357,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_device_insert_V_onTarget_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -343,6 +407,23 @@
                                         "pd_com_device_insert_V_onTarget_Refuse_woken_refuse_1",
                                         "pd_com_device_insert_V_onTarget_Refuse_woken_refuse_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_Refuse_receiver_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ]
                         },
@@ -360,6 +441,25 @@
                             "responses": [
                                 "pd_com_device_insert_V_onTarget_Refuse_doer_1",
                                 "pd_com_device_insert_V_onTarget_Refuse_doer_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_Refuse_doer_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ]
@@ -369,7 +469,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_device_insert_V_onTarget_Climax",
-                    "template": "commandClimax",
+                    "template": "commandClimax_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
@@ -386,6 +486,23 @@
                                 "pd_com_device_insert_V_onTarget_Climax_recv_1",
                                 "pd_com_device_insert_V_onTarget_Climax_recv_2",
                                 "pd_com_device_insert_V_onTarget_Climax_recv_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_Climax_receiver_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_Climax_receiver_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -403,6 +520,23 @@
                                 "pd_com_device_insert_V_onTarget_Climax_doer_1",
                                 "pd_com_device_insert_V_onTarget_Climax_doer_2",
                                 "pd_com_device_insert_V_onTarget_Climax_doer_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pd_coerced_com_device_insert_V_onTarget_Climax_doer_1",
+                                        "pd_coerced_com_device_insert_V_onTarget_Climax_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -448,7 +582,41 @@
                 "pd_com_device_insert_V_onTarget_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你要对我塞入器具吗？”$self$挣了挣束缚，语气发紧。",
                 "pd_com_device_insert_V_onTarget_Begin_restrained_2": "挣不开身上的束缚，$self$咬住下唇盯着$target$，只能眼睁睁看着对方靠近。",
                 "pd_com_device_insert_V_onTarget_Refuse_woken_refuse_1": "“等等！我刚被你弄醒，别趁人睡着就乱来啊！”$self$猛地清醒过来，立刻推开了$target$。",
-                "pd_com_device_insert_V_onTarget_Refuse_woken_refuse_2": "刚睁开眼就遇上这种事，$self$又惊又气地护住身子，果断拒绝了。"
+                "pd_com_device_insert_V_onTarget_Refuse_woken_refuse_2": "刚睁开眼就遇上这种事，$self$又惊又气地护住身子，果断拒绝了。",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_receiver_1": "看到$target$手里的器具，$self$脸色瞬间煞白，浑身发抖却不敢躲：“……求你了，轻、轻一点……”",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_receiver_2": "$self$死死攥紧手指闭上眼，身体僵硬得动弹不得，只能任由$target$摆布。",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_doer_1": "$self$握着器具的手微微发抖，不敢违抗，低声道：“……我、我知道了，我照做就是了……”",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_doer_2": "$self$脸色发白地低下头，僵硬地按命令将器具凑向$target$。",
+                "pd_coerced_com_device_insert_V_onTarget_receiver_1": "$self$浑身颤抖着咬紧下唇，眼角泛起泪光：“……唔……太难受了……求你停下……”",
+                "pd_coerced_com_device_insert_V_onTarget_receiver_2": "$self$无力地偏过头去，压抑着喉间的呜咽不敢大声反抗。",
+                "pd_coerced_com_device_insert_V_onTarget_doer_1": "$self$僵硬地照命令操作着，低着头不敢看$target$的反应：“……这、这样可以了吗……”",
+                "pd_coerced_com_device_insert_V_onTarget_doer_2": "$self$脸色苍白地收回些许力道，手指仍止不住地轻颤。",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_receiver_1": "$self$惊恐地往后缩，声音发颤：“……不要用那个……求你了……”",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_receiver_2": "$self$死死护住身子摇着头，眼眶泛红：“……那个真的不行……”",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_doer_1": "$self$颤抖着松开手，脸色煞白地恳求：“……对不起，我真的不敢用这个……”",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_doer_2": "$self$低着头连连摇头，声音发紧：“……求你别逼我……”",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_receiver_1": "$self$浑身剧烈抽搐，眼泪止不住地滑落，无力地呜咽：“……不要……停下来……受不了了……”",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_receiver_2": "$self$死死咬住嘴唇，在被迫逼出的高潮里浑身发抖，眼神满是屈辱与恐惧。",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_doer_1": "$self$僵硬地按着指令，在混乱与恐惧中呼吸彻底失控，低着头不敢发出声音。",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_doer_2": "$self$脸色涨红又发白，浑身微微抽搐，死死攥紧手指不敢抬头。"
+            },
+            "en-us": {
+                "pd_coerced_com_device_insert_V_onTarget_Begin_receiver_1": "Seeing the device in $target$'s hand, $self$ goes pale and trembles without daring to pull away: \"...Please, b-be gentle...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_receiver_2": "$self$ clenches their fingers and squeezes their eyes shut, frozen rigid as $target$ moves in.",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_doer_1": "$self$'s hand trembles around the device as they murmur: \"...I-I understand, I'll do as you say...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Begin_doer_2": "$self$ lowers their pale face, stiffly bringing the device toward $target$ as ordered.",
+                "pd_coerced_com_device_insert_V_onTarget_receiver_1": "$self$ trembles and bites their lip, eyes glistening: \"...Ngh... it's too much... please stop...\"",
+                "pd_coerced_com_device_insert_V_onTarget_receiver_2": "$self$ turns their head away weakly, stifling a whimper without daring to resist.",
+                "pd_coerced_com_device_insert_V_onTarget_doer_1": "$self$ operates it stiffly as ordered, avoiding $target$'s gaze: \"...I-is that enough...?\"",
+                "pd_coerced_com_device_insert_V_onTarget_doer_2": "$self$ eases back pale-faced, fingers still unable to stop trembling.",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_receiver_1": "$self$ shrinks back in terror, voice shaking: \"...Not that... please...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_receiver_2": "$self$ shields themselves and shakes their head, eyes reddening: \"...Please, not with that...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_doer_1": "$self$ lets go with shaking hands, pleading pale-faced: \"...I'm sorry, I really can't use this...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Refuse_doer_2": "$self$ shakes their head with eyes down, voice tight: \"...Please don't force me...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_receiver_1": "$self$ shudders violently as tears spill over, whimpering weakly: \"...No... stop... I can't take it...\"",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_receiver_2": "$self$ bites their lip hard, trembling through a forced climax with humiliation and fear in their eyes.",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_doer_1": "$self$ loses control of their breathing amid fear and confusion, keeping their head down to stifle any sound.",
+                "pd_coerced_com_device_insert_V_onTarget_Climax_doer_2": "$self$ flushes then pales, trembling slightly with clenched fingers and eyes fixed downward."
             }
         }
     }

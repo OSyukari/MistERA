@@ -126,7 +126,24 @@
                             ],
                             "requirement": {
                                 "requireTargetAction": false
-                            }
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_initiateSex_doer_1",
+                                        "pb_coerced_com_interaction_initiateSex_doer_2"
+                                    ]
+                                }
+                            ]
                         },
                         {
                             "requireSelfReceiver": true,
@@ -248,7 +265,7 @@
                             }
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -373,17 +390,36 @@
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
                                 "pb_com_interaction_initiateSex_Refuse_5"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_initiateSex_Refuse_doer_1",
+                                        "pb_coerced_com_interaction_initiateSex_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             },
             {
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_interaction_initiateSex_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -516,6 +552,21 @@
                                         "pb_com_interaction_initiateSex_Begin_restrained_1",
                                         "pb_com_interaction_initiateSex_Begin_restrained_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_initiateSex_Begin_receiver_1",
+                                        "pb_coerced_com_interaction_initiateSex_Begin_receiver_2"
+                                    ]
                                 }
                             ]
                         },
@@ -528,6 +579,23 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "pb_com_interaction_initiateSex_Begin_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_interaction_initiateSex_Begin_doer_1",
+                                        "pb_coerced_com_interaction_initiateSex_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -636,13 +704,29 @@
                 "pb_com_interaction_initiateSex_Coerced_1_1": "$self$浑身僵硬地倒在身下，脸色发白地低下头：\"……我、我不会反抗的……请不要太过分……\"",
                 "pb_com_interaction_initiateSex_Coerced_2_2": "$self$攥紧衣角，声音细弱而发颤：\"……既然你这么坚持……我照做就是了……\"",
                 "pb_com_interaction_initiateSex_Refuse_Coerced_3_1": "$self$脸色发白地往后缩了缩，声音发颤：\"……我、我已经照做那么多了……这个真的不行……\"",
-                "pb_com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\""
+                "pb_com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$死死护住身子摇着头，眼里满是恐惧与抗拒：\"……求你了……别再逼我了……\"",
+                "pb_coerced_com_interaction_initiateSex_doer_1": "$self$压抑着颤抖，硬着头皮按要求靠近$target$，声音细弱：“……别生气，我已经照做了……”",
+                "pb_coerced_com_interaction_initiateSex_doer_2": "$self$眼神躲闪地避开$target$，僵硬地维持着被迫摆出的姿态。",
+                "pb_coerced_com_interaction_initiateSex_Refuse_doer_1": "$self$浑身发抖地退开半步，声音发紧：“……求你了，我真的下不去手……”",
+                "pb_coerced_com_interaction_initiateSex_Refuse_doer_2": "$self$脸色煞白地摇着头，低声恳求：“……别逼我做这种事……”",
+                "pb_coerced_com_interaction_initiateSex_Begin_receiver_1": "$self$攥紧身下的床单，浑身发颤却不敢推开$target$：“……快、快点结束吧……”",
+                "pb_coerced_com_interaction_initiateSex_Begin_receiver_2": "$self$脸色煞白地闭上眼，僵硬地承受着$target$压过来的动作，不敢反抗。",
+                "pb_coerced_com_interaction_initiateSex_Begin_doer_1": "$self$脸色发白地僵在原地，不敢违抗命令，只能颤着手慢慢靠近$target$：“……我、我照做就是了……”",
+                "pb_coerced_com_interaction_initiateSex_Begin_doer_2": "$self$咬紧下唇低下头，手指发颤地挪到$target$身前，僵硬地准备动手。"
             },
             "en-us": {
                 "pb_com_interaction_initiateSex_Coerced_1_1": "$self$ falls back stiffly, pale and averting their gaze: \"...I-I won't fight back... just please don't go too far...\"",
                 "pb_com_interaction_initiateSex_Coerced_2_2": "$self$ clutches their clothes, voice small and trembling: \"...If you insist... I'll do as you say...\"",
                 "pb_com_interaction_initiateSex_Refuse_Coerced_3_1": "$self$ shrinks back pale-faced, voice shaking: \"...I-I've already gone along with so much... please, not this...\"",
-                "pb_com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\""
+                "pb_com_interaction_initiateSex_Refuse_Coerced_4_2": "$self$ shields themselves and shakes their head, eyes wide with fear: \"...Please... don't push me any further...\"",
+                "pb_coerced_com_interaction_initiateSex_doer_1": "Suppressing a tremor, $self$ forces themselves to comply toward $target$ in a tiny voice: \"...Don't be angry, I'm doing it...\"",
+                "pb_coerced_com_interaction_initiateSex_doer_2": "$self$ avoids $target$'s eyes, holding the forced posture stiffly.",
+                "pb_coerced_com_interaction_initiateSex_Refuse_doer_1": "$self$ trembles and steps back half a pace, voice tight: \"...Please, I really can't bring myself to do this...\"",
+                "pb_coerced_com_interaction_initiateSex_Refuse_doer_2": "$self$ shakes their head pale-faced, pleading softly: \"...Please don't force me to do this...\"",
+                "pb_coerced_com_interaction_initiateSex_Begin_receiver_1": "$self$ grips the sheet beneath them, trembling yet afraid to push $target$ away: \"...P-please finish quickly...\"",
+                "pb_coerced_com_interaction_initiateSex_Begin_receiver_2": "$self$ squeezes their eyes shut pale-faced, enduring $target$'s advance rigidly without resisting.",
+                "pb_coerced_com_interaction_initiateSex_Begin_doer_1": "Pale and rigid, $self$ dares not disobey and reaches toward $target$ with trembling hands: \"...I-I'll do as ordered...\"",
+                "pb_coerced_com_interaction_initiateSex_Begin_doer_2": "$self$ bites their lip with eyes downcast, moving stiffly before $target$ with shaking hands."
             }
         }
     }

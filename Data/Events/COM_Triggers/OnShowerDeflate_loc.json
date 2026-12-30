@@ -120,7 +120,7 @@
                 "shower_opt_let_npcs_expel": "Let them handle it themselves",
                 "shower_player_expel_question": "$doer.firstname$ still has fluid pooled inside. How do you want to handle it?",
                 "shower_opt_let_npc_help_expel": "Let $firstname$ help expel",
-                "shower_group_bath_soak": "Clean at last, everyone settles into the warm bath together, soaking quietly in the soothing steam.",
+                "shower_group_bath_soak": "Once the washing is finished, everyone steps into the warm bath as steam rises quietly through the enclosed room.",
                 "shower_group_end": "As the steam thins, everyone steps out and shuts off the water, bringing the shared bath to an end.",
                 "shower_passive_begin": "$doer.firstname$ looks over the motionless, unresponsive $current_passive.firstname$, removes their clothes, and prepares to wash them.",
                 "shower_passive_wash_question": "Warm water runs over the defenseless $current_passive.firstname$. Where do you wash?",

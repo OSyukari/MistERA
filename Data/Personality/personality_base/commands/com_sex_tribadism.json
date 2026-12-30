@@ -20,6 +20,23 @@
                                 "pb_com_sex_tribadism_Climax_1",
                                 "pb_com_sex_tribadism_Climax_5",
                                 "pb_com_sex_tribadism_Climax_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_Climax_receiver_1",
+                                        "pb_coerced_com_sex_tribadism_Climax_receiver_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -33,10 +50,27 @@
                                 "pb_com_sex_tribadism_Climax_2",
                                 "pb_com_sex_tribadism_Climax_3",
                                 "pb_com_sex_tribadism_Climax_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_Climax_doer_1",
+                                        "pb_coerced_com_sex_tribadism_Climax_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandClimax"
+                    "template": "commandClimax_coerced"
                 }
             },
             {
@@ -136,6 +170,21 @@
                                         "pb_com_sex_tribadism_Begin_11",
                                         "pb_com_sex_tribadism_Begin_12"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_Begin_receiver_1",
+                                        "pb_coerced_com_sex_tribadism_Begin_receiver_2"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 开始 com_sex_tribadism",
@@ -155,10 +204,27 @@
                                 "pb_com_sex_tribadism_Begin_6",
                                 "pb_com_sex_tribadism_Begin_15",
                                 "pb_com_sex_tribadism_Begin_16"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_Begin_doer_1",
+                                        "pb_coerced_com_sex_tribadism_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ],
-                    "template": "commandAct"
+                    "template": "commandAct_coerced"
                 }
             },
             {
@@ -347,6 +413,21 @@
                                         "pb_com_sex_tribadism_24",
                                         "pb_com_sex_tribadism_25"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_receiver_1",
+                                        "pb_coerced_com_sex_tribadism_receiver_2"
+                                    ]
                                 }
                             ],
                             "_comment": "受方 com_sex_tribadism 结果",
@@ -378,11 +459,26 @@
                                         "pb_com_sex_tribadism_20",
                                         "pb_com_sex_tribadism_21"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_doer_1",
+                                        "pb_coerced_com_sex_tribadism_doer_2"
+                                    ]
                                 }
                             ]
                         }
                     ],
-                    "template": "commandResult"
+                    "template": "commandResult_coerced"
                 }
             },
             {
@@ -478,6 +574,23 @@
                                         "pb_com_sex_tribadism_Refuse_11",
                                         "pb_com_sex_tribadism_Refuse_12"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_Refuse_receiver_1",
+                                        "pb_coerced_com_sex_tribadism_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ],
                             "responses": [
@@ -497,10 +610,29 @@
                                 "pb_com_sex_tribadism_Refuse_4",
                                 "pb_com_sex_tribadism_Refuse_5",
                                 "pb_com_sex_tribadism_Refuse_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_sex_tribadism_Refuse_doer_1",
+                                        "pb_coerced_com_sex_tribadism_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ],
-                    "template": "commandRefuse"
+                    "template": "commandRefuse_coerced"
                 }
             }
         ]
@@ -585,9 +717,42 @@
                 "pb_com_sex_tribadism_Climax_5": "一股热流猛地涌出小穴，$self$仰头急喘，腿根剧烈发抖着夹紧了$target$的腰。",
                 "pb_com_sex_tribadism_Climax_6": "“哈啊……”在高潮的余韵里，$self$浑身发软地靠在$target$身上，喘了半天才缓过气。",
                 "pb_com_sex_tribadism_Refuse_11": "睡意还沉着，$self$翻了个身躲开：“我现在浑身没劲，等会儿再说行不行？”",
-                "pb_com_sex_tribadism_Refuse_12": "“别闹，我刚醒过来。”$self$打了个哈欠拉起被角挡在身前，明确摆手拒绝。"
+                "pb_com_sex_tribadism_Refuse_12": "“别闹，我刚醒过来。”$self$打了个哈欠拉起被角挡在身前，明确摆手拒绝。",
+                "pb_coerced_com_sex_tribadism_Climax_receiver_1": "$self$浑身不受控制地抽搐，泪水滑落脸颊，声音破碎：“……不要……停下来……唔……”",
+                "pb_coerced_com_sex_tribadism_Climax_receiver_2": "$self$死死攥紧手指，在被迫到来的高潮里满脸屈辱与无助地颤抖着。",
+                "pb_coerced_com_sex_tribadism_Climax_doer_1": "$self$呼吸骤然失控，脸色涨红又发白，强咬着嘴唇不让羞耻的呜咽泄出来。",
+                "pb_coerced_com_sex_tribadism_Climax_doer_2": "$self$浑身微微痉挛着停顿了一瞬，眼里满是慌乱与屈辱，却仍不敢抬头看$target$。",
+                "pb_coerced_com_sex_tribadism_Begin_receiver_1": "$self$攥紧身下的床单，浑身发颤却不敢推开$target$：“……快、快点结束吧……”",
+                "pb_coerced_com_sex_tribadism_Begin_receiver_2": "$self$脸色煞白地闭上眼，僵硬地承受着$target$压过来的动作，不敢反抗。",
+                "pb_coerced_com_sex_tribadism_Begin_doer_1": "$self$脸色发白地低下头，不敢违抗，只能颤抖着按要求开始动作：“……别生气，我照做就是了……”",
+                "pb_coerced_com_sex_tribadism_Begin_doer_2": "$self$咬紧下唇压抑着恐惧，僵硬地凑近$target$，机械地照指令服侍起来。",
+                "pb_coerced_com_sex_tribadism_receiver_1": "$self$咬紧嘴唇忍住颤抖，眼角渗出湿意：“……唔……别、别再这么用力了……”",
+                "pb_coerced_com_sex_tribadism_receiver_2": "$self$死死攥紧手指偏过头去，压抑着喉间的呜咽不敢出声。",
+                "pb_coerced_com_sex_tribadism_doer_1": "$self$低着头不敢看$target$，机械地继续手上的动作：“……这、这样可以了吗……”",
+                "pb_coerced_com_sex_tribadism_doer_2": "$self$脸色发白地咬着下唇，强忍着屈辱与颤抖维持着节奏，生怕惹恼对方。",
+                "pb_coerced_com_sex_tribadism_Refuse_receiver_1": "$self$脸色煞白地往后缩，声音发颤：“……我已经照做那么多了……这个真的不行……”",
+                "pb_coerced_com_sex_tribadism_Refuse_receiver_2": "$self$死死攥紧手指摇着头，眼里满是恐惧：“……求你了……饶了我这一回吧……”",
+                "pb_coerced_com_sex_tribadism_Refuse_doer_1": "$self$浑身发抖地停下动作，脸色发白地低声求饶：“……对不起，我真的做不到了……”",
+                "pb_coerced_com_sex_tribadism_Refuse_doer_2": "$self$低着头不敢看$target$，声音带着哭腔：“……求你了……别再逼我了……”"
             },
-            "en-us": {}
+            "en-us": {
+                "pb_coerced_com_sex_tribadism_Climax_receiver_1": "$self$ shudders uncontrollably as tears slip down their cheeks, voice breaking: \"...No... stop... ngh...\"",
+                "pb_coerced_com_sex_tribadism_Climax_receiver_2": "$self$ clenches their fingers tight, trembling in humiliation and helplessness through the forced climax.",
+                "pb_coerced_com_sex_tribadism_Climax_doer_1": "$self$'s breathing breaks completely, flushing then paling as they bite their lip to trap a humiliated whimper.",
+                "pb_coerced_com_sex_tribadism_Climax_doer_2": "$self$ freezes for a shuddering moment, eyes full of panic and shame, still afraid to look at $target$.",
+                "pb_coerced_com_sex_tribadism_Begin_receiver_1": "$self$ grips the sheet beneath them, trembling yet afraid to push $target$ away: \"...P-please finish quickly...\"",
+                "pb_coerced_com_sex_tribadism_Begin_receiver_2": "$self$ squeezes their eyes shut pale-faced, enduring $target$'s advance rigidly without resisting.",
+                "pb_coerced_com_sex_tribadism_Begin_doer_1": "$self$ lowers their pale face, daring not disobey as they begin trembling: \"...Don't be angry, I'll do it...\"",
+                "pb_coerced_com_sex_tribadism_Begin_doer_2": "$self$ bites their lip to hold back fear, leaning in stiffly to obey mechanically.",
+                "pb_coerced_com_sex_tribadism_receiver_1": "$self$ bites their lip against the trembling, eyes welling up: \"...Ngh... d-don't be so rough...\"",
+                "pb_coerced_com_sex_tribadism_receiver_2": "$self$ clenches their fingers and turns their face away, choking back a whimper.",
+                "pb_coerced_com_sex_tribadism_doer_1": "$self$ keeps their eyes down away from $target$, moving mechanically: \"...I-is this alright...?\"",
+                "pb_coerced_com_sex_tribadism_doer_2": "$self$ bites their lip pale-faced, enduring the humiliation and shaking lest they provoke anger.",
+                "pb_coerced_com_sex_tribadism_Refuse_receiver_1": "$self$ shrinks back pale-faced, voice shaking: \"...I've already gone along with so much... please, not this...\"",
+                "pb_coerced_com_sex_tribadism_Refuse_receiver_2": "$self$ clenches their fingers and shakes their head in fear: \"...Please... spare me this time...\"",
+                "pb_coerced_com_sex_tribadism_Refuse_doer_1": "$self$ stops trembling, pleading pale-faced in a whisper: \"...I'm sorry, I really can't do any more...\"",
+                "pb_coerced_com_sex_tribadism_Refuse_doer_2": "$self$ keeps their head down away from $target$, voice cracking: \"...Please... don't push me any further...\""
+            }
         }
     }
 }

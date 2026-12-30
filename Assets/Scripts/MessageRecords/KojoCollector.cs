@@ -111,6 +111,12 @@ public class KojoCollector : I_ResultStorage, I_Records
             return this.hasCoercedPermission;
         }
     }
+    internal Character_Trainable ResolveEffectiveMaster()
+    {
+        if (sourceEP != null) return sourceEP.EffectiveMaster;
+        if (masterRef >= 0) return scr_System_CampaignManager.current?.FindInstanceByID(masterRef);
+        return null;
+    }
     [JsonIgnore]
     public bool isForced
     {
@@ -253,6 +259,7 @@ public class KojoCollector : I_ResultStorage, I_Records
         newinstance.isRequestAccepted = isRequestAccepted;
         newinstance.hasPackageData = hasPackageData;
         newinstance.hasPermission = hasPermission;
+        newinstance.hasCoercedPermission = hasCoercedPermission;
         // First-experience kojo copies its tags before lookup. Keep the same AP-scoped voice.
         if (sourceEP?.Package?.MachinePossession == true) newinstance.sourceEP = sourceEP;
         newinstance.isStrongP = isStrongP;
@@ -407,6 +414,12 @@ public class KojoCollector : I_ResultStorage, I_Records
         if (ep == null) return;
         hasPackageData = true;
         hasPermission = ep.hasPermission;
+        var effMasterRec = ep.Master ?? ep.Doer;
+        bool ownerIsMasterRec = effMasterRec != null && effMasterRec.Match(Owner);
+        if (ownerIsMasterRec) hasCoercedPermission = false;
+        else if (ep.Doer != null && ep.Doer.Match(Owner)) hasCoercedPermission = ep.doerHasCoercedPermission;
+        else if (ep.Receiver != null && ep.Receiver.Match(Owner)) hasCoercedPermission = ep.receiverHasCoercedPermission;
+        else hasCoercedPermission = false;
         isStrongP = ep.isStrongP;
 
         var targetCandidate = Owner.Relationships.FindRelationshipWith(target.baseID);
@@ -485,7 +498,6 @@ public class KojoCollector : I_ResultStorage, I_Records
         }
 
         IsForced = ep.isForced;
-        hasCoercedPermission = ep.HasCoercedPermission;
 
         isPlayerInvolved = isPlayerInvolved || ep.isPlayerInvolved;
         isRequestAccepted = ep.requestAccepted;
@@ -502,6 +514,7 @@ public class KojoCollector : I_ResultStorage, I_Records
         sourceEP = ep;
         hasPackageData = true;
         hasPermission = ep.hasPermission;
+        hasCoercedPermission = ep.HasCoercedPermissionFor(Owner);
         isStrongP = ep.isStrongP;
         if (ep.Package != null) this.apStatus = ep.Package.internalState;
         if (ep.Doer == Owner)
@@ -563,7 +576,6 @@ public class KojoCollector : I_ResultStorage, I_Records
         }
 
         IsForced = ep.isForced;
-        hasCoercedPermission = ep.HasCoercedPermission;
 
         // first experience happening in this interaction (firstexp_[class] / firstexp_partner_[class]) - added to a copy,
         // selfTags above is the EP's own cached tag list

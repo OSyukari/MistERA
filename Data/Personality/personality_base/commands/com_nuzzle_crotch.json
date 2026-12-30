@@ -5,7 +5,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_nuzzle_crotch_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -114,6 +114,21 @@
                                         "pb_com_nuzzle_crotch_Begin_restrained_1",
                                         "pb_com_nuzzle_crotch_Begin_restrained_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_nuzzle_crotch_Begin_receiver_1",
+                                        "pb_coerced_com_nuzzle_crotch_Begin_receiver_2"
+                                    ]
                                 }
                             ]
                         },
@@ -130,6 +145,23 @@
                             "responses": [
                                 "pb_com_nuzzle_crotch_Begin_doer_1",
                                 "pb_com_nuzzle_crotch_Begin_doer_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_nuzzle_crotch_Begin_doer_1",
+                                        "pb_coerced_com_nuzzle_crotch_Begin_doer_2"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -139,7 +171,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_nuzzle_crotch",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requirement": {
@@ -294,6 +326,21 @@
                                         "pb_com_nuzzle_crotch_woken_1",
                                         "pb_com_nuzzle_crotch_woken_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_nuzzle_crotch_receiver_1",
+                                        "pb_coerced_com_nuzzle_crotch_receiver_2"
+                                    ]
                                 }
                             ]
                         },
@@ -325,6 +372,21 @@
                                         "pb_com_nuzzle_crotch_doer_ok_1",
                                         "pb_com_nuzzle_crotch_doer_ok_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_nuzzle_crotch_doer_1",
+                                        "pb_coerced_com_nuzzle_crotch_doer_2"
+                                    ]
                                 }
                             ]
                         }
@@ -335,7 +397,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_nuzzle_crotch_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -385,6 +447,23 @@
                                         "pb_com_nuzzle_crotch_Refuse_woken_refuse_1",
                                         "pb_com_nuzzle_crotch_Refuse_woken_refuse_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "受方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_nuzzle_crotch_Refuse_receiver_1",
+                                        "pb_coerced_com_nuzzle_crotch_Refuse_receiver_2"
+                                    ],
+                                    "useActiveTags": false
                                 }
                             ]
                         },
@@ -402,6 +481,25 @@
                             "responses": [
                                 "pb_com_nuzzle_crotch_Refuse_doer_1",
                                 "pb_com_nuzzle_crotch_Refuse_doer_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "forced"
+                                    ],
+                                    "_comment": "施方（被胁迫）",
+                                    "responses": [
+                                        "pb_coerced_com_nuzzle_crotch_Refuse_doer_1",
+                                        "pb_coerced_com_nuzzle_crotch_Refuse_doer_2"
+                                    ],
+                                    "useActiveTags": false
+                                }
                             ]
                         }
                     ]
@@ -445,7 +543,33 @@
                 "pb_com_nuzzle_crotch_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
                 "pb_com_nuzzle_crotch_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
                 "pb_com_nuzzle_crotch_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
-                "pb_com_nuzzle_crotch_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+                "pb_com_nuzzle_crotch_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。",
+                "pb_coerced_com_nuzzle_crotch_Begin_receiver_1": "$self$在$target$凑近的瞬间浑身一僵，脸色发白地低下头：“……别、别生气，我不会躲开的……”",
+                "pb_coerced_com_nuzzle_crotch_Begin_receiver_2": "$self$咬紧下唇不敢反抗，僵硬地承受着$target$的触碰。",
+                "pb_coerced_com_nuzzle_crotch_Begin_doer_1": "$self$脸色发白，不敢违抗命令，只得颤抖着凑近$target$：“……我、我照做就是了……”",
+                "pb_coerced_com_nuzzle_crotch_Begin_doer_2": "$self$低着头压住心里的恐惧，僵硬地按要求伸出手去。",
+                "pb_coerced_com_nuzzle_crotch_receiver_1": "$self$浑身发颤地别过脸，声音细弱：“……唔……请、请轻一点……”",
+                "pb_coerced_com_nuzzle_crotch_receiver_2": "$self$死死攥紧手指，低着头忍受着$target$的动作，不敢发出抗议。",
+                "pb_coerced_com_nuzzle_crotch_doer_1": "$self$动作僵硬而迟疑，低声确认：“……这、这样可以了吗……请别发火……”",
+                "pb_coerced_com_nuzzle_crotch_doer_2": "$self$脸色苍白地收回些许动作，眼神始终躲闪着不敢看$target$。",
+                "pb_coerced_com_nuzzle_crotch_Refuse_receiver_1": "$self$浑身轻颤着往后缩了缩，小声求饶：“……求你了，别碰那里……”",
+                "pb_coerced_com_nuzzle_crotch_Refuse_receiver_2": "$self$脸色发白地摇着头，眼里满是惊慌：“……我真的受不了了，拜托……”",
+                "pb_coerced_com_nuzzle_crotch_Refuse_doer_1": "$self$手抖着停了下来，低着头小声恳求：“……对不起，我真的不敢……”",
+                "pb_coerced_com_nuzzle_crotch_Refuse_doer_2": "$self$脸色煞白地退开半步：“……求你别逼我做这个……”"
+            },
+            "en-us": {
+                "pb_coerced_com_nuzzle_crotch_Begin_receiver_1": "$self$ goes rigid as $target$ closes in, lowering their pale face: \"...D-don't get angry, I won't pull away...\"",
+                "pb_coerced_com_nuzzle_crotch_Begin_receiver_2": "$self$ bites their lip without resisting, enduring $target$'s touch rigidly.",
+                "pb_coerced_com_nuzzle_crotch_Begin_doer_1": "Pale and unable to refuse, $self$ leans toward $target$ trembling: \"...I-I'll do as you say...\"",
+                "pb_coerced_com_nuzzle_crotch_Begin_doer_2": "$self$ keeps their head down to hide their fear, reaching out stiffly as ordered.",
+                "pb_coerced_com_nuzzle_crotch_receiver_1": "$self$ trembles and turns their face aside, voice tiny: \"...Ngh... p-please be gentle...\"",
+                "pb_coerced_com_nuzzle_crotch_receiver_2": "$self$ clenches their fingers tightly, enduring $target$'s touch with head bowed and no protest.",
+                "pb_coerced_com_nuzzle_crotch_doer_1": "$self$'s movements stay stiff and hesitant as they ask quietly: \"...I-is this enough... please don't be mad...\"",
+                "pb_coerced_com_nuzzle_crotch_doer_2": "$self$ pulls back slightly pale-faced, eyes darting away from $target$.",
+                "pb_coerced_com_nuzzle_crotch_Refuse_receiver_1": "$self$ shivers and pulls back slightly, pleading softly: \"...Please, don't touch there...\"",
+                "pb_coerced_com_nuzzle_crotch_Refuse_receiver_2": "$self$ shakes their head pale-faced, panic in their eyes: \"...I really can't take it, please...\"",
+                "pb_coerced_com_nuzzle_crotch_Refuse_doer_1": "$self$ stops with shaking hands, pleading with head bowed: \"...I'm sorry, I really can't...\"",
+                "pb_coerced_com_nuzzle_crotch_Refuse_doer_2": "$self$ steps back pale-faced: \"...Please don't force me to do this...\""
             }
         }
     }

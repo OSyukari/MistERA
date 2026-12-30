@@ -5,28 +5,46 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_partyInvite",
-                    "template": "commandResult",
+                    "template": "commandResult_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
-                            "requirement": {
-                                "requireSelfAttitudeKey": "Fear",
-                                "allowRecording": true
-                            },
-                            "extraSelfPortraitTags": [
-                                "fear",
-                                "trembling",
-                                "nervous"
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（被胁迫） ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyInvite_Result_Receiver_Fear_1",
+                                        "com_interaction_partyInvite_Result_Receiver_Fear_2",
+                                        "com_interaction_partyInvite_Result_Receiver_Fear_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方处于恐惧/害怕状态 ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyInvite_Result_Receiver_Fear_1",
+                                        "com_interaction_partyInvite_Result_Receiver_Fear_2",
+                                        "com_interaction_partyInvite_Result_Receiver_Fear_3"
+                                    ]
+                                }
                             ],
-                            "_comment": "受方处于恐惧/害怕状态 ｜ 接受",
-                            "responses": [
-                                "com_interaction_partyInvite_Result_Receiver_Fear_1",
-                                "com_interaction_partyInvite_Result_Receiver_Fear_2",
-                                "com_interaction_partyInvite_Result_Receiver_Fear_3"
-                            ]
-                        },
-                        {
-                            "requireSelfReceiver": true,
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                             "responses": [
                                 "com_interaction_partyInvite_Result_Receiver_1",
@@ -56,28 +74,46 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_partyInvite_Begin",
-                    "template": "commandAct",
+                    "template": "commandAct_coerced",
                     "variants": [
                         {
                             "requireSelfReceiver": true,
-                            "requirement": {
-                                "requireSelfAttitudeKey": "Fear",
-                                "allowRecording": true
-                            },
-                            "extraSelfPortraitTags": [
-                                "fear",
-                                "trembling",
-                                "nervous"
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（被胁迫） ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyInvite_Begin_Receiver_Fear_1",
+                                        "com_interaction_partyInvite_Begin_Receiver_Fear_2",
+                                        "com_interaction_partyInvite_Begin_Receiver_Fear_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方处于恐惧/害怕状态 ｜ 接受",
+                                    "responses": [
+                                        "com_interaction_partyInvite_Begin_Receiver_Fear_1",
+                                        "com_interaction_partyInvite_Begin_Receiver_Fear_2",
+                                        "com_interaction_partyInvite_Begin_Receiver_Fear_3"
+                                    ]
+                                }
                             ],
-                            "_comment": "受方处于恐惧/害怕状态 ｜ 接受",
-                            "responses": [
-                                "com_interaction_partyInvite_Begin_Receiver_Fear_1",
-                                "com_interaction_partyInvite_Begin_Receiver_Fear_2",
-                                "com_interaction_partyInvite_Begin_Receiver_Fear_3"
-                            ]
-                        },
-                        {
-                            "requireSelfReceiver": true,
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                             "responses": [
                                 "com_interaction_partyInvite_Begin_Receiver_1",
@@ -107,7 +143,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_partyInvite_Refuse",
-                    "template": "commandRefuse",
+                    "template": "commandRefuse_coerced",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -121,26 +157,46 @@
                         },
                         {
                             "requireSelfReceiver": true,
-                            "requirement": {
-                                "requireSelfAttitudeKey": "Fear",
-                                "requireTargetAction": false,
-                                "requireEPSuccess": false,
-                                "allowRecording": true
-                            },
-                            "extraSelfPortraitTags": [
-                                "fear",
-                                "trembling",
-                                "nervous"
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": "Coerced",
+                                        "requireTargetAction": false,
+                                        "requireEPSuccess": false,
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方（被胁迫） ｜ 拒绝",
+                                    "responses": [
+                                        "com_interaction_partyInvite_Refuse_Fear_1",
+                                        "com_interaction_partyInvite_Refuse_Fear_2",
+                                        "com_interaction_partyInvite_Refuse_Fear_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeKey": "Fear",
+                                        "requireTargetAction": false,
+                                        "requireEPSuccess": false,
+                                        "allowRecording": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "nervous"
+                                    ],
+                                    "_comment": "受方处于恐惧/害怕状态 ｜ 拒绝",
+                                    "responses": [
+                                        "com_interaction_partyInvite_Refuse_Fear_1",
+                                        "com_interaction_partyInvite_Refuse_Fear_2",
+                                        "com_interaction_partyInvite_Refuse_Fear_3"
+                                    ]
+                                }
                             ],
-                            "_comment": "受方处于恐惧/害怕状态 ｜ 拒绝",
-                            "responses": [
-                                "com_interaction_partyInvite_Refuse_Fear_1",
-                                "com_interaction_partyInvite_Refuse_Fear_2",
-                                "com_interaction_partyInvite_Refuse_Fear_3"
-                            ]
-                        },
-                        {
-                            "requireSelfReceiver": true,
                             "requirement": {
                                 "requireTargetAction": false,
                                 "requireEPSuccess": false,
@@ -429,7 +485,7 @@
                 "com_interaction_partyInvite_Begin_Fallback_2": "$self$放慢步子等在旁边：“我正要过去，搭个伴吧。”",
                 "com_interaction_partyInvite_Begin_Fallback_3": "“一个人走也无聊，$target$要不要一块儿？”",
                 "com_interaction_partyInvite_Result_Receiver_Fear_1": "$self$垂着眼，僵硬地跟在$target$身后半步远的位置，大气都不敢出。",
-                "com_interaction_partyInvite_Result_Receiver_Fear_2": "$self$攥紧衣角，声音发紧：“……我跟着就是了，别、别发火。”",
+                "com_interaction_partyInvite_Result_Receiver_Fear_2": "$self$攥紧手指，低着头僵硬地挪步跟在了$target$身后。",
                 "com_interaction_partyInvite_Result_Receiver_Fear_3": "$self$脸色发白，默默迈步跟上$target$，眼神始终避开对方。",
                 "com_interaction_partyInvite_Begin_Receiver_Fear_1": "$self$肩膀微微一颤，不敢抬头看$target$：“……好、好的，我跟你走。”",
                 "com_interaction_partyInvite_Begin_Receiver_Fear_2": "$self$咬着嘴唇迟疑了一瞬，还是僵着身子挪步跟了过来：“你要去哪……我跟着就是了。”",
@@ -440,7 +496,7 @@
             },
             "en-us": {
                 "com_interaction_partyInvite_Result_Receiver_Fear_1": "$self$ kept her eyes down and followed half a step behind $target$, stiff and barely daring to breathe.",
-                "com_interaction_partyInvite_Result_Receiver_Fear_2": "$self$ clutched the hem of her clothes, voice tight: \"...I'll come along, j-just don't get angry.\"",
+                "com_interaction_partyInvite_Result_Receiver_Fear_2": "$self$ clenches their fingers and stiffly falls into step behind $target$ with their head down.",
                 "com_interaction_partyInvite_Result_Receiver_Fear_3": "Pale and tense, $self$ silently fell into step behind $target$, avoiding eye contact.",
                 "com_interaction_partyInvite_Begin_Receiver_Fear_1": "$self$'s shoulders trembled slightly as she kept her gaze low: \"...O-okay, I'll go with you.\"",
                 "com_interaction_partyInvite_Begin_Receiver_Fear_2": "$self$ bit her lip for a second before stiffly stepping forward: \"Wherever you're going... I'll follow.\"",
