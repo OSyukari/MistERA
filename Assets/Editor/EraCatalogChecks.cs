@@ -4,6 +4,169 @@ using System.Linq;
 using MistEra.Duels;
 using NUnit.Framework;
 using UnityEngine;
+using System.Reflection;
+
+public sealed class DuelSetupTests
+{
+    const BindingFlags Instance = BindingFlags.Instance | BindingFlags.NonPublic;
+
+    [Test]
+    public void FatalReportIncludesMessageAndStack()
+    {
+        var host = new GameObject("Fatal report", typeof(RectTransform));
+        host.SetActive(false);
+        try
+        {
+            var catcher = host.AddComponent<scr_errorCatcher>();
+            catcher.selfGroup = host.AddComponent<CanvasGroup>();
+            catcher.errorText = host.AddComponent<TMPro.TextMeshProUGUI>();
+            var receive = typeof(scr_errorCatcher).GetMethod("MessageReceive", Instance);
+            var clipboardSource = typeof(scr_errorCatcher).GetField("text", Instance);
+            void Check(string message, string stack, string expected)
+            {
+                receive.Invoke(catcher, new object[] { message, stack, LogType.Exception });
+                Assert.AreEqual(expected, catcher.errorText.text);
+                Assert.AreEqual(expected, clipboardSource.GetValue(catcher));
+                Assert.IsFalse(catcher.errorText.richText);
+            }
+            Check("InvalidOperationException: <b>actor</b>", "<PrepareDeck>.MoveNext",
+                "InvalidOperationException: <b>actor</b>\n<PrepareDeck>.MoveNext");
+            Check("message", "", "message");
+            Check(null, "stack", "stack");
+        }
+        finally { Object.DestroyImmediate(host); }
+    }
+
+    [Test]
+    public void ExplicitCharacterReferencesResolve()
+    {
+        EraDuelEventAuditHarness.EnsureBooted();
+        var bases = scr_System_Serializer.current.MasterList.Character_Bases;
+        var references = DuelCatalog.Current.AllCards.Where(c => !string.IsNullOrEmpty(c.eraCharacter))
+            .GroupBy(c => c.eraCharacter).ToList();
+        Assert.IsNotEmpty(references);
+        var missing = references.Where(g => bases.GetByID(g.Key) == null && bases.GetGeneratorByID(g.Key) == null)
+            .Select(g => g.Key + " referenced by " + string.Join(", ", g.Select(c => $"{c.id} {c.name}"))).ToArray();
+        Assert.IsEmpty(missing, $"Checked {references.Count} character IDs.\n" + string.Join("\n", missing));
+    }
+
+    static IEnumerable<int> Prepare(EraDuelRoster roster, IEnumerable<CardsDB.CardInfo> cards, int seat) =>
+        (IEnumerable<int>)typeof(EraDuelRoster).GetMethod("PrepareDeck", Instance)
+            .Invoke(roster, new object[] { cards, seat, true });
+
+    static System.Action<Character_Trainable> RemoveActor() =>
+        (System.Action<Character_Trainable>)typeof(scr_System_CampaignManager)
+            .GetMethod("RemoveDuelActor", Instance).CreateDelegate(typeof(System.Action<Character_Trainable>),
+                scr_System_CampaignManager.current);
+
+    [Test]
+    public void MissingCharacterLogsAndContinues()
+    {
+        EraDuelEventAuditHarness.EnsureBooted();
+        var catalog = DuelCatalog.Current;
+        var roster = new EraDuelRoster();
+        var cards = new[]
+        {
+            new CardsDB.CardInfo { id = 555551, name = "Missing template", type = "Effect Monster",
+                eraGender = "Female", race = "Psychic", eraCharacter = "missing_test_character" },
+            new CardsDB.CardInfo { id = 555553, name = "No gender", type = "Effect Monster",
+                eraLinks = new[] { 555553 }, eraCharacter = "missing_genderless_character" },
+            new CardsDB.CardInfo { id = 555552, name = "Next card", type = "Effect Monster", eraGender = "Male" }
+        };
+        try
+        {
+            EraDuelActors.Configure(cards);
+            roster.Configure(cards);
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Error,
+                "Missing duel character missing_test_character for card 555551 (Missing template), identity 555551. Temporary placeholder: era_duel_human_Female.");
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Error,
+                "Missing duel character missing_genderless_character for card 555553 (No gender), identity 555553. Temporary placeholder: unavailable.");
+            CollectionAssert.AreEqual(new[] { 555551, 555552 }, Prepare(roster, cards, 0).ToArray());
+            var actor = roster.Resolve(555551);
+            Assert.IsNotNull(actor);
+            Assert.IsTrue(actor.isTemporaryActor && roster.Owns(actor.RefID));
+            Assert.AreEqual("era_duel_human_Female", actor.BaseID);
+            Assert.IsNull(roster.Resolve(555553));
+            Assert.IsNotNull(roster.Resolve(555552));
+            int id = actor.RefID;
+            roster.Release(RemoveActor());
+            Assert.IsNull(scr_System_CampaignManager.current.FindInstanceByID(id));
+        }
+        finally
+        {
+            EraDuelActors.Configure(catalog.AllCards);
+            roster.Release(RemoveActor());
+        }
+    }
+
+    [Test]
+    public void ShippedPresetsCreateDuelActors()
+    {
+        EraDuelEventAuditHarness.EnsureBooted();
+        var catalog = DuelCatalog.Current;
+        var errors = new List<string>();
+        var logged = new Dictionary<string, HashSet<string>>();
+        var files = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot, false,
+            (dir, ex) => errors.Add($"{dir}: {ex.Message}")).ToArray();
+        Assert.IsTrue(files.Any(f => Path.GetFileName(f) == "EraGroomRitualBeast.json"), "ERA presets missing");
+        Assert.IsTrue(files.Any(f => Path.GetFileName(f) == "SkyStriker.json"), "OCG presets missing");
+        var remove = RemoveActor();
+        int actors = 0;
+        int completed = 0;
+        foreach (string file in files)
+        {
+            void Capture(string message, string stack, LogType type)
+            {
+                if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
+                if (!logged.TryGetValue(message, out var decks))
+                    logged.Add(message, decks = new HashSet<string>());
+                decks.Add(Path.GetFileName(file));
+            }
+            var roster = new EraDuelRoster();
+            Application.logMessageReceived += Capture;
+            try
+            {
+                var source = File.ReadAllText(file);
+                var draft = file.EndsWith(".ydk", System.StringComparison.OrdinalIgnoreCase)
+                    ? catalog.PreviewYdk(source) : catalog.Preview(source);
+                var active = catalog.AllCards.Where(c => draft.Count(c.id) > 0).ToList();
+                Assert.IsNotEmpty(active, "No main or extra deck cards");
+                var cards = new List<CardsDB.CardInfo>();
+                scr_Menu_DuelCanvas.CollectRosterCards(catalog, active.Select(c => c.id).ToHashSet(),
+                    active.Select(c => c.archetype).ToHashSet(), cards);
+                roster.Configure(catalog.AllCards);
+                // Practice forces temporary creation even for unlocked characters.
+                var assignments = new int[2];
+                for (int seat = 0; seat < 2; seat++)
+                {
+                    assignments[seat] = Prepare(roster, cards, seat).Count();
+                    foreach (var card in active)
+                    {
+                        if (card.id == DeckCatalog.PlayerCardId || string.IsNullOrEmpty(card.eraGender)) continue;
+                        Assert.IsNotNull(roster.Resolve(card.id, 0, seat), $"Seat {seat} missing {card.id} {card.name}");
+                    }
+                }
+                Assert.AreEqual(assignments[0], assignments[1], "The same deck must populate both seats");
+                var created = roster.CardActors().ToList();
+                Assert.AreEqual(assignments.Sum(), created.Select(a => a.RefID).Distinct().Count());
+                Assert.IsTrue(created.All(a => a.isTemporaryActor && a.RefID > 0));
+                actors += created.Count;
+                completed++;
+            }
+            catch (System.Exception ex) { errors.Add($"{Path.GetFileName(file)}: {ex}"); }
+            finally
+            {
+                Application.logMessageReceived -= Capture;
+                roster.Release(remove);
+            }
+        }
+        Debug.Log($"Checked {files.Length} shipped presets, {completed} completed setup, {actors} temporary actors.");
+        foreach (var pair in logged)
+            errors.Add($"{pair.Key} Presets: {string.Join(", ", pair.Value.OrderBy(name => name))}");
+        if (errors.Count != 0) Assert.Fail(string.Join("\n", errors));
+        Assert.Greater(actors, 0);
+    }
+}
 
 public static class EraCatalogChecks
 {

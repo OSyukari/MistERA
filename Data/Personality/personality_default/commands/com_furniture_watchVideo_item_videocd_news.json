@@ -1,0 +1,186 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_watchVideo_item_videocd_news",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "responses": [
+                                        "com_furniture_watchVideo_item_videocd_news_Self_Success_1",
+                                        "com_furniture_watchVideo_item_videocd_news_Self_Success_2",
+                                        "com_furniture_watchVideo_item_videocd_news_Self_Success_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_watchVideo_item_videocd_news_Self_Fail_1",
+                                "com_furniture_watchVideo_item_videocd_news_Self_Fail_2",
+                                "com_furniture_watchVideo_item_videocd_news_Self_Fail_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "excited",
+                                        "surprised",
+                                        "intrigued",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3 成功（正面反馈）新闻观看结束结果",
+                                    "responses": [
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Success_1",
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Success_2",
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Success_3",
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Success_4"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3b 成功（中立反馈）新闻观看结束结果",
+                                    "responses": [
+                                        "com_furniture_watchVideo_item_videocd_news_Neutral_Success_1",
+                                        "com_furniture_watchVideo_item_videocd_news_Neutral_Success_2",
+                                        "com_furniture_watchVideo_item_videocd_news_Neutral_Success_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "2.5.4 成功（负面反馈）新闻观看结束结果",
+                            "extraSelfPortraitTags": [
+                                "frustrated",
+                                "pouting",
+                                "complaining",
+                                "glare",
+                                "doubt",
+                                "bored",
+                                "annoyed",
+                                "disappointed"
+                            ],
+                            "responses": [
+                                "com_furniture_watchVideo_item_videocd_news_Neg_Success_1",
+                                "com_furniture_watchVideo_item_videocd_news_Neg_Success_2",
+                                "com_furniture_watchVideo_item_videocd_news_Neg_Success_3"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "excited",
+                                        "surprised",
+                                        "intrigued",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.1 失败但正面反馈",
+                                    "responses": [
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Fail_1",
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Fail_2",
+                                        "com_furniture_watchVideo_item_videocd_news_Like_Fail_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "2.5.2 失败且负面反馈",
+                            "extraSelfPortraitTags": [
+                                "frustrated",
+                                "pouting",
+                                "complaining",
+                                "glare",
+                                "doubt",
+                                "bored",
+                                "annoyed",
+                                "disappointed"
+                            ],
+                            "responses": [
+                                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_1",
+                                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_2",
+                                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_furniture_watchVideo_item_videocd_news_Self_Success_1": "$self$放下遥控器，若有所思地点了点头：\"原来最近外面出了这么多事，多看看新闻还是有用的。\"",
+                "com_furniture_watchVideo_item_videocd_news_Self_Success_2": "\"这几条消息挺值得留意的。\" $self$顺手把新闻频道关掉，心里记下了要点。",
+                "com_furniture_watchVideo_item_videocd_news_Self_Success_3": "听完今日要闻，$self$靠在沙发上缓了会儿神，对近期的动向心里更有数了。",
+                "com_furniture_watchVideo_item_videocd_news_Self_Fail_1": "$self$打了个哈欠关掉电视，播报念了一大通，却没听进几条有用的消息。",
+                "com_furniture_watchVideo_item_videocd_news_Self_Fail_2": "\"翻来覆去都是些套话，听得人直犯困。\" $self$揉了揉发涩的眼角。",
+                "com_furniture_watchVideo_item_videocd_news_Self_Fail_3": "新闻越听越觉得枯燥，$self$叹了口气起身去干别的事了。",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_1": "$self$兴致勃勃地转向$target$：\"刚才那条专题报道挺有意思的，你怎么看？\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_2": "$self$一边关掉电视一边笑道：\"原来外面发生了这种事，和你一起看新闻聊几句还挺不错的。\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_3": "$self$伸了个懒腰，神色轻松：\"今天的新闻信息量还挺足的，顺便也放松了一会儿。\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_4": "$self$轻轻碰了碰$target$的胳膊：\"没想到最新进展会是这样，幸好刚才打开看了一眼。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neutral_Success_1": "$self$放下遥控器，神色平静：\"嗯，大致了解了下最近的动向。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neutral_Success_2": "\"这节新闻播完了，先这样吧。\" $self$起身整理了一下茶几。",
+                "com_furniture_watchVideo_item_videocd_news_Neutral_Success_3": "$self$关掉电视，朝$target$点了点头：\"行，消息看得差不多了，忙别的去吧。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Success_1": "$self$皱着眉关掉电视，把遥控器丢在一边：\"全是些让人心烦的坏消息，越看越糟心。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Success_2": "$self$揉了揉太阳穴叹了口气：\"这种新闻看多了心情都变差了，还不如不看。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Success_3": "$self$盯着黑掉的屏幕，神色不太愉快：\"净是些没营养的口水报道，白费功夫。\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Fail_1": "虽然这节新闻挺枯燥的，$self$却笑得很开心：\"内容没啥意思，不过和你一块儿闲聊吐槽还挺舒服的。\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Fail_2": "$self$伸了个懒腰：\"播报听得迷迷糊糊的，但坐着陪你歇一会儿也不错。\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Fail_3": "$self$朝$target$偏了下头：\"今天的新闻没什么看头，不过一起消磨点时间还挺自在的。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_1": "$self$关掉电视，表情有些不耐烦：\"念得又干又长，简直浪费时间……\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_2": "$self$叹了口气，揉着发酸的脖子：\"早知道就不看新闻了，无聊透顶。\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_3": "$self$把遥控器往茶几上一放：\"播来播去都是些车轱辘话，听得人直犯困。\""
+            },
+            "en-us": {
+                "com_furniture_watchVideo_item_videocd_news_Self_Success_1": "$self$ sets down the remote with a thoughtful nod. \"Quite a lot has been going on lately—good thing I checked the news.\"",
+                "com_furniture_watchVideo_item_videocd_news_Self_Success_2": "\"A few of those reports are worth keeping an eye on.\" $self$ switches off the news channel, making a mental note.",
+                "com_furniture_watchVideo_item_videocd_news_Self_Success_3": "After catching up on the day's headlines, $self$ leans back on the sofa feeling much more informed.",
+                "com_furniture_watchVideo_item_videocd_news_Self_Fail_1": "$self$ yawns and switches off the TV—plenty of chatter, yet barely any useful news sank in.",
+                "com_furniture_watchVideo_item_videocd_news_Self_Fail_2": "\"Nothing but boilerplate talking points—it's putting me to sleep.\" $self$ rubs their tired eyes.",
+                "com_furniture_watchVideo_item_videocd_news_Self_Fail_3": "The broadcast only grew drier by the minute, so $self$ sighs and gets up to do something else.",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_1": "$self$ turns to $target$ with interest: \"That special report was pretty interesting—what did you make of it?\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_2": "$self$ smiles while turning off the TV: \"So that's what's been happening out there. Catching up on the news with you was nice.\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_3": "$self$ stretches with a relaxed grin: \"Pretty informative broadcast today, and a nice breather too.\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Success_4": "$self$ nudges $target$'s arm: \"Didn't expect the latest update to go like that—glad we tuned in.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neutral_Success_1": "$self$ sets down the remote calmly: \"Alright, that gives a rough idea of what's going on.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neutral_Success_2": "\"That wraps up the broadcast. Let's leave it there.\" $self$ stands up and tidies the coffee table.",
+                "com_furniture_watchVideo_item_videocd_news_Neutral_Success_3": "$self$ switches off the TV and nods to $target$: \"Caught enough of the news—time to get back to other things.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Success_1": "$self$ frowns, kills the power, and tosses the remote aside: \"Nothing but depressing headlines—ruined my mood.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Success_2": "$self$ rubs their temples with a sigh: \"Watching too much of this kind of news just wears you down.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Success_3": "$self$ stares at the dark screen, looking displeased: \"All fluff and talking heads—what a waste of time.\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Fail_1": "Even though the broadcast was dry, $self$ smiles warmly: \"The news was dull, but chatting and joking about it with you was fun.\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Fail_2": "$self$ stretches: \"Barely caught half of what the anchor said, but taking a break together wasn't bad.\"",
+                "com_furniture_watchVideo_item_videocd_news_Like_Fail_3": "$self$ tilts their head toward $target$: \"Not much worth watching in today's news, though passing the time together felt nice.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_1": "$self$ switches off the TV with an impatient look: \"Dry and dragged-out—total waste of time...\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_2": "$self$ sighs, rubbing a stiff neck: \"Shouldn't have bothered with the news—utterly boring.\"",
+                "com_furniture_watchVideo_item_videocd_news_Neg_Fail_3": "$self$ drops the remote onto the coffee table: \"Going in circles over the same filler—it's enough to put anyone to sleep.\""
+            }
+        }
+    }
+}

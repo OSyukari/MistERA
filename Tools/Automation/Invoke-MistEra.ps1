@@ -82,6 +82,11 @@ param(
     [switch]$SocialReactionP1,
     [switch]$SocialReactionP2,
     [switch]$SocialReactionP3,
+    [switch]$ExpeditionBadges,
+    [switch]$PrivacyJoinLabel,
+    [switch]$NewsWatchVideo,
+    [switch]$CommandExpEventD20,
+    [switch]$RecentCommandTooltip,
     [ValidateRange(0,86400)][int]$QueueTimeoutSeconds = 1800
 )
 $ErrorActionPreference = 'Stop'
@@ -127,12 +132,41 @@ if ($SocialReactionP3) {
     $testName = 'SocialReactionP3Tests.P3_1_AllCharacterAttitudesHaveLocalizedNarrativeBeats'
     $socialP3Filter = '^SocialReactionP[123]Tests\..+$'
 }
+if ($ExpeditionBadges) {
+    $testName = 'ExpeditionMemberBadgeTests.SleepingMemberInQueuedPartyShowsCombinedBadgeInOtherParty'
+    $expeditionBadgesFilter = '^ExpeditionMemberBadgeTests\..+$'
+}
+if ($PrivacyJoinLabel) {
+    $testName = 'PrivacyJoinLabelTests.PrivacyJoinLabel_UsesJoinDisplayNameAndInterpolatesDoer_ZhCn'
+    $privacyJoinLabelFilter = '^PrivacyJoinLabelTests\..+$'
+}
+if ($NewsWatchVideo) {
+    $testName = 'NewsWatchVideoTests.NewsItem_DefinesNewsExpEventConfig_AndEventsExistInDailyPool'
+    $newsWatchVideoFilter = '^NewsWatchVideoTests\..+$'
+}
+if ($CommandExpEventD20) {
+    $testName = 'CommandExpEventD20Tests.RefusedCommand_SkipsExpEvent_EvenWithFailurePoolOrAllowOnFailure'
+    $commandExpEventD20Filter = '^CommandExpEventD20Tests\..+$'
+}
+if ($RecentCommandTooltip) {
+    $testName = 'RecentCommandTooltipTests.RepeatedValidateCalls_DoNotAccumulateDuplicateTooltips'
+    $recentCommandTooltipFilter = '^RecentCommandTooltipTests\..+$'
+}
 if ($QuestionCommands) {
     $testName = 'QuestionCommandExecutionChecks.SelectionBindsParticipantsAndContinuesWithoutRunningAP'
     $commandSuites = 'QuestionCommandExecutionChecks','QuestionCommandResolverChecks','QuestionCommandsUIChecks','QuestionCommandDataChecks'
     $commandFilter = '^(' + ($commandSuites -join '|') + ')\..+$'
 }
-if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($CardDefinitions) {
+    $cardTests = @(
+        'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection'
+        'DuelSetupTests.FatalReportIncludesMessageAndStack'
+        'DuelSetupTests.ExplicitCharacterReferencesResolve'
+        'DuelSetupTests.MissingCharacterLogsAndContinues'
+        'DuelSetupTests.ShippedPresetsCreateDuelActors'
+    )
+    $testName = $cardTests[0]
+}
 if ($Anusphere -or $DuelTouch) {
     $testName = 'OcgAnusphereChecks.PresetDuel'
     $anusphereFilter = '^(?:Ocg(?:Anusphere|AnusphereTail|Negustar|NegastarSupport)Checks\..+|(?:OcgTouch|OcgTouchSnapshot|DuelTouchView|EraDuelTouch)Checks\..+|EraEventChecks\.Anusphere.+)$'
@@ -397,12 +431,18 @@ function Invoke-EditorStep([string]$Step) {
     } elseif ($Step -eq 'Test') {
         if ($ComboGpu -or $PortraitHandlers) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
+        if ($CardDefinitions) { $exact = '^(?:' + (($cardTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($PortraitHandlers) { $exact = '^(?:' + (($portraitTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($EraCountLimits) { $exact = '^(?:' + (($limitTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($QuestionCommands) { $exact = $commandFilter }
         if ($SocialReactionP1) { $exact = $socialP1Filter }
         if ($SocialReactionP2) { $exact = $socialP2Filter }
         if ($SocialReactionP3) { $exact = $socialP3Filter }
+        if ($ExpeditionBadges) { $exact = $expeditionBadgesFilter }
+        if ($PrivacyJoinLabel) { $exact = $privacyJoinLabelFilter }
+        if ($NewsWatchVideo) { $exact = $newsWatchVideoFilter }
+        if ($CommandExpEventD20) { $exact = $commandExpEventD20Filter }
+        if ($RecentCommandTooltip) { $exact = $recentCommandTooltipFilter }
         if ($DuelLoading -or $CardArtCache) { $exact = '^(?:' + (($loadingTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($DuelStatus) { $exact = $statusFilter }
         if ($DuelBodies) { $exact = $bodyFilter }
@@ -513,6 +553,46 @@ function Invoke-EditorStep([string]$Step) {
                 })
                 if ($expected.Count -lt 16) { throw 'Incomplete SocialReactionP1/P2/P3 discovery' }
             }
+            if ($ExpeditionBadges) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $expeditionBadgesFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 5) { throw 'Incomplete ExpeditionMemberBadgeTests discovery' }
+            }
+            if ($PrivacyJoinLabel) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $privacyJoinLabelFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 3) { throw 'Incomplete PrivacyJoinLabelTests discovery' }
+            }
+            if ($NewsWatchVideo) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $newsWatchVideoFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 3) { throw 'Incomplete NewsWatchVideoTests discovery' }
+            }
+            if ($CommandExpEventD20) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $commandExpEventD20Filter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 8) { throw 'Incomplete CommandExpEventD20Tests discovery' }
+            }
+            if ($RecentCommandTooltip) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $recentCommandTooltipFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 3) { throw 'Incomplete RecentCommandTooltipTests discovery' }
+            }
             if ($DuelLoading -or $CardArtCache) { $expected = $loadingTests }
             if ($IndecenturionNarration) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
@@ -554,6 +634,7 @@ function Invoke-EditorStep([string]$Step) {
                     if (!($expected -clike "Ocg${module}Checks.*")) { throw "Missing $module tests" }
                 }
             }
+            if ($CardDefinitions) { $expected = $cardTests }
             if ($DuelBodies) { $expected = $bodyTests }
             if ($MadMachine) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
@@ -646,8 +727,9 @@ function Invoke-EditorStep([string]$Step) {
                 throw "Unexpected test result. See $xml"
             }
             $result.test = $testName
+            if ($CardDefinitions) { $result.test = $cardTests }
             if ($EraCountLimits -or $EraTokens -or $PortraitHandlers) { $result.test = $expected }
-            if ($QuestionCommands -or $SocialReactionP1 -or $SocialReactionP2 -or $SocialReactionP3) { $result.test = $expected }
+            if ($QuestionCommands -or $SocialReactionP1 -or $SocialReactionP2 -or $SocialReactionP3 -or $ExpeditionBadges -or $PrivacyJoinLabel -or $NewsWatchVideo -or $CommandExpEventD20 -or $RecentCommandTooltip) { $result.test = $expected }
             if ($DuelLoading -or $CardArtCache) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
             if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration -or $MatEvents) { $result.test = $expected }

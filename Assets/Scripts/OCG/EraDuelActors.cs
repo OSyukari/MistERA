@@ -105,14 +105,15 @@ namespace MistEra.Duels
         private static string Dedicated(int identity) =>
             dedicated != null && dedicated.TryGetValue(identity, out var id) ? id : null;
 
-        public static string TemplateId(int identity, CardsDB.CardInfo card)
+        public static string TemplateId(int identity, CardsDB.CardInfo card) =>
+            Dedicated(identity) ?? GenericTemplate(card);
+
+        static string GenericTemplate(CardsDB.CardInfo card, bool human = false)
         {
-            string dedicated = Dedicated(identity);
-            if (dedicated != null) return dedicated;
             // Do not turn a genderless monster into an eligible target for a gendered effect.
             if (card == null || (card.eraGender != "Male" && card.eraGender != "Female" && card.eraGender != "Futanari")) return null;
             string suffix = card.eraGender == "Male" ? "Male" : "Female";
-            switch (card.race)
+            switch (human ? null : card.race)
             {
                 case "Machine": return "era_duel_android_" + suffix;
                 case "Dragon": return "era_duel_dragon_" + suffix;
@@ -303,12 +304,30 @@ namespace MistEra.Duels
 
         public static Character_Trainable CreateTemporary(int identity, CardsDB.CardInfo card)
         {
-            string id = TemplateId(identity, card);
+            string dedicatedId = Dedicated(identity);
+            string id = dedicatedId ?? GenericTemplate(card);
             var campaign = scr_System_CampaignManager.current;
-            if (id == null || campaign == null) return null;
+            if (id == null || campaign == null)
+            {
+                UnityEngine.Debug.LogError($"Cannot prepare duel character {identity} for card {card?.id}: missing template or campaign.");
+                return null;
+            }
+            var bases = scr_System_Serializer.current.MasterList.Character_Bases;
+            bool Available(string template) => template != null &&
+                (bases.GetByID(template) != null || bases.GetGeneratorByID(template) != null);
+            if (!Available(id))
+            {
+                string fallback = GenericTemplate(card);
+                if (!Available(fallback)) fallback = GenericTemplate(card, human: true);
+                if (!Available(fallback)) fallback = null;
+                UnityEngine.Debug.LogError($"Missing duel character {id} for card {card.id} ({card.name}), " +
+                    $"identity {identity}. Temporary placeholder: {fallback ?? "unavailable"}.");
+                if (fallback == null) return null;
+                id = fallback;
+            }
             var actor = campaign.InstantiateCharacter_FromBaseID(id, campaign.TemporaryRoom, temporaryActor: true);
             if (actor == null) return null;
-            if (Dedicated(identity) == null) actor.SetName(DuelNames.Card(card), "", "", "");
+            if (id != dedicatedId) actor.SetName(DuelNames.Card(card), "", "", "");
             return actor;
         }
     }

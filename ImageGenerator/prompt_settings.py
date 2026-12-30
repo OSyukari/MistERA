@@ -51,10 +51,13 @@ def merge(base, layer):
     return result
 
 
-def effective(entry, index, slot):
-    result = {"actionId": slot.get("action", ""), "options": slot.get("options", {}),
-              "role": slot.get("role", "solo"), "group": slot.get("group", False)}
-    for layer in (entry.get("promptDefaults", {}), entry.get("slotPrompts", {}).get(str(index), {})):
+def effective(entry, index, slot, defaults=None):
+    result = {"actionId": "", "options": {}, "role": "solo", "group": False}
+    authored = {key: slot[key] for key in ("options", "role", "group") if key in slot}
+    if "action" in slot:
+        authored["actionId"] = slot["action"]
+    for layer in (defaults or {}, authored, slot.get("prompt", {}), entry.get("promptDefaults", {}),
+                  entry.get("slotPrompts", {}).get(str(index), {})):
         selected = layer.get("actionId", result["actionId"])
         if selected != result["actionId"]:
             result["options"] = {}

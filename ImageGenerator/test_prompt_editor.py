@@ -93,3 +93,77 @@ class EditorTests(unittest.TestCase):
         self.layer["actors"] = {"1": {"flags": {"sleeping": "false"}}}
         with self.assertRaisesRegex(ValueError, "flags"):
             g.validate_config(self.config, self.characters, self.cfg["templates"])
+
+    def test_shared_definition_and_folder_precedence(self):
+        self.template.update(scene="outdoors", location="hill", negative="rain",
+                             promptDefaults={"actionId": "pose", "options": {"camera": "near"},
+                                             "actors": {"0": {"extra": "hat"}}})
+        slot = self.template["slots"][0]
+        slot.update(scene="trees", negative="night", options={"camera": "far"},
+                    prompt={"actors": {"0": {"extra": "scarf"}}})
+        model = self.preview()
+        self.assertEqual(model["fields"]["scene"], "outdoors, trees")
+        self.assertEqual(model["fields"]["negative"], "rain, night")
+        self.assertEqual(model["fields"]["location"], "garden")
+        self.assertEqual(model["scene"]["options"]["camera"], "far")
+        self.assertIn("scarf", model["actors"][0]["tags"])
+        self.layer["actors"] = {"0": {"extra": "coat"}}
+        self.assertIn("coat", self.preview()["actors"][0]["tags"])
+        slot.update(action="", actionText="wave")
+        self.assertEqual(self.preview()["fields"]["action"], "wave")
+
+    def test_layout_precedence_and_draft_preview(self):
+        tall = dict(name="Tall",width=832,height=1216)
+        wide = dict(name="Wide",width=1216,height=832)
+        self.template.update(layouts={"t":tall,"w":wide},defaultLayout="t")
+        request = dict(self.request,mode="draftPreview",stage="quick",definition=self.template)
+        slot = self.template["slots"][0]
+        self.assertEqual(g.run(request)["baseLayout"],tall)
+        slot["layout"] = "w"
+        self.assertEqual(g.run(request)["baseLayout"],wide)
+        wide["width"] = -1
+        with self.assertRaisesRegex(ValueError,"positive integers"):
+            g.run(request)
+        slot["layout"] = "workflow"
+        self.assertIsNone(g.run(request)["baseLayout"])
+        slot["layout"] = "unknown"
+        with self.assertRaisesRegex(ValueError,"Missing image layout"):
+            g.run(request)
+
+    def test_draft_fresh_instance_and_pinned_choices(self):
+        self.template.update(location="hill", emotion="sleeping")
+        groups = [[{"scene": "sun"}, {"scene": "moon"}], [{"action": "walk"}, {"action": "run"}]]
+        self.template["slots"][0].update(promptGroups=groups)
+        request = dict(self.request, mode="draftPreview", stage="quick", definition=self.template, seed=17)
+        original = deepcopy(request)
+        with patch.object(g, "render_comfy", side_effect=AssertionError):
+            plan = g.run(request)
+            self.assertEqual(request, original)
+            self.assertEqual(plan["location"], "hill")
+            self.assertIn("sleeping", plan["details"][0])
+            self.assertIn("No quick workflow", plan["warnings"][0])
+            self.assertEqual(g.roll_prompt_groups(groups, 17), [{"scene": plan["scene"]}, {"action": plan["action"]}])
+            other = g.run(dict(request, choices=[1 - plan["choices"][0], -1]))
+            self.assertNotEqual(plan["scene"], other["scene"])
+            self.assertEqual(plan["action"], other["action"])
+            with self.assertRaisesRegex(ValueError, "Invalid choice"):
+                g.run(dict(request, choices=[2]))
+
+    def test_draft_render_never_publishes(self):
+        from test_workflow_modes import workflow, IMAGE
+        graph = workflow()
+        graph["20"]["class_type"] = "SaveImage"
+        self.cfg["endpoint"] = "http://example.invalid"
+        request = dict(self.request, mode="draftGenerate", stage="full", definition=self.template, seed=81)
+        with (patch.object(g, "workflow_path", return_value=("example.json", False)) as path,
+              patch.object(g, "load_graph", return_value=graph),
+              patch.object(g, "render_comfy", return_value=(IMAGE, "job", {})) as render,
+              patch.object(g, "add_entry", side_effect=AssertionError),
+              patch.object(g, "publish", side_effect=AssertionError),
+              patch.object(g, "save_preview", side_effect=AssertionError),
+              patch.object(g, "write_entries", side_effect=AssertionError)):
+            plan = g.run(request)
+        self.assertTrue(path.call_args.kwargs["read_only"])
+        self.assertEqual(render.call_args.args[1]["20"]["class_type"], "PreviewImage")
+        self.assertEqual(plan["image"], "data:image/png;base64," + g.base64.b64encode(IMAGE).decode("ascii"))
+        self.assertEqual(plan["seed"], 81)

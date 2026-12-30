@@ -134,18 +134,23 @@ public class Expedition
 
 
     [JsonIgnore]
-    public string RescueConditionText
+    public string RescueConditionText => GetRescueConditionText();
+
+    public string GetRescueConditionText(Manageable ownerFaction = null, IList<Expedition> catalog = null)
     {
-        get
+        if (this.MaxExplorationRate > 0)
         {
-            if (this.MaxExplorationRate > 0)
+            var locations = ExpeditionUtility.GetRescueLocationNames(this, ownerFaction, catalog);
+            if (locations.Count > 0)
             {
-                return LocalizeDictionary.QueryThenParse("ui_management_expedition_rescueCondition_expRate").Replace("$keyword$",String.Join( "|", keywords));
+                return LocalizeDictionary.QueryThenParse("ui_management_expedition_rescueCondition_expRate")
+                    .Replace("$locations$", String.Join("\n", locations));
             }
-            else
-            {
-                return "error unknown";
-            }
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_rescueCondition_noLocations");
+        }
+        else
+        {
+            return "error unknown";
         }
     }
 

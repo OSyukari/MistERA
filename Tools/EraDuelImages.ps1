@@ -1,3 +1,10 @@
+# A card can name the standard generated character before its file exists.
+# Never synthesize a custom assignment or another character's numbered ID.
+function Test-EraDefinitionRecovery([int]$Number, [string]$AssignedId, [bool]$Exists,
+    [bool]$HasArt, [bool]$PortraitsOnly) {
+    return !$Exists -and $HasArt -and !$PortraitsOnly -and $AssignedId -ceq "era_duel_$Number"
+}
+
 # One index per run. Only narrow expressions with a known literal prefix.
 # Arbitrary custom template regexes retain the full address search.
 function New-EraImageIndex($Keys) {

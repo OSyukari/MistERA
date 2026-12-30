@@ -34,6 +34,14 @@
   label.grow input { flex: 1; min-width: 0; }
   input[type=text], input[type=number], input[type=search], select, textarea { font: inherit; color: var(--text); background: var(--panel);
     border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+  /* Keep the grid's width and let WebView measure wrapped lines and the final empty line.
+     Older runtimes retain normal scrolling. Both raw JSON editors keep their fixed viewport. */
+  @supports (field-sizing: content) {
+    textarea:not(#templatesJson, #teRaw) {
+      field-sizing: content; width: 100%; min-width: 0; overflow-wrap: anywhere;
+      overflow: hidden; resize: none; min-height: calc(1lh + 6px);
+    }
+  }
   input[type=number] { width: 150px; }
   input[readonly] { color: var(--muted); }
   button { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
@@ -147,11 +155,39 @@
   .library-view { flex: 1; min-height: 0; overflow: auto; }
   .library-wrap { max-width: 1100px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
   .library-toolbar { justify-content: space-between; }
-  #templateEditorFields { grid-template-columns: auto minmax(0, 1fr); }
-  .template-editor-field { display: contents; }
-  #editorSlotTargets { display: grid; gap: 4px; max-height: 35rem; overflow: auto; margin: 6px 0; }
-  #editorSlotTargets [data-target-default], .slot-target input { width: 4.5rem; }
-  .editor-slot-head { justify-content: space-between; }
+  #templatesView .library-wrap { max-width:none; }
+  #teWorkspace { display:grid; grid-template-columns:minmax(175px,18%) minmax(215px,23%) minmax(380px,1fr); gap:10px; align-items:start; }
+  #teWorkspace .card { padding:10px; min-width:0; }
+  #teWorkspace .row { gap:6px; margin:6px 0; }
+  #teWorkspace input, #teWorkspace select, #teWorkspace textarea { min-width:0; max-width:100%; }
+  #teWorkspace input[type=search], #teWorkspace textarea, #teDefaults { width:100%; }
+  #teWorkspace pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
+  #teWorkspace .grid { grid-template-columns:auto minmax(0,1fr); }
+  #teWorkspace summary { cursor:pointer; padding:6px 0; font-weight:600; }
+  #teWorkspace .teSide { position:sticky; top:8px; max-height:82vh; overflow:auto; }
+  #teWorkspace .teItem { display:flex; align-items:center; gap:4px; border-bottom:1px solid var(--line); }
+  #teWorkspace .teItem button { background:transparent; text-align:left; border:0; padding:8px 5px; flex:1; white-space:normal; overflow-wrap:anywhere; }
+  #teWorkspace .scene-editor .grid { grid-template-columns:auto minmax(0,1fr) auto; }
+  #teWorkspace .teSide select { width:100%; }
+  #teFields .layoutRow { display:grid; grid-template-columns:minmax(7rem,1fr) 5rem auto 5rem auto auto; gap:5px; align-items:center; margin:6px 0; }
+  #teFields .layoutRow input { width:100%; }
+  @media (max-width:1100px) {
+    #teFields .layoutRow { grid-template-columns:5rem auto 5rem auto auto; }
+    #teFields .layoutRow input:first-child { grid-column:1/-1; }
+  }
+  #teWorkspace #tePreview label { max-width:100%; }
+  #teWorkspace #teResult { white-space:pre-wrap; overflow-wrap:anywhere; }
+  #teWorkspace .teItem:hover, #teWorkspace .teActive { background:color-mix(in srgb,var(--accent) 14%,transparent); }
+  #teWorkspace .teActive { box-shadow:inset 3px 0 var(--accent); }
+  #teWorkspace .teItem small { display:block; color:var(--muted); }
+  #teWorkspace .teItem img { width:38px; height:48px; object-fit:contain; }
+  #teWorkspace details { border-top:1px solid var(--line); margin-top:8px; }
+  #teStatus, #teReport { white-space:pre-wrap; overflow-wrap:anywhere; max-height:13rem; overflow:auto; }
+  #teStatus { color:var(--accent); }
+  #teReport { color:var(--stale); }
+  #teImage { max-width:100%; max-height:48vh; }
+  #teToolbar { position:sticky; top:0; z-index:2; background:var(--panel); padding:6px 0; }
+  .slot-target input { width:4.5rem; }
   .editor-slot-media { display: flex; gap: 8px; flex-wrap: wrap; }
   .editor-slot-media figure { margin: 4px 0; }
   .editor-slot-media img { display: block; width: 100px; height: 112px; object-fit: contain; background: var(--bg); }
@@ -175,7 +211,6 @@
   #modeEditor .modeLine { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:8px; margin:8px 0; align-items:center; }
   #modeEditor .modeLine > * { min-width:0; }
   #modeEditor .editLine { grid-template-columns: 2fr 1.4fr 2fr auto; }
-  #modeEditor textarea { resize:vertical; font:inherit; color:inherit; background:var(--panel); }
   #modeEditor h3 { margin:18px 0 6px; }
   .chip.ok { border-color: var(--pick); color: var(--pick); }
   .chip.miss { border-color: #d33a3a; color: #d33a3a; font-weight: 600; }
@@ -383,29 +418,54 @@
       <div id="sdstudioNames"></div>
       <div class="row"><button type="submit" class="primary">Save template</button><button type="button" id="cancelSDStudio">Cancel</button><span id="sdstudioStatus" class="note" role="status"></span></div>
     </form>
-    <form class="card" id="templateEditorForm" aria-labelledby="templateEditorTitle" hidden>
-      <h3 id="templateEditorTitle">Edit template</h3>
-      <div class="grid" id="templateEditorFields">
-        <label for="editorTemplateName">Name</label><input id="editorTemplateName" type="text" pattern=".*\S.*" required>
-        <div class="template-editor-field" id="editorDefaultPartnerRow">
-          <label for="editorDefaultPartner">Default partner</label><select id="editorDefaultPartner"></select>
-        </div>
-        <div class="template-editor-field" id="editorExtraPartnerRow">
-          <label for="editorExtraPartner">Default second partner (third actor)</label><select id="editorExtraPartner"></select>
-        </div>
+    <div id="teWorkspace">
+      <div class="card teSide">
+        <h3>Template library</h3>
+        <select id="tePreset" aria-label="Starter preset"><option>Blank</option><option>Portrait</option><option>Paired scene</option><option>Multi-actor scene</option><option>Preset prompt</option></select>
+        <div class="row"><button id="teNew" class="primary">New template</button><button id="teImport">Import JSON</button></div>
+        <input type="search" id="teSearch" placeholder="Search templates">
+        <label><input type="checkbox" id="teHidden"> Show hidden</label>
+        <div id="templateDefinitionList"></div>
       </div>
-      <details id="editorSlotTargetSection">
-        <summary>Slot settings</summary>
-        <div class="row">
-          <label>Images from <select id="editorMediaSource"></select></label>
-          <span class="note" id="editorMediaNote"></span>
+      <div class="card teSide" id="teSlots" hidden>
+        <button id="teDefaults">Template settings</button>
+        <div class="row"><button id="teAdd">+ Slot</button><button id="teClone">Duplicate</button><button id="teUp" title="Move up">↑</button><button id="teDown" title="Move down">↓</button></div>
+        <div class="row"><button id="teCopy">Copy</button><button id="tePaste">Paste</button><button id="teRetire">Retire</button><button id="teRestore">Restore</button></div>
+        <input type="search" id="teFilter" placeholder="Search slots">
+        <div class="row"><label><input type="checkbox" id="teRetired"> Retired</label><button id="teAll">Select visible</button><button id="teNone">Clear</button></div>
+        <details id="teBulk"><summary id="teCount">Bulk edit</summary>
+          <select id="teOperation" aria-label="Bulk operation"></select>
+          <select id="teLayout" aria-label="Bulk image layout" hidden></select>
+          <textarea id="teValue" rows="3" placeholder="Value"></textarea>
+          <input type="text" id="teReplace" placeholder="Replacement" hidden>
+          <button id="teApply">Review changes</button>
+        </details>
+        <div id="teList"></div>
+      </div>
+      <section class="card">
+        <div id="teIntro">Select a template to edit or choose a starter preset and click New template.</div>
+        <div id="teStatus" role="status"></div>
+        <div id="teDraft" hidden>
+          <div id="teToolbar">
+            <b id="teTitle"></b>
+            <div class="row"><button id="teUndo">Undo</button><button id="teRedo">Redo</button><button id="teValidate">Validate</button>
+            <button id="teSave" class="primary">Save</button><button id="teAs">Save As…</button><button id="teDuplicate">Duplicate template</button>
+            <button id="teExport">Export</button><button id="teJson">Draft JSON</button><button id="teClose">Close</button></div>
+          </div>
+          <div id="teReport"></div>
+          <div id="teFields"></div>
+          <details id="tePreview" open><summary>Preview draft</summary>
+            <div class="row"><label>Folder <select id="teFolder"></select></label><label>Partner <select id="tePartner"></select></label><label>Extra <select id="teExtra"></select></label></div>
+            <div class="row"><label>Seed <input id="teSeed" type="number" min="0" style="width:8rem"></label><button id="teRoll">Reroll</button>
+            <select id="teStage" aria-label="Stage"><option>quick</option><option>pose</option><option>full</option></select><button id="teResolve">Preview</button><button id="teTest">Test generate</button></div>
+            <div id="teResult"></div><img id="teImage" alt="Draft generation" hidden>
+            <div class="row"><label>Images from <select id="editorMediaSource"></select></label><span id="editorMediaNote" class="note"></span><button id="tePromote">Promote folder prompt</button></div>
+            <div id="editorSlotTargets"></div>
+          </details>
         </div>
-        <div id="editorSlotTargets"></div>
-      </details>
-      <div id="editorRouteNames"></div>
-      <div class="row"><button type="submit" class="primary">Save</button><button type="button" id="cancelTemplateEditor">Cancel</button><span class="note" id="templateEditorStatus" role="status"></span></div>
-    </form>
-    <div id="templateDefinitionList"></div>
+      </section>
+    </div>
+    <dialog id="teDialog"><h2>Draft JSON</h2><textarea id="teRaw" rows="24" style="width:70vw"></textarea><div id="teError"></div><div class="row"><button id="teAccept">Apply to draft</button><button id="teCancel">Cancel</button></div></dialog>
   </div>
 </section>
 <section class="library-view" id="workflowsView" hidden>
@@ -572,36 +632,10 @@
     while (names.has(candidate)) candidate = name + " " + index++;
     return candidate;
   }
-  function hasGroupSlots(template) { return (template.slots || []).some(function (slot) { return !slot.retired && slot.group; }); }
-  function drawTemplateDefinitions() {
-    if (!settings) return;
-    var types = availableTemplateTypes(settings.templates);
-    $("templateDefinitionList").innerHTML = types.length ? types.map(function (type) {
-      var t = settings.templates[type];
-      var slots = (t.slots || []).filter(function (slot) { return !slot.retired; }).length;
-      var details = slots + (slots === 1 ? " slot" : " slots");
-      if (paired(t)) details += " · Default partner: " + (characterName(t.defaultPartner) || "None");
-      if (hasGroupSlots(t)) details += " · Default second partner: " + (characterName(t.defaultExtraPartner) || "None");
-      return '<section class="card template-card" data-template-type="' + esc(type) + '">' +
-        '<div class="row"><b>' + esc(templateName(type, t)) + '</b><span class="row template-card-actions">' +
-        '<button type="button" data-template-action="edit">Edit</button><button type="button" data-template-action="duplicate">Duplicate</button></span></div>' +
-        '<p class="note">' + esc(details) + '</p></section>';
-    }).join("") : '<p class="empty">No templates configured.</p>';
-    setTemplateEditorControls();
-  }
   function setTemplateEditorControls() {
-    $("templatesView").querySelectorAll("button, input, select").forEach(function (control) {
-      var unclassifiedStem = control.matches("[data-sdstudio-stem]") &&
-        control.closest("[data-sdstudio-slot]").querySelector("[data-sdstudio-category]").value === "unclassified";
-      control.disabled = running || templateSaving || unclassifiedStem || (control.id === "editorMediaSource" && !templateMediaSources.size);
-    });
-  }
-  function fillTemplatePartnerFields(t, partner, extraPartner) {
-    $("editorDefaultPartnerRow").hidden = !paired(t);
-    $("editorExtraPartnerRow").hidden = !hasGroupSlots(t);
-    characterOptions($("editorDefaultPartner"), partner, true);
-    characterOptions($("editorExtraPartner"), extraPartner, true);
-    $("editorDefaultPartner").options[0].textContent = $("editorExtraPartner").options[0].textContent = "No default";
+    $("teWorkspace").inert = running || templateSaving;
+    $("sdstudioImportForm").inert = running || templateSaving;
+    for (const id of ["importSDStudio","templatePageJson","templatesFolder"]) $(id).disabled = running || templateSaving;
   }
   function refreshTemplateMedia() {
     if (!templateEdit) return;
@@ -645,83 +679,10 @@
       cell.innerHTML = generated + debug;
     });
   }
-  function closeTemplateEditor() {
-    templateEdit = null;
-    templateMediaSources.clear();
-    $("templateEditorForm").hidden = true;
-    $("templateEditorStatus").textContent = "";
-  }
-  $("templateDefinitionList").addEventListener("click", function (e) {
-    var button = e.target.closest("[data-template-action]"), card = e.target.closest("[data-template-type]");
-    if (!button || !card || running || templateSaving) return;
-    if (templateEdit && templateEdit.changed && !confirm("Discard unsaved template changes?")) return;
-    var type = card.getAttribute("data-template-type"), duplicate = button.getAttribute("data-template-action") === "duplicate";
-    var t = copyOf(settings.templates[type]), name = templateName(type, t);
-    if (duplicate) {
-      name = duplicateName(name, new Set(Object.entries(settings.templates).map(function ([id, definition]) { return templateName(id, definition); })));
-      t.manual = true;
-    }
-    var edit = templateEdit = { id: duplicate ? "template-" + crypto.randomUUID() : type, sourceType: type, definition: t, routes: null, changed: false };
-    $("templateEditorTitle").textContent = duplicate ? "Duplicate template" : "Edit template";
-    $("editorTemplateName").value = name;
-    fillTemplatePartnerFields(t, t.defaultPartner, t.defaultExtraPartner);
-    $("editorSlotTargetSection").open = !!t.actorOptional;
-    $("editorSlotTargets").innerHTML = (t.slots || []).map(function (slot, index) {
-      if (slot.retired) return "";
-      return '<div class="sdstudio-slot" data-sdstudio-slot="' + index + '"><div class="row editor-slot-head"><b>' + esc(slotTitle(slot)) +
-        '</b><label>Target images <input type="number" min="0" max="' + Number.MAX_SAFE_INTEGER +
-        '" step="1" placeholder="1" data-target-default="' + index + '" value="' + esc(slot.targetImageCount ?? "") + '"></label></div>' +
-        (t.actorOptional ? '<div class="grid" data-editor-slot-route></div>' : '') + '<div class="editor-slot-media" data-slot-media></div>' +
-        (slot.promptGroups ? sdstudioSuggestion(slot.classifierSuggestion) + sdstudioPromptInspection(slot) : '') + '</div>';
-    }).join("");
-    $("templateEditorStatus").textContent = "";
-    $("templateEditorForm").hidden = false;
-    $("editorMediaSource").replaceChildren();
-    refreshTemplateMedia();
-    if (t.actorOptional) loadTemplateRoutes(edit);
-    $("editorTemplateName").focus();
-    $("editorTemplateName").select();
-  });
-  $("templateEditorForm").addEventListener("input", function (e) {
-    if (templateEdit && e.target.id !== "editorMediaSource") templateEdit.changed = true;
-    if (e.target.matches("[data-sdstudio-stem]")) e.target.setCustomValidity("");
-  });
-  $("editorMediaSource").addEventListener("change", drawTemplateMedia);
-  $("editorSlotTargets").addEventListener("change", function (e) {
-    if (templateEdit?.routes) changeSlotRoute(e, templateEdit.definition.slots, templateEdit.routes, "editor");
-  });
   $("editorSlotTargets").addEventListener("click", function (e) {
     var image = e.target.closest("[data-template-image]");
     if (image) send({ cmd: "openFile", path: image.getAttribute("data-template-image") });
   });
-  $("templateEditorForm").addEventListener("submit", async function (e) {
-    e.preventDefault();
-    if (!templateEdit || running || templateSaving) return;
-    var id = templateEdit.id, name = $("editorTemplateName").value.trim();
-    if (!name) return;
-    var templates = copyOf(settings.templates), t = templates[id] || templateEdit.definition;
-    if (templateEdit.routes && !saveSlotRoutes($("editorSlotTargets"), t.slots, templateEdit.routes)) return;
-    if (name !== id) t.displayName = name; else delete t.displayName;
-    if (paired(t)) t.defaultPartner = $("editorDefaultPartner").value;
-    if (hasGroupSlots(t)) t.defaultExtraPartner = $("editorExtraPartner").value;
-    $("editorSlotTargets").querySelectorAll("[data-target-default]").forEach(function (input) {
-      var slot = t.slots[Number(input.getAttribute("data-target-default"))];
-      if (!slot || slot.retired) return;
-      if (input.value === "") delete slot.targetImageCount;
-      else slot.targetImageCount = input.valueAsNumber;
-    });
-    templates[id] = t;
-    templateSaving = true;
-    setTemplateEditorControls();
-    $("templateEditorStatus").textContent = "Saving…";
-    try {
-      await call({ cmd: "settings", settings: { templates: templates } });
-      closeTemplateEditor();
-      setStatus("Saved template " + name + ".");
-    } catch (error) { $("templateEditorStatus").textContent = error.message; }
-    finally { templateSaving = false; setTemplateEditorControls(); }
-  });
-  $("cancelTemplateEditor").addEventListener("click", closeTemplateEditor);
   $("templatePageJson").addEventListener("click", function () { $("editTemplates").click(); });
   var sdstudioImport = null;
   function sdstudioSuggestion(suggestion) {
@@ -765,21 +726,6 @@
         return '<option value="' + esc(name) + '"' + (name === category ? ' selected' : '') + '>' + esc(label) + '</option>';
       }).join("") + '</select><input type="text" id="' + id + '-stem" data-sdstudio-stem aria-label="Classifier name for ' + esc(slotTitle(slot)) +
       '" required' + (category === "unclassified" ? ' disabled' : ' list="' + prefix + '-names-' + esc(category) + '"') + ' value="' + esc(slot.name) + '">';
-  }
-  async function loadTemplateRoutes(edit) {
-    $("templateEditorStatus").textContent = "Reading classifier routes…";
-    try {
-      var routes = await work("classifierRoutes");
-      if (templateEdit !== edit) return;
-      edit.routes = routes;
-      $("editorRouteNames").innerHTML = routeDatalists(routes, "editor");
-      $("editorSlotTargets").querySelectorAll("[data-editor-slot-route]").forEach(function (row) {
-        var index = Number(row.closest("[data-sdstudio-slot]").getAttribute("data-sdstudio-slot"));
-        row.innerHTML = '<label for="editor-' + index + '-category">Output category</label>' + slotRouteFields(edit.definition.slots[index], routes, "editor", index);
-      });
-      $("templateEditorStatus").textContent = Object.keys(routes).length ? "" : "Classifier routes unavailable.";
-      setTemplateEditorControls();
-    } catch (error) { if (templateEdit === edit) $("templateEditorStatus").textContent = error.message; }
   }
   function changeSlotRoute(e, slots, routes, prefix) {
     if (!e.target.matches("[data-sdstudio-category]")) return;
@@ -955,7 +901,7 @@
     drawEditor();
     if (!$("templatesView").hidden) drawTemplateDefinitions();
     if (templateEdit) {
-      fillTemplatePartnerFields(templateEdit.definition, $("editorDefaultPartner").value, $("editorExtraPartner").value);
+      reloadDraftOptions();
       refreshTemplateMedia();
     }
     if (problem) setStatus(problem, "err");
@@ -1171,7 +1117,6 @@
       return '<button data-tab="' + esc(tid) + '" class="' + (tid === on ? "on " : "") + (e.enabled ? "" : "off") + '" title="' + esc(templateName(e.type, settings.templates[e.type])) + '">' + esc(instanceName(e)) + "</button>";
     }).join("");
   }
-  function paired(template) { return (template.slots || []).some(function (s) { return !s.retired && (s.role || "solo") !== "solo"; }); }
   function templateClothingState(template) {
     var state = template.state || "clothed";
     var states = new Set(template.slots.filter(function (slot) { return !slot.retired; }).map(function (slot) { return slot.state || state; }));
@@ -1213,13 +1158,13 @@
     updateClothingControls(template, e);
     loadBuilder();
     $("tAdded").value = value("addedTags", []).join(", ");
-    var isPaired = paired(template);
+    var isPaired = template.slots.some((s,i) => !s.retired && (promptChoices(e,i).role || "solo") !== "solo");
     $("partnerRow").hidden = !isPaired;
     if (isPaired) {
       characterOptions($("tPartner"), value("partner", ""), true);
       $("tPartner").options[0].textContent = partnerDefaultLabel(template.defaultPartner);
     }
-    $("extraPartnerRow").hidden = !hasGroupSlots(template);
+    $("extraPartnerRow").hidden = !template.slots.some((s,i) => !s.retired && promptChoices(e,i).group);
     if (!$("extraPartnerRow").hidden) {
       characterOptions($("tExtraPartner"), value("extraPartner", ""), true);
       $("tExtraPartner").options[0].textContent = partnerDefaultLabel(template.defaultExtraPartner);
@@ -1517,11 +1462,11 @@
   function slotKey(it, tid, index) { return key(it.name) + "|" + tid + "|" + index; }
   function slotTitle(slot) { return slot.displayName || slot.name; }
   function slotEntries(it, tid, index) { return (it.entries || []).filter(function (e) { return e.template === tid && e.slot === index; }); }
-  function defaultImageTarget(slot) {
-    return Number.isSafeInteger(slot.targetImageCount) && slot.targetImageCount >= 0 ? slot.targetImageCount : 1;
+  function defaultImageTarget(slot, template) {
+    return slot.targetImageCount ?? template?.targetImageCount ?? 1;
   }
   function imageTarget(templateEntry, slot, index) {
-    return templateEntry.targetImageCounts?.[index] ?? defaultImageTarget(slot);
+    return templateEntry.targetImageCounts?.[index] ?? defaultImageTarget(slot, settings.templates[templateEntry.type]);
   }
   function slotPreview(it, tid, index) { return (it.previews || {})[tid + "|" + index] || null; }
   function visiblePreview(it, tid, index) {
@@ -1554,14 +1499,15 @@
     if (!template) return;
     var count = template.slots.filter(function (slot) { return !slot.retired; }).length;
     $("slotsNote").textContent = "· " + count + " slot" + (count === 1 ? "" : "s");
-    $("slots").innerHTML = template.slots.map(function (slot, index) {
+    $("slots").innerHTML = templateOrder(template).map(function (index) {
+      var slot = template.slots[index];
       if (slot.retired) return "";
       var edit = promptChoices(templateEntry, index);
       var k = slotKey(current, tid, index), role = edit.role || slot.role || "solo", entries = slotEntries(current, tid, index), picked = pickedEntry(current, tid, index);
       var rendered = entries.filter(function (entry) { return entry.path; }).length;
       var target = imageTarget(templateEntry, slot, index);
       var preview = visiblePreview(current, tid, index);
-      var action = edit.actionId ?? slot.action, emotion = edit.actors?.[0]?.emotion ?? slot.emotion;
+      var action = edit.actionId ?? slot.action, emotion = edit.actors?.[0]?.emotion ?? slot.emotion ?? template.emotion;
       var about = ((edit.group ?? slot.group) && role !== "solo" ? "group" : role) + (emotion ? " · " + emotion : "") + (action ? " · " + action : "") + " → " + (slot.category || (template.routes || {})[slot.role || "solo"] || "?");
       var open = panelSlot && panelSlot.folder === key(current.name) && panelSlot.tid === tid && panelSlot.index === index;
       var chips = entries.map(function (e) {
@@ -1573,7 +1519,7 @@
         '<div class="slothead"><b title="' + esc(slotTitle(slot)) + '">' + esc(slotTitle(slot)) + '</b><span class="note" title="' + esc(about) + '">' + esc(about) + "</span></div>" +
         slotShot(preview, picked, entries, busySlot === k) +
         '<div class="row slot-target"><label title="Leave blank to use the template default">Target <input type="number" min="0" max="' +
-        Number.MAX_SAFE_INTEGER + '" step="1" data-slot-target placeholder="' + defaultImageTarget(slot) + '" value="' +
+        Number.MAX_SAFE_INTEGER + '" step="1" data-slot-target placeholder="' + esc(defaultImageTarget(slot, template)) + '" value="' +
         esc(templateEntry.targetImageCounts?.[index] ?? "") + '" aria-label="Target image count for ' + esc(slotTitle(slot)) + '"></label>' +
         '<span class="note">' + rendered + ' / ' + target + ' saved</span></div>' +
         '<div class="entries">' + chips + '<button data-act="add" title="Add an image entry with a new seed">+ Image</button></div>' +
@@ -1636,6 +1582,10 @@
       html += panelSection("Sent · " + s.field + " → sampler" + (s.samplers.length > 1 ? "s " : " ") + s.samplers.join(", "),
         [{ sub: "node " + s.node + " (" + s.class + ")", text: s.text }]);
     });
+    const layout = plan.baseLayout;
+    const size = layout ? [layout.width,layout.height] : plan.workflowSize;
+    html += '<p class="note">Base resolution · ' + esc(layout?.name || "Workflow original") +
+      (size ? " · " + esc(size.join(" × ")) : "") + "</p>";
     html += '<p class="note">Seed ' + esc(plan.seed) + " · " + esc(STAGE_NAMES[plan.stage]) + " workflow " + esc(plan.workflow) +
       (plan.stage === "full" ? " · into " + (plan.category === "unclassified" ? "work folder / " : esc(plan.category) + "/") + esc(plan.name) + "_n.png" : " · slot preview") + "</p>";
     if (plan.warnings && plan.warnings.length) html = panelSection("Workflow warnings", [{ text: plan.warnings.join("\n") }], true) + html;
@@ -1695,6 +1645,7 @@
     $("captureImage").removeAttribute("src");
   });
   $("ppBody").addEventListener("click", copySection);
+  $("teResult").addEventListener("click", copySection);
   $("captureBody").addEventListener("click", copySection);
   function copySection(e) {
     var b = e.target.closest("[data-copy]");

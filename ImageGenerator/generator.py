@@ -1,4 +1,5 @@
 """Standalone worker. UTF-8 JSON on stdin/stdout; shared actor logic ships beside it."""
+import base64
 import hashlib
 import json
 import os
@@ -615,7 +616,7 @@ def stage_workflow(cfg, entry, template, stage):
     return name, cfg["workflows"][name]
 
 
-def workflow_path(entry):
+def workflow_path(entry, *, read_only=False):
     """The workflow's file in the tool folder; a newer source file (ComfyUI exported over it) is copied in first."""
     path = (APP / entry["file"]).resolve()
     check(path.is_relative_to(APP), f"Invalid workflow file {entry['file']!r}")
@@ -624,6 +625,8 @@ def workflow_path(entry):
     try:
         if source and source.is_file() and source.resolve() != path and (
                 not path.is_file() or source.stat().st_mtime > path.stat().st_mtime):
+            if read_only:
+                return source, False
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, path)
             synced = True
@@ -794,28 +797,78 @@ def remove_workflow(cfg, request):
     return {}
 
 
-def roll_prompt_groups(groups, seed):
+def roll_prompt_groups(groups, seed, choices=None, indices=None):
     """Choose one variant per group, keeping its scene, action, and expression cues together."""
     check(isinstance(groups, list), "promptGroups must be an array")
-    if not groups:
-        return []
+    if choices is None:
+        choices = []
+    check(isinstance(choices, list) and len(choices) <= len(groups), "Invalid preview choices")
     rng = random.Random(f"{seed}:promptGroups")
     selected = []
-    for group in groups:
+    for number, group in enumerate(groups):
         check(isinstance(group, list) and group and all(
             isinstance(variant, dict) and variant.keys() <= {"scene", "action", "expression", "appearance", "actors"}
             and all(isinstance(text, str) for field, text in variant.items() if field != "actors")
             and isinstance(variant.get("actors", []), list) and all(isinstance(text, str) for text in variant.get("actors", []))
             for variant in group), "Invalid prompt group or variant")
-        selected.append(rng.choice(group))
+        # Always draw once, so pinning one choice leaves other groups' seeded rolls unchanged.
+        rolled = rng.randrange(len(group))
+        choice = choices[number] if number < len(choices) else -1
+        check(type(choice) is int and -1 <= choice < len(group), f"Invalid choice in group {number + 1}")
+        index = rolled if choice == -1 else choice
+        selected.append(group[index])
+        if indices is not None:
+            indices.append(index)
     return selected
 
 
-def prepare(request, editor=None):
+def base_layout(template, slot):
+    key = slot.get("layout", template.get("defaultLayout", "workflow"))
+    if key == "workflow":
+        return None
+    layouts = template.get("layouts", {})
+    check(isinstance(layouts, dict) and isinstance(key, str) and isinstance(layouts.get(key), dict),
+          f"Missing image layout: {key}")
+    layout = layouts[key]
+    check(isinstance(layout.get("name"), str) and layout["name"].strip(), "Image layout needs a name")
+    check(all(type(layout.get(k)) is int and 0 < layout[k] <= 2**53 - 1 for k in ("width", "height")),
+          "Base width and height must be positive integers")
+    return {k: layout[k] for k in ("name", "width", "height")}
+
+
+def apply_base_layout(graph, plan):
+    """Only change the resolution feeding the active base latent, never an upscale or the stored workflow."""
+    layout = plan.get("baseLayout")
+    latents = [node["inputs"] for node in graph.values() if node["class_type"] == "EmptyLatentImage"]
+    selector = None
+    if len(latents) == 1:
+        width, height = (latents[0].get(k) for k in ("width", "height"))
+        if isinstance(width, list) and len(width) == 2 and width[1] == 0 and height == [width[0], 1]:
+            source = graph.get(width[0], {})
+            if source.get("class_type") == "TTResolutionSelector":
+                selector = source["inputs"]
+    if layout:
+        check(selector is not None and {"use_custom_resolution", "custom_width", "custom_height"} <= selector.keys(),
+              f"Workflow {plan['workflow']} needs one base EmptyLatentImage fed by TTResolutionSelector "
+              "to use an image layout. Choose workflow original resolution to keep its settings.")
+        selector.update(use_custom_resolution=True, custom_width=layout["width"], custom_height=layout["height"])
+    elif selector:
+        if selector.get("use_custom_resolution") is True:
+            size = (selector.get("custom_width"), selector.get("custom_height"))
+            if all(type(n) is int for n in size):
+                plan["workflowSize"] = size
+        elif selector.get("use_custom_resolution") is False:
+            match = re.match(r"(\d+)\s*[x×]\s*(\d+)", str(selector.get("resolution", "")))
+            if match:
+                plan["workflowSize"] = tuple(map(int, match.groups()))
+
+
+def prepare(request, editor=None, *, draft=None):
     cfg = request["config"]
     folder = request["folder"]
     work = Path(folder["path"])
-    check(editor is not None or (work.is_dir() and (work / GENERATOR_FILE).is_file()), f"{work} has no {GENERATOR_FILE}")
+    check(editor is not None or draft is not None or (work.is_dir() and (work / GENERATOR_FILE).is_file()),
+          f"{work} has no {GENERATOR_FILE}")
     mods = Path(cfg["root"]).resolve()
     check(work.resolve().is_relative_to(mods), f"{work} is outside {mods}")
     db, rules = sources(cfg)
@@ -828,10 +881,18 @@ def prepare(request, editor=None):
     entry = {**entry, "displayName": entry["displayName"] or template.get("displayName") or entry["type"]}
     check(editor is not None or entry["enabled"], f"{entry['displayName']} is disabled for this folder")
     stage = request.get("stage", "full")
-    workflow_name, profile = stage_workflow(cfg, entry, template, stage) if editor is None else ("", {})
+    try:
+        workflow_name, profile = stage_workflow(cfg, entry, template, stage) if editor is None else ("", {})
+    except ValueError as exc:
+        if draft is None or request["mode"] != "draftPreview":
+            raise
+        draft["warnings"] = [str(exc)]
+        workflow_name, profile = "", {}
     seed = request.get("seed", entry.get("seed", 0))
     check(type(seed) is int and 0 <= seed <= 2**53 - 1, "Seed must be a nonnegative safe integer")
-    edits = settings.effective(entry, request["slot"], slot)
+    settings.validate({"promptDefaults": template.get("promptDefaults", {}),
+                       "slotPrompts": {str(request["slot"]): slot.get("prompt", {})}}, f"{entry['displayName']}: ")
+    edits = settings.effective(entry, request["slot"], slot, template.get("promptDefaults"))
     role, action_id = edits["role"], edits["actionId"]
     partner = edits.get("partner") or entry["partner"] or template.get("defaultPartner")
     extra = edits.get("extraPartner") or entry["extraPartner"] or template.get("defaultExtraPartner")
@@ -843,16 +904,20 @@ def prepare(request, editor=None):
                           "action": slot.get("actionText", ""), **edits.get("fields", {})},
                       scene={"tags": [], "rules": [], "derived": []})
     check(role in ("solo", "receiver", "performer"), f"Unknown role: {role}")
-    variants = roll_prompt_groups(slot.get("promptGroups", []), seed)
-    preset_actors = [*slot.get("actorPrompts", []), *(actor for variant in variants for actor in variant.get("actors", []))]
+    variants = roll_prompt_groups(slot.get("promptGroups", []), seed,
+                                  request.get("choices") if draft is not None else None,
+                                  draft["choices"] if draft is not None else None)
+    preset_actors = [*slot.get("actorPrompts", template.get("actorPrompts", [])),
+                     *(actor for variant in variants for actor in variant.get("actors", []))]
     optional_actor = template.get("actorOptional") and role == "solo" and not action_id
     if not optional_actor:
         check(owner, f"{entry['displayName']}: select a folder character")
     use_owner = bool(owner) and (not optional_actor or (not preset_actors and entry["useFolderActor"]))
-    bindings = [(owner, role, slot.get("emotion", "none"), entry)] if use_owner else []
+    bindings = [(owner, role, slot.get("emotion", template.get("emotion", "none")), entry)] if use_owner else []
     if role != "solo":
         check(isinstance(partner, str) and partner in characters, f"{entry['displayName']}: select a partner")
-        bindings.append((partner, "receiver" if role == "performer" else "performer", slot.get("partnerEmotion", "none"), {}))
+        bindings.append((partner, "receiver" if role == "performer" else "performer",
+                         slot.get("partnerEmotion", template.get("partnerEmotion", "none")), {}))
         if edits["group"]:
             check(isinstance(extra, str) and extra in characters, f"{entry['displayName']}: select a second partner for this slot")
             bindings.append((extra, "performer", "none", {}))
@@ -918,7 +983,7 @@ def prepare(request, editor=None):
     action, composition = MistEraSceneBuilder().build(data) if data is not None else (slot.get("actionText", ""), "")
     if data is not None and not action_id:
         action = ", ".join(filter(None, (slot.get("actionText", ""), action)))
-    scene = slot.get("scene", "")
+    scene = ", ".join(filter(None, (template.get("scene", ""), slot.get("scene", ""))))
     slot_expression = []
     appearance = []
     if variants:
@@ -942,7 +1007,8 @@ def prepare(request, editor=None):
                 roles.append(f"The {side} is ({description}).")
         composition = ", ".join([*count_tags, "group" if len(actors) > 2 else "duo"]) + ". " + " ".join(roles)
     negative = ", ".join(text for text in (template.get("negative", ""), slot.get("negative", "")) if text.strip())
-    authored = {"action": action, "composition": composition, "scene": scene, "location": slot.get("location", ""),
+    authored = {"action": action, "composition": composition, "scene": scene,
+                "location": slot.get("location", template.get("location", "")),
                 "negative": negative, **edits.get("fields", {})}
     if editor is not None:
         editor["authored"] = dict(authored)
@@ -1023,14 +1089,14 @@ def prepare(request, editor=None):
             "presetActors": len(preset_actors) if not bindings else 0,
             "seed": seed, **final, "simple": simple, "details": details, "loras": loras,
             "unresolved": {key: value for key, value in authored.items() if final[key] != value},
-            "folderPath": str(work), "category": category, "name": stem,
+            "folderPath": str(work), "category": category, "name": stem, "baseLayout": base_layout(template, slot),
             "stage": stage, "workflow": workflow_name, "family": model}, profile, template
 
 
-def graph_for(plan, profile):
+def graph_for(plan, profile, *, read_only=False):
     """The stage workflow with the generator's text filled in: its $keywords$, the folder's character LoRAs on its LoRA
     loader, its own input patches (inputs: { node: { field: value } }), cut down to what its image output needs."""
-    path, _ = workflow_path(profile)
+    path, _ = workflow_path(profile, read_only=read_only)
     graph = load_graph(path)
     def inputs(node):
         check(str(node) in graph, f"Workflow {plan['workflow']}: no node {node}")
@@ -1072,6 +1138,7 @@ def graph_for(plan, profile):
                 text = re.sub(r",(\s*,)+", ",", text)
                 inputs(node)[field] = text.lstrip(", ") if PLACEHOLDER.match(value) else text
     visit(output)
+    apply_base_layout(used, plan)
     # Pose may only condition on prompt 1. Evaluate the other requested text
     # outputs too, without pulling their downstream samplers into the job.
     for capture in profile.get("captures", []):
@@ -1245,9 +1312,46 @@ def available_classifier_routes(cfg):
         return {}
 
 
+def preview_draft(request):
+    """Resolve a definition with a fresh instance. Never publish, update entries, or replace stored previews."""
+    cfg, folder = request["config"], request["folder"]
+    original = folder.get("config") or {}
+    partners = {key: request[key] for key in ("partner", "extraPartner") if request.get(key)}
+    config = {"version": 3, "character": original.get("character", ""), "loras": original.get("loras", {}),
+              "templates": {"draft": {"type": "draft", "promptDefaults": partners}}}
+    isolated = {**request, "template": "draft", "folder": {**folder, "config": config},
+                "config": {**cfg, "templates": {"draft": request["definition"]}}}
+    draft = {"choices": [], "sent": [], "warnings": []}
+    plan, profile, _ = prepare(isolated, draft=draft)
+    plan.update(draft)
+    if not plan["workflow"]:
+        return plan
+    try:
+        check(profile.get("provider", "comfy") == "comfy", "Unsupported provider")
+        graph, output = graph_for(plan, profile, read_only=True)
+        plan["sent"] = sampler_prompts(graph)
+    except (KeyError, ValueError, OSError) as exc:
+        if request["mode"] == "draftGenerate":
+            raise
+        plan["warnings"].append(str(exc))
+        return plan
+    if request["mode"] == "draftGenerate":
+        # Avoid permanent ComfyUI SaveImage outputs, including when testing the full stage.
+        for node_id in image_outputs(graph):
+            images = graph[node_id]["inputs"].get("images")
+            check(images is not None, f"Output {node_id} cannot be converted to a temporary preview")
+            graph[node_id] = {"class_type": "PreviewImage", "inputs": {"images": images}}
+        probes = workflow_modes.add_captures(graph, profile.get("captures", []))
+        image, plan["promptId"], plan["prompts"] = render_comfy(cfg["endpoint"], graph, output, probes)
+        plan["image"] = "data:image/png;base64," + base64.b64encode(image).decode("ascii")
+    return plan
+
+
 def run(request):
     mode = request["mode"]
     cfg = request["config"]
+    if mode in ("draftPreview", "draftGenerate"):
+        return preview_draft(request)
     if mode == "promptEditor":
         model = {}
         try:

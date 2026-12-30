@@ -15,7 +15,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3"/>
     <Compile Include="../Assets/Scripts/ImageClassifier/*.cs" Link="Shared/%(Filename)%(Extension)" />
     <EmbeddedResource Include="app.html" LogicalName="app.html"/>
-    <EmbeddedResource Include="scene_editor.js;prompt_editor.js" LogicalName="%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="scene_editor.js;prompt_editor.js;template_fields.js;template_editor.js" LogicalName="%(Filename)%(Extension)"/>
     <Content Include="generator.py;sdstudio.py;png_prompts.py;workflow_modes.py;scene_rules.py;prompt_settings.py;defaults.json;anima.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
     <Content Include="templates/*.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
     <Content Include="../Tools/comfy/mistera_action_selector/*.py" Link="mistera_action_selector/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
@@ -24,6 +24,11 @@
   <Target Name="PublishExeOnly" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>
       <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Extension)' == '.xml' Or '%(Extension)' == '.lib'" />
+      <!-- Keep existing definitions in the publish manifest so incremental cleanup leaves them alone.
+           Only seed missing templates. -->
+      <ResolvedFileToPublish Condition="'%(ResolvedFileToPublish.Extension)' == '.json' And $([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').StartsWith('templates\')) And Exists('$(PublishDir)%(ResolvedFileToPublish.RelativePath)')">
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
     </ItemGroup>
   </Target>
   <!-- WebView2 also references a WPF control; this WinForms app only needs Core and WinForms. -->

@@ -181,8 +181,7 @@ function drawSceneEditor(root, model, layer, inherited, update) {
     input.setAttribute("aria-label", label);
     input.spellcheck = false;
     input.value = value;
-    input.rows = Math.min(6, Math.max(1, Math.ceil(value.length / 46)));
-    input.style.cssText = "display:block;width:100%;resize:vertical;margin-bottom:5px";
+    input.style.cssText = "display:block;width:100%;margin-bottom:5px";
     input.onchange = () => {
       // A generated action already contains the inspector suffix. A manual
       // replacement takes ownership of the entire displayed action.

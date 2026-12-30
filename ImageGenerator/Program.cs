@@ -37,8 +37,7 @@ sealed class Settings
     /// <summary>Python 3.13+ with its standard library only; it runs generator.py.</summary>
     public string python { get; set; } = "python";
     public string endpoint { get; set; } = "http://127.0.0.1:8188";
-    /// <summary>The templates (slots, classifier routes and their own stage workflows) as read from the templates folder at launch;
-    /// Save writes them back, each into its own file.</summary>
+    /// <summary>The definitions loaded from disk, updated after each successful template write.</summary>
     public JsonObject templates { get; set; } = new();
     /// <summary>The imported workflows ({ name: { file, source, stage, family, output?, sceneLoraNode?, characterLoraNode?, inputs? } })
     /// and the default workflow of each stage ({ pose, quick, full }).</summary>
@@ -61,9 +60,14 @@ sealed class Settings
         {
             // the templates of an older settings.json: brought up to date from the shipped files, then moved into the folder
             settings.templates ??= new();
-            settings.UpgradeTemplates();
+            var installed = settings.ReadTemplates();
+            settings.UpgradeTemplates(installed);
             settings.version = TemplateFiles;
-            settings.SaveTemplates();
+            foreach (var (id, definition) in installed)
+                settings.templates[id] ??= definition.DeepClone();
+            var upgraded = settings.templates;
+            settings.templates = installed;
+            settings.SaveTemplates(upgraded);
             settings.Save();
         }
         else settings.templates = settings.ReadTemplates();
@@ -73,11 +77,10 @@ sealed class Settings
 
     /// <summary>The templates of a settings.json written before version 8: it keeps its own, and gains the ones later
     /// versions ship, from the template files beside the exe (those keep their slot indices, which saved images use).</summary>
-    void UpgradeTemplates()
+    void UpgradeTemplates(JsonObject shipped)
     {
         if (version >= 7 && templates.Count != 0 && workflows.Count != 0 && stages.Count != 0) return;
         var defaults = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "defaults.json"), Encoding.UTF8)).AsObject();
-        var shipped = ReadTemplates();
         if (templates.Count == 0) templates = (JsonObject)shipped.DeepClone();
         else if (version < 3)
         {
@@ -143,8 +146,8 @@ sealed class Settings
         if (workflows.Count == 0) workflows = (JsonObject)defaults["workflows"].DeepClone();
     }
 
-    /// <summary>The template files this app has read or written; a save deletes no other file of the folder.</summary>
-    readonly HashSet<string> templateFiles = new(StringComparer.OrdinalIgnoreCase);
+    // Preserve the original text, including formatting, to detect edits made outside the app.
+    readonly Dictionary<string, string> templateSources = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Every *.json file of the templates folder (its subfolders are not templates), keyed by its file name: any JSON
     /// file added to the folder is a template at the next launch. A file that is not a JSON object is an error, not a template.</summary>
@@ -154,36 +157,67 @@ sealed class Settings
         if (!Directory.Exists(TemplatesDirectory)) return templates;
         foreach (var file in Directory.EnumerateFiles(TemplatesDirectory, "*.json"))
         {
-            if (JsonNode.Parse(File.ReadAllText(file, Encoding.UTF8)) is not JsonObject template)
+            string text = File.ReadAllText(file, Encoding.UTF8);
+            if (JsonNode.Parse(text) is not JsonObject template)
                 throw new InvalidDataException($"{Path.GetFileName(file)}: a template file must hold a JSON object.");
             templates[Path.GetFileNameWithoutExtension(file)] = template;
-            templateFiles.Add(file);
+            templateSources.Add(file, text);
         }
         return templates;
     }
 
-    /// <summary>Writes each template whose file differs into its own file, and deletes the files of templates that are gone.
-    /// The folder is read at launch only: a file added while the app runs stays until then.</summary>
-    void SaveTemplates()
+    void CheckSource(string file)
+    {
+        bool loaded = templateSources.TryGetValue(file, out var source);
+        if (loaded != File.Exists(file) || (loaded && File.ReadAllText(file, Encoding.UTF8) != source))
+            throw new IOException($"{Path.GetFileName(file)} changed on disk. Save a copy with Save As or restart to load the external changes.");
+    }
+
+    public void SaveTemplate(string id, JsonObject definition)
+    {
+        string file = TemplateFile(id);
+        if (templateSources.ContainsKey(file) && !templates.ContainsKey(id))
+            throw new InvalidOperationException($"Template {id}: its name differs from another template's only in case.");
+        Directory.CreateDirectory(TemplatesDirectory);
+        string text = TemplateText(definition);
+        var temp = Path.Combine(TemplatesDirectory, Guid.NewGuid() + ".tmp");
+        try
+        {
+            File.WriteAllText(temp, text, new UTF8Encoding(false));
+            CheckSource(file);
+            if (templateSources.ContainsKey(file)) File.Replace(temp, file, null);
+            else File.Move(temp, file);
+        }
+        finally { File.Delete(temp); }
+        templateSources[file] = text;
+        templates[id] = definition.DeepClone();
+    }
+
+    /// <summary>The advanced JSON editor can add, change and remove definitions in one operation.
+    /// Check for conflicts before starting, and leave untouched definitions alone.</summary>
+    public void SaveTemplates(JsonObject updated)
     {
         var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var written = new List<(string File, string Text)>();
-        foreach (var (id, template) in templates)
+        var changes = new List<(string Id, JsonObject Definition)>();
+        foreach (var (id, template) in updated)
         {
-            if (template is not JsonObject) throw new InvalidOperationException($"Template {id}: expected an object.");
+            if (template is not JsonObject definition) throw new InvalidOperationException($"Template {id}: expected an object.");
             string file = TemplateFile(id);
-            if (!files.Add(file)) throw new InvalidOperationException($"Template {id}: its name differs from another template's only in case.");
-            string text = TemplateText(template);
-            if (!File.Exists(file) || File.ReadAllText(file, Encoding.UTF8) != text) written.Add((file, text));
+            if (!files.Add(file) || (templateSources.ContainsKey(file) && !templates.ContainsKey(id)))
+                throw new InvalidOperationException($"Template {id}: its name differs from another template's only in case.");
+            if (JsonNode.DeepEquals(templates[id], definition)) continue;
+            CheckSource(file);
+            changes.Add((id, definition));
         }
-        foreach (var file in templateFiles.Where(file => !files.Contains(file)).ToArray()) File.Delete(file);
-        templateFiles.UnionWith(files);
-        Directory.CreateDirectory(TemplatesDirectory);
-        foreach (var (file, text) in written)
+        var removed = templateSources.Keys.Where(file => !files.Contains(file)).ToArray();
+        foreach (var file in removed) CheckSource(file);
+        foreach (var (id, definition) in changes) SaveTemplate(id, definition);
+        foreach (var file in removed)
         {
-            var temp = file + ".tmp";
-            File.WriteAllText(temp, text, new UTF8Encoding(false));
-            File.Move(temp, file, true);
+            CheckSource(file);
+            File.Delete(file);
+            templateSources.Remove(file);
+            templates.Remove(Path.GetFileNameWithoutExtension(file));
         }
     }
 
@@ -200,7 +234,7 @@ sealed class Settings
 
     /// <summary>A template file, laid out like the old defaults.json: a property per line, and each member of an array on
     /// its own line unless it is itself an array (a slot is one line, a POV slot's prompt groups are one line each).</summary>
-    static string TemplateText(JsonNode template) => Lines(template, 0) + "\n";
+    public static string TemplateText(JsonNode template) => Lines(template, 0) + "\n";
 
     static string Lines(JsonNode node, int depth)
     {
@@ -221,10 +255,9 @@ sealed class Settings
         return node?.ToJsonString(Plain) ?? "null";
     }
 
-    /// <summary>The templates go to their files; the file keeps what is not a template.</summary>
+    /// <summary>Save application settings independently of the template files.</summary>
     public void Save()
     {
-        SaveTemplates();
         Directory.CreateDirectory(DataDirectory);
         var temp = Path.Combine(DataDirectory, Guid.NewGuid() + ".tmp");
         try
@@ -269,6 +302,7 @@ sealed class GeneratorWindow : Form
     readonly SemaphoreSlim workerGate = new(1, 1);
     Process worker;
     bool canceled;
+    bool templateDirty;
     public GeneratorWindow()
     {
         Text = "Mist Era Image Generator";
@@ -277,8 +311,14 @@ sealed class GeneratorWindow : Form
         ClientSize = new Size(1500, 900);
         Controls.Add(view);
         Load += async (_, _) => await InitializeViewAsync();
-        FormClosing += (_, _) =>
+        FormClosing += (_, e) =>
         {
+            if (templateDirty && MessageBox.Show(this, "Discard unsaved template changes and close the generator?",
+                Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                e.Cancel = true;
+                return;
+            }
             closing.Cancel();
             try { if (worker != null && !worker.HasExited) worker.Kill(true); } catch (InvalidOperationException) { }
         };
@@ -312,7 +352,8 @@ sealed class GeneratorWindow : Form
             return reader.ReadToEnd();
         }
         var page = Encoding.UTF8.GetBytes(Resource("app.html").Replace("/* prompt editors */",
-            Resource("scene_editor.js") + "\n" + Resource("prompt_editor.js")));
+            Resource("scene_editor.js") + "\n" + Resource("prompt_editor.js") + "\n" +
+            Resource("template_fields.js") + "\n" + Resource("template_editor.js")));
         core.WebResourceRequested += async (_, e) =>
         {
             var uri = new Uri(e.Request.Uri);
@@ -331,7 +372,7 @@ sealed class GeneratorWindow : Form
                 "Content-Type: text/html; charset=utf-8\r\nCache-Control: no-store");
         };
         // only the app page may show; the folder host serves the images of the work folders, the comfy host ComfyUI's files
-        core.NavigationStarting += (_, e) => e.Cancel = !e.Uri.StartsWith(AppUrl, StringComparison.Ordinal);
+        core.NavigationStarting += (_, e) => e.Cancel = templateDirty || !e.Uri.StartsWith(AppUrl, StringComparison.Ordinal);
         core.FrameNavigationStarting += (_, e) => e.Cancel = e.Uri != "about:blank";
         core.NewWindowRequested += (_, e) => e.Handled = true;
         core.WebMessageReceived += async (_, e) =>
@@ -353,6 +394,38 @@ sealed class GeneratorWindow : Form
                 case "ready": Post(new { type = "settings", settings }); break;
                 case "comfy": reply["value"] = await ComfyJsonAsync((string)message["path"]); break;
                 case "settings": ApplySettings(message["settings"]?.AsObject()); break;
+                case "templateDirty": templateDirty = (bool)message["dirty"]; return;
+                case "saveTemplate":
+                {
+                    string id = (string)message["templateId"];
+                    if (message.TryGetPropertyValue("original", out var original) && !JsonNode.DeepEquals(original, settings.templates[id]))
+                        throw new InvalidOperationException("This template changed while you were editing. Use Save As or reopen the template.");
+                    settings.SaveTemplate(id, TemplateDefinition(message["definition"]));
+                    Post(new { type = "settings", settings });
+                    reply["value"] = true;
+                    break;
+                }
+                case "importTemplate":
+                {
+                    using var picker = new OpenFileDialog
+                    {
+                        Title = "Import a template", Filter = "Template (*.json)|*.json",
+                        InitialDirectory = Settings.TemplatesDirectory, RestoreDirectory = true, AddToRecent = false
+                    };
+                    if (picker.ShowDialog(this) == DialogResult.OK)
+                    {
+                        var definition = TemplateDefinition(JsonNode.Parse(File.ReadAllText(picker.FileName, Encoding.UTF8)));
+                        reply["value"] = new JsonObject
+                        {
+                            ["name"] = Path.GetFileNameWithoutExtension(picker.FileName), ["definition"] = definition
+                        };
+                    }
+                    else reply["value"] = null;
+                    break;
+                }
+                case "exportTemplate":
+                    reply["value"] = ExportTemplate((string)message["name"], TemplateDefinition(message["definition"]));
+                    break;
                 case "browse": await BrowseAsync((string)message["field"]); break;
                 // the folder picker of "Select folder": any existing folder, the page keeps it when it is under the root
                 case "pickFolder":
@@ -388,18 +461,49 @@ sealed class GeneratorWindow : Form
         Post(reply);
     }
 
+    static JsonObject TemplateDefinition(JsonNode node)
+    {
+        if (node is not JsonObject definition || definition["slots"] is not JsonArray slots || slots.Any(slot => slot is not JsonObject))
+            throw new InvalidDataException("Expected one template with a slots array containing slot objects.");
+        return definition;
+    }
+
+    bool ExportTemplate(string name, JsonObject definition)
+    {
+        using var picker = new SaveFileDialog
+        {
+            Title = "Export template to a new file", Filter = "Template (*.json)|*.json", DefaultExt = "json",
+            InitialDirectory = AppContext.BaseDirectory, RestoreDirectory = true, AddToRecent = false,
+            FileName = string.Join("_", (name ?? "Template").Split(Path.GetInvalidFileNameChars())) + ".json",
+            OverwritePrompt = false
+        };
+        if (picker.ShowDialog(this) != DialogResult.OK) return false;
+        string file = Path.GetFullPath(picker.FileName);
+        if (string.Equals(Path.GetDirectoryName(file), Settings.TemplatesDirectory, StringComparison.OrdinalIgnoreCase))
+            throw new IOException("Choose a location outside the live templates folder. Use Save As to add a template to the library.");
+        if (File.Exists(file)) throw new IOException("Choose a new file name. Export keeps existing files intact.");
+        var temp = Path.Combine(Path.GetDirectoryName(file), Guid.NewGuid() + ".tmp");
+        try
+        {
+            File.WriteAllText(temp, Settings.TemplateText(definition), new UTF8Encoding(false));
+            File.Move(temp, file);
+        }
+        finally { File.Delete(temp); }
+        return true;
+    }
+
     void ApplySettings(JsonObject values)
     {
         if (values == null) return;
         string Text(string name) => values[name] is JsonValue value && value.TryGetValue<string>(out string text) ? text.Trim() : null;
+        if (values["templates"] is JsonObject templates) settings.SaveTemplates(templates);
         settings.root = Text("root") ?? settings.root;
         settings.python = Text("python") ?? settings.python;
         settings.endpoint = Text("endpoint") ?? settings.endpoint;
-        if (values["templates"] is JsonObject templates) settings.templates = (JsonObject)templates.DeepClone();
         if (values["workflows"] is JsonObject workflows) settings.workflows = (JsonObject)workflows.DeepClone();
         if (values["stages"] is JsonObject stages) settings.stages = (JsonObject)stages.DeepClone();
         if (values["actionDefaults"] is JsonObject defaults) settings.actionDefaults = (JsonObject)defaults.DeepClone();
-        settings.Save();
+        if (values.Any(pair => pair.Key != "templates")) settings.Save();
         Post(new { type = "settings", settings });
     }
 

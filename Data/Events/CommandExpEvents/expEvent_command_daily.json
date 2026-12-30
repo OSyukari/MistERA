@@ -84,6 +84,15 @@
                 ]
             },
             {
+                "id": "topic_news_notable_report",
+                "displayName": "topic_news_notable_report_text",
+                "subjectTags": ["news", "media", "recreation"],
+                "moods": [
+                    { "mood": "amused", "weight": 55 },
+                    { "mood": "excited", "weight": 45 }
+                ]
+            },
+            {
                 "id": "topic_book_memorable_passage",
                 "displayName": "topic_book_memorable_passage_text",
                 "subjectTags": ["reading", "books", "recreation"],
@@ -320,6 +329,37 @@
                 ]
             },
             {
+                "eventID": "exp_event_watch_news",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_watch_news_result",
+                        "results_characters": [
+                            {
+                                "entry_results": {
+                                    "type": "statMod_EN",
+                                    "value": "2"
+                                }
+                            }
+                        ],
+                        "talkTopic": {
+                            "topicID": "topic_news_notable_report"
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_watch_news_fail",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_watch_news_fail_result"
+                    }
+                ]
+            },
+            {
                 "eventID": "exp_event_read_book",
                 "baseWeight": 10,
                 "possibleResults": [
@@ -403,6 +443,7 @@
                 "exp_event_training_drill": "训练表现",
                 "exp_event_game_session": "游戏对局",
                 "exp_event_watch_video": "观影片段",
+                "exp_event_watch_news": "新闻报道",
                 "exp_event_read_book": "阅读摘录",
                 "exp_event_cooking": "料理心得",
                 "exp_event_meal_taste": "美味餐点",
@@ -416,6 +457,7 @@
                 "topic_game_clutch_win_text": "在《$item$》里惊险翻盘的那一局",
                 "topic_game_tough_stage_text": "在《$item$》里反复卡关的难点",
                 "topic_video_interesting_scene_text": "看《$item$》时印象最深的一幕",
+                "topic_news_notable_report_text": "看《$item$》时刷到的一条引人关注的报道",
                 "topic_book_memorable_passage_text": "在《$item$》里读到的精彩段落",
                 "topic_cooking_new_recipe_text": "做菜时灵机一动试出的新做法",
                 "topic_meal_tasty_dish_text": "刚吃到的那份令人回味的$item$",
@@ -439,6 +481,8 @@
 
                 "exp_event_watch_video_result": "观看《$item$》时，一段出人意料的桥段让$names$看得津津有味，久久回味。",
                 "exp_event_watch_video_fail_result": "观看《$item$》时，拖沓乏味的节奏让$names$完全提不起兴致，忍不住频频走神。",
+                "exp_event_watch_news_result": "观看《$item$》时，一条耐人寻味的报道引起了$names$的注意，看得格外认真。",
+                "exp_event_watch_news_fail_result": "观看《$item$》时，千篇一律的播报让$names$完全提不起兴致，忍不住频频走神。",
                 "exp_event_read_book_result": "翻阅《$item$》时，$names$读到一段发人深省的描写，忍不住在心里记了下来。",
                 "exp_event_read_book_fail_result": "翻阅《$item$》时，枯燥晦涩的段落让$names$反复读了好几遍还是没能看进去。",
                 "exp_event_cooking_result": "准备料理时，$names$顺手调整了火候与调味，成品的香气出乎意料地诱人。",
@@ -451,6 +495,7 @@
                 "exp_event_training_drill": "Training Drill",
                 "exp_event_game_session": "Gaming Session",
                 "exp_event_watch_video": "Video Highlight",
+                "exp_event_watch_news": "News Segment",
                 "exp_event_read_book": "Memorable Passage",
                 "exp_event_cooking": "Cooking Inspiration",
                 "exp_event_meal_taste": "Tasty Meal",
@@ -464,6 +509,7 @@
                 "topic_game_clutch_win_text": "the clutch comeback they pulled off in $item$",
                 "topic_game_tough_stage_text": "the brutal stage they kept getting stuck on in $item$",
                 "topic_video_interesting_scene_text": "an unforgettable scene they just saw in $item$",
+                "topic_news_notable_report_text": "a striking report they just caught on $item$",
                 "topic_book_memorable_passage_text": "a striking passage they read in $item$",
                 "topic_cooking_new_recipe_text": "the new recipe tweak they tried while cooking",
                 "topic_meal_tasty_dish_text": "how delicious that $item$ turned out to be",
@@ -487,6 +533,8 @@
 
                 "exp_event_watch_video_result": "While watching $item$, an unexpected scene caught $names$'s attention and lingered in their mind.",
                 "exp_event_watch_video_fail_result": "The slow, uninspired pacing of $item$ failed to hold $names$'s interest, leaving them zoning out.",
+                "exp_event_watch_news_result": "While watching $item$, a notable report caught $names$'s attention and sparked their curiosity.",
+                "exp_event_watch_news_fail_result": "The dry, repetitive coverage on $item$ failed to hold $names$'s interest, leaving them zoning out.",
                 "exp_event_read_book_result": "While reading $item$, $names$ came across a memorable passage that really resonated with them.",
                 "exp_event_read_book_fail_result": "Dense, dry passages in $item$ kept losing $names$'s focus no matter how many times they reread them.",
                 "exp_event_cooking_result": "While cooking, $names$ improvised a small seasoning tweak and the aroma turned out wonderfully.",

@@ -16,7 +16,13 @@
     
     {
         "id":"item_videocd_news",
-        "Tags":["furniture_watchVideo","noFactionReq"]
+        "Tags":["furniture_watchVideo","noFactionReq"],
+        "expEventConfig": {
+            "expEventIDs": ["exp_event_watch_news"],
+            "expEventIDs_onFailure": ["exp_event_watch_news_fail"],
+            "triggerChance": 0.35,
+            "allowOnFailure": false
+        }
     },
 
     {

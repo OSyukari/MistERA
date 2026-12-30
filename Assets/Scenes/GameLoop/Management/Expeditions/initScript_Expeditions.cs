@@ -752,7 +752,7 @@ this.tooltip = $"RoomJobs:{(parent.currentParty == null ? "null" : String.Join("
                 text.SetText(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_resolveOthersFirst"));
                 return false;
             }
-            if (m.Characters.Count < 1)
+            if (m.Characters.Count < 1 && !party.Job.HasAwakeCampMembersForResolve(m))
             {
                 state = ButtonValidator_States.Conflict;
                 text.SetText(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_cannotResolve"));

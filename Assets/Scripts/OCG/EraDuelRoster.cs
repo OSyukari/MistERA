@@ -615,7 +615,8 @@ namespace MistEra.Duels
             Func<int, CardsDB.CardInfo, Character_Trainable> generate)
         {
             foreach (var (card, key, bound) in Assignments(cards))
-                if (bound == null) PrepareActor(card, key, project, generate);
+                if (bound == null && !PrepareActor(card, key, project, generate, automatic))
+                    throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
         }
 
         internal IEnumerable<(CardsDB.CardInfo card, string name, bool temporary)> PreviewDeck(
@@ -641,23 +642,27 @@ namespace MistEra.Duels
             Character_Trainable Project(int key) => EraDuelActors.Spirit(owner, key, true);
             foreach (var (card, key, bound) in Assignments(cards, seat))
             {
-                if (bound == null) PrepareActor(card, key, Project, EraDuelActors.CreateTemporary, table);
+                if (bound == null && !PrepareActor(card, key, Project, EraDuelActors.CreateTemporary, table)) continue;
                 yield return key;
             }
         }
 
-        void PrepareActor(CardsDB.CardInfo card, int key, Func<int, Character_Trainable> project,
-            Func<int, CardsDB.CardInfo, Character_Trainable> generate, Dictionary<int, int> table = null)
+        bool PrepareActor(CardsDB.CardInfo card, int key, Func<int, Character_Trainable> project,
+            Func<int, CardsDB.CardInfo, Character_Trainable> generate, Dictionary<int, int> table)
         {
             var actor = project(key);
             if (actor == null)
             {
                 actor = generate(key, card);
-                if (actor == null || !actor.isTemporaryActor || actor.RefID <= 0)
+                // The live factory logs missing definitions. Leave an unavailable slot
+                // unbound when even a gender-compatible placeholder is unavailable.
+                if (actor == null) return false;
+                if (!actor.isTemporaryActor || actor.RefID <= 0)
                     throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
                 owned.Add(actor.RefID);
             }
-            (table ?? automatic).Add(key, actor.RefID);
+            table.Add(key, actor.RefID);
+            return true;
         }
 
         internal void ResetBodies(Action<Character_Trainable> unregister)

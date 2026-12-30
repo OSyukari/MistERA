@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Reflection;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
@@ -260,6 +264,178 @@ public static class ShowerRuntimeTests
         {
             UnityEngine.Object.DestroyImmediate(doer);
             UnityEngine.Object.DestroyImmediate(receiver);
+        }
+    }
+}
+
+public class PrivacyJoinLabelTests
+{
+    const BindingFlags AnyInstance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+    static void Set(object instance, string name, object value) =>
+        instance.GetType().GetField(name, AnyInstance).SetValue(instance, value);
+
+    static Character_Trainable MakeActor(int refId, string firstName)
+    {
+        var actor = ScriptableObject.CreateInstance<Character_Trainable>();
+        actor.hideFlags = HideFlags.HideAndDontSave;
+        Set(actor, "referenceID", refId);
+        actor.FirstName = firstName;
+        return actor;
+    }
+
+    static ActionPackage_Interaction MakeJoinedPackage(COM com, int variantId, Character_Trainable doer, Character_Trainable receiver)
+    {
+        var ap = new ActionPackage_Interaction();
+        Set(ap, "targetCOMCache", com);
+        Set(ap, "validVariant", variantId);
+        Set(ap, "doerRefs", new List<int> { doer.RefID });
+        Set(ap, "receiverRefs", new List<int> { receiver.RefID });
+        Set(ap, "doer_cache", new List<Character_Trainable> { doer });
+        Set(ap, "receiver_cache", new List<Character_Trainable> { receiver });
+        return ap;
+    }
+
+    static (JObject furnitureRoot, JObject locRoot) LoadFurnitureJson()
+    {
+        string baseDir = Path.Combine(Application.dataPath, "../Data/COM_Defs");
+        var furnitureRoot = JObject.Parse(File.ReadAllText(Path.Combine(baseDir, "COM_furniture.json")));
+        var locRoot = JObject.Parse(File.ReadAllText(Path.Combine(baseDir, "COM_furniture_loc.json")));
+        return (furnitureRoot, locRoot);
+    }
+
+    static COM ParseCom(JObject furnitureRoot, string comId)
+    {
+        var token = furnitureRoot["COMs"]["list"].Single(c => (string)c["ID"] == comId);
+        return token.ToObject<COM>();
+    }
+
+    static Dictionary<string, string> ReadLocEntries(JObject root, string lang)
+    {
+        var result = new Dictionary<string, string>();
+        var entries = root["Dictionary"]?["Entries"]?[lang] as JObject;
+        if (entries == null) return result;
+        foreach (var prop in entries.Properties()) result[prop.Name] = (string)prop.Value;
+        return result;
+    }
+
+    sealed class LocScope : IDisposable
+    {
+        readonly PropertyInfo instanceProp = typeof(LocalizeDictionary).GetProperty("Instance");
+        readonly FieldInfo cacheField = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.Static | BindingFlags.NonPublic);
+        readonly LocalizeDictionary previousInstance;
+        readonly object previousCache;
+        readonly GameObject host;
+
+        public LocScope(Dictionary<string, string> entries, string lang)
+        {
+            previousInstance = LocalizeDictionary.Instance;
+            previousCache = cacheField.GetValue(null);
+            host = new GameObject("PrivacyJoinLabelTests_Loc");
+            host.SetActive(false);
+            var dictionary = host.AddComponent<LocalizeDictionary>();
+            dictionary.Index.cachedLang = lang;
+            instanceProp.SetValue(null, dictionary);
+            cacheField.SetValue(null, entries);
+        }
+
+        public void Dispose()
+        {
+            cacheField.SetValue(null, previousCache);
+            instanceProp.SetValue(null, previousInstance);
+            if (host != null) UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void PrivacyJoinLabel_UsesJoinDisplayNameAndInterpolatesDoer_ZhCn()
+    {
+        var (furnitureRoot, _) = LoadFurnitureJson();
+        Character_Trainable npc = null, player = null;
+        using (new LocScope(ReadLocEntries(furnitureRoot, "zh-cn"), "zh-cn"))
+        try
+        {
+            npc = MakeActor(1000345, "花子");
+            player = MakeActor(0, "John");
+
+            var fix = ParseCom(furnitureRoot, "com_furniture_restroom_fix");
+            var fixJoined = MakeJoinedPackage(fix, 1, npc, player);
+            string fixLabel = EventUtility.FormatJoinablePrivacyActionName(fixJoined, player, npc);
+            Assert.AreEqual("帮花子整理仪容", fixLabel);
+            Assert.IsFalse(fixLabel.Contains("$target$"));
+
+            var change = ParseCom(furnitureRoot, "com_furniture_changeOutfit");
+            var changeJoined = MakeJoinedPackage(change, 1, npc, player);
+            string changeLabel = EventUtility.FormatJoinablePrivacyActionName(changeJoined, player, npc);
+            Assert.AreEqual("帮花子更换服装", changeLabel);
+            Assert.IsFalse(changeLabel.Contains("$target$"));
+
+            var shower = ParseCom(furnitureRoot, "com_furniture_takeShower");
+            var showerJoined = MakeJoinedPackage(shower, 1, npc, player);
+            string showerLabel = EventUtility.FormatJoinablePrivacyActionName(showerJoined, player, npc);
+            Assert.AreEqual("一起洗澡", showerLabel);
+        }
+        finally
+        {
+            if (npc != null) UnityEngine.Object.DestroyImmediate(npc);
+            if (player != null) UnityEngine.Object.DestroyImmediate(player);
+        }
+    }
+
+    [Test]
+    public void PrivacyJoinLabel_UsesJoinDisplayNameAndInterpolatesDoer_EnUs()
+    {
+        var (furnitureRoot, locRoot) = LoadFurnitureJson();
+        Character_Trainable npc = null, player = null;
+        using (new LocScope(ReadLocEntries(locRoot, "en-us"), "en-us"))
+        try
+        {
+            npc = MakeActor(1000345, "Hanako");
+            player = MakeActor(0, "John");
+
+            var fix = ParseCom(furnitureRoot, "com_furniture_restroom_fix");
+            var fixJoined = MakeJoinedPackage(fix, 1, npc, player);
+            Assert.AreEqual("Help Hanako freshen up", EventUtility.FormatJoinablePrivacyActionName(fixJoined, player, npc));
+
+            var change = ParseCom(furnitureRoot, "com_furniture_changeOutfit");
+            var changeJoined = MakeJoinedPackage(change, 1, npc, player);
+            Assert.AreEqual("Help Hanako change outfit", EventUtility.FormatJoinablePrivacyActionName(changeJoined, player, npc));
+        }
+        finally
+        {
+            if (npc != null) UnityEngine.Object.DestroyImmediate(npc);
+            if (player != null) UnityEngine.Object.DestroyImmediate(player);
+        }
+    }
+
+    [Test]
+    public void PrivacyJoinLabel_FallbackDisplayNameStillInterpolatesTarget()
+    {
+        Character_Trainable npc = null, player = null;
+        using (new LocScope(new Dictionary<string, string>
+        {
+            ["test_privacy_join_fallback"] = "Join $target$ now"
+        }, "en-us"))
+        try
+        {
+            npc = MakeActor(1000345, "花子");
+            player = MakeActor(0, "John");
+
+            var com = JsonConvert.DeserializeObject<COM>(
+                "{\"ID\":\"test_privacy_join\",\"variants\":[{\"displayName\":\"test_privacy_join_fallback\"}]}");
+
+            // Joining as receiver: $target$ must resolve to the doer (花子), not the joiner (John).
+            var asReceiver = MakeJoinedPackage(com, 0, npc, player);
+            Assert.AreEqual("Join 花子 now", EventUtility.FormatJoinablePrivacyActionName(asReceiver, player, npc));
+
+            // Joining as doer: $target$ resolves to the receiver (花子).
+            var asDoer = MakeJoinedPackage(com, 0, player, npc);
+            Assert.AreEqual("Join 花子 now", EventUtility.FormatJoinablePrivacyActionName(asDoer, player, npc));
+        }
+        finally
+        {
+            if (npc != null) UnityEngine.Object.DestroyImmediate(npc);
+            if (player != null) UnityEngine.Object.DestroyImmediate(player);
         }
     }
 }

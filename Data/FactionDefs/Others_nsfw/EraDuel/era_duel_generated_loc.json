@@ -228,7 +228,8 @@
         "era_duel_2142_name": "异响鸣之神异-风暴恶魔",
         "era_duel_8006_name": "灰蓝性偶·莉奎娅",
         "era_duel_8007_name": "灰蓝性偶·露娅贝尔",
-        "era_duel_39547_name": "幼玩的幼火"
+        "era_duel_39547_name": "幼玩的幼火",
+        "era_duel_1820_name": "婿灵兽 蕾拉"
       },
       "en-us": {
         "era_duel_1000_name": "EcM Dark Magician Girl",
@@ -457,7 +458,8 @@
         "era_duel_2142_name": "Zebufera, Vaalmonican Hallow Heathen",
         "era_duel_8006_name": "Gray Love Doll Liquia",
         "era_duel_8007_name": "Gray Love Doll Lurebelle",
-        "era_duel_39547_name": "Yougan's Young Flame"
+        "era_duel_39547_name": "Yougan's Young Flame",
+        "era_duel_1820_name": "Groom Ritual Beast Lara"
       },
       "ja-jp": {
         "era_duel_1000_name": "ブラマジガール",
@@ -685,7 +687,8 @@
         "era_duel_2141_name": "アンジェロ",
         "era_duel_2142_name": "デモーネ",
         "era_duel_8006_name": "リクィア",
-        "era_duel_8007_name": "ルアーベル"
+        "era_duel_8007_name": "ルアーベル",
+        "era_duel_1820_name": "レラ"
       }
     }
   }

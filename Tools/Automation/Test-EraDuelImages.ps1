@@ -4,6 +4,18 @@ param([switch]$Installed)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . "$PSScriptRoot/../EraDuelImages.ps1"
+if (!(Test-EraDefinitionRecovery 1820 'era_duel_1820' $false $true $false)) {
+    throw 'An explicit card assignment blocked generation of its missing numbered definition.'
+}
+foreach ($id in 'Campaign1_Char_Ako', 'era_duel_1821', 'ERA_DUEL_1820') {
+    if (Test-EraDefinitionRecovery 1820 $id $false $true $false) { throw "Would replace assignment $id" }
+}
+if ((Test-EraDefinitionRecovery 1820 'era_duel_1820' $true $true $false) -or
+    (Test-EraDefinitionRecovery 1820 'era_duel_1820' $false $false $false) -or
+    (Test-EraDefinitionRecovery 1820 'era_duel_1820' $false $true $true)) {
+    throw 'Recovery must require a missing file, eligible art and normal generation.'
+}
+Write-Output 'Missing numbered definition recovery checks passed.'
 function Find-ByScan([string]$entry) {
     if (!$entry) { return $null }
     if ($keys.Contains($entry)) { return $entry }

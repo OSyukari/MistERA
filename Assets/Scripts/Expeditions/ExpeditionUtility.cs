@@ -30,6 +30,32 @@ public static class ExpeditionUtility
         return visible == null || visible.Count == 0 ? "" : string.Join(" ", visible);
     }
 
+    public static List<string> GetRescueLocationNames(Expedition missingExpedition, Manageable ownerFaction = null, IList<Expedition> catalog = null)
+    {
+        var names = new List<string>();
+        if (missingExpedition == null || missingExpedition.keywords == null || missingExpedition.keywords.Count == 0)
+            return names;
+
+        IList<Expedition> source = catalog ?? scr_System_Serializer.current?.MasterList?.ExpeditionEntry?.list;
+        if (source == null || source.Count == 0) return names;
+
+        bool filterByFaction = ownerFaction != null && ownerFaction.explorationKeywords != null && ownerFaction.explorationKeywords.Count > 0;
+        for (int i = 0; i < source.Count; i++)
+        {
+            var exp = source[i];
+            if (exp == null || !exp.isUnique || !exp.canExplore || !exp.CanRescue) continue;
+            if (exp.ExpeditionID == missingExpedition.ExpeditionID) continue;
+            if (exp.keywords == null || exp.keywords.Count == 0) continue;
+            if (!Utility.ListContainsLoose(missingExpedition.keywords, exp.keywords)) continue;
+            if (filterByFaction && !Utility.ListContainsStrict(ownerFaction.explorationKeywords, exp.keywords)) continue;
+
+            string displayName = exp.DisplayName;
+            if (!string.IsNullOrWhiteSpace(displayName) && !names.Contains(displayName))
+                names.Add(displayName);
+        }
+        return names;
+    }
+
     public static void InjectJobRef(Dictionary<string, List<string>> appendStrings, Job_Expedition job)
     {
         if (job != null) appendStrings[JobRefKey] = new List<string>() { job.RefID.ToString() };
@@ -229,6 +255,8 @@ public static class ExpeditionUtility
         var package = m?.unresolved;
         if (job == null || package == null || !package.isValid) return null;
 
+        // Recall any awake camp members before starting so resting characters participate immediately.
+        job.RecallAwakeCampMembersForResolve(m);
         // the entry's memory moves to the resolve time, where the scene's own memories join it
         job.TouchLogMemory(m);
         var ev = EventUtility.StartEvent(job, package, experienceObserver: record => {

@@ -216,6 +216,7 @@ if (!$RefreshPortraitsOnly) {
         if ($RefreshTemplates) { $numbers += @($characterCards.Keys) }
     } else { $numbers = @($characterCards.Keys) }
     if ($csvRoot) { $sheets = Read-EraDuelSheets -CsvRoot $csvRoot -Numbers $numbers }
+    if ($refreshExisting -and !$sheets.Count) { throw "No ERA character sheets found under '$csvRoot'. No templates written." }
 }
 
 # A definition as file text, 4-space indented.
@@ -246,9 +247,12 @@ if ($refreshExisting) {
         if ($def.baseID -match '^era_duel_(\d+)$') {
             $number = [int]$Matches[1]
             $sheet = $sheets[$number]
-            if (!$sheet) { throw "Missing ERA sheet $number. No templates written." }
             if ($characterCards.ContainsKey($number)) { $card = $characterCards[$number].Card }
-            foreach ($key in $sheet.talent.Keys) { $observed[$key]++ }
+            if (!$sheet) {
+                Write-Warning "Missing ERA sheet $number; refreshing with non-CSV defaults."
+            } else {
+                foreach ($key in $sheet.talent.Keys) { $observed[$key]++ }
+            }
         }
         $before = ConvertTo-Json -InputObject $def.Template -Depth 20 -Compress
         Update-EraCharacterTemplate $def $number $card $sheet
@@ -576,22 +580,25 @@ foreach ($pair in $characterCards.GetEnumerator()) {
     $hasArt = (Test-HasUfufuArt $n) -or ($null -ne $icon)
     if ($hasArt) { $charactersWithArt++ }
 
-    $existingId = if ($named.ContainsKey($n)) { $named[$n] } else { "era_duel_$n" }
+    $assigned = $named.ContainsKey($n)
+    $existingId = if ($assigned) { $named[$n] } else { "era_duel_$n" }
     $existingPath = Join-Path $eraDuel "$existingId.json"
-    if ([IO.File]::Exists($existingPath)) {
+    $exists = [IO.File]::Exists($existingPath)
+    $recover = $assigned -and (Test-EraDefinitionRecovery $n $existingId $exists $hasArt $RefreshPortraitsOnly.IsPresent)
+    if ($exists) {
         $portrait = (New-Definition $n $icon $null).Portrait
         $text = Get-RefreshedDefinition $existingPath $portrait
         if ($null -ne $text) { $defPatches.Add(@{ Path = $existingPath; Text = $text }) }
         foreach ($file in $script:lastUnaccounted) { $unaccounted.Add($file) }
-    } elseif ($named.ContainsKey($n)) {
+    } elseif ($assigned -and !$recover) {
         $charactersSkipped.Add("$n (portrait not added: $existingId is not defined in EraDuel)")
     }
 
     if ($RefreshPortraitsOnly) { continue }
-    if ($named.ContainsKey($n)) { $characterOf[$n] = $named[$n]; continue }
-    if (!$hasArt -and ![IO.File]::Exists($existingPath)) { continue }
+    if ($assigned -and !$recover) { $characterOf[$n] = $existingId; continue }
+    if (!$hasArt -and !$exists) { continue }
     $baseId = "era_duel_$n"
-    $definitionPath = Join-Path $eraDuel "$baseId.json"
+    $definitionPath = $existingPath
     # Names for every unattached era_duel_<n>; only keys missing from the loc file are added, which also completes an interrupted run.
     $nameKey = "era_duel_${n}_name"
     $cardId = [int]$card.id
@@ -600,7 +607,7 @@ foreach ($pair in $characterCards.GetEnumerator()) {
     }
     $jaName = if ($sheets.ContainsKey($n)) { $sheets[$n].name }
     if ($jaName) { $newNames['ja-jp'][$nameKey] = $jaName }
-    if ([IO.File]::Exists($definitionPath)) {
+    if ($exists) {
         # Generated before cards named their characters: attach the card to the existing definition.
 
         $characterOf[$n] = $baseId
@@ -623,6 +630,7 @@ foreach ($pair in $characterCards.GetEnumerator()) {
     $null = $json | ConvertFrom-Json
     $hasPortrait = $definition.Contains('Portrait') -and ($definition.Portrait.Contains('portraitPriorityList') -or $definition.Portrait.Contains('useGlobalHandler'))
     $charDefs.Add(@{ Path = $definitionPath; Json = $json; Portrait = $hasPortrait })
+    if ($recover) { Write-Output "  Missing assigned definition planned for generation: $baseId" }
 
     $characterOf[$n] = $baseId
 }

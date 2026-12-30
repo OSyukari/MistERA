@@ -1604,6 +1604,8 @@ public abstract partial class ActionPackage
     public bool Validate()
     {
         using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Validate);
+        if (tooltip == null) tooltip = new List<string>();
+        else tooltip.Clear();
         // a package settling its own actors before any check sees them (ActionPackage_DividerMove: who follows, who is invited)
         BeforeValidate();
         // Outside virtual PreEvaluate: specialized packages cannot accidentally bypass room substitution.
@@ -2700,6 +2702,34 @@ public abstract partial class ActionPackage
         else if (playerDesc != null && !logging) packageStateChanged = true;
     }
 
+    public bool HasCommandD20Failure()
+    {
+        if (packages != null && packages.Count > 0)
+        {
+            for (int i = 0; i < packages.Count; i++)
+            {
+                var ep = packages[i];
+                if (ep == null) continue;
+                if (ep.Response == Memory_Response.Failure || ep.Response == Memory_Response.CriticalFailure)
+                    return true;
+            }
+            return false;
+        }
+        return injectResult == Memory_Response.Failure || injectResult == Memory_Response.CriticalFailure;
+    }
+
+    public List<string> SelectCommandExpEventPool(COM.COM_ExpEventConfig cfg)
+    {
+        if (cfg == null || !executeSuccessful) return null;
+        if (!HasCommandD20Failure())
+            return cfg.expEventIDs;
+        if (cfg.expEventIDs_onFailure != null && cfg.expEventIDs_onFailure.Count > 0)
+            return cfg.expEventIDs_onFailure;
+        if (cfg.allowOnFailure)
+            return cfg.expEventIDs;
+        return null;
+    }
+
     protected void TryRunCommandExpEvent(MessageCollect m = null)
     {
         using var commandTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.CommandExperience);
@@ -2707,21 +2737,7 @@ public abstract partial class ActionPackage
         if (epjson != null && epjson.Any(e => e != null && e.outcomeMode == LLMOutcomeMode.LLMVerdict)) return;
 
         var cfg = targetCOM.GetEffectiveExpEventConfig(COMVariantID);
-        if (cfg == null) return;
-
-        List<string> pool = null;
-        if (executeSuccessful)
-        {
-            pool = cfg.expEventIDs;
-        }
-        else if (cfg.expEventIDs_onFailure != null && cfg.expEventIDs_onFailure.Count > 0)
-        {
-            pool = cfg.expEventIDs_onFailure;
-        }
-        else if (cfg.allowOnFailure)
-        {
-            pool = cfg.expEventIDs;
-        }
+        var pool = SelectCommandExpEventPool(cfg);
 
         if (pool == null || pool.Count == 0) return;
         if (cfg.triggerChance < 1f && !Utility.RandomChance(cfg.triggerChance)) return;
@@ -3242,7 +3258,7 @@ public abstract partial class ActionPackage
         }
 
         LogResultCheck();
-        TryRunCommandExpEvent(m);
+        TryRunCommandExpEvent();
 
         var actors = new List<Character_Trainable>();
         actors.AddRange(this.doer);

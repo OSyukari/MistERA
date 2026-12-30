@@ -62,10 +62,12 @@ if ($CsvRoot) {
         if ($file.Name -match '^era_duel_([0-9]+)\.json$') { [int]$Matches[1] }
     })
     $index = Read-EraDuelSheets -CsvRoot $CsvRoot -Numbers $ids
-    foreach ($id in $ids) {
-        if (!$index.ContainsKey($id)) { throw "Missing ERA source for character $id." }
+    if (!$index.Count) { throw "No ERA character sheets found under $CsvRoot." }
+    $missing = @($ids | Where-Object { !$index.ContainsKey($_) })
+    foreach ($id in $missing) {
+        Write-Warning "No ERA CSV sheet for character $id (uses racial template defaults)."
     }
     if ($index[2000].name -cne 'レイ' -or $index[2000].talent['121'] -ne 0 -or
         $index[2000].talent['11'] -ne -1) { throw 'Unexpected Raye source data.' }
-    Write-Output "Matched all $($ids.Count) generated characters."
+    Write-Output "Matched $($index.Count)/$($ids.Count) generated characters ($($missing.Count) without ERA CSV sheet)."
 }

@@ -1994,7 +1994,7 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
 
             if (isKidnap)
             {
-                this.tooltip = party.Job.Expedition.Base.RescueConditionText;
+                this.tooltip = party.Job.Expedition.Base.GetRescueConditionText(party.OwnerFaction);
             }
         }
 
@@ -2054,12 +2054,9 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
             if (parent.currentParty.ManagedRefs.Contains(c.RefID)) isJoin = false;
             else isJoin = true;
 
-            string blocker = parent.currentParty.Job != null ? parent.currentParty.Job.GetMusterBlockerReason(c, false) : "";
-            string label = string.IsNullOrEmpty(blocker)
-                ? c.FirstName
-                : LocalizeDictionary.QueryThenParse("ui_management_expedition_member_blocked")
-                    .Replace("$name$", c.FirstName)
-                    .Replace("$reason$", blocker);
+            string label = parent.currentParty.Job != null
+                ? parent.currentParty.Job.GetMemberSelectLabel(c)
+                : c.FirstName;
             text.SetText(label);
             this.tooltip = parent.currentParty.Job != null ? parent.currentParty.Job.GetMemberReadinessTooltip(c) : "";
 

@@ -10,7 +10,7 @@ public class ActionPackage_TeleportTo : ActionPackage
     [JsonProperty] new protected bool toggleRepeat = false;
     [JsonIgnore] public override bool isTemporaryAP { get { return true; } }
 
-    [JsonProperty] private int targetRoomRef = -1;
+    [JsonProperty] protected int targetRoomRef = -1;
 
     private Room_Instance targetRoom_cache = null;
     [JsonIgnore]
@@ -147,5 +147,132 @@ public class ActionPackage_TeleportTo : ActionPackage
     public void DelayStep(int minutes)
     {
         if (duration > 0 && minutes > 0) duration += minutes;
+    }
+}
+
+/// <summary>
+/// Shared group-return teleport AP for a returning player expedition. Awake members join the single AP; on completion
+/// it moves every applicable participant in the camp room (including unconscious teammates and carried prisoners,
+/// excluding temporary and hidden actors) back to base and concludes the expedition.
+/// </summary>
+public class ActionPackage_ExpeditionReturn : ActionPackage_TeleportTo
+{
+    public ActionPackage_ExpeditionReturn() : base() { }
+
+    public ActionPackage_ExpeditionReturn(Job_Expedition job, int firstDoerRef, int targetRoomRef, int duration = 5)
+        : base(job, firstDoerRef, targetRoomRef, duration) { }
+
+    [JsonIgnore]
+    public override string DisplayName
+    {
+        get
+        {
+            string roomName = TargetRoom != null ? TargetRoom.DisplayName : "";
+            return LocalizeDictionary.QueryThenParse("chara_currentjob_returning").Replace("$room$", roomName);
+        }
+    }
+
+    [JsonIgnore]
+    public override List<int> actorRefs { get { return new List<int>(doerRefs); } }
+
+    [JsonIgnore]
+    public override int RoomKey
+    {
+        get
+        {
+            var first = Doer;
+            if (first != null)
+            {
+                var room = scr_System_CampaignManager.current?.Map?.FindRoomByChara(first.RefID);
+                if (room != null) return room.RefID;
+            }
+            return job?.ParentRoom != null ? job.ParentRoom.RefID : -1;
+        }
+    }
+
+    public bool JoinReturn(Character_Trainable c)
+    {
+        if (c == null || doerRefs.Contains(c.RefID)) return false;
+        doerRefs.Add(c.RefID);
+        return true;
+    }
+
+    protected override bool PreEvaluate()
+    {
+        isValid = doerRefs.Count > 0 && job is Job_Expedition && TargetRoom != null;
+        return isValid;
+    }
+
+    protected override bool Request(bool rebuildPackage = true, Memory_Response forceAccept = Memory_Response.None)
+    {
+        return isValid && doerRefs.Count > 0 && TargetRoom != null;
+    }
+
+    protected override void Execution(MessageCollect m = null, List<Action> eventCollector = null)
+    {
+        toggleRepeat = false;
+        var expJob = job as Job_Expedition;
+        var party = expJob?.FactionOwner_Party;
+        var targetRoom = TargetRoom;
+        var campaign = scr_System_CampaignManager.current;
+        if (expJob == null || party == null || targetRoom == null || campaign == null) return;
+
+        var candidates = new List<Character_Trainable>();
+        var seen = new HashSet<int>();
+        if (party.Room != null)
+        {
+            foreach (var c in new List<Character_Trainable>(party.Room.RoomChara))
+            {
+                if (c != null && seen.Add(c.RefID)) candidates.Add(c);
+            }
+        }
+        foreach (var id in new List<int>(doerRefs))
+        {
+            if (!seen.Add(id)) continue;
+            var c = campaign.FindInstanceByID(id);
+            if (c != null) candidates.Add(c);
+        }
+
+        var toMove = new List<Character_Trainable>();
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            var c = candidates[i];
+            if (c == null || c.isTemporaryActor) continue;
+            if (party.GetMemberType(c)?.isHidden == true) continue;
+            if (c.FactionManager != null && c.FactionManager.isPartyLocked && c.FactionManager.CurrentLockedParty != party) continue;
+            toMove.Add(c);
+        }
+
+        string expLoc = expJob.Expedition?.Base != null ? expJob.Expedition.Base.DisplayName : "";
+        for (int i = 0; i < toMove.Count; i++)
+        {
+            var c = toMove[i];
+            if (c.CurrentJob != null && c.CurrentJob != expJob) c.ChangeCurrentJob(null);
+            FurnitureOccupancyUtility.TryLeaveDividerForTravel(c);
+
+            var prev = c.CurrentRoom;
+            if (prev != targetRoom)
+            {
+                campaign.MoveCharacterTo(c.RefID, targetRoom.RefID);
+                MovementLog.Append(c, prev, c.CurrentRoom, true);
+            }
+
+            if (!string.IsNullOrEmpty(expLoc) && c.Memory != null && !party.isPrisoner(c))
+            {
+                var memStr = LocalizeDictionary.QueryThenParse("exp_event_return_memory").Replace("$loc$", expLoc);
+                var newMem = new MemInstance(new List<int>(), new List<string>(), "", -1, -1, true, Memory_Response.Accept, Memory_Attitude.Neutral, memStr);
+                var entry = c.Memory.AddEntry(newMem, new List<string>() { "expeditionEnd" });
+                if (entry != null) entry.disableRoomName = true;
+            }
+        }
+
+        for (int i = 0; i < toMove.Count; i++)
+        {
+            var c = toMove[i];
+            c.FactionManager?.RemoveFromParty(party);
+            if (c.CurrentJob == expJob) c.ChangeCurrentJob(null);
+        }
+
+        expJob.ConcludeReturningExpedition();
     }
 }

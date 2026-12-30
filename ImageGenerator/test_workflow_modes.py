@@ -47,6 +47,33 @@ class ModeTests(unittest.TestCase):
         self.assertEqual(original, {**workflow(), "34": node("ttN text7BOX_concat", "FINAL PROMPT 2",
                                   text1=["44", 7], text2="jump"), "44": node("ttN text7BOX_concat", "FINAL PROMPT 1", text1="sky")})
 
+    def test_layout_after_stage_selection(self):
+        def source(_):
+            graph = workflow()
+            graph["size"] = node("TTResolutionSelector", resolution="832x1216 (13:19)",
+                                 use_custom_resolution=False, custom_width=1024, custom_height=1024)
+            graph["latent"] = node("EmptyLatentImage", width=["size",0], height=["size",1])
+            graph["scale"] = node("LatentUpscaleBy", samples=["latent",0], scale_by=1.35)
+            for key in ("41","473","481"):
+                graph[key]["inputs"]["latent_image"] = ["scale" if key == "41" else "latent",0]
+            return graph
+        with (patch.object(worker,"workflow_path",return_value=("example.json",False)),
+              patch.object(worker,"load_graph",side_effect=source)):
+            for stage in worker.STAGES:
+                p = plan(stage)
+                original,_ = worker.graph_for(p,self.profile)
+                self.assertEqual(p["workflowSize"], (832,1216))
+                self.assertEqual(original["size"],source(None)["size"])
+                p["baseLayout"] = dict(name="Landscape",width=1216,height=832)
+                graph,_ = worker.graph_for(p,self.profile)
+                inputs = graph["size"]["inputs"]
+                self.assertIs(inputs["use_custom_resolution"],True)
+                self.assertEqual((inputs["custom_width"],inputs["custom_height"]),(1216,832))
+                if stage == "full":
+                    self.assertEqual(graph["scale"]["inputs"]["scale_by"],1.35)
+            with self.assertRaisesRegex(ValueError,"TTResolutionSelector"):
+                worker.apply_base_layout(workflow(),p)
+
     def test_invalid_configuration(self):
         for bad in ({"switches": {"471": "any_09"}}, {"inputs": {"481": {"positive": 3}}},
                     {"inputs": {"41": {"steps": "three"}}}):

@@ -398,8 +398,6 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             cards.Clear();
             if (deck == null && imported == null) return;
-            CardsDB.CardInfo trudea = null;
-            var seen = new HashSet<int>();
             var active = new HashSet<int>();
             var archetypes = new HashSet<string>();
             if (imported != null)
@@ -417,18 +415,26 @@ public abstract partial class scr_Menu_DuelCanvas
                     active.Add(MergeParents.IsMerge(card.id) ? CustomCards.BaseId(card.id) : card.id);
                     archetypes.Add(card.archetype);
                 }
-            // Deduplicate within each owner's deck, never across opposing seats.
-            foreach (var card in DuelCatalog.Current.AllCards)
-            {
-                if (card.id == 42493140) trudea = card;
-                bool generated = (card.type == "Token" && card.tags?.Contains("E.R.A") == true && archetypes.Contains(card.archetype)) ||
-                    (card.id >= 79840 && card.id <= 79848 && archetypes.Contains("狂逝の機械"));
-                if ((active.Contains(card.id) || generated) && seen.Add(card.id)) cards.Add(card);
-            }
-            // Legatia's 39903 scene also calls Trudea off deck.
-            if (seen.Contains(39903) && seen.Contains(15982593) && !seen.Contains(42493140) && trudea != null)
-                cards.Add(trudea);
+            CollectRosterCards(DuelCatalog.Current, active, archetypes, cards);
         }
+    }
+
+    // Deduplicate within each owner's deck, never across opposing seats.
+    public static void CollectRosterCards(DeckCatalog catalog, HashSet<int> active,
+        HashSet<string> archetypes, List<CardsDB.CardInfo> cards)
+    {
+        CardsDB.CardInfo trudea = null;
+        var seen = new HashSet<int>();
+        foreach (var card in catalog.AllCards)
+        {
+            if (card.id == 42493140) trudea = card;
+            bool generated = (card.type == "Token" && card.tags?.Contains("E.R.A") == true && archetypes.Contains(card.archetype)) ||
+                (card.id >= 79840 && card.id <= 79848 && archetypes.Contains("狂逝の機械"));
+            if ((active.Contains(card.id) || generated) && seen.Add(card.id)) cards.Add(card);
+        }
+        // Legatia's 39903 scene also calls Trudea off deck.
+        if (seen.Contains(39903) && seen.Contains(15982593) && !seen.Contains(42493140) && trudea != null)
+            cards.Add(trudea);
     }
 
     private string PracticeOpponentName => selectedBot < 0 ? DuelText("bot") : practiceBots[selectedBot].name;

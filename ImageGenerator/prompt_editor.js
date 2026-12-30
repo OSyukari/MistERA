@@ -2,7 +2,17 @@
 let actionCatalog = null, builderSerial = 0, builderKey = "", actorIndex = 0;
 const builderSlot = $("builderSlot"), builderScope = $("builderScope");
 function promptChoices(e, index) {
-  return {...e.promptDefaults, ...e.slotPrompts?.[index]};
+  const template = settings.templates[e.type], slot = template.slots[index];
+  const result = {...template.promptDefaults};
+  if (slot.action != null) result.actionId = slot.action;
+  for (const key of ["role", "group"]) if (slot[key] != null) result[key] = slot[key];
+  for (const layer of [slot.prompt, e.promptDefaults, e.slotPrompts?.[index]]) {
+    if (!layer) continue;
+    const emotion = layer.actors?.[0]?.emotion ?? result.actors?.[0]?.emotion;
+    Object.assign(result,layer);
+    if (emotion != null) result.actors = {0:{emotion}};
+  }
+  return result;
 }
 function showBuilderTab(id) {
   for (const [tab, panel] of [["actorTab","builderActor"], ["sceneTab","builderScene"], ["defaultsTab","builderDefaults"]]) {
@@ -56,7 +66,8 @@ async function loadBuilder(selected) {
   }
   const previous = builderSlot.value;
   builderSlot.replaceChildren();
-  template.slots.forEach((s, i) => {
+  templateOrder(template).forEach(i => {
+    const s = template.slots[i];
     if (!s.retired) builderSlot.add(new Option(slotTitle(s) + (e.slotPrompts?.[i] ? " •" : ""), i));
   });
   $("builder").hidden = !builderSlot.options.length;

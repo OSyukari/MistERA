@@ -768,7 +768,12 @@ public class Job_Expedition : Job
                 RemovePackageAt_Previous(i);
             }
 
-            if (properExitRefs.Count > 0 || this.actorRefID.Count < 1)
+            if (!hasUnresolvedResult)
+            {
+                RecallCampMembersForReturn();
+            }
+
+            if (this.status == ExpeditionStatus.returning && (properExitRefs.Count > 0 || this.actorRefID.Count < 1))
             {
                 var charaList = this.FactionOwner_Party.Room.RoomChara;
                 var remaining = new List<int>();
@@ -790,29 +795,7 @@ public class Job_Expedition : Job
 
                 if (remaining.Count < 1)
                 {
-                    string concludedExpName = ExpeditionName;
-                    properExitRefs.Clear();
-                    waitingResolveNotified = false;
-                    this.ExpeditionActive = FactionOwner_Party.IsRecurring;
-                    this.status = this.ExpeditionActive ? ExpeditionStatus.queued : ExpeditionStatus.inactive;
-                    this.statusTooltip = "expedition concluded";
-                    var result = AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_end"), new List<string>(), new List<int>());
-                    List<string> obtained = new List<string>();
-                    FactionOwner_Party.Inventory.Dump(FactionOwner_Party.OwnerFaction.Inventory, obtained);
-                    result.Tooltips.Add($"obtained {String.Join(", ", obtained)}");
-                    if (OwnsLogEntry(result)) SyncLogMemory(result);
-                    string returnLog = obtained.Count > 0
-                        ? LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_returned")
-                            .Replace("$party$", FactionOwner_Party.FactionDisplayName)
-                            .Replace("$expName$", concludedExpName)
-                            .Replace("$items$", String.Join("、", obtained))
-                        : LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_returned_empty")
-                            .Replace("$party$", FactionOwner_Party.FactionDisplayName)
-                            .Replace("$expName$", concludedExpName);
-                    PostPlayerExpeditionLog(returnLog);
-                    FactionOwner_Party.ExpeditionEnd();
-                    ReleaseCompletedExpedition();
-                    RefreshMemberSchedules();
+                    ConcludeReturningExpedition();
                 }
                 else
                 {
@@ -824,6 +807,174 @@ public class Job_Expedition : Job
         {
             waitingResolveNotified = false;
         }
+    }
+
+    [JsonIgnore] private bool _recallingForReturn = false;
+
+    private bool IsEligibleCampParticipant(Character_Trainable c, bool allowPrisoner)
+    {
+        var party = FactionOwner_Party;
+        if (c == null || party == null || party.Room == null) return false;
+        if (c.isTemporaryActor) return false;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null || c == campaign.Player) return false;
+        if (party.GetMemberType(c)?.isHidden == true) return false;
+        if (!allowPrisoner && party.isPrisoner(c)) return false;
+        if (c.FactionManager != null && c.FactionManager.isPartyLocked && c.FactionManager.CurrentLockedParty != party) return false;
+        if (c.InteractionJob != null && c.InteractionJob.isActive) return false;
+        if (!c.canAct || c.isSleeping) return false;
+        return campaign.Map?.FindRoomByChara(c.RefID) == party.MainExit;
+    }
+
+    public bool HasAwakeCampMembersForResolve(ExpeditionMessageEntry m)
+    {
+        var package = m?.unresolved;
+        var party = FactionOwner_Party;
+        if (party == null || package == null || package.isResolved || package.isSelfRelease || package.keepTargetsOffJob) return false;
+        foreach (var c in party.ManagedChara)
+        {
+            if (IsEligibleCampParticipant(c, allowPrisoner: false)) return true;
+        }
+        return false;
+    }
+
+    public void RecallAwakeCampMembersForResolve(ExpeditionMessageEntry m)
+    {
+        var package = m?.unresolved;
+        var party = FactionOwner_Party;
+        if (party == null || package == null || package.isResolved || package.isSelfRelease || package.keepTargetsOffJob) return;
+        foreach (var c in new List<Character_Trainable>(party.ManagedChara))
+        {
+            if (!IsEligibleCampParticipant(c, allowPrisoner: false)) continue;
+            if (c.CurrentJob != this) c.ChangeCurrentJob(this);
+            EnsureEntryHasParticipant(m, c);
+        }
+    }
+
+    private void EnsureEntryHasParticipant(ExpeditionMessageEntry m, Character_Trainable c)
+    {
+        if (m?.unresolved == null || m.unresolved.isResolved || c == null) return;
+        m.NotifyCharaReturn(c.RefID);
+        if (m.unresolved.Targets.TryGetValue("party", out var partyList))
+        {
+            if (!partyList.Contains(c.RefID)) partyList.Add(c.RefID);
+        }
+        else m.unresolved.Targets.Add("party", new List<int> { c.RefID });
+
+        string key = "";
+        switch (FactionOwner_Party.GetTeamComp(c.RefID))
+        {
+            case Manageable_Party.PartyComposition.frontline:
+                key = "teamA_frontline";
+                break;
+            case Manageable_Party.PartyComposition.backline:
+                key = "teamA_backline";
+                break;
+            default: break;
+        }
+        if (key != "")
+        {
+            if (m.unresolved.Targets.TryGetValue(key, out var formation))
+            {
+                if (!formation.Contains(c.RefID)) formation.Add(c.RefID);
+            }
+            else m.unresolved.Targets.Add(key, new List<int> { c.RefID });
+        }
+    }
+
+    private void RecallCampMembersForReturn()
+    {
+        if (_recallingForReturn || this.status != ExpeditionStatus.returning || hasUnresolvedResult) return;
+        var party = FactionOwner_Party;
+        if (party == null || !party.isPlayerFaction || party.Room == null) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+
+        _recallingForReturn = true;
+        try
+        {
+            var roomSnapshot = new List<Character_Trainable>(party.Room.RoomChara);
+            for (int i = 0; i < roomSnapshot.Count; i++)
+            {
+                var c = roomSnapshot[i];
+                if (c == null || c.isTemporaryActor || c == campaign.Player) continue;
+                if (party.GetMemberType(c)?.isHidden == true) continue;
+                if (c.FactionManager != null && c.FactionManager.isPartyLocked && c.FactionManager.CurrentLockedParty != party) continue;
+                if (c.InteractionJob != null && c.InteractionJob.isActive) continue;
+                if (c.isSleeping) c.DisruptSleep();
+            }
+
+            for (int i = 0; i < roomSnapshot.Count; i++)
+            {
+                var c = roomSnapshot[i];
+                if (!IsEligibleCampParticipant(c, allowPrisoner: false)) continue;
+                if (properExitRefs.Contains(c.RefID)) continue;
+                if (c.CurrentJob != this) c.ChangeCurrentJob(this);
+                for (int idx = packages_current.Count - 1; idx >= 0; idx--)
+                {
+                    var p = packages_current[idx];
+                    if (p.isTemporaryAP || p is ActionPackage_ExpeditionReturn) continue;
+                    if (!p.actorRefs.Contains(c.RefID)) continue;
+                    p.DisablePackage();
+                    campaign.Unregister(p);
+                    RemovePackageAt_Current(idx);
+                }
+            }
+        }
+        finally
+        {
+            _recallingForReturn = false;
+        }
+    }
+
+    internal void ConcludeReturningExpedition()
+    {
+        if (this.status != ExpeditionStatus.returning) return;
+        var party = FactionOwner_Party;
+        if (party == null) return;
+        var campaign = scr_System_CampaignManager.current;
+
+        for (int idx = packages_current.Count - 1; idx >= 0; idx--)
+        {
+            var p = packages_current[idx];
+            if (p is ActionPackage_ExpeditionReturn) continue;
+            p.DisablePackage();
+            campaign?.Unregister(p);
+            RemovePackageAt_Current(idx);
+        }
+
+        foreach (var actorRef in new List<int>(this.actorRefID))
+        {
+            var c = campaign?.FindInstanceByID(actorRef);
+            if (c == null) continue;
+            c.FactionManager?.RemoveFromParty(party);
+            if (c.CurrentJob == this) c.ChangeCurrentJob(null);
+        }
+
+        string concludedExpName = ExpeditionName;
+        properExitRefs.Clear();
+        waitingResolveNotified = false;
+        this.ExpeditionActive = party.IsRecurring;
+        this.status = this.ExpeditionActive ? ExpeditionStatus.queued : ExpeditionStatus.inactive;
+        this.statusTooltip = "expedition concluded";
+        var result = AddResult(LocalizeDictionary.QueryThenParse("ui_management_expeditionJob_end"), new List<string>(), new List<int>());
+        List<string> obtained = new List<string>();
+        if (party.Inventory != null && party.OwnerFaction?.Inventory != null)
+            party.Inventory.Dump(party.OwnerFaction.Inventory, obtained);
+        result.Tooltips.Add($"obtained {String.Join(", ", obtained)}");
+        if (OwnsLogEntry(result)) SyncLogMemory(result);
+        string returnLog = obtained.Count > 0
+            ? LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_returned")
+                .Replace("$party$", party.FactionDisplayName)
+                .Replace("$expName$", concludedExpName)
+                .Replace("$items$", String.Join("、", obtained))
+            : LocalizeDictionary.QueryThenParse("ui_management_expedition_mainLog_returned_empty")
+                .Replace("$party$", party.FactionDisplayName)
+                .Replace("$expName$", concludedExpName);
+        PostPlayerExpeditionLog(returnLog);
+        party.ExpeditionEnd();
+        ReleaseCompletedExpedition();
+        RefreshMemberSchedules();
     }
 
     /// <summary> Job RefIDs of the furniture this expedition added to the party room (Expedition.campFurniture). </summary>
@@ -1190,8 +1341,17 @@ public class Job_Expedition : Job
     {
         if (c == null) return "";
         var party = FactionOwner_Party;
+        if (c.FactionManager != null && c.FactionManager.isPartyLocked && c.FactionManager.CurrentLockedParty != party)
+            return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_mia");
         if (c.FactionManager?.CurrentActiveParty != null && c.FactionManager.CurrentActiveParty != party)
             return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_occupied");
+        return GetPersonalMusterBlockerReason(c, checkCampRoom);
+    }
+
+    private string GetPersonalMusterBlockerReason(Character_Trainable c, bool checkCampRoom)
+    {
+        if (c == null) return "";
+        var party = FactionOwner_Party;
         if (!c.canFight && party != null && party.GetTeamComp(c.RefID) != Manageable_Party.PartyComposition.none)
             return LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_cannotFight");
         if (c.requireBedRest)
@@ -1229,6 +1389,69 @@ public class Job_Expedition : Job
         return "";
     }
 
+    private List<string> GetOtherNonActivePartyNames(Character_Trainable c)
+    {
+        var names = new List<string>();
+        var tracked = c?.FactionManager?.TrackedPartyRef;
+        var campaign = scr_System_CampaignManager.current;
+        if (tracked == null || tracked.Count == 0 || campaign == null) return names;
+
+        var party = FactionOwner_Party;
+        var activeParty = c.FactionManager.CurrentActiveParty;
+        for (int i = 0; i < tracked.Count; i++)
+        {
+            var job = campaign.FindJobInstanceByID(tracked[i]) as Job_Expedition;
+            var other = job?.FactionOwner_Party;
+            if (other == null || other == party || other == activeParty) continue;
+            if (other.isDeleted || !other.isPlayerFaction || other.isActive) continue;
+            if (!other.ManagedRefs.Contains(c.RefID)) continue;
+            string displayName = other.FactionDisplayName;
+            if (!string.IsNullOrWhiteSpace(displayName) && !names.Contains(displayName))
+                names.Add(displayName);
+        }
+        return names;
+    }
+
+    public string GetMemberSelectLabel(Character_Trainable c)
+    {
+        if (c == null) return "";
+        var party = FactionOwner_Party;
+        var tags = new List<string>();
+
+        if (c.FactionManager != null && c.FactionManager.isPartyLocked && c.FactionManager.CurrentLockedParty != party)
+        {
+            tags.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_mia"));
+        }
+        else
+        {
+            var activeParty = c.FactionManager?.CurrentActiveParty;
+            if (activeParty != null && activeParty != party)
+            {
+                string activeName = activeParty.FactionDisplayName;
+                if (!string.IsNullOrWhiteSpace(activeName))
+                    tags.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_activeParty").Replace("$party$", activeName));
+                else
+                    tags.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_occupied"));
+            }
+
+            var otherNonActive = GetOtherNonActivePartyNames(c);
+            if (otherNonActive.Count > 0)
+            {
+                string sep = LocalizeDictionary.QueryThenParse("ui_management_expedition_partyList_sep");
+                tags.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_reason_assignedParty").Replace("$parties$", String.Join(sep, otherNonActive)));
+            }
+
+            string personalBlocker = GetPersonalMusterBlockerReason(c, false);
+            if (!string.IsNullOrEmpty(personalBlocker))
+                tags.Add(personalBlocker);
+        }
+
+        if (tags.Count == 0) return c.FirstName;
+        return LocalizeDictionary.QueryThenParse("ui_management_expedition_member_blocked")
+            .Replace("$name$", c.FirstName)
+            .Replace("$reason$", String.Join(" · ", tags));
+    }
+
     public string GetMemberReadinessTooltip(Character_Trainable c)
     {
         if (c == null) return "";
@@ -1238,6 +1461,16 @@ public class Job_Expedition : Job
             lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_ready"));
         else
             lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_blocked").Replace("$reason$", blocker));
+
+        if (c.FactionManager == null || !c.FactionManager.isPartyLocked)
+        {
+            var otherNonActive = GetOtherNonActivePartyNames(c);
+            if (otherNonActive.Count > 0)
+            {
+                string sep = LocalizeDictionary.QueryThenParse("ui_management_expedition_partyList_sep");
+                lines.Add(LocalizeDictionary.QueryThenParse("ui_management_expedition_readiness_otherParties").Replace("$parties$", String.Join(sep, otherNonActive)));
+            }
+        }
 
         if (c.Stats != null)
         {
@@ -1360,7 +1593,7 @@ public class Job_Expedition : Job
     {
         get
         {
-            if (this.Expedition == null) return "no exp";
+            if (this.Expedition == null || this.Expedition.Base == null) return "no exp";
             else return this.Expedition.Base.DisplayName;
         }
     }
@@ -1488,23 +1721,43 @@ public class Job_Expedition : Job
                     return true;
                 }
                 else if (charaRoom == parentFaction.MainExit)
-                {   // return chara
+                {   // join or create the shared group-return teleport AP
+                    ActionPackage_ExpeditionReturn existingReturn = null;
+                    for (int i = 0; i < packages_current.Count; i++)
+                    {
+                        if (packages_current[i] is ActionPackage_ExpeditionReturn ret && ret.Duration > 0)
+                        {
+                            existingReturn = ret;
+                            break;
+                        }
+                    }
+                    if (existingReturn == null)
+                    {
+                        for (int i = 0; i < packages_previous.Count; i++)
+                        {
+                            if (packages_previous[i] is ActionPackage_ExpeditionReturn ret && ret.Duration > 0)
+                            {
+                                existingReturn = ret;
+                                break;
+                            }
+                        }
+                    }
+                    if (existingReturn != null)
+                    {
+                        existingReturn.JoinReturn(c);
+                        ss += "actor joined group return teleport ||";
+                        return true;
+                    }
+
                     AddResult(LocalizeDictionary.QueryThenParse("exp_event_returning"), new List<string>(), new List<int> { c.RefID });
-                    ActionPackage_PathTo package = new ActionPackage_PathTo(this, c.RefID, exitRef);
+                    ActionPackage_ExpeditionReturn package = new ActionPackage_ExpeditionReturn(this, c.RefID, exitRef);
                     if (!package.Validate())
                     {
-                        ss += "actor pathing package creation failed ||";
+                        ss += "actor group return package creation failed ||";
                         return false;
                     }
-                    ss += "actor return pathing created ||";
+                    ss += "actor group return teleport created ||";
                     AddPackage(new List<ActionPackage>() { package });
-
-                    var memStr = LocalizeDictionary.QueryThenParse("exp_event_return_memory").Replace("$loc$", Expedition.Base.DisplayName);
-                    var newMem = new MemInstance(new List<int>(), new List<string>(), "", -1, -1, true, Memory_Response.Accept, Memory_Attitude.Neutral, memStr);
-
-                    var entry = c.Memory.AddEntry(newMem, new List<string>() { "expeditionEnd" });
-                    entry.disableRoomName = true;
-
                     return true;
                 }
                 else if (charaRoom.RefID == exitRef)

@@ -89,6 +89,7 @@ public class scr_errorCatcher : scr_Menu
 
     protected override void OnDestroy()
     {
+        Application.logMessageReceived -= MessageReceive;
         base.OnDestroy();
     }
 
@@ -97,8 +98,11 @@ public class scr_errorCatcher : scr_Menu
         //Debug.Log($"MessageReceive {type}");
         if (type == LogType.Exception)
         {
-            text = stacktrace;
-            errorText.text = $"<color=\"red\">{stacktrace}</color>";
+            text = string.IsNullOrEmpty(logstring) ? stacktrace :
+                string.IsNullOrEmpty(stacktrace) ? logstring : logstring + "\n" + stacktrace;
+            // Exception messages and compiler-generated method names can contain TMP tags.
+            errorText.richText = false;
+            errorText.text = text;
             Active = true;
         }
     }

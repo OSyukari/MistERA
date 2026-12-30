@@ -2615,6 +2615,44 @@ public static class EventUtility
     }
 
     /// <summary>
+    /// Choice label for joining a privacy action (ExecutionType.SetJoinablePrivacyActionName): when the joiner joins
+    /// as a receiver and the joined variant defines COM_Variant.joinDisplayName, use that joiner-side label with
+    /// $target$/$targetname$ substituted from the first doer (matching scr_panel_COMmanager). Otherwise fall back to
+    /// the variant's DisplayName and substitute $target$/$targetname$ if present.
+    /// </summary>
+    public static string FormatJoinablePrivacyActionName(ActionPackage joined, Character_Trainable joiner, Character_Trainable fallbackOwner = null)
+    {
+        if (joined == null || joined.targetCOM == null) return "";
+        bool joinedAsReceiver = joiner != null && !joined.DoerRefs.Contains(joiner.RefID) && joined.ReceiverRefs.Contains(joiner.RefID);
+        var doerTarget = (joined.doer != null && joined.doer.Count > 0 && joined.doer[0] != null) ? joined.doer[0] : fallbackOwner;
+        if (joinedAsReceiver && joined.targetCOM.variants != null
+            && joined.COMVariantID >= 0 && joined.COMVariantID < joined.targetCOM.variants.Count)
+        {
+            string joinKey = joined.targetCOM.variants[joined.COMVariantID].joinDisplayName;
+            if (!string.IsNullOrEmpty(joinKey))
+            {
+                string joinText = LocalizeDictionary.QueryThenParse(joinKey);
+                if (doerTarget != null)
+                    joinText = joinText.Replace("$target$", doerTarget.FirstName).Replace("$targetname$", doerTarget.FirstName);
+                return joinText;
+            }
+        }
+
+        string text = joined.targetCOM.DisplayName(joined.COMVariantID);
+        if (text.Contains("$target$") || text.Contains("$targetname$"))
+        {
+            Character_Trainable target = joinedAsReceiver
+                ? doerTarget
+                : ((joined.receiver != null && joined.receiver.Count > 0 && joined.receiver[0] != null)
+                    ? joined.receiver[0]
+                    : doerTarget);
+            if (target != null)
+                text = text.Replace("$target$", target.FirstName).Replace("$targetname$", target.FirstName);
+        }
+        return text;
+    }
+
+    /// <summary>
     /// Hover tooltip of joining source: joined = the validated copy with the joiner added (RequestLeaveUtility.
     /// TryGetJoinablePrivacyAction), described like a command button. Joining rolls the package's own request
     /// (ActionPackage.JoinAP, no forced response), so missing permissions show as asked in its request phase.<br/>
@@ -4465,7 +4503,7 @@ public static class EventUtility
                 if (owner.Self == null || exec.arguments.Count < 2) return false;
                 if (!owner.Targets.TryGetValue(exec.arguments[0], out var nameOwners) || nameOwners.Count < 1) return false;
                 if (!RequestLeaveUtility.TryGetJoinablePrivacyAction(nameOwners[0], owner.Self, out var nameAP, out var nameJoined)) return false;
-                owner.AppendStrings[exec.arguments[1]] = new List<string>() { nameAP.targetCOM.DisplayName(nameJoined.COMVariantID) };
+                owner.AppendStrings[exec.arguments[1]] = new List<string>() { FormatJoinablePrivacyActionName(nameJoined, owner.Self, nameOwners[0]) };
                 bool wantTooltip = exec.arguments.Count >= 3 && exec.arguments[2] != "";
                 bool wantBlock = exec.arguments.Count >= 4 && exec.arguments[3] != "";
                 if (wantTooltip || wantBlock)
