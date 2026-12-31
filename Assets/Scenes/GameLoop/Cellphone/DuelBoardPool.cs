@@ -165,10 +165,106 @@ public abstract partial class scr_Menu_DuelCanvas
         if (parent != null && directStrips.TryGetValue(parent, out var strip)) strip.Trim();
     }
 
+    protected void ClearStrip(Transform parent)
+    {
+        if (parent != null && directStrips.TryGetValue(parent, out var strip))
+        {
+            strip.used = 0;
+            strip.Trim();
+        }
+    }
+
+    // Batch-clones missing card tiles and DuelCardView prefabs off the main thread via InstantiateAsync,
+    // then attaches them inactive into each strip's pool so subsequent Tile() calls only bind (~0.7ms/card).
+    private System.Collections.IEnumerator PrewarmDirectTilesAsync(
+        Transform mainParent, int mainNeeded,
+        Transform extraParent, int extraNeeded,
+        Transform sideParent, int sideNeeded,
+        System.Func<bool> alive)
+    {
+        int Missing(Transform parent, int needed)
+        {
+            if (parent == null || needed <= 0) return 0;
+            if (!directStrips.TryGetValue(parent, out var strip)) directStrips[parent] = strip = new TileStrip();
+            return Mathf.Max(0, needed - strip.tiles.Count);
+        }
+
+        int mMissing = Missing(mainParent, mainNeeded);
+        int eMissing = Missing(extraParent, extraNeeded);
+        int sMissing = Missing(sideParent, sideNeeded);
+        int total = mMissing + eMissing + sMissing;
+        if (total <= 0) yield break;
+
+        DuelCardView.EnsurePalette(duelCardViewPrefab);
+        var staging = new GameObject("Duel tile staging", typeof(RectTransform));
+        staging.SetActive(false);
+        activeTileStagings.Add(staging);
+        AsyncInstantiateOperation<GameObject> tileOp = null;
+        AsyncInstantiateOperation<prefab_DuelCardView> viewOp = null;
+        try
+        {
+            tileOp = InstantiateAsync(cardTilePrefab, total, staging.transform);
+            viewOp = InstantiateAsync(duelCardViewPrefab, total, staging.transform);
+            while (!tileOp.isDone || !viewOp.isDone)
+            {
+                if (!alive()) yield break;
+                yield return null;
+            }
+            if (!alive()) yield break;
+
+            var tiles = tileOp.Result;
+            var views = viewOp.Result;
+            int cursor = 0;
+            double deadline = Time.realtimeSinceStartupAsDouble + TileFillFrameBudget;
+
+            Transform[] parents = { mainParent, extraParent, sideParent };
+            int[] counts = { mMissing, eMissing, sMissing };
+            for (int p = 0; p < 3; p++)
+            {
+                int count = counts[p];
+                if (count <= 0) continue;
+                var parent = parents[p];
+                var strip = directStrips[parent];
+                for (int i = 0; i < count; i++)
+                {
+                    if (!alive()) yield break;
+                    var root = tiles[cursor];
+                    var viewRoot = views[cursor++];
+                    root.SetActive(false);
+                    root.transform.SetParent(parent, false);
+                    var area = root.transform.Find("Art");
+                    if (area != null) area.GetComponent<Image>().enabled = false;
+                    var tile = new BoardTile
+                    {
+                        root = root,
+                        input = root.AddComponent<CardPointer>(),
+                        view = DuelCardView.Attach(viewRoot, area ?? root.transform)
+                    };
+                    tile.view.Fit();
+                    boardTiles.Add(root, tile);
+                    strip.tiles.Add(tile);
+                    if (cursor < total && Time.realtimeSinceStartupAsDouble >= deadline)
+                    {
+                        yield return null;
+                        deadline = Time.realtimeSinceStartupAsDouble + TileFillFrameBudget;
+                    }
+                }
+            }
+        }
+        finally
+        {
+            if (tileOp != null && !tileOp.isDone) tileOp.Cancel();
+            if (viewOp != null && !viewOp.isDone) viewOp.Cancel();
+            activeTileStagings.Remove(staging);
+            if (staging != null) Destroy(staging);
+        }
+    }
+
     // A pair of decks plus picker previews can leave hundreds of card views
     // queued for Unity's end-of-frame destruction if closed in one operation.
     private System.Collections.IEnumerator ReleaseSetupTiles()
     {
+        CancelTileFills();
         artwork.CancelPending();
         m_Canvas.enabled = false;
         int batch = 0;

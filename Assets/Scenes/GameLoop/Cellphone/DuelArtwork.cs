@@ -115,9 +115,19 @@ namespace MistEra.Duels
         // new cards at once. Each folder is listed once instead: file name without extension -> full path.
         // Top-level Mods/Assetpacks/<pack> loads first (lowest priority), then enabled mods in load order so later
         // mods replace earlier ones, and the first extension in the list wins within a folder.
+        static readonly object sharedGate = new object();
+        static scr_System_Serializer sharedSerializer;
+        static Dictionary<string, Dictionary<string, string>> sharedModFolders;
+        static Dictionary<int, int[]> sharedPrintList;
+        static string sharedLocalRoot;
+        static int sharedLocalRevision = -1;
+        static Dictionary<string, HashSet<string>> sharedLocalFolders;
+
         readonly Dictionary<string, Dictionary<string, string>> modFolders =
             new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
         readonly Dictionary<string, HashSet<string>> localFolders = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+
+        static string FolderCacheKey(string folder, string[] extensions) => folder + "|" + string.Join(",", extensions);
 
         static void ScanArtDirectory(DirectoryInfo dir, string[] extensions, ModInfo mod,
             Dictionary<string, string> files, Dictionary<string, int> ranks)
@@ -137,12 +147,129 @@ namespace MistEra.Duels
             }
         }
 
-        Dictionary<string, string> ModFiles(string folder, string[] extensions) =>
-            IndexModFiles(folder, extensions, scr_System_Serializer.current?.AssetPacks, scr_System_Serializer.current?.Mods);
+        // Single-pass scan of Cards/ for both still images and videos, avoiding enumerating 15,000+ files twice.
+        static void ScanCardsDirectory(DirectoryInfo dir, ModInfo mod,
+            Dictionary<string, string> images, Dictionary<string, int> imageRanks,
+            Dictionary<string, string> videos, Dictionary<string, int> videoRanks)
+        {
+            if (!dir.Exists) return;
+            imageRanks.Clear();
+            videoRanks.Clear();
+            foreach (var file in dir.EnumerateFiles())
+            {
+                string ext = file.Extension;
+                int rank = -1;
+                bool isVideo = false;
+                for (int e = 0; e < Extensions.Length; e++)
+                    if (string.Equals(ext, Extensions[e], StringComparison.OrdinalIgnoreCase)) { rank = e; break; }
+                if (rank < 0)
+                {
+                    for (int e = 0; e < VideoExtensions.Length; e++)
+                        if (string.Equals(ext, VideoExtensions[e], StringComparison.OrdinalIgnoreCase)) { rank = e; isVideo = true; break; }
+                }
+                if (rank < 0 || (mod != null && mod.IsExcluded(file))) continue;
+                string stem = Path.GetFileNameWithoutExtension(file.Name);
+                var targetRanks = isVideo ? videoRanks : imageRanks;
+                var targetFiles = isVideo ? videos : images;
+                if (targetRanks.TryGetValue(stem, out int best) && best <= rank) continue;
+                targetRanks[stem] = rank;
+                targetFiles[stem] = file.FullName;
+            }
+        }
+
+        static Dictionary<string, Dictionary<string, string>> BuildAllModFolders(IList<AssetPackInfo> packs, IList<ModInfo> mods)
+        {
+            var cardImages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var cardImageRanks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var cardVideos = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var cardVideoRanks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var eraImages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var eraImageRanks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+            for (int i = 0; packs != null && i < packs.Count; i++)
+            {
+                var pack = packs[i];
+                if (pack == null || !pack.enabled || string.IsNullOrEmpty(pack.folderPath)) continue;
+                ScanCardsDirectory(new DirectoryInfo(Path.Combine(pack.folderPath, "Cards")), null,
+                    cardImages, cardImageRanks, cardVideos, cardVideoRanks);
+                ScanArtDirectory(new DirectoryInfo(Path.Combine(pack.folderPath, EraFolder)), Extensions, null,
+                    eraImages, eraImageRanks);
+            }
+            for (int i = 0; mods != null && i < mods.Count; i++)
+            {
+                var mod = mods[i];
+                if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
+                ScanCardsDirectory(new DirectoryInfo(Path.Combine(mod.assetPacksPath, "Cards")), mod,
+                    cardImages, cardImageRanks, cardVideos, cardVideoRanks);
+                ScanArtDirectory(new DirectoryInfo(Path.Combine(mod.assetPacksPath, EraFolder)), Extensions, mod,
+                    eraImages, eraImageRanks);
+            }
+
+            return new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal)
+            {
+                [FolderCacheKey("Cards", Extensions)] = cardImages,
+                [FolderCacheKey("Cards", VideoExtensions)] = cardVideos,
+                [FolderCacheKey(EraFolder, Extensions)] = eraImages,
+            };
+        }
+
+        // Pre-index OCG and ERAOCG art folders and prints.json during serializer loading so opening
+        // duel/deck canvases never stalls enumerating 15,000+ files on the main thread.
+        internal static void BuildSharedIndex(scr_System_Serializer serializer)
+        {
+            if (serializer == null) return;
+            var folders = BuildAllModFolders(serializer.AssetPacks, serializer.Mods);
+            var prints = BuildPrintList(serializer.AssetPacks, serializer.Mods);
+            lock (sharedGate)
+            {
+                sharedSerializer = serializer;
+                sharedModFolders = folders;
+                sharedPrintList = prints;
+            }
+        }
+
+        internal static void InvalidateSharedIndex()
+        {
+            lock (sharedGate)
+            {
+                sharedSerializer = null;
+                sharedModFolders = null;
+                sharedPrintList = null;
+                sharedLocalFolders = null;
+                sharedLocalRoot = null;
+                sharedLocalRevision = -1;
+            }
+        }
+
+        Dictionary<string, string> ModFiles(string folder, string[] extensions)
+        {
+            var serializer = scr_System_Serializer.current;
+            string cacheKey = FolderCacheKey(folder, extensions);
+            if (!fixedRoot && serializer != null)
+            {
+                lock (sharedGate)
+                {
+                    if (sharedSerializer == serializer && sharedModFolders != null &&
+                        sharedModFolders.TryGetValue(cacheKey, out var cached))
+                        return cached;
+                }
+                if (sharedSerializer != serializer || sharedModFolders == null)
+                {
+                    BuildSharedIndex(serializer);
+                    lock (sharedGate)
+                    {
+                        if (sharedSerializer == serializer && sharedModFolders != null &&
+                            sharedModFolders.TryGetValue(cacheKey, out var built))
+                            return built;
+                    }
+                }
+            }
+            return IndexModFiles(folder, extensions, serializer?.AssetPacks, serializer?.Mods);
+        }
 
         Dictionary<string, string> IndexModFiles(string folder, string[] extensions, IList<AssetPackInfo> packs, IList<ModInfo> mods)
         {
-            string cacheKey = folder + "|" + string.Join(",", extensions);
+            string cacheKey = FolderCacheKey(folder, extensions);
             if (modFolders.TryGetValue(cacheKey, out var found)) return found;
             var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var ranks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -173,10 +300,20 @@ namespace MistEra.Duels
         static bool IsArtFile(FileInfo file) =>
             file.Exists && file.Length > 0 && (file.Attributes & FileAttributes.ReparsePoint) == 0;
 
-        // Linked MDPro3/4 files by name, listed once.
+        // Linked MDPro3/4 files by name, listed once (shared across canvas opens when using the global art root).
         HashSet<string> LocalFiles(string folder, string extension)
         {
             string cacheKey = folder + "|" + extension;
+            if (!fixedRoot)
+            {
+                lock (sharedGate)
+                {
+                    if (sharedLocalRevision == rootRevision &&
+                        string.Equals(sharedLocalRoot, artRoot, StringComparison.OrdinalIgnoreCase) &&
+                        sharedLocalFolders != null && sharedLocalFolders.TryGetValue(cacheKey, out var shared))
+                        return shared;
+                }
+            }
             if (localFolders.TryGetValue(cacheKey, out var found)) return found;
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             try
@@ -189,6 +326,21 @@ namespace MistEra.Duels
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
                 Debug.LogWarning($"Card art folder {folder}: {ex.Message}");
+            }
+            if (!fixedRoot)
+            {
+                lock (sharedGate)
+                {
+                    if (sharedLocalRevision != rootRevision ||
+                        !string.Equals(sharedLocalRoot, artRoot, StringComparison.OrdinalIgnoreCase) ||
+                        sharedLocalFolders == null)
+                    {
+                        sharedLocalRoot = artRoot;
+                        sharedLocalRevision = rootRevision;
+                        sharedLocalFolders = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                    }
+                    sharedLocalFolders[cacheKey] = names;
+                }
             }
             return localFolders[cacheKey] = names;
         }
@@ -247,21 +399,37 @@ namespace MistEra.Duels
             }
         }
 
-        Dictionary<int, int[]> PrintList() =>
-            IndexPrints(scr_System_Serializer.current?.AssetPacks, scr_System_Serializer.current?.Mods);
-
-        Dictionary<int, int[]> IndexPrints(IList<AssetPackInfo> packs, IList<ModInfo> mods)
+        Dictionary<int, int[]> PrintList()
         {
-            if (printList != null) return printList;
-            printList = new Dictionary<int, int[]>();
+            var serializer = scr_System_Serializer.current;
+            if (!fixedRoot && serializer != null)
+            {
+                lock (sharedGate)
+                {
+                    if (sharedSerializer == serializer && sharedPrintList != null)
+                        return sharedPrintList;
+                }
+                BuildSharedIndex(serializer);
+                lock (sharedGate)
+                {
+                    if (sharedSerializer == serializer && sharedPrintList != null)
+                        return sharedPrintList;
+                }
+            }
+            return IndexPrints(serializer?.AssetPacks, serializer?.Mods);
+        }
+
+        static Dictionary<int, int[]> BuildPrintList(IList<AssetPackInfo> packs, IList<ModInfo> mods)
+        {
+            var result = new Dictionary<int, int[]>();
             for (int i = 0; packs != null && i < packs.Count; i++)
             {
                 var pack = packs[i];
                 if (pack == null || !pack.enabled || string.IsNullOrEmpty(pack.folderPath)) continue;
                 var file = new FileInfo(Path.Combine(pack.folderPath, "Cards", "prints.json"));
-                if (file.Exists) MergePrintListFile(file, printList);
+                if (file.Exists) MergePrintListFile(file, result);
             }
-            if (mods == null) return printList;
+            if (mods == null) return result;
             // Later mods take precedence, as with the images themselves.
             for (int i = 0; i < mods.Count; i++)
             {
@@ -269,9 +437,15 @@ namespace MistEra.Duels
                 if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
                 var file = new FileInfo(Path.Combine(mod.assetPacksPath, "Cards", "prints.json"));
                 if (!file.Exists || mod.IsExcluded(file)) continue;
-                MergePrintListFile(file, printList);
+                MergePrintListFile(file, result);
             }
-            return printList;
+            return result;
+        }
+
+        Dictionary<int, int[]> IndexPrints(IList<AssetPackInfo> packs, IList<ModInfo> mods)
+        {
+            if (printList != null) return printList;
+            return printList = BuildPrintList(packs, mods);
         }
 
         // Printed OCG illustrations: the card's own password, its alternate prints from the catalog
@@ -730,19 +904,23 @@ namespace MistEra.Duels
             RefreshArtRoot();
             string root = artRoot;
             int revision = rootRevision;
+            bool hasSharedModIndex;
+            lock (sharedGate)
+                hasSharedModIndex = !fixedRoot && sharedSerializer == serializer && sharedModFolders != null && sharedPrintList != null;
             // No Unity objects are created by this worker. A cancelled load can discard the result.
             var scan = Task.Run(() =>
             {
                 var index = new DuelArtwork(root);
-                index.IndexModFiles("Cards", Extensions, packs, mods);
-                index.IndexModFiles("Cards", VideoExtensions, packs, mods);
-                index.IndexModFiles(EraFolder, Extensions, packs, mods);
+                if (!hasSharedModIndex)
+                {
+                    foreach (var pair in BuildAllModFolders(packs, mods)) index.modFolders[pair.Key] = pair.Value;
+                    index.IndexPrints(packs, mods);
+                }
                 if (!string.IsNullOrEmpty(root))
                 {
                     index.LocalFiles(Path.Combine("Picture", "Art"), ".jpg");
                     index.LocalFiles(Path.Combine("Video", "Art"), ".mp4");
                 }
-                index.IndexPrints(packs, mods);
                 var paths = new Dictionary<string, string>();
                 foreach (var name in names) paths[name] = FindMod("Cards", name, mods, packs, Extensions);
                 return (index, paths);

@@ -67,6 +67,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void RefreshSetupPage()
     {
+        CancelTileFills();
         var setup = SetupCanvas;
         ClearLibraryRows();
         ClearRows(setup.headerPanel);
@@ -145,6 +146,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void ReloadPickerLibrary()
     {
+        DuelDecks.InvalidateCache();
+        CardConflicts.Refresh();
         InvalidateDeckList();
         library = DuelDecks.ListForPicker();
         RefreshLibrarySelection();
@@ -157,7 +160,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         string missing = MissingCopies(entry, duelSeat);
         bool playable = entry.Playable(duelRule, duelBan) && missing == null;
-        string hint = entry.loadError == null ? DeckTooltip(entry, status: DuelDeckStatus(entry, missing)) : string.Format(DuelText("load_error"), entry.loadError);
+        string hint = entry.loadError == null ? DeckRowTooltip(entry, status: DuelDeckStatus(entry, missing)) : string.Format(DuelText("load_error"), entry.loadError);
         BindLibraryButton(select, BuilderText(playable ? "ready" : "draft", DeckRowName(entry), entry.main, entry.extra, entry.side),
             playable ? () => SelectLibraryDeck(entry, select) : (System.Action)null, hint);
         bool chosen = playable && entry.key == deckChoice[duelSeat];
@@ -168,6 +171,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck, bool blocked, bool random = false, bool online = false, string missing = null)
     {
+        CancelSetupTileFill(seatIndex);
         var seat = SetupCanvas.Seat(seatIndex);
         void Section(RectTransform titleRow, string label)
         {
@@ -177,14 +181,30 @@ public abstract partial class scr_Menu_DuelCanvas
         Section(seat.mainTitleRow, "main");
         Section(seat.extraTitleRow, "extra");
         Section(seat.sideTitleRow, "side");
+        ClearStrip(seat.mainCards);
+        ClearStrip(seat.extraCards);
+        ClearStrip(seat.sideCards);
         if (deck != null)
-            foreach (var (card, reserve, art, inventory) in PreviewSlots(deck, seatIndex))
-                Tile(reserve ? seat.sideCards : card.recipe == null ? seat.mainCards : seat.extraCards, card, null,
-                    seatIndex == 0 && CanSideLocal ? () => PickLocalSwap(card.id, reserve) : null,
-                    readArt: () => art, inventory: inventory);
-        TrimStrip(seat.mainCards);
-        TrimStrip(seat.extraCards);
-        TrimStrip(seat.sideCards);
+        {
+            var slots = PreviewSlots(deck, seatIndex).ToList();
+            if (slots.Count > 0)
+            {
+                if (runner == null || !runner.isActiveAndEnabled)
+                {
+                    foreach (var (card, reserve, art, inventory) in slots)
+                        Tile(reserve ? seat.sideCards : card.recipe == null ? seat.mainCards : seat.extraCards, card, null,
+                            seatIndex == 0 && CanSideLocal ? () => PickLocalSwap(card.id, reserve) : null,
+                            readArt: () => art, inventory: inventory);
+                    TrimStrip(seat.mainCards);
+                    TrimStrip(seat.extraCards);
+                    TrimStrip(seat.sideCards);
+                }
+                else
+                {
+                    setupTileFill[seatIndex] = runner.StartCoroutine(FillSetupDeckTiles(seatIndex, seat, slots));
+                }
+            }
+        }
 
         void PickManual()
         {
@@ -206,6 +226,58 @@ public abstract partial class scr_Menu_DuelCanvas
             BindButton(seat.playerRow, SetupCanvas.settings.randomDeckButton, DuelText("random_online_deck_button"),
                 blocked ? null : (System.Action)PickRandom, DuelText("random_online_deck_hint"), toggled: random);
         }
+    }
+
+    private System.Collections.IEnumerator FillSetupDeckTiles(int seatIndex, initScript_DuelSeat seat,
+        List<(CardsDB.CardInfo card, bool side, string art, (bool missing, string tier) inventory)> slots)
+    {
+        // Let the setup canvas frame render before instantiating card views.
+        yield return null;
+        bool Alive() => !closing && !liveBoard && !liveBuilder && seat != null;
+        if (!Alive())
+        {
+            setupTileFill[seatIndex] = null;
+            yield break;
+        }
+        int mainNeed = 0, extraNeed = 0, sideNeed = 0;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (slots[i].side) sideNeed++;
+            else if (slots[i].card.recipe == null) mainNeed++;
+            else extraNeed++;
+        }
+        var prewarm = PrewarmDirectTilesAsync(seat.mainCards, mainNeed,
+            seat.extraCards, extraNeed, seat.sideCards, sideNeed, Alive);
+        while (prewarm.MoveNext()) yield return prewarm.Current;
+        if (!Alive())
+        {
+            setupTileFill[seatIndex] = null;
+            yield break;
+        }
+        double deadline = Time.realtimeSinceStartupAsDouble + TileFillFrameBudget;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (!Alive())
+            {
+                setupTileFill[seatIndex] = null;
+                yield break;
+            }
+            var (card, reserve, art, inventory) = slots[i];
+            Tile(reserve ? seat.sideCards : card.recipe == null ? seat.mainCards : seat.extraCards, card, null,
+                seatIndex == 0 && CanSideLocal ? () => PickLocalSwap(card.id, reserve) : null,
+                readArt: () => art, inventory: inventory);
+            if (i + 1 < slots.Count && Time.realtimeSinceStartupAsDouble >= deadline)
+            {
+                yield return null;
+                deadline = Time.realtimeSinceStartupAsDouble + TileFillFrameBudget;
+            }
+        }
+        TrimStrip(seat.mainCards);
+        TrimStrip(seat.extraCards);
+        TrimStrip(seat.sideCards);
+        artwork.KeepSetupCards();
+        artwork.Trim();
+        setupTileFill[seatIndex] = null;
     }
 
     private string MissingCopies(DuelDecks.Entry deck, int seat)

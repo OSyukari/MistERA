@@ -115,7 +115,7 @@ public sealed class DuelCardView : MonoBehaviour
     bool inventoryInitialized, lastMissing;
     string lastTier;
 
-    static void EnsurePalette(prefab_DuelCardView source)
+    internal static void EnsurePalette(prefab_DuelCardView source)
     {
         if (palette.Count > 0 || source == null || source.Palette == null) return;
         foreach (Transform sample in source.Palette)
@@ -135,6 +135,13 @@ public sealed class DuelCardView : MonoBehaviour
     {
         EnsurePalette(cardPrefab);
         var root = Instantiate(cardPrefab, parent, false);
+        return Attach(root, parent, displayMode);
+    }
+
+    // Configures an already-instantiated (e.g. InstantiateAsync) card view under parent.
+    internal static DuelCardView Attach(prefab_DuelCardView root, Transform parent, DisplayMode displayMode = DisplayMode.Small)
+    {
+        if (root.transform.parent != parent) root.transform.SetParent(parent, false);
         root.name = "DuelCardView(Clone)";
         var box = (RectTransform)root.transform;
         box.anchorMin = Vector2.zero;

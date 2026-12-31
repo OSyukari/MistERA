@@ -213,9 +213,11 @@ public class scr_System_Serializer : MonoBehaviour
         if (!Directory.Exists(path)) { Debug.LogError($"Error in LoadDefs, path [{path}] do not exist"); return; }
 
         DirectoryInfo d = new DirectoryInfo(path);
+        var luaScripts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var file in d.GetFiles("*.*", SearchOption.AllDirectories))
         {   // all files must be index_com files
+            if (string.Equals(file.Extension, ".lua", StringComparison.OrdinalIgnoreCase)) luaScripts.Add(file.Name);
             RegisterAddressableFile(file, safeMode, "Data", skippedFiles, errors);
         }
 
@@ -228,6 +230,7 @@ public class scr_System_Serializer : MonoBehaviour
             foreach (var file in new DirectoryInfo(mod.folderPath).GetFiles("*.*", SearchOption.AllDirectories))
             {
                 if (!mod.IsDataFile(file) || mod.IsExcluded(file)) continue;
+                if (string.Equals(file.Extension, ".lua", StringComparison.OrdinalIgnoreCase)) luaScripts.Add(file.Name);
                 if (RegisterAddressableFile(file, safeMode, mod.id, skippedFiles, errors)) count++;
             }
             packSummary.Add($"[mod {mod.id}] {mod.folderName}: {count} files");
@@ -249,6 +252,9 @@ public class scr_System_Serializer : MonoBehaviour
             }
             packSummary.Add($"[{pack.id}] {pack.DisplayName}: {count} files");
         }
+
+        MistEra.Duels.Ocg.OcgLibrary.SetBootScriptFiles(luaScripts);
+        MistEra.Duels.DuelArtwork.BuildSharedIndex(this);
 
        // AssetDatabase.SaveAssets();
         Debug.Log($"BuildAddressables Complete! \n-- Mods Count {Mods.Count}, Asset Packs Count {AssetPacks.Count} --\n{String.Join("\n", packSummary)}\n-- Loaded Files Count {loadedFiles.Count} --\n{String.Join("\n", loadedFiles)}\n-- Skipped Files Count {skippedFiles.Count} --\n{String.Join("\n", skippedFiles)}\n-- ERRORS COUNT {errors.Count} --\n{String.Join("\n", errors)}");

@@ -220,6 +220,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void ReloadLibrary()
     {
+        DuelDecks.InvalidateCache();
+        CardConflicts.Refresh();
         InvalidateDeckList();
         ShowBuilder(BuilderPage.Library);
     }
@@ -388,7 +390,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 }
                 BindLibraryButton(select, BuilderText(deck.legal ? "ready" : "draft", DeckRowName(deck), deck.main, deck.extra, deck.side),
                     () => SelectLibraryDeck(deck, select),
-                    DeckTooltip(deck, BuilderText(deck.editable ? "edit_hint" : "select_preset_hint")));
+                    DeckRowTooltip(deck, BuilderText(deck.editable ? "edit_hint" : "select_preset_hint")));
                 select.Toggle(true, deck == librarySelection);
                 if (deck == librarySelection) selectedDeckRow = select;
                 BindLibraryButton(entry.Find("Delete").GetComponent<scr_SelectableText>(), BuilderText("delete_short"),
@@ -468,25 +470,100 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void DrawLibraryIcons(DuelDecks.Entry deck)
     {
+        CancelLibraryTileFill();
         var lib = DeckSelect;
         ResetTileSteps();
-        if (deck != null && deck.loadError == null)
+        ClearStrip(lib.previewMainCards);
+        ClearStrip(lib.previewExtraCards);
+        ClearStrip(lib.previewSideCards);
+
+        var side = lib.deckSidebar;
+        side.signaturesRoot.gameObject.SetActive(true);
+        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, deck?.signatures,
+            slot => deck.signatureArt[slot]);
+
+        if (deck == null || deck.loadError != null)
         {
-            foreach (var (card, sideCard, art, inventory) in PreviewSlots(deck, liveBuilder ? 0 : duelSeat))
+            LogTileSteps("library");
+            return;
+        }
+
+        var slots = PreviewSlots(deck, liveBuilder ? 0 : duelSeat).ToList();
+        if (slots.Count == 0)
+        {
+            LogTileSteps("library");
+            return;
+        }
+
+        if (runner == null || !runner.isActiveAndEnabled)
+        {
+            foreach (var (card, sideCard, art, inventory) in slots)
             {
                 var strip = sideCard ? lib.previewSideCards : card.recipe == null ? lib.previewMainCards : lib.previewExtraCards;
                 if (liveBuilder) DrawBuilderTile(strip, card, false, previewArt: art, inventory: inventory);
                 else Tile(strip, card, null, readArt: () => art, inventory: inventory);
             }
+            TrimStrip(lib.previewMainCards);
+            TrimStrip(lib.previewExtraCards);
+            TrimStrip(lib.previewSideCards);
+            LogTileSteps("library");
+            return;
+        }
+
+        libraryTileFill = runner.StartCoroutine(FillLibraryIcons(deck, slots));
+    }
+
+    private System.Collections.IEnumerator FillLibraryIcons(DuelDecks.Entry deck,
+        List<(Card card, bool side, string art, (bool missing, string tier) inventory)> slots)
+    {
+        // Let the canvas frame render before instantiating card views.
+        yield return null;
+        var lib = DeckSelect;
+        bool Alive() => !closing && lib != null && librarySelection == deck;
+        if (!Alive())
+        {
+            libraryTileFill = null;
+            yield break;
+        }
+        int mainNeed = 0, extraNeed = 0, sideNeed = 0;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (slots[i].side) sideNeed++;
+            else if (slots[i].card.recipe == null) mainNeed++;
+            else extraNeed++;
+        }
+        var prewarm = PrewarmDirectTilesAsync(lib.previewMainCards, mainNeed,
+            lib.previewExtraCards, extraNeed, lib.previewSideCards, sideNeed, Alive);
+        while (prewarm.MoveNext()) yield return prewarm.Current;
+        if (!Alive())
+        {
+            libraryTileFill = null;
+            yield break;
+        }
+        double deadline = Time.realtimeSinceStartupAsDouble + TileFillFrameBudget;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (!Alive())
+            {
+                libraryTileFill = null;
+                yield break;
+            }
+            var (card, sideCard, art, inventory) = slots[i];
+            var strip = sideCard ? lib.previewSideCards : card.recipe == null ? lib.previewMainCards : lib.previewExtraCards;
+            if (liveBuilder) DrawBuilderTile(strip, card, false, previewArt: art, inventory: inventory);
+            else Tile(strip, card, null, readArt: () => art, inventory: inventory);
+            if (i + 1 < slots.Count && Time.realtimeSinceStartupAsDouble >= deadline)
+            {
+                yield return null;
+                deadline = Time.realtimeSinceStartupAsDouble + TileFillFrameBudget;
+            }
         }
         TrimStrip(lib.previewMainCards);
         TrimStrip(lib.previewExtraCards);
         TrimStrip(lib.previewSideCards);
-        var side = lib.deckSidebar;
-        side.signaturesRoot.gameObject.SetActive(true);
-        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, deck?.signatures,
-            slot => deck.signatureArt[slot]);
+        artwork.Trim();
         LogTileSteps("library");
+        libraryTileFill = null;
     }
 
     private void DrawSignaturePreview(RectTransform left, RectTransform middle, RectTransform right,
@@ -610,6 +687,24 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private static string DeckStatus(DuelDecks.DeckIssue issue) => issue == DuelDecks.DeckIssue.None
         ? BuilderText("status_ready") : BuilderText("status_draft") + " · " + BuilderText("issue_" + issue);
+
+    private static string DeckRowTooltip(DuelDecks.Entry deck, string actionHint = null, string status = null)
+    {
+        if (deck.loadError != null) return deck.loadError;
+        var lines = new List<string>
+        {
+            deck.name,
+            BuilderText("info_ruleset", BuilderText("ruleset_" + deck.ruleset)),
+            BuilderText("info_banlist", BanlistLabel(deck.banlist)),
+            BuilderText("main", deck.main),
+            BuilderText("extra", deck.extra),
+            BuilderText("side", deck.side),
+            status ?? DeckStatus(deck.issue),
+            BuilderText(deck.hasEraCards ? "contains_era_yes" : "contains_era_no")
+        };
+        if (!string.IsNullOrEmpty(actionHint)) lines.Add(actionHint);
+        return string.Join("\n", lines);
+    }
 
     private static string DeckTooltip(DuelDecks.Entry deck, string actionHint = null, string status = null)
     {

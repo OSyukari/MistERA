@@ -26,6 +26,8 @@ namespace MistEra.Duels.Ocg
         static readonly Dictionary<uint, CardRow> cards = new Dictionary<uint, CardRow>();
         static readonly Dictionary<string, byte[]> scriptCache = new Dictionary<string, byte[]>();
         static readonly Dictionary<string, byte[]> virtualScripts = new Dictionary<string, byte[]>();
+        static HashSet<string> scriptFiles;
+        static HashSet<string> bootScriptFiles;
         static readonly object gate = new object();
         static string scriptDir;
         static string[] scriptDirs = new string[0];      // searched in order (ERA scripts first)
@@ -79,6 +81,28 @@ namespace MistEra.Duels.Ocg
 
         public static void Initialize(string scriptDirectory, string cardsJson) => Initialize(new[] { scriptDirectory }, cardsJson);
 
+        public static void SetBootScriptFiles(HashSet<string> files)
+        {
+            lock (gate) bootScriptFiles = files;
+        }
+
+        static HashSet<string> IndexScriptFiles(string[] dirs)
+        {
+            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (dirs == null) return set;
+            foreach (var dir in dirs)
+            {
+                if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) continue;
+                try
+                {
+                    foreach (var path in Directory.EnumerateFiles(dir, "*.lua"))
+                        set.Add(Path.GetFileName(path));
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
+            }
+            return set;
+        }
+
         // scriptDirectories are searched in order; the last one is the upstream script folder (ScriptDirectory).
         public static void Initialize(string[] scriptDirectories, string cardsJson)
         {
@@ -87,6 +111,7 @@ namespace MistEra.Duels.Ocg
                 scriptDirs = scriptDirectories ?? new string[0];
                 scriptDir = scriptDirs.Length > 0 ? scriptDirs[scriptDirs.Length - 1] : string.Empty;
                 scriptCache.Clear();
+                scriptFiles = IndexScriptFiles(scriptDirs);
                 cards.Clear();
                 LoadCards(cardsJson);
                 if (!initialized)
@@ -295,6 +320,11 @@ namespace MistEra.Duels.Ocg
                 return variant.merge.Script != null;
 #endif
             string file = "c" + BaseId((int)code) + ".lua";
+            lock (gate)
+            {
+                if (scriptFiles != null) return scriptFiles.Contains(file);
+                if (bootScriptFiles != null) return bootScriptFiles.Contains(file);
+            }
             foreach (var dir in scriptDirs) if (File.Exists(Path.Combine(dir, file))) return true;
             return false;
         }

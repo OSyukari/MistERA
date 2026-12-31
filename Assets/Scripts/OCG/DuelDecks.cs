@@ -86,13 +86,13 @@ namespace MistEra.Duels
             public string fileName { get; }
             public string name { get; }
             public string customName { get; }
-            public string description { get; }
+            public string description { get { EnsureLoaded(); return lazyDescription; } }
             public Ruleset ruleset { get; }
             public string banlist { get; }
-            public IReadOnlyList<int> signatures { get; }
-            public IReadOnlyList<string> signatureArt { get; }
-            public Breakdown details { get; }
-            public Breakdown sideDetails { get; }
+            public IReadOnlyList<int> signatures { get { EnsureLoaded(); return lazySignatures; } }
+            public IReadOnlyList<string> signatureArt { get { EnsureLoaded(); return lazySignatureArt; } }
+            public Breakdown details { get { EnsureLoaded(); return lazyDetails; } }
+            public Breakdown sideDetails { get { EnsureLoaded(); return lazySideDetails; } }
             public bool custom { get; }
 #if UNITY_EDITOR
             internal readonly string presetPath;
@@ -100,7 +100,17 @@ namespace MistEra.Duels
 #else
             public bool editable => custom;
 #endif
-            public string json { get; }
+            public string json
+            {
+                get
+                {
+                    if (lazyJson != null || loadError != null) return lazyJson;
+                    var draft = lazyDraft ?? ParseDraft();
+                    lazyJson = draft.Json();
+                    lazyDraft = null;
+                    return lazyJson;
+                }
+            }
             public string loadError { get; }
             public bool legal { get; }
             public bool hasEraCards { get; }
@@ -112,8 +122,57 @@ namespace MistEra.Duels
 #if UNITY_5_3_OR_NEWER
             // Keep deck contents independent of the active campaign. Picker rows and
             // dismantle previews need these counts without parsing each deck again.
-            internal readonly (int id, int count)[] ownershipSlots = Array.Empty<(int, int)>();
+            internal (int id, int count)[] ownershipSlots { get { EnsureLoaded(); return lazyOwnershipSlots; } }
+            (int id, int count)[] lazyOwnershipSlots = Array.Empty<(int, int)>();
 #endif
+            DeckCatalog lazyCatalog;
+            bool lazyYdk;
+            Draft lazyDraft;
+            bool loaded;
+            string lazyDescription = "";
+            IReadOnlyList<int> lazySignatures = Array.Empty<int>();
+            IReadOnlyList<string> lazySignatureArt = Array.Empty<string>();
+            Breakdown lazyDetails;
+            Breakdown lazySideDetails;
+            string lazyJson;
+
+            Draft ParseDraft() => lazyYdk ? lazyCatalog.PreviewYdk(source) : lazyCatalog.Preview(source);
+
+            void EnsureLoaded()
+            {
+                if (loaded || loadError != null || lazyCatalog == null) return;
+                loaded = true;
+                var deck = lazyDraft ?? ParseDraft();
+                lazyDraft = deck;
+                PopulateFromDraft(deck);
+            }
+
+            void PopulateFromDraft(Draft deck)
+            {
+                lazyDescription = deck.Description ?? "";
+                lazySignatures = deck.Signatures.ToArray();
+                var choices = lazySignatures.Count == 0 ? Array.Empty<string>() : new string[lazySignatures.Count];
+                for (int i = 0; i < choices.Length; i++) choices[i] = deck.SignatureArt(i);
+                lazySignatureArt = choices;
+                lazyDetails = deck.GetBreakdown();
+                lazySideDetails = deck.GetSideBreakdown();
+#if UNITY_5_3_OR_NEWER
+                lazyOwnershipSlots = DeckOwnership.Slots(deck).ToArray();
+#endif
+            }
+
+            static string ResolveDisplayName(string stem, bool isCustom, string customName, string relative)
+            {
+                if (relative != null) return relative;
+#if DUEL_BRIDGE || DUEL_DIAGNOSTICS
+                return !string.IsNullOrWhiteSpace(customName) ? customName : stem;
+#else
+                string labelKey = "phone_duel_" + stem;
+                return !string.IsNullOrWhiteSpace(customName) ? customName
+                    : !isCustom && LocalizeDictionary.HasKey(labelKey)
+                    ? LocalizeDictionary.QueryThenParse(labelKey) : stem;
+#endif
+            }
 
             public DeckIssue IssueFor(Ruleset rule)
             {
@@ -149,8 +208,36 @@ namespace MistEra.Duels
                 fileName = Path.GetFileNameWithoutExtension(relativePath);
                 loadError = error;
                 legal = false;
-                signatures = Array.Empty<int>();
-                signatureArt = Array.Empty<string>();
+                loaded = true;
+            }
+
+            // Lightweight summary entry for library listings; full card details and serialized json load lazily on demand.
+            internal Entry(string stem, bool isCustom, string text, DeckCatalog catalog, bool ydk,
+                string deckName, Ruleset deckRuleset, string deckBanlist,
+                int mainCount, int extraCount, int sideCount, bool copyLimitExceeded, bool hasEra,
+                string relative = null, string file = null)
+            {
+#if UNITY_EDITOR
+                if (!isCustom && file != null && file.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                    presetPath = file;
+#endif
+                custom = isCustom;
+                fileName = stem;
+                key = relative == null ? (custom ? "Custom/" : "Default/") + stem : "Preset/" + relative;
+                customName = deckName ?? "";
+                name = ResolveDisplayName(stem, isCustom, customName, relative);
+                ruleset = deckRuleset;
+                banlist = NormalizeBanlist(deckBanlist);
+                source = text;
+                lazyCatalog = catalog;
+                lazyYdk = ydk;
+                main = mainCount;
+                extra = extraCount;
+                side = sideCount;
+                overCopyLimit = copyLimitExceeded;
+                hasEraCards = hasEra;
+                issue = IssueFor(ruleset);
+                legal = issue == DeckIssue.None;
             }
 
             internal Entry(string stem, bool isCustom, string text, Draft deck, string relative = null,
@@ -167,29 +254,13 @@ namespace MistEra.Duels
                 key = tournament ? "Tournament/" + stem
                     : relative == null ? (custom ? "Custom/" : "Default/") + stem : "Preset/" + relative;
                 customName = deck.Name ?? "";
-#if DUEL_BRIDGE || DUEL_DIAGNOSTICS
-                name = !string.IsNullOrWhiteSpace(customName) ? customName : stem;
-#else
-                string labelKey = "phone_duel_" + stem;
-                name = !string.IsNullOrWhiteSpace(customName) ? customName
-                    : !custom && LocalizeDictionary.HasKey(labelKey)
-                    ? LocalizeDictionary.QueryThenParse(labelKey) : stem;
-#endif
-                if (relative != null) name = relative;
-                description = deck.Description ?? "";
+                name = ResolveDisplayName(stem, isCustom, customName, relative);
                 ruleset = deck.Ruleset;
                 banlist = NormalizeBanlist(deck.Banlist);
-                signatures = deck.Signatures.ToArray();
-                var choices = signatures.Count == 0 ? Array.Empty<string>() : new string[signatures.Count];
-                for (int i = 0; i < choices.Length; i++) choices[i] = deck.SignatureArt(i);
-                signatureArt = choices;
-                details = deck.GetBreakdown();
-                sideDetails = deck.GetSideBreakdown();
                 source = text;
-                json = deck.Json();
-#if UNITY_5_3_OR_NEWER
-                ownershipSlots = DeckOwnership.Slots(deck).ToArray();
-#endif
+                lazyDraft = deck;
+                loaded = true;
+                PopulateFromDraft(deck);
                 main = deck.Main;
                 extra = deck.Extra;
                 side = deck.Side;
@@ -1371,6 +1442,98 @@ namespace MistEra.Duels
         }
 #endif
 
+        struct CachedDeckEntry
+        {
+            public long length;
+            public long writeTicks;
+            public bool hasResolution;
+            public DeckCatalog catalog;
+            public bool custom;
+            public string relative;
+            public string presetFile;
+            public Entry entry;
+        }
+
+        static readonly Dictionary<string, CachedDeckEntry> entryCache =
+            new Dictionary<string, CachedDeckEntry>(StringComparer.OrdinalIgnoreCase);
+
+        internal static void InvalidateCache() => entryCache.Clear();
+
+        static int SummaryCopyLimit(Card card, string normalizedBanlist) =>
+            card.id == DeckCatalog.PlayerCardId ? 1 :
+            card.deckLimits != null && card.deckLimits.TryGetValue(normalizedBanlist, out int limit) ? limit : 3;
+
+        static Entry SummarizeDeck(DeckCatalog catalog, string stem, bool isCustom, string source, bool ydk,
+            string relative, string presetFile)
+        {
+            if (ydk)
+            {
+                var counts = catalog.ReadYdkCounts(source);
+                int main = 0, extra = 0;
+                bool overLimit = false, hasEra = false;
+                foreach (var pair in counts)
+                {
+                    var card = catalog.Definition(pair.Key);
+                    int copies = pair.Value.copies;
+                    if (!Deckable(card) || copies > int.MaxValue - main - extra)
+                        throw new JsonSerializationException("Invalid deck entry " + card.id);
+                    if (card.recipe == null) main += copies;
+                    else extra += copies;
+                    if (copies > SummaryCopyLimit(card, DefaultBanlist)) overLimit = true;
+                    if (IsEraCard(card)) hasEra = true;
+                }
+                return new Entry(stem, isCustom, source, catalog, true, "", Ruleset.MasterRule, DefaultBanlist,
+                    main, extra, 0, overLimit, hasEra, relative, presetFile);
+            }
+
+            // Custom-card decks with portable uuid entries fall back to full Preview for variant validation.
+            if (source.IndexOf("\"uuid\"", StringComparison.Ordinal) >= 0)
+                return new Entry(stem, isCustom, source, catalog.Preview(source), relative, presetFile);
+
+            var root = DeckCatalog.Parse(source);
+            Ruleset ruleset = Ruleset.MasterRule;
+            string rulesetStr = root["ruleset"]?.Type == JTokenType.String ? (string)root["ruleset"] : null;
+            if (rulesetStr != null && Enum.TryParse(rulesetStr, true, out Ruleset parsed)) ruleset = parsed;
+            string deckName = (root["name"]?.Type == JTokenType.String ? (string)root["name"] : "")?.Trim() ?? "";
+            string banlist = NormalizeBanlist(root["banlist"]?.Type == JTokenType.String ? (string)root["banlist"] : null);
+
+            var mainExtra = catalog.ReadJsonCounts(root, true);
+            int mainCount = 0, extraCount = 0, sideCount = 0;
+            bool overCopyLimit = false, hasEraCards = false;
+            Dictionary<int, int> totals = null;
+
+            foreach (var pair in mainExtra)
+            {
+                var card = catalog.Definition(pair.Key);
+                int copies = pair.Value.copies;
+                if (!Deckable(card) || copies > int.MaxValue - mainCount - extraCount)
+                    throw new JsonSerializationException("Invalid deck entry " + card.id);
+                if (card.recipe == null) mainCount += copies;
+                else extraCount += copies;
+                if (copies > SummaryCopyLimit(card, banlist)) overCopyLimit = true;
+                if (IsEraCard(card)) hasEraCards = true;
+            }
+
+            if (root["side"] != null)
+            {
+                var sideSlots = DeckCatalog.ReadSide(root["side"], catalog.Definition);
+                totals = new Dictionary<int, int>(mainExtra.Count);
+                foreach (var pair in mainExtra) totals[pair.Key] = pair.Value.copies;
+                foreach (var slot in sideSlots.Values)
+                {
+                    if (!Deckable(slot.card) || slot.count > int.MaxValue - sideCount - mainCount - extraCount)
+                        throw new JsonSerializationException("Invalid side deck entry " + slot.card.id);
+                    sideCount += slot.count;
+                    totals.TryGetValue(slot.card.id, out int prior);
+                    if (prior + slot.count > SummaryCopyLimit(slot.card, banlist)) overCopyLimit = true;
+                    if (IsEraCard(slot.card)) hasEraCards = true;
+                }
+            }
+
+            return new Entry(stem, isCustom, source, catalog, false, deckName, ruleset, banlist,
+                mainCount, extraCount, sideCount, overCopyLimit, hasEraCards, relative, presetFile);
+        }
+
         static List<Entry> ReadEntries(DeckCatalog catalog, IEnumerable<string> files, Func<string, string> readSource,
             string first, string second, bool includeErrors, Action<string, Exception> failed)
         {
@@ -1392,19 +1555,62 @@ namespace MistEra.Duels
                 if (custom && !ValidName(name)) continue;
                 try
                 {
-                    string source = readSource(file);
-                    var deck = ydk ? catalog.PreviewYdk(source) : catalog.Preview(source);
-                    // Existing saves and practice choices refer to Default/<stem>.
                     bool privatePreset = !custom && file.StartsWith(customDir + Path.DirectorySeparatorChar,
                         StringComparison.OrdinalIgnoreCase);
-                    string relative = privatePreset || !keys.Add((custom ? "Custom/" : "Default/") + name)
+                    bool hasResolution = false;
+#if UNITY_5_3_OR_NEWER
+                    hasResolution = !custom && !ydk && CardConflicts.HasLocalResolution(file);
+#endif
+                    string fullPath = Path.GetFullPath(file);
+                    var info = new FileInfo(fullPath);
+                    long len = info.Exists ? info.Length : -1;
+                    long ticks = info.Exists ? info.LastWriteTimeUtc.Ticks : -1;
+                    bool blocked = false;
+#if UNITY_5_3_OR_NEWER
+                    blocked = CardConflicts.IsBlocked(file);
+#endif
+                    string provisionalKey = (custom ? "Custom/" : "Default/") + name;
+                    bool reserveKey = !privatePreset;
+                    bool duplicateKey = reserveKey && keys.Contains(provisionalKey);
+                    string rel = privatePreset || duplicateKey
                         ? DeckCatalog.RelativePresetPath(root, file) : null;
 #if UNITY_EDITOR
                     // A local resolution is a read-only view. Editing its bundled source
                     // would invalidate the resolution and affect other campaigns.
-                    if (!custom && CardConflicts.HasLocalResolution(file)) privatePreset = true;
+                    if (hasResolution) privatePreset = true;
 #endif
-                    result.Add(new Entry(name, custom, source, deck, relative, privatePreset ? null : file));
+                    string pFile = privatePreset ? null : file;
+                    if (!blocked && !hasResolution && info.Exists &&
+                        (info.Attributes & FileAttributes.ReparsePoint) == 0 &&
+                        entryCache.TryGetValue(fullPath, out var cached) &&
+                        cached.length == len && cached.writeTicks == ticks &&
+                        cached.hasResolution == hasResolution && cached.catalog == catalog &&
+                        cached.custom == custom &&
+                        cached.relative == rel && string.Equals(cached.presetFile, pFile, StringComparison.Ordinal))
+                    {
+                        if (reserveKey) keys.Add(provisionalKey);
+                        result.Add(cached.entry);
+                        continue;
+                    }
+
+                    string source = readSource(file);
+                    var entry = SummarizeDeck(catalog, name, custom, source, ydk, rel, pFile);
+                    if (reserveKey) keys.Add(provisionalKey);
+                    if (!hasResolution && len >= 0)
+                    {
+                        entryCache[fullPath] = new CachedDeckEntry
+                        {
+                            length = len,
+                            writeTicks = ticks,
+                            hasResolution = hasResolution,
+                            catalog = catalog,
+                            custom = custom,
+                            relative = rel,
+                            presetFile = pFile,
+                            entry = entry
+                        };
+                    }
+                    result.Add(entry);
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
                 {
@@ -1523,11 +1729,13 @@ namespace MistEra.Duels
                         ? original.key.Substring(prefix.Length) : null;
                     var saved = new Entry(stem, false, text, draft, relative, path);
                     File.Replace(temp, UnchangedPreset(original), null);
+                    InvalidateCache();
                     return saved;
                 }
 #endif
                 if (original == null) File.Move(temp, path);
                 else File.Replace(temp, Unchanged(original), null);
+                InvalidateCache();
                 return new Entry(stem, true, text, draft);
             }
             finally
@@ -1543,10 +1751,15 @@ namespace MistEra.Duels
             string to = CustomPath(newFileName);
             var next = new Entry(newFileName, true, original.source, DuelCatalog.Current.Preview(original.json));
             File.Move(from, to);
+            InvalidateCache();
             return next;
         }
 
-        public static void Delete(Entry original) => File.Delete(Unchanged(original));
+        public static void Delete(Entry original)
+        {
+            File.Delete(Unchanged(original));
+            InvalidateCache();
+        }
 #endif
     }
 }

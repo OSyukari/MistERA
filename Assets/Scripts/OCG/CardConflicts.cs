@@ -59,6 +59,7 @@ namespace MistEra.Duels
         public static Usage GetUsage(int sourceId) => published.TryGetValue(sourceId, out var usage) ? usage : null;
         static string deckRoot, library;
         static DeckCatalog catalog;
+        static string lastScanStamp;
         public static IReadOnlyList<Conflict> Groups { get; private set; } = Array.Empty<Conflict>();
 
         public static bool IsBlocked(string absoluteDeckPath) =>
@@ -68,14 +69,63 @@ namespace MistEra.Duels
         public static bool IsInvalid(string path) =>
             !string.IsNullOrEmpty(path) && invalid.Contains(Path.GetFullPath(path));
 
-        public static void Refresh() => ScanRoot(DuelCatalog.PresetRoot, DuelCatalog.Current);
+        public static void Refresh()
+        {
+            lastScanStamp = null;
+            ScanRoot(DuelCatalog.PresetRoot, DuelCatalog.Current);
+        }
+
+        static string ComputeScanStamp(string root, string lib)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append(root).Append('|').Append(lib).Append('|');
+            foreach (var path in DeckCatalog.EnumeratePresetTree(root, true, null))
+            {
+                if (!path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) continue;
+                try
+                {
+                    var info = new FileInfo(path);
+                    sb.Append(path).Append(':').Append(info.Length).Append(':').Append(info.LastWriteTimeUtc.Ticks).Append(';');
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    sb.Append(path).Append(":err;");
+                }
+            }
+            if (Directory.Exists(lib))
+            {
+                try
+                {
+                    foreach (var path in Directory.EnumerateFiles(lib, "*.json").OrderBy(p => p, Paths))
+                    {
+                        var info = new FileInfo(path);
+                        sb.Append(path).Append(':').Append(info.Length).Append(':').Append(info.LastWriteTimeUtc.Ticks).Append(';');
+                    }
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    sb.Append("lib:err;");
+                }
+            }
+            return sb.ToString();
+        }
 
         public static void ScanRoot(string root, DeckCatalog definitions)
         {
             CustomCards.EnsureRaces();
-            deckRoot = Path.GetFullPath(root);
-            library = Path.Combine(Path.GetDirectoryName(deckRoot), "Cards", "Custom");
+            string fullRoot = Path.GetFullPath(root);
+            string lib = Path.Combine(Path.GetDirectoryName(fullRoot), "Cards", "Custom");
+            string stamp = ComputeScanStamp(fullRoot, lib);
+            if (catalog == definitions && Paths.Equals(deckRoot, fullRoot) &&
+                string.Equals(lastScanStamp, stamp, StringComparison.Ordinal))
+                return;
+            deckRoot = fullRoot;
+            library = lib;
             catalog = definitions;
+            lastScanStamp = stamp;
+#if !DUEL_DIAGNOSTICS
+            DuelDecks.InvalidateCache();
+#endif
             var metadata = new Dictionary<int, List<Document>>();
             var all = Collect(out var failures, metadata);
             invalid.Clear();
@@ -155,6 +205,7 @@ namespace MistEra.Duels
             var view = catalog.Variant(instance);
             doc.Json["overrides"] = JObject.FromObject(instance.overrides);
             Commit(new[] { doc });
+            lastScanStamp = null;
             ScanRoot(deckRoot, catalog);
             return view;
         }
@@ -237,6 +288,7 @@ namespace MistEra.Duels
             }
             Commit(changes.OrderBy(doc => doc.Delete).Select(Writable));
             updatedDraft = pending;
+            lastScanStamp = null;
             ScanRoot(deckRoot, catalog);
             return view;
 
@@ -305,6 +357,7 @@ namespace MistEra.Duels
                 catalog.Preview(deck.Key.Json.ToString(Formatting.None));
             }
             Commit(changes.Select(Writable));
+            lastScanStamp = null;
             ScanRoot(deckRoot, catalog);
         }
 

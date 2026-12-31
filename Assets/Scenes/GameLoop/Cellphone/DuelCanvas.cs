@@ -17,6 +17,38 @@ public abstract partial class scr_Menu_DuelCanvas
     private scr_System_CampaignManager cardCampaign;
     private GameObject cardPage;
     private CardPageRunner runner;
+    private Coroutine libraryTileFill;
+    private readonly Coroutine[] setupTileFill = new Coroutine[2];
+    private readonly List<GameObject> activeTileStagings = new List<GameObject>();
+    private const double TileFillFrameBudget = 0.010;
+
+    private void DestroyTileStagings()
+    {
+        for (int i = 0; i < activeTileStagings.Count; i++)
+            if (activeTileStagings[i] != null) Destroy(activeTileStagings[i]);
+        activeTileStagings.Clear();
+    }
+
+    private void CancelLibraryTileFill()
+    {
+        if (libraryTileFill != null && runner != null) runner.StopCoroutine(libraryTileFill);
+        libraryTileFill = null;
+    }
+
+    private void CancelSetupTileFill(int seatIndex)
+    {
+        if ((uint)seatIndex >= (uint)setupTileFill.Length) return;
+        if (setupTileFill[seatIndex] != null && runner != null) runner.StopCoroutine(setupTileFill[seatIndex]);
+        setupTileFill[seatIndex] = null;
+    }
+
+    private void CancelTileFills()
+    {
+        CancelLibraryTileFill();
+        CancelSetupTileFill(0);
+        CancelSetupTileFill(1);
+        DestroyTileStagings();
+    }
     private Card previewCard;
     private int previewSlot = -1;
     private int previewDuelistSeat = -1;
@@ -39,6 +71,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void ClearCardPage()
     {
+        CancelTileFills();
         CancelPlayback();
         artwork.CancelPending();
         ReleaseBuilderGrid();
@@ -261,6 +294,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void RefreshBuilderPage()
     {
+        CancelLibraryTileFill();
         artwork.CancelPending();
         artwork.BeginPage();
         RebuildBuilder();
